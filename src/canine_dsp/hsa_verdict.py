@@ -155,6 +155,15 @@ def verdict(n: int = 4000, seed: int = 41, robustness: bool = False) -> dict:
     out["corner"]["parp_alone_proved_open"] = False      # CORRECTED: only under R_deliv <= ~1.01
     out["corner"]["parp_alone_open_only_if_delivery_ratio_at_most"] = \
         p11["the_correction"]["R_deliv_that_would_close_it"]["1 fractions"]
+    p14 = P.p14_course_length_and_reach()
+    out["corner"]["slow_body_closes_from_weeks"] = float(
+        P.p6_body_sites()["weeks_needed"][f"g = {P.STRATUM_GROWTH['slow']}"])
+    out["corner"]["slow_brain_needs_reach_above_at_any_course_length"] = round(
+        1.0 / float(p14["the_corner_of_the_region"].split("r > ")[1].split(" ")[0]) ** -1, 3)
+    out["corner"]["slow_brain_share_of_joint_prior"] = \
+        p14["share_of_the_joint_prior"]["both_and_inside_the_harm_cap"]
+    out["corner"]["retention_ceiling_closes_repair_and_endothelial_targets"] = (
+        "CLOSED BY PROOF" in P.p15_retention_ceiling()["consequence"])
     out["corner"]["nasal_route_meets_the_reach_requirement"] = any(
         v["share_of_the_nasal_prior_meeting_it"] > 0.5
         for v in P.p13_nasal_route_and_whether_any_route_suffices()["by_stratum"].values())
@@ -209,6 +218,10 @@ STORED["corner"] = {
     "R_deliv_that_would_close_it": {"1 fractions": 1.01, "2 fractions": 1.037,
                                     "3 fractions": 1.057, "5 fractions": 1.091},
     "nasal_route_meets_the_reach_requirement": False,
+    "slow_body_closes_from_weeks": 91.0,
+    "slow_brain_needs_reach_above_at_any_course_length": 0.725,
+    "slow_brain_share_of_joint_prior": 0.061,
+    "retention_ceiling_closes_repair_and_endothelial_targets": True,
     "stack_crosses_the_threshold": True,
     "activator_reach_needed_72_weeks_phi_1": {"slow": 1.09, "band": 0.93, "fast": 0.83},
     "unreadable_at_the_operation_bound": 0.00019,

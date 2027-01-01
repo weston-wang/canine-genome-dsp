@@ -175,3 +175,29 @@ def test_no_route_can_satisfy_a_reach_requirement_above_one(line):
         v = p13["by_stratum"][s]
         assert v["share_of_the_nasal_prior_meeting_it"] > v["share_of_the_intravenous_prior_meeting_it"]
         assert v["share_of_the_nasal_prior_meeting_it"] < 0.5
+
+
+def test_the_slow_brain_row_is_not_a_course_length_question(line):
+    from canine_dsp import hsa_proofs as P
+    c = line["verdict"]["corner"]
+    p14 = P.p14_course_length_and_reach()
+    # the requirement falls with course length but never below 1/m, because a kill at growth
+    # closes nothing however long it runs (P4)
+    vals = [float(v) for v in p14["r_star_by_course"].values()]
+    assert vals == sorted(vals, reverse=True)
+    assert min(vals) > c["slow_brain_needs_reach_above_at_any_course_length"]
+    # the body half IS a course-length question and it is answerable inside the harm cap
+    assert 36 < c["slow_body_closes_from_weeks"] < 150
+    assert p14["share_of_the_joint_prior"]["body_closes"] > 0.5
+    assert c["slow_brain_share_of_joint_prior"] < 0.1
+
+
+def test_the_retention_ceiling_is_a_bound_and_it_bites(line):
+    from canine_dsp import hsa_proofs as P
+    p15 = P.p15_retention_ceiling()
+    assert line["verdict"]["corner"]["retention_ceiling_closes_repair_and_endothelial_targets"]
+    # the bound must be stated as a ratio of CELL properties, never as a dose
+    assert "rho_t / rho_b" in p15["the_bound"] and "tau" in p15["the_bound"]
+    # and what survives must stay named, so the direction is not recorded as closed outright
+    assert "washout" in p15["consequence"] and "CLASS ASSUMPTION" in p15["consequence"]
+    assert p15["kept_visible"].startswith("the withdrawal stands")

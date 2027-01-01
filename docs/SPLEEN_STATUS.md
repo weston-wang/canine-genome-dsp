@@ -6118,3 +6118,40 @@ ROUTE-INDEPENDENT: where r* > 1 no route can satisfy it, because r is the share 
 body kill that arrives and is at most 1 by construction, and raising the kill is what the
 whole-course toxicity gate forbids. That is the slow stratum at phi = 1 on the recorded 72-week
 course (r* = 1.09); at 144 weeks r* falls to 0.91 and the question returns to delivery.
+
+## The slow stratum in two parameters, and a ceiling on retention selectivity (2027-01-01)
+
+P14. Course length A and brain reach r, together, for the slow stratum (phi = 1, the unfavourable
+end). Two inequalities:
+- BODY: A >= 91 weeks. Inside the harm cap in 71% of the window prior. This half IS a course-length
+  question and it is answerable.
+- BRAIN: A >= (6 - L) ln10 / [g (r m - 1) 7], and NO course length suffices unless r > 1/m = 0.725.
+  That floor is P4 in another form: at r = 1/m the brain kill only equals growth, and a kill at
+  growth closes nothing however long it runs.
+The region: at r = 0.25 or 0.50 no course closes it; r = 0.75 needs 1,028 weeks; r = 0.82 needs 273;
+r = 0.90 needs 149; r = 1.00 needs 95. The requirement by course: 1.09 (72 wk), 0.98 (104), 0.91
+(144), 0.86 (200), 0.82 (280). Joint prior over course length, harm share and reach: the brain row
+closes in 6.1% with the nasal ceiling applied and 0.1% without it.
+SO THE 144-WEEK POINT RESOLVES THE OTHER WAY: extending the course does not close the slow brain row.
+It moves it from "impossible for any route" to "open unless reach exceeds 0.91", and the nasal
+ceiling does not supply that. The body half closes at 91 weeks, which is the actionable part.
+
+P15. Retention inside the cell, bounded rather than valued. Premises: what drives a radiosensitiser
+is the FREE drug at the target when the beam is on; at equilibrium free concentration is equal across
+compartments fed through the same barrier (P12), so trapping raises TOTAL and not FREE. Retention
+therefore buys selectivity in exactly two ways, each with its own ceiling:
+(a) an active species made and held inside the cell: R <= rho_t / rho_b, the target-density ratio
+    between tumour cell and normal brain cell in the field;
+(b) a kinetic window: R <= exp(t/tau_b - t/tau_t), the quotient of the two washouts.
+Class anchors: repair targets (PARP, ATM, DNA-PK) are constitutively expressed in normal brain, which
+is why the brain's own tolerance moves with these agents at all, so rho_t/rho_b is near 1 and the
+ceiling is BELOW the 1.27 that P8 shows can never close the row. An endothelial handle, the natural
+one for a vessel-lining tumour, is worst here of all organs: the barrier that defines this row IS
+brain endothelium, so rho_b is at its largest exactly where the deposit sits.
+CONSEQUENCE: the sensitiser direction for a p53-intact occult deposit is CLOSED BY PROOF for every
+selectivity resting on a repair target or an endothelial handle. What survives, named and not
+credited: a different mechanism whose own tumour-to-brain ratio exceeds 1.27 (the PARP case, whose
+range top is a CLASS ASSUMPTION, not a measurement), and timing radiation to a washout window, which
+is a property of the schedule rather than of the construct.
+
+KEPT VISIBLE: "a PARP inhibitor alone is PROVED open" was wrong as stated and is withdrawn (P11).

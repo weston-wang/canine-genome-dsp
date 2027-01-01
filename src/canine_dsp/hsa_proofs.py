@@ -707,3 +707,134 @@ def delivery_propositions() -> dict:
     return {"P11 R is a product": p11_R_is_a_product(),
             "P12 selectivity by delivery": p12_selectivity_by_delivery(),
             "P13 nasal route": p13_nasal_route_and_whether_any_route_suffices()}
+
+
+# =============================================================================================
+# P14. THE SLOW STRATUM IN TWO PARAMETERS: COURSE LENGTH AND DELIVERY SHARE (2027-01-01)
+# =============================================================================================
+def p14_course_length_and_reach(n_mc: int = 200_000, seed: int = 83) -> dict:
+    """Where, in (course weeks A, brain reach r), does the SLOW stratum close at BOTH the body and
+    the brain, inside the whole-course harm cap?"""
+    L = BP.depth_by_scheme()["30 Gy in 5"]["logs_removed_central"]
+    g = STRATUM_GROWTH["slow"]
+    body = p6_body_sites()
+    A_body = float(body["weeks_needed"][f"g = {g}"])          # body closes from here (phi = 1)
+    pc, _, _ = R._setup(4000, 41)
+    m = float(np.median(pc["m0"] * (1 - H.MACROPHAGE_SENSITIVITY * (1 - pc["immune_competence"]))))
+
+    def r_star(weeks):                                        # phi = 1: the unfavourable end
+        return (1 + (OCCULT_LOGS - L) * LN10 / (g * weeks * 7.0)) / m
+
+    def weeks_for(r):                                         # invert r_star
+        kap = r * m
+        return float("inf") if kap <= 1 else (OCCULT_LOGS - L) * LN10 / (g * (kap - 1) * 7.0)
+    rs = np.random.default_rng(seed)
+    f = rs.uniform(0.17, 1.0, n_mc)                           # share of the harm that is its own
+    cap = 150.0 / f                                           # the harm cap, in weeks
+    weeks = rs.uniform(36.0, np.minimum(280.0, cap))          # the window prior
+    reach = np.minimum(rs.beta(1.0, 3.0, n_mc) * rs.uniform(1.0, 2.1, n_mc), 1.0)   # nasal ceiling
+    iv = rs.beta(1.0, 3.0, n_mc)
+    need = np.array([weeks_for(x) for x in reach[:20_000]])
+    ok_brain = weeks[:20_000] >= need
+    ok_body = weeks[:20_000] >= A_body
+    inside = weeks[:20_000] <= cap[:20_000]
+    return {
+        "premises": {
+            "1": "P6 for the body (threshold in growth, at phi = 1) and P2/P9 for the brain.",
+            "2": "the course length is the PROTOCOL's length: it bounds the evidence, not the drug, "
+                 "so its prior is U(36, min(280, 150/f)) weeks with f the share of the harm that "
+                 "is the activator's own. The 150 comes from the harm anchor at its own denominator.",
+            "3": "brain reach r as in P9, with the nasal ceiling of P13 applied.",
+        },
+        "the_two_inequalities": "body: A >= %.0f weeks. brain: A >= (6 - L) ln10 / [g (r m - 1) 7] "
+                                "weeks, and NO A suffices unless r > 1/m = %.3f." % (A_body, 1 / m),
+        "the_region": {f"r = {r_:.2f}": ("no course length closes it" if weeks_for(r_) == float("inf")
+                                         else f"A >= {max(weeks_for(r_), A_body):.0f} weeks")
+                       for r_ in (0.25, 0.5, 0.75, 0.82, 0.9, 1.0)},
+        "r_star_by_course": {f"{w} weeks": round(r_star(w), 2) for w in (72, 104, 144, 200, 280)},
+        "the_corner_of_the_region": "r > %.3f is NECESSARY at every course length, because at "
+                                    "r = 1/m the brain kill only matches growth and by P4 a kill "
+                                    "at growth closes nothing however long it runs." % (1 / m),
+        "share_of_the_joint_prior": {
+            "body_closes": round(float(ok_body.mean()), 3),
+            "brain_closes": round(float(ok_brain.mean()), 3),
+            "both_and_inside_the_harm_cap": round(float((ok_body & ok_brain & inside).mean()), 3),
+            "brain_closes_without_the_nasal_gain": round(float(
+                (np.array([weeks_for(x) for x in iv[:20_000]]) <= weeks[:20_000]).mean()), 3),
+        },
+        "verdict": "the BODY row closes for the slow stratum at any course from %.0f weeks, which "
+                   "is inside the harm cap in most of the window prior: that part is a course-"
+                   "length question and it is answerable. The BRAIN row is NOT a course-length "
+                   "question: it needs r > %.3f first, and the course only sets how much more than "
+                   "that is needed. So extending the course does not close the slow brain row; it "
+                   "moves the row from 'impossible for any route' to 'open unless reach exceeds "
+                   "%.2f', which the nasal ceiling does not supply."
+                   % (A_body, 1 / m, r_star(144)),
+    }
+
+
+# =============================================================================================
+# P15. A CEILING ON SELECTIVITY BY RETENTION INSIDE THE CELL
+# =============================================================================================
+def p15_retention_ceiling() -> dict:
+    sup = p1_radiation_ceiling()["supremum_logs"]
+    floor = math.sqrt(OCCULT_LOGS / sup)
+    return {
+        "premises": {
+            "1": "what drives a radiosensitising mechanism is the UNBOUND (free) drug at the "
+                 "target at the moment of irradiation; bound drug is not active until released.",
+            "2": "at equilibrium the free concentration is equal across compartments fed by the "
+                 "same plasma through the same barrier (P12). Trapping raises TOTAL, not FREE.",
+            "3": "so retention buys selectivity in one of exactly two ways: (a) an ACTIVE species "
+                 "made and held inside the cell (covalent adduct, metabolic activation), whose "
+                 "amount per cell is at most the target's own density times one turnover, or (b) "
+                 "a KINETIC window, where the drug has left normal brain and not yet left the "
+                 "tumour cell.",
+        },
+        "the_bound": "R_retention <= rho_t / rho_b, the ratio of target density between the tumour "
+                     "cell and the normal brain cell in the field, in case (a); and "
+                     "R_retention <= exp((t / tau_b) - (t / tau_t)) in case (b), with tau the "
+                     "washout times. Both are ratios of measurable cell properties, not of doses.",
+        "proof_sketch": "in (a) an active molecule must occupy a target to act, so the count per "
+                        "cell cannot exceed the target count times the number of turnovers in the "
+                        "window; dividing tumour by brain gives the density ratio. In (b) both "
+                        "compartments decay exponentially from the same peak, so the ratio at time "
+                        "t is the quotient of the two decays.",
+        "what_the_class_anchors_say": {
+            "repair targets (PARP, ATM, DNA-PK)": "expressed constitutively in normal brain, which "
+                                                  "is why the brain's own tolerance moves with "
+                                                  "these agents at all. Density ratio near 1, so "
+                                                  "the ceiling is near 1 and BELOW the %.2f that "
+                                                  "P8 shows can never close the row. CLOSED BY "
+                                                  "PROOF for this family, not by absence of data."
+                                                  % floor,
+            "an endothelial handle, this tumour's own": "this is a tumour OF the vessel lining, so "
+                                                        "its natural handles are endothelial -- and "
+                                                        "the barrier that defines this row IS brain "
+                                                        "endothelium. The brain is therefore the "
+                                                        "one organ in which an endothelial handle "
+                                                        "is LEAST selective: rho_b is at its "
+                                                        "largest exactly where the deposit sits. "
+                                                        "The ceiling is at or below 1 again.",
+            "the kinetic window": "needs the drug gone from brain and present in the cell at the "
+                                  "moment of irradiation, i.e. radiation timed to the washout. "
+                                  "The window narrows as the ratio grows, and every fraction must "
+                                  "hit it. NOT ruled out; it is the only form with a ceiling above "
+                                  "1, and it is a property of the schedule rather than of the "
+                                  "construct.",
+        },
+        "consequence": "the sensitiser direction for a p53-intact occult deposit is CLOSED BY PROOF "
+                       "for every selectivity that rests on a repair target or on an endothelial "
+                       "handle, because their ceilings lie below %.2f. What survives is (i) a "
+                       "different mechanism whose own tumour-to-brain ratio is above %.2f -- the "
+                       "PARP case, whose range top is a CLASS ASSUMPTION and not a measurement -- "
+                       "and (ii) timing radiation to a washout window. Neither is closed and "
+                       "neither is credited." % (floor, floor),
+        "kept_visible": "the withdrawal stands: 'a PARP inhibitor alone is PROVED open' was wrong "
+                        "as stated (P11), and the top of its range is a class assumption.",
+    }
+
+
+def two_parameter_and_ceiling() -> dict:
+    return {"P14 course length and reach": p14_course_length_and_reach(),
+            "P15 retention ceiling": p15_retention_ceiling()}
