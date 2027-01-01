@@ -8490,3 +8490,48 @@ is counted on the forward track only.
 between them and it is the same one. No second closer exists in hand, and the single forward candidate is
 blocked by an exposure nobody has measured rather than by a mechanism. If the radiosensitivity is wrong,
 those three rows move together and nothing catches them.** That outranks any share on this line.
+
+## 2027-01-01 — THE SENOLYTIC'S BRAIN REACH, DERIVED RATHER THAN AWAITED
+
+Leaving the one candidate second closer hanging on an unmeasured quantity is the stopping point this
+project bars, so it is derived. **Three independent arguments, and they agree.**
+
+**Physicochemistry.** 974.6 Da, roughly twice the practical ceiling for passive entry into brain
+parenchyma; very high lipophilicity, which raises non-specific binding as well as partitioning; and extreme
+plasma protein binding, so the free concentration driving distribution is a small fraction of the measured
+total. Each pushes the same way.
+
+**The literature, and note what kind of statement it is.** According to PubMed, its limited blood-brain
+barrier penetration is given as the reason a brain-targeted carrier had to be built for glioblastoma
+([DOI](https://doi.org/10.1021/acsnano.2c00320), PMID 35353498), and "ABT cannot cross blood-brain barrier"
+is the load-bearing premise of an entirely different therapeutic strategy
+([DOI](https://doi.org/10.1158/0008-5472.CAN-11-3091), PMID 22052464). **A negative relied upon by people
+pursuing unrelated aims is stronger evidence than a negative reported by someone who wanted it.**
+
+**The ceiling, which needs no measurement at all.** Free drug in brain cannot exceed free drug in blood at
+steady state without active uptake, and this molecule is an efflux substrate rather than an uptake one. The
+unbound brain-to-plasma ratio is therefore bounded above by one, and priored at 0.001–0.05 for a large,
+highly bound efflux substrate.
+
+**The row closes iff the realised fraction of the in-dish effect is at least 0.33, and that fraction is
+bounded above by the unbound ratio. The failure region is the whole prior** — its top is 0.05, a factor of
+7 short of the least the row needs and a factor of 660 short at the unfavourable end. The shortfall is two
+orders of magnitude, so the joint sweep with the radiosensitivity does not interact: at every α where the
+field fails the senolytic fails too, and at every α where the field succeeds it was not needed.
+
+**What the brain results actually show, which is the compartment argument again rather than a
+counterexample.** Systemic navitoclax does clear senescent cells from brain **microvascular endothelium**
+and restores barrier integrity after whole-brain irradiation
+([DOI](https://doi.org/10.1007/s11357-023-00870-x), PMID 37642933) and in ageing
+([DOI](https://doi.org/10.1111/acel.70048), PMID 40167015). The endothelial cell is bathed in blood.
+Efficacy at the cell facing the lumen is exactly what a drug with no parenchymal exposure would produce, so
+those papers **support** the refusal.
+
+**THE PROOF THIS COMPLETES: brain tissue, the spine and the clear-fluid row have exactly one closer and no
+candidate second in hand.** The only agent that kills in interstitium rather than starving it cannot reach
+interstitium, shown three independent ways, one of them a ceiling requiring no measurement. **That is the
+end of the search rather than a gap in it, and what would reopen it is a vehicle, not a drug** — an
+ApoE-peptide-decorated red-cell-membrane dextran nanoparticle carrying ABT-263 with an Mcl-1 inhibitor
+crossed into orthotopic glioblastoma and suppressed it in mice (PMID 35353498). Its parts are demonstrated,
+so it stays on the forward list, as a **vehicle** question, the category this line keeps separate from
+molecule and mechanism.

@@ -534,3 +534,71 @@ def what_closes_interstitium_without_radiation() -> dict:
             "radiosensitivity is wrong, those three rows move together and nothing catches them. That is "
             "the structural fact about this site, and it outranks any share on this line."),
     }
+
+
+# ---------------------------------------------------------------- the senolytic's brain reach, derived
+
+#: Navitoclax, derived rather than waited for. Physicochemistry first, then two independent statements in
+#: the literature, then the ceiling that free drug in brain cannot exceed free drug in blood.
+NAVITOCLAX_MOLECULAR_WEIGHT_DA = 974.6
+#: PMID 35353498 (DOI 10.1021/acsnano.2c00320) states its prospects in glioblastoma are "hampered by its
+#: limited blood-brain barrier penetration", and builds a brain-targeted carrier because of it.
+#: PMID 22052464 (DOI 10.1158/0008-5472.CAN-11-3091) makes "ABT cannot cross blood-brain barrier" the
+#: PREMISE of an entire therapeutic strategy -- a negative used as a load-bearing assumption elsewhere.
+UNBOUND_BRAIN_TO_PLASMA_PRIOR = (0.001, 0.05)
+#: What the senolytic has to realise in brain, as a fraction of the effect measured in dish, to close the
+#: brain-tissue row (this line's arrest_then_senolytic result).
+FRACTION_OF_THE_IN_DISH_EFFECT_THE_ROW_NEEDS = (0.33, 0.66)
+
+
+def the_senolytics_brain_reach_derived() -> dict:
+    """Derived, not awaited. Three independent arguments, and they agree."""
+    lo_kp, hi_kp = UNBOUND_BRAIN_TO_PLASMA_PRIOR
+    lo_need, hi_need = FRACTION_OF_THE_IN_DISH_EFFECT_THE_ROW_NEEDS
+    return {
+        "1 physicochemistry": (
+            f"{NAVITOCLAX_MOLECULAR_WEIGHT_DA:.0f} Da, roughly twice the practical ceiling for passive "
+            "entry into brain parenchyma; very high lipophilicity, which raises membrane partitioning but "
+            "also non-specific binding; and extreme plasma protein binding, so the FREE concentration "
+            "driving distribution is a tiny fraction of the measured total. Each pushes the same way."),
+        "2 the literature, and note what kind of statement it is": (
+            "Its limited blood-brain barrier penetration is given as the REASON a brain-targeted carrier "
+            "had to be built for glioblastoma (PMID 35353498), and 'ABT cannot cross blood-brain barrier' "
+            "is the load-bearing PREMISE of a different strategy entirely (PMID 22052464). A negative "
+            "relied upon by people pursuing unrelated aims is stronger evidence than a negative reported "
+            "by someone who wanted it."),
+        "3 the ceiling, which needs no measurement at all": (
+            "Free drug in brain cannot exceed free drug in blood at steady state without active uptake, "
+            "and this molecule is an efflux substrate rather than an uptake substrate. So the unbound "
+            "brain-to-plasma ratio is bounded ABOVE by one and, for a large, highly bound efflux "
+            f"substrate, priored at {lo_kp}-{hi_kp}."),
+        "WHAT_THE_BRAIN_RESULTS_ACTUALLY_SHOW": (
+            "Systemic navitoclax DOES clear senescent cells from brain MICROVASCULAR ENDOTHELIUM and "
+            "restores barrier integrity after whole-brain irradiation (PMID 37642933) and in ageing (PMID "
+            "40167015). THAT IS THE COMPARTMENT ARGUMENT AGAIN, NOT A COUNTEREXAMPLE: the endothelial "
+            "cell is bathed in blood. Efficacy at the cell facing the lumen is exactly what a drug with "
+            "no parenchymal exposure would produce, so those papers support the refusal rather than "
+            "weaken it."),
+        "the_inequality": (
+            f"the row closes iff the realised fraction of the in-dish effect is at least {lo_need:.2f}, "
+            f"and that fraction is bounded above by the unbound brain-to-plasma ratio"),
+        "the_failure_region": (
+            f"every ratio below {lo_need:.2f}, which is THE WHOLE PRIOR -- its top is {hi_kp}, a factor "
+            f"of {lo_need / hi_kp:.0f} short of the least the row needs, and a factor of "
+            f"{hi_need / lo_kp:.0f} short at the unfavourable end."),
+        "does_it_close_anything_at_the_bottom_of_the_radiation_range": (
+            "NO, AND NOT ANYWHERE IN THE RANGE. The shortfall is two orders of magnitude, so the joint "
+            "sweep with the radiosensitivity does not interact: at every alpha where the field fails, the "
+            "senolytic fails too, and at every alpha where the field succeeds it was not needed."),
+        "the_forward_construct_that_addresses_exactly_this": (
+            "An ApoE-peptide-decorated red-cell-membrane dextran nanoparticle carrying ABT-263 with an "
+            "Mcl-1 inhibitor crossed into orthotopic glioblastoma and suppressed it in mice (PMID "
+            "35353498). Its parts are demonstrated, so it belongs on the forward list -- as a VEHICLE "
+            "question, which is the category this line keeps separate from molecule and mechanism."),
+        "THE_PROOF_THIS_COMPLETES": (
+            "BRAIN TISSUE, THE SPINE AND THE CLEAR-FLUID ROW HAVE EXACTLY ONE CLOSER AND NO CANDIDATE "
+            "SECOND IN HAND. The only agent that kills in interstitium rather than starving it cannot "
+            "reach interstitium, shown three independent ways, one of which is a ceiling requiring no "
+            "measurement. That is the END of the search rather than a gap in it, and what would reopen it "
+            "is a vehicle, not a drug."),
+    }

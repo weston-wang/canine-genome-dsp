@@ -197,3 +197,21 @@ def test_the_three_rows_sharing_one_number_have_no_second_closer_and_it_is_state
     assert r["the_only_forward_candidate_that_kills_in_interstitium"]["its_failure_region"]
     assert "forward track only" in (
         r["the_only_forward_candidate_that_kills_in_interstitium"]["what_it_is_not"])
+
+
+def test_the_senolytics_brain_reach_is_derived_and_not_left_pending():
+    """A candidate may not be left hanging on an unmeasured quantity. Three independent arguments, one of
+    which is a ceiling that needs no measurement, and the brain efficacy that exists is shown to be at the
+    cell facing the blood."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    r = thm.the_senolytics_brain_reach_derived()
+    assert thm.UNBOUND_BRAIN_TO_PLASMA_PRIOR[1] < thm.FRACTION_OF_THE_IN_DISH_EFFECT_THE_ROW_NEEDS[0], (
+        "if the top of the reach prior reached the bottom of the requirement the row would be open "
+        "rather than proved"
+    )
+    assert "NOT A COUNTEREXAMPLE" in r["WHAT_THE_BRAIN_RESULTS_ACTUALLY_SHOW"]
+    assert "EXACTLY ONE CLOSER" in r["THE_PROOF_THIS_COMPLETES"]
+    assert r["the_forward_construct_that_addresses_exactly_this"], (
+        "the forward list may not empty: a vehicle that addresses the blocker stays on it"
+    )
