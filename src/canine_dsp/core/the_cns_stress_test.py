@@ -2068,7 +2068,8 @@ def the_whole_programme_graded_again() -> dict:
             "fluid inside the skull, nothing visible": "closes on the whole-brain field and the tablets",
             "spine": "closes on the spinal field where nothing is visible in the fluid spaces",
             "fluid inside the skull, deposits visible": (
-                "OPEN in hand. Forward it has TWO closers and the line should say which it is taking: "
+                "OPEN in hand. Forward, BOTH CLOSERS ARE TAKEN (0.938 at the adopted dose), and the "
+                "two single-closer versions are SCORED ALTERNATIVES beneath it: "
                 "the local enzyme as an INDEPENDENT closer, needing no radiation and fitting in 0.406 "
                 "of the space at the window anyone has tested; or the same enzyme as a SECOND TERM "
                 "after the field, fitting everywhere but inheriting the radiosensitivity the row "
@@ -2083,4 +2084,83 @@ def the_whole_programme_graded_again() -> dict:
             "rows it was brought in for. The grading's value here is the NEGATIVE result -- no row is "
             "closed by something the adopted programme no longer gives."),
         "the_new_window": window["the_finding"],
+    }
+
+
+# -------------------------------- the fluid row's two closers, and the window as the dominant unknown
+
+#: BOTH CLOSERS ARE TAKEN, and that is not a compromise between them. A row with one closer is one
+#: correction from opening, and this line has reversed itself six times tonight. The two single-closer
+#: versions are kept BENEATH it as scored alternatives so the structure is visible.
+THE_FLUID_ROW_AS_TAKEN = "both closers, the field and the local enzyme, each sized to the whole burden"
+WHICH_CLOSER_INHERITS_THE_RADIOSENSITIVITY = {
+    "the local enzyme as an independent closer":
+        "DOES NOT INHERIT THE RADIOSENSITIVITY. It needs no radiation at all, so the borrowed figure "
+        "this line spent the night deriving does not enter its arithmetic in any form.",
+    "the same enzyme as a second term after the field":
+        "INHERITS THE RADIOSENSITIVITY. It is scored on the burden the field leaves, so every figure "
+        "it produces moves with the very number the row already turned on.",
+}
+#: THE ANSWER TO THE QUESTION ACTUALLY ASKED. Taking both means the inside of the skull is covered once
+#: by something that inherits the radiosensitivity and once by something that does not. That sentence is
+#: more durable than either share, because it survives any revision of the radiation figure.
+WHY_BOTH_IS_THE_FOOLPROOF_VERSION = (
+    "With both, the site is covered twice and the two coverings fail for different reasons -- one on a "
+    "borrowed radiosensitivity, one on a starvation depth that has never been run past nine days. "
+    "Neither correction takes the site out, because neither reaches the other's closer."
+)
+
+#: The window bounds the EVIDENCE, not the drug, so it gets a prior with its mass on the side the
+#: evidence does not exclude. Below nine days nothing is ruled out either -- a course can be stopped
+#: early for a reason of the animal's -- so a quarter of the mass sits there.
+STARVATION_WINDOW_PRIOR_DAYS = (4.5, 27.0)
+STARVATION_WINDOW_PRIOR_MASS_AT_OR_ABOVE_THE_REPORTS = 0.75
+#: ONE SUBJECT SUPPORTS NO RATE. The 0.400 is a share of a SWEPT depth prior read at the one window
+#: anyone has run, not a measurement of anything, and it must never be quoted as one.
+ONE_SUBJECT_SUPPORTS_NO_RATE = True
+
+
+def the_window_as_the_dominant_unknown(draws: int = 8000) -> dict:
+    """The governing quantity of the forward half of this line, reported both ways."""
+    import random
+
+    rng = random.Random(70141)
+    fluid_need = FLUID_LOGS_BY_STRATUM["deposits visible in the fluid spaces"][0]
+    lo, hi = COMPLETE_DEPLETION_LOGS_PER_DAY
+    floor, ceiling = STARVATION_WINDOW_PRIOR_DAYS
+    met_at_the_reports, met_under_the_prior = 0, 0
+    for _ in range(draws):
+        depth = rng.uniform(lo, hi)
+        if depth * STARVATION_WINDOW_DAYS >= fluid_need:
+            met_at_the_reports += 1
+        if rng.random() < STARVATION_WINDOW_PRIOR_MASS_AT_OR_ABOVE_THE_REPORTS:
+            days = rng.uniform(STARVATION_WINDOW_DAYS, ceiling)
+        else:
+            days = rng.uniform(floor, STARVATION_WINDOW_DAYS)
+        if depth * days >= fluid_need:
+            met_under_the_prior += 1
+    at_the_reports = met_at_the_reports / draws
+    under_the_prior = met_under_the_prior / draws
+    return {
+        "what_it_is": (
+            "the days of COMPLETE substrate depletion anyone has run: nine, in ONE healthy dog's "
+            "progenitors, with the tumour lines assessed at three and eight"),
+        "what_ends_it": STARVATION_WINDOW_ENDED_BY,
+        "read_at_the_reports_alone": round(at_the_reports, 3),
+        "read_under_the_prior": round(under_the_prior, 3),
+        "the_prior": (
+            f"uniform {floor:.1f}-{ceiling:.1f} days with "
+            f"{STARVATION_WINDOW_PRIOR_MASS_AT_OR_ABOVE_THE_REPORTS:.0%} of its mass at or above the "
+            f"nine the reports reach, because where the reports stop bounds the evidence and not the "
+            f"drug -- and the remaining quarter below nine, because a course stopped early for a "
+            f"reason of the animal's is not excluded either"),
+        "what_it_is_not": (
+            "ONE SUBJECT SUPPORTS NO RATE. Neither figure above is a measurement. Each is the share of "
+            "a SWEPT depth prior that supplies the burden, one read at the single window anyone has "
+            "run and one read under a prior over that window. Reporting either as what the drug does "
+            "would be the defect this line has corrected five times tonight."),
+        "the_governing_quantity": (
+            f"The forward half of this line turns on this number more than on any other. It moves the "
+            f"row from {at_the_reports:.0%} to {under_the_prior:.0%} on its own, with the depth prior "
+            f"untouched, and a factor of two in it spans impossible to nearly certain."),
     }

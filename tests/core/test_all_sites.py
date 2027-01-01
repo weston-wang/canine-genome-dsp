@@ -592,3 +592,30 @@ def test_the_whole_programme_graded_again_keeps_the_two_tracks_apart():
     assert "not taken" in cns.THE_SCORED_ALTERNATIVE, (
         "the modulated plan is the scored alternative and must not read as the recommendation"
     )
+
+
+def test_the_window_is_reported_both_ways_and_neither_reading_is_called_a_measurement():
+    """Where the reports stop bounds the evidence, so the window gets a prior with its mass above the
+    reports and the verdict is given at the bound and under the prior. One subject supports no rate."""
+    from canine_dsp.core import the_cns_stress_test as cns
+
+    w = cns.the_window_as_the_dominant_unknown(draws=4000)
+    assert w["read_under_the_prior"] > w["read_at_the_reports_alone"], (
+        "a prior whose mass sits above the reports must not read below the bound"
+    )
+    assert "ONE SUBJECT SUPPORTS NO RATE" in w["what_it_is_not"]
+    assert cns.ONE_SUBJECT_SUPPORTS_NO_RATE is True
+
+
+def test_the_record_says_which_closer_inherits_the_radiosensitivity():
+    """The answer to the question actually asked, and more durable than either share."""
+    from canine_dsp.core import the_cns_stress_test as cns
+
+    versions = cns.WHICH_CLOSER_INHERITS_THE_RADIOSENSITIVITY
+    inherits = [k for k, v in versions.items() if v.startswith("INHERITS")]
+    does_not = [k for k, v in versions.items() if v.startswith("DOES NOT INHERIT")]
+    assert len(inherits) == 1 and len(does_not) == 1, (
+        "exactly one of the two forward closers may inherit the borrowed radiosensitivity, or the "
+        "redundancy the row is taken for does not exist"
+    )
+    assert "both" in cns.THE_FLUID_ROW_AS_TAKEN

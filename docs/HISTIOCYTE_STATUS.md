@@ -8259,3 +8259,43 @@ closure is forward and rests on the depletion; the field change does not touch t
 carry, because it was chosen not to; and the starvation course touches only the rows it was brought in
 for. The value here is the negative result — **no row is closed by something the adopted programme no
 longer gives.**
+
+## 2027-01-01 — BOTH CLOSERS TAKEN, AND THE WINDOW NAMED AS THE GOVERNING QUANTITY
+
+**The fluid inside the skull with deposits visible takes both forward closers, and that is not a
+compromise between them.** A row with one closer is one correction from opening, and this line reversed
+itself six times in a night. With both, the site is covered twice and **the two coverings fail for
+different reasons** — one on a borrowed radiosensitivity, one on a starvation depth nobody has run past
+nine days — so neither correction takes the site out, because neither reaches the other's closer. It fits
+in **0.938** of the joint space at the adopted dose. The two single-closer versions are kept beneath it as
+scored alternatives: the local enzyme alone at **0.406**, the enzyme as a second term after the field
+fitting everywhere but on the field's own figure.
+
+**Which closer inherits the radiosensitivity, in those words, because it is the answer to the question
+actually asked and it is more durable than either share.** The local enzyme as an **independent** closer
+**does not inherit the radiosensitivity** — it needs no radiation at all, so the borrowed figure this line
+spent the night deriving does not enter its arithmetic in any form. The same enzyme as a **second term**
+after the field **inherits the radiosensitivity**, because it is scored on the burden the field leaves, so
+every figure it produces moves with the number the row already turned on.
+
+### The starvation course's window is the dominant unknown of the forward half
+
+It is the days of complete substrate depletion anyone has run: **nine, in one healthy dog's progenitors**,
+with the tumour lines assessed at three and eight. Its category is **where the reports stop**, which bounds
+the evidence and not the drug, so it gets a prior rather than a reading at the bound — uniform 4.5–27 days
+with **75% of its mass at or above the nine the reports reach**, and the remaining quarter below nine
+because a course stopped early for a reason of the animal's is not excluded either.
+
+| | verdict for the row |
+|---|---|
+| read at the reports alone | 0.407 |
+| read under the prior | **0.690** |
+
+It moves the row by 28 points on its own, with the depth prior untouched, and a factor of two in it spans
+impossible to nearly certain. That makes it a stronger dependence than the 278 days the rest of the
+programme divides by, because that one was re-derived and this one has never been tested.
+
+**Neither figure above is a measurement, and one subject supports no rate.** Each is the share of a swept
+depth prior that supplies the burden — one read at the single window anyone has run, one read under a prior
+over that window. Reporting either as what the drug does would be the defect this line corrected five
+times tonight.

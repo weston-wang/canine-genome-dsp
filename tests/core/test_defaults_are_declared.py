@@ -28,7 +28,8 @@ CORE = pathlib.Path(canine_dsp.__file__).parent / "core"
 #: "module.function.parameter" -> why this default is admissible. A QUANTITY needs a source or a
 #: statement that it is swept; a STRUCTURAL default (a neutral multiplier, a resistance fold, a
 #: reporting horizon) needs only to say so.
-DECLARED: dict[str, str] = {
+DECLARED: dict[str, str] = {    "the_cns_stress_test.the_window_as_the_dominant_unknown.draws": "Monte Carlo draws over the joint space of depletion depth and the window's own prior; 8000 settles the third decimal",
+
     "the_cns_stress_test.the_pause_made_affordable.driven":
         "0.90 -- the top of the driven cycling fraction, the reading at which the systemic form is "
         "affordable by one day; the threshold itself is solved rather than assumed.",
