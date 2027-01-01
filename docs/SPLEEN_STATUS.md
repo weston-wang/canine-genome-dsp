@@ -6689,3 +6689,33 @@ weeks it is the brain deposit and not the body that stays open. Neither figure w
 computed; both were stale where they were quoted, which is the defect the check exists for. The Artifact
 page is the same shape of risk and cannot be regenerated from this repository, because its build scripts
 were never committed -- recorded here so the next session does not assume the page tracks the model.
+
+### The stale-page check, second half: the generated page (2027-01-01)
+
+**THE PAGE READ "NOTHING IS LEFT OPEN" AND THE MODEL HAD TWO ROWS OPEN.** The relay's prediction was
+exact: a page built from the model can be stale while its freshness test passes, because the test
+compares the page against what the BUILDER reads rather than against the model. Three faults in
+conjunction, all in `tools/spleen_flow_page.py`:
+
+1. **The builder imported two of this line's forty modules** (`hsa_bone_coupling`,
+   `hsa_deterministic_closure`) and **neither was the verdict store.** Everything settled since the
+   store was written -- the strata, the proofs, the brain row, the course-length result -- was
+   invisible to it.
+2. **One of the two is the layer this line's own record marks STALE** (`hsa_routes.STALE_LAYER`:
+   predates the toxicity gate, reports nothing open). So the headline came from the one module
+   guaranteed to say nothing is open.
+3. **Its freshness guard was `assert f["open"] == 0`** -- a guard pinned to the conclusion it was
+   meant to protect. A row genuinely opening could only ever break the build that would have
+   reported it. The suite's own rule is to assert WHY a figure holds, and this asserted what it
+   equals.
+
+**REPAIR.** The builder now imports `hsa_verdict` and the page's verdict section is written from the
+store: two rows open (body in the slow stratum, closing only from 91 weeks of activator; brain
+deposit above 485 / 357 / 174 cells), each labelled reachable-not-deep-enough, with the route-by-site
+grid demoted to what it is -- the ledger under the central estimate, working behind the answer. The
+remaining open-count assertion carries its reason. Route card 9 (the brain) is corrected from CLOSED,
+which predated whole-brain radiation being assessed at all. `tests/test_spleen_flow_page.py` holds
+all of it, including a planted-fault case: move a row in the store and the build must refuse.
+
+**WHAT THIS DOES NOT CHANGE.** No figure was wrong where it was computed. Every number the page
+carried regenerates from the package. What was wrong is which module the page asked.

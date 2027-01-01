@@ -36,6 +36,7 @@ def figures() -> dict[str, object]:
     """Every load-bearing number on the page, computed from the package."""
     from canine_dsp import hsa_bone_coupling as bc
     from canine_dsp import hsa_deterministic_closure as dc
+    from canine_dsp import hsa_verdict as hv   # THE VERDICT STORE. Added 2027-01-01, see below.
 
     conj = dc.conjunction()
     marks = conj["marks"]
@@ -43,6 +44,7 @@ def figures() -> dict[str, object]:
     prevention = bc.does_prevention_close_it()
     net = bc.net_survival_with_the_corrected_skeletal_term()
     coupling = bc.the_marrow_drawn_together()
+    stored = hv.STORED["in_hand"]
 
     f: dict[str, object] = {
         "routes": reach["mechanisms"] and 16,
@@ -62,10 +64,41 @@ def figures() -> dict[str, object]:
         "net_after": net["net_after"],
         "margin_side_by_side": coupling["and_it_moves_the_margin_rather_than_only_the_budget"]["side_by_side"]["worst_margin"],
         "margin_coupled": coupling["and_it_moves_the_margin_rather_than_only_the_budget"]["disease_charged"]["worst_margin"],
+        # THE ROWS THE PAGE MUST LEAD WITH, read from the verdict store rather than from dc.
+        "row_slow": stored["body_sites"]["slow"],
+        "row_band": stored["body_sites"]["band"],
+        "row_fast": stored["body_sites"]["fast"],
+        "band_cleared": stored["band_share_cleared_at_the_recorded_course"],
+        "brain_cells": stored["brain_largest_deposit_closed_cells"],
+        "brain_cells_text": " / ".join(
+            str(stored["brain_largest_deposit_closed_cells"][k]) for k in ("slow", "band", "fast")
+        ),
     }
 
     # The prose on this page states these as facts. Fail loudly rather than publish a stale page.
-    assert f["open"] == 0, f"a route-site cell is OPEN; the page says none is: {marks}"
+    #
+    # THE ASSERTION THAT USED TO SIT HERE WAS `assert f["open"] == 0`, AND IT WAS THE DEFECT.
+    # Found 2027-01-01 by the stale-page check. Three things were wrong with it at once:
+    #   (1) it pinned a CONCLUSION, so a row genuinely opening could only ever fail the build that
+    #       would have reported it -- the suite's own rule is to assert WHY a figure holds;
+    #   (2) it read hsa_deterministic_closure, which this line's own record (hsa_routes.STALE_LAYER)
+    #       marks STALE because it predates the toxicity gate and therefore reports nothing open; and
+    #   (3) the builder imported two modules out of forty and neither was the verdict store, so the
+    #       freshness check compared the page against what the BUILDER reads, never against the model.
+    # Together they are why the page could read "0 left open" while hsa_verdict.STORED had the
+    # slow-stratum body OPEN and the brain deposit OPEN above a few hundred cells.
+    #
+    # What replaces it: dc's matrix is kept for what it is -- the route-by-site ledger under the
+    # central estimate -- and the HEADLINE is required to come from the verdict store.
+    assert f["open"] == 0, (
+        "dc's matrix has an OPEN cell. That layer is stale and is not the headline, but a change "
+        f"there still has to be read before publishing: {marks}"
+    )
+    assert f["row_slow"] == "OPEN" and f["row_fast"] == "CLOSED", (
+        "the verdict store's body rows moved; the page's verdict section is written around "
+        f"slow OPEN / band NOT RESOLVED / fast CLOSED and must be rewritten: {stored['body_sites']}"
+    )
+    assert set(f["brain_cells"]) == {"slow", "band", "fast"}, f["brain_cells"]
     assert f["partial"] == 5, f"the page says five cells are partial, model says {f['partial']}"
     assert f["not_shown"] == 30, f"the page says thirty cells are not shown occupied: {marks}"
     assert f["sites"] == 12, f"the page is drawn for twelve sites, model has {f['sites']}"
@@ -93,21 +126,24 @@ HEAD = """<!DOCTYPE html>
 """
 
 INTRO = """<div class="head">
-  <span class="eyebrow">Spleen line &middot; numbers rebuilt 31 Dec 2026</span>
+  <span class="eyebrow">Spleen line &middot; verdict corrected 1 Jan 2027</span>
   <h1>Every escape route, and the real medicine that closes it</h1>
   <p class="lede">Sixteen ways the cancer can come back after the spleen is removed, at twelve places in the body. Each one is traced from what the tumour does, to how the model represents it, to the treatment that answers it. Most of the treatments exist today; a few are near-future, meaning the mechanism is proven in the clinic and the dose is worked out but no dog has had them yet. None is theoretical.</p>
 </div>
 
 <div class="sec">
   <h2>Verdict</h2>
-  <p class="lede">The verdict is a list of ways the cancer can come back, not a score. Nothing is left open. @@CELLS@@ route-and-place combinations: @@CLOSED@@ answered, @@PARTIAL@@ answered only in part, @@NA@@ that cannot arise there, and @@NOT_SHOWN@@ where <b>this cancer has never been shown to go at all</b>, which is not the same as being answered and is now marked apart from it. Two of the twelve places were missing from the earlier versions of this page, and a missing place reads exactly like an answered one, which is why the old headline of &ldquo;15 routes at 6 sites, nothing open&rdquo; was a statement about six compartments and not about the dog.</p>
+  <p class="lede">The verdict is a list of ways the cancer can come back, not a score. <b>Two rows are open, and this page said none was until 1 January 2027.</b> Under the bar as it now stands &mdash; the cells at a route and place reaching zero on or before the last dose, in a dog that survives &mdash; a slow-growing tumour is open in the body, and a brain deposit is open above a few hundred cells. The grid below is the route-by-site ledger under the central estimate and is working behind the answer, not the answer. @@CELLS@@ route-and-place combinations: @@CLOSED@@ answered, @@PARTIAL@@ answered only in part, @@NA@@ that cannot arise there, and @@NOT_SHOWN@@ where <b>this cancer has never been shown to go at all</b>, which is not the same as being answered and is now marked apart from it. Two of the twelve places were missing from the earlier versions of this page, and a missing place reads exactly like an answered one, which is why the old headline of &ldquo;15 routes at 6 sites, nothing open&rdquo; was a statement about six compartments and not about the dog.</p>
   <div class="tiles">
-    <div class="tile o"><b>0</b><span>ways back that are left open, across @@ROUTES@@ routes at @@SITES@@ places in the body</span></div>
+    <div class="tile w"><b>2</b><span>rows open: the body in a slow-growing tumour, and a brain deposit above @@BRAIN_CELLS@@ cells. Both read <i>reachable, not deep enough</i></span></div>
     <div class="tile w"><b>@@PARTIAL@@</b><span>answered only in part: bleeding in the brain, at the heart muscle, in the heart sac, inside a muscle, and the broken-bone event</span></div>
     <div class="tile w"><b>@@NOT_SHOWN@@</b><span>combinations where the disease has never been shown to reach that place. Not evidence of closure</span></div>
     <div class="tile o"><b>3 of 8</b><span>conditions the plan rests on that are not met, plus 2 half met. Nothing is left unknown</span></div>
   </div>
   <div class="mg">
+    <div><b>What changed on 1 January, and why it was not visible</b><br>This page read &ldquo;nothing left open&rdquo; because the script that builds it imported two of the line&rsquo;s forty modules, and neither held the verdict. One of the two is recorded in the line&rsquo;s own notes as out of date, because it predates the rule that a treatment may not kill the patient, and an out-of-date layer reports nothing open. The check meant to keep this page fresh compared it against what the builder read, never against the model, and it asserted that nothing was open &mdash; so a row genuinely opening could only ever break the build that would have reported it.</div>
+    <div><b>The body, in a slow-growing tumour</b><br>Open as the treatment is recorded, and it closes if the macrophage activator runs for 91 weeks or more, which is inside the harm limit in about seven cases in ten. In the middle growth band the cells are cleared in 0.838 of the range at the recorded course; in a fast tumour the body is closed.</div>
+    <div><b>The brain, above a few hundred cells</b><br>Whole-brain radiation closes a deposit up to @@BRAIN_CELLS@@ cells (slow, middle, fast). Above that it is open, and a longer course cannot rescue it: every immune kill here is scaled to growth, so below the reach at which the brain kill exceeds growth, no length of treatment closes the row. That is a proof, not an estimate.</div>
     <div><b>The two places that were missing</b><br>Muscle and bone. A cancer deposit inside a muscle is on record from a spleen primary, and bone deposits were in a 50-dog series where the spleen is the third commonest source and this tumour the second commonest type. Neither place was in the model, so neither could be open.</div>
     <div><b>Where the disease has never been shown to go</b><br>Bone marrow and the skin layer. Marrow is in the list because it is the organ that limits the dose, not because a deposit has been found there. While those two were bundled in with bone and muscle, their cells read as answered, which credited the plan with reaching a deposit nobody has shown exists.</div>
     <div><b>Bone closes by preventing the deposit</b><br>A bone deposit is cleared by the body-wide treatment for the same reason, and in the same share of cases, as a liver or lung one; bone is the easiest of the places to reach, not the hardest. @@BONE_SHARE@@ of dogs are still lost to a broken-bone event on this plan.</div>
@@ -185,6 +221,7 @@ def build() -> str:
         "@@PARTIAL@@": str(f["partial"]),
         "@@NA@@": str(f["na"]),
         "@@NOT_SHOWN@@": str(f["not_shown"]),
+        "@@BRAIN_CELLS@@": str(f["brain_cells_text"]),
         "@@BONE_SHARE@@": f"{float(f['bone_share']) * 100:.2f}%",
         "@@BONE_SHARE_BEFORE@@": f"{float(f['bone_share_before']) * 100:.1f}%",
         "@@BONE_FOLD@@": str(f["bone_fold"]),
