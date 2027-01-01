@@ -3793,3 +3793,70 @@ canine anchor cited -- not as "no agent is strong enough".** The two calls for o
 
 **In-hand count unchanged: B body and T body close where at least one target is retained; both brain rows open on depth;
 both-targets-lost open and unreachable; no-donor stratum open at near-parity.**
+
+## M.105 - THE DENOMINATOR CENSUS. Three of the four rows are decided by their windows, and most of those windows are not limits on any drug
+
+Every requirement on this line is cells over days, so a figure in a divisor reaches every row at once while the guards read
+numerators. This censuses the divisors.
+
+### Every verdict at half, at, and at double every window
+
+| row | HALF the windows | as recorded | DOUBLE |
+|---|---|---|---|
+| **B body** | 0.48/day, **share 0.000**, day 83 | 0.11/day, share 1.000, day 174 | 0.08/day, share 1.000, day 157 |
+| **T body** | 0.17/day, **share 0.694**, day 134 | 0.11/day, share 1.000, day 186 | 0.11/day, share 1.000, day 184 |
+| B brain | 0.63/day, share 0.000, day 44 | 0.19/day, share 0.513, day 104 | 0.04/day, **share 1.000**, day 196 |
+| T brain | 0.33/day, share 0.000, day 130 | 0.23/day, share 0.213, day 228 | 0.17/day, share 0.694, day 211 |
+
+**WHICH ROWS THE WINDOW DECIDES: B body, B brain and T brain. Which it does not: T body.** The T-cell body row still
+closes at a supported rate (0.17/day, 69% of the range) with every window halved, and gains nothing from doubling -- its
+verdict is a statement about the drugs. **The B-cell body row, which this line reports as closed, goes to share 0.000 if
+the windows are halved.** That is said plainly: **its closure depends on the windows as recorded.**
+
+### What ends each course, classified as the project's four kinds
+
+Only documented harm and a dose ceiling are limits on the drug in the dog. The rest bound the evidence and may not be
+read at the bound.
+
+**Genuine drug limits (category 1):** cytarabine ocfosfate 84 d (dog GI toxicity 65%, grade 3-4 19%, neutropenia 35% in
+26 dogs; PMIDs 31769013, 37670479); the allogeneic graft 166 d hard cap (dog procedure mortality 2/15, acute grade 2 skin
+GVHD 3/13; PMID 35789057). On the brain rows, harm-limited but by **human** transfer with canine data absent: thiotepa
+115 d (human TRM 3-8%, "canine thiotepa tolerance: NOT FOUND"), the intraventricular CAR-T 270 d (human ICANS, "dogs: NOT
+FOUND"), the intraventricular antibody 365 d (human, device hazards).
+
+**No window on this line is set by a dose ceiling (category 2).**
+
+**Where the reports stop (category 3), which must get a prior and not a reading at the bound:**
+- **autologous T-cell add-back, 49 d** -- the source reads "cells persisted **up to** 49 d" (PMID 22355761, 8 dogs). That
+  is where the follow-up ended, being read as a limit.
+- dTERT vaccine 365 d -- "no adverse effects in 52 vaccinated dogs; long-term autoimmunity: **NOT FOUND**".
+- APAVAC vaccine 365 d -- "no adverse events recorded in 300 dogs", i.e. no limit was found rather than one being found.
+- intrathecal cytarabine pump 84 d -- "**ASSUMED budget**; canine chronic intrathecal cytarabine toxicity NOT FOUND".
+
+**Nothing to do with the drug (category 4):**
+- **the tandem CD19/CD20 CAR-T, 50 d, and it is a HARD CAP so it bites.** Its own fields read "**in vitro only**
+  (PMID 42480604); toxicity and persistence in vivo **NOT FOUND**", source "Assumed to share the single-antigen CAR's
+  class profile **INCLUDING THE MOUSE-BINDER PERSISTENCE CAP; nothing here is measured**". **This is the shortest hard
+  cap in the B-body closing programme and in both brain programmes, it gates every one of them, and it is an assumed
+  figure carried across from a construct with a different binder.** It is also the `sustainable_days = None` item this
+  line has owed since M.76, now located: it is not missing, it is inherited and unmeasured.
+- cyclophosphamide 105 d -- "PULSE dosing **inside CHOP**", which is a protocol's fixed duration rather than a limit on
+  cyclophosphamide in a dog.
+
+### The finding
+
+**Of the six windows in the B-body closing programme, two are limits on a drug in a dog and four are evidence bounds or
+protocol artefacts -- and that row's verdict is decided by the windows.** The single most load-bearing divisor on this
+line is a **50-day hard cap that nothing measured**, inherited from a mouse-binder construct, gating three of the four
+rows.
+
+**No verdict is withdrawn here**, because reading an evidence bound at the bound is the **conservative** direction for a
+window: a course cut short makes clearing harder, not easier, so every row's requirement is over-stated rather than
+flattered by these four. The B-body row is therefore **not** at risk from them being wrong in the direction the evidence
+does not exclude -- it is at risk only if the true windows are **shorter**, and the only window whose evidence points
+shorter is none of them. **What is wrong is the grade, not the number**: four of six are carried as though measured and
+are now recorded as what they are.
+
+**Owed and named: replace the 50-day hard cap with a prior whose mass lies above it** (its evidence excludes nothing
+above 50 days; it simply stops), **and re-run all three rows it gates.** That is the one change this census demands, and
+it would move requirements in the favourable direction, so it is recorded here rather than applied quietly.
