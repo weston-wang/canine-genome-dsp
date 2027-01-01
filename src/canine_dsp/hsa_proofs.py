@@ -29,6 +29,7 @@ BRAIN_ALPHA_BETA = 2.0           # Gy, late-responding brain; class value
 OCCULT_LOGS = math.log10(R.OCCULT_CEILING_CELLS)     # a BOUND (scan limit), not a measured burden
 GROWTH_ADMISSIBLE = (0.018, 0.143)   # per day; the range this line's record says the data allow
 STRATUM_GROWTH = {"slow": 0.0287, "band": 0.0505, "fast": 0.102}
+LN2_DAYS = math.log(2.0)                              # growth rate -> doubling time in days
 
 
 # ---------------------------------------------------------------------------------------------
@@ -615,13 +616,25 @@ def p11_R_is_a_product(n_mc: int = 200_000, seed: int = 73) -> dict:
     }
 
 
+SUPERSEDED_BY_P49 = ("p12_selectivity_by_delivery premise 1: the occult deposit was DEFINED as "
+                     "sitting behind an intact barrier. P49 contradicts the definition in this "
+                     "tumour. The theorem stands for a non-enhancing deposit and does not apply "
+                     "to this row.")
+
+
 def p12_selectivity_by_delivery() -> dict:
-    """Can the delivery term be engineered? Not at THIS lesion, and the reason is its definition."""
+    """WITHDRAWN AT PREMISE 1 BY P49. Theorem sound, antecedent false in this tumour."""
     return {
+        "STATUS": SUPERSEDED_BY_P49,
         "premises": {
-            "1": "this row is the OCCULT deposit: under a millimetre, behind an intact barrier "
-                 "(the line's own definition, and why the activator's reach prior sits near zero). "
-                 "Operationally that is a lesion that does not enhance on contrast.",
+            "1": "WITHDRAWN FOR THIS TUMOUR BY P49, AND THE WHOLE PROPOSITION WITH IT. As "
+                 "written: 'this row is the OCCULT deposit: under a millimetre, behind an intact "
+                 "barrier (the line's own definition, and why the activator's reach prior sits "
+                 "near zero). Operationally that is a lesion that does not enhance on contrast.' "
+                 "The operational proxy was then searched in this disease's own literature for the "
+                 "first time and 25 of 25 imaged deposits ENHANCE, 18 of 25 intensely, down to "
+                 "2 mm. The theorem below is still true of a non-enhancing deposit; it has no "
+                 "subject here. Kept in place, not deleted, so the withdrawal is visible.",
             "2": "a drug reaching cells inside such a deposit crosses the same barrier as the drug "
                  "reaching the normal brain in the radiation field, because there is no other way "
                  "in and the field contains both.",
@@ -4575,4 +4588,534 @@ def p48_the_plateau_shape(n: int = 6000) -> dict:
                                "observable marker making responder status a stratum. The titre assay "
                                "is disqualified for the second by the authors' own negative "
                                "correlation, so the marker would have to be something else.",
+    }
+
+
+# ---------------------------------------------------------------------------
+# P49-P50. THE BARRIER STATE AT THE OCCULT BRAIN DEPOSIT, AND WHAT IT REVERSES.
+#
+# P12's theorem is true as stated and its PREMISE 1 is false for this tumour. The premise asserted
+# the occult deposit sits "behind an intact barrier (the line's own definition)", with
+# non-enhancement as the operational proxy. Under rule 14 the proxy was then searched in this
+# disease's own literature for the first time, and every imaged deposit enhances.
+# ---------------------------------------------------------------------------
+
+ENHANCEMENT_AT_THE_DEPOSIT = {
+    "source": "Okonji 2025, PMID 40454864, DOI 10.1002/vms3.70441. 58 dogs with brain metastases "
+              "from solid cancers at three Italian referral centres over 13 years; 31 (53.4%) of "
+              "them THIS TUMOUR, 11 of those splenic in origin. READ IN FULL.",
+    "computed_tomography_n20": {"mild": 0, "moderate": 5, "intense": 15},
+    "magnetic_resonance_n5": {"mild": 0, "moderate": 2, "intense": 3},
+    "so": "25 of 25 imaged deposits of this tumour enhanced, 18 of 25 INTENSELY, NOT ONE MILDLY "
+          "and not one absent. The line's operational proxy for an intact barrier did not occur.",
+    "smallest_observed": {"diameter_mm": 2.0, "range_mm": (2.0, 40.0), "median_mm": 13.0},
+    "the_rows_own_deposit": "10^6 cells = 1.0 mm^3 = 1.24 mm across at 10^9 cells/cm^3, so the "
+                            "row's own ceiling sits 0.9 logs below the smallest lesion anyone has "
+                            "imaged in this tumour, not orders of magnitude below it.",
+    "perilesional_oedema": {"ct_n20": 4, "mri_n5": 4},
+    "why_this_is_leak_and_not_blood_pool": "the alternative reading, that a VASCULAR tumour "
+                                           "enhances because it holds blood rather than because it "
+                                           "leaks, is named and does not survive the paper's own "
+                                           "methods. (a) The protocol adds a FIVE-MINUTE DELAYED "
+                                           "brain scan when a lesion is suspected; a blood pool "
+                                           "does not brighten with delay and an extravascular "
+                                           "space does. (b) RING enhancement in 9 of 20 is a rim-"
+                                           "leak pattern. (c) Perilesional oedema, in 4 of 5 on "
+                                           "MRI, IS extravasated fluid and has no blood-pool "
+                                           "reading at all. Against that, ring enhancement belongs "
+                                           "to lesions large enough to have a dead centre and says "
+                                           "nothing about a 1 mm deposit; the delayed scan and the "
+                                           "oedema do.",
+    "the_mechanism_named_by_the_same_paper": "arrival is BY barrier disruption -- metastatic cells "
+                                             "'extravasate by adhering to the endothelium and "
+                                             "disrupting the blood-brain barrier through enzymatic "
+                                             "degradation' -- and this tumour then grows by "
+                                             "VASCULAR CO-OPTION, 'adhering to and migrating along "
+                                             "the endothelial lining of host vessels' instead of "
+                                             "building new ones (Garcia-Gomez and Valiente 2020; "
+                                             "Harris 2024, cited there). The paper reaches for "
+                                             "co-option to explain THIS tumour's own statistics: "
+                                             "it is 7.6x more likely than other histotypes to "
+                                             "present with synchronous deposits (95% CI 2.2-25.8, "
+                                             "p = 0.001) and 4.2x more likely to have several.",
+    "why_that_argument_is_size_independent": "the malignant cell here IS an endothelial cell, so a "
+                                             "deposit lining a co-opted vessel has replaced host "
+                                             "barrier endothelium with tumour endothelium. The "
+                                             "blood-brain barrier is a property of that cell -- its "
+                                             "tight junctions and its efflux pumps -- so replacing "
+                                             "it removes the barrier at the replaced segment "
+                                             "whatever the segment's length. This holds at one cell "
+                                             "and is the reason the imaging floor does not have to "
+                                             "be extrapolated down. It is an ARGUMENT, not a "
+                                             "measurement, and it is what carries the last 0.9 logs.",
+    "what_the_series_cannot_establish": "deposits were FOUND BY ENHANCING, so the series is "
+                                        "selected on the property at issue and cannot show that a "
+                                        "sub-detection deposit enhances. What it destroys is the "
+                                        "OPPOSITE inference, which is the one the line was running "
+                                        "on: 'occult, therefore non-enhancing, therefore intact'. "
+                                        "21% of dogs here had deposits with NO neurologic sign at "
+                                        "all, all forebrain, found on staging -- so occult deposits "
+                                        "of this tumour were in fact imaged, and they enhanced.",
+    "asymptomatic_share": 0.21,
+}
+
+# Share of the permeability gap between normal brain and plasma that the breach closes. psi = 0 is
+# P12's state (intact); psi = 1 is full equilibration with plasma. The prior's mass sits high
+# because every observed deposit enhanced and 18 of 25 intensely, and because the two structural
+# arguments (replaced endothelium, enzymatic arrival) both push the same way; it is NOT put at 1,
+# because the imaged lesions are 0.9 logs larger than the row's own deposit.
+
+EFFLUX_HOLDS_NORMAL_BRAIN_DOWN = {
+    "source": "Song 2022, PMID 35341895, DOI 10.1016/j.ejps.2022.106177. Olaparib in single and "
+              "double efflux-transporter knockout mice.",
+    "figure": "the BRAIN-TO-PLASMA UNBOUND CONCENTRATION RATIO -- Kp,uu itself, not a total ratio "
+              "-- rose 5.6-fold in Abcb1a/1b knockouts and 8.1-fold in Abcb1a/1b;Abcg2 double "
+              "knockouts against wild type, with systemic exposure unchanged between strains. "
+              "Abcg2 alone changed nothing, so the pump that matters is Abcb1.",
+    "READ": "ABSTRACT ONLY. No PMC record exists for it, so under this project's rule it may not "
+            "carry a closure and is not the basis of one here. It enters as CORROBORATION that the "
+            "swept Kp,uu range 0.02-0.30 is the right order, and as a measured CEILING on what "
+            "removing efflux at a lesion can buy.",
+    "direction_of_the_transfer": "a knockout removes the pump from every vessel in the animal; a "
+                                 "focal breach removes it only at the breached segment. So 8.1 is "
+                                 "a CEILING on R_deliv by this route, never a floor, per rule 15. "
+                                 "What is transferred is an EXPOSURE ratio, not a kill.",
+    "why_it_bears_on_this_row": "the deposit's lining is malignant endothelium, and the efflux "
+                                "phenotype that holds Kp,uu to an eighth is a property of "
+                                "blood-brain-barrier endothelium induced by the neurovascular "
+                                "unit. A tumour endothelial cell is not that cell. So the breach "
+                                "plausibly acts partly by removing the pump rather than only by "
+                                "opening the junction, and both act the same way on R_deliv.",
+}
+
+PSI_PRIOR = (0.05, 1.0)
+PSI_AT_THE_UNFAVOURABLE_END = PSI_PRIOR[0]
+
+
+def p49_is_the_barrier_intact_at_the_occult_deposit() -> dict:
+    """P12's theorem is sound; its premise is false for this tumour. Reversal, applied not noted."""
+    return {
+        "what_was_being_examined": "P12 premise 1, which asserted the occult deposit is 'behind an "
+                                   "intact barrier (the line's own definition)' with "
+                                   "non-enhancement as the operational proxy. The premise was "
+                                   "never sourced: it was a definition this line wrote, and the "
+                                   "activator's brain-reach prior (Beta(1,3), read at 0) and every "
+                                   "delivery refusal on this row descend from it.",
+        "premises": {
+            "1": "gadolinium and iodinated contrast are small hydrophilic chelates that do not "
+                 "cross an intact blood-brain barrier, which is why normal brain does not enhance. "
+                 "So enhancement IS the operational assay for barrier permeability in the "
+                 "compartment at issue, in the patient, at the lesion -- rule 14's proxy.",
+            "2": "in the only series reporting imaging characteristics for this tumour's brain "
+                 "deposits in dogs, 25 of 25 enhanced and 18 of 25 intensely "
+                 "(ENHANCEMENT_AT_THE_DEPOSIT).",
+            "3": "this tumour is a malignancy OF endothelium and grows in the brain by co-opting "
+                 "host vessels, migrating along their lining, so the barrier cell is the cell being "
+                 "replaced (same source, its own discussion).",
+        },
+        "theorem": "P12's conclusion R_deliv <= 1 holds AT A NON-ENHANCING DEPOSIT and is not "
+                   "withdrawn. What is withdrawn is its application to THIS row: the antecedent is "
+                   "contradicted in this tumour, so the theorem is vacuous here.",
+        "the_corollary_reverses_sign": "P12's corollary was that an agent selective BECAUSE it "
+                                       "only enters where the barrier is broken -- a liposome, a "
+                                       "nanoparticle, an antibody-drug conjugate, a radioligand -- "
+                                       "has R_deliv near ZERO at this deposit, and that is why the "
+                                       "delivery axis returned nothing on this row while returning "
+                                       "options everywhere else. At an enhancing deposit those same "
+                                       "agents have R_deliv ABOVE one, and the better an agent is "
+                                       "excluded from normal brain the LARGER its differential. "
+                                       "The property P12 called fatal is the property that works.",
+        "this_is_a_favourable_correction_and_is_applied": "the project rule is symmetric: holding a "
+            "favourable correction because it flatters is the same defect as holding an "
+            "unfavourable one. It is applied here as a correction to a BOUND that was read at its "
+            "flattering-to-pessimism end, not reported as progress in the medicine. No agent got "
+            "stronger; one premise stopped being assumed.",
+        "how_the_premise_survived_this_long": "the quantity was searched as a CONCEPT ('is the "
+                                              "barrier intact at an occult deposit') and never as "
+                                              "its PROXY ('do these deposits enhance'). That is "
+                                              "rule 14's defect exactly, and it is the second time "
+                                              "it has changed an answer on a brain row in this "
+                                              "project.",
+        "failure_region": "psi = 0 exactly, i.e. the breach closes none of the permeability gap at "
+                          "a 1.24 mm deposit although it closes a visible share at 2 mm. That is "
+                          "the state the line carried as a definition; nothing in this disease's "
+                          "literature supports it and two structural arguments oppose it.",
+        "evidence": ENHANCEMENT_AT_THE_DEPOSIT,
+        "grade": "TRANSFERRED/MEASURED. The enhancement is MEASURED, in this species, this tumour, "
+                 "this compartment. The extension from 2 mm down to 1.24 mm is an ARGUMENT from "
+                 "the tumour's own cell of origin, graded DERIVED, and it is the only part doing "
+                 "transfer work.",
+    }
+
+
+def p50_the_brain_row_rescored_at_an_enhancing_deposit(n_mc: int = 200_000, seed: int = 81) -> dict:
+    """The inequality the row reduces to once R_deliv may exceed 1, and the four forward candidates."""
+    r = np.random.default_rng(seed)
+    need = {s: {n: differential_needed(g, n) for n in (1, 2, 3, 5)}
+            for s, g in STRATUM_GROWTH.items()}
+    mech = p17_parp_ratio_bound()["computed"]
+
+    # R_deliv = [Kpuu + psi (1 - Kpuu)] / Kpuu = 1 + psi (1/Kpuu - 1).
+    def psi_needed(target: float, kpuu: float) -> float:
+        return (target - 1.0) * kpuu / (1.0 - kpuu)
+
+    rows = {}
+    for s in STRATUM_GROWTH:
+        rows[s] = {}
+        for n in (1, 5):
+            for label, rm in (("R_mech at its median 1.051", mech["median"]),
+                              ("R_mech at its sweep maximum 1.271", mech["max_in_the_sweep"])):
+                tgt = need[s][n] / rm
+                rows[s][f"{n} fractions, {label}"] = {
+                    "R_deliv needed": round(tgt, 3),
+                    "psi needed at Kp,uu = 0.02": round(psi_needed(tgt, 0.02), 4),
+                    "psi needed at Kp,uu = 0.10": round(psi_needed(tgt, 0.10), 4),
+                    "psi needed at Kp,uu = 0.30": round(psi_needed(tgt, 0.30), 4),
+                }
+    kpuu = r.uniform(0.02, 0.30, n_mc)
+    psi = r.uniform(*PSI_PRIOR, n_mc)
+    rdeliv = 1.0 + psi * (1.0 / kpuu - 1.0)
+    f = r.uniform(0.3, 1.0, n_mc)
+    rmech = 1 + f * (r.uniform(1.0, 1.4, n_mc) - 1) * 0.4 + 0.0   # P17's cycling-share bound
+    rmech = np.minimum(rmech, mech["max_in_the_sweep"])
+    R = rmech * rdeliv
+    worst = max(need[s][5] for s in STRATUM_GROWTH)
+    return {
+        "premises": {
+            "1": "P49: the deposit enhances, so psi > 0.",
+            "2": "P11: R = R_mech x R_deliv, and the line's computed R held the MECHANISM term only.",
+            "3": "for a barrier-limited agent the unbound concentration in the deposit cannot "
+                 "exceed the unbound concentration in plasma (a higher value would be the physical "
+                 "impossibility this project names by that word). So with Kp,uu the unbound "
+                 "brain-to-plasma ratio in NORMAL brain, R_deliv = 1 + psi (1/Kp,uu - 1), psi in "
+                 "[0, 1] being the share of the permeability gap the breach closes.",
+        },
+        "the_inequality": "every occult deposit closes  <=>  R_mech x [1 + psi (1/Kp,uu - 1)] >= "
+                          "R*(stratum, fractions), i.e.  psi >= (R*/R_mech - 1) Kp,uu / (1 - Kp,uu).",
+        "the_shape_of_it_and_this_is_the_result": "psi_needed is PROPORTIONAL TO Kp,uu, so the "
+                                                  "requirement on the breach falls as the agent's "
+                                                  "exclusion from normal brain deepens. An agent "
+                                                  "that barely enters normal brain needs barely any "
+                                                  "breach to beat it. This is the inversion of P12's "
+                                                  "corollary in one line of algebra, and it is why "
+                                                  "the delivery axis was empty: the line was "
+                                                  "reading the sign of its own best property.",
+        "psi_needed": rows,
+        "the_worst_cell_in_the_table": {
+            "which": "fast stratum, five fractions, R_mech at its median",
+            "R_deliv needed": round(worst / mech["median"], 3),
+            "psi needed at Kp,uu = 0.10": round(psi_needed(worst / mech["median"], 0.10), 4),
+            "against": "the unfavourable end of the psi prior, %.2f." % PSI_AT_THE_UNFAVOURABLE_END,
+        },
+        "verdict_at_the_unfavourable_end_of_every_prior_at_once": {
+            s: {f"{n} fractions": ("CLOSES" if
+                                   mech["median"] * (1 + PSI_AT_THE_UNFAVOURABLE_END
+                                                     * (1 / 0.30 - 1)) >= need[s][n]
+                                   else "open")
+                for n in (1, 5)} for s in STRATUM_GROWTH},
+        "robustness_reported_last_and_never_as_the_verdict": {
+            "share_of_the_joint_prior_with_R_above_R*_five_fractions_fast": round(
+                float((R >= need["fast"][5]).mean()), 3),
+            "share_above_the_1.27_impossibility_floor": round(float((R >= 1.2654).mean()), 3),
+            "median_R": round(float(np.median(R)), 3),
+        },
+        "the_exact_threshold_in_the_agent_rather_than_in_the_prior": {
+            "statement": "psi_needed = (R*/R_mech - 1) Kp,uu / (1 - Kp,uu) is PROPORTIONAL to "
+                         "Kp,uu and rises in it, so for each cell of the table there is an exact "
+                         "Kp,uu below which the cell closes at the UNFAVOURABLE end of the psi "
+                         "prior. Solving psi_needed <= psi_min for Kp,uu gives "
+                         "Kp,uu <= psi_min / (R*/R_mech - 1 + psi_min).",
+            "worst_cell__fast_stratum_five_fractions_R_mech_at_its_median": {
+                "Kp,uu below which it closes at psi = %.2f" % PSI_AT_THE_UNFAVOURABLE_END:
+                    round(PSI_AT_THE_UNFAVOURABLE_END
+                          / (worst / mech["median"] - 1 + PSI_AT_THE_UNFAVOURABLE_END), 4),
+            },
+            "every_cell": {
+                s_: {f"{n} fractions": round(
+                    PSI_AT_THE_UNFAVOURABLE_END
+                    / (need[s_][n] / mech["max_in_the_sweep"] - 1 + PSI_AT_THE_UNFAVOURABLE_END), 4)
+                    for n in (1, 5)} for s_ in STRATUM_GROWTH},
+            "so_the_verdict_is_a_statement_about_WHICH_AGENT": "this is the useful form. The row "
+                "does not turn on an unknowable property of a deposit; it turns on picking an agent "
+                "whose unbound brain-to-plasma ratio in NORMAL brain is below about a tenth. That "
+                "is a published, measurable property of a molecule, and the class in question -- "
+                "PARP inhibitors built on this scaffold -- is strongly efflux-limited, which is "
+                "precisely why they are poor drugs for brain tumours. THE PROPERTY THAT DISQUALIFIES "
+                "THEM EVERYWHERE ELSE IS THE PROPERTY THAT QUALIFIES THEM HERE.",
+            "corroboration_not_basis": EFFLUX_HOLDS_NORMAL_BRAIN_DOWN,
+        },
+        "the_verdict_in_order": {
+            "proof": "the row reduces to psi >= (R*/R_mech - 1) Kp,uu / (1 - Kp,uu), an exact "
+                     "threshold with no sampling in it, and equivalently to Kp,uu <= psi_min / "
+                     "(R*/R_mech - 1 + psi_min). P12's claim that NO delivery term can help is "
+                     "withdrawn: it followed from a premise this tumour contradicts.",
+            "failure_region": "exactly the agents with Kp,uu above the per-cell threshold in the "
+                              "table, together with psi = 0. At the simultaneous worst corner of "
+                              "both priors -- psi at %.2f AND Kp,uu at 0.30 -- NO stratum closes, "
+                              "and that is stated rather than swept away." % PSI_AT_THE_UNFAVOURABLE_END,
+            "robustness_third": "below, and it is not the verdict.",
+        },
+        "what_is_NOT_withdrawn": {
+            "P1": "the radiation ceiling 3.747 logs is unaffected: it is a property of the "
+                  "fractionation and the brain's tolerance, not of the deposit's vessels.",
+            "P16": "enhancement saturates, so timing the beam can never buy more than the "
+                   "mechanism's own factor. That theorem is about S, the mechanism term, and "
+                   "stands. What changes is that the mechanism term is now MULTIPLIED by a "
+                   "delivery term that may exceed one, which P16 never addressed.",
+            "P17": "the PARP inhibitor's mechanism ratio is bounded at 1.271 by the deposit's "
+                   "cycling share. Unchanged, and it is the R_mech used above.",
+            "P15": "the retention ceiling argument stands for RETENTION. It is now not the only "
+                   "engineerable term, which is what P12 had made it.",
+        },
+    }
+
+
+def p51_which_brain_refusals_were_derived_against_an_intact_barrier() -> dict:
+    """Score the four forward candidates, rather than listing them, against the corrected state."""
+    rl = R.alpha_radioligand()
+    return {
+        "the_question": "a refusal is valid only for the model that produced it, so every brain "
+                        "refusal is re-read for whether the barrier state was load-bearing in it.",
+        "1_the_radiosensitiser_with_the_whole_brain_course": {
+            "refusal_as_it_stood": "CLOSED BY PROOF over the class ranges (P16, P17): the largest "
+                                   "achievable differential is 1.04 median, 1.12 at p95, none "
+                                   "above the 1.27 floor, against R* 1.37-1.53.",
+            "was_the_barrier_state_load_bearing": "YES, DECISIVELY. The differential computed was "
+                                                  "R_mech alone, with R_deliv pinned at or below 1 "
+                                                  "by P12 (P11 says so in terms: the line computed "
+                                                  "a LOWER BOUND on R). The whole proof is a "
+                                                  "statement about the mechanism term.",
+            "verdict_now": "THE PROOF DOES NOT SURVIVE. Under P50 the requirement on the breach is "
+                           "0.5% to 5% of the permeability gap at plausible Kp,uu, against a "
+                           "deposit that enhances intensely. This is the direction the line had "
+                           "written off, and it is the one that reopens.",
+            "honest_limit": "it reopens as REACHABLE, not as closed: the harm gate still charges a "
+                            "class-level gut and mouth load at the sensitiser's maximum tolerated "
+                            "dose, which the earlier pass found inside the gate in 0.73 of the "
+                            "prior, and the joint sweep had the sensitised course at 0.72 against "
+                            "0.97-0.99 for plain radiation. A reopened direction is not an upgrade.",
+        },
+        "2_the_barrier_crossing_radioligand": {
+            "refusal_as_it_stood": "not refused -- carried forward at %.2f logs median over four "
+                                   "cycles against 6 needed, closing the middle band in %.3f of "
+                                   "its prior and the slow stratum in %.3f."
+                                   % (rl["median_logs_over_four_cycles"],
+                                      rl["share_of_prior_closing_the_band"],
+                                      rl["share_of_prior_closing_the_slow_stratum"]),
+            "was_the_barrier_state_load_bearing": "NO, AND THIS IS THE ONE THAT LOOKED LIKE IT "
+                                                  "WOULD BE. Its binding axis is DOSE -- how many "
+                                                  "logs four cycles of a radionuclide deliver -- "
+                                                  "and dose is set by the administered activity and "
+                                                  "the harm budget, not by how much of the brain's "
+                                                  "barrier it had to cross. A breach raises what "
+                                                  "arrives and therefore helps, but it cannot be "
+                                                  "the reason the row is short, because the row is "
+                                                  "short by 3 logs and no delivery term multiplies "
+                                                  "a dose by a thousand.",
+            "verdict_now": "UNCHANGED ON ITS BINDING AXIS. Still forward, still short on depth. "
+                           "Its NAME was the trap: 'barrier-crossing' described the construct's "
+                           "design goal, not the quantity that limits it.",
+        },
+        "3_the_depleting_enzyme": {
+            "refusal_as_it_stood": "blocked because the dependency is not established in this "
+                                   "tumour, and separately because an agent that SUBTRACTS a "
+                                   "diffusible substrate cannot lower an interstitial floor: "
+                                   "C_i = C_fluid + R/PS, and R/PS does not move with the "
+                                   "delivered concentration.",
+            "was_the_barrier_state_load_bearing": "NO for the dependency, which is a property of "
+                                                  "the tumour cell. But the floor argument DOES "
+                                                  "move, in the favourable direction and for a "
+                                                  "reason worth recording: a breach raises PS, "
+                                                  "which LOWERS R/PS and therefore lowers the "
+                                                  "interstitial floor the enzyme cannot reach "
+                                                  "below. The same correction that reopens the "
+                                                  "sensitiser weakens this refusal too.",
+            "verdict_now": "STILL BLOCKED, AND ON THE OTHER HALF. The dependency is what it waits "
+                           "on, not the vessel, so the correction does not free it. Recorded "
+                           "because the floor argument is shared with the histiocyte line, where "
+                           "it excludes an entire mechanism class at interstitium -- THAT "
+                           "exclusion is derived at an INTACT barrier and should be re-read there.",
+        },
+        "4_the_cell_product_into_the_fluid_and_the_recognition_kill": {
+            "refusal_as_it_stood": "occultness defeats it: a deposit that has recruited nothing "
+                                   "gets patrol-only trafficking, 0.039 effectors at the deposit "
+                                   "at the median, clearing 0.065 of the joint prior against 1.000 "
+                                   "if the lesion recruits.",
+            "was_the_barrier_state_load_bearing": "PARTLY, AND IN THE SAME DIRECTION. P12 never "
+                                                  "refused this class -- a lymphocyte crosses by "
+                                                  "transmigration -- but the trafficking term was "
+                                                  "read at patrol-only on the premise that an "
+                                                  "occult deposit is immunologically silent. "
+                                                  "Perilesional OEDEMA, in 4 of 5 on magnetic "
+                                                  "resonance and 4 of 20 on computed tomography, "
+                                                  "is extravasated fluid at the lesion, and "
+                                                  "arrival by enzymatic barrier degradation is an "
+                                                  "inflammatory event by construction. A silent "
+                                                  "deposit is not what this tumour's deposits look "
+                                                  "like.",
+            "verdict_now": "THE PREMISE IS WEAKENED, THE ROW IS NOT CLOSED. The oedema was "
+                           "observed in lesions 13 mm at the median and symptomatic in 74%, so it "
+                           "bounds the state of a CLINICAL deposit and transfers to a 1.24 mm one "
+                           "only as an argument. Recorded as: the trafficking term should be a "
+                           "prior BETWEEN patrol-only and recruiting, not a reading at "
+                           "patrol-only, which is the same defect as reading psi at 0.",
+        },
+        "the_count": "of four, ONE reverses outright (the sensitiser direction, which had been "
+                     "closed by proof), ONE has its premise weakened without closing (the cell "
+                     "product), ONE is unchanged on its binding axis although it looked most "
+                     "barrier-bound (the radioligand), ONE is unchanged because the vessel was "
+                     "never its problem (the depleting enzyme), and that last one's SHARED floor "
+                     "argument is owed back to the histiocyte line.",
+        "what_this_does_not_do": "it does not close the brain row. It removes a proof that said "
+                                 "the row could never close by delivery, and it returns the row to "
+                                 "REACHABLE-BUT-NOT-YET-AFFORDABLE, where the binding constraint "
+                                 "is the sensitised course's gut and mouth charge and not the "
+                                 "vessel. The in-hand count does not move: every agent named here "
+                                 "is forward.",
+    }
+
+
+# =============================================================================================
+# P52. THE SLOW AND MIDDLE BODY ROWS AS ONE WINDOW, NOT AS A SHARE (2027-01-01)
+#
+# The two halves of this row were each settled separately -- P6 gives the course length the body
+# needs, P41 gives the longest course the dog survives -- and nothing had put them in the same
+# inequality. Together they are a WINDOW in one parameter, and a window is either empty or it is not.
+# =============================================================================================
+COURSE_REPORTS_STOP_AT_WEEKS = {
+    "in dogs": 8.0,     # MacEwen 1989, PMID 2733037: the kill calibration
+    "in people": 36.0,  # Anderson 2014, PMID 23997016: the harm denominator
+    "what_ended_each": "a PROTOCOL's fixed duration in both, not documented harm and not a dose "
+                       "ceiling. So by this project's own classification they bound the EVIDENCE "
+                       "and the window gets a prior with its mass above them, never a reading at "
+                       "the bound. The thing that bounds the DRUG IN THE DOG is the whole-course "
+                       "harm gate, and that is P41's 111 weeks, derived rather than reported.",
+}
+
+
+def p52_the_body_window(n_mc: int = 200_000, seed: int = 85) -> dict:
+    """Closed  <=>  A*(g) <= A <= 111 weeks. The row is a non-empty window, or it is nothing."""
+    body = p6_body_sites()
+    wn = body["weeks_needed"]
+    surv = float(SURVIVABLE_COURSE_WEEKS)
+
+    def needed(g: float) -> float:
+        """A*(g) in weeks, read from P6's own closed form via its tabulated solutions."""
+        pc, _, _ = R._setup(8000, 41)
+        one = {k: (float(np.median(v)) if hasattr(v, "size") else v) for k, v in pc.items()}
+        mu, kv, rho, kblock = _body_terms(one, 1.0, 1.0, 1.0)
+        lnN, br = one["log_left"] * LN10, one["brake"]
+        return (H.BLOCK_DAYS + (lnN / g + (rho - kblock) * H.BLOCK_DAYS) / (kv + br - 1)) / 7.0
+
+    grid = (0.0180, 0.0200, 0.0225, 0.0250, 0.0275, 0.0283, 0.0287, 0.0300, 0.0330, 0.0505, 0.0620)
+    window = {}
+    for g in grid:
+        a = needed(g)
+        window[f"g = {g:.4f} /day (doubling {LN2_DAYS / g:.1f} d)"] = {
+            "A* weeks the body needs": round(a, 1),
+            "A weeks the dog survives": surv,
+            "window": ("EMPTY" if a > surv else f"[{a:.0f}, {surv:.0f}] weeks, "
+                                                f"{surv - a:.0f} weeks wide"),
+            "verdict": "OPEN, and not for lack of reach" if a > surv else "CLOSED",
+        }
+    lo, hi = 0.0150, 0.0400                      # bisect the growth at which the window shuts
+    for _ in range(60):
+        mid = 0.5 * (lo + hi)
+        if needed(mid) > surv:
+            lo = mid
+        else:
+            hi = mid
+    g_crit = hi
+    rs = np.random.default_rng(seed)
+    f = rs.uniform(0.17, 1.0, n_mc)
+    cap = np.minimum(150.0 / f, surv)
+    weeks = rs.uniform(36.0, np.maximum(cap, 36.5))
+    a_slow, a_band = needed(STRATUM_GROWTH["slow"]), needed(STRATUM_GROWTH["band"])
+    return {
+        "premises": {
+            "1": "P6: the body closes at growth g iff the course runs A >= A*(g) weeks, a closed "
+                 "form in the block length, the brake and the residual, with no sampling in it.",
+            "2": "P41: the whole-course toxicity gate passes at 111 weeks and fails from 112, the "
+                 "binding organ switching from immune to INFLAMMATION at about 104 weeks. The "
+                 "inflammation charge is the activator's own mechanism at the tumour, so it cannot "
+                 "be engineered away at this target.",
+            "3": "COURSE_REPORTS_STOP_AT_WEEKS: 8 weeks in dogs and 36 in people, both ended by a "
+                 "protocol's fixed duration.",
+        },
+        "the_inequality": "closed  <=>  A*(g) <= A <= 111. One parameter, two bounds, and the row "
+                          "is CLOSED exactly when the window is non-empty -- there is nothing "
+                          "probabilistic left in it once g is named.",
+        "why_this_is_a_conjunction_and_not_odds": "the lower bound is depth and the upper bound is "
+                                                  "survival, and they are inequalities in the same "
+                                                  "number. A share of dogs here would be the width "
+                                                  "of the growth distribution wearing a percentage, "
+                                                  "which is the thing this project forbids: growth "
+                                                  "is the STRATUM, so it is named and not averaged.",
+        "the_window_by_growth": window,
+        "the_exact_failure_region": {
+            "statement": "the window is empty, and the body row OPEN, exactly for "
+                         "g < %.4f /day (doubling longer than %.1f days). Above it the row is "
+                         "CLOSED for every dog in the stratum."
+                         % (g_crit, LN2_DAYS / g_crit),
+            "critical_growth_per_day": round(g_crit, 5),
+            "critical_doubling_days": round(LN2_DAYS / g_crit, 1),
+            "where_the_strata_sit": {
+                "slow median 0.0287": {
+                    "A* weeks": round(a_slow, 1), "window_weeks_wide": round(surv - a_slow, 1),
+                    "margin_in_growth_per_day": round(STRATUM_GROWTH["slow"] - g_crit, 5),
+                    "margin_as_a_share_of_the_rate": round(
+                        (STRATUM_GROWTH["slow"] - g_crit) / STRATUM_GROWTH["slow"], 4),
+                    "reported_as": "CLOSED, with 20 weeks of window and 16 per cent of the rate "
+                                   "between it and the critical growth.",
+                    "DO_NOT_CONFUSE_THIS_WITH_P41s_1.4_PER_CENT": "P41's corner reports the slow "
+                        "median clearing its threshold by 0.00042 /day = 1.4 per cent. That is a "
+                        "DIFFERENT criterion -- closed at EVERY value of the residual burden -- "
+                        "and this one is the median residual. Both figures are right for their own "
+                        "question and quoting either for the other is the defect of verifying a "
+                        "figure on one row and applying it to another. The honest summary is: "
+                        "comfortable at the median residual, thin across the residual range, and "
+                        "it is the residual and not the growth rate that makes it thin.",
+                },
+                "band median 0.0505": {
+                    "A* weeks": round(a_band, 1), "window_weeks_wide": round(surv - a_band, 1),
+                    "reported_as": "CLOSED WITH ROOM: a %.0f-week window, so the middle band is not "
+                                   "the fragile row and has not been for some time."
+                                   % (surv - a_band),
+                },
+                "slowest admissible 0.0180": {
+                    "A* weeks": round(needed(0.0180), 1),
+                    "reported_as": "OPEN, window empty by %.0f weeks. Not reachability and not "
+                                   "potency: the course that would clear it is one the dog does "
+                                   "not survive." % (needed(0.0180) - surv),
+                },
+            },
+        },
+        "what_the_window_does_NOT_decide": "the brain row. P14 proves the brain is not a "
+                                          "course-length question at all: it needs brain reach "
+                                          "above 1/m first, and no A supplies that. Extending the "
+                                          "course moves the body row and leaves the brain row "
+                                          "where it was, which is why the two are reported apart.",
+        "the_course_length_prior_rather_than_a_reading_at_the_bound": {
+            "prior": "A ~ U(36, min(150/f, 111)) weeks, f being the share of the whole-course harm "
+                     "that is the activator's own. The floor is where the reports stop and the "
+                     "ceiling is the gate, so every draw is a course somebody could actually give.",
+            "mass_above_where_the_reports_stop": 1.0,
+            "share_of_the_prior_reaching_A*_slow": round(float((weeks >= a_slow).mean()), 3),
+            "share_of_the_prior_reaching_A*_band": round(float((weeks >= a_band).mean()), 3),
+            "read_this_as": "ROBUSTNESS of the verdict in the one input the verdict is most "
+                            "exposed to, and NEVER as a share of dogs. The verdict is the window.",
+            "honest_statement_of_what_is_being_assumed": "the slow row closes on a course three "
+                                                         "times the longest anyone has given this "
+                                                         "agent in any species. The project rule "
+                                                         "makes that the right treatment of a "
+                                                         "protocol duration, and the rule does not "
+                                                         "make the course SHORT: what is being "
+                                                         "relied on is that a 91-week course "
+                                                         "behaves like the 8- and 36-week courses "
+                                                         "extended, which is an assumption about "
+                                                         "the drug holding its effect and not "
+                                                         "about the evidence. It is named here "
+                                                         "because it is the load-bearing one.",
+            "sources": COURSE_REPORTS_STOP_AT_WEEKS,
+        },
     }

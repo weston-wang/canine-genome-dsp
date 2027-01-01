@@ -331,6 +331,36 @@ def verdict(n: int = 4000, seed: int = 41, robustness: bool = False) -> dict:
     _fwd["neither_track_moves_the_other"] = \
         STORED["forward_track_for_the_brain_row"]["neither_track_moves_the_other"]
     out["forward_track_for_the_brain_row"] = _fwd
+    # 2027-01-01, SECOND PASS OF THE NIGHT. P49 withdraws P12's premise 1 for this tumour: the
+    # occult deposit was DEFINED as sitting behind an intact barrier and this disease's own imaging
+    # says every deposit enhances. A FAVOURABLE correction, so it is applied here rather than
+    # recorded as a caveat, and labelled as a correction to a BOUND read at its pessimistic end.
+    _p49 = P.p49_is_the_barrier_intact_at_the_occult_deposit()
+    _p50 = P.p50_the_brain_row_rescored_at_an_enhancing_deposit()
+    _p51 = P.p51_which_brain_refusals_were_derived_against_an_intact_barrier()
+    _fwd = dict(out["forward_track_for_the_brain_row"])
+    _fwd["the_barrier_state_at_the_deposit"] = _p49["evidence"]
+    _fwd["P12_premise_1_is_withdrawn_for_this_tumour"] = P.SUPERSEDED_BY_P49
+    _fwd["R_deliv_needed_and_the_agent_threshold"] = \
+        _p50["the_exact_threshold_in_the_agent_rather_than_in_the_prior"]["every_cell"]
+    _fwd["psi_needed_at_the_worst_cell"] = _p50["the_worst_cell_in_the_table"]
+    _fwd["which_refusals_were_derived_against_an_intact_barrier"] = _p51["the_count"]
+    out["forward_track_for_the_brain_row"] = _fwd
+    _p52 = P.p52_the_body_window()
+    out["body_rows"]["the_body_window"] = _p52
+    _reg = _p52["the_exact_failure_region"]
+    _sits = _reg["where_the_strata_sit"]
+    out["body_rows"]["the_body_window_critical_growth_per_day"] = _reg["critical_growth_per_day"]
+    out["body_rows"]["the_body_window_critical_doubling_days"] = _reg["critical_doubling_days"]
+    out["body_rows"]["the_body_window_A_star_weeks"] = {
+        "slow": _sits["slow median 0.0287"]["A* weeks"],
+        "band": _sits["band median 0.0505"]["A* weeks"],
+        "slowest admissible 0.0180": _sits["slowest admissible 0.0180"]["A* weeks"]}
+    out["body_rows"]["the_body_window_share_of_the_course_prior_reaching_A_star"] = {
+        "slow": _p52["the_course_length_prior_rather_than_a_reading_at_the_bound"][
+            "share_of_the_prior_reaching_A*_slow"],
+        "band": _p52["the_course_length_prior_rather_than_a_reading_at_the_bound"][
+            "share_of_the_prior_reaching_A*_band"]}
     out["body_rows"]["clear_then_hold"] = P.p45_clear_then_hold()
     out["body_rows"]["the_plateau_shape"] = P.p48_the_plateau_shape()
     out["body_rows"]["which_endpoint_the_vaccine_potency_came_from"] = \
@@ -525,6 +555,13 @@ STORED["corner"] = {
     "sensitised_course_is_not_an_upgrade_on_the_joint_prior": True,
 }
 STORED["body_rows"] = {
+    # THE TWO HALVES OF THE BODY ROW IN ONE INEQUALITY (2027-01-01, P52). P6 gives the course the
+    # body needs and P41 the longest the dog survives; nothing had put them in the same statement.
+    # Together they are a WINDOW in one parameter, empty or not, never a share of dogs.
+    "the_body_window_critical_growth_per_day": 0.02418,
+    "the_body_window_critical_doubling_days": 28.7,
+    "the_body_window_A_star_weeks": {"slow": 91.1, "band": 44.9, "slowest admissible 0.0180": 154.6},
+    "the_body_window_share_of_the_course_prior_reaching_A_star": {"slow": 0.266, "band": 0.882},
     "by_window": {
         "half the recorded window (36 weeks)": {
             "closed_for_every_residual_if_g_at_least": 0.0692,
@@ -596,6 +633,35 @@ STORED["bone_row"] = {
                                  "worst_margin_at_each_end": {"0.1826": 0.9307, "0.1464": 0.8946}},
 }
 STORED["forward_track_for_the_brain_row"] = {
+    # 2027-01-01, SECOND PASS. THE BARRIER STATE AT THE DEPOSIT WAS A DEFINITION, NOT A FINDING.
+    # P49 withdraws P12's premise 1 for this tumour on this disease's own imaging; P50 re-derives
+    # the row as an exact threshold in the AGENT rather than a share of a prior; P51 scores the four
+    # forward candidates against the corrected state. Figures below are guarded against the
+    # computation, prose is not, so a reworded sentence passes and a changed number does not.
+    "P12_premise_1_is_withdrawn_for_this_tumour": (
+        "p12_selectivity_by_delivery premise 1: the occult deposit was DEFINED as "
+        "sitting behind an intact barrier. P49 contradicts the definition in this "
+        "tumour. The theorem stands for a non-enhancing deposit and does not apply "
+        "to this row."),
+    # The largest Kp,uu in normal brain at which the cell closes at the unfavourable end of the psi
+    # prior. The requirement falls as the agent's exclusion from normal brain deepens, which is the
+    # exact inversion of the corollary P12 used to empty this row's delivery axis.
+    "R_deliv_needed_and_the_agent_threshold": {
+        "slow": {"1 fractions": 0.4012, "5 fractions": 0.2383},
+        "band": {"1 fractions": 0.3673, "5 fractions": 0.2249},
+        "fast": {"1 fractions": 0.3071, "5 fractions": 0.199}},
+    "psi_needed_at_the_worst_cell": {
+        "which": "fast stratum, five fractions, R_mech at its median",
+        "R_deliv needed": 1.453,
+        "psi needed at Kp,uu = 0.10": 0.0503,
+        "against": "the unfavourable end of the psi prior, 0.05."},
+    "which_refusals_were_derived_against_an_intact_barrier": (
+        "of four, ONE reverses outright (the sensitiser direction, which had been "
+        "closed by proof), ONE has its premise weakened without closing (the cell "
+        "product), ONE is unchanged on its binding axis although it looked most "
+        "barrier-bound (the radioligand), ONE is unchanged because the vessel was "
+        "never its problem (the depleting enzyme), and that last one's SHARED floor "
+        "argument is owed back to the histiocyte line."),
     # ALL FOUR CLASSES, STORED (2027-01-01). Before this the store held the cell-therapy class
     # alone while BRAIN_VERDICT["forward_track"] named four and no production code read it, so a
     # reader of the store could not tell three unscored classes from three rejected ones. Each

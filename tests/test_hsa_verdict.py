@@ -1485,3 +1485,127 @@ def test_p48_the_plateau_is_a_mean_preserving_trade_and_not_a_verdict():
     for k, v in r["3_no_rows_verdict_changes"]["at_the_recorded_top"].items():
         assert v["slow"] == 0.0, f"{k} is inside the record and must not open the slow row"
     assert "PRIOR, not a stratum" in r["3_no_rows_verdict_changes"]["reason_two"]
+
+
+# =============================================================================================
+# P49-P52. THE BARRIER STATE AT THE DEPOSIT, AND THE BODY ROW AS A WINDOW (2027-01-01)
+# Each guard asserts the REASON the figure holds, so a later revision of the figure does not
+# silently satisfy it and a re-grade against the withdrawn premise breaks it.
+# =============================================================================================
+def test_the_occult_deposit_is_not_assumed_to_sit_behind_an_intact_barrier():
+    """P12 premise 1 was a DEFINITION. The guard is that it is marked withdrawn, not that a
+    number changed: a later session re-deriving this row must not find the premise live again."""
+    p12 = P.p12_selectivity_by_delivery()
+    assert "WITHDRAWN" in p12["premises"]["1"]
+    assert "P49" in p12["STATUS"]
+    # the theorem itself is SOUND and must not be deleted along with its antecedent
+    assert "NON-ENHANCING" in p12["theorem"]
+
+
+def test_the_barrier_state_rests_on_the_proxy_and_not_on_the_concept():
+    """Rule 14: the quantity was searched as a concept and found nothing, and as its measurable
+    proxy and found a census. The guard keys on the census being complete in one direction."""
+    ev = P.ENHANCEMENT_AT_THE_DEPOSIT
+    ct, mri = ev["computed_tomography_n20"], ev["magnetic_resonance_n5"]
+    # NOT ONE deposit of this tumour was recorded as enhancing mildly or not at all
+    assert ct["mild"] == 0 and mri["mild"] == 0
+    assert ct["moderate"] + ct["intense"] == 20 and mri["moderate"] + mri["intense"] == 5
+    # and the selection limit is stated rather than argued away
+    assert "selected on the property at issue" in ev["what_the_series_cannot_establish"]
+    # the blood-pool alternative is named, because a vascular tumour has one
+    assert "blood pool" in ev["why_this_is_leak_and_not_blood_pool"]
+
+
+def test_the_delivery_requirement_falls_as_the_agent_is_excluded_from_normal_brain():
+    """THE REASON, not the number: psi_needed is proportional to Kp,uu, so P12's corollary inverts
+    -- the property that disqualifies an agent for brain tumours qualifies it here. A revision that
+    broke the monotonicity would break the whole argument and must break this test."""
+    out = P.p50_the_brain_row_rescored_at_an_enhancing_deposit(20_000)
+    for stratum, cells in out["psi_needed"].items():
+        for label, cell in cells.items():
+            lo, mid, hi = (cell["psi needed at Kp,uu = 0.02"],
+                           cell["psi needed at Kp,uu = 0.10"],
+                           cell["psi needed at Kp,uu = 0.30"])
+            assert lo < mid < hi, f"{stratum} {label}: requirement must rise with Kp,uu"
+            assert cell["R_deliv needed"] > 1.0
+    # and the verdict at the simultaneous worst corner of BOTH priors is stated, not swept away
+    unfav = out["verdict_at_the_unfavourable_end_of_every_prior_at_once"]
+    assert all(v == "open" for row in unfav.values() for v in row.values())
+    assert "NO stratum closes" in out["the_verdict_in_order"]["failure_region"]
+
+
+def test_the_efflux_anchor_is_corroboration_and_not_a_basis():
+    """Abstract-only sources may not carry a closure on this project. The guard keys on the
+    declaration, not on the absence of the number, so deleting the label fails."""
+    a = P.EFFLUX_HOLDS_NORMAL_BRAIN_DOWN
+    assert "ABSTRACT ONLY" in a["READ"]
+    assert "may not" in a["READ"] and "closure" in a["READ"]
+    assert "CEILING" in a["direction_of_the_transfer"]       # rule 15: a transfer has a direction
+
+
+def test_the_radioligands_refusal_was_not_a_barrier_refusal():
+    """The candidate that LOOKED most barrier-bound is the one the correction does not move. The
+    guard exists because its NAME invites the opposite conclusion."""
+    p51 = P.p51_which_brain_refusals_were_derived_against_an_intact_barrier()
+    rl = p51["2_the_barrier_crossing_radioligand"]
+    assert rl["was_the_barrier_state_load_bearing"].startswith("NO")
+    assert "UNCHANGED ON ITS BINDING AXIS" in rl["verdict_now"]
+    # exactly one candidate reverses outright, and it is the one that had been closed BY PROOF
+    assert "ONE reverses outright" in p51["the_count"]
+    assert "DOES NOT SURVIVE" in p51["1_the_radiosensitiser_with_the_whole_brain_course"]["verdict_now"]
+    # and the correction is not allowed to read as a closure
+    assert "does not close the brain row" in p51["what_this_does_not_do"]
+
+
+def test_the_body_row_is_a_window_that_is_empty_or_not_rather_than_a_share():
+    """The guard asserts the CROSSING: below the critical growth no course both clears and is
+    survived, above it every dog in the stratum closes. A stored value cannot satisfy this."""
+    out = P.p52_the_body_window(20_000)
+    rows = out["the_window_by_growth"]
+    crit = out["the_exact_failure_region"]["critical_growth_per_day"]
+    for key, row in rows.items():
+        g = float(key.split("=")[1].split("/")[0])
+        if g < crit - 1e-4:
+            assert row["window"] == "EMPTY" and row["verdict"].startswith("OPEN"), key
+        if g > crit + 1e-4:
+            assert row["window"] != "EMPTY" and row["verdict"] == "CLOSED", key
+    # A* must fall as growth rises: a faster tumour needs a shorter course, which is the sign the
+    # line got wrong once before on this very quantity
+    widths = [float(r["A* weeks the body needs"]) for r in rows.values()]
+    assert widths == sorted(widths, reverse=True)
+    # the slowest admissible dog is OPEN for the survivability reason, not for reach or potency
+    slowest = out["the_exact_failure_region"]["where_the_strata_sit"]["slowest admissible 0.0180"]
+    assert "not potency" in slowest["reported_as"] and "does not survive" in slowest["reported_as"]
+
+
+def test_the_two_thinness_figures_for_the_slow_row_are_kept_apart():
+    """P41's 1.4 per cent is at EVERY residual and P52's 16 per cent at the MEDIAN residual.
+    Quoting one for the other is the defect of verifying a figure on one row and applying it to
+    another, which has happened on this line. The guard is that the distinction is recorded."""
+    out = P.p52_the_body_window(20_000)
+    slow = out["the_exact_failure_region"]["where_the_strata_sit"]["slow median 0.0287"]
+    note = slow["DO_NOT_CONFUSE_THIS_WITH_P41s_1.4_PER_CENT"]
+    assert "DIFFERENT criterion" in note and "median residual" in note
+    assert 0.10 < slow["margin_as_a_share_of_the_rate"] < 0.25
+    # and the course prior's mass sits ABOVE where the reports stop, never at the bound
+    prior = out["the_course_length_prior_rather_than_a_reading_at_the_bound"]
+    assert prior["mass_above_where_the_reports_stop"] == 1.0
+    assert P.COURSE_REPORTS_STOP_AT_WEEKS["in people"] == 36.0
+    assert "PROTOCOL" in P.COURSE_REPORTS_STOP_AT_WEEKS["what_ended_each"]
+    # the assumption the closure actually rests on is named rather than left implicit
+    assert "load-bearing" in prior["honest_statement_of_what_is_being_assumed"]
+
+
+def test_the_favourable_correction_was_applied_and_not_recorded_as_a_caveat():
+    """Holding a favourable correction because it flatters is the same defect as holding an
+    unfavourable one. The guard is that the computation path reads it, not that prose mentions it."""
+    p49 = P.p49_is_the_barrier_intact_at_the_occult_deposit()
+    assert "applied" in p49["this_is_a_favourable_correction_and_is_applied"]
+    assert "not reported as progress in the medicine" in \
+        p49["this_is_a_favourable_correction_and_is_applied"]
+    # it must reach the store, or it is a computation and not a verdict
+    fwd = V.STORED["forward_track_for_the_brain_row"]
+    assert "P49" in fwd["P12_premise_1_is_withdrawn_for_this_tumour"]
+    assert set(fwd["R_deliv_needed_and_the_agent_threshold"]) == {"slow", "band", "fast"}
+    body = V.STORED["body_rows"]
+    assert body["the_body_window_critical_doubling_days"] > 0

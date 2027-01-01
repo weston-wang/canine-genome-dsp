@@ -7910,3 +7910,159 @@ prior, not a stratum. The mixture is robustness and never a verdict.
 effect above growth, or an observable marker making responder status a stratum. The titre assay is
 disqualified for the second by the authors' own negative correlation, so the marker would have to be
 something else.
+
+## 2027-01-01, second pass. THE BARRIER AT THE BRAIN DEPOSIT WAS A DEFINITION, NOT A FINDING
+
+**The single most consequential correction on this line, and it runs in favour of the programme.**
+`hsa_proofs.p49_is_the_barrier_intact_at_the_occult_deposit`, `p50_the_brain_row_rescored_at_an_enhancing_deposit`,
+`p51_which_brain_refusals_were_derived_against_an_intact_barrier`. Read from the store via
+`hsa_verdict.STORED["forward_track_for_the_brain_row"]`; eight guards in `tests/test_hsa_verdict.py`.
+
+**What was wrong.** P12's premise 1 read: *"this row is the OCCULT deposit: under a millimetre, behind an
+intact barrier (the line's own definition, and why the activator's reach prior sits near zero).
+Operationally that is a lesion that does not enhance on contrast."* That premise was never sourced. It was a
+definition this line wrote, and the activator's brain-reach prior (Beta(1,3), read at 0) and **every delivery
+refusal on this row** descend from it.
+
+**Rule 14, applied.** The quantity was searched as a CONCEPT ("is the barrier intact at an occult deposit")
+and never as its PROXY ("do these deposits enhance"). Searched as the proxy, in this disease's own literature:
+Okonji 2025, PMID 40454864, DOI 10.1002/vms3.70441, **read in full** — 58 dogs, 31 (53.4%) this tumour, 11 of
+those splenic. **25 of 25 imaged deposits enhanced, 18 of 25 INTENSELY, not one mildly and not one absent**,
+down to 2 mm. The row's own deposit ceiling (10^6 cells) is 1.24 mm, **0.9 logs below the smallest lesion
+anyone has imaged in this tumour** — not orders of magnitude below it.
+
+**Why it is leak and not blood pool**, the alternative a vascular tumour obliges us to name: the protocol adds
+a five-minute DELAYED brain scan (a blood pool does not brighten with delay); ring enhancement in 9 of 20;
+perilesional oedema in 4 of 5 on MRI, which IS extravasated fluid and has no blood-pool reading. Against that,
+ring enhancement belongs to lesions with a dead centre and says nothing about a 1 mm deposit.
+
+**The mechanism, from the same paper's own discussion.** Arrival is BY barrier disruption — cells "extravasate
+by adhering to the endothelium and disrupting the blood-brain barrier through enzymatic degradation" — and
+this tumour then grows by VASCULAR CO-OPTION, "adhering to and migrating along the endothelial lining of host
+vessels" (García-Gómez and Valiente 2020; Harris 2024, cited there). The paper reaches for co-option to explain
+this tumour's own statistics: 7.6x more likely than other histotypes to present with synchronous deposits
+(95% CI 2.2–25.8, p = 0.001), 4.2x more likely to have several. **Size-independent form:** the malignant cell
+here IS an endothelial cell, and the barrier is a property of that cell (its tight junctions, its efflux
+pumps), so a deposit lining a co-opted vessel has replaced host barrier endothelium with tumour endothelium —
+which holds at one cell and is what carries the last 0.9 logs. Graded DERIVED; it is the only part doing
+transfer work.
+
+**What the series cannot establish, stated:** deposits were FOUND BY ENHANCING, so it is selected on the
+property at issue. What it destroys is the OPPOSITE inference, the one the line was running on. 21% of these
+dogs had deposits with no neurologic sign, all forebrain, found on staging — so occult deposits of this tumour
+*were* imaged, and they enhanced.
+
+### The corollary reverses sign
+
+P12's corollary was that an agent selective BECAUSE it only enters where the barrier is broken — liposome,
+nanoparticle, ADC, radioligand — has `R_deliv` near ZERO here, "which is why the line's delivery axis kept
+returning nothing for this row while returning real options for every other site." At an enhancing deposit
+those agents have `R_deliv` **above** one. **P50's algebra:** with Kp,uu the unbound brain-to-plasma ratio in
+NORMAL brain and psi the share of the permeability gap the breach closes,
+
+    R_deliv = 1 + psi (1/Kp,uu - 1)
+    closed  <=>  psi >= (R*/R_mech - 1) Kp,uu / (1 - Kp,uu)
+            <=>  Kp,uu <= psi_min / (R*/R_mech - 1 + psi_min)
+
+`psi_needed` is **proportional to Kp,uu**. The better an agent is excluded from normal brain, the less breach
+it needs. **The property that disqualifies an agent for brain tumours is the property that qualifies it here.**
+
+**The verdict is a statement about WHICH AGENT, not about a share.** Largest Kp,uu at which each cell closes at
+the unfavourable end of the psi prior (R_mech at its P17 sweep maximum 1.271): slow 0.401 (1 fx) / 0.238 (5 fx),
+band 0.367 / 0.225, fast 0.307 / 0.199. Worst cell (fast, 5 fx, R_mech at its median 1.051) needs Kp,uu <= 0.0995.
+That is a published, measurable property of a molecule. Corroboration, **abstract only and therefore not a
+basis**: Song 2022, PMID 35341895, DOI 10.1016/j.ejps.2022.106177 — olaparib's brain-to-plasma UNBOUND ratio
+rose 5.6x in Abcb1a/1b and 8.1x in double knockouts, systemic exposure unchanged; transferred as a CEILING,
+since a knockout removes the pump everywhere and a focal breach only locally.
+
+**Failure region, stated and not swept away:** psi = 0 exactly, and at the simultaneous worst corner of both
+priors (psi 0.05 AND Kp,uu 0.30) **no stratum closes**. Robustness third and never the verdict: 0.952 of the
+joint prior clears R* at five fractions in the fast stratum, median R 3.81.
+
+**NOT withdrawn:** P1's 3.747-log radiation ceiling (a property of fractionation and brain tolerance, not of
+vessels); P16's saturation theorem (about S, the mechanism term — what changes is that S is now multiplied by a
+delivery term that may exceed one, which P16 never addressed); P17's 1.271 mechanism bound (it is the R_mech
+used above). P15's retention ceiling stands **for retention**, and is no longer the only engineerable term.
+
+### The four forward candidates, scored rather than listed
+
+1. **Radiosensitiser with the whole-brain course** — had been CLOSED BY PROOF (P16/P17: largest differential
+   1.04 median, 1.12 p95, none above the 1.27 floor). **The barrier state was load-bearing and decisively so:**
+   the computed differential was R_mech alone with R_deliv pinned at or below 1 (P11 says so in terms — the
+   line computed a LOWER BOUND on R). **THE PROOF DOES NOT SURVIVE.** It reopens as REACHABLE, not closed: the
+   class-level gut and mouth charge at MTD still sits inside the gate in only 0.73 of the prior, and the joint
+   sweep had the sensitised course at 0.72 against 0.97–0.99 for plain radiation. **A reopened direction is not
+   an upgrade.**
+2. **Barrier-crossing radioligand** — **NOT barrier-bound, and it looked most like it would be.** Its binding
+   axis is DOSE: 2.97 logs median over four cycles against 6 needed. A breach raises what arrives and helps,
+   but cannot be why the row is short, because it is short by 3 logs and no delivery term multiplies a dose by
+   a thousand. UNCHANGED. Its NAME was the trap — "barrier-crossing" described the design goal, not the limit.
+3. **Depleting enzyme** — NO for the dependency, which is a property of the tumour cell and is what it waits on.
+   But the shared floor argument DOES move favourably: a breach raises PS, which lowers R/PS and therefore
+   lowers the interstitial floor the enzyme cannot reach below. **STILL BLOCKED, on the other half.** That floor
+   argument excludes a whole mechanism class at interstitium on the histiocyte line, where it is derived at an
+   INTACT barrier — **owed back to that line.**
+4. **Cell product into the fluid / recognition kill (phi = 0)** — PARTLY, same direction. P12 never refused this
+   class (a lymphocyte transmigrates), but the trafficking term was read at patrol-only (0.039 effectors,
+   clearing 0.065 against 1.000 if the lesion recruits) on the premise that an occult deposit is
+   immunologically silent. Perilesional oedema is extravasated fluid at the lesion and arrival by enzymatic
+   degradation is an inflammatory event by construction. **PREMISE WEAKENED, ROW NOT CLOSED** — the oedema was
+   seen in lesions 13 mm at the median and symptomatic in 74%, so it bounds a CLINICAL deposit. Recorded as:
+   the trafficking term should be a prior BETWEEN patrol-only and recruiting, which is the same defect as
+   reading psi at 0.
+
+**What this does NOT do:** it does not close the brain row. It removes a proof that said the row could never
+close by delivery, and returns it to REACHABLE-BUT-NOT-YET-AFFORDABLE, the binding constraint being the
+sensitised course's gut and mouth charge and not the vessel. **The in-hand count does not move: every agent
+named here is forward.**
+
+## 2027-01-01. THE SLOW AND MIDDLE BODY ROWS AS ONE WINDOW (P52)
+
+The two halves were each settled separately and nothing had put them in the same inequality. P6 gives the
+course the body needs, A*(g); P41 gives the longest course the dog survives, 111 weeks.
+
+    closed  <=>  A*(g) <= A <= 111 weeks
+
+One parameter, two bounds, **empty or not** — nothing probabilistic left once g is named. A share of dogs here
+would be the width of the growth distribution wearing a percentage, and growth is the STRATUM, so it is named.
+
+**Exact failure region: the window is empty, and the body row OPEN, exactly for g < 0.02418/day (doubling
+longer than 28.7 days).** Above it the row is CLOSED for every dog in the stratum.
+
+| growth /day | doubling | A* weeks | window |
+|---|---|---|---|
+| 0.0180 (slowest admissible) | 38.5 d | 154.6 | **EMPTY by 44 weeks** |
+| 0.0200 | 34.7 d | 137.5 | EMPTY |
+| 0.0225 | 30.8 d | 120.5 | EMPTY |
+| 0.0250 | 27.7 d | 106.9 | [107, 111], 4 wk |
+| 0.0287 (slow median) | 24.2 d | 91.1 | [91, 111], **20 wk** |
+| 0.0505 (band median) | 13.7 d | 44.9 | [45, 111], **66 wk** |
+| 0.0620 | 11.2 d | 33.7 | [34, 111], 77 wk |
+
+- **Slow median: CLOSED**, 20 weeks of window, 16% of the rate above the critical growth.
+- **Band median: CLOSED WITH ROOM**, a 66-week window. The middle band is not the fragile row and has not
+  been for some time.
+- **Slowest admissible: OPEN**, window empty by 44 weeks. Not reachability and not potency — **the course that
+  would clear it is one the dog does not survive.**
+
+**DO NOT CONFUSE THE TWO THINNESS FIGURES.** P41's corner reports the slow median clearing by 0.00042/day =
+1.4%, at EVERY value of the residual burden. P52's 16% is at the MEDIAN residual. Both are right for their own
+question; quoting either for the other is the defect of verifying a figure on one row and applying it to
+another, which has happened on this line. Honest summary: **comfortable at the median residual, thin across
+the residual range, and it is the residual and not the growth rate that makes it thin.** Guarded.
+
+**The course-length prior, not a reading at the bound.** Reports stop at 8 weeks in dogs (MacEwen 1989, PMID
+2733037, the kill calibration) and 36 in people (Anderson 2014, PMID 23997016, the harm denominator). **A
+protocol's fixed duration ended both** — not documented harm, not a dose ceiling — so they bound the EVIDENCE
+and the window gets a prior with its mass above them. The thing that bounds the DRUG IN THE DOG is the
+whole-course harm gate: P41's 111 weeks, derived rather than reported. Prior A ~ U(36, min(150/f, 111));
+0.266 of it reaches A* for the slow row, 0.882 for the band — **robustness, never a share of dogs.**
+
+**Named because it is load-bearing:** the slow row closes on a course three times the longest anyone has given
+this agent in any species. The project rule makes that the right treatment of a protocol duration, and it does
+not make the course short. What is relied on is that a 91-week course behaves like the 8- and 36-week courses
+extended — an assumption about **the drug holding its effect**, not about the evidence.
+
+**What the window does NOT decide: the brain row.** P14 proves the brain is not a course-length question at
+all — it needs reach above 1/m first, and no A supplies that. Extending the course moves the body row and
+leaves the brain row where it was, which is why the two are reported apart.
