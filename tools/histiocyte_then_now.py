@@ -626,13 +626,32 @@ def the_fluid_row_that_does_not_close() -> str:
   plausible for that agent. So this is not a closure and it is no longer a refusal: it closes in about
   a third of the range and not in the rest, and the quantity that decides it is how hard that agent
   drives division, which has never been measured in this tumour.</p>
-  <p><b>What would make this site genuinely foolproof is one measurement, not another drug.</b> Every
-  route into that compartment has to clear a bar set by how much the radiation already removed, and that
-  is a number borrowed from a class of tumours rather than measured in this one. Measure it in these
-  cells and the bar stops moving. The only alternative is a treatment deep enough to clear the whole
-  burden on its own, which neither of the two in hand can be: one is limited by how many cells are
-  copying their DNA at any moment, the other by the tumour's own growth rate. Everything else widens the
-  range in which this works and leaves the same number deciding it.</p>
+  <p><b>Then the number everything hangs on was worked out instead of asked for, and it made things
+  worse.</b> How sensitive these cells are to radiation had been borrowed from a class of tumours. Two
+  results in dogs with this actual disease bound it. One dog's treated field was examined after death and
+  had no tumour left in it, which says the radiation must have been at least reasonably effective. And
+  when radiation was used as the main treatment for a large joint tumour of this disease, those tumours
+  came back after about seven months, which says it cannot have been better than a certain amount. Put
+  together, the sensitivity lies between 0.12 and 0.48, and the borrowed figure of 0.375 sits near the
+  top of that rather than in the middle. At the middle of the real range the fluid is short by 1.55 of
+  those logs instead of 0.79, which roughly doubles the pause needed and puts it back out of reach. The
+  tumour's own genetics point the same way: it has lost a gene that normally helps convert radiation
+  damage into cell death.</p>
+  <p><b>But working the number out also exposed a mistake of mine, and it opens a third way in.</b> I had
+  said the starvation treatment is capped at the tumour's growth rate and so can never clear anything on
+  its own. That cap is not a property of the treatment. It comes from every trial holding the missing
+  building block at the lowest level their instruments can read, which is a trace rather than nothing &mdash;
+  and this project's own canine laboratory work shows it is the trace that rescues the cells. With the
+  block removed completely, the same canine cells die at 0.5 to 1.3 logs a day, twenty to sixty times
+  any growth rate here, which would clear the fluid in one to three weeks on its own and would not depend
+  on the radiation at all. A healthy dog's marrow survives nine days of the same thing, so the window is
+  real, and it is collected by stopping when the tumour is gone rather than later.</p>
+  <p><b>What that needs is a route, not a discovery.</b> Removing the last trace cannot be done by any
+  systemic dose &mdash; the body keeps replacing it locally &mdash; but it can be done inside the fluid,
+  through the same implanted port already costed here. Every part of that exists: the enzyme, the port,
+  the fortnightly schedule, the canine measurement of how fast the cells die without the trace. The
+  combination has not been done in a dog, and that is now the honest statement about this site: not that
+  it waits on a measurement, but that it waits on a route whose parts are all in hand.</p>
   </div>
 """
 

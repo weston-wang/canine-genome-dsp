@@ -91,6 +91,20 @@ def _the_allocation_graded_on_every_site() -> dict:
                 "driving into the fluid only, the depletion holds them"],
         "the_driven_fraction_a_local_block_needs":
             cns.the_pause_made_affordable(0.90)["the_driven_fraction_a_local_block_needs"],
+        "the_derived_alpha_interval": cns.the_radiosensitivity_derived()["the_derived_prior_per_gy"],
+        "where_the_borrowed_centre_sits_in_it": cns.the_radiosensitivity_derived()[
+            "share_of_the_derived_interval_below_the_borrowed_centre"],
+        "the_fluid_row_short_at_the_derived_centre": cns.the_radiosensitivity_derived()[
+            "the_row_at_both_ends"]["the derived centre"]["the_fluid_row_is_short_by"],
+        "the_fluid_row_short_at_the_borrowed_centre": cns.the_radiosensitivity_derived()[
+            "the_row_at_both_ends"]["the class centre this line has been using"][
+            "the_fluid_row_is_short_by"],
+        "depletion_logs_per_day_at_complete_depletion": cns.which_part_carries_each_ceiling()[
+            "the_third_closer_is_the_same_agent_at_complete_depletion"][
+            "depth_at_complete_depletion_logs_per_day"],
+        "days_the_depletion_alone_would_need": cns.which_part_carries_each_ceiling()[
+            "the_third_closer_is_the_same_agent_at_complete_depletion"][
+            "days_to_clear_the_visible_deposit_row"],
         "radiosensitivity_still_moves_it_more_than_the_new_agent": (
             inherits["moved_by_radiosensitivity"] > inherits["moved_by_the_driven_cycling_fraction"]),
     }
@@ -308,9 +322,21 @@ def render() -> str:
         f"{c['shortest_block_the_fluid_row_needs_at_the_top_of_the_driving_prior']} the fluid needs, "
         f"affordable from a driven cycling fraction of "
         f"{c['the_driven_fraction_a_local_block_needs']:.1%}, about a third of that agent's own prior. "
-        f"THE ROW IS NOT CLOSED AND NO LONGER REFUSED. What would make this site foolproof is ONE "
-        f"MEASUREMENT AND NOT ANOTHER DRUG: the radiosensitivity of these cells, which sets the bar "
-        f"every second closer must clear. See `core/the_cns_stress_test.py`.\n"
+        f"THE ROW IS NOT CLOSED AND NO LONGER REFUSED. THE RADIOSENSITIVITY IS NOW DERIVED RATHER "
+        f"THAN NAMED AS THE MEASUREMENT SOMEBODY MUST MAKE, from two results in dogs with this "
+        f"disease -- a sterilised field at necropsy from below and radiation as the primary treatment "
+        f"of macroscopic disease from above -- giving {c['the_derived_alpha_interval']} per Gy, with "
+        f"the borrowed centre at the {c['where_the_borrowed_centre_sits_in_it']:.0%} point of it and "
+        f"the fluid row short by {c['the_fluid_row_short_at_the_derived_centre']} logs there against "
+        f"{c['the_fluid_row_short_at_the_borrowed_centre']} at the borrowed figure. DERIVING IT MADE "
+        f"THE ROW HARDER. AND IT EXPOSED A CEILING I HAD MISLABELLED: the depletion's growth-rate cap "
+        f"belongs to the exposure every trial achieved and not to the molecule, since this line's own "
+        f"canine time course shows the agent is cytotoxic once the LAST TRACE is gone -- at complete "
+        f"depletion {c['depletion_logs_per_day_at_complete_depletion']} logs a day, clearing that row "
+        f"alone in {c['days_the_depletion_alone_would_need']} days, which is a third closer whose "
+        f"ceiling is neither the dividing fraction nor the growth rate. What it needs is local "
+        f"clearance in the fluid, through the device already paid for: A ROUTE QUESTION AND NOT A "
+        f"DISCOVERY. See `core/the_cns_stress_test.py`.\n"
         "\n"
         "**WHAT EACH ROW THAT WAITS NOW TURNS ON, and the three answers are different.** The MARROW "
         "turns on an EXPOSURE CONDITION rather than a rate: the depleting enzyme held at the assay's "
