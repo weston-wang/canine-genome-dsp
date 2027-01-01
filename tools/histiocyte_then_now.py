@@ -17,6 +17,7 @@ from canine_dsp.core import brain_end_to_end as b2e
 from canine_dsp.core import derived_not_blank as dnb
 from canine_dsp.core import sites as site_mod
 from canine_dsp.core import the_marrow_graft_restored as graft
+from canine_dsp.core import metabolic as met
 
 
 def e(s) -> str:
@@ -178,6 +179,9 @@ def brain_with_radiation() -> str:
   </div>"""
 
 
+soft_key_for_the_page = "perfused soft tissue (spleen, liver, lung, node, skin, kidney, heart)"
+
+
 def every_site_now() -> str:
     """One line per site, as of 1 January 2027; every figure is read from the model."""
     r = all_sites.every_site()
@@ -187,6 +191,10 @@ def every_site_now() -> str:
     engulf = all_sites.soft_organs_by_stratum()
     into = all_sites.clodronate_into_the_fluid()["by_number_of_injections"]
     entry = dnb.the_second_drug_reaches_the_fluid_or_not()
+    dep = met.the_three_open_rows_on_a_depletion(n=20_000)["by_site"]
+    dep_marrow = met.the_marrow_on_a_depletion_and_a_targeted_product(n=20_000)
+    soft_dep = dep[soft_key_for_the_page]["by_cells_lost_reading"][0.58]
+    fluid_dep = dep["the fluid inside the skull"]["by_cells_lost_reading"][0.82]
     death = b2e.where_the_treatment_death_comes_from()
 
     def rob(key):
@@ -205,18 +213,26 @@ def every_site_now() -> str:
          f"killed per dose, but stripping the fluid's own scavenger cells is the treatment itself and its infection cost is unpriced. "
          f"A stop-then-kill drug by mouth is ruled out: its class reaches the fluid at "
          f"{entry['measured_ratio_total_drug']:.2%} of blood, short by {entry['short_by_a_factor_of'][0]:.0f} to "
-         f"{entry['short_by_a_factor_of'][1]:,.0f} fold"),
+         f"{entry['short_by_a_factor_of'][1]:,.0f} fold. <b>The same starvation needs "
+         f"{fluid_dep['rate_still_needed_per_day']:.3f} a day here and reaches zero across "
+         f"{fluid_dep['share_of_the_swept_space_that_supplies_it']:.0%} of its range</b>"),
         ("Joint", "Closes", f"ten sessions to the joint; holds across {rob(site_mod.SYNOVIAL)} of the radiation range"),
         ("Bone", "Closes", f"ten sessions to the lesion; holds across {rob(site_mod.BONE)}"),
         ("Eye", "Closes, eye kept", f"ten sessions to the globe; holds across {rob(site_mod.UVEAL)}; costs sight in that eye"),
         ("Soft organs", "Open",
          f"no single target for a beam; drugs remove {short[0.82]:.1f} to {short[1.0]:.1f} of 6.5 logs. Forward: liposomal clodronate "
          f"reaches zero across {clod[0.58]['robustness_in_the_per_dose_prior']:.0%} to {clod[1.0]['robustness_in_the_per_dose_prior']:.0%} of its "
-         f"range, and only where the tumour cell still engulfs particles; nothing known tells which dogs those are"),
+         f"range, and only where the tumour cell still engulfs particles; nothing known tells which dogs those are. "
+         f"<b>Starving the cell of a building block it cannot make needs only "
+         f"{soft_dep['rate_still_needed_per_day']:.3f} a day more and has no delivery condition at all: it reaches zero "
+         f"across {soft_dep['share_of_the_swept_space_that_supplies_it']:.0%} of its swept range</b>"),
         ("Marrow", "Open",
          f"drugs do nothing there. Forward: a marrow graft credited with no killing, taken for the replaced compartment, "
          f"paired with a targeted cell product that must reach {pair['kill_per_day_the_product_must_reach']:.3f} a day, "
-         f"inside {pair['robustness_across_the_declared_grid']:.0%} of the range declared for that class"),
+         f"inside {pair['robustness_across_the_declared_grid']:.0%} of the range declared for that class. Starvation alone "
+         f"carries this row in only {dep_marrow['share_that_closes_by_product_kill_per_day'][0.0]:.0%} of its range, the one "
+         f"site where it is not enough; with the cell product at "
+         f"{dep_marrow['product_kill_at_which_it_closes_in_95_percent']} a day the pair carries it throughout"),
     ]
     body = "".join(f"<tr><td><b>{a}</b></td><td>{b}</td><td>{c}</td></tr>" for a, b, c in rows)
     return f"""<div class="verdict now"><p><b>Every site, as of 1 January 2027.</b> Tablets at the current dose.
