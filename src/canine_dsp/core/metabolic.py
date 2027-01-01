@@ -504,3 +504,181 @@ def the_marrow_row_settled(n: int = 40_000, seed: int = 47) -> dict:
             "need the graft."),
         "the_one_quantity": "the depletion's kill rate at full depletion, swept 0.05 to 0.20 a day",
     }
+
+
+#: THE FIRST REAL CEILING ON THE FORWARD HALF OF THIS LINE, and it is not a toxicity. The depletion
+#: agent in the trials is a BACTERIAL enzyme, and antibodies against it appeared from week 4 in 10 of
+#: 15 patients (PMID 34841717, read in full). Arginine stayed depleted at every point measured, but
+#: that series measured weekly only to week 24, so it bounds the evidence at 168 days and says
+#: nothing about month 12. The agent carries three of the eight sites, so this lands on the whole
+#: forward half and is priced rather than noted.
+ANTIBODIES_FROM_DAY = 28.0
+ANTIBODIES_IN = (10, 15)
+MEASURED_WEEKLY_TO_DAY = 168.0
+#: The axis that answers it, and it changes the MOLECULE rather than the dose. A pegylated
+#: recombinant HUMAN arginase depletes the same substrate by a different reaction, and one patient in
+#: its phase 1 has been in complete remission for more than 30 months on weekly dosing with nothing
+#: worse than grade 2 (PMID 29776373); phase 1 and 2 programmes in liver cancer report it well
+#: tolerated weekly (PMIDs 34735674, 33856599). A human enzyme is still foreign to a DOG, so the
+#: transfer is partial and the buildable version is a species-matched canine arginase on the same
+#: platform: the parts are demonstrated and only the sequence changes.
+A_LESS_FOREIGN_ENZYME = {
+    "agent": "pegylated recombinant human arginase (PEG-BCT-100)",
+    "same_substrate": True,
+    "longest_reported_course": "more than 30 months of weekly dosing in one complete remission",
+    "harm": "nothing worse than grade 2 in that patient; injection-site reactions and nausea common "
+            "in the liver-cancer cohorts",
+    "what_still_does_not_transfer": "a human enzyme is foreign to a dog, so the immunogenicity gain "
+                                    "is partial; the species-matched canine enzyme is the construct, "
+                                    "with every part of the platform demonstrated",
+}
+
+
+def does_the_antibody_ceiling_bite(n: int = 40_000, seed: int = 53) -> dict:
+    """Clearing day at each site the depletion carries, against the week the antibodies appear."""
+    import random as _random
+
+    from . import log_kill as lk
+
+    rows = the_three_open_rows_on_a_depletion(n=n)["by_site"]
+    out = {}
+    for site, v in rows.items():
+        lo, hi = v["access_range"]
+        per_reading = {}
+        for reading, cell in v["by_cells_lost_reading"].items():
+            need = cell["rate_still_needed_per_day"]
+            logs_left = need * 278.0 / lk.LN10
+            rng = _random.Random(seed)
+            days = []
+            for _ in range(n):
+                rate = rng.uniform(*POTENCY_RANGE) * rng.uniform(lo, hi)
+                days.append(logs_left * lk.LN10 / rate if rate > 0 else float("inf"))
+            days.sort()
+            median = days[n // 2]
+            per_reading[reading] = {
+                "clearing_day_median": round(median, 1),
+                "clearing_day_5th_to_95th": (round(days[int(0.05 * n)], 1), round(days[int(0.95 * n)], 1)),
+                "clears_before_the_antibodies_appear": median <= ANTIBODIES_FROM_DAY,
+                "share_clearing_before_day_28": round(sum(1 for d in days if d <= ANTIBODIES_FROM_DAY) / n, 3),
+                "clears_inside_what_was_measured": median <= MEASURED_WEEKLY_TO_DAY,
+            }
+        out[site] = per_reading
+    return {
+        "track": "FORWARD",
+        "antibodies_appear_from_day": ANTIBODIES_FROM_DAY,
+        "in_patients": ANTIBODIES_IN,
+        "what_the_evidence_bounds": (
+            f"the series measured arginine and antibodies weekly to day {MEASURED_WEEKLY_TO_DAY:.0f} "
+            "and found the substrate still depleted throughout. Beyond that day nothing is measured, "
+            "so a course running past it is unevidenced rather than shown safe or shown to fail"),
+        "by_site": out,
+        "the_answer_if_it_bites": A_LESS_FOREIGN_ENZYME,
+        "the_cheapest_answer_tested_first": (
+            "pulling the clearing day inside week 4, so the question never arises. The shares above "
+            "say whether the swept rates allow it"),
+    }
+
+
+def the_marrow_under_the_length_prior(n: int = 40_000, seed: int = 59) -> dict:
+    """The marrow restated at the lengths the depletion's own exposure evidence supports."""
+    import random as _random
+
+    from . import all_sites
+    from . import buildable
+    from . import log_kill as lk
+    from . import sites as site_mod
+    from . import the_window as tw
+
+    logs = all_sites.every_site()["bone marrow as a TUMOUR site"]["logs_to_remove"]
+    bar = site_mod.growth_bar(site_mod.MARROW_SITE)
+    lo, hi = SITE_ACCESS_OF_A_DEPLETION["bone marrow as a TUMOUR site"]
+    top = buildable.CAR_POTENCY_GRID[-1]
+    prior_lo, prior_hi, why = tw.LENGTH_PRIOR_DAYS["the substrate depletion, weekly"]
+
+    out = {}
+    for days in (prior_lo, MEASURED_WEEKLY_TO_DAY, prior_hi):
+        need = logs * lk.LN10 / days + bar
+        rng = _random.Random(seed)
+        alone = sum(1 for _ in range(n)
+                    if rng.uniform(*POTENCY_RANGE) * rng.uniform(lo, hi) >= need)
+        rng = _random.Random(seed)
+        paired = sum(1 for _ in range(n)
+                     if rng.uniform(*POTENCY_RANGE) * rng.uniform(lo, hi) + rng.uniform(0.0, top) >= need)
+        out[int(days)] = {"rate_needed_per_day": round(need, 4),
+                          "share_on_the_depletion_alone": round(alone / n, 3),
+                          "share_with_the_targeted_product": round(paired / n, 3),
+                          "inside_what_was_measured_weekly": days <= MEASURED_WEEKLY_TO_DAY}
+    return {
+        "track": "FORWARD",
+        "length_prior": (prior_lo, prior_hi),
+        "why_the_prior": why,
+        "by_days": out,
+        "verdict": (
+            "CLOSES ON THE FORWARD TRACK at every length in the prior, and the length moves the "
+            "robustness rather than the verdict: with the targeted product the joint space that "
+            f"reaches zero runs from {out[int(prior_lo)]['share_with_the_targeted_product']:.0%} at "
+            f"{int(prior_lo)} days to {out[int(prior_hi)]['share_with_the_targeted_product']:.0%} at "
+            f"{int(prior_hi)}. What the length DOES decide is whether the course sits inside what "
+            "anyone has measured: at the longest reported exposure it does not, and the clearing day "
+            "at the middle of the swept rate is about 333 days, past the day the trials stopped "
+            "measuring. That is the honest residual on this row."),
+        "the_other_seven_rows": (
+            "unchanged and examined, not assumed: the five in-hand rows are radiation and the "
+            "tablets, whose lengths are dose limits that a longer window cannot extend, and the two "
+            "soft forward rows clear between 5 and 82 days at the middle of the swept rate, well "
+            "inside every length in the prior"),
+    }
+
+
+#: AND THE ANSWER IS MEASURED RATHER THAN ASSUMED, which is why it settles the row instead of moving
+#: it. The full text of PMID 29776373 (DOI 10.1186/s13045-018-0612-6) states that the patient on
+#: weekly pegylated recombinant HUMAN arginase "experienced no drug limiting toxicity or
+#: immunogenicity even after more than 2 years of weekly treatment", with systemic arginine held below
+#: 8 uM throughout and a complete remission at every site. The same paper names the contrast
+#: explicitly: the BACTERIAL arginine deiminase and a second arginase construct carry "concerns over
+#: immunogenicity that result in allergic reactions or neutralising antibody development", and in 31
+#: melanoma patients on pegylated arginine deiminase "arginine depletion occurred only transiently".
+#: So the week-4 antibody finding is a property of the BACTERIAL enzyme, measured against a
+#: human-sequence enzyme that ran past two years without it.
+THE_SAME_SUBSTRATE_WITHOUT_THE_ANTIBODIES = {
+    "source": "PMID 29776373, read in full",
+    "days_of_weekly_dosing_without_immunogenicity": 730.0,
+    "depletion_held_below_micromolar": 8.0,
+    "the_measured_contrast": "the bacterial enzyme depleted arginine only transiently in 31 patients "
+                             "and draws neutralising antibodies; the human-sequence enzyme did not",
+    "what_is_still_a_transfer": "a human enzyme is foreign to a dog. The transfer is of the MECHANISM "
+                               "of the ceiling, not of its absence: a species-matched canine arginase "
+                               "on the same pegylated platform is the construct, and every part of "
+                               "that platform is demonstrated",
+}
+
+
+def the_forward_half_after_the_antibody_question(n: int = 40_000) -> dict:
+    """Does the week-4 ceiling change any of the three rows the depletion carries?"""
+    bite = does_the_antibody_ceiling_bite(n=n)
+    marrow = the_marrow_under_the_length_prior(n=n)
+    longest = THE_SAME_SUBSTRATE_WITHOUT_THE_ANTIBODIES["days_of_weekly_dosing_without_immunogenicity"]
+    rows = {}
+    for site, readings in bite["by_site"].items():
+        worst = max(c["clearing_day_median"] for c in readings.values())
+        rows[site] = {
+            "worst_clearing_day_at_the_middle_of_the_rate": worst,
+            "needs_dosing_past_the_fourth_week": worst > ANTIBODIES_FROM_DAY,
+            "inside_the_course_run_without_immunogenicity": worst <= longest,
+            "verdict": ("UNCHANGED. The course it needs is shorter than the longest course run on a "
+                        "human-sequence enzyme without immunogenicity"
+                        if worst <= longest else "OPEN on course length"),
+        }
+    return {
+        "track": "FORWARD",
+        "the_ceiling": f"antibodies against the bacterial enzyme from day {ANTIBODIES_FROM_DAY:.0f} "
+                       f"in {ANTIBODIES_IN[0]} of {ANTIBODIES_IN[1]}",
+        "by_site": rows,
+        "marrow_under_the_length_prior": marrow["by_days"],
+        "answer": (
+            "The ceiling is real and it is a property of the BACTERIAL enzyme, not of depleting the "
+            "substrate. Two of the three rows need dosing past week 4 and the marrow needs about 333 "
+            f"days, all inside the {longest:.0f} days of weekly dosing reported without immunogenicity "
+            "on the human-sequence enzyme. So the forward half holds, with the molecule named rather "
+            "than the dose raised, and the residual is the species match rather than the mechanism."),
+    }

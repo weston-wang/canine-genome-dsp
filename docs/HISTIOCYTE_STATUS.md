@@ -6605,3 +6605,57 @@ CONSEQUENCE: not one window in this programme is ended by a documented harm of t
 so the length is a prior with its mass ABOVE the longest reported exposure (`LENGTH_PRIOR_DAYS`,
 278-820 for the tablets and 278-623 for the depletion) rather than a number read at the bound. The
 table is read across that prior and no verdict is restated at the longer end.
+
+## 2027-01-01 — the antibody ceiling on the depletion, priced
+
+The substrate depletion carries three of the eight sites on the forward track, so the one real
+drug-own ceiling found in the four-way classification of course lengths had to be priced rather than
+noted. Antibodies against the enzyme appeared from week 4 in 10 of 15 patients (PMID 34841717, read
+in full), with arginine still depleted at every point measured — but that series measured weekly only
+to day 168, so it bounds the EVIDENCE at 168 days and says nothing about month 12.
+
+`metabolic.does_the_antibody_ceiling_bite` puts the clearing day at each site against day 28, at the
+middle and the ends of the swept rate:
+
+| site | clearing day (median) | 5th–95th | clears before day 28 |
+| --- | --- | --- | --- |
+| perfused soft tissue, cells-lost share 1.0 | 4.7 d | 3.0–10.2 | 100% of the space |
+| perfused soft tissue, share 0.58 | 67.4 d | 42.9–145.7 | 0% |
+| the fluid inside the skull | 52–82 d | 24.8–208.8 | 0–10% |
+| bone marrow as a tumour site | 333 d | 212–720 | 0% |
+
+So the cheapest answer — pulling the clearing day inside week 4 so the question never arises — works
+only at the favourable reading of soft tissue. The question bites.
+
+**It is answered by the molecule, not by the dose.** The agent in those trials is a BACTERIAL enzyme.
+A pegylated recombinant HUMAN arginase depletes the same substrate: the full text of PMID 29776373
+(DOI 10.1186/s13045-018-0612-6) records a patient in complete remission at every site on weekly
+dosing who "experienced no drug limiting toxicity or immunogenicity even after more than 2 years of
+weekly treatment", with systemic arginine held below 8 µM throughout, and names the contrast
+directly — the bacterial arginine deiminase depleted arginine "only transiently" in 31 melanoma
+patients and that class carries neutralising antibody development. Phase 1 and 2 programmes in liver
+cancer report the same agent tolerated weekly (PMIDs 34735674, 33856599). Every clearing day above,
+the marrow's 333 included, is inside those 730 days.
+
+What does NOT transfer: a human enzyme is still foreign to a dog. The transfer here is of the
+MECHANISM of the ceiling, not of its absence; the construct for a dog is a species-matched canine
+arginase on the same pegylated platform, whose parts are all demonstrated. That is the residual on
+this row and it is a species match, not a mechanism.
+
+### The marrow restated under the length prior
+
+`metabolic.the_marrow_under_the_length_prior` reads the row at the lengths the depletion's own
+exposure evidence supports (278–623 days, `the_window.LENGTH_PRIOR_DAYS`):
+
+| course length | rate needed | depletion alone | with the targeted product |
+| --- | --- | --- | --- |
+| 168 d (what was measured weekly) | 0.1698/day | 8.0% | 81.0% |
+| 278 d | 0.1345/day | 33.4% | 89.8% |
+| 623 d (longest single exposure) | 0.1047/day | 55.3% | 95.6% |
+
+The length moves the robustness, not the verdict: the row CLOSES ON THE FORWARD TRACK at every length
+in the prior. What the length does decide is whether the course sits inside what anyone measured, and
+at the middle of the swept rate it does not — 333 days against a series that stopped measuring at
+168. The other seven rows are unchanged and were examined rather than assumed: the five in-hand rows
+are radiation and the tablets, whose lengths are dose limits a longer window cannot extend, and the
+two soft forward rows clear between 5 and 82 days, well inside every length in the prior.

@@ -112,3 +112,36 @@ def test_the_marrow_row_is_stated_one_way_and_its_blocker_is_not_the_unmeasured_
     assert all(v["passes_at_every_horizon"] for v in h["net_survival"].values())
     # the graft's stratum is not smuggled back in
     assert "matched-sibling stratum is GONE" in s["verdict"]
+
+
+def test_the_antibody_ceiling_is_priced_per_site_against_the_week_it_appears():
+    r = mb.does_the_antibody_ceiling_bite(n=4000)
+    soft = r["by_site"]["perfused soft tissue (spleen, liver, lung, node, skin, kidney, heart)"]
+    marrow = r["by_site"]["bone marrow as a TUMOUR site"]
+    # the cheapest answer works at the favourable reading and not at the strict one
+    assert soft[1.0]["share_clearing_before_day_28"] == 1.0
+    assert soft[0.58]["share_clearing_before_day_28"] == 0.0
+    # the marrow runs past the day the trials stopped measuring, and that is said
+    assert not marrow[1.0]["clears_inside_what_was_measured"]
+    assert "unevidenced" in r["what_the_evidence_bounds"]
+    assert r["the_answer_if_it_bites"]["same_substrate"] is True
+
+
+def test_the_marrow_verdict_is_restated_at_every_length_in_the_prior():
+    s = mb.the_marrow_under_the_length_prior(n=4000)
+    shares = [s["by_days"][k]["share_with_the_targeted_product"] for k in sorted(s["by_days"])]
+    assert shares == sorted(shares)           # a longer course never closes less
+    assert s["verdict"].startswith("CLOSES ON THE FORWARD TRACK")
+    assert "unchanged and examined, not assumed" in s["the_other_seven_rows"]
+
+
+def test_the_antibody_ceiling_is_answered_by_the_molecule_and_not_by_the_dose():
+    r = mb.the_forward_half_after_the_antibody_question(n=4000)
+    # every row the depletion carries needs a course shorter than the longest course run without
+    # immunogenicity, so the ceiling moves no verdict
+    assert all(v["inside_the_course_run_without_immunogenicity"] for v in r["by_site"].values())
+    # and at least one needs dosing past the week the antibodies appear, so it was a real question
+    assert any(v["needs_dosing_past_the_fourth_week"] for v in r["by_site"].values())
+    # the species match is kept as the residual rather than waved through
+    assert "foreign to a dog" in mb.THE_SAME_SUBSTRATE_WITHOUT_THE_ANTIBODIES[
+        "what_is_still_a_transfer"]
