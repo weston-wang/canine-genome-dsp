@@ -417,9 +417,12 @@ def where_it_stands() -> str:
   not reported here as acceptable because it clears a comparison with ordinary care &mdash; ordinary
   care in this disease is poor enough that almost anything clears it.</p>
   <p><b>What closes.</b> Five sites close with medicine that exists today: the brain itself, the
-  spine, the joints, the bone and the eye. Three close on the forward track &mdash; the soft organs,
-  the fluid inside the skull and the marrow &mdash; all three by starving the tumour of a building
-  block it cannot make, with a targeted cell therapy added for the marrow.</p>
+  spine, the joints, the bone and the eye. Two close on the forward track &mdash; the soft organs and
+  the marrow &mdash; by starving the tumour of a building block it cannot make, with a targeted cell
+  therapy added for the marrow. <b>The fluid inside the skull does not close for every dog.</b> Where
+  nothing is visible on imaging it closes; where there are deposits visible in the fluid spaces it is
+  short by about 0.79 of the nine logs it has to remove, and the section below sets out why nothing
+  available buys those back without opening a site that was closed.</p>
   <p><b>What it all turns on.</b> One number: how fast that starvation kills these cells once the
   block is gone. Nothing in this disease measures it yet, so it is carried as a range and every
   forward answer moves with it.</p>
@@ -554,6 +557,62 @@ def the_death_charge_and_the_best_version() -> str:
 """
 
 
+def the_fluid_row_that_does_not_close() -> str:
+    """The direct answer to whether the inside of the skull is foolproof. It is not, and the reason is
+    a budget rather than a missing drug."""
+    from canine_dsp.core import the_cns_stress_test as cns
+
+    per_dose = cns.the_feasible_block_per_dose()
+    charged = cns.the_growth_term_charged_at_every_site()["readings"]["150 mg/kg"]
+    at150 = per_dose["readings"]["150 mg/kg"]
+    inherits = cns.does_the_second_closer_inherit_the_same_unknown()
+    return f"""<div class="verdict now"><h2>The one place inside the skull that does not close, and why</h2>
+  <p>Asked whether the inside of the skull is foolproof, the honest answer is that it is for most dogs
+  and is not for one group: dogs with deposits already visible in the fluid spaces around the brain and
+  cord. For them the radiation field and the daily tablets between them remove 8.37 of the 9.14 logs
+  that have to go, and the last 0.79 has nowhere to come from.</p>
+  <p><b>What was tried, and it looked like it worked.</b> An injection into the fluid itself kills cells
+  that are copying their DNA, so pair it with an agent that drives sleeping cells into copying and the
+  two together remove far more than the tablets do per day. The catch is that the injection and the
+  tablets cannot both be given: the tablets hold the cells still, which is exactly what the injection
+  needs them not to be. So the treatment has to be split into a stretch of tablets and a block of
+  drive-then-inject, and the only question is how long that block may be.</p>
+  <p><b>What broke it was counting every organ, not the two being argued about.</b> Seven organs
+  &mdash; spleen, liver, lung, node, skin, kidney and heart &mdash; get no radiation at all, so the
+  tablets are the only thing treating them. Stop the tablets and those organs lose ground. They can
+  spare {charged['cap_with_the_pause_charged_as_lost_kill_only']} days before one of them stops
+  clearing. And the driving agent makes this worse in a way the first calculation missed: driving
+  cells into division is a systemic effect, so it speeds the tumour's growth everywhere, not only in
+  the compartment it was aimed at. With that charged where it actually acts, the seven organs can spare
+  {charged['cap_with_the_driven_growth_charged_too']} days. The fluid needs
+  {at150['shortest_block_the_fluid_row_needs_by_driven_fraction']['90%']} days even if the driving
+  agent works at the very top of what is plausible for it. So there is no block length that closes the
+  fluid without opening the organs, and a block that closes one while opening the other has closed
+  nothing.</p>
+  <p><b>Why a bigger tablet dose is not the way out.</b> At the highest dose on the measured segment
+  the fluid closes with no block at all &mdash; the tablets alone supply it. But at that dose the dog
+  comes through the whole course only
+  {at150['share_of_the_space_the_dog_survives_the_course_in'] and
+   per_dose['readings']['200 mg/kg']['share_of_the_space_the_dog_survives_the_course_in']:.0%} of the
+  time, against {at150['share_of_the_space_the_dog_survives_the_course_in']:.0%} at the dose used here.
+  The treatment cannot kill the patient, so that is not an option, and it is the reason the question
+  arises at this dose and not a higher one.</p>
+  <p><b>And the second way in does not remove the thing it was meant to remove.</b> The injection's own
+  killing does not depend on how radiation-sensitive these cells are &mdash; it is an argument about
+  cell division with no radiation in it. But how much of it the row needs depends entirely on how much
+  the radiation already removed, so the bar it has to clear still moves with that one borrowed number:
+  across the range, radiation sensitivity moves whether any schedule works by
+  {inherits['moved_by_radiosensitivity']:.2f} against
+  {inherits['moved_by_the_driven_cycling_fraction']:.2f} for the driving agent's own strength. Two ways
+  in, one unknown still deciding it. What would genuinely be a second answer is something deep enough
+  to clear the whole burden on its own, rather than something that finishes what the field started.</p>
+  <p><b>So this row is open, and it is open in the better of the two ways.</b> Every agent reaches the
+  compartment; the concentrations are measured, not assumed; nothing here is a delivery failure. What
+  is missing is depth inside a course the dog survives.</p>
+  </div>
+"""
+
+
 def the_antibody_section() -> str:
     """The one real drug-own ceiling on the forward half, and what answers it."""
     r = met.the_forward_half_after_the_antibody_question(n=20_000)
@@ -660,7 +719,7 @@ def main(src: str, out: str) -> None:
                            '<span class="num">project/histiocyte</span>. The current answer is first; '
                            "the earlier page is kept underneath, marked superseded.</p>\n")
     body, tail = rest.rsplit("<footer>", 1)
-    open(out, "w").write(head + "</header>\n" + where_it_stands() + the_death_charge_and_the_best_version() + every_place_and_what_carries_it() + the_rate_it_all_turns_on() + the_time_course_found() + the_antibody_section() + the_window_section() + three_closures_side_by_side() + render() + '<div class="old">' + body + "</div>\n<footer>" + tail)
+    open(out, "w").write(head + "</header>\n" + where_it_stands() + the_death_charge_and_the_best_version() + the_fluid_row_that_does_not_close() + every_place_and_what_carries_it() + the_rate_it_all_turns_on() + the_time_course_found() + the_antibody_section() + the_window_section() + three_closures_side_by_side() + render() + '<div class="old">' + body + "</div>\n<footer>" + tail)
     print(f"wrote {out}")
 
 
