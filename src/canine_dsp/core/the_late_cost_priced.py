@@ -462,3 +462,82 @@ def both_readings_of_the_ceiling(logs_needed: float = 6.5) -> dict:
             "for an alternative; none exists. The six sessions outside the bed are charged on top in "
             "both arms, which is the ledger's conservative reading of the whole-brain field."),
     }
+
+
+#: The finest fraction size with a canine brain anchor, AS THE SERIES ACTUALLY GAVE IT: twenty
+#: fractions of 2.5 Gy, the comparator arm in 56 dogs (PMID 30308086). NOT the 21.3 fractions the late
+#: ceiling would allow, which is not a protocol anyone has delivered.
+COURSE_AT_THE_CANINE_ANCHOR = ((20, 2.5),)
+#: Days it occupies, at the same daily cadence the course of record implies (12 days for 10
+#: fractions). Four weeks of weekdays.
+COURSE_DAYS_AT_THE_ANCHOR = 26.0
+
+
+def the_anchored_schedule_scored(logs_needed: float = 6.5) -> dict:
+    """THE THIRD CORRECTION IN THIS SAME PLACE, and it goes against adopting the change.
+
+    The +0.033 reported earlier is the gain of an IDEALISED schedule: 21.3 fractions of 2.5 Gy sitting
+    exactly on the late ceiling, with the course's own length left at the ten-fraction value. Scored
+    as the series actually delivered it -- twenty fractions, which is UNDER the ceiling at 112.5 Gy2,
+    over a course of 26 days rather than 12, with ten more anaesthetic episodes -- the gain is about a
+    point, not three. Both of the differences run the same way and neither was in the first reading:
+    a published protocol does not sit on the ceiling, and a longer course gives the tumour longer to
+    regrow during it.
+    """
+    out = {}
+    for label, course, days in (
+            ("10 x 4 Gy, the course of record", rd.COURSE_OF_RECORD, rd.COURSE_DAYS),
+            ("20 x 2.5 Gy, the 56-dog comparator arm", COURSE_AT_THE_CANINE_ANCHOR,
+             COURSE_DAYS_AT_THE_ANCHOR)):
+        tumour = rd.biologically_effective_dose(course)
+        late = _late_bed(course)
+        fractions = sum(n for n, _ in course)
+        episodes = fractions + SESSIONS_OUTSIDE_THE_BED
+        regrown = rd.GROWTH_PER_DAY * days / 2.0 / rd.LN10
+        need = logs_needed + regrown
+        share = _share_of_the_prior(need, tumour)
+        death = _death_with(episodes)
+        out[label] = {
+            "tumour_bed_gy": round(tumour, 1),
+            "late_bed_gy2": round(late, 1),
+            "anaesthetic_episodes": episodes,
+            "course_days": days,
+            "logs_regrown_during_the_course": round(regrown, 3),
+            "share_of_the_class_prior_that_clears_it": share,
+            "treatment_death": round(death, 4),
+            "net_survival": round((1.0 - death) * share, 4),
+        }
+    record = out["10 x 4 Gy, the course of record"]
+    anchored = out["20 x 2.5 Gy, the 56-dog comparator arm"]
+    gain = anchored["net_survival"] - record["net_survival"]
+    return {
+        "readings": out,
+        "what_the_anchored_schedule_actually_gains": round(gain, 4),
+        "the_verdict": (
+            f"NOT ADOPTED, and the reason is arithmetic rather than caution. Scored as the series "
+            f"delivered it the anchored schedule gains {gain:.4f} of net survival, about a point, "
+            f"against the {0.033:.3f} an idealised version of it appeared to gain. Twenty fractions "
+            f"sit at {anchored['late_bed_gy2']:.1f} Gy2 rather than on the {record['late_bed_gy2']:.1f} "
+            f"the ceiling allows, and the course runs {anchored['course_days']:.0f} days instead of "
+            f"{record['course_days']:.0f}, which costs "
+            f"{anchored['logs_regrown_during_the_course'] - record['logs_regrown_during_the_course']:.3f} "
+            f"logs of regrowth and ten more anaesthetic episodes. A point of net survival is inside "
+            f"the flat band this objective already showed between 2 and 3 Gy, and by this line's own "
+            f"flatness rule a selection inside a flat band is made on what is NOT flat. What is not "
+            f"flat here is the harm anchor: the course of record's is a RANDOMISED TRIAL reporting no "
+            f"severe late effect in 57 dogs at exactly this fractionation (PMID 35775129), and the "
+            f"alternative's is a comparison that found no difference. The stronger late-effect anchor "
+            f"belongs to the schedule already on record."),
+        "and_the_earlier_claim_is_withdrawn": (
+            "The sentence 'the best version is not the recorded one' was published on the strength of "
+            "the +0.033 figure and is WITHDRAWN as stated. What survives is narrower and still worth "
+            "having: finer fractionation is better at a fixed late ceiling, the direction is robust "
+            "at both ends of the late transfer, and the course of record was selected when radiation "
+            "contributed nothing to the kill arithmetic so it was never chosen against depth at all. "
+            "It turns out to be defensible anyway, which is not the same as having been chosen."),
+        "what_would_change_it": (
+            "A canine brain series at 2.5 Gy per fraction delivered to the late ceiling rather than "
+            "under it -- that is 45 fractions, which no protocol gives -- or a late-effect anchor at "
+            "any finer fraction size strong enough to displace a randomised trial. Neither exists, "
+            "and the gap is now a stated one rather than an assumed advantage."),
+    }

@@ -7634,3 +7634,67 @@ residence in the fluid**, which is a property a construct can be designed agains
 **What this changes about the weakest row:** it no longer inherits one unknown with no second opinion.
 The verdict is unchanged — open, forward track — but the row now has two closers that fail
 differently, and that is worth more than either central estimate.
+
+## 2027-01-01 — THE ANCHORED SCHEDULE REFUSED, THE ACCESS DEVICE SCORED, AND THE S-PHASE CEILING RAISED
+
+**The twenty-fraction course is NOT adopted, and this is the third correction in the same place.** The
++0.033 was the gain of an *idealised* schedule: 21.3 fractions of 2.5 Gy sitting exactly on the late
+ceiling, with the course's own length left at the ten-fraction value. Scored as the series actually
+delivered it — **20 × 2.5 Gy, which is under the ceiling at 112.5 Gy₂, over 26 days rather than 12,
+with ten more anaesthetic episodes** — the gain is **+0.0086**, about a point:
+
+| | tumour BED | late BED | episodes | days | regrowth | share | death | net |
+|---|---|---|---|---|---|---|---|---|
+| 10 × 4 Gy, of record | 56.0 | 120.0 | 16 | 12 | 0.143 | 0.726 | 0.274 | **0.5271** |
+| 20 × 2.5 Gy, 56-dog arm | 62.5 | 112.5 | 26 | 26 | 0.311 | 0.776 | 0.310 | **0.5357** |
+
+Both differences run the same way and neither was in the first reading: a published protocol does not
+sit on the ceiling, and a longer course gives the tumour longer to regrow during it. A point of net
+survival is inside the flat band already shown between 2 and 3 Gy, so by this line's own flatness rule
+the selection is made on what is **not** flat — and that is the harm anchor. The course of record's is
+a **randomised trial reporting no severe late effect in 57 dogs at exactly this fractionation** (PMID
+35775129); the alternative's is a comparison that found no difference. The stronger late-effect anchor
+belongs to the schedule already on record. **"The best version is not the recorded one" is withdrawn
+as stated.** What survives is narrower and still worth having: finer fractionation is better at a
+fixed late ceiling, the direction is robust at both ends of the late transfer, and the course of
+record was selected when radiation contributed nothing to the kill arithmetic — so it was never chosen
+against depth, and turns out to be defensible anyway, which is not the same as having been chosen.
+What would change it: a canine brain series at 2.5 Gy delivered *to* the ceiling, which is 45
+fractions and no protocol gives, or a late-effect anchor at a finer fraction size strong enough to
+displace a randomised trial.
+
+**The access device versus the punctures, scored as alternatives rather than assumed.** On published
+harms the punctures are the cheaper arm: one seizure in 112 dogs and 8 cats and **no death** (PMID
+25041580, abstract only), against 0.042 of once-paid harm for the device. **The deciding term is in
+neither publication.** A cisternal puncture in a dog needs a general anaesthetic; a subcutaneous
+reservoir does not. Twenty doses by puncture add twenty episodes and take treatment death to **0.3428**,
+forty take it to **0.4027**, and the device costs one implantation plus its once-paid harm for
+**0.3082**. The device is cheaper by **3.5 to 9.5 points of survival**, and its own published harm, the
+infections, is the thing counting against it — it wins anyway. What would overturn it: a canine report
+of intrathecal dosing under sedation rather than general anaesthesia. That axis was searched in four
+languages for the radiation fractions and found nothing; it has **not** been searched for cisternal
+puncture specifically, and is recorded as an open search.
+
+**And the S-phase ceiling is a parent-state measurement, so it can be raised.** The 0.10–0.40 range is
+a class figure for an untreated high-grade sarcoma. This line's own rule — a measurement on the parent
+state does not bound an induced one — cuts in the agent's favour here for once. Driven into cycle:
+0.046 logs per dose at 10%, **0.301 at 50%, 0.523 at 70%, 1.0 at 90%**, so at 70% in S phase the route
+closes the nine-log row on its own at forty doses. **Nothing in the programme moves it, and everything
+in the programme moves it the wrong way:** the arrest-then-senolytic pairing holds cells in mitosis,
+which empties S phase, and neither the proteasome inhibitor nor the tablets recruits quiescent cells.
+So this is **the stop-then-kill pairing run backwards — drive-then-kill** — and the two pairings are
+mutually exclusive in the same compartment at the same time, which is a scheduling constraint rather
+than a reason to drop either. The recruiting agent is **not named**: no canine figure for driving this
+lineage into cycle was found, so the missing half is named as missing rather than filled with a class
+assumption.
+
+**Dasatinib is the example of what a real exclusion looks like on this line.** One to four orders of
+magnitude below its own canine potency in the fluid, because it is a P-glycoprotein substrate. **That
+exclusion survives a better experiment**; the readout-class refusal it replaces did not, because a
+death readout would have re-opened that one and does not touch this.
+
+**On the forward list:** a leptomeningeal-adherent cell product, with its requirement named. Its kill
+is swept over the same 0–0.30/day grid as every other cell product and credited nowhere in hand; what
+has no figure anywhere is the adhesion property that decides whether it is present in the compartment
+at all, and that half is named as missing rather than swept, because sweeping a property that may be
+absent would price a construct that does not stay.

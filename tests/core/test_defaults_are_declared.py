@@ -125,6 +125,9 @@ DECLARED: dict[str, str] = {
     "the_late_cost_priced.the_fractionation_solved.logs_needed": "the burden after debulking, 6.5 "
         "logs, the entry condition Wes confirmed; the same figure every other brain row is scored "
         "against, repeated here as a default and passed through from the caller",
+    "the_late_cost_priced.the_anchored_schedule_scored.logs_needed": "the same 6.5 logs after "
+        "debulking, against which every brain row is scored; the course's own regrowth is ADDED to it "
+        "inside the function rather than being folded into this default",
     "the_late_cost_priced.both_readings_of_the_ceiling.logs_needed": "the same 6.5 logs, passed "
         "straight to the_fractionation_solved and never read here",
     "the_late_cost_priced.the_verdict_at_both_ends_of_the_late_transfer.logs_needed": "the same 6.5 "

@@ -390,3 +390,125 @@ def the_second_closers_derived() -> dict:
             "have is a second closer with a measured kill in these cells, and the honest verdict "
             "stays: the row is open, on the forward track, with its requirement stated."),
     }
+
+
+#: The device, as published: 17 patients, 26 operations, CSF infection in 6, NO complication or death
+#: at insertion, median 59.5 punctures per unrevised device, median device survival 2,317 days
+#: (PMID 34624852). Over the 278-day course that is 0.042 of once-paid harm.
+DEVICE_HARM_OVER_THE_COURSE = 0.042
+#: The intrathecal route without a device, as published in dogs: one seizure in 112 dogs and 8 cats
+#: (PMID 25041580, abstract only). NO death is reported, so the death charge is the posterior on a
+#: zero numerator; the seizure is charged separately as a non-fatal event.
+PUNCTURE_COHORT = 112
+PUNCTURE_EVENTS = 1
+
+
+def the_device_or_the_punctures() -> dict:
+    """Scored as alternatives on net survival, the way the operation was, rather than assuming the
+    device. THE DECIDING TERM IS NOT THE ONE EITHER PUBLICATION REPORTS.
+
+    On their published harms the punctures are the cheaper arm: no death is reported in 112 dogs and 8
+    cats, against 0.042 of once-paid harm for the device. What decides it is that a cisternal puncture
+    in a dog needs a general anaesthetic and a subcutaneous port does not -- so the puncture arm buys
+    20 to 40 more anaesthetic episodes, which is the second largest term in this whole ledger, while
+    the device buys one implantation and then needle sticks through skin.
+    """
+    from . import the_late_cost_priced as lcp
+
+    base_episodes = 16
+    out = {}
+    for label, extra_episodes, once_paid in (
+            ("the punctures, 20 doses", 20, 0.0),
+            ("the punctures, 40 doses", 40, 0.0),
+            ("the device, either dose count", 1, DEVICE_HARM_OVER_THE_COURSE)):
+        death = lcp._death_with(base_episodes + extra_episodes)
+        death = 1.0 - (1.0 - death) * (1.0 - once_paid)
+        out[label] = {
+            "anaesthetic_episodes": base_episodes + extra_episodes,
+            "once_paid_harm": once_paid,
+            "treatment_death_with_the_intrathecal_arm_added": round(death, 4),
+            "what_the_route_costs_over_the_programme_without_it": round(
+                death - lcp._death_with(base_episodes), 4),
+        }
+    best = min(out, key=lambda k: out[k]["treatment_death_with_the_intrathecal_arm_added"])
+    return {
+        "readings": out,
+        "the_cheaper_arm": best,
+        "the_deciding_term": (
+            f"THE ANAESTHETICS, AND NEITHER PUBLICATION IS ABOUT THEM. A cisternal puncture in a dog "
+            f"is done under general anaesthesia; a subcutaneous reservoir is accessed through skin "
+            f"and is not. So twenty doses by puncture cost twenty anaesthetic episodes on top of the "
+            f"sixteen the programme already charges, taking treatment death to "
+            f"{out['the punctures, 20 doses']['treatment_death_with_the_intrathecal_arm_added']:.4f}, "
+            f"and forty take it to "
+            f"{out['the punctures, 40 doses']['treatment_death_with_the_intrathecal_arm_added']:.4f}. "
+            f"The device costs one implantation episode and {DEVICE_HARM_OVER_THE_COURSE} of "
+            f"once-paid harm, for "
+            f"{out['the device, either dose count']['treatment_death_with_the_intrathecal_arm_added']:.4f}. "
+            f"THE DEVICE IS CHEAPER BY "
+            f"{(out['the punctures, 20 doses']['treatment_death_with_the_intrathecal_arm_added'] - out['the device, either dose count']['treatment_death_with_the_intrathecal_arm_added']) * 100:.1f} "
+            f"TO "
+            f"{(out['the punctures, 40 doses']['treatment_death_with_the_intrathecal_arm_added'] - out['the device, either dose count']['treatment_death_with_the_intrathecal_arm_added']) * 100:.1f} "
+            f"POINTS OF SURVIVAL, and not for the reason its own paper is about: its published harm, "
+            f"the infections, is the thing that counts AGAINST it and it wins anyway."),
+        "the_published_harm_of_the_puncture_arm": (
+            f"{PUNCTURE_EVENTS} seizure in {PUNCTURE_COHORT} dogs and 8 cats, and NO death "
+            f"(PMID 25041580, abstract only). So on published harms the punctures are the cheaper "
+            f"arm and the device is the dearer one; the anaesthetics reverse it."),
+        "what_would_overturn_it": (
+            "A canine report of intrathecal dosing under sedation rather than general anaesthesia. "
+            "That axis was searched in English, Japanese, Chinese and Korean for the radiation "
+            "fractions and found nothing; it has NOT been searched for cisternal puncture "
+            "specifically, and it is the one thing that would make the punctures competitive. "
+            "Recorded as an open search rather than as a settled answer."),
+    }
+
+
+#: WHICH STATE THE S-PHASE FRACTION WAS MEASURED IN, which decides whether the intrathecal ceiling is
+#: a ceiling at all. The range above is a CLASS figure for an untreated high-grade sarcoma: the PARENT
+#: state. This line's own rule is that a measurement on the parent state does not bound an INDUCED
+#: one, and here the rule cuts in the agent's favour for once.
+S_PHASE_STATE = "parent, untreated, class figure for a high-grade sarcoma"
+
+
+def the_ceiling_can_be_raised_which_is_the_pairing_inverted() -> dict:
+    """The stop-then-kill pairing this line already carries, run backwards: an agent that drives cells
+    INTO cycle raises the ceiling of an agent that can only kill cycling cells."""
+    lo, hi = S_PHASE_FRACTION
+    doses_lo, doses_hi = INTRATHECAL_DOSES_IN_THE_WINDOW
+    raised = {}
+    for driven in (lo, 0.5, 0.7, 0.9):
+        per_dose = -math.log10(1 - driven)
+        raised[f"{driven:.0%} in S phase"] = {
+            "logs_per_dose": round(per_dose, 3),
+            "logs_over_the_window_at_20_to_40_doses": (round(per_dose * doses_lo, 2),
+                                                       round(per_dose * doses_hi, 2)),
+            "closes_the_nine_log_row_at_forty_doses": per_dose * doses_hi >= 9.0,
+        }
+    return {
+        "the_state_the_fraction_was_measured_in": S_PHASE_STATE,
+        "why_that_matters": (
+            "It is the PARENT state, so it does not bound an induced one -- the rule this line uses "
+            "to stop a resistance measurement ruling an agent out, applied in the other direction. "
+            "The S-phase fraction is not a property of the tumour alone; it is a property of the "
+            "tumour under whatever else is being given."),
+        "readings": raised,
+        "what_in_the_programme_moves_it": (
+            "Nothing that is being given now, and that is the finding: the programme's own agents "
+            "push the other way. The arrest-then-senolytic pairing HOLDS cells in mitosis, which "
+            "empties S phase; the proteasome inhibitor and the tablets both act on dividing cells and "
+            "neither recruits quiescent ones. So the intrathecal ceiling is being suppressed by the "
+            "rest of the programme rather than raised by it, and the two cannot simply be added."),
+        "the_pairing_inverted": (
+            "THE PAIRING THIS LINE ALREADY CARRIES, RUN BACKWARDS. Stop-then-kill gives an arrest and "
+            "then an agent that kills the arrested cell. Drive-then-kill gives an agent that recruits "
+            "quiescent cells into cycle and then one that kills cycling cells, and the intrathecal "
+            "S-phase agent is exactly the second half of it. At 70 per cent in S phase the route "
+            "supplies 0.52 logs a dose and closes the nine-log row at forty doses on its own. THE TWO "
+            "PAIRINGS ARE MUTUALLY EXCLUSIVE IN THE SAME COMPARTMENT at the same time, which is a "
+            "scheduling constraint rather than a reason to drop either, and is the form the rest of "
+            "this line's concurrency questions have taken."),
+        "track": "FORWARD, and the recruiting agent is NOT named here: no canine figure for driving "
+                 "this lineage into cycle was found, so the half that is missing is named as missing "
+                 "rather than filled with a class assumption.",
+    }

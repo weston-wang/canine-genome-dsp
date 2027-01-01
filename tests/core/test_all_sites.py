@@ -195,3 +195,47 @@ def test_no_candidate_is_excluded_for_want_of_a_measurement():
     assert "UNFAVOURABLE CORNER" in persistence["the_answer"]
     # the point of the exercise: the row stops inheriting one unknown with no second opinion
     assert "fail differently" in d["what_this_changes_about_the_weakest_row"]
+
+
+def test_the_device_beats_the_punctures_on_the_term_neither_paper_reports():
+    from canine_dsp.core import the_cns_stress_test as cst
+
+    d = cst.the_device_or_the_punctures()
+    rows = d["readings"]
+    # the device's own published harm counts AGAINST it and it still wins, which is the point
+    assert rows["the device, either dose count"]["once_paid_harm"] > 0.0
+    assert rows["the punctures, 20 doses"]["once_paid_harm"] == 0.0
+    assert d["the_cheaper_arm"].startswith("the device")
+    # and the deciding term is the anaesthetics, stated as such
+    assert "ANAESTHETICS" in d["the_deciding_term"]
+    # the one search that would overturn it is recorded as open rather than closed
+    assert "NOT been searched" in d["what_would_overturn_it"]
+
+
+def test_the_s_phase_ceiling_is_a_parent_state_measurement_and_can_be_raised():
+    from canine_dsp.core import the_cns_stress_test as cst
+
+    r = cst.the_ceiling_can_be_raised_which_is_the_pairing_inverted()
+    assert r["the_state_the_fraction_was_measured_in"].startswith("parent")
+    # at the parent fraction it closes nothing; driven into cycle it closes the row
+    assert not r["readings"]["10% in S phase"]["closes_the_nine_log_row_at_forty_doses"]
+    assert r["readings"]["70% in S phase"]["closes_the_nine_log_row_at_forty_doses"]
+    # and the programme's own agents push the OTHER way, which is why they cannot be added
+    assert "empties S phase" in r["what_in_the_programme_moves_it"]
+    assert r["track"].startswith("FORWARD")
+
+
+def test_the_anchored_schedule_is_refused_by_arithmetic_and_the_claim_withdrawn():
+    from canine_dsp.core import the_late_cost_priced as lcp
+
+    r = lcp.the_anchored_schedule_scored()
+    # the real schedule sits UNDER the ceiling and runs longer, and both cut the same way
+    anchored = r["readings"]["20 x 2.5 Gy, the 56-dog comparator arm"]
+    record = r["readings"]["10 x 4 Gy, the course of record"]
+    assert anchored["late_bed_gy2"] < record["late_bed_gy2"]
+    assert anchored["logs_regrown_during_the_course"] > record["logs_regrown_during_the_course"]
+    assert anchored["anaesthetic_episodes"] > record["anaesthetic_episodes"]
+    # the gain survives but is small, and the earlier headline is withdrawn in the record
+    assert 0.0 < r["what_the_anchored_schedule_actually_gains"] < 0.02
+    assert r["the_verdict"].startswith("NOT ADOPTED")
+    assert "WITHDRAWN" in r["and_the_earlier_claim_is_withdrawn"]

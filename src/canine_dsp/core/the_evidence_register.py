@@ -158,6 +158,29 @@ FORWARD: dict[str, dict] = {
 }
 
 FORWARD.update({
+    "a leptomeningeal-adherent cell product for the fluid spaces": {
+        "why_it_can_be_built": "The requirement was DERIVED rather than waited for. Dog cerebrospinal "
+                               "fluid is formed at 0.065 mL/min in 12-17 kg dogs, measured by inulin "
+                               "clearance (PubMed PMID 1119314, DOI "
+                               "10.1111/j.1600-0404.1975.tb01354.x), so the compartment is replaced "
+                               "roughly 1 to 16 times a day and a cell that neither divides nor "
+                               "adheres washes out with a half-life of 1 to 18 hours. That is shorter "
+                               "than the fastest doubling time a lymphocyte achieves even at the "
+                               "unfavourable corner. SO PERSISTENCE IN THIS COMPARTMENT IS AN "
+                               "ADHESION REQUIREMENT, not a missing report, and adhesion to a "
+                               "meningeal surface is a property a construct is designed for.",
+        "what_it_would_close": "The one row this line cannot close twice: the fluid spaces inside the "
+                               "skull in a dog with deposits visible on imaging, whose only closer "
+                               "with a measurement is the radiation field. A product that stays there "
+                               "fails on adhesion and expansion rather than on radiosensitivity.",
+        "rate": "DERIVED and swept over the same 0 to 0.30/day cell-kill grid as every other cell "
+                "product on this list, and credited nowhere in hand. What has NO figure in any "
+                "language searched is the ADHESION property that decides whether the product is "
+                "present in the compartment at all, and that half is named as missing rather than "
+                "swept, because sweeping a property that may be absent would price a construct that "
+                "does not stay.",
+        "kept_by": "core/the_cns_stress_test.py",
+    },
     "engineered cell therapy against CD204": {
         "why_it_can_be_built": "CD204 is positive in 50 of 50 canine tumours of this type and "
                                "negative in 80 of 81 others (PMID 22901707); the platform exists in "

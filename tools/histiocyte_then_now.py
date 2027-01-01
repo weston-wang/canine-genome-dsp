@@ -411,8 +411,11 @@ def where_it_stands() -> str:
   it {m['brain']['survives_the_treatment']:.0%} of the time; one whose disease showed up in the lung,
   {m['lung']['survives_the_treatment']:.0%}. That is not a guess about which dog you have &mdash;
   where the disease appears is something you can see, so each gets its own figure. The single biggest
-  part of that cost is the anaesthetics, one per radiation session, and that count was solved rather
-  than assumed.</p>
+  part of that cost is not the drugs at all. Taken apart, the operation accounts for 0.153 of the
+  0.272 and the anaesthetics for 0.069, while every drug in the programme together accounts for
+  0.033. So four fifths of the risk is the surgery and the sixteen anaesthetics, and the figure is
+  not reported here as acceptable because it clears a comparison with ordinary care &mdash; ordinary
+  care in this disease is poor enough that almost anything clears it.</p>
   <p><b>What closes.</b> Five sites close with medicine that exists today: the brain itself, the
   spine, the joints, the bone and the eye. Three close on the forward track &mdash; the soft organs,
   the fluid inside the skull and the marrow &mdash; all three by starving the tumour of a building
@@ -437,6 +440,110 @@ def where_it_stands() -> str:
   <p>The eye's own sessions, by contrast, cost nothing extra:
   {fields['episodes_if_the_eye_nests_in_the_bed_sessions']} sessions either way, because the eye and
   the bed both want ten, so one plan can cover both at full dose.</p>
+  </div>
+"""
+
+
+def the_death_charge_and_the_best_version() -> str:
+    """What the treatment's own cost is made of, whether the operation is worth it, and whether any
+    older version of this treatment was better. Written for a reader who has not followed any of it."""
+    from canine_dsp.core import every_version_of_the_cns as evc
+    from canine_dsp.core import the_cns_stress_test as cst
+    from canine_dsp.core import the_death_charge_itemised as dci
+    from canine_dsp.core import the_late_cost_priced as lcp
+
+    itemised = dci.itemised()
+    floor = dci.the_floor_for_a_dog_with_a_brain_mass()
+    ops = lcp.the_operation_scored_in_and_out()
+    ceiling = lcp.both_readings_of_the_ceiling()["readings"][
+        "the bed at the late dose the course of record delivers (120 Gy2, 110 dogs)"]
+    weakest = cst.the_weakest_link()
+    lever = cst.the_dose_lever_joined_to_the_budget()["readings"]
+    comparison = evc.the_comparison()
+    rows = "".join(
+        f"<tr><td>{e(c.episode)}</td><td class='num'>{c.what_it_carries:+.4f}</td>"
+        f"<td class='num'>{c.share_of_the_whole:.0%}</td><td>{e(c.what_would_remove_it[:170])}</td></tr>"
+        for c in itemised["rows"])
+    places = "".join(
+        f"<tr><td>{e(k)}</td><td class='num'>{v:.3f}</td></tr>"
+        for k, v in weakest["every_row_at_the_documented_window"].items())
+    versions = "".join(
+        f"<tr><td class='num'>{e(v.commit)}</td><td>{e(v.when)}</td><td>{e(v.evidence_class)}</td>"
+        f"<td class='num'>{'not modelled' if v.treatment_death is None else f'{v.treatment_death:.4f}'}</td>"
+        f"<td>{e(v.brain_tissue)}</td><td>{e(v.fluid_inside_the_skull)}</td></tr>"
+        for v in evc.VERSIONS)
+    return f"""<div class="verdict now"><h2>What the treatment's own cost is made of</h2>
+  <p>A dog whose disease shows up in the brain comes through this treatment about seven times in ten.
+  That figure was being reported against ordinary care, and ordinary care here is bad enough that
+  almost any treatment beats it, so beating it proves very little. Taken apart instead, row by row:</p>
+  <table><thead><tr><th>what is charged</th><th>what it carries</th><th>share</th>
+  <th>what would remove it</th></tr></thead><tbody>{rows}</tbody></table>
+  <p>The rows do not add up to the whole, because surviving several things in a row multiplies rather
+  than adds. <b>With the operation counted, {floor['the_floor_with_the_operation_charged']:.2f} is the
+  floor for a dog with a mass in its head.</b> The operation by itself carries
+  {floor['the_operation_alone']:.3f}, from twenty-one deaths in a hundred and sixty dogs within a
+  month, and nothing in the programme &mdash; no dose, no schedule, no drug &mdash; reaches that
+  number. The only thing that removes it is not opening the skull.</p>
+  <h3>So is the operation worth it?</h3>
+  <p>It was treated as a given until it was asked. Scored both ways, at every radiation schedule and
+  over the whole range of how much an operation actually removes, <b>it is worth doing in
+  {ops['it_pays_in']} of {len(ops['rows'])} readings</b>. Skipping it saves about fifteen points of
+  risk and costs two and a half factors of ten in how much disease is left, and the disease left over
+  matters more, because disease left over is the failure this whole exercise is written against. It
+  stops being worth it only when it would remove less than about a thirtieth of what is there &mdash;
+  and then the right answer is to irradiate the mass where it sits, which is what the one dog with a
+  confirmed clearance at autopsy actually had done.</p>
+  <h3>The schedule was inherited rather than chosen, and it is not the best one</h3>
+  <p>Radiation is given in daily sessions, and this programme gives ten of four units each. That came
+  from work on the field and the marrow, at a time when radiation was contributing nothing to the
+  killing arithmetic at all, so nobody ever asked what the schedule itself bought. Asked now: healthy
+  brain is hurt far more by a big daily dose than the tumour is helped by one, so <b>more, smaller
+  sessions deliver more killing for the same lasting harm</b>. Twenty sessions of two and a half units
+  scores {ceiling['net_survival_at_the_anchored_optimum']:.3f} against
+  {ceiling['net_survival_of_the_course_of_record']:.3f} for the schedule on record, and it carries
+  twelve more anaesthetics while winning. That is the best version of this treatment and it is not yet
+  the one written down.</p>
+  <h3>The one part that is not foolproof</h3>
+  <p>Each part of the nervous system was scored on its own, across every uncertain number at once, at
+  half and at double every window. The share of that whole space in which the cells actually reach
+  zero:</p>
+  <table><thead><tr><th>where</th><th>share of the space that reaches zero</th></tr></thead>
+  <tbody>{places}</tbody></table>
+  <p><b>The weak one is the fluid around the brain in a dog that already has visible deposits
+  there.</b> It is weak for a structural reason rather than a numerical one: every treatment that can
+  reach it is the same radiation field, so the answer rests on one borrowed number about how sensitive
+  these cells are, with no second opinion anywhere. Three other candidates had been set aside for
+  having no measurement, which is not a reason, so each was worked out from how the drug or the body
+  behaves instead. One comes back: a drug injected into the fluid that kills cells only while they are
+  copying their DNA can, at best, kill the ones copying it at that moment, and that ceiling can be
+  computed without knowing the dose. It supplies nearly enough on its own at the favourable end, and
+  it fails on something other than radiation sensitivity, which is the second opinion this row needs.
+  The thing in its way is twenty to forty needles into the lining of the brain, and an implanted port
+  turns those into one operation.</p>
+  <h3>The obvious move is the wrong one</h3>
+  <p>Raising the tablet dose does lift that weak row, from
+  {lever['100 mg/kg']['share_of_the_joint_space_the_weakest_row_reaches_zero_in']:.2f} to
+  {lever['200 mg/kg']['share_of_the_joint_space_the_weakest_row_reaches_zero_in']:.2f}. But the share
+  of the space in which the dog survives the course falls from
+  {lever['100 mg/kg']['share_of_the_space_the_dog_survives_the_course_in']:.2f} to
+  {lever['200 mg/kg']['share_of_the_space_the_dog_survives_the_course_in']:.2f} over the same
+  stretch, so put together the middle dose is the best of the three and the highest is the worst.</p>
+  <h2>Every version of this treatment, side by side</h2>
+  <p>Each line below is a real version this work has held, with the risk figure recomputed by running
+  that version's own code. Three of the eight had no such figure at all.</p>
+  <table><thead><tr><th>version</th><th>when</th><th>what counted as working</th>
+  <th>risk of the treatment</th><th>brain tissue</th><th>fluid around the brain</th></tr></thead>
+  <tbody>{versions}</tbody></table>
+  <p><b>Did an older version do better?</b> Not on the thing that matters. The October version
+  reported the biggest numbers this work has ever held, and they rest on a drug concentration read
+  eighteen times too high from its own source; they also measured out-pacing the tumour rather than
+  finishing it. <b>One older version did show a lower risk</b>,
+  {comparison['lowest_treatment_death_ever_held']['charge']:.4f} on
+  {e(comparison['lowest_treatment_death_ever_held']['when'])}, and the entire difference was a halving
+  applied to the operation for a healthy dog with nothing published behind it, which was taken back
+  out. The only real reduction anywhere here came from dropping two procedures that were buying
+  nothing. What the October work does still contribute is the idea the whole thing now runs on: the
+  problem is where you can put a treatment, not which treatment it is.</p>
   </div>
 """
 
@@ -547,7 +654,7 @@ def main(src: str, out: str) -> None:
                            '<span class="num">project/histiocyte</span>. The current answer is first; '
                            "the earlier page is kept underneath, marked superseded.</p>\n")
     body, tail = rest.rsplit("<footer>", 1)
-    open(out, "w").write(head + "</header>\n" + where_it_stands() + every_place_and_what_carries_it() + the_rate_it_all_turns_on() + the_time_course_found() + the_antibody_section() + the_window_section() + three_closures_side_by_side() + render() + '<div class="old">' + body + "</div>\n<footer>" + tail)
+    open(out, "w").write(head + "</header>\n" + where_it_stands() + the_death_charge_and_the_best_version() + every_place_and_what_carries_it() + the_rate_it_all_turns_on() + the_time_course_found() + the_antibody_section() + the_window_section() + three_closures_side_by_side() + render() + '<div class="old">' + body + "</div>\n<footer>" + tail)
     print(f"wrote {out}")
 
 
