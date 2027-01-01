@@ -4131,3 +4131,48 @@ OPEN, and the search for a target-free closer is now restricted to whole-compart
 Guard `test_the_intralesional_route_is_bounded_out_of_the_systemic_closer_job_across_the_admissible_set`, which
 asserts the monotonicity that makes the corner check valid, that no stored programme contains the NK product,
 and that the verdict names the stratum its premise fails in rather than asserting a partition nobody measured.
+
+## M.113 — how many closers each closing row has: the B systemic row has exactly one, the T systemic row has four (2027-01-01)
+
+Leave-one-out over the stored clearing programme, recomputed per agent, asking whether the row still **closes**
+(share of the transfer prior = 1.000) without it. The project instruction that a row with a single closer is one
+correction from opening is the reason this was worth the run, and the two rows come out opposite.
+
+**B systemic — every one of the six agents is load-bearing. No redundancy anywhere.**
+
+| dropped | required kill | share | closes |
+|---|---|---|---|
+| tandem CD19/CD20 CAR-T | nothing clears to 0.65/day | — | no |
+| allogeneic DLA-identical HCT (graft) | 0.36/day | 0.000 | no |
+| autologous tumour vaccine (APAVAC-type) | 0.28/day | 0.032 | no |
+| dTERT genetic vaccine | 0.15/day | 0.864 | no |
+| cytarabine ocfosfate, oral | 0.14/day | 0.931 | no |
+| cyclophosphamide | 0.12/day | **0.9998** | no |
+| *(full programme)* | 0.11/day | 1.000 | **yes** |
+
+So the B systemic closure is a **single closing combination with no slack in any slot**. Two of the six are
+catastrophic to lose (the CAR-T, without which nothing clears at any rate tested; the graft, which drops the
+share to zero) and the cyclophosphamide row is a near-miss at 0.9998 rather than a comfortable margin. Under the
+standing instruction this row is reported as **one correction from opening, six times over**.
+
+**T systemic — three of the six are droppable and the row still closes.**
+
+| dropped | required kill | share | closes |
+|---|---|---|---|
+| cyclophosphamide | 0.11/day | 1.000 | **yes** (clears 7 days sooner) |
+| autologous T-cell add-back | 0.11/day | 1.000 | **yes** (day 217 vs 186) |
+| dTERT genetic vaccine | 0.11/day | 1.000 | **yes** (day 246 vs 186) |
+| CD5 + CD7 dual-target CAR-T | nothing clears to 0.65/day | — | no |
+| cytarabine ocfosfate, oral | 0.16/day | 0.783 | no |
+| allogeneic DLA-identical HCT (graft) | 0.16/day | 0.783 | no |
+
+The T row therefore has **genuine redundancy in three slots** and three load-bearing agents. Note the shape of
+the redundancy: dropping an agent never improves the required rate, it costs **time** (day 186 → 217 → 246),
+which is exactly the kind of value M.81 showed a margin objective cannot see. Dropping cyclophosphamide actually
+clears *sooner*, so it is carrying harm without carrying the clearing.
+
+**Which way this cuts.** It inverts the usual reading of the two rows. The T lineage has been the harder one on
+every previous count (higher required rates, tighter windows, the binding toxicity axis), but its closure is the
+**robust** one; the B lineage's closure looks comfortable at 0.11/day and is in fact the **fragile** one. Any
+future correction to any of the six B agents reopens that row, and the two that matter most are the two with no
+canine efficacy measurement at all.
