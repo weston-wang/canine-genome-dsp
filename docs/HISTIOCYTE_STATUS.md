@@ -9773,3 +9773,72 @@ cannot be told apart from a roster that is complete.
 
 **Dating sweep:** of 86 core modules, 13 were last touched on 2026-08-22, before every ruling this
 project has made. The instance that mattered was found directly and is corrected above.
+
+## THE BRAIN ANSWER IS NOT STRONG ENOUGH: WHAT THE PERSISTENCE ROUTE REALLY ASKS FOR (2027-01-01)
+
+Wes: "The brain tissue answer isn't strong enough, keep looking." Two results, both computations, and
+one of them corrects a shape this line had been assuming.
+
+**THE PERSISTENCE ROUTE ASKS FOR A HALF-LIFE, NOT A POTENCY.** Every pharmacologic agent's kill decays
+with its own concentration once dosing stops, so for route (b) the elimination is not a footnote, it is
+the mechanism of the route. No function on this branch had a half-life in it and the catalogue has no
+field for one. With k(t) = k0 exp(-lambda t) and growth g, the burden falls only while k exceeds g, so
+the deepest the agent ever reaches is the integral of (k - g) to the instant k = g:
+
+    D = [k0 - g (1 + ln(k0/g))] / lambda,   lambda = ln2 / t_half
+
+Route (b) closes iff D >= R. At the top of this line's cell-kill grid (0.30/day) the half-life threshold
+is **17.7 days against the field's worst-case residual and 31.0 days against the whole burden**, and both
+sit at the top of the grid, so a shorter half-life cannot be bought back with potency at all.
+
+**WHAT IT SAYS AGAINST THE INTUITION THIS LINE WAS CARRYING.** Persistence has steeply diminishing
+returns. Because the agent must stay above growth for the whole time it works, the requirement asymptotes
+to the growth bar rather than to zero: 1.93x growth at a half-life of 180 days, 1.61x at a year, 1.41x at
+two. **Doubling the half-life from one year to two buys 0.20 of a growth rate.** So the vaccine axis is
+not cheap either, and a weak-but-lasting agent is the harder of the two things to build, not the easier:
+the depth is exactly linear in the half-life but **convex** in the rate, because an agent barely above the
+bar spends most of its integral fighting growth rather than removing cells.
+
+**AND IT SETTLES THE NUMBER BEHIND THE DOOR.** The checkpoint antibody's uncited 0.02 logs/day is *below*
+growth, so it reaches zero logs at every half-life including an infinite one. That is a stronger refusal
+than "short of 0.055": an agent below the bar is not a weak occupant of route (b), it cannot occupy it at
+all. At a canine IgG's own half-life of about 21 days the requirement is 0.270 logs/day, fourteen times
+the figure recorded, so granting that number its provenance would not open the route either.
+
+**THE BRAIN REFUSAL WAS DERIVED IN THE WRONG STATE.** Nineteen of nineteen dogs with histiocytic sarcoma
+involving the central nervous system had meningeal enhancement, "often profound and **remote from the
+primary mass lesion**", with pleocytosis in every dog whose cerebrospinal fluid was examined (PubMed
+25711602, DOI 10.1111/jvim.12554; fourteen brain, five spinal cord). The load-bearing word is *remote*:
+enhancement at meninges where no mass was is the only observation anyone has of the barrier's state at a
+site with no visible disease, which is exactly what the occult residual is. The senolytic's reach prior of
+0.001-0.05 is an **intact-barrier** prior, correctly built from molecular size, protein binding and
+efflux. A disrupted barrier does not hold a large, highly bound efflux substrate out; what remains is the
+free concentration in plasma, which is the ceiling and needs no measurement.
+
+The row still closes iff the realised fraction of the in-dish effect is at least 0.33. What moves is the
+ceiling on that fraction, from 0.05 to 1.0. At an enhancing lesion (class prior 0.2-1.0, labelled as a
+class assumption) the row closes over 0.837 of the prior at the easier requirement and 0.425 at the
+harder; at an intact one it closes over none of it, as before.
+
+**THE NARROWING, AND IT IS REAL.** Those dogs were imaged at presentation, with brain herniation among the
+findings and a median survival of three days. Enhancement around a clinical mass in a dying dog does not
+establish enhancement at a residual left by a clearing course, and a course plus corticosteroids reduce
+enhancement by construction. So this does not replace the intact prior, it widens the space, and the share
+of dogs is not the verdict. What survives the narrowing is the *remote* enhancement, which was not read at
+the mass, and the pleocytosis, which says leucocyte traffic into this compartment in this tumour is the
+presenting finding rather than a hope -- bearing directly on the class the half-life theorem points at.
+
+**WHY IT IS WORTH MORE THAN A BETTER RADIOSENSITIVITY, AND WHAT IT IS NOT.** Brain tissue, the spine and
+the clear-fluid row rest on one closer and it is the field, failing over the bottom 44% of the
+radiosensitivity. A covering that fails when the residual's barrier is intact fails for a reason with
+nothing to do with alpha. That is the independence those rows have been short of. **It is not a closure:**
+the row is still open, now on a named state rather than on an arithmetic impossibility. It does not fix the
+other half of the pair either -- the arrest is the microtubule tablets, already recorded as credited in the
+wrong state against a quiet deposit, and the enhancement finding helps the senolytic arrive and says
+nothing about whether the arrest happens. A re-score in the same state is owed to every other refusal on
+this branch that rests on an intact barrier: the antibody access of 0.001 at the parenchyma, the vehicle's
+enhancement requirement, and the tablets' brain exposure.
+
+Axes searched: agent class and mechanism, delivery and barrier state, pharmacokinetics (the half-life
+axis, new to this line), immune effector trafficking, and radiation. Languages: English, Japanese, Chinese
+and Korean; the Japanese, Chinese and Korean searches returned nothing that adds a rate on this axis.

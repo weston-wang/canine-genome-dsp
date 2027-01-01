@@ -1377,10 +1377,98 @@ def test_the_forward_list_has_no_consumer_and_that_is_reported_as_a_roster_not_a
             if isinstance(node, ast.ImportFrom) and any(
                     a.name == "the_evidence_register" for a in node.names):
                 readers.append(path.name)
-    # One core module imports it, and for the grid rather than for the list.
-    assert len(readers) <= 1, f"the list gained consumers: {readers}"
+    # The claim is about the FORWARD ROSTER, not about the module: importing the register for the
+    # cell-kill grid is not reading the roster. Pinning this to a COUNT of importers made it fail on
+    # an unrelated addition, which is a guard defending its own phrasing. Assert the name instead.
+    assert readers, "the register must still be imported somewhere, or this check is vacuous"
+    for name in readers:
+        for node in ast.walk(ast.parse((core / name).read_text())):
+            if isinstance(node, ast.Attribute) and node.attr == "FORWARD":
+                raise AssertionError(
+                    f"{name} now reads the forward roster; the defect this records has been "
+                    "repaired and the report must be rewritten, not the guard loosened")
     r = thm.the_persistence_requirement_corrected_and_what_reads_the_forward_list()[
         "WHAT_READS_THE_FORWARD_LIST"]
     assert r["consumers_in_the_computation_path"].startswith("NONE")
     assert "ROSTER, NOT" in r["*** BUT THE EXPOSURE IS NARROWER THAN THE WORSE READING ***"]
     assert "BY HAND" in r["THE_REAL_DEFECT"]
+
+
+def test_the_persistence_depth_is_linear_in_the_half_life_and_convex_in_the_rate():
+    """The theorem's whole force is the SHAPE. Doubling the half-life doubles the depth exactly;
+    doubling the rate does MORE than double it, because of the g ln(k0/g) term. A guard on the numbers would not
+    catch a later session replacing the closed form with something that happens to agree at a point."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    d1 = thm._depth_a_decaying_agent_can_reach(0.30, 30.0)
+    d2 = thm._depth_a_decaying_agent_can_reach(0.30, 60.0)
+    assert abs(d2 - 2.0 * d1) < 1e-9, "depth must be exactly linear in the half-life"
+    # CONVEX in the rate: an agent barely above the bar spends most of its integral fighting
+    # growth, so each further unit of rate buys MORE than the last. That is the opposite shape from
+    # the half-life, and it is why the two are not interchangeable.
+    step = [thm._depth_a_decaying_agent_can_reach(k, 30.0) for k in (0.10, 0.20, 0.30, 0.40)]
+    gains = [b - a for a, b in zip(step, step[1:])]
+    assert gains == sorted(gains), "depth must be convex in the rate"
+    assert all(g > 0 for g in gains), "and still increasing in it"
+
+
+def test_an_agent_below_the_growth_bar_reaches_nothing_at_any_half_life():
+    """Why the uncited 0.02 logs/day cannot occupy route (b): not that it is weak, but that the
+    burden never falls at all. Asserted as the reason -- zero depth -- and at a half-life long
+    enough that any agent above the bar would clear the whole burden."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    from canine_dsp.core import radiation_depth as rd
+    below = 0.02
+    assert below < rd.GROWTH_PER_DAY
+    assert thm._depth_a_decaying_agent_can_reach(below, 10_000.0) == 0.0
+    just_above = rd.GROWTH_PER_DAY * 1.5
+    assert thm._depth_a_decaying_agent_can_reach(just_above, 10_000.0) > thm._whole_burden_logs()
+
+
+def test_the_persistence_requirement_falls_towards_growth_and_never_to_zero():
+    """The finding that runs against the intuition this line was carrying. The requirement must be
+    DECREASING in the half-life and BOUNDED BELOW by the growth bar, so that no amount of
+    persistence makes the route free."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    from canine_dsp.core import radiation_depth as rd
+    needs = [thm._rate_needed_at(t, thm.WORST_CASE_FIELD_RESIDUAL_LOGS)
+             for t in thm.HALF_LIVES_READ_AT_DAYS]
+    assert needs == sorted(needs, reverse=True), "requirement must fall as the half-life grows"
+    assert min(needs) > rd.GROWTH_PER_DAY, "it may approach the growth bar but never reach it"
+    assert thm._rate_needed_at(10_000.0, thm.WORST_CASE_FIELD_RESIDUAL_LOGS) > rd.GROWTH_PER_DAY
+
+
+def test_the_brain_state_finding_widens_the_prior_rather_than_replacing_it():
+    """The refusal is not reversed. The intact prior must still be read, and must still close
+    nothing, so that a later session cannot quote the enhancement finding as a closure."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    intact_top = thm.UNBOUND_BRAIN_TO_PLASMA_PRIOR[1]
+    needs = thm.FRACTION_OF_THE_IN_DISH_EFFECT_THE_ROW_NEEDS[0]
+    assert intact_top < needs, "the intact state must still fail over its whole prior"
+    enhancing_top = thm.ENHANCING_LESION_TO_PLASMA_PRIOR[1]
+    assert enhancing_top <= 1.0, (
+        "the ceiling follows from free drug in tissue not exceeding free drug in plasma")
+    assert enhancing_top > needs, "and the enhancing state must be able to meet the requirement"
+    out = thm.was_the_brain_refusal_derived_in_the_state_this_tumour_presents_in()
+    assert "IT IS NOT A CLOSURE" in out["WHY_THIS_IS_WORTH_MORE_THAN_A_BETTER_RADIOSENSITIVITY"]
+
+
+def test_the_enhancement_series_is_read_as_bounding_presentation_not_the_residual():
+    """The narrowing that runs against the finding has to stay attached to it: the series was imaged
+    at presentation, and the guard asserts the record says so rather than asserting a number."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    out = thm.was_the_brain_refusal_derived_in_the_state_this_tumour_presents_in()
+    narrowing = out["THE_NARROWING_THAT_RUNS_AGAINST_THIS_AND_IT_IS_REAL"]
+    assert "AT PRESENTATION" in narrowing
+    assert "NOT the residual" in narrowing
+    assert "25711602" in out["THE_MEASUREMENT_AND_IT_IS_IN_THIS_TUMOUR_AND_THIS_COMPARTMENT"]
+
+
+def test_the_second_closer_is_claimed_to_fail_for_a_reason_unrelated_to_the_radiosensitivity():
+    """Why this is worth more than a better alpha. The guard asserts the INDEPENDENCE claim, which
+    is the thing that would be wrong if a later session made the senolytic depend on the field."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    out = thm.was_the_brain_refusal_derived_in_the_state_this_tumour_presents_in()
+    why = out["WHY_THIS_IS_WORTH_MORE_THAN_A_BETTER_RADIOSENSITIVITY"]
+    assert "nothing to do with alpha" in why
+    assert "RESIDUAL'S BARRIER IS INTACT" in why
+    assert "only one of them moves" in out["WHAT_IT_DOES_NOT_FIX"]

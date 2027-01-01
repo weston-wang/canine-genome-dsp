@@ -98,7 +98,37 @@ def _the_two_axes_missed_entirely() -> dict:
     route_c = thm.is_the_small_residual_route_empty_or_satisfied()
     papers = thm.what_each_paper_behind_the_outcome_graded_agent_is_consumed_for()
     corr = thm.the_persistence_requirement_corrected_and_what_reads_the_forward_list()
+    halflife = thm.what_the_persistence_route_requires_is_a_half_life_not_a_potency()
+    state = thm.was_the_brain_refusal_derived_in_the_state_this_tumour_presents_in()
     return {
+        "the_persistence_route_asks_for_a_half_life_not_a_potency":
+            halflife["THE_PREMISE_NOBODY_WROTE_DOWN"],
+        "the_persistence_theorem": halflife["the_theorem"],
+        "what_persistence_requires_by_half_life_against_the_worst_case_residual":
+            halflife["the_requirement_by_half_life_against_the_fields_worst_case_residual"],
+        "what_persistence_requires_by_half_life_against_the_whole_burden":
+            halflife["the_requirement_by_half_life_against_the_whole_burden"],
+        "persistence_has_steeply_diminishing_returns":
+            halflife["WHAT_THIS_SAYS_AGAINST_MY_OWN_EXPECTATION"],
+        "the_uncited_rate_is_below_growth_so_it_cannot_occupy_the_route_at_any_half_life":
+            halflife["WHAT_IT_SAYS_ABOUT_THE_NUMBER_BEHIND_THE_DOOR"],
+        "the_persistence_failure_region": halflife["the_failure_region"],
+        "what_class_of_agent_the_persistence_route_points_at":
+            halflife["WHAT_THE_SEARCH_SHOULD_BE_FOR_AND_IT_IS_NOT_A_DRUG"],
+        "the_brain_refusal_was_derived_in_an_intact_barrier_state":
+            state["WHAT_IT_DOES_TO_THE_REFUSAL"],
+        "the_measurement_of_the_state_in_this_tumour":
+            state["THE_MEASUREMENT_AND_IT_IS_IN_THIS_TUMOUR_AND_THIS_COMPARTMENT"],
+        "the_brain_rows_verdict_at_both_ends_of_the_state":
+            state["the_verdict_at_both_ends_of_the_new_prior"],
+        "the_narrowing_against_the_enhancement_finding":
+            state["THE_NARROWING_THAT_RUNS_AGAINST_THIS_AND_IT_IS_REAL"],
+        "what_survives_that_narrowing": state["WHAT_SURVIVES_THE_NARROWING"],
+        "why_a_second_closer_failing_for_another_reason_beats_a_better_alpha":
+            state["WHY_THIS_IS_WORTH_MORE_THAN_A_BETTER_RADIOSENSITIVITY"],
+        "what_the_enhancement_finding_does_not_fix": state["WHAT_IT_DOES_NOT_FIX"],
+        "the_re_score_owed_to_every_intact_barrier_refusal":
+            state["RE_SCORE_OWED_ACROSS_THE_LINE"],
         "correction_to_the_persistence_requirement_i_reported_twice": corr["*** THE CORRECTION ***"],
         "why_indefinitely_was_the_wrong_specification": corr["why_the_wrong_half_matters"],
         "what_does_not_change_about_the_persistence_requirement": corr["what_does_not_change"],

@@ -17,6 +17,8 @@ THE SWEEPS ARE KEPT. They are the robustness statement. They are no longer the a
 
 from __future__ import annotations
 
+import math
+
 from . import all_sites as asites
 from . import radiation_depth as rd
 from . import the_cns_stress_test as cns
@@ -26,6 +28,13 @@ from . import the_cns_stress_test as cns
 ADMISSIBLE_ALPHA_PER_GY = (0.12, 0.48)
 #: Logs the tumour adds back over the radiation course itself, at the CNS growth bar.
 GROWTH_OVER_THE_COURSE_LOGS = rd.GROWTH_PER_DAY * rd.COURSE_DAYS / rd.LN10
+
+
+def _whole_burden_logs() -> float:
+    """Post-operative burden plus what the tumour adds back over the course, read from the
+    modules that own each half rather than written again here."""
+    from . import escape_by_escape as ebe
+    return ebe.LOGS_AFTER_THE_OPERATION + GROWTH_OVER_THE_COURSE_LOGS
 
 
 def _logs_per_unit_alpha(course) -> float:
@@ -3946,4 +3955,202 @@ def the_persistence_requirement_corrected_and_what_reads_the_forward_list() -> d
                 "list must never empty is satisfied by the roster alone. A ROSTER THAT NOTHING ITERATES "
                 "CANNOT BE TOLD APART FROM A ROSTER THAT IS COMPLETE."),
         },
+    }
+
+
+# ------------------------------------------- what the persistence route requires of an agent, in closed form
+
+#: Brain growth bar, repeated here only as a local name; the figure is radiation_depth's.
+_G = rd.GROWTH_PER_DAY
+#: The field's worst-case residual and the whole post-operative burden, in logs.
+WORST_CASE_FIELD_RESIDUAL_LOGS = RESIDUAL_AT_THE_UNFAVOURABLE_END_LOGS
+#: Half-lives the requirement is read at, in days: a small molecule, a canine IgG, and immune memory.
+HALF_LIVES_READ_AT_DAYS = (12.0, 21.0, 30.0, 60.0, 90.0, 180.0, 365.0, 730.0)
+
+
+def _depth_a_decaying_agent_can_reach(k_zero: float, half_life_days: float) -> float:
+    """Logs removed by an agent whose kill decays with its own concentration, at best timing.
+
+    The kill rate after the last dose is k(t) = k_zero * exp(-lambda t), lambda = ln2 / half-life.
+    The burden falls only while k(t) exceeds growth, so the deepest the agent ever gets is the
+    integral of (k - g) up to the instant k(T*) = g, and after that the burden rises again. That
+    instant is T* = ln(k_zero/g)/lambda, and the integral evaluates in closed form.
+    """
+    if k_zero <= _G:
+        return 0.0
+    lam = math.log(2.0) / half_life_days
+    return (k_zero - _G * (1.0 + math.log(k_zero / _G))) / lam
+
+
+def _rate_needed_at(half_life_days: float, logs: float) -> float:
+    """Invert the depth expression in k_zero. Monotone in k_zero above g, so bisect."""
+    lo, hi = _G + 1e-12, 5.0
+    for _ in range(300):
+        mid = 0.5 * (lo + hi)
+        if _depth_a_decaying_agent_can_reach(mid, half_life_days) < logs:
+            lo = mid
+        else:
+            hi = mid
+    return hi
+
+
+def what_the_persistence_route_requires_is_a_half_life_not_a_potency() -> dict:
+    """The requirement behind route (b)'s door, derived rather than asserted.
+
+    THE POSITION THIS REPLACES. The only agent ever put behind that door is the checkpoint antibody
+    at an uncited 0.02 logs/day, and this line has twice reported the requirement as "exceed the
+    0.055 growth bar". That is NECESSARY AND NOWHERE NEAR SUFFICIENT, and the gap is not a detail:
+    it is the whole reason the route looked shut.
+    """
+    need_residual = {}
+    need_whole = {}
+    for t_half in HALF_LIVES_READ_AT_DAYS:
+        need_residual[t_half] = _rate_needed_at(t_half, WORST_CASE_FIELD_RESIDUAL_LOGS)
+        need_whole[t_half] = _rate_needed_at(t_half, _whole_burden_logs())
+    from . import the_evidence_register as er
+    grid_top = er.CELL_KILL_GRID_PER_DAY[1]
+    longest_that_fails = max(t for t, k in need_residual.items() if k > grid_top)
+    return {
+        "THE_PREMISE_NOBODY_WROTE_DOWN": (
+            "EVERY PHARMACOLOGIC AGENT'S KILL DECAYS WITH ITS OWN CONCENTRATION once dosing stops. "
+            "Route (b) asks what keeps killing AFTER the last dose, so the agent's elimination is not "
+            "a pharmacokinetic footnote, IT IS THE MECHANISM OF THE ROUTE. No function on this line "
+            "had a half-life in it, and the catalogue has no field for one."),
+        "the_theorem": (
+            "With k(t) = k0 exp(-lambda t) and growth g, the burden falls only while k exceeds g, so "
+            "the deepest the agent reaches is the integral of (k - g) to the instant k = g: "
+            "D = [k0 - g(1 + ln(k0/g))] / lambda, with lambda = ln2 / t_half. Route (b) closes iff "
+            "D >= R. TWO CONSEQUENCES: k0 > g is necessary and NOT sufficient, which is the surviving "
+            "half of this line's own correction; and for fixed k0 the condition is PURELY A HALF-LIFE "
+            "THRESHOLD, t_half >= R ln2 / [k0 - g(1 + ln(k0/g))]."),
+        "the_requirement_by_half_life_against_the_fields_worst_case_residual": {
+            f"{t:.0f} d": f"{k:.4f} logs/day ({k / _G:.2f}x growth)" for t, k in need_residual.items()},
+        "the_requirement_by_half_life_against_the_whole_burden": {
+            f"{t:.0f} d": f"{k:.4f} logs/day ({k / _G:.2f}x growth)" for t, k in need_whole.items()},
+        "WHAT_THIS_SAYS_AGAINST_MY_OWN_EXPECTATION": (
+            "PERSISTENCE HAS STEEPLY DIMINISHING RETURNS, WHICH IS THE OPPOSITE OF THE INTUITION THAT "
+            "A MECHANISM LASTING FOR YEARS NEEDS ALMOST NOTHING. Because the agent must stay ABOVE "
+            f"growth for the whole time it works, the requirement asymptotes to g rather than to zero: "
+            f"{need_residual[365.0] / _G:.2f}x growth at a year, {need_residual[730.0] / _G:.2f}x at "
+            "two. Doubling the half-life from one year to two buys 0.20 of a growth rate. SO THE "
+            "VACCINE AXIS IS NOT CHEAP EITHER, and the duty discount that flattened it was wrong in "
+            "the opposite direction from what a correction of that discount would suggest."),
+        "WHAT_IT_SAYS_ABOUT_THE_NUMBER_BEHIND_THE_DOOR": (
+            f"The checkpoint antibody's uncited 0.02 logs/day is BELOW GROWTH, so it reaches zero logs "
+            "at every half-life, including an infinite one. That is a stronger refusal than 'it is "
+            "short of 0.055': an agent below the growth bar is not a weak occupant of route (b), IT "
+            "CANNOT OCCUPY IT AT ALL. And at a canine IgG's own half-life of about 21 days the "
+            f"requirement is {need_residual[21.0]:.3f} logs/day, "
+            f"{need_residual[21.0] / 0.02:.0f} TIMES the figure recorded, so even granting the number "
+            "its provenance would not open the route."),
+        "the_failure_region": (
+            f"exactly {{(k0, t_half) : [k0 - g(1 + ln(k0/g))] t_half / ln2 < R}}. At the top of this "
+            f"line's cell-kill grid ({grid_top:.2f}/day) the threshold is "
+            f"{WORST_CASE_FIELD_RESIDUAL_LOGS * math.log(2) / (grid_top - _G * (1.0 + math.log(grid_top / _G))):.1f} "
+            f"days of half-life against the residual and "
+            f"{_whole_burden_logs() * math.log(2) / (grid_top - _G * (1.0 + math.log(grid_top / _G))):.1f} "
+            f"against the whole burden. BOTH THRESHOLDS ARE AT THE TOP OF THE GRID, so a shorter "
+            "half-life cannot be bought back with potency inside this catalogue at all, and the "
+            f"shortest half-life read here ({min(HALF_LIVES_READ_AT_DAYS):.0f} days) fails against the "
+            "residual by a factor of "
+            f"{need_residual[min(HALF_LIVES_READ_AT_DAYS)] / grid_top:.2f} on the rate."),
+        "WHAT_THE_SEARCH_SHOULD_BE_FOR_AND_IT_IS_NOT_A_DRUG": (
+            "The depth is EXACTLY LINEAR IN THE HALF-LIFE and CONVEX IN THE RATE above the bar, so every "
+            "further day of half-life buys the same depth as the last while every further unit of "
+            "rate buys MORE than the last -- an agent barely above the bar spends most of its "
+            "integral fighting growth rather than removing cells. THE TWO ARE THEREFORE NOT "
+            "INTERCHANGEABLE, and a weak-but-lasting agent is the harder of the two things to "
+            "build, not the easier. That inverts how this catalogue prices agents, which is a "
+            "rate times a duty over 278 days and therefore penalises precisely the property route (b) "
+            "is asking for -- the same defect the vaccine audit found, now with the arithmetic that "
+            "says how large it is. AN AGENT WHOSE CONCENTRATION IS MAINTAINED BY ITS OWN DIVISION "
+            "RATHER THAN BY DOSING HAS NO DECAY TERM AT ALL, which is why a living effector and not a "
+            "molecule is the class that can occupy this route."),
+    }
+
+
+# -------------------------------------- the state the residual sits in, against the state the prior assumed
+
+#: PubMed 25711602, DOI 10.1111/jvim.12554 -- nineteen dogs with histiocytic sarcoma involving the CNS,
+#: this tumour and this compartment. MENINGEAL ENHANCEMENT IN ALL NINETEEN, "often profound and remote
+#: from the primary mass lesion", and pleocytosis in every dog whose CSF was examined. Fourteen brain,
+#: five spinal cord; fifteen of nineteen confined to the CNS. Median survival three days.
+DOGS_IN_THE_CNS_SERIES = 19
+DOGS_WITH_MENINGEAL_ENHANCEMENT = 19
+#: An intact barrier holds a large, highly bound efflux substrate out; a disrupted one does not, and the
+#: free concentration in the lesion cannot exceed the free concentration in plasma. So the ceiling is one
+#: and the class range for an ENHANCING lesion is labelled a class assumption, not a measurement.
+ENHANCING_LESION_TO_PLASMA_PRIOR = (0.2, 1.0)
+
+
+def was_the_brain_refusal_derived_in_the_state_this_tumour_presents_in() -> dict:
+    """The senolytic refusal rests on an INTACT-barrier prior. This tumour does not present intact.
+
+    Not a reversal: the refusal's three arguments are each correct for the state they were derived in.
+    What changes is WHICH STATE the occult residual is in, and that is a measurement in this tumour.
+    """
+    lo_need, hi_need = FRACTION_OF_THE_IN_DISH_EFFECT_THE_ROW_NEEDS
+    lo_enh, hi_enh = ENHANCING_LESION_TO_PLASMA_PRIOR
+    share_if_enhancing = max(0.0, (hi_enh - lo_need)) / (hi_enh - lo_enh)
+    share_if_enhancing_hard = max(0.0, (hi_enh - hi_need)) / (hi_enh - lo_enh)
+    rule_of_three_floor = 1.0 - 3.0 / DOGS_IN_THE_CNS_SERIES
+    return {
+        "THE_MEASUREMENT_AND_IT_IS_IN_THIS_TUMOUR_AND_THIS_COMPARTMENT": (
+            f"{DOGS_WITH_MENINGEAL_ENHANCEMENT} of {DOGS_IN_THE_CNS_SERIES} dogs with histiocytic "
+            "sarcoma involving the central nervous system had MENINGEAL ENHANCEMENT, 'often profound "
+            "and REMOTE FROM THE PRIMARY MASS LESION', with pleocytosis in every dog whose "
+            "cerebrospinal fluid was examined (PubMed 25711602, DOI 10.1111/jvim.12554, nineteen dogs, "
+            "fourteen brain and five spinal cord). THE LOAD-BEARING WORD IS REMOTE: enhancement at "
+            "meninges where no mass was is the only observation anyone has of the barrier's state AT "
+            "A SITE WITH NO VISIBLE DISEASE, which is exactly what the occult residual is."),
+        "WHAT_IT_DOES_TO_THE_REFUSAL": (
+            "The senolytic's reach prior of 0.001-0.05 is an INTACT-BARRIER prior, and correctly so: "
+            "it was built from molecular size, protein binding and efflux, which are the properties "
+            "that matter when the barrier is the only thing in the way. A DISRUPTED BARRIER DOES NOT "
+            "HOLD A LARGE, HIGHLY BOUND EFFLUX SUBSTRATE OUT -- what remains is the free "
+            "concentration in plasma, which is the ceiling and needs no measurement. So the prior was "
+            "not wrong; IT WAS READ IN THE WRONG STATE, which is this line's own rule about a "
+            "parent-state measurement arriving from the other direction."),
+        "the_inequality_unchanged": (
+            f"the row still closes iff the realised fraction of the in-dish effect is at least "
+            f"{lo_need:.2f}. What moves is the ceiling on that fraction, from {UNBOUND_BRAIN_TO_PLASMA_PRIOR[1]} "
+            f"to {hi_enh:.1f}."),
+        "the_verdict_at_both_ends_of_the_new_prior": (
+            f"At an enhancing lesion the prior is {lo_enh}-{hi_enh} (a class assumption, labelled): the "
+            f"row closes over {share_if_enhancing:.3f} of it at the easier requirement and "
+            f"{share_if_enhancing_hard:.3f} at the harder. At an intact one it closes over NONE of the "
+            "prior, as before. SO THE ROW IS DECIDED BY ONE NAMED QUANTITY -- whether the residual "
+            "sits behind a disrupted barrier -- AND BY NOTHING ELSE, which is a far better place than "
+            "a shortfall of two orders of magnitude."),
+        "THE_NARROWING_THAT_RUNS_AGAINST_THIS_AND_IT_IS_REAL": (
+            "Those nineteen dogs were imaged AT PRESENTATION, with brain herniation among the "
+            "findings and a median survival of three days. Enhancement around a clinical mass in a "
+            "dying dog does not establish enhancement at a residual left by a clearing course, and a "
+            "course plus corticosteroids reduce enhancement by construction. SO THIS DOES NOT REPLACE "
+            "THE INTACT PRIOR, IT WIDENS THE SPACE: the residual's state lies somewhere between the "
+            "two and the share of dogs is not the verdict. The rule-of-three floor on the presenting "
+            f"series is {rule_of_three_floor:.3f} and it bounds presentation, NOT the residual."),
+        "WHAT_SURVIVES_THE_NARROWING": (
+            "The remote enhancement does, because it was not read at the mass. And the pleocytosis "
+            "does: inflammatory cells were in the cerebrospinal fluid of every dog examined, so "
+            "leucocyte traffic into this compartment in this tumour is the PRESENTING FINDING rather "
+            "than a hope -- which bears directly on the class the half-life theorem points at, since "
+            "a living effector's arrival is the thing that would otherwise need assuming."),
+        "WHY_THIS_IS_WORTH_MORE_THAN_A_BETTER_RADIOSENSITIVITY": (
+            "Brain tissue, the spine and the clear-fluid row rest on ONE closer and it is the field, "
+            "failing over the bottom 44% of the radiosensitivity. A covering that fails when THE "
+            "RESIDUAL'S BARRIER IS INTACT fails for a reason with nothing to do with alpha. That is "
+            "the independence those three rows have been short of, and it is the second closer this "
+            "site did not have. IT IS NOT A CLOSURE: the row is still open, now on a named state "
+            "rather than on an arithmetic impossibility."),
+        "WHAT_IT_DOES_NOT_FIX": (
+            "The pair is ARREST then senolytic, and the arrest is the microtubule tablets, which "
+            "require mitosis and are already recorded as credited in the wrong state against a quiet "
+            "deposit. The enhancement finding helps the senolytic ARRIVE and does nothing for whether "
+            "the arrest happens. Two state defects on one row, and only one of them moves."),
+        "RE_SCORE_OWED_ACROSS_THE_LINE": (
+            "Every refusal on this branch that rests on an intact barrier was derived in the same "
+            "state: the antibody access of 0.001 at the parenchyma, the vehicle's enhancement "
+            "requirement, and the tablets' brain exposure. None is reversed here and each is owed the "
+            "same question."),
     }
