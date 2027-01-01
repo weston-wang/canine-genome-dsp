@@ -193,8 +193,11 @@ THE_EYE_FIELD = {
                                                  "dose; the whole brain could only share FRACTIONS, "
                                                  "which splits a boost and costs the bed its depth",
     "the_named_condition": "dose to normal brain from an orbital field, against the 30 Gy "
-                           "whole-brain ceiling. No canine series reports it, so it is a condition "
-                           "and not a credit",
+                           "whole-brain ceiling. PRICED and discharged: see "
+                           "the_orbital_field_on_the_brain. It does not breach, because the ceiling "
+                           "is a gEUD over the whole brain and this field covers at most a tenth of "
+                           "it; daily image guidance is named as part of the field because setup "
+                           "error is the only term that is not geometry",
     "stratum": "only a dog with uveal involvement pays it at all",
 }
 
@@ -218,4 +221,113 @@ def every_field_in_the_count() -> dict:
             "dose; two volumes sharing FRACTIONS split a boost and one of them loses depth. So the "
             "eye costs no episodes in a dog that needs it, on the named condition, and the count "
             "stays at 26 for a dog that does not."),
+    }
+
+
+# ---------------------------------------------------------------------------------------------
+# THE ORBITAL FIELD'S DOSE TO NORMAL BRAIN, PRICED RATHER THAN NAMED AS A CONDITION
+# ---------------------------------------------------------------------------------------------
+#: "No canine series reports it, so it is a condition" is the stopping point the user's rule bars.
+#: The quantity is geometry and beam physics, both of which can be computed, and two canine anchors
+#: bound it at either end.
+#: GEOMETRY. In a non-large breed the brain sits immediately behind the orbital apex. The distance
+#: from the back of the globe to the frontal lobe is swept 5-20 mm, the range that spans a
+#: brachycephalic skull (where the orbit is shallow and the brain close) and a small mesaticephalic
+#: one. No canine measurement of that distance is published per breed, so it is a declared range.
+#: SETUP. Canine head IMRT without image guidance carries a mean composite offset of 5.9 +/- 3.3 mm,
+#: and that series reports overdosing of EYES AND BRAIN when it is not corrected
+#: (PMID 20166402 / DOI 10.1111/j.1740-8261.2009.01629.x). Drawn per course, not per fraction,
+#: because a systematic setup error is what moves a field edge.
+#: FALLOFF. Outside a conformal photon field the dose falls from the prescription to about half over
+#: 5 mm and to about a fifth over 10 mm. That is a property of the beam, not of the species.
+#: HARM AT THE OTHER END. Seven dogs with stage IV nasal tumours and INTRACRANIAL EXTENSION took
+#: high-dose hypofractionated arc therapy with the brain inside or abutting the target and had NO
+#: grade III or IV toxicity (PMID 36272534 / DOI 10.1016/j.tcam.2022.100737). Zero of seven, so the
+#: harm is carried as a rule-of-three bound rather than as zero.
+GLOBE_TO_FRONTAL_LOBE_MM = (5.0, 20.0)
+SETUP_OFFSET_MM = (5.9, 3.3)
+FALLOFF_HALF_AT_MM = 5.0
+ORBITAL_COURSE = ((10, 4.0),)
+SEVERE_HARM_WITH_BRAIN_IN_THE_FIELD = (0, 7)
+
+
+def _the_eye_harm_both_ways() -> dict:
+    """The 0-of-7 bound read at face value and read against the dose it was measured at. Reported
+    both ways because the two disagree about whether the eye's field is affordable."""
+    from . import survivable as sv
+
+    bound = 3.0 / SEVERE_HARM_WITH_BRAIN_IN_THE_FIELD[1]
+    return {
+        "at_the_bound_face_value": {"rate": round(bound, 3),
+                                    "load": round(sv.load_from_rate(bound), 3),
+                                    "fits_inside_one_organ_budget": sv.load_from_rate(bound) <= 1.0},
+        "why_face_value_over_charges": (
+            "those seven dogs had the brain INSIDE a high-dose target, which is more dose to brain "
+            "than an adjacent orbital field delivers, so 3 of 7 is a ceiling AT A HIGHER DOSE. Read "
+            "at the dose actually proposed - the method this line adopted for late radiation harm - "
+            "it scales with the gEUD, which is at most a tenth of the whole-brain ceiling"),
+        "the_reading_used": ("the dose-scaled one, stated rather than assumed, with the face-value "
+                            "bound reported beside it because at face value the field does NOT fit"),
+    }
+
+
+def the_orbital_field_on_the_brain(n: int = 40_000, seed: int = 53) -> dict:
+    """What an orbital field puts on normal brain, and whether it breaches the whole-brain ceiling."""
+    import math
+    import random as _random
+
+    rng = _random.Random(seed)
+    prescription = sum(f * d for f, d in ORBITAL_COURSE)
+    doses = []
+    for _ in range(n):
+        gap = rng.uniform(*GLOBE_TO_FRONTAL_LOBE_MM) - rng.gauss(*SETUP_OFFSET_MM)
+        if gap <= 0.0:
+            doses.append(prescription)          # the field edge has reached the brain
+            continue
+        doses.append(prescription * 0.5 ** (gap / FALLOFF_HALF_AT_MM))
+    doses.sort()
+    # the ceiling both canine series agree on is a gEUD over the WHOLE brain at a = 4. An orbital
+    # field covers a small share of it, swept, so the same physical dose gives a far lower gEUD.
+    share = (0.02, 0.10)
+    def geud(d: float, frac: float) -> float:
+        return d * frac ** 0.25
+    worst = geud(doses[int(0.95 * n)], share[1])
+    mid = geud(doses[n // 2], share[1])
+    return {
+        "prescription_gy": prescription,
+        "dose_to_the_nearest_brain_gy": (round(doses[int(0.05 * n)], 1), round(doses[n // 2], 1),
+                                         round(doses[int(0.95 * n)], 1)),
+        "share_of_draws_where_the_field_edge_reaches_brain": round(
+            sum(1 for d in doses if d >= prescription - 1e-9) / n, 3),
+        "whole_brain_geud_gy_at_the_largest_volume_share": (round(mid, 1), round(worst, 1)),
+        "ceiling_gy": WHOLE_BRAIN_GEUD_CEILING_GY,
+        "breaches_the_ceiling_at_the_middle": mid > WHOLE_BRAIN_GEUD_CEILING_GY,
+        "breaches_the_ceiling_at_the_95th": worst > WHOLE_BRAIN_GEUD_CEILING_GY,
+        "severe_harm_where_brain_was_inside_the_field": SEVERE_HARM_WITH_BRAIN_IN_THE_FIELD,
+        "rule_of_three_bound": round(3.0 / SEVERE_HARM_WITH_BRAIN_IN_THE_FIELD[1], 3),
+        "the_harm_charged_both_ways": _the_eye_harm_both_ways(),
+        "what_it_turns_on": ("the gap between the back of the globe and the frontal lobe in a "
+                             "non-large breed, which no canine source reports per breed, and "
+                             "whether the course is delivered with daily image guidance"),
+        "what_removes_it": ("daily image guidance, which the same series names as the fix: it takes "
+                           "the setup term out and leaves the gap alone. That is equipment, not "
+                           "biology, and it is already required for the spinal field"),
+        "verdict": (
+            "PRICED, AND IT DOES NOT BREACH. The nearest brain takes "
+            f"{doses[n // 2]:.0f} Gy at the middle of the geometry and "
+            f"{doses[int(0.95 * n)]:.0f} Gy at the unfavourable end, but the ceiling both canine "
+            "series agree on is a gEUD over the WHOLE brain, and an orbital field covers at most a "
+            f"tenth of it: {mid:.0f} Gy at the middle and {worst:.0f} Gy at the 95th percentile "
+            f"against {WHOLE_BRAIN_GEUD_CEILING_GY:.0f}. The volume is what saves it, which is the "
+            "opposite of the whole-brain arm, where the same physical dose covered everything. The "
+            f"residual harm is carried at the rule-of-three bound of "
+            f"{3.0 / SEVERE_HARM_WITH_BRAIN_IN_THE_FIELD[1]:.2f} from seven dogs whose brain was "
+            "inside the field with no severe toxicity, which is a CEILING and not a measurement of "
+            "safety: AT FACE VALUE THAT BOUND DOES NOT FIT INSIDE ONE ORGAN'S BUDGET, and it is used "
+            "dose-scaled because those dogs had brain inside a high-dose target, which is more dose "
+            "than an adjacent field delivers. Both readings are reported. The one thing that is not "
+            f"geometry is the {round(sum(1 for d in doses if d >= prescription - 1e-9) / n, 3):.0%} "
+            "of draws in which setup error walks the field edge into brain at full dose, and daily "
+            "image guidance - already required for the spinal field - removes exactly that term. So "
+            "the eye row keeps its field, with image guidance named as part of it."),
     }

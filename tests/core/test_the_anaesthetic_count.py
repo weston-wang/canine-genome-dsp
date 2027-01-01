@@ -49,3 +49,19 @@ def test_the_spine_saving_is_recorded_with_what_would_settle_it_and_is_not_charg
     assert s["charged"] is False
     assert s["death_at_a_year"][1] < s["death_at_a_year"][0]
     assert "planning report" in s["what_would_settle_it"]
+
+
+def test_the_orbital_field_is_priced_rather_than_named_as_a_condition():
+    r = ac.the_orbital_field_on_the_brain(n=4000)
+    # the physical dose to the nearest brain can reach the prescription, and the volume is what saves it
+    assert r["dose_to_the_nearest_brain_gy"][2] >= r["prescription_gy"] - 1e-6
+    assert not r["breaches_the_ceiling_at_the_95th"]
+    assert r["whole_brain_geud_gy_at_the_largest_volume_share"][1] < r["ceiling_gy"]
+    # the zero-event cohort is carried as a bound, and both readings of it are reported, because at
+    # face value it does not fit
+    both = r["the_harm_charged_both_ways"]
+    assert not both["at_the_bound_face_value"]["fits_inside_one_organ_budget"]
+    assert "dose-scaled" in both["the_reading_used"]
+    # and the term that is not geometry is named with the thing that removes it
+    assert r["share_of_draws_where_the_field_edge_reaches_brain"] > 0.0
+    assert "image guidance" in r["what_removes_it"]

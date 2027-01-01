@@ -7007,3 +7007,30 @@ guard was pinned to the old behaviour — it asserted that a higher tablet dose 
 radiation. At the least favourable cells-lost reading it now asks exactly the same, because the tablets
 remove nothing at either dose once the level is read off the flattering end. The guard was rewritten to
 assert that, which is the honest consequence rather than a regression.
+
+## 2027-01-01 — the orbital field priced, and nothing is left parked
+
+The eye's field carried one named condition: dose to normal brain, with no canine series reporting it.
+That is the same barred stopping point, and the quantity is geometry and beam physics
+(`the_anaesthetic_count.the_orbital_field_on_the_brain`).
+
+The gap between the back of the globe and the frontal lobe in a non-large breed is swept 5–20 mm, no
+canine source reporting it per breed. Setup error is taken from canine head planning without image
+guidance — mean composite offset 5.9 ± 3.3 mm, in the series that reports overdosing of eyes and brain
+when it is not corrected (PubMed, PMID 20166402, [DOI](https://doi.org/10.1111/j.1740-8261.2009.01629.x)).
+Falloff outside a conformal photon field, halving about every 5 mm, is a property of the beam.
+
+The nearest brain takes **16 Gy at the middle of the geometry and 40 Gy at the unfavourable end**, but
+the ceiling two canine series agree on is a gEUD over the **whole** brain, and an orbital field covers at
+most a tenth of it: 9 Gy at the middle, 22 Gy at the 95th percentile, against 30. **The volume is what
+saves it** — the opposite of the whole-brain arm, where the same physical dose covered everything. The
+residual harm is bounded by seven dogs whose brain was *inside* a high-dose target with no grade III or
+IV toxicity (PubMed, PMID 36272534, [DOI](https://doi.org/10.1016/j.tcam.2022.100737)). At face value that
+rule-of-three bound does not fit inside one organ's budget, so it is read against the dose it was measured
+at, which is higher than an adjacent field delivers — both readings reported, and which one the verdict
+uses is stated rather than assumed.
+
+The one term that is not geometry is the **11.6% of draws in which setup error walks the field edge into
+brain at full dose**, and daily image guidance removes exactly that term — equipment, not biology, and
+already required for the spinal field. So the eye keeps its field, with image guidance named as part of
+it, and the condition is discharged. Nothing on this line is now parked pending a measurement.

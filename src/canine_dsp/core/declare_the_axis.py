@@ -91,6 +91,7 @@ DECLARED: dict[str, str] = {
     "select_on_reaching_zero.the_objective_as_it_should_read": "RADIOSENSITIVITY",
     "all_sites.the_harm_in_the_fluid_priced": "TOXICITY",
     "all_sites.the_vehicle_rather_than_the_drug": "TOXICITY",
+    "the_anaesthetic_count.the_orbital_field_on_the_brain": "TOXICITY",
     "escape_by_escape.where_each_row_stands_on_the_whole_programme": "POTENCY_AND_EXPOSURE",
     "one_anaesthetic_or_two.one_episode_or_two": "TOXICITY",
     "one_anaesthetic_or_two.the_episode_count_charged": "TOXICITY",
