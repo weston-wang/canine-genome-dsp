@@ -3930,3 +3930,22 @@ got better. No agent was added beyond M.102's intraventricular antibody.** Its m
 
 **IN-HAND COUNT: B body, T body and now B brain close. OPEN: the T brain row on depth; the both-targets-lost row, now
 reachable at 0.30-0.40/day; the no-donor stratum at near-parity.**
+
+## M.107 - guard state after M.98-M.106
+
+**38 guards run, 38 passed, 0 failed**, in three batches (11 + 15 + 12), covering every guard that touches tonight's
+changes: the clearing objective and the pinned-agent repair, the compartment-replacing name lookup, the mortality term and
+its gate, the window and `sustainable_days` assertions, the escape-tagging and E5-conjunction structure, the selinexor /
+verdinexor floor, and the canine maintenance null.
+
+**Not run, and stated rather than implied: the remaining 67 tests in the file.** They are the audit tests, each of which
+runs sixteen beam searches (recorded since M.42), and several take minutes apiece; the file as a whole exceeds what a
+single command can complete in this environment. **So "38 of 105 passed and none failed" is the honest statement, not
+"the suite is green."**
+
+**Owed, and it is the shape M.81 and M.106 both warn about:** several of the 67 assert closure claims that tonight's work
+changed -- B brain now closes (M.106), the both-targets-lost row moved from unreachable to reachable at 0.30-0.40/day
+(M.106), the CAR-T window is a prior rather than a 50-day cap (M.105/M.106). Under the standing rule, after any ruling or
+correction the suite must be searched for assertions encoding what was just withdrawn, and "nothing is wrong" replaced by
+"this named thing is wrong and only this". **That search has not been done for the 67, so any of them may be defending a
+conclusion this session changed.** It is the next task on this line, ahead of new modelling.
