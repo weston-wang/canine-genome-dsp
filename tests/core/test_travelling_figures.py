@@ -125,14 +125,27 @@ def _modules() -> list[pathlib.Path]:
 NEAR = 240
 
 
+#: TWO PAPERS CAN REPORT THE SAME PERCENTAGE IN DOGS. The lomustine response share (46% of 56 dogs)
+#: and the checkpoint antibody's mast-cell response share (46% of 26 dogs) collide on the digits and on
+#: the word "dogs", so context alone cannot tell them apart. Where ANOTHER paper's pointer sits beside
+#: the figure, the occurrence belongs to that paper and this guard must not claim it: a figure attached
+#: to the WRONG paper is a different defect, caught by the citation-subject screen. What stays caught
+#: here, which is what this guard is for, is A FIGURE WITH NO POINTER ANYWHERE NEAR IT.
+_ANY_POINTER = re.compile(r"PMID\s*(\d+)")
+
+
 def _claims_in(record: str) -> list[Figure]:
     found = []
     for f in REPORTED_FIGURES:
         for m in re.finditer(f.figure, record):
             window = record[max(0, m.start() - NEAR):m.end() + NEAR]
-            if re.search(f.context, window):
-                found.append(f)
-                break
+            if not re.search(f.context, window):
+                continue
+            others = {p for p in _ANY_POINTER.findall(window) if p != f.pmid}
+            if others and f.pmid not in window:
+                continue
+            found.append(f)
+            break
     return found
 
 
@@ -191,3 +204,24 @@ def test_no_module_still_gates_anything_on_a_stain_being_run():
                                                         r"until 2026-12-31|prior", record, re.I):
                 gated.append(f"{path.name}: -> {record.strip()[:140]!r}")
     assert not gated, ("A module still defers to a test being run:\n" + "\n".join(gated))
+
+
+def test_the_collision_narrowing_did_not_defang_the_pointer_guard():
+    """The narrowing above must catch strictly less than before and nothing that matters. Three cases,
+    asserted together so a later session cannot read it as a weakening:
+
+      * a figure with NO pointer anywhere near it is still claimed and still fails -- the whole point;
+      * a figure sitting beside its OWN pointer is claimed and passes, as before;
+      * the SAME digits reported by a DIFFERENT paper, beside that paper's pointer, is no longer
+        claimed, which is the false positive the narrowing exists for.
+    """
+    fig = next(f for f in REPORTED_FIGURES if f.pmid == "17338159")
+    bare = "the lomustine response rate, 46%, is what the count runs on"
+    beside_another = ("objective response rate 20% in 25 dogs with melanoma and 46% in 26 dogs with "
+                      "mast cell tumour (PMID 42247661)")
+    beside_its_own = f"the lomustine response rate, 46% (PMID {fig.pmid})"
+
+    assert _claims_in(bare) and fig.pmid not in bare, "a figure with no pointer must still fail"
+    assert not _claims_in(beside_another), "another paper's identical figure must not be claimed"
+    claimed = _claims_in(beside_its_own)
+    assert claimed and fig.pmid in beside_its_own, "a figure with its own pointer must pass"

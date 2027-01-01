@@ -3802,7 +3802,7 @@ def what_each_paper_behind_the_outcome_graded_agent_is_consumed_for() -> dict:
 
     WHAT THE PAPER ACTUALLY REPORTS, AND WHY THE RATE CANNOT HONESTLY BE TAKEN FROM IT: objective
     response rate 20% in 25 dogs with melanoma at a median time to progression of 56 days, and 46% in 26
-    dogs with mast cell tumour with the median not reached. BOTH ARE A RESPONSE SHARE AND A TIME, WHICH
+    dogs with mast cell tumour with the median not reached (PMID 42247661). BOTH ARE A RESPONSE SHARE AND A TIME, WHICH
     THIS LINE'S READOUT RULE REFUSES FOR A CLEARING SUM. So under this line's own rules the honest entry
     for this agent is NOT 0.02 a day -- IT IS NO RATE AT ALL, and route (b) is shut by the absence of an
     agent rather than by an agent that fails. That is a different and more tractable position, because
@@ -3838,7 +3838,8 @@ def what_each_paper_behind_the_outcome_graded_agent_is_consumed_for() -> dict:
             "harm is measured in fifty-one dogs of this species."),
         "what_the_paper_reports": (
             "Objective response 20% in 25 dogs with melanoma, median time to progression 56 days; 46% "
-            "in 26 dogs with mast cell tumour, median not reached; serious adverse events 3 of 51."),
+            "in 26 dogs with mast cell tumour, median not reached; serious adverse events 3 of 51 "
+            "(PMID 42247661)."),
         "why_the_rate_cannot_be_taken_from_it": (
             "BOTH EFFICACY FIGURES ARE A RESPONSE SHARE AND A TIME, which this line's readout rule "
             "refuses for a clearing sum. So the honest entry is NOT 0.02 a day, IT IS NO RATE AT ALL, "
