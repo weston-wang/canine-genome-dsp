@@ -2832,3 +2832,58 @@ CD19 nor CD20, or an antigen-independent mechanism deep enough to clear alone. T
 right way and neither was pursued for this purpose -- the **MCL1** dependency the canine B-cell authors name (M.82) and the
 **metabolic dependency axis** M.46 identified as the one axis in this catalogue with no generic-independence escape. A
 dependency cannot be lost the way an antigen can, which is precisely the property this stratum needs.
+
+## M.86 - the nodal penetration figure, DERIVED not deferred, and it corrects M.83
+
+M.83 reported the anti-CD20 antibody taking the B-cell requirement to 0.04/day and named the nodal-penetration question as
+the first thing to quantify. Naming it was the wrong move twice over: it is the stopping point Wes barred ("do NOT stop at
+an assay would settle it"), and leaving the row resting on the blood figure meant reporting the flattering end as the
+verdict. Derived instead.
+
+**Rule 14 applied: the proxy was already measured, in the same animals, with both compartments read at once.** PMID
+24265828 (doi 10.1371/journal.pone.0080533) gave cynomolgus monkeys rituximab intravenously and subcutaneously and measured
+B-cell depletion in **peripheral blood and in distal lymph nodes in the same animals on the same schedule**. Nine days after
+the second dose: lymph nodes **42% depleted (IV)** and 57% (SC), against **>94% in blood at every time point, both routes**.
+That is exactly the quantity M.83 said was unmeasured -- the same drug, the same antigen, the same assay, node against
+blood -- and it needed no new measurement, only looking for the proxy rather than the concept.
+
+**The conversion matters and the naive one flatters.** A depletion *fraction* is not a *rate*, and this model is in rates.
+Under exp(-kt), the rate ratio is ln(1-node)/ln(1-blood) = ln(0.58)/ln(0.06) = **0.194** for IV, 0.300 for SC, against
+naive fraction ratios of 0.447 and 0.606. The rate conversion is the correct one here; the fraction ratios are kept as the
+upper reading.
+
+**The joint sweep, and the verdict at both ends.**
+
+| nodal penetration factor | nodal rate | clears from | share of prior | clear day |
+|---|---|---|---|---|
+| 0.100 (below any anchor) | 0.0099/day | 0.27/day | 0.052 | 288 |
+| **0.194 (DERIVED, IV rate ratio)** | **0.0192/day** | **0.22/day** | **0.276** | 260 |
+| 0.300 (SC rate ratio) | 0.0297/day | 0.15/day | 0.864 | 288 |
+| 0.447 (IV fraction ratio) | 0.0443/day | 0.06/day | 1.000 | 290 |
+| 0.606 (SC fraction ratio) | 0.0600/day | 0.04/day | 1.000 | 220 |
+| 1.000 (blood value = **what M.83 reported**) | 0.0990/day | 0.04/day | 1.000 | 125 |
+| *no antibody at all* | - | 0.30/day | 0.009 | 60 |
+
+**CORRECTION TO M.83.** The requirement does not collapse to 0.04/day. At the derived figure it is **0.22/day, share
+0.276** -- thirty times better than the 0.009 the programme had without the antibody, and still the largest single
+improvement on this line, but not the "works in any case" M.83 claimed. The honest statement is that the antibody moves the
+B-cell body requirement from the top 1% of the evidence to somewhere between the top 28% and all of it, and which end
+depends on nodal penetration.
+
+**The direction the class anchor pushes, stated as rule 15 requires.** The monkey nodes were **normal distal nodes, not
+tumour-bearing**, so 0.194 is a FLOOR and not a central estimate. The class anchor for that correction is PMID 25834031
+(doi 10.1124/dmd.114.062901): etanercept exposure in inflamed rat paws was about **threefold** that in normal paws
+(tissue/plasma AUC 0.23 against 0.07, reflection coefficient 0.36 against 0.71), because inflammation raises large-molecule
+tissue access. Applying that factor to the floor gives ~0.58, which lands at the SC fraction reading and a share of 1.000.
+So the defensible range is **0.194 (floor, normal node, IV) to ~0.58 (inflamed-tissue anchor)**, requirement 0.22 down to
+0.04, share 0.276 up to 1.000. **Every reading in that range beats the no-antibody programme by at least sixfold in share,
+and the verdict is monotone across the whole sweep**, which is the part that does not depend on where in the range the
+truth sits.
+
+**One thing the sweep costs that the M.83 figure hid**: the clear day more than doubles, 125 to 260, because a slower kill
+takes longer to reach zero. It still fits (`cure_inside_window` is true at every row, or no day is returned), but it eats
+the slack that M.78 already flagged as thin on the T-cell side, and it is the reason step 3's half-and-double window test
+now matters more for the B-cell row than it did.
+
+**Languages.** This derivation was searched in English. The canine anchor underneath it (PMID 38662527, the measured
+0.099/day) is Japanese veterinary oncology, already in the record.
