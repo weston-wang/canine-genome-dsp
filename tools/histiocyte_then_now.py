@@ -784,6 +784,7 @@ def the_site_as_theorems() -> str:
     dev = thm.the_whole_head_field_derived()
     reach = thm.which_reach_terms_multiply_and_which_cap()
     cat = thm.the_catalogue_against_what_the_branch_has_derived()
+    short = thm.is_the_shortfall_depth_or_harm()
     pos = cp.render().strip()
     return f"""<div class="sec"><h2>Every row of this site as a theorem</h2>
   <p>The field is linear in radiosensitivity, so each field-carried row reduces to a threshold rather
@@ -798,6 +799,16 @@ def the_site_as_theorems() -> str:
   <h3>Access multiplies a rate; coverage caps the total</h3>
   <p>{e(reach["THE_RIM_ROW_RESTATED_AND_THIS_IS_A_NARROWING"]["the_honest_form"])}</p>
   <p>{e(reach["THE_RIM_ROW_RESTATED_AND_THIS_IS_A_NARROWING"]["WHY_THE_ROW_STILL_STANDS"])}</p>
+  <h3>Depth or harm, and what not to measure</h3>
+  <p>{e(short["BRAIN_TISSUE_AND_THE_SPINE_ARE_NOT_HARM_BOUND_AND_THAT_IS_THE_WORSE_ANSWER"])}</p>
+  <p>Closure of the clear-fluid row at the bottom of the range needs at least
+  <span class="num">{short["THE_CLEAR_FLUID_ROW_IS_THE_ONE_THAT_IS_HARM_BOUND_AND_THE_INTERVALS_ARE_DISJOINT"]["closure_needs_at_least_mg_per_kg"]} mg/kg</span>
+  and the budget allows at most
+  <span class="num">{short["THE_CLEAR_FLUID_ROW_IS_THE_ONE_THAT_IS_HARM_BOUND_AND_THE_INTERVALS_ARE_DISJOINT"]["the_budget_allows_at_most_mg_per_kg"]} mg/kg</span>
+  &mdash; disjoint, a gap of
+  <span class="num">{short["THE_CLEAR_FLUID_ROW_IS_THE_ONE_THAT_IS_HARM_BOUND_AND_THE_INTERVALS_ARE_DISJOINT"]["the_gap"]}&times;</span>.</p>
+  <p><b>{e(short["THE_CLEAR_FLUID_ROW_IS_THE_ONE_THAT_IS_HARM_BOUND_AND_THE_INTERVALS_ARE_DISJOINT"]["AND_THE_HARM_IS_THE_AGENT_S_OWN_MECHANISM"])}</b></p>
+  <p>{e(short["WHAT_THE_ROW_SATURATES_IN_AND_THEREFORE_WHAT_NOT_TO_MEASURE"]["the_reading"])}</p>
   <h3>What the selection can see</h3>
   <p>{e(cat["THE_ONE_THAT_MATTERS_AND_IT_IS_THE_LINE_S_ONLY_CLOSER"]["WHY_IT_IS_INVISIBLE_RATHER_THAN_WRONG"])}</p>
   <p>{e(cat["WHAT_THIS_DOES_NOT_CHANGE"])}</p>
