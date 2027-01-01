@@ -4857,3 +4857,25 @@ the figure, not by the biology. A **dish** curve grants full oxygenation, so the
 the over-crediting lean is real -- which is this line's case, since `RT_SURVIVAL` is clonogenic. An **in-vivo** figure
 already contains the starved fraction of the tumour it was read from, so the comparison is against that anchor rather
 than against zero, and where the anchor was bulkier the carried figure is conservative.
+
+## M.128 -- the forward-track guard rejected my own M.121 entry, and it was right
+
+Full suite at the M.127 tip: **124 passed, 1 failed in 1h 24m**. The failure was
+`test_the_forward_path_cannot_empty_or_lose_a_candidate_without_a_recorded_reason`, on the VSV-IFN-β-NIS entry M.121
+had just added -- *"a transfer must state its direction (rule 15)"*.
+
+Not a vocabulary complaint. Forcing the entry into the required form exposed a real fault: it had **bundled two
+properties with opposite signs** under one heading. A transient remission is good news about one quantity and bad
+news about another, and rule 15 exists precisely to keep them apart:
+
+- **ACTIVITY: UPWARD.** A rapid remission of disseminated disease in the target lineage bounds the agent's kill from
+  BELOW -- whatever its rate, it is at least enough to clear bulk disease in a dog.
+- **DURABILITY: DOWNWARD.** The same remission was expressly transient, which under this bar is holding and earns
+  nothing, so the identical observation bounds persistence from ABOVE.
+
+`enters_as` now also says why the one number the paper reports may not be read as a day count: the remission
+duration is the DOWNWARD half, so crediting it as persistence would award the agent the very property the
+observation argues against.
+
+Forward track back to intact, 5 candidates, no problems. This is the guard doing the job it was written for -- it
+caught a new entry whose reasoning was loose, not a regression in the model.

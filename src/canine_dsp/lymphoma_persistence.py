@@ -218,11 +218,22 @@ FORWARD_TRACK["oncolytic VSV-IFN-beta-NIS, intravenous"] = {
                           "blood tracked with remission (PMID 29158470). Right species, right lineage, in vivo.",
     "property_transferred": "None yet. The remission is an OUTCOME in the target lineage, not a kill rate, and it is "
                             "not converted into one here.",
-    "direction": "The remission was expressly TRANSIENT, which under this project's bar is HOLDING and earns nothing "
-                 "toward clearing. So the outcome bounds the agent's activity from BELOW and says nothing about "
-                 "whether it can finish a clearing.",
-    "enters_as": "NOT SCORED. Two independent blockers: the gate cannot charge a replicating agent's harm (see "
-                 "above), and there are no CNS data of any kind, so it cannot be offered to the row that is open.",
+    # M.128: the forward-track guard rejected the first version of this entry for not naming a direction, and
+    # forcing it into the required form exposed a real fault: the entry had BUNDLED TWO PROPERTIES WITH OPPOSITE
+    # SIGNS under one heading. Rule 15 asks that kill and durability be kept apart and each given its direction,
+    # and that is exactly what a transient remission needs -- it is good news about one and bad about the other.
+    "direction": "TWO PROPERTIES, OPPOSITE SIGNS, stated separately per rule 15. ACTIVITY: UPWARD -- a rapid "
+                 "remission of disseminated disease in the target lineage bounds the agent's kill from BELOW, so "
+                 "whatever its rate is, it is at least enough to clear bulk disease in a dog. DURABILITY: "
+                 "DOWNWARD -- the remission was expressly TRANSIENT, which under this project's bar is HOLDING and "
+                 "earns nothing toward clearing, so the same observation bounds persistence from ABOVE. Neither "
+                 "quantity is converted into a number here; only their signs are recorded.",
+    "enters_as": "NOT SCORED, and it may NOT enter as a day count -- the remission duration is the one figure the "
+                 "paper reports and it is the DOWNWARD half, so reading it as a persistence would credit the agent "
+                 "with the very property the observation argues against. Two further blockers: the toxicity gate "
+                 "cannot charge a replicating agent's harm at all (it charges load x dose, linear in the amount "
+                 "given, which is wrong for something that amplifies in tissue), and there are no CNS data of any "
+                 "kind, so it cannot be offered to the row that is open.",
     "what_would_quantify_it": "A harm model for a self-amplifying agent -- i.e. a charge that is not linear in the "
                               "inoculum -- and any measurement of CNS entry. The first is a change to this project's "
                               "toxicity formalism, not a number.",
