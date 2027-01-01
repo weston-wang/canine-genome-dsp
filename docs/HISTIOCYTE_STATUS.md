@@ -7175,3 +7175,72 @@ normal-tissue figure remains the 9-day marrow recovery — one tissue in one dog
 **The capped reading stays on the record.** 2.5 µM *is* the assay floor, so the true value is censored
 below it; the record may read it neither as zero nor as a burden. For a dog whose blood is emptied only
 to that floor, the capped reading is the honest answer everywhere the gradient is open.
+
+## 2027-01-01 — the gradient cuts both ways: the three forward rows restated
+
+The gradient argument is not only an obstacle, so the three rows that wait on the depletion are restated
+under it (`metabolic.the_gradient_as_an_axis`). It moves them in **three different directions**.
+
+**Bone marrow gains a measured condition.** Marrow extracellular fluid *is* plasma, so there is no
+gradient to close and the dog-cell bounds apply directly: 1.15–3.07 a day against a requirement of
+0.1345, which is 8.5–22.8×. The capped reading supplied **none** of that requirement at any cells-lost
+reading. The row now reads: **closes on a stated exposure condition** — the enzyme held at the assay
+floor across the required days, in a site where plasma is the tissue fluid — rather than on a rate.
+
+**The fluid inside the skull is untouched, because it never needed the total-depletion reading.** The
+radiation field has already taken most of that burden and what is left is 0.014–0.0221 a day, which the
+capped range supplies in **100% of its width at every cells-lost reading**. The route into the fluid
+below is an upgrade there, not a necessity.
+
+**Perfused soft organs lose the total-depletion reading entirely, and that makes them the weak row.**
+Their gradient stays open and no route can put an enzyme inside seven organs at once. At the capped
+reading they need 0.0019 / 0.0128 / **0.0272** a day at cells-lost shares 1.0 / 0.82 / 0.58, and the
+capped range supplies 100% / 96.6% / **0%**. So: of the eight places, **this is the one whose closure
+rests on a favourable reading of something else** — and that something else is this line's own dominant
+unknown, the share of the tablets' effect that is cell death. Said plainly because it is the cost of
+taking the gradient seriously.
+
+### What sets the local release, so the gradient has a size and not only a direction
+
+It is **ordinary protein turnover** in the tissue itself. Two consequences follow with no number at all,
+and they are the important ones. At steady state a tissue sits at `C_i = C_p + R/PS`, local release over
+the capillary washout that returns it to blood — so the **ratio grows as plasma falls**, and the absolute
+interstitial floor `R/PS` **does not depend on plasma at all**. Emptying the blood harder cannot lower
+it. The only two levers are to reduce R, which means slowing the animal's own protein turnover and
+harming it, or to raise local clearance by putting the enzyme where the cells are. **The obstacle names
+its own fix and rules out the other half of it.** R and PS are both measurable — a turnover rate and a
+permeability-surface product — and this record carries neither for dog tissue, so the ratio stays swept
+at 1–8× and is labelled a derivation.
+
+### Shutting the gradient where it can be shut
+
+Into the fluid inside the skull, the enzyme and the cell can be put in one volume — which is the
+explanation for why a dish kills. Scored:
+
+- **The route is established for exactly this.** A recombinant enzyme is given into the ventricle on a
+  repeating schedule through an implanted access device in licensed practice (cerliponase alfa, every
+  two weeks).
+- **The protein does not persist between weekly doses** — it washes out with the fluid's own bulk flow,
+  and no canine turnover figure is on this record, so the interval is swept at 12–48 h. Holding the
+  three days the dog experiment required therefore takes **1.5 to 6 punctures**, against a **median of
+  59.5 punctures per unrevised device** (PubMed PMID 34624852,
+  [DOI](https://doi.org/10.3171/2021.7.PEDS21129)). Far inside it.
+- **The trace-destroying step is the same step** — the enzyme *is* what destroys the traces. Supply into
+  the fluid is bulk flow from plasma, already held at the floor systemically, plus local release from
+  brain tissue. Two compartments, one molecule, not two agents.
+- **The cost answers the charge that refused this route.** The irritation load priced earlier was per
+  puncture *of the meninges* and went over one organ's whole budget at every schedule; a port converts
+  those into **one implantation plus needle sticks through skin**. The device audit reports **no
+  complications or deaths at insertion** across 26 operations, with CSF infection in 6 of 17 patients
+  over a median device life of 2,317 days — **0.0556 per patient-year**, so **0.042 over a 278-day
+  course and 0.125 over 820 days**, charged to the meninges and nervous system as a once-paid device
+  cost plus a per-puncture cost, not as a drug harm.
+
+**The honest limit, recorded rather than counted: the row this fix serves is already closed, and the row
+that needs it cannot have it.** There is no reservoir for the spleen, liver, lung, node, skin, kidney
+and heart at once. The fix is real, obtainable and in the wrong place.
+
+**And the refusal to give both enzymes is recorded on mechanism, not harm:** they consume the same
+substrate, so they do not compound — they add a second leftover and a second target for antibodies. That
+is the part-versus-mechanism rule: two agents acting on one quantity enter once, however many agents
+there are.

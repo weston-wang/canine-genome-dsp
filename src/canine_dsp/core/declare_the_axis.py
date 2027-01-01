@@ -94,6 +94,7 @@ DECLARED: dict[str, str] = {
     "metabolic.the_rate_derived": "POTENCY_AND_EXPOSURE",
     "metabolic.the_polyamine_partner": "GENOTYPE_PREVALENCE",
     "metabolic.the_exposure_priced": "POTENCY_AND_EXPOSURE",
+    "metabolic.the_gradient_as_an_axis": "POTENCY_AND_EXPOSURE",
     "the_anaesthetic_count.the_orbital_field_on_the_brain": "TOXICITY",
     "escape_by_escape.where_each_row_stands_on_the_whole_programme": "POTENCY_AND_EXPOSURE",
     "one_anaesthetic_or_two.one_episode_or_two": "TOXICITY",

@@ -217,3 +217,21 @@ def test_the_exposure_is_priced_and_duration_is_not_what_binds():
     assert r["the_normal_tissue_charge_over_that_window"]["rule_of_three_bound"] == round(3.0 / 23.0, 3)
     # the capped reading is still on the record
     assert "capped reading is the honest answer" in r["the_capped_reading_stays_on_the_record"]
+
+
+def test_the_gradient_moves_the_three_rows_in_three_different_directions():
+    r = mb.the_gradient_as_an_axis()
+    rows = r["the_three_forward_rows_restated"]
+    # the marrow gains the reading, the fluid is untouched, the soft organs lose it
+    assert rows["bone marrow"]["reads_now"].startswith("CLOSES ON A STATED EXPOSURE CONDITION")
+    assert rows["the fluid inside the skull"]["what_the_gradient_does"].startswith("NOTHING")
+    assert "THE WEAK ROW" in rows["perfused soft organs"]["reads_now"]
+    # and the weak row is weak for a stated reason: it fails at the least favourable cells-lost reading
+    assert rows["perfused soft organs"]["capped_reading_supplies"]["0.58"] == 0.0
+    assert rows["bone marrow"]["capped_reading_supplies"]["1.0"] == 0.0
+    # the fix is scored, cheap against the device record, and recorded as being in the wrong place
+    s = r["shutting_the_gradient_where_it_can_be_shut"]
+    assert max(s["punctures_to_hold_the_required_days"]) < mb.DEVICE_MEDIAN_PUNCTURES
+    assert s["the_honest_limit"].startswith("THE ROW THIS FIX SERVES IS ALREADY CLOSED")
+    # the local release is named as something measurable, not as a mystery
+    assert "protein turnover" in mb.WHAT_KEEPS_A_TISSUE_TOPPED_UP

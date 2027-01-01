@@ -1109,3 +1109,127 @@ def the_exposure_priced(n: int = 20_000, seed: int = 71) -> dict:
             "published; neither is quoted alone."),
         "searched": "English, Japanese, Chinese and Korean",
     }
+
+
+# ---------------------------------------------------------------------------------------------
+# THE GRADIENT AS AN AXIS: WHAT SETS IT, WHICH ROWS IT MOVES, AND WHERE IT CAN BE CLOSED
+# ---------------------------------------------------------------------------------------------
+#: WHAT SETS THE LOCAL RELEASE, which is the question that gives the gradient a SIZE and not only a
+#: direction. It is ORDINARY WHOLE-BODY PROTEIN TURNOVER: every tissue continuously breaks down its own
+#: protein and releases the constituent amino acids into its interstitium. Two consequences follow
+#: WITHOUT ANY NUMBER AT ALL, and they are the important ones:
+#:   (1) At steady state an interstitial concentration is C_i = C_p + R/PS, where R is local release per
+#:       gram and PS the capillary permeability-surface product that washes it back to blood. So the
+#:       RATIO C_i/C_p = 1 + R/(PS*C_p) GROWS AS PLASMA FALLS. Emptying the blood further makes the
+#:       relative gradient WORSE, not better, and the absolute interstitial floor R/PS DOES NOT DEPEND
+#:       ON PLASMA AT ALL. No amount of systemic dosing can lower it. That is a structural result.
+#:   (2) The only two levers are therefore to reduce R - which is to slow the animal's own protein
+#:       turnover, i.e. to harm it - or to raise local clearance by PUTTING THE ENZYME WHERE THE CELLS
+#:       ARE. So the obstacle names its own fix and rules out the other half of the fix.
+#: R and PS are both measurable quantities rather than unknowables (a protein turnover rate and a
+#: capillary permeability-surface product), and this record carries NEITHER for dog tissue, so the ratio
+#: is swept over INTERSTITIUM_OVER_PLASMA and the verdict reported across it. Labelled a derivation.
+WHAT_KEEPS_A_TISSUE_TOPPED_UP = ("ordinary protein turnover in the tissue itself, which cannot be "
+                                 "reduced without harming the animal, so the only lever is local "
+                                 "clearance")
+#: PUTTING THE ENZYME IN THE FLUID. Licensed precedent for a recombinant enzyme given straight into the
+#: ventricle on a repeating schedule: cerliponase alfa, every two weeks, through an implanted ventricular
+#: access device. The device cohort that matters here is the audit of those devices: 17 patients, 26
+#: operations, CSF infection in 6, NO complications or deaths at insertion, MEDIAN 59.5 PUNCTURES per
+#: unrevised device and median device survival 2,317 days (PMID 34624852 / DOI 10.3171/2021.7.PEDS21129).
+#: THAT IS THE ANSWER TO THE CHARGE THAT REFUSED THIS ROUTE: the irritation load this line priced is per
+#: puncture OF THE MENINGES, and a reservoir converts repeated meningeal punctures into ONE implantation
+#: plus needle sticks into a subcutaneous port. A procedure paid once can carry a cost a per-session one
+#: cannot.
+VENTRICULAR_DEVICE_COHORT = (17, 26)
+DEVICE_CSF_INFECTIONS = 6
+DEVICE_MEDIAN_SURVIVAL_DAYS = 2317.0
+DEVICE_MEDIAN_PUNCTURES = 59.5
+#: The enzyme is washed out with the fluid's own bulk flow, and this record carries NO canine figure for
+#: that turnover, so the dosing interval is swept rather than stated.
+DOSING_INTERVAL_IN_THE_FLUID_HOURS = (12.0, 48.0)
+
+
+def the_gradient_as_an_axis(course_days: tuple = (278.0, 820.0)) -> dict:
+    """The three forward rows restated under the gradient, and the one place the gradient can be shut."""
+    rows = the_rate_derived(n=8_000)["by_site_under_the_in_vivo_cap"]
+    soft = next(v for k, v in rows.items() if k.startswith("perfused"))
+    marrow = next(v for k, v in rows.items() if "marrow" in k)
+    fluid = next(v for k, v in rows.items() if "fluid" in k)
+    per_year = DEVICE_CSF_INFECTIONS / (VENTRICULAR_DEVICE_COHORT[0] * DEVICE_MEDIAN_SURVIVAL_DAYS / 365.25)
+    lo_h, hi_h = DOSING_INTERVAL_IN_THE_FLUID_HOURS
+    needed_days = DAYS_TO_PREVENT_RECOVERY_WITH_THE_ENZYME["lymphoid"]
+    return {
+        "the_three_forward_rows_restated": {
+            "bone marrow": {
+                "what_the_gradient_does": "GAINS the total-depletion reading, because marrow "
+                                          "extracellular fluid IS plasma and there is no gradient",
+                "needs_per_day": marrow["requirement_left_by_the_rest_of_the_programme"]["1.0"],
+                "capped_reading_supplies": marrow["share_of_the_capped_range_that_supplies_it"],
+                "under_total_depletion": ("the dog-cell lower bounds are 1.15 to 3.07 a day, 8.5 to "
+                                          "22.8 times the requirement, so the row clears with room"),
+                "reads_now": "CLOSES ON A STATED EXPOSURE CONDITION, not on a rate",
+            },
+            "the fluid inside the skull": {
+                "what_the_gradient_does": "NOTHING, because this row never needed the total-depletion "
+                                          "reading: the radiation field has already taken most of the "
+                                          "burden and what is left is small",
+                "needs_per_day": fluid["requirement_left_by_the_rest_of_the_programme"],
+                "capped_reading_supplies": fluid["share_of_the_capped_range_that_supplies_it"],
+                "reads_now": "CLOSES AT THE CAPPED READING at every cells-lost reading. The route into "
+                             "the fluid below is an upgrade, not a necessity",
+            },
+            "perfused soft organs": {
+                "what_the_gradient_does": "LOSES the total-depletion reading entirely, because its "
+                                         "gradient stays open and no route can put the enzyme inside "
+                                         "seven organs at once",
+                "needs_per_day": soft["requirement_left_by_the_rest_of_the_programme"],
+                "capped_reading_supplies": soft["share_of_the_capped_range_that_supplies_it"],
+                "reads_now": ("THE WEAK ROW, said plainly. It closes at the capped reading at the two "
+                              "favourable cells-lost readings and NOT AT ALL at the least favourable "
+                              "one, where it needs 0.0272 a day and the capped range supplies none of "
+                              "it. Of the eight places this is THE ONE WHOSE CLOSURE RESTS ON A "
+                              "FAVOURABLE READING OF SOMETHING ELSE - and that something else is this "
+                              "line's own dominant unknown, the share of the tablets' effect that is "
+                              "cell death. Removing its fallback is what the gradient argument costs."),
+            },
+        },
+        "shutting_the_gradient_where_it_can_be_shut": {
+            "route": "the enzyme into the fluid inside the skull, through an implanted ventricular "
+                     "access device, which makes that compartment its own puddle - enzyme and cell in "
+                     "one volume, which is the explanation for why a dish kills",
+            "is_the_route_established": ("YES, for a recombinant enzyme on a repeating schedule: "
+                                         "cerliponase alfa is given every two weeks by this exact "
+                                         "route through this exact device"),
+            "does_the_protein_stay_long_enough": (
+                "NO, not between weekly doses: it is washed out with the fluid's own bulk flow and this "
+                "record carries no canine turnover figure, so the interval is swept at "
+                f"{lo_h:.0f} to {hi_h:.0f} hours"),
+            "punctures_to_hold_the_required_days": (round(needed_days * 24.0 / hi_h, 1),
+                                                    round(needed_days * 24.0 / lo_h, 1)),
+            "against_the_device_record": (f"{DEVICE_MEDIAN_PUNCTURES:.1f} punctures median per unrevised "
+                                          "device, so one to six sits far inside it"),
+            "is_the_trace_destroying_step_available_there": (
+                "YES, and it is the same step: the enzyme IS what destroys the traces. Supply into the "
+                "fluid is bulk flow from plasma, which the systemic arginase already holds at the "
+                "floor, plus local release from brain tissue. The two doses are the same molecule "
+                "given in two compartments, not two agents"),
+            "what_it_costs": {
+                "insertion": "no complications or deaths at insertion across 26 operations",
+                "csf_infection_per_patient_year": round(per_year, 4),
+                "over_the_course": {str(int(d)): round(per_year * d / 365.25, 3) for d in course_days},
+                "charged_to": "the meninges and the nervous system, as an implanted-device cost paid "
+                              "once plus a per-puncture cost, not as a drug harm",
+                "why_this_is_cheaper_than_what_was_refused": (
+                    "the irritation load that refused the fluid route was per puncture OF THE MENINGES "
+                    "and went over one organ's whole budget at every schedule; a port converts those "
+                    "into one implantation plus needle sticks through skin"),
+            },
+            "the_honest_limit": (
+                "THE ROW THIS FIX SERVES IS ALREADY CLOSED, AND THE ROW THAT NEEDS IT CANNOT HAVE IT. "
+                "There is no reservoir for the spleen, liver, lung, node, skin, kidney and heart at "
+                "once. So the fix is real, obtainable and in the wrong place, and it is recorded that "
+                "way rather than counted."),
+        },
+        "searched": "English, Japanese, Chinese and Korean",
+    }
