@@ -3510,3 +3510,43 @@ def test_the_vaccine_brain_access_is_derived_and_the_budget_binds_before_the_acc
     assert "post-capillary venules" in V.ROUTE_CAVEAT
     assert "not representable" in V.CLOSURE_ROUTE.lower()
     assert "bound correction" in V.WHAT_IS_NOT_CLAIMED
+
+
+def test_the_cure_fraction_is_clearing_evidence_and_is_not_credited_to_the_persistent_effector():
+    """M.133. A cure fraction is a TAIL, not a median, so it is clearing evidence: the treatment is
+    withdrawn for several course-lengths before it is scored. Run backwards as an INPUT it implies a
+    whole-course kill larger than this line's open row requires, which is favourable and is applied.
+
+    The guard also pins the UNFAVOURABLE half, because that is the half a later session would drop: the
+    implied kill belongs to CHOP + TBI + transplant and NOT to the added T cells, since no arm separates
+    them. And it pins the withdrawal of the sentence in lymphoma_gap_closure that said the opposite, so a
+    re-assertion of it breaks the suite.
+    """
+    import canine_dsp.lymphoma_cure_fraction as C
+    from canine_dsp.lymphoma_gap_closure import TBI_CONSOLIDATION_IS_NOT_PERSISTENT as TBI
+
+    # clearing evidence, by the ratio that makes it so
+    assert C.the_cure_fraction_is_clearing_evidence_not_holding_evidence()
+    assert C.course_lengths_of_withdrawal(True) > 3.0
+    assert C.course_lengths_of_withdrawal(False) > C.course_lengths_of_withdrawal(True), (
+        "the transplant-only arm has a SHORTER course, so more course-lengths of withdrawal")
+
+    # the backwards derivation, and it is not circular: nothing is checked against a median
+    assert C.the_implied_kill_exceeds_the_open_rows_requirement()
+    assert C.IMPLIED_KILL["chop_plus_transplant_only"] > C.IMPLIED_KILL["chop_plus_transplant_plus_act"]
+    assert C.implied_whole_course_kill(True) > C.GROWTH_PER_DAY
+
+    # the unfavourable half, pinned
+    assert C.it_is_not_credited_to_a_persistent_effector()
+    assert C.CURE_FRACTION_WITH_ACT - C.CURE_FRACTION_TRANSPLANT_ONLY == pytest.approx(0.10, abs=1e-9)
+    assert C.TBI_DOSE_ESCALATION_WAS_NULL["dfi_p"] > 0.05 and C.TBI_DOSE_ESCALATION_WAS_NULL["os_p"] > 0.05
+    # but the null bounds a PRODUCT, not the class (rule 15)
+    assert "not the mechanism or the class" in C.THE_PRODUCT_IS_NOT_THE_SAME_PRODUCT["consequence"]
+
+    # the stratum is NAMED rather than the figure declined, and it is the one already modelled
+    assert "complete remission" in C.THE_STRATUM and "partial remission" in C.THE_STRATUM
+    assert "ALREADY CARRIES THAT SPLIT" in C.STRATUM_EVIDENCE
+
+    # and the contradicted sentence stays withdrawn
+    assert TBI["what_the_real_cure_actually_is"].startswith("WITHDRAWN M.133")
+    assert "lymphoma_cure_fraction" in TBI["what_the_real_cure_actually_is"]

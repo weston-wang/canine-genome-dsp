@@ -5065,3 +5065,65 @@ the division-gating correction in, reporting the clearing day and the window it 
 ten-year share.
 
 `src/canine_dsp/lymphoma_clear_then_hold.py`.
+
+## M.133 -- the cure fraction run backwards, and the attribution correction reading the whole paper forced
+
+Two corrections to M.132, one relayed in and one found by reading PMID 34950726 in full.
+
+**One, in this line's favour: a cure fraction is not weak evidence to be declined.** It is on this project's
+permitted list for CLEARING evidence, and the bone line settled why -- a MEDIAN measures how long a tumour was held
+down, which is holding evidence, but a TAIL is clearing evidence, because an arrested tumour resumes when the
+arrest is withdrawn. That makes a clinical endpoint the *strongest* evidence here rather than the weakest: measured
+in the animal, over the right duration, with the treatment withdrawn, which is the one condition a dish cannot
+reproduce. **The ratio that makes it so, from the paper's own timings: the treatment is withdrawn for 3.71
+course-lengths before the cure is scored (6.63 for the transplant-only series).** Last dose at day 175 from
+diagnosis (94 d induction + first infusion at 74 d post-transplant + second at 7 d), cure scored at 730 d
+post-transplant. M.132's "it may not become a potency" was too cautious about the evidence class; the repair is to
+name the stratum, not decline the figure.
+
+**Two, unfavourable, and it contradicts the module that cited the paper.** The cure fraction **does not belong to
+the persistent effector**:
+- 40% cured with adoptive T cells against **30%** in the same group's earlier CHOP + autoPBHSCT series, and the
+  authors state the sample was "not sufficient to determine if the increased cure rate was due to the addition of
+  ACT". They head a section *"the lack of efficacy of ACT"*.
+- The disease-free interval was numerically **worse**: median 199.5 d with ACT against 565 d in the historical
+  transplant-only controls (p = 0.567).
+- Escalating consolidation 10 Gy → 12 Gy changed nothing (DFI p = 0.296, OS p = 0.113, two cured in each arm) -- a
+  measured dose-response **null for the consolidation itself**.
+
+So `lymphoma_gap_closure.TBI_CONSOLIDATION_IS_NOT_PERSISTENT`'s sentence *"consolidation sets up the response; a
+persistent immune mechanism carries it"* is **WITHDRAWN**, replaced in place by a sentinel naming this module, and
+M.132's report of it is corrected here. The paper says the opposite. Fourth time the read-the-whole-paper defect
+has changed an answer on this line.
+
+**What the null does NOT do, per rule 15: it does not bound the class, because it is not the same product.** The
+catalogue's potency comes from PMID 22355761 -- **CD8-dominant** (CD4:CD8 ~1:9), three **escalating** doses two
+weeks apart, mean 1.18e9 cells/m². This paper's product was **CD4-dominant** (~2:1), one to four infusions on an
+irregular schedule, first infusion mean 2.6e8 cells/m² -- about 4.5x lower with the cytotoxic subset inverted, both
+named by the authors themselves as reasons the outcomes cannot be compared. A null on a weaker, differently
+composed product bounds **that product**.
+
+**The arithmetic backwards.** Treating the cure fraction as an INPUT and deriving what whole-course kill it implies
+-- nothing checked against a median, so it cannot be circular with the survival figures. In the cured dogs the
+burden reached below one cell by the last dose, so the net rate over the course must cover ln(1e11):
+
+| arm | course to last dose | implied gross kill |
+|---|---|---|
+| CHOP + TBI + transplant + ACT | 175 d | **0.235 /day** |
+| CHOP + TBI + transplant alone | 108 d | **0.325 /day** |
+
+Against this line's own figures: T CNS requirement **0.17**, B systemic **0.04**, doxorubicin 0.28, tandem CAR-T
+0.20, thiotepa 0.13, graft 0.106, strongest vaccine 0.071. **So a real canine protocol sustained a whole-course
+kill above what the open row asks for** -- in 40% of dogs, and attributable to the consolidation, not to any
+persistent-effector agent in this catalogue.
+
+**The stratum, named rather than the figure declined.** Not stage (III 5, IV 2, V 3) and not consolidation dose
+(two cured in each TBI arm), but **disease status at apheresis**: the one dog in partial remission had the series'
+shortest disease-free interval (40 d) and shortest survival (182 d), against eight of ten in complete remission.
+**This line's entry condition already carries that split** -- every row is scored after debulking, from complete
+remission after induction -- so the stratum is the one already being modelled rather than a new one.
+
+`src/canine_dsp/lymphoma_cure_fraction.py`; guard
+`test_the_cure_fraction_is_clearing_evidence_and_is_not_credited_to_the_persistent_effector`, which pins the
+unfavourable half and the withdrawal, so a re-assertion breaks the suite. Three fast guards pass; the full suite
+still has not run since the M.127 tip.

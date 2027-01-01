@@ -51,12 +51,18 @@ TBI_CONSOLIDATION_IS_NOT_PERSISTENT = {
                       "10-year durability by itself -- durability needs a mechanism that persists "
                       "past the bar, not a one-time one. This is why the real curative protocol "
                       "does not stop at transplant.",
-    "what_the_real_cure_actually_is": "Gareau et al. 2021 (PMID 34950726) reached a 40% cure "
-                                      "fraction by adding ADOPTIVE T-CELL THERAPY to CHOP + "
-                                      "transplant -- i.e. a persistent immune effector on top of "
-                                      "the consolidation. Transplant alone relapses ~70%. The model "
-                                      "and the real protocol agree: consolidation sets up the "
-                                      "response; a persistent immune mechanism carries it.",
+    "what_the_real_cure_actually_is": "WITHDRAWN M.133 -- CONTRADICTED BY THE PAPER IT CITES. This "
+                                      "read 'consolidation sets up the response; a persistent immune "
+                                      "mechanism carries it'. Reading PMID 34950726 whole rather than "
+                                      "its abstract: 40% cured WITH adoptive T cells against 30% in "
+                                      "the same group's transplant-only series, the authors state the "
+                                      "sample cannot attribute the difference to ACT and head a "
+                                      "section 'the lack of efficacy of ACT', and the disease-free "
+                                      "interval was numerically WORSE (median 199.5 vs 565 d, "
+                                      "p=0.567). So the CONSOLIDATION carries the cure fraction and "
+                                      "the persistent mechanism did not separate from it. See "
+                                      "lymphoma_cure_fraction.py for the attribution, the backwards "
+                                      "derivation, and why the null does not bound the class.",
 }
 
 # Route C: two antigens instead of one -- a tandem CD19/CD20 CAR. In this parameterization a
