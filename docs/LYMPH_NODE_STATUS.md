@@ -2700,3 +2700,60 @@ the existing stratification without a new axis.
 one, so the route goes on the FORWARD TRACK at tier NEAR-FUTURE with its persistence and kill swept, never catalogued.
 What it would close if both steps work: E5 in the TP53-normal stratum, which is the lineage that currently forces the
 B-cell programme to need the top 0.9% of the transfer prior. What it does not touch: the TP53-clonal stratum, by mechanism.
+
+## M.83 - the histiocyte method, step 1: the B-cell answer was already in this branch, dropped by the objective M.81 named
+
+Wes (2027-01-01): *"Look at how we re approached the histocyte line to close all escapes, do the same for lymph and spleen"*.
+Running that sequence. Step 1 is to search the whole branch before declaring any gap, including modules older than the ones
+in use, because work built against an earlier model may never have been re-scored. On this line it paid immediately.
+
+**The census.** 251 commits; 40 lymphoma modules; 48 catalogue agents of which **11** are in the four reported programmes,
+so 37 sit outside. Four modules are orphaned (no importer) and two -- `lymphoma_coverage_ledger` and `lymphoma_pkpd` -- were
+last touched on 2026-09-30, before the route tables (M.42), the reported programme (M.44), the open persistence route
+(M.69) and the clearing verdict (M.75) existed. The September coverage ledger names 14 catalogue agents, **12 of which are
+in no current programme.**
+
+**Why every one of those 37 exclusions is suspect, and it is not a new argument.** The reported programmes come from
+`chance_constrained`, whose objective is the worst route's MARGIN. Section M.81 established that an agent whose value is on
+the CLOCK rather than on the rate is invisible to that objective. So the exclusions were made by the superseded objective,
+and each needs re-scoring against clearing. Tested: each non-programme agent added to the B-cell systemic programme at CAR-T
+kill 0.20/day, which that programme does not clear at on its own.
+
+**Four of 21 turn a non-clearing programme into a clearing one**: the CD3xCD20 bispecific T-cell engager (day 42), the
+allogeneic graft (day 74), the **anti-CD20 monoclonal antibody** (day 49), and the persistence-engineered CAR-T
+specification (day 39). Taking the threshold properly:
+
+| programme | clears from | share of the transfer prior | clear day |
+|---|---|---|---|
+| reported | 0.30/day | 0.009 | 60 |
+| **+ anti-CD20 antibody** | **0.04/day** | **1.000** | 125 |
+| + CD3xCD20 engager | 0.04/day | 1.000 | 77 |
+| + both | 0.04/day | 1.000 | 53 |
+
+**The antibody is the answer, and it is better than the graft on every axis.** Its potency is **MEASURED IN THE DOG** --
+CD21+ B cells fall 0.099/day over days 7-21 after an initial 0.46/day (PMID 38662527) -- it is graded *trial in dogs*, it is
+`division_gated=False` so it kills the quiescent progenitor that stops this lineage, and its canine outcomes are CR 79%
+(33 of 42) with 100% ORR, plus 13 dogs at PFS 340 days with **two remissions beyond four years** (PMID 41742528). Unlike
+the graft it needs no matched donor, so it creates no stratum split, and at stored doses it is inside every organ budget
+(worst axis IMMUNE_MEDIATED 0.687). **M.80's graft result is superseded as the B-cell answer**: same effect, no donor, less
+harm. The graft stays on the record as the first demonstration that the margin objective was discarding clock value.
+
+**Two caveats, both real and both bounded.**
+
+1. **The measurement is in the wrong compartment, and its own evidence string says so**: "Normal B cells in blood, with
+   chemotherapy; **nodal tumour access not measured**". 0.099/day is circulating normal B cells, and the disease is nodal.
+   Under rule 15 the direction must be stated: an antibody reaches blood more readily than the interior of a solid node, so
+   this figure is a **CEILING for nodal kill, not a floor**. That is the first thing to quantify and it is a rule-14 proxy
+   question, not a blank.
+2. **At the strict reading the programme is over budget**: chance-constrained, IMMUNE_MEDIATED reads **1.522** against
+   0.687 at stored loads. Same shape as the graft in M.81 -- affordable at the central estimate, not at the 90% reading --
+   and the same fix, which is to re-solve doses with an objective that keeps the agent.
+3. **The antibody shares its antigen with half the CAR-T.** `antigen_targets=('CD20',)`, and M.73 records that the first
+   canine CD20 CAR-T "induced CD20-negative lymphoma outgrowth". The tandem CAR-T survives CD20 loss through CD19; the
+   antibody does not. So the pair is not two independent covers against that escape, and the route table must not credit it
+   as such.
+
+**Step 1 verdict, in the method's own terms**: this was not a new agent and not a new search. It was in
+`lymphoma_coverage_ledger` in September, it was dropped when the programme was re-derived, and it was never re-scored when
+the verdict changed from holding to clearing. The commit that settled its measured rate is the one that sourced
+PMID 38662527; the commit that lost it is the M.43/M.44 rewrite to the chance-constrained programme.
