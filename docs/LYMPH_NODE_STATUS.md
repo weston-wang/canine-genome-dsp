@@ -5127,3 +5127,51 @@ remission after induction -- so the stratum is the one already being modelled ra
 `test_the_cure_fraction_is_clearing_evidence_and_is_not_credited_to_the_persistent_effector`, which pins the
 unfavourable half and the withdrawal, so a re-assertion breaks the suite. Three fast guards pass; the full suite
 still has not run since the M.127 tip.
+
+## M.134 -- Route A re-scored under the current bar, and the four structural questions answered
+
+**Route A of clear-then-hold is REFUTED AS PARAMETERISED, and the ten-year framing is exactly what hid it.** Its
+premise is to hold the immune effector *below* the bar on purpose (0.06 against 0.0903) and make up the difference
+with a persistent mechanism-agnostic second term. Re-scored on the day the burden reaches zero instead of a
+ten-year share:
+
+| persistent agnostic kill | bar after | ten-year share **as recorded** | clearing day **now** |
+|---|---|---|---|
+| 0.0000 | 0.0903 | 0.240 | never |
+| 0.0184 | 0.0719 | 0.367 | never |
+| 0.0275 | 0.0628 | **0.603** | **never** |
+| 0.0459 | 0.0444 | **1.000** | **1180 days** |
+
+The longest documented window in the programme is 150 days (prednisolone); the add-back's is 49. **That table is
+the bar change in one picture:** a share of dogs alive at ten years can be satisfied by a tumour that is barely
+net-negative or still growing slowly, and the day the burden reaches zero cannot. At 0.0275 the old bar scored
+0.603 on a combination whose net rate is *negative*.
+
+**What survives, and the distinction matters.** Refuted is *clear-weakly-then-hold-forever*. The design's general
+shape is alive and this line already runs it: the stored B systemic programme clears on day 123.2 at 0.04/day with
+full-strength agents, and its closure takes **route two** -- the graft replaces the compartment the quiescent
+progenitor lives in, which keeps acting after dosing stops. The reason the parameterisation failed is the bar
+change itself: a persistence requirement now asks an agent to **finish the clearing**, not to hold a result, so an
+agent chosen to hold a result forever was chosen against the wrong specification. Route B is not re-scored (M.133
+withdrew its attribution; its live finding is the measured 10-vs-12 Gy null, which says more consolidation is not
+the lever). Route C is already in the stored programme.
+
+**The four structural questions, answered against this line's own code** (`lymphoma_structural_audit.py`):
+
+1. **Does harm or kill scale with an agent's own course?** No, in *both* directions -- the model is duration-blind.
+   Exactly one served agent carries duty != 1.0 (the graft at 0.4548, a delivery figure, not a course length), so
+   the vaccines take no short-course discount; and `_build` takes no length argument at all, so no organ charge
+   scales with course length either. Duration enters only as a hard window. Histiocyte's 92.7-fold discount has no
+   analogue here, and neither does its matching over-charge.
+2. **Does `division_gated` have a default?** **Yes, True** -- the worse shape. But 26 of 27 `Agent()` constructions
+   pass it explicitly, so almost nothing inherits it. **The real gap is that none of the six gated agents records a
+   reason**: four HDAC inhibitors, bortezomib, and oral continuous cytarabine. Under rule 13 that is six exclusions
+   with no stated scientific reason. **Flagged, not fixed** -- an HDAC or proteasome inhibitor acting only on
+   dividing cells is not obviously true and needs the proxy search M.129 ran once.
+3. **Rate or divisor?** **All five are rates.** Every `outcome_kill()` call lands in `Agent`'s potency position,
+   none in a divisor, so histiocyte's divisor case does not apply and M.130 stands unqualified.
+4. **Is the persistence machinery reachable other than by a catalogue entry?** **No, and worse here.** The live
+   notion is `sustainable_days`/`hard_cap_days` keyed by agent NAME, so a non-catalogue candidate has no window and
+   cannot be scored. The ledger notion, `lymphoma_persistence.FORWARD_TRACK`, is imported **only by tests** --
+   nothing in the computation path reads it. So every forward-looking candidate on this line is unscored **by
+   construction rather than by judgement**, and moving one into the search means hand-writing a catalogue entry.

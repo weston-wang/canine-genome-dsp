@@ -146,3 +146,94 @@ def the_cure_fraction_has_no_kill_consumer() -> bool:
     cited = THE_CURE_FRACTION_IS_CITED_ONLY_FOR_HARM["cited_in"]
     code = {k: v for k, v in cited.items() if k.endswith(".py")}
     return len(code) == 3 and all(("HARM" in v or "no kill rate" in v) for v in code.values())
+
+
+# ===================================================================================================
+# M.134 -- ROUTE A RE-SCORED UNDER THE CURRENT BAR. The answer runs AGAINST the design as parameterised,
+# and for a reason the ten-year framing hid. Computed, not quoted.
+# ===================================================================================================
+
+import math as _math
+
+GROWTH_PER_DAY = 0.0903
+SUB_THRESHOLD_EFFECTOR = 0.06          # Route A holds the effector here ON PURPOSE
+BURDEN_AFTER_DEBULKING = 1e8           # this line's entry condition: complete remission after induction
+
+#: The documented windows the clearing has to finish inside, from the toxicity profiles. The shortest
+#: bindingly applies, because a programme stops when its first agent must stop.
+DOCUMENTED_WINDOWS_DAYS = {
+    "doxorubicin": 126, "prednisolone": 150, "vincristine": 105, "cyclophosphamide": 105,
+    "autologous T-cell add-back": 49,
+}
+
+
+def clearing_day_under_the_current_bar(agnostic_kill: float, effector: float = SUB_THRESHOLD_EFFECTOR,
+                                       burden: float = BURDEN_AFTER_DEBULKING,
+                                       growth: float = GROWTH_PER_DAY) -> float:
+    """Days to burden below one cell. inf when the net rate is not positive.
+
+    Route A's own premise: the effector is held BELOW the bar and a persistent second term makes up the
+    difference. Under the superseded bar the output was a ten-year survival share, which a barely
+    net-negative tumour can satisfy. Under the current bar the output is the day the burden reaches zero,
+    and a barely net-negative tumour takes a very long time to get there.
+    """
+    net = effector + agnostic_kill - growth
+    return _math.inf if net <= 0 else _math.log(burden) / net
+
+
+#: Route A's own recorded settings, re-scored. agnostic_kill -> (bar after, ten-year share AS RECORDED, clearing day now)
+ROUTE_A_RESCORED = {
+    0.0000: (0.0903, 0.240, clearing_day_under_the_current_bar(0.0000)),
+    0.0184: (0.0719, 0.367, clearing_day_under_the_current_bar(0.0184)),
+    0.0275: (0.0628, 0.603, clearing_day_under_the_current_bar(0.0275)),
+    0.0459: (0.0444, 1.000, clearing_day_under_the_current_bar(0.0459)),
+}
+
+ROUTE_A_VERDICT = (
+    "REFUTED AS PARAMETERISED, and the ten-year framing is exactly what hid it. At Route A's best recorded "
+    "setting -- a persistent agnostic kill of 0.0459, where the module records a ten-year durable-response share "
+    "of 1.000 -- the net rate is 0.06 + 0.0459 - 0.0903 = +0.0156/day, so clearing 8 logs takes %d DAYS. The "
+    "longest documented window in the programme is 150 days (prednisolone) and the add-back's is 49. At the two "
+    "lower settings the net rate is NEGATIVE and the burden never reaches zero at all, although the module "
+    "records shares of 0.367 and 0.603. THAT IS THE WHOLE POINT OF THE BAR CHANGE IN ONE TABLE: a share of dogs "
+    "alive at ten years can be satisfied by a tumour that is barely net-negative or even still growing slowly, "
+    "and the day the burden reaches zero cannot."
+    % int(ROUTE_A_RESCORED[0.0459][2])
+)
+
+WHAT_SURVIVES_AND_WHAT_DOES_NOT = (
+    "WHAT IS REFUTED is Route A's specific parameterisation: holding the effector below the bar ON PURPOSE and "
+    "making up the difference with a weak persistent term. Under the current bar that combination clears too "
+    "slowly to finish inside any documented window, and at two of its four settings it does not clear at all. "
+    "WHAT SURVIVES is the design's general shape, and this line already runs it: the stored B systemic programme "
+    "clears on day 123.2 at 0.04/day using FULL-STRENGTH agents, and its closure takes ROUTE TWO -- the graft "
+    "replaces the compartment the quiescent progenitor lives in, which keeps acting after dosing stops. So clear-"
+    "then-hold is not refuted; clear-WEAKLY-then-hold-forever is. The distinction is the bar change: a persistence "
+    "requirement now asks an agent to FINISH THE CLEARING, not to hold a result, and an agent chosen to hold a "
+    "result forever was chosen against the wrong specification."
+)
+
+ROUTE_B_AND_C = (
+    "Route B is not re-scored here: M.133 withdrew the sentence attributing its cure fraction to the persistent "
+    "effector, and what remains of the entry -- that a one-time burst does not by itself produce a decade of "
+    "holding -- was computed against the superseded bar and is neither confirmed nor denied. Its measured "
+    "dose-response null (10 vs 12 Gy, two cured in each arm) is the live finding and says more consolidation is "
+    "not the lever. Route C is already IN the stored programme as the tandem CD19/CD20 construct, so it needs no "
+    "re-score; M.85's finding stands that it buys no redundancy against CD20 loss, because the antibody and half "
+    "the tandem read the same antigen."
+)
+
+
+def route_a_is_refuted_as_parameterised_and_the_reason_is_the_window() -> bool:
+    """The best recorded setting clears, but far outside every documented window; two settings never clear."""
+    best = ROUTE_A_RESCORED[0.0459][2]
+    return (best > max(DOCUMENTED_WINDOWS_DAYS.values())
+            and _math.isinf(ROUTE_A_RESCORED[0.0184][2])
+            and _math.isinf(ROUTE_A_RESCORED[0.0275][2]))
+
+
+def the_ten_year_share_and_the_clearing_day_disagree() -> bool:
+    """A setting the old bar scored above a half is one the current bar says never clears. That disagreement
+    IS the bar change, and a guard on it breaks if anyone re-reads the shares as verdicts."""
+    bar_after, old_share, day = ROUTE_A_RESCORED[0.0275]
+    return old_share > 0.5 and _math.isinf(day)

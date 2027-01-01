@@ -3550,3 +3550,33 @@ def test_the_cure_fraction_is_clearing_evidence_and_is_not_credited_to_the_persi
     # and the contradicted sentence stays withdrawn
     assert TBI["what_the_real_cure_actually_is"].startswith("WITHDRAWN M.133")
     assert "lymphoma_cure_fraction" in TBI["what_the_real_cure_actually_is"]
+
+
+def test_route_a_is_refuted_under_the_current_bar_and_the_four_structural_questions_are_answered():
+    """M.134. Route A of clear-then-hold -- hold the effector below the bar on purpose and make up the
+    difference with a weak persistent term -- is REFUTED under the current bar, and the ten-year framing
+    is what hid it: at a setting the old bar scored 0.603, the burden never reaches zero at all, and at
+    the setting it scored 1.000 the clearing takes 1180 days against a longest documented window of 150.
+    The guard pins that disagreement, so a later session cannot re-read those shares as verdicts.
+
+    It also pins the four structural answers, including the two defects that are PRESENT and open, so the
+    module cannot be mistaken for a clean bill.
+    """
+    import math
+    import canine_dsp.lymphoma_clear_then_hold as C
+    import canine_dsp.lymphoma_structural_audit as A
+
+    assert C.route_a_is_refuted_as_parameterised_and_the_reason_is_the_window()
+    assert C.the_ten_year_share_and_the_clearing_day_disagree()
+    assert math.isinf(C.ROUTE_A_RESCORED[0.0275][2]) and C.ROUTE_A_RESCORED[0.0275][1] > 0.5
+    assert C.ROUTE_A_RESCORED[0.0459][2] > 7 * max(C.DOCUMENTED_WINDOWS_DAYS.values()) / 7  # > the longest window
+    assert C.clearing_day_under_the_current_bar(0.0459) < C.clearing_day_under_the_current_bar(0.03)
+    # what survives is the general shape, via route two, and the guard says so in those terms
+    assert "clear-then-hold is not refuted" in C.WHAT_SURVIVES_AND_WHAT_DOES_NOT
+    assert "ROUTE TWO" in C.WHAT_SURVIVES_AND_WHAT_DOES_NOT
+
+    # the structural audit: two absent, two present and open
+    assert A.two_defects_are_absent_and_two_are_present()
+    assert A.nothing_here_is_claimed_as_fixed()
+    assert A.QUESTION_2["default"] is True, "the flag's default is the worse shape and must stay recorded"
+    assert "FORWARD_TRACK" in A.QUESTION_4["ledger_notion"] and "TESTS" in A.QUESTION_4["ledger_notion"]
