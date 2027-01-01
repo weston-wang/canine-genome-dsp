@@ -4225,3 +4225,65 @@ is not a corner: it is a named stratum with an open route in it, which under the
 verdict may not hide inside a share. The B systemic row, which M.113 showed has exactly one closer and a
 0.9998 near-miss rather than slack, **does not survive this stratum**, and neither does the T row that M.113
 showed was the robust one — the robustness was redundancy among agents, not headroom against burden.
+
+## M.115 — the both-antigens-lost row CLOSES, on a licensed drug, and the graft provably cannot close it (2027-01-01)
+
+The whole-compartment enumeration M.112 forced. Three classes were put up: a systemic agent needing no surface
+marker, a field reaching every compartment, and a graft-type replacement. One closes, one is disposed of by
+proof, and a re-score that was owed changed a second row on the way.
+
+**The re-score that was owed.** This row was last scored *before* the allogeneic graft entered the stored
+programme, and a rejection is only valid for the model that produced it. Re-scored against the current store:
+
+| stratum | required kill | share | closes |
+|---|---|---|---|
+| nothing lost | 0.11/day | 1.000 | yes |
+| **CD20 lost** | **0.11/day** | **1.000** | **yes** |
+| CD19 and CD20 both lost, stored programme | nothing clears to 0.65/day | — | no |
+| **CD19 and CD20 both lost, + hydroxychloroquine** | **0.05/day** | **1.000** | **yes, day 188.4, 23 of 23** |
+
+**M.85's finding that CD20 loss returns the requirement to 0.30/day is superseded** — the tandem construct
+survives on CD19 and the graft carries the rest, so that is no longer a stratum by this property.
+
+**The graft cannot close the both-lost row at any dose, and this is mechanism rather than rate.**
+Graft-versus-lymphoma is MHC-dependent: the recipient cell must present for the donor cell to kill it, so the
+graft carries `vulnerable_to={'antigen_presentation'}`, and so do both vaccines. Scoped to the agents *still
+given* in this stratum — the tandem CAR-T is an immune agent that is **not** presentation-vulnerable, but it has
+no target left here, so it is not given — what remains is division-gated cytotoxics, and a division-gated agent
+cannot clear a quiescent lineage. The presentation-loss lineage is therefore non-decreasing at **every** value of
+every immune agent's potency. That disposes of the graft-type class by proof. *(Scoping this to the whole
+programme rather than to the agents given was a fault in the first statement of the argument, caught by its own
+guard.)*
+
+**What closes it: hydroxychloroquine.** Of the three catalogue agents that are target-free, not division-gated
+and not presentation-vulnerable, prednisolone and zanubrutinib do not close at any rate and HCQ closes at 0.05/day
+— the bottom of the swept range. Control: the same programme without it does not close at any rate, so it is
+load-bearing. Affordable: phase 1 stays at MARROW 0.600 and **phase 2 improves to 0.997**, because the LP backs
+other agents off once HCQ carries part of the kill. It reaches what the immune agents cannot because it is
+lysosomotropic — it kills through lysosomal inhibition with no surface marker and no immune recognition, carrying
+`vulnerable_to=()`. Licensed, and in the right species and disease: Barnard et al. 2014 (PMID 24991836,
+[doi](https://doi.org/10.4161/auto.29165)), 30 dogs with spontaneous lymphoma, ORR 93.3%, median PFI 5 months,
+tumour concentration 100× plasma. Potency **TRANSFERRED** (human CLL IC50 ~95 µM at 24 h, PMID 11167827, against
+the measured canine tumour concentration ~31 µM).
+
+**Two self-contradictions in its record, found only because the agent became load-bearing.** The catalogue entry
+read `potency_evidence="ASSUMED"` while `lymphoma_grounded_inputs.hcq_transfer()` had already derived the
+transfer — under rule 11 that stale word would make a derived figure look like a gap, **which is how a closer
+goes unfound for two sections**. And it read *"lysosomotropic, so it accumulates rather than being
+efflux-limited"* while carrying `efflux_substrate=False`, both contradicted by Weiss et al. 2020 (PMID 32992777,
+[doi](https://doi.org/10.3390/pharmaceutics12100919)), which measured P-gp-overexpressing cells as **5.2× more
+resistant** than parental. Both corrected to agree with the layer that overrides them, and guarded generally: no
+agent the pool serves may carry an ASSUMED grade.
+
+**Three conditions, stated rather than buried.**
+1. **The 5.2× penalty belongs to the clone, not the bulk.** Charged to the whole programme the closure **fails**;
+   charged structurally (`efflux_substrate=True`, so HCQ does not reach E5) it holds, with E5 covered by the
+   graft's compartment replacement instead. The structural charge is correct because the figure was measured in
+   *overexpressing* cells against parental, not in unselected tumour.
+2. **E5 clears on day 188.4, after HCQ's 150-day window and the graft's 166-day window.** That is admissible only
+   on the project's *second* closure route — a mechanism still acting after dosing stops — which here is
+   compartment replacement, permanent by construction and evidenced by engraftment rather than assumed. **The
+   closure is reported as taking that route, not the strict one.**
+3. **The long-term ocular cost is not closed.** Retinopathy is cumulative and irreversible, the canine dose is
+   2.5× the human ceiling, canine ocular data are NOT FOUND. Carried as an ocular load of 0.3 with a 150-day
+   window: a bounded unknown, not a settled safety claim.

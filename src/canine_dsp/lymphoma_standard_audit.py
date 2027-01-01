@@ -1684,6 +1684,33 @@ def marrow_infiltrated_stratum_item() -> Item:
     )
 
 
+def antigen_loss_strata_item() -> Item:
+    """The both-antigens-lost row closes on hydroxychloroquine (M.115), and the graft provably cannot close it."""
+    from canine_dsp import lymphoma_antigen_loss as AL
+
+    v = AL.verdict()
+    g = AL.the_graft_cannot_close_the_presentation_loss_lineage()
+    both = AL.STRATA["CD19 and CD20 both lost, with hydroxychloroquine"]
+    return Item(
+        name="the antigen-loss strata: the both-antigens-lost row has a whole-compartment closer",
+        grade="TRANSFERRED",
+        passes=(v["status"] == "CLOSED" and both is not None and both[1] >= 1.0 - 1e-9
+                and AL.STRATA["CD19 and CD20 both lost, without the closer"] is None),
+        reason=(
+            f"Re-scored against the CURRENT store, which M.85 predates: CD20 LOST NOW CLOSES IDENTICALLY to "
+            f"nothing-lost ({AL.STRATA['CD20 lost']}), superseding M.85's 0.30/day, because the tandem construct "
+            f"survives on CD19 and the graft carries the rest. BOTH LOST still failed, on three lineages. A "
+            f"graft-type replacement cannot close it AT ANY DOSE: {g['conclusion']} -- that is mechanism, not "
+            f"rate. What closes it is {AL.CLOSER} at {both[0]}/day, share {both[1]:.3f}, day {both[2]}, 23 of 23 "
+            f"lineages, with the control (same programme without it) not closing at any rate. Presentation-"
+            f"independent by mechanism: lysosomotropic, no surface marker, no immune recognition, "
+            f"vulnerable_to=(). Potency TRANSFERRED (human CLL IC50 against a MEASURED canine tumour "
+            f"concentration, 30 dogs, PMID 24991836). Affordable: phase 2 IMPROVES to 0.997. ROUTE: {v['route']}. "
+            f"CONDITIONS: {'; '.join(v['conditions'])}."
+        ),
+    )
+
+
 def failing() -> list:
     """Every input that fails the stated bar. Empty means nothing fails; this is what to quote."""
     out = []
@@ -1697,7 +1724,8 @@ def failing() -> list:
                   t_cell_lawful_growth_threshold_item(),
                   escalation_terminates_item(), closure_by_growth_item(), per_escape_evidence_item(),
                   escape_basis_versus_carrier_grade_item(), stored_clearing_programme_item(), no_donor_stratum_item(), nk_route_item(),
-                  coverage_is_a_logarithm_item(), marrow_infiltrated_stratum_item()):
+                  coverage_is_a_logarithm_item(), marrow_infiltrated_stratum_item(),
+                  antigen_loss_strata_item()):
         if not extra.passes:
             out.append(extra)
     for ip in ("B", "T"):

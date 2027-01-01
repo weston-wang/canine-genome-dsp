@@ -2967,3 +2967,89 @@ def test_the_intralesional_route_is_bounded_out_of_the_systemic_closer_job_acros
     # the premise is named with where it fails, rather than a burden partition being asserted.
     assert "marrow" in verdict["premise_fails_where"]
     assert verdict["stratum_named"].startswith("marrow-infiltrated")
+
+
+def test_a_catalogue_literal_may_not_say_assumed_where_the_grounded_layer_derives_the_figure() -> None:
+    """The defect that hid this line's closer for two sections: two records of one agent disagreeing.
+
+    The catalogue entry for hydroxychloroquine read `potency_evidence="ASSUMED"` and `efflux_substrate=False`
+    while `lymphoma_grounded_inputs.hcq_transfer()` had already derived a TRANSFER and the pool already served
+    the substrate flag as True. Under rule 11 the stale word would have made a derived figure look like a gap,
+    which is exactly how a closer goes unfound. Asserts the general shape rather than the one agent: no agent the
+    pool serves may carry an ASSUMED potency grade, and the one that was wrong must agree field by field with
+    the layer that overrides it.
+    """
+    from canine_dsp import lymphoma_antigen_loss as AL
+    from canine_dsp import lymphoma_clearing_objective as CO
+    from canine_dsp import lymphoma_joint as J
+    from canine_dsp.core import lymphoma_grounded as GR
+
+    pool = J._pools("B", 0.2, 0.4)[CO.SYSTEMIC]
+    assumed = sorted(n for n, a in pool.items() if GR.potency_grade(a) == "ASSUMED")
+    assert not assumed, f"agents served with an ASSUMED potency: {assumed}"
+
+    hcq = pool[AL.CLOSER]
+    assert GR.potency_grade(hcq) == "TRANSFER"
+    assert hcq.efflux_substrate is True, (
+        "PMID 32992777 measured P-gp-overexpressing cells as 5.2x more resistant, so HCQ is a substrate and "
+        "must not be credited with reaching the quiescent efflux-high progenitor"
+    )
+    # The note now QUOTES the withdrawn claim as the record of the correction, so a substring search for it
+    # finds it and would fail -- that is the "search for a syntax rather than for a consumer" defect this line
+    # has hit before. So check the fields that are actually READ (grade and flag, both asserted above) and, in
+    # the prose, that the claim is marked as contradicted rather than merely absent.
+    note = hcq.note or ""
+    assert "contradicted by PMID 32992777" in note, "the withdrawn efflux claim is not marked as contradicted"
+    assert "THE 5.2x BELONGS TO THE CLONE, NOT THE BULK" in note, (
+        "the note must say where the penalty belongs, since charging it to the bulk breaks the closure"
+    )
+    # and it must still record that the trial measured response rather than a kill rate, which is WHY a
+    # transfer was needed -- the half of the old note that was correct.
+    assert "RESPONSE and not a kill rate" in note
+
+
+def test_the_graft_cannot_close_the_presentation_loss_lineage_at_any_dose_and_the_closer_is_load_bearing() -> None:
+    """The both-antigens-lost row: a mechanism argument, then the closer, then its control.
+
+    Asserts the proposition rather than the verdict. The graft is excluded by MHC-dependence, which is a property
+    of graft-versus-lymphoma and not of its dose, so the guard checks that the vulnerability is actually carried
+    in the data rather than merely asserted in prose -- if a future edit made the graft presentation-independent,
+    the mechanism argument would become false and this breaks.
+    """
+    from canine_dsp import lymphoma_antigen_loss as AL
+    from canine_dsp import lymphoma_clearing_objective as CO
+    from canine_dsp import lymphoma_joint as J
+    from canine_dsp import lymphoma_sustained as S
+
+    pool = J._pools("B", 0.2, 0.4)[CO.SYSTEMIC]
+    programme = S.CLEARING_PROGRAMME[("B", CO.SYSTEMIC)]
+
+    # premise 1 and 2, scoped to the agents STILL GIVEN once both antigens are lost. The tandem CAR-T is an
+    # immune agent that is NOT presentation-vulnerable, but it has no target left here, so it is not given --
+    # scoping this to the whole programme was a fault in the first statement of the argument, caught here.
+    lost = frozenset({"CD19", "CD20"})
+    given = [n for n in programme
+             if not (pool[n].antigen_targets and not tuple(t for t in pool[n].antigen_targets if t not in lost))]
+    assert len(given) < len(programme), "nothing drops out in this stratum; the stratum is not being applied"
+    immune = [pool[n] for n in given if pool[n].axis.name == "IMMUNE_EFFECTOR"]
+    assert immune, "the stored programme has no immune agent; the mechanism argument needs re-deriving"
+    assert all("antigen_presentation" in a.vulnerable_to for a in immune), (
+        "an immune agent is no longer presentation-vulnerable, so the proof that a graft-type replacement "
+        "cannot close this row no longer holds and must be re-derived"
+    )
+    assert any("HCT" in a.name or "graft" in a.name.lower() for a in immune), "the graft left the programme"
+
+    # premise 3: what remains is division-gated, so it cannot clear a quiescent lineage.
+    rest = [pool[n] for n in given if pool[n].axis.name != "IMMUNE_EFFECTOR"]
+    assert rest and all(a.division_gated for a in rest), (
+        "a non-immune agent in this stratum is no longer division-gated, so it could reach the quiescent "
+        "presentation-loss lineage and the proof must be re-derived"
+    )
+
+    # the closer is presentation-independent BY MECHANISM, which is what lets it reach that lineage.
+    closer = pool[AL.CLOSER]
+    assert closer.vulnerable_to == frozenset() and not closer.division_gated and not closer.antigen_targets
+
+    # and it is load-bearing: the stored strata record a closure with it and none without it.
+    assert AL.STRATA["CD19 and CD20 both lost, without the closer"] is None
+    assert AL.STRATA["CD19 and CD20 both lost, with hydroxychloroquine"][1] >= 1.0 - 1e-9

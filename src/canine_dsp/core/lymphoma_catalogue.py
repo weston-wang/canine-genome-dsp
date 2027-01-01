@@ -213,14 +213,32 @@ def agents_in(compartment: str) -> tuple:
                    "existing T-cell response. Antibody access, so excluded from the sanctuary."),
         # --- the position-independent, non-division-gated agents (the persister answers) ---------
         Agent("hydroxychloroquine (autophagy)", Axis.AUTOPHAGY, Layer.RECEPTOR, 0.10, lyso, 1.0,
-              True, division_gated=False, efflux_substrate=False,
-              evidence="MEASURED in canine lymphoma (Phase I)", potency_evidence="ASSUMED",
+              True, division_gated=False, efflux_substrate=True,
+              evidence="MEASURED in canine lymphoma (Phase I)",
+              potency_evidence="TRANSFER: human CLL IC50 ~95 uM (24 h, PMID 11167827) against the MEASURED "
+                               "canine tumour concentration ~31 uM (100x plasma, PMID 24991836); derived in "
+                               "lymphoma_grounded_inputs.hcq_transfer()",
               note="THE BEST-EVIDENCED PERSISTER AGENT HERE, and it is in the right species AND the "
                    "right disease: a Phase I in 30 dogs with spontaneous lymphoma, HCQ + "
                    "doxorubicin, ORR 93.3%, median PFI 5 months, well tolerated, with TUMOUR "
                    "CONCENTRATION ~100x PLASMA (Barnard et al. 2014, PMID 24991836). "
-                   "Lysosomotropic, so it accumulates rather than being efflux-limited. Potency "
-                   "ASSUMED; the trial measured response, not a kill rate."),
+                   "THIS ENTRY CARRIED TWO SELF-CONTRADICTIONS UNTIL M.115, both found when the agent became "
+                   "load-bearing for the both-antigens-lost row. (1) It read 'Potency ASSUMED' while "
+                   "lymphoma_grounded_inputs.hcq_transfer() had already derived a TRANSFER from a human IC50 "
+                   "against a measured canine tumour concentration -- under rule 11 the stale word would have "
+                   "made a derived figure look like a gap, so it is corrected here to agree with the layer that "
+                   "overrides it. The trial did measure RESPONSE and not a kill rate, which is WHY a transfer "
+                   "was needed, and that part of the old note was right. (2) It read 'lysosomotropic, so it "
+                   "accumulates rather than being efflux-limited' while carrying efflux_substrate=False, and "
+                   "BOTH are contradicted by PMID 32992777, which measured P-gp-overexpressing cells as 5.2x "
+                   "MORE RESISTANT to HCQ than parental -- it is a P-gp substrate. The flag is now True, which "
+                   "is what the grounded-inputs layer already served, so HCQ does not reach E5 and the quiescent "
+                   "efflux-high progenitor is covered by the graft's compartment replacement instead. THE 5.2x "
+                   "BELONGS TO THE CLONE, NOT THE BULK: charging it to the whole programme breaks the closure, "
+                   "and that reading is wrong because the figure was measured in OVERexpressing cells against "
+                   "parental. LONG-TERM COST NOT CLOSED: retinopathy is cumulative and irreversible, the canine "
+                   "dose is 2.5x the human ceiling, and canine ocular data are NOT FOUND -- carried as an "
+                   "ocular load of 0.3 with a 150-day window, not as a settled safety claim."),
         Agent("venetoclax (BCL2 inhibitor)", Axis.APOPTOSIS, Layer.RECEPTOR, 0.15, sm, 1.0, True,
               division_gated=False, efflux_substrate=False,
               evidence="MEASURED in canine lymphoma -- AND IT SPLITS BY IMMUNOPHENOTYPE",
