@@ -284,8 +284,10 @@ def _new_agents(compartment: str, immunophenotype: str) -> tuple:
               evidence="ASSUMED from the full-dose agent.",
               potency_evidence="ASSUMED: dose-proportional (0.25 of 2 mg/kg); long-term canine tolerability "
                                "of this dose NOT FOUND."),
+        # M.137: NOT division-gated -- ionising radiation, same measurement as the other two radiation
+        # entries (PMID 27551505). This was the ONE agent of 27 taking the flag's default implicitly.
         Agent("half-body irradiation (low-dose-rate)", Axis.DELIVERY, Layer.RECEPTOR, 0.30, rad, 28 / 365,
-              True, efflux_substrate=False,
+              True, division_gated=False, efflux_substrate=False,
               evidence="MEASURED in canine lymphoma: with L-CHOP, PFS 532 vs 296 d; first-remission rate "
                        "39% vs 8.7% at 2 y and 18% vs 4.4% at 5 y (n=75 vs 115, PMID 42525883); B-cell PFI "
                        "2127 d vs T-cell 292 d (PMID 40088118).",

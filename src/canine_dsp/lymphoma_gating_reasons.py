@@ -143,9 +143,10 @@ THE_SCOPE_WAS_WIDER_THAN_M134_COUNTED = (
 
 #: Every agent still gated in the served pool, after M.136. Pinned so the widened scope cannot be lost.
 STILL_GATED_IN_THE_WHOLE_POOL = (
-    "doxorubicin", "vincristine", "cyclophosphamide", "rabacfosadine", "craniospinal radiotherapy",
-    "P-gp / TGF-beta-inhibitor chemosensitiser", "total body irradiation + transplant",
-    "verdinexor (XPO1 inhibitor)", "half-body irradiation (low-dose-rate)", "cytarabine CRI (q14d)",
+    # M.137 removed the three radiation entries from this tuple by flipping them; ten remain.
+    "doxorubicin", "vincristine", "cyclophosphamide", "rabacfosadine",
+    "P-gp / TGF-beta-inhibitor chemosensitiser",
+    "verdinexor (XPO1 inhibitor)", "cytarabine CRI (q14d)",
     "cytarabine CRI (q7d)",
     "high-dose thiotepa-based consolidation with autologous stem-cell rescue [human regimen]",
     "cytarabine ocfosfate, oral continuous",
@@ -176,7 +177,118 @@ REMAINING_WORK = (
 
 
 def the_scope_correction_is_recorded_rather_than_papered_over() -> bool:
-    return (len(STILL_GATED_IN_THE_WHOLE_POOL) == 13
+    return (len(STILL_GATED_IN_THE_WHOLE_POOL) == 10
             and "IONISING RADIATION BREAKS DNA IN A RESTING CELL TOO"
             in TRIAGE_OF_THE_REMAINING_TWELVE["QUESTIONABLE AND LOAD-BEARING, needs the proxy search"]
             and "NOT claimed as reasoned" in REMAINING_WORK)
+
+
+# ===================================================================================================
+# M.137: THE RADIATION GATES -- the load-bearing group M.136 flagged. Contradicted, and the attempt to
+# cash the correction in exposed a third member of the M.81 / M.88 family.
+# ===================================================================================================
+
+RADIATION = {
+    "verdict": "CONTRADICTED, MEASURED IN THE PROXY",
+    "proxy": ("the RESTING human peripheral blood lymphocyte under X-rays -- the same resting-cell proxy as the "
+              "CLL pass above, in the compartment radiation is actually given to"),
+    "source": "PMID 27551505 (Ding, Cell Death Discov 2016, Institute of Radiation Medicine, Fudan University, "
+              "Shanghai; DOI 10.1038/cddiscovery.2016.11)",
+    "what_it_measured": (
+        "In RESTING HPBLs after low-LET X-rays the pan-nuclear gamma-H2AX signal rose with BOTH dose and time, "
+        "colocalised with >94% of TUNEL apoptotic staining, and showed a typical apoptotic pattern. The pathway is "
+        "named: transient pan-nuclear ATM and DNA-PKcs activation, mediated by p53 and pan-caspases, and a "
+        "pan-caspase inhibitor (ZVAD-fmk) BLOCKED the response and protected the cells. A killing that a caspase "
+        "inhibitor abolishes in a cell that is not cycling is not a mitotic death."),
+    "corroboration": (
+        "PMID 7777536 (Boise/Thompson, PNAS 1995, DOI 10.1073/pnas.92.12.5491): gamma irradiation kills RESTING T "
+        "cells, and IL-2's radioprotection of them 'does not result from the induction of cell proliferation' -- "
+        "i.e. the authors separate the survival effect from the cycle explicitly."),
+    "the_mechanism_in_one_line": (
+        "Ionising radiation breaks DNA in a resting cell too. What differs with cycle phase is REPAIR and the "
+        "TIMING of death, not whether the lesion is made."),
+    "why_it_mattered_most": (
+        "The TBI entry's own note said division-gating was 'exactly why the engine finds a one-time consolidation "
+        "does not carry durability'. So this gate was load-bearing on a reported conclusion, which is why this "
+        "group was checked before the rest."),
+}
+
+RADIATION_AGENTS_FLIPPED = ("craniospinal radiotherapy", "total body irradiation + transplant",
+                            "half-body irradiation (low-dose-rate)")
+
+#: Not flipped, and the reason is that it is a different mechanism question, not the same one.
+THIOTEPA_IS_NOT_RADIATION = (
+    "High-dose thiotepa consolidation sits in the same group by role and NOT by mechanism: it is an ALKYLATOR. "
+    "Alkylators are textbook cell-cycle NON-specific and cyclophosphamide and chlorambucil are CLL mainstays, "
+    "which is a lead AGAINST the alkylator gates in this catalogue (cyclophosphamide, thiotepa) and against "
+    "doxorubicin -- PMID 19552723 (Bosanquet, Br J Haematol 2009, DOI 10.1111/j.1365-2141.2009.07741.x) assayed "
+    "cytotoxicity in 765 fresh CLL blood samples against a panel including chlorambucil, cyclophosphamide and "
+    "doxorubicin and reports IC50s and cross-resistance. NOT CLAIMED, for two stated reasons: that full text is "
+    "not in PMC so it has not been read whole (the project's own rule), and cyclophosphamide needs hepatic "
+    "activation so an in-vitro figure for it is ambiguous without knowing whether an activated form was used. "
+    "Recorded as the next lead, with its gate untouched."
+)
+
+# --- what the correction is worth, measured, at three strengths of claim --------------------------
+
+VERDICT_NEUTRAL_ON_THE_STORED_ROWS = (
+    "All four stored rows reproduce UNCHANGED after the flip: B systemic 0.11/day day 173.9 (23 of 23); T systemic "
+    "0.11/day day 186.1 (22 of 22); B CNS 0.19/day day 104.2, share 0.513; T CNS 0.23/day day 228.0, share 0.213. "
+    "Reason: no radiation agent is IN any stored programme -- the CNS rows carry thiotepa, not radiation. So this "
+    "is the M.115 shape exactly, where the damage of a stale label is ENTIRELY TO SEARCH and leaves every stored "
+    "verdict correct."
+)
+
+UNCONSTRAINED_GAIN_ON_THE_OPEN_ROW = {
+    "row": "T CNS, the one row still open",
+    "stored_programme_alone": {0.11: "clears day 76", 0.08: "does not clear"},
+    "plus_craniospinal_rt": {0.11: "clears day 72", 0.08: "clears day 107"},
+    "plus_tbi": {0.11: "clears day 70", 0.08: "clears day 108"},
+    "plus_all_three": {0.11: "clears day 64", 0.08: "clears day 92"},
+    "reading": ("The requirement falls ONE GRID STEP, 0.11 -> 0.08/day. Real but small, and it is the UNCONSTRAINED "
+                "number: no organ budget is charged in it."),
+}
+
+THE_BUDGET_QUESTION_IS_NOT_DECIDABLE_WITH_THE_MACHINERY_IN_HAND = (
+    "Whether that gain survives the toxicity budget CANNOT BE ANSWERED with either search this repo has, and the "
+    "positive control proves the failure is the machinery rather than the agents. (1) ADDING AT FULL DOSE breaches "
+    "every axis including the baseline's, which is the M.88 artefact and says nothing. (2) PINNING, which is M.81's "
+    "own repair, fails here in a NEW WAY: with craniospinal RT pinned at 1.0 the LP dropped BOTH CAR-Ts and the "
+    "intrathecal pump entirely, keeping only thiotepa at 0.377, and the row then fails AT EVERY KILL RATE TESTED "
+    "INCLUDING 1.50/day -- while the identical solve WITHOUT radiation clears at 0.17/day on day 109. A result that "
+    "does not improve at a kill rate of 1.50 is not a result about killing."
+)
+
+WHY_PINNING_FAILED_AND_IT_GENERALISES = (
+    "THIRD MEMBER OF THE M.81 / M.88 FAMILY. M.81: a MARGIN objective cannot see an agent whose value is on the "
+    "clock. M.88: GREEDY addition cannot re-reduce an agent already placed. M.137: PINNING A HIGH-HARM AGENT AT A "
+    "CHOSEN DOSE RESERVES ITS ORGAN LOAD BEFORE THE LP IS ALLOWED TO JUDGE WHETHER IT IS WORTH IT, so the "
+    "reservation starves the agents that carry the margin after the pinned agent's own course ends. Two properties "
+    "compound it, and both are VIRTUES being charged as faults: a one-time consolidation has a SHORT documented "
+    "window (21 d for craniospinal RT, 14 d for TBI), and the strict test scores a lineage as RELAPSING when the "
+    "agent carrying its margin is withdrawn -- so an agent that stops early can only ever make the conjunction "
+    "harder, however much it removes while it runs. PINNING IS THE RIGHT REPAIR FOR THE CLOCK AND THE WRONG ONE FOR "
+    "THE BUDGET. What is needed is a solve that optimises the pinned agent's dose jointly rather than taking it as "
+    "given. NOT BUILT. Until it is, the radiation gain on the open row is UNSCORED -- not zero, and not claimed."
+)
+
+
+def the_radiation_gate_is_contradicted_by_a_measurement_in_the_resting_cell() -> bool:
+    return (RADIATION["verdict"].startswith("CONTRADICTED")
+            and "27551505" in RADIATION["source"]
+            and "ZVAD-fmk" in RADIATION["what_it_measured"]
+            and len(RADIATION_AGENTS_FLIPPED) == 3)
+
+
+def the_alkylator_lead_is_recorded_and_not_claimed() -> bool:
+    return ("NOT CLAIMED" in THIOTEPA_IS_NOT_RADIATION
+            and "hepatic activation" in THIOTEPA_IS_NOT_RADIATION
+            and "gate untouched" in THIOTEPA_IS_NOT_RADIATION)
+
+
+def the_budget_gain_is_unscored_and_the_reason_is_a_named_search_defect() -> bool:
+    """The guard that matters: nobody may later read the pinned-solve failure as evidence against radiation."""
+    return ("1.50" in THE_BUDGET_QUESTION_IS_NOT_DECIDABLE_WITH_THE_MACHINERY_IN_HAND
+            and "not a result about killing" in THE_BUDGET_QUESTION_IS_NOT_DECIDABLE_WITH_THE_MACHINERY_IN_HAND
+            and "UNSCORED -- not zero" in WHY_PINNING_FAILED_AND_IT_GENERALISES
+            and "NOT BUILT" in WHY_PINNING_FAILED_AND_IT_GENERALISES)

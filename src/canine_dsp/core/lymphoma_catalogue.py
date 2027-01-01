@@ -199,12 +199,18 @@ def agents_in(compartment: str) -> tuple:
               note="Delivered INTO the sanctuary, so its access asymmetry runs the opposite way "
                    "from every systemic agent here: ~1.0 in the CNS and poor systemically. That is "
                    "why it is a sanctuary agent and not a systemic one. Division-gated."),
+        # M.137: NOT division-gated. Ionising radiation breaks DNA in a RESTING cell too; what differs with
+        # cycle phase is repair and the timing of death, not whether the lesion is made. Measured in the
+        # proxy at issue -- resting human peripheral blood lymphocytes, X-rays -- where the pan-nuclear
+        # gamma-H2AX signal rises with dose and time, colocalises with >94% of TUNEL apoptotic staining and is
+        # blocked by a caspase inhibitor (PMID 27551505). See lymphoma_gating_reasons.RADIATION.
         Agent("craniospinal radiotherapy", Axis.DELIVERY, Layer.RECEPTOR, 0.30, rad, 21 / 365, True,
+              division_gated=False,
               efflux_substrate=False, evidence="TRANSFER (radiobiology)", potency_evidence=ASSUMED_UNLESS_THE_GROUNDED_LAYER_DERIVES_IT,
               note="Access 1.0 by physics and antigen-indifferent by physics, so it covers the "
-                   "antigen-loss escapes the immune arm cannot. Still DIVISION-GATED, and its duty "
-                   "is a 21-day course against a year -- which is why it contributes far less than "
-                   "its potency suggests."),
+                   "antigen-loss escapes the immune arm cannot. NOT division-gated (M.137, PMID 27551505), "
+                   "but its duty is a 21-day course against a year -- which is why it contributes far less "
+                   "than its potency suggests."),
         # --- the immune arms ---------------------------------------------------------------------
         Agent("anti-CD20 monoclonal antibody", Axis.IMMUNE_EFFECTOR, Layer.RECEPTOR, 0.10, ab, 1.0,
               False, division_gated=False, antigen_targets=("CD20",), evidence="ASSUMED",
@@ -288,12 +294,14 @@ def agents_in(compartment: str) -> tuple:
                    "obtainable as a licensed veterinary product, and systemic P-gp inhibition "
                    "raises normal-tissue exposure of everything else."),
         # --- consolidation -----------------------------------------------------------------------
+        # M.137: NOT division-gated, same measurement as craniospinal RT (PMID 27551505). The old note below
+        # made the gate load-bearing on a reported conclusion, which is why this one was checked.
         Agent("total body irradiation + transplant", Axis.DELIVERY, Layer.RECEPTOR, 0.35, rad,
-              14 / 365, True, efflux_substrate=False,
+              14 / 365, True, division_gated=False, efflux_substrate=False,
               evidence="MEASURED in canine lymphoma", potency_evidence=ASSUMED_UNLESS_THE_GROUNDED_LAYER_DERIVES_IT,
               note="Mechanism-agnostic and ANTIGEN-INDIFFERENT by physics, and it reaches the CNS "
-                   "if the field includes it. But DIVISION-GATED, so it does not reach persisters, "
-                   "and DUTY IS TINY -- a single ~14-day conditioning window against a year, which "
+                   "if the field includes it. NOT division-gated (M.137), so it DOES reach persisters; "
+                   "what still limits it is that DUTY IS TINY -- a single ~14-day conditioning window against a year, which "
                    "is exactly why the engine finds a one-time consolidation does not carry "
                    "durability. Real cures exist with it (4/10 disease-free >=2 y when adoptive "
                    "T cells were added, PMID 34950726) at a real 7-13% mortality (PMID 38695516)."),

@@ -3650,3 +3650,37 @@ def test_the_gated_inhibitors_carry_reasons_and_the_deciding_lineage_stays_shut_
     assert len(reach) == 1 and "vorinostat" in reach[0], reach
     assert pool[reach[0]].efflux_substrate is False
     assert pool[reach[0]].potency < R.GROWTH_PER_DAY
+
+
+def test_the_radiation_gates_are_contradicted_and_the_budget_gain_is_unscored_for_a_named_reason():
+    """M.137. The radiation group M.136 flagged as load-bearing. Contradicted in the resting-cell proxy
+    (PMID 27551505: in RESTING human blood lymphocytes a pan-caspase inhibitor ABOLISHES the X-ray
+    apoptotic response -- a killing a caspase inhibitor abolishes in a non-cycling cell is not a mitotic
+    death). Ionising radiation breaks DNA in a resting cell; what differs with cycle phase is repair and
+    the timing of death.
+
+    The assertions that matter are the two NEGATIVE ones. First, thiotepa is NOT flipped, because it is an
+    alkylator and that is a different mechanism question -- with the lead against the alkylator gates
+    recorded and explicitly not claimed. Second, and this is the guard's real job: the pinned-solve failure
+    must never be readable as evidence against radiation. It fails at a kill rate of 1.50/day while the
+    identical solve without radiation clears at 0.17, so it is a search defect, and the gain stays UNSCORED
+    rather than zero.
+    """
+    import canine_dsp.lymphoma_gating_reasons as R
+    import canine_dsp.lymphoma_joint as J
+
+    assert R.the_radiation_gate_is_contradicted_by_a_measurement_in_the_resting_cell()
+    assert R.the_alkylator_lead_is_recorded_and_not_claimed()
+    assert R.the_budget_gain_is_unscored_and_the_reason_is_a_named_search_defect()
+
+    pool = J._pools("T", 0.2, 0.4)["systemic / nodal / marrow"]
+    esc5 = [e for e in J._escapes("T") if e.requires_division is False]
+    for name in R.RADIATION_AGENTS_FLIPPED:
+        assert pool[name].division_gated is False, name
+        # each reaches BOTH non-dividing escapes: antigen-indifferent by physics and not an efflux substrate
+        assert all(pool[name].reaches(e) for e in esc5), name
+        assert pool[name].efflux_substrate is False and not pool[name].vulnerable_to
+    # thiotepa keeps its gate, and the catalogue agrees with the table
+    assert pool[R.STILL_GATED_IN_THE_WHOLE_POOL[-2]].division_gated is True
+    assert set(n for n, a in pool.items() if a.division_gated) == set(R.STILL_GATED_IN_THE_WHOLE_POOL)
+    assert R.the_scope_correction_is_recorded_rather_than_papered_over()

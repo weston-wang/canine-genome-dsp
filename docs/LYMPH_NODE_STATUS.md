@@ -5277,3 +5277,60 @@ So the six above are a **class, not the population**, and this section has not c
 `test_the_gated_inhibitors_carry_reasons_and_the_deciding_lineage_stays_shut_for_a_measured_reason` pins all
 thirteen by name. **Guard state: 11 of 131 executed across M.129–M.136, all passing. The other 120 are not claimed
 as green.**
+
+## M.137 -- the radiation gates: contradicted on measurement, verdict-neutral, and a third search defect found
+
+M.136 flagged four gated agents as "questionable and load-bearing". Three are ionising radiation and are now
+corrected; the fourth is an alkylator and is a different question, left alone with its reason.
+
+**Contradicted, in the resting-cell proxy.** PMID 27551505 (Ding, *Cell Death Discov* 2016, Institute of Radiation
+Medicine, Fudan University, Shanghai; DOI 10.1038/cddiscovery.2016.11). In **resting** human peripheral blood
+lymphocytes after low-LET X-rays, the pan-nuclear γH2AX signal rose with both dose and time, colocalised with
+**>94% of TUNEL apoptotic staining**, and ran through transient pan-nuclear ATM/DNA-PKcs activation mediated by p53
+and pan-caspases — and a **pan-caspase inhibitor (ZVAD-fmk) abolished it and protected the cells**. A killing a
+caspase inhibitor abolishes in a cell that is not cycling is not a mitotic death. Corroborated by PMID 7777536
+(Boise/Thompson, *PNAS* 1995, DOI 10.1073/pnas.92.12.5491): γ-irradiation kills resting T cells, and IL-2's
+radioprotection of them "does not result from the induction of cell proliferation". **Ionising radiation breaks DNA
+in a resting cell; what differs with cycle phase is repair and the timing of death, not whether the lesion is made.**
+
+Flipped: craniospinal radiotherapy, TBI + transplant, half-body irradiation. All three are antigen-indifferent by
+physics and not efflux substrates, so each now reaches **both** non-dividing escapes including E5, and two are above
+the 0.0903/day growth bar (TBI 0.1451, craniospinal RT 0.0951). **Why this group was done first:** the TBI entry's
+own note said division-gating was "exactly why the engine finds a one-time consolidation does not carry durability",
+so the gate was load-bearing on a reported conclusion.
+
+**Not flipped, and recorded as the next lead rather than claimed.** High-dose thiotepa shares the group by role, not
+mechanism: it is an alkylator, alkylators are textbook cycle-**non**-specific, and cyclophosphamide and chlorambucil
+are CLL mainstays. PMID 19552723 (Bosanquet, *Br J Haematol* 2009, DOI 10.1111/j.1365-2141.2009.07741.x) assayed
+cytotoxicity in **765 fresh CLL blood samples** against a panel including chlorambucil, cyclophosphamide and
+doxorubicin, with IC50s and cross-resistance. **Not claimed**, for two stated reasons: that full text is not in PMC
+so it has not been read whole, and cyclophosphamide needs hepatic activation so an in-vitro figure for it is
+ambiguous. Those gates are untouched.
+
+**What the correction is worth, at three strengths.** (1) **Verdict-neutral on every stored row** — all four
+reproduce exactly (B systemic 0.11/day day 173.9; T systemic 0.11/day day 186.1; B CNS 0.19/day day 104.2 share
+0.513; T CNS 0.23/day day 228.0 share 0.213), because **no radiation agent is in any stored programme** — the CNS
+rows carry thiotepa. This is the M.115 shape: a stale label damages **search** only, and leaves stored verdicts
+right. (2) **Unconstrained, it lowers the one open row's requirement one grid step**, 0.11 → 0.08/day on T CNS
+(stored alone does not clear at 0.08; + craniospinal RT clears day 107, + TBI day 108, + all three day 92).
+(3) **Whether that survives the budget is NOT DECIDABLE with the machinery in hand**, and the positive control
+proves the failure is the machinery: full-dose addition breaches every axis including the baseline's (the M.88
+artefact), and **pinning fails in a new way** — with craniospinal RT pinned at 1.0 the LP dropped **both CAR-Ts and
+the intrathecal pump entirely**, keeping only thiotepa at 0.377, and the row then fails **at every kill rate tested
+including 1.50/day**, while the identical solve *without* radiation clears at 0.17/day on day 109. A result that
+does not improve at a kill rate of 1.50 is not a result about killing.
+
+**THIRD MEMBER OF THE M.81 / M.88 FAMILY.** M.81: a margin objective cannot see an agent valued on the clock. M.88:
+greedy addition cannot re-reduce an agent already placed. **M.137: pinning a high-harm agent at a chosen dose
+reserves its organ load before the LP may judge whether it is worth it**, so the reservation starves the agents
+carrying the margin after the pinned agent's course ends. Two properties compound it and **both are virtues being
+charged as faults** — a one-time consolidation has a short documented window (21 d, 14 d), and the strict test marks
+a lineage **relapsing** when the agent carrying its margin is withdrawn, so an agent that stops early can only make
+the conjunction harder however much it removes while running. **Pinning is the right repair for the clock and the
+wrong one for the budget.** What is needed is a solve that optimises the pinned dose jointly. Not built. Until it
+is, the radiation gain on the open row is **unscored — not zero, and not claimed**.
+
+Ten agents remain gated, pinned by name. Guard
+`test_the_radiation_gates_are_contradicted_and_the_budget_gain_is_unscored_for_a_named_reason` asserts the flip, the
+reach, thiotepa's retained gate, and — its real job — that the pinned-solve failure can never be read as evidence
+against radiation. **Guard state: 13 of 132 executed across M.129–M.137, all passing; the other 119 are not claimed.**
