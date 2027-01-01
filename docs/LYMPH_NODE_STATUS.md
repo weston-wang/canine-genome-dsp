@@ -2791,3 +2791,44 @@ is a TRANSFER of the measured canine 0.099/day into the CSF compartment at acces
 quiescent progenitor is NOT measured"; under rule 15 the direction is that CSF is a better-mixed compartment than a solid
 node, so for the CSF the transfer is more defensible than it is for the nodal case, which is the opposite of the systemic
 caveat in M.83 and must not be conflated with it.
+
+## M.85 - the antibody adds no redundancy: the whole B-cell gain is conditional on CD20, and there is no antigen-free closer
+
+Raised against M.83: if the anti-CD20 antibody and half the tandem CAR-T both read CD20, antigen loss takes both at once, so
+the row has one closer and not two. Scored it. The blunt version (drop every CD20-reading agent) overstates the case,
+because M.46 established that a multi-target construct keeps its kill and loses only the conjunction when one antigen goes,
+so the tandem survives CD20 loss through CD19. Scored both ways:
+
+| state | clears from | share of prior | clear day |
+|---|---|---|---|
+| CD20 intact (antibody + tandem) | 0.04/day | 1.000 | 125 |
+| **CD20 lost: antibody gone, tandem keeps CD19** | **0.30/day** | **0.009** | 60 |
+| CD19 lost as well | **never**, to 0.65/day | 0.000 | - |
+| no antibody, CD20 intact (the reported programme) | 0.30/day | 0.009 | 60 |
+
+**The antibody's entire gain is conditional on CD20 and it buys no redundancy.** On CD20 loss the requirement returns to
+0.30/day -- not approximately, but exactly the figure the programme had without the antibody. So the concern is confirmed in
+the strongest form: the antibody does not add a second closer, it lowers the requirement for dogs whose tumour keeps CD20
+and contributes nothing to the rest. This is not hypothetical for this disease: M.73 records that the first canine CD20
+CAR-T induced **CD20-negative lymphoma outgrowth**, so the escape is documented in the target species on the same antigen.
+
+**Worse, and this is the part that sets the search.** The five members of the B-cell programme that read no antigen at all --
+cyclophosphamide, rabacfosadine, both vaccines and oral cytarabine -- **cannot clear at any rate up to 0.65/day.** So the
+B-cell lineage has **no antigen-independent closer whatsoever**. Everything rests on CD19 or CD20.
+
+**Reported as a named stratum, not a share of dogs** (the instruction requires the deciding property to be named):
+- **CD20-retaining**: requirement 0.04/day, met by an agent in hand whose rate is measured in dogs. CLOSED, subject to the
+  nodal-penetration question in M.83.
+- **CD20-lost**: requirement 0.30/day, the top 0.9% of the transfer prior, **no in-hand agent**, and the only route is the
+  tandem CAR-T operating on CD19 alone. OPEN, and open in the *reachable-but-not-deep-enough* sense rather than the
+  unreachable sense.
+- **CD19 and CD20 both lost**: OPEN, and **unreachable** -- no catalogue combination clears at any rate.
+
+**This also qualifies M.84's B CNS row**: the CD3xCD20 bispecific engager that takes B CNS to 0.04/day reads CD20 too, so
+that figure carries the identical condition and the CNS compartment has no antigen-free closer either.
+
+**What the search now needs**, and it is a different question from the one M.83 opened: a B-cell closer that reads neither
+CD19 nor CD20, or an antigen-independent mechanism deep enough to clear alone. Two leads already on this record point the
+right way and neither was pursued for this purpose -- the **MCL1** dependency the canine B-cell authors name (M.82) and the
+**metabolic dependency axis** M.46 identified as the one axis in this catalogue with no generic-independence escape. A
+dependency cannot be lost the way an antigen can, which is precisely the property this stratum needs.
