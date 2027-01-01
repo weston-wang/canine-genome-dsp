@@ -376,3 +376,29 @@ def test_coverage_enters_the_log_and_no_row_here_is_credited_the_wrong_way(line)
     assert "OPPOSITE" in "".join(p27["fractionation_as_an_axis"])
     # below the brain's, so large fractions are the FAVOURABLE corner here and P1 reads it there
     assert "is below the brain's" in P.p1_radiation_ceiling()["premises"]["3"]
+
+
+def test_the_coverage_comparison_is_stored_as_a_closed_form_not_an_example():
+    from canine_dsp import hsa_proofs as P
+    # two terms, no sweep: break-even is the cap divided by the course
+    assert P.whole_target_rate_that_beats_coverage(0.70, 278.0) == pytest.approx(0.523 / 278, rel=1e-2)
+    assert P.whole_target_beats_coverage(0.01, 278.0, 0.70) is True
+    assert P.whole_target_beats_coverage(0.0001, 278.0, 0.70) is False
+    # a longer course lowers the bar, more coverage raises it, and c = 1 is not a coverage at all
+    assert P.whole_target_rate_that_beats_coverage(0.94, 278.0) > \
+        P.whole_target_rate_that_beats_coverage(0.70, 278.0)
+    for bad in (1.0, 1.5, -0.1):
+        with pytest.raises(ValueError):
+            P.whole_target_rate_that_beats_coverage(bad, 278.0)
+    assert "closed_form" in " ".join(P.p27_coverage_audit())
+
+
+def test_no_guard_in_this_file_defends_a_gap_by_its_size():
+    """Relayed shape: a guard can encode a stopping point as a requirement."""
+    from canine_dsp import hsa_agent_tiers as at
+    # assessing a class must not break a test: the list is computed, and what moved names its module
+    since = at.assessed_since_the_ledger()
+    assert since and not set(since) & {c.modality_class for c in at.unassessed_classes()}
+    # and the stored prose must not carry its own count
+    v = at.VERDICT["classes_left_unassessed_and_named_as_such"]
+    assert "computed by unassessed_classes()" in v

@@ -432,8 +432,48 @@ def exclusions_with_inadmissible_reasons() -> list[ClassDisposition]:
             if c.status == EXCLUDED and c.reason_kind not in ADMISSIBLE_REASONS]
 
 
+# -------------------------------------------------------------------------------------------------
+# ASSESSED SINCE THIS LEDGER WAS WRITTEN.
+#
+# Found 2027-01-01 by a sweep for GUARDS THAT DEFEND A GAP, relayed from the histiocyte line: the
+# suite asserted that four classes were unassessed and a second guard asserted that the verdict
+# prose said "two". Both were defending an ABSENCE, and the absence was already stale -- three of
+# the four had been worked on this branch, one of them by the module that says in so many words
+# that the ledger entry was OVERTURNED. The two guards also disagreed with each other about the
+# size of the gap, which is what a hard-coded count buys.
+#
+# So the status is no longer a literal anybody has to remember to change. A class named here drops
+# out of unassessed_classes() automatically, and a test fails if a name here is not in the ledger.
+# -------------------------------------------------------------------------------------------------
+ASSESSED_SINCE: dict[str, str] = {
+    "radiation -- SYSTEMIC radionuclide therapy (radiopharmaceutical, radioimmunotherapy, "
+    "radiotheranostic)":
+        "hsa_reapproach.alpha_radioligand, derived as a DOSE with the dose swept 3-12 Gy and no "
+        "rate entering any catalogue: median 2.8 logs over 4 cycles. That module's own record says "
+        "the ledger's 'NOT DERIVABLE, no dosimetry' was OVERTURNED.",
+    "oncolytic virus":
+        "hsa_horizon.oncolytic_virus_bound, bounded from the canine osteosarcoma trial as a "
+        "CEILING on the fraction moved to long-term survival (median 0.123, upper 0.377) against "
+        "the 0.9 the corner needs: FAILS on evidence, not for want of canine data.",
+    "innate immune activators -- macrophage activation (L-MTP-PE / mifamurtide)":
+        "it is the programme's own macrophage activator and carries the corner; its course length "
+        "is the single divisor every verdict moves with, swept in hsa_horizon and hsa_reapproach.",
+}
+
+
 def unassessed_classes() -> list[ClassDisposition]:
-    return [c for c in CLASS_LEDGER if c.status == NOT_YET_ASSESSED]
+    """Classes with no assessment ANYWHERE on this branch, computed rather than stored."""
+    return [c for c in CLASS_LEDGER
+            if c.status == NOT_YET_ASSESSED and c.modality_class not in ASSESSED_SINCE]
+
+
+def assessed_since_the_ledger() -> dict[str, str]:
+    """Named in the ledger as unassessed, and since worked on THIS branch. Raises on a stray name."""
+    known = {c.modality_class for c in CLASS_LEDGER}
+    for name in ASSESSED_SINCE:
+        if name not in known:
+            raise KeyError("not a class in the ledger: %r" % name)
+    return dict(ASSESSED_SINCE)
 
 
 def classes_in_program() -> list[ClassDisposition]:
@@ -614,12 +654,14 @@ VERDICT = {
                                 "micrometastatic dissemination for the third). Marrow transplant "
                                 "on UNAFFORDABLE TOXICITY plus wrong shape -- it is a "
                                 "finite-course log-remover, and route 8 needs a permanent floor.",
-    "classes_left_unassessed_and_named_as_such": "two -- oncolytic virus and cytokine agents. "
-                                                 "Neither is excluded; each has a named transfer "
-                                                 "that would make it assessable. Saying 'unassessed' "
-                                                 "rather than 'closed' is rule 9, and saying it "
-                                                 "rather than 'excluded for want of canine data' is "
-                                                 "rule 13.",
+    "classes_left_unassessed_and_named_as_such":
+        "ONE as of 2027-01-01: cytokine agents. The prose used to read two and the suite "
+        "asserted four; both were hard-coded, they disagreed with each other, and three of "
+        "the four had since been worked on this branch (see ASSESSED_SINCE). The count is "
+        "now computed by unassessed_classes(). It is not excluded; it has "
+        "a named transfer that would make it assessable. Saying unassessed rather than "
+        "closed is rule 9, and saying it rather than excluded for want of canine data is "
+        "rule 13.",
     "the_net_change_to_the_conjunction": "one cell improves and one condition appears. Route 5 at "
                                          "the CNS moves OPEN -> PARTIALLY CLOSED on a same-species "
                                          "same-compartment feasibility series (PMID 42038052), and "

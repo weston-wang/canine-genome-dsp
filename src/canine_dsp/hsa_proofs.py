@@ -1815,6 +1815,14 @@ def p27_coverage_audit() -> dict:
                                          "live is the single class the cap does not reach. Reported "
                                          "as a correction to a BOUND that turned out not to bite, "
                                          "never as progress.",
+        "the_closed_form": "a whole-target method at r logs a day over T days beats coverage c iff "
+                           "r T > -log10(1 - c). Stored as whole_target_rate_that_beats_coverage "
+                           "rather than as a worked comparison, so it applies to anything added "
+                           "later, including whichever arrival-independent route this row ends "
+                           "with. Break-even daily rates: "
+                           + ", ".join("c=%d%% over 278 d: %.4f logs/day" % (
+                               int(cc * 100), whole_target_rate_that_beats_coverage(cc, 278.0))
+                               for cc in (0.40, 0.70, 0.94)),
         "what_it_does_add": "a standing test. Any future partner credited for REACHING the lesion "
                             "must state its coverage fraction and take -log10(1 - c) as its "
                             "ceiling, unless it is self-amplifying, in which case it must say so.",
@@ -1829,3 +1837,23 @@ def p27_coverage_audit() -> dict:
                 "their conclusion rather than their reasoning would have been wrong.",
         },
     }
+
+
+def whole_target_rate_that_beats_coverage(c: float, days: float) -> float:
+    """The closed form, stored instead of a worked example (relayed from the histiocyte line).
+
+    A method covering the WHOLE target at r logs a day over T days beats a partial-coverage method
+    of coverage c iff r T > -log10(1 - c). Two terms, no sweep, and it applies to anything added
+    later -- including whichever arrival-independent route this row ends with. Returns the
+    break-even r: the daily rate a whole-target method needs, which is usually tiny, which is why a
+    rate an order of magnitude below a catheter's still beats the catheter.
+    """
+    if not 0.0 <= c < 1.0:
+        raise ValueError("coverage is a fraction below 1")
+    if days <= 0:
+        raise ValueError("a course has positive length")
+    return -math.log10(1.0 - c) / days
+
+
+def whole_target_beats_coverage(r: float, days: float, c: float) -> bool:
+    return r * days > -math.log10(1.0 - c)

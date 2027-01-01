@@ -6469,3 +6469,44 @@ This tumour's alpha/beta is 0.098 Gy, BELOW the brain's 2 Gy, so large fractions
 corner here and P1 already reads the bound there: the supremum 240 beta IS the single-fraction limit,
 and it still falls short of 6 logs. Inheriting their conclusion rather than their reasoning would have
 been wrong on this line.
+
+## A guard can defend a gap, and three of ours were defending a stale one (2027-01-01)
+
+Relayed shape from the histiocyte line: a test pinned to a withdrawn conclusion protects a figure; a
+test pinned to an ABSENCE protects the absence itself, one level further back. Swept this suite for
+anything asserting that a row, axis or candidate is open, unmeasured, forward-only or absent.
+
+FOUND, AND IT WAS WORSE THAN THE SHAPE SUGGESTS. Two guards defended the same gap and DISAGREED ABOUT
+ITS SIZE: tests/test_hsa_coverage_verification.py asserted that FOUR modality classes remain
+unassessed, while tests/test_hsa_agent_tiers.py asserted the word "two" appears in the verdict prose,
+and a third asserted the exact SET of four. Assessing any one of them would have failed the suite.
+AND THREE OF THE FOUR HAD ALREADY BEEN WORKED ON THIS BRANCH:
+- systemic radionuclide therapy: derived in hsa_reapproach.alpha_radioligand as a DOSE, dose swept
+  3-12 Gy, no rate entering any catalogue, median 2.8 logs over 4 cycles. That module's own record
+  already says the ledger's "NOT DERIVABLE, no dosimetry" was OVERTURNED, so the suite was asserting
+  a gap that another module on the same branch declared filled.
+- oncolytic virus: bounded in hsa_horizon.oncolytic_virus_bound from the canine osteosarcoma trial as
+  a CEILING (median 0.123 of dogs moved to long-term survival, upper 0.377) against the 0.9 the corner
+  needs. It FAILS on evidence, which is an assessment, not an absence.
+- macrophage activation (L-MTP-PE): it is the programme's own activator and carries the corner; its
+  course length is the single divisor every verdict moves with.
+ONE GENUINELY REMAINS: cytokine agents.
+
+THE REPAIR IS STRUCTURAL, NOT A NEW LITERAL. unassessed_classes() now subtracts ASSESSED_SINCE, a
+mapping from class to the module on THIS branch that assessed it, so a class drops out of the gap list
+automatically and a test raises if a name there is not in the ledger. The three guards now assert the
+PROPERTY that makes "unassessed" the right word -- no exclusion reason claimed, a named path on
+record, never the forbidden reason -- plus that nothing in ASSESSED_SINCE is being counted as a gap,
+and that the verdict prose agrees with the computation instead of carrying its own count. The prose
+now reads "ONE as of 2027-01-01" and says the count is computed.
+
+WHAT STAYS AS IT WAS, deliberately: guards that assert a row is OPEN where OPEN is what the model
+COMPUTES (the brain deposit, the p53-intact sensitiser verdict). Those assert the computation, and
+rule 11's instruction to assert that exactly the expected item fails is what catches a quiet
+re-closure. The distinction is whether filling the gap with legitimate work breaks the test.
+
+THE COVERAGE RESULT IS NOW STORED AS A CLOSED FORM rather than a worked comparison: a whole-target
+method at r logs a day over T days beats coverage c iff r T > -log10(1 - c). Two terms, no sweep.
+Break-even daily rates over a 278-day course: 0.0008 at 40% coverage, 0.0019 at 70%, 0.0044 at 94%.
+That is why a rate an order of magnitude below a catheter's still beats the catheter, and it applies
+to anything added later, including whichever arrival-independent route this row ends with.

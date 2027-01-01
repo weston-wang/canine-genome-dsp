@@ -208,12 +208,14 @@ def test_the_systemic_radionuclide_path_states_physics_limits_not_a_data_gap():
 
 def test_unassessed_classes_are_labelled_unassessed_rather_than_excluded_or_closed():
     """Rule 9's third category. Each must carry a named path to assessment."""
+    # RE-POINTED 2027-01-01: this asserted the exact SET of unassessed classes, so ASSESSING one
+    # broke it. A guard defending a gap. It now asserts the PROPERTY that makes "unassessed" the
+    # right label -- no exclusion reason claimed, a named path recorded, and never the forbidden
+    # reason -- and that anything since assessed has left the list with its module named.
     unassessed = at.unassessed_classes()
-    assert {c.modality_class for c in unassessed} == {
-        "oncolytic virus", "cytokine agents",
-        "innate immune activators -- macrophage activation (L-MTP-PE / mifamurtide)",
-        "radiation -- SYSTEMIC radionuclide therapy (radiopharmaceutical, radioimmunotherapy, "
-        "radiotheranostic)"}
+    assert unassessed, "an empty list would mean the category was dropped, not that it was filled"
+    assert {c.modality_class for c in unassessed} <= {c.modality_class for c in at.CLASS_LEDGER}
+    assert not {c.modality_class for c in unassessed} & set(at.assessed_since_the_ledger())
     for c in unassessed:
         assert c.reason_kind == ""                      # no exclusion reason is claimed
         assert "named path" in c.the_evidence or "path to assessment" in c.the_evidence
@@ -266,7 +268,14 @@ def test_the_verdict_names_the_failure_that_prompted_the_rule():
     assert "failure 8" in v["the_contrast_that_prompted_the_audit"]
     assert "to-build" in v["the_contrast_that_prompted_the_audit"]
     assert "six" in v["classes_excluded_and_why"]
-    assert "two" in v["classes_left_unassessed_and_named_as_such"]
+    # RE-POINTED 2027-01-01: this asserted the word "two" in prose while the suite elsewhere
+    # asserted four, and three of the four had been worked. The verdict must now agree with the
+    # computation, so filling the gap updates both or fails loudly.
+    named = v["classes_left_unassessed_and_named_as_such"]
+    for c in at.unassessed_classes():
+        assert c.modality_class.split(" --")[0] in named, c.modality_class
+    for name, where in at.assessed_since_the_ledger().items():
+        assert where and "hsa_" in where or "programme" in where, name
 
 
 # =================================================================================================
