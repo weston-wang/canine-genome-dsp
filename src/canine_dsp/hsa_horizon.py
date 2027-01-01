@@ -854,17 +854,11 @@ def when_does_the_tumour_actually_die_out(s: Schedule | None = None, n: int = 60
             v = (p["vaccine"] * comp) * ramp * (lever if BLOCK_DAYS <= t < chk_end else 1.0)
         kill_v = np.maximum(v, m) + p["mix"] * np.minimum(v, m)
         net_v, net_i = base - g * kill_v, base - g * m
-        for pop, net, frac, thinned in ((visible, net_v, frac_v, thinned_v),
-                                        (invisible, net_i, frac_i, thinned_i)):
+        for pop, net, frac in ((visible, net_v, frac_v), (invisible, net_i, frac_i)):
             settle = frac & (net >= 0) & (pop < 1e6)
             if settle.any():
                 pop[settle] = rng.poisson(pop[settle])
                 frac[settle] = False
-                if birth_rate is not None:
-                    once = settle & ~thinned
-                    pop[once] = rng.binomial(pop[once].astype(np.int64),
-                                             np.clip(g[once] / birth_rate[once], 0.0, 1.0))
-                    thinned |= once
             frac |= net < 0
             pop *= np.exp(np.clip(net, -30, 30))
         invisible += rng.poisson(np.minimum(p["loss_rate"] * g * visible, 1e7))
