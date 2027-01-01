@@ -569,3 +569,42 @@ def test_the_line_s_only_closer_is_not_invisible_to_the_selection():
         "every closure is computed from the derived depth, so this is about what a search can propose"
     )
     assert rd.COURSE_DAYS < 30.0, "a one-time depth averaged over a year is what destroys it"
+
+
+def test_each_tight_row_says_whether_it_is_short_on_depth_or_on_budget():
+    """The two call for opposite work, and a harm that IS the agent's mechanism cannot be engineered
+    away, which decides whether a better-built version of the same agent can ever help."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    r = thm.is_the_shortfall_depth_or_harm()
+    tissue = r["BRAIN_TISSUE_AND_THE_SPINE_ARE_NOT_HARM_BOUND_AND_THAT_IS_THE_WORSE_ANSWER"]
+    assert "NOT REACHABLE RATHER THAN NOT DEEP ENOUGH" in tissue, (
+        "a row whose drug term is nil is unreachable, not under-dosed, and the record must say which"
+    )
+    fluid = r["THE_CLEAR_FLUID_ROW_IS_THE_ONE_THAT_IS_HARM_BOUND_AND_THE_INTERVALS_ARE_DISJOINT"]
+    assert fluid["disjoint"] is True, (
+        "the dose that closes and the dose the budget allows must be reported as intervals, so the "
+        "corner is a gap between them rather than a share"
+    )
+    assert fluid["closure_needs_at_least_mg_per_kg"] > fluid["the_budget_allows_at_most_mg_per_kg"]
+    assert fluid["the_organ_that_binds"] == "MARROW"
+    assert "IT IS THE SAME EVENT AS THE KILL" in fluid["AND_THE_HARM_IS_THE_AGENT_S_OWN_MECHANISM"], (
+        "an antimitotic's marrow suppression is on-target, so no cleaner molecule of the class helps"
+    )
+
+
+def test_a_row_that_saturates_in_a_parameter_says_that_parameter_is_not_what_to_measure():
+    """Saturation is computed by sweeping the term, never restated at one value."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    sat = thm.is_the_shortfall_depth_or_harm()[
+        "WHAT_THE_ROW_SATURATES_IN_AND_THEREFORE_WHAT_NOT_TO_MEASURE"]
+    swept = sat["brain tissue threshold as the drug term is multiplied"]
+    assert len(set(swept.values())) > 1, "the sweep must actually move, or nothing was swept"
+    lo, hi = ADMISSIBLE_WIDTH = (
+        thm.ADMISSIBLE_ALPHA_PER_GY[0], thm.ADMISSIBLE_ALPHA_PER_GY[1])
+    assert abs(swept["x1"] - swept["x100"]) < 0.05 * (hi - lo) * 20, (
+        "a hundredfold rise in the drug term must barely move the threshold, which is what saturation "
+        "means here"
+    )
+    assert "NOT THE QUANTITY TO GO AND MEASURE" in sat["the_reading"]

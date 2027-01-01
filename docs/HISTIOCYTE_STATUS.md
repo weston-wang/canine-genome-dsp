@@ -8889,3 +8889,46 @@ today's modules — not the theorem module, not the current-position renderer �
 reason, the coverage classification, the marrow closure, the device and the catheter were all absent
 however often it was rebuilt. A section generated from those modules is now in the page, and a guard asserts
 the generator imports them.
+
+## 2027-01-01 — IS THE SHORTFALL DEPTH OR HARM, AND WHAT THE ROWS SATURATE IN
+
+Relayed from the lymph node line as a shape, no number taken. When a row looks short on depth, ask whether
+the agents that would supply the depth break a budget, and then whether that toxicity **is the agent's own
+mechanism** rather than an off-target effect — the second question decides whether a better-built version of
+the same agent can ever help (`is_the_shortfall_depth_or_harm`).
+
+### Brain tissue and the spine are not harm-bound, and that is the worse answer
+
+The tablets carry **0.001 logs** in brain tissue — effectively nothing, because the interstitial floor
+argument removes them there. So the deficit at the bottom of the radiosensitivity range, **3.87 logs, is not
+recoverable by dose at all**: no budget is binding, because raising the dose adds no term to this row. **This
+is *not reachable* rather than *not deep enough*,** and the two call for opposite searches. Raising the dose
+here would cost marrow and buy the row nothing.
+
+### The clear-fluid row is the one that is harm-bound, and the intervals are disjoint
+
+| | |
+|---|---|
+| the deficit at the bottom of the range | 5.85 logs |
+| closure needs at least | **189 mg/kg** |
+| the budget allows at most | **150 mg/kg** |
+| the organ that binds | marrow |
+| the gap | **1.26×, disjoint** |
+
+**And the harm is the agent's own mechanism.** The tablets are an antimitotic and marrow is a proliferating
+compartment, so marrow suppression is not an off-target effect a cleaner molecule avoids — **it is the same
+event as the kill, read in a different tissue.** Efficacy and safety read one property. So **no better-built
+tablet of this class closes the row at any dose**, and the only moves are a different mechanism or a route
+that does not pass through marrow — which is exactly the port, and is why the port bounds this row rather
+than the dose.
+
+### What the row saturates in, and therefore what not to measure
+
+| drug term multiplied | ×1 | ×10 | ×100 | ×1000 |
+|---|---|---|---|---|
+| brain-tissue threshold α/Gy | 0.279 | 0.2785 | 0.274 | 0.229 |
+
+A **hundredfold** rise in penetration moves the threshold by under a twentieth of the interval's width,
+because the term that access multiplies is nil at interstitium whatever the concentration. **So barrier
+penetration is not the quantity to go and measure for this row — the radiosensitivity is, and it is the one
+quantity three rows share.**

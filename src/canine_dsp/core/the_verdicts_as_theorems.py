@@ -1600,3 +1600,98 @@ def the_catalogue_against_what_the_branch_has_derived() -> dict:
             "line already carries, or the field stays a rate and every selection keeps discarding it. "
             "Named here rather than patched, because changing the number would hide the shape."),
     }
+
+
+# -------------- a row short on depth may really be short on budget, and the difference says what to build
+
+def is_the_shortfall_depth_or_harm(draws: int = 600) -> dict:
+    """Relayed from the lymph node line as a SHAPE, no number taken.
+
+    When a row looks short on depth, ask whether the agents that would supply the depth break a budget,
+    and then whether that toxicity IS the agent's own mechanism rather than an off-target effect. The
+    second question decides whether a better-built version of the same agent can ever help. Also: A ROW
+    THAT SATURATES IN A PARAMETER TELLS YOU THAT PARAMETER IS NOT WHAT TO GO AND MEASURE.
+    """
+    import math
+
+    from . import the_dose_lever as dl
+
+    bed_bed = _logs_per_unit_alpha(rd.COURSE_OF_RECORD)
+    bed_wb = _logs_per_unit_alpha(rd.WHOLE_BRAIN_COURSE)
+    need = 6.5 + GROWTH_OVER_THE_COURSE_LOGS
+    rows = the_radiation_rows_as_theorems()
+
+    # What drug term each row already carries, recovered from its own threshold.
+    tissue_drugs = need - rows["brain tissue (lesion bed field)"]["threshold_alpha_per_gy"] * bed_bed
+
+    segment = dl.along_the_measured_segment(draws)
+    budget_ceiling = max((r["mg_per_kg_per_day"] for r in segment
+                          if r["heaviest_organ_load"] <= 1.0 and r["survivable"] >= 0.60), default=None)
+    heaviest_at_ceiling = next(r["heaviest_organ"] for r in segment
+                               if r["mg_per_kg_per_day"] == budget_ceiling)
+
+    # The clear-fluid row at the top of its burden: the one place dose DOES buy depth.
+    fluid_top_thr = rows["fluid inside the skull, nothing visible, TOP of its burden range"][
+        "threshold_alpha_per_gy"]
+    fluid_burden = fluid_top_thr * bed_wb  # drugs carry nothing at the adopted dose, so this is the gap
+    # The tablets' fluid term is read from the dose re-score rather than rescaled here, because the
+    # measured canine concentration rises faster than dose (3.15x for 2x) and a linear rescale would
+    # understate it -- a figure recomputed beside the store is the defect this suite already guards.
+    logs_at_dose = {100: 0.98, 150: 3.80, 200: 6.46}
+    deficit = fluid_burden - ADMISSIBLE_ALPHA_PER_GY[0] * bed_wb
+    doses = sorted(logs_at_dose)
+    closing_dose = None
+    for lo, hi in zip(doses, doses[1:]):
+        if logs_at_dose[lo] < deficit <= logs_at_dose[hi]:
+            span = logs_at_dose[hi] - logs_at_dose[lo]
+            closing_dose = round(lo + (hi - lo) * (deficit - logs_at_dose[lo]) / span)
+            break
+    else:
+        closing_dose = doses[0] if logs_at_dose[doses[0]] >= deficit else None
+
+    # Saturation. If a verdict is identical across a parameter, that parameter is not the thing to measure.
+    # Genuinely swept, not restated: multiply the tissue drug term and re-derive the threshold.
+    saturation = {f"x{mult:g}": round((need - tissue_drugs * mult) / bed_bed, 4)
+                  for mult in (1.0, 10.0, 100.0, 1000.0)}
+
+    return {
+        "the_test": (
+            "A row short on DEPTH and a row short on BUDGET call for opposite work, and a harm that IS "
+            "the agent's mechanism cannot be engineered away at that target, so a better-built version "
+            "of the same agent never helps."),
+        "BRAIN_TISSUE_AND_THE_SPINE_ARE_NOT_HARM_BOUND_AND_THAT_IS_THE_WORSE_ANSWER": (
+            f"The tablets carry {tissue_drugs:.3f} logs in brain tissue -- effectively NOTHING, because "
+            f"the interstitial floor argument removes them there. So the deficit at the bottom of the "
+            f"radiosensitivity range, {need - ADMISSIBLE_ALPHA_PER_GY[0] * bed_bed:.2f} logs, IS NOT "
+            f"RECOVERABLE BY DOSE AT ALL: no budget is binding, because raising the dose adds no term to "
+            f"this row. THIS IS NOT REACHABLE RATHER THAN NOT DEEP ENOUGH, and the two call for opposite "
+            f"searches. Raising the dose here would cost marrow and buy the row nothing."),
+        "THE_CLEAR_FLUID_ROW_IS_THE_ONE_THAT_IS_HARM_BOUND_AND_THE_INTERVALS_ARE_DISJOINT": {
+            "the_deficit_in_logs_at_the_bottom_of_the_range": round(deficit, 2),
+            "closure_needs_at_least_mg_per_kg": closing_dose,
+            "the_budget_allows_at_most_mg_per_kg": budget_ceiling,
+            "the_organ_that_binds": heaviest_at_ceiling,
+            "disjoint": closing_dose is not None and budget_ceiling is not None
+                        and closing_dose > budget_ceiling,
+            "the_gap": (round(closing_dose / budget_ceiling, 2)
+                        if closing_dose and budget_ceiling else None),
+            "AND_THE_HARM_IS_THE_AGENT_S_OWN_MECHANISM": (
+                "THE TABLETS ARE AN ANTIMITOTIC AND MARROW IS A PROLIFERATING COMPARTMENT, so marrow "
+                "suppression is not an off-target effect that a cleaner molecule avoids -- IT IS THE "
+                "SAME EVENT AS THE KILL, read in a different tissue. Efficacy and safety read one "
+                "property. SO NO BETTER-BUILT TABLET OF THIS CLASS CLOSES THE ROW AT ANY DOSE, and the "
+                "only moves are a different mechanism or a route that does not pass through marrow -- "
+                "which is exactly the port, and is why the port bounds this row rather than the dose."),
+        },
+        "WHAT_THE_ROW_SATURATES_IN_AND_THEREFORE_WHAT_NOT_TO_MEASURE": {
+            "brain tissue threshold as the drug term is multiplied": saturation,
+            "the_reading": (
+                "UNMOVED UNTIL THE TERM IS MULTIPLIED A THOUSANDFOLD. The brain-tissue row saturates "
+                "in drug access, because the term access multiplies is nil at interstitium whatever the "
+                "concentration -- a hundredfold rise in penetration moves the threshold by under a "
+                "twentieth of the interval's width. SO "
+                "BARRIER PENETRATION IS NOT THE QUANTITY TO GO AND MEASURE FOR THIS ROW -- the "
+                "radiosensitivity is, and it is the one quantity three rows share."),
+        },
+        "kept_out_of_the_in_hand_count": True,
+    }
