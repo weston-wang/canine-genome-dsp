@@ -5773,3 +5773,31 @@ IS NOT CHANGED; what follows is what its verdicts rest on.
   the record already holds (0.7% of 136), reported beside it.
 
 **Still open on every reading:** a brain deposit above a few hundred cells.
+
+### The activator course is SWEPT, not chosen (2027-01-01, later)
+
+A card asking which single course to record was withdrawn: the window every verdict moves with may
+not be one stored literal. `hsa_reapproach.joint_sweep`, `grid`, `rupture_strata`,
+`anthracycline_block_depth`.
+
+- **What ends the 36 weeks:** the PROTOCOL'S DURATION (Anderson 2014, PMID 23997016: twice weekly
+  for 12 weeks then weekly for 24). It bounds the evidence, not the drug. The harm is the agent's
+  own mechanism (inflammatory signalling; fever and chills within 24 hours of an infusion), so it
+  is charged per infusion to systemic inflammation and cannot be engineered away from the effect.
+  The sweep stops where that rate exhausts the whole-course limit: about 150 weekly infusions if
+  every related event is the agent's, more if not.
+- **Joint sweep** (course 36 weeks to that stop, scaling 0 to 1, attributable share 0.17 to 1).
+  Share of the joint prior in which EVERY dog of the stratum clears, a statement about inputs:
+  fast 0.95, middle band 0.88, slow 0.72.
+- **What the window decides.** Fast: only below about 54 weeks. Band: closed from 104 weeks at every
+  scaling; at 72 it needs the immune kill at most about 80% tied to growth. Slow: the scaling
+  decides it more than the window (closed from 54 weeks if at most half tied; not every dog even at
+  280 weeks if fully tied). Brain deposit: not decided by the window; open on every reading.
+- **Found before rupture / after rupture** is a named stratum. Operative death 0.7% against 13.6%.
+  Tumour verdicts are THE SAME in both: up to 100 times fewer cells at the start moves no stratum.
+- **Anthracycline depth, derived:** the block removes a median of -1.44 logs, i.e. the tumour is
+  larger at its end in 93% of draws. It slows; it counts toward no closure. The colony-assay paper
+  is abstract-only and nothing is credited or ruled out on it.
+- **Forward radionuclide:** decay energies were not looked up, so they are a class assumption and
+  the dose is swept 3-12 Gy: median 3.0 logs over four cycles, closes the band in 0.50 of its prior
+  and the slow stratum in 0.25. No rate from it enters any catalogue.

@@ -45,3 +45,19 @@ def test_forward_radioligand_is_a_prior_not_a_closure():
     a = R.alpha_radioligand(n=50_000)
     assert 0.2 < a["share_of_prior_closing_the_band"] < 0.7
     assert a["share_of_prior_closing_the_slow_stratum"] < a["share_of_prior_closing_the_band"]
+
+
+def test_the_36_weeks_is_a_protocol_duration_and_the_course_is_swept():
+    assert "PROTOCOL" in R.WHAT_ENDS_THE_36_WEEKS["category"]
+    assert R.WHAT_ENDS_THE_36_WEEKS["is_it_the_agents_own_mechanism"].startswith("YES")
+    t = np.ones((len(R.WEEKS), len(R.PHIS), 3)); t[:, -1, 0] = 0.0
+    j = R.joint_sweep(t, n=20_000)
+    assert j["band"]["share_of_joint_prior_where_every_dog_clears"] == 1.0
+    assert j["slow"]["share_of_joint_prior_where_every_dog_clears"] < 1.0
+    assert "NOT decided" in j["what_the_window_decides"]["brain deposit"]
+
+
+def test_the_anthracycline_block_counts_toward_no_closure():
+    d = R.anthracycline_block_depth(n=5000)
+    assert d["logs_removed_over_the_block_median"] < 0
+    assert "no closure" in d["grade"]

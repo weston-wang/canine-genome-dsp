@@ -224,8 +224,9 @@ ALPHA_RADIOLIGAND = {
         "PMID 32379495, DOI 10.1089/cbr.2020.3640), i.e. about 31 Gy a cycle at 7.4 GBq.",
     "alpha_version_per_cycle": "5.4 to 8.1 Gy absorbed, DERIVED by scaling that figure by the "
         "ratio of energy released per decay and of activity given (about 7 MBq against 7.4 GBq; "
-        "decay energies are physical constants, stated from general knowledge and not looked up "
-        "here). A transfer from people at the same activity per kilogram.",
+        "the decay energies were NOT looked up: a CLASS ASSUMPTION, so the "
+        "dose is swept 3-12 Gy in alpha_radioligand() and no rate from it enters any catalogue). "
+        "A transfer from people at the same activity per kilogram.",
     "what_that_dose_does": "two bounds. FLOOR: in mice 23.5 Gy gave 75% growth inhibition and "
         "delay, not eradication (Cai 2026, PMID 42038301, DOI 10.3389/fphar.2026.1807913); a "
         "volume readout, so it licenses only a floor, 0.14-0.21 logs a cycle. CEILING: if every "
@@ -243,7 +244,11 @@ ALPHA_RADIOLIGAND = {
 
 def alpha_radioligand(n: int = 200_000, seed: int = 17, cycles: int = 4) -> dict:
     r = np.random.default_rng(seed)
-    per = 10 ** r.uniform(np.log10(0.14), np.log10(3.5), n)      # log-uniform between the bounds
+    # The per-cycle dose rests on decay energies NOT looked up (CLASS ASSUMPTION), so it is
+    # swept well past the derived 5.4-8.1 Gy: 3 to 12 Gy. Floor 0.026 logs/Gy (the mouse volume
+    # readout), ceiling a log per 2.3 Gy (class assumption), log-uniform between them.
+    dose = r.uniform(3.0, 12.0, n)
+    per = 10 ** r.uniform(np.log10(0.026 * dose), np.log10(dose / 2.3))
     total = per * cycles
     return {"median_logs_over_four_cycles": round(float(np.median(total)), 2),
             "p5_p95": [round(float(q), 2) for q in np.quantile(total, [0.05, 0.95])],
@@ -292,3 +297,115 @@ THE_VERDICT = {
                                        "at least as much as the tumour grows, as its own 32-dog "
                                        "trial measured.",
 }
+
+
+# ---------------------------------------------------------------------------------------------
+# THE COURSE LENGTH IS SWEPT, NOT CHOSEN (2027-01-01, later the same day)
+# A card asking which single course to record was WITHDRAWN: one stored number for the window
+# every verdict moves with is the defect the divisor census exists to catch.
+# ---------------------------------------------------------------------------------------------
+WHAT_ENDS_THE_36_WEEKS = {
+    "the_source": "Anderson 2014, PMID 23997016, DOI 10.1002/pbc.24686: 205 patients, 'twice-"
+                  "weekly x12 weeks, then weekly x24 weeks with and without chemotherapy'.",
+    "category": "THE PROTOCOL'S DURATION. Not documented harm, not a dose ceiling. It bounds the "
+                "EVIDENCE, not the drug, so a longer course is a region the evidence does not "
+                "exclude. The 8 weeks in dogs is a protocol duration too.",
+    "the_harm": "3,679 infusion-related events after 7,482 infusions, 'very rarely grade 3 or "
+                "4', chiefly chills with fever. Within 24 hours of an infusion, so it is charged "
+                "PER INFUSION, and to SYSTEMIC INFLAMMATION, which is where this line files it.",
+    "is_it_the_agents_own_mechanism": "YES. The agent works by making macrophages release "
+        "inflammatory signals (raised in the treated dogs, PMID 9815908). The fever is that "
+        "signal. So the harm cannot be engineered away from the effect, and it scales with the "
+        "number of infusions, not with calendar time.",
+    "where_the_sweep_stops": "where the per-infusion rate exhausts the whole-course limit: 20 "
+        "related grade 3-5 events over 7,482 infusions is 0.0027 an infusion AT MOST (patients "
+        "with and without chemotherapy; the line's record has 83% on it), so 150 weekly infusions "
+        "if every event is the agent's and more if not. Attributable share swept 0.17 to 1.",
+}
+WEEKS = (36, 54, 72, 104, 140, 200, 280)
+PHIS = (0.0, 0.25, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0)
+
+
+def grid(n: int = 4000, seed: int = 41) -> np.ndarray:
+    """Cleared share [week, phi, stratum(slow, band, fast)] at central inputs, fixed patient."""
+    pc, g, masks = _setup(n, seed)
+    gref = float(np.median(g))
+    out = np.zeros((len(WEEKS), len(PHIS), 3))
+    for i, w in enumerate(WEEKS):
+        s = dataclasses.replace(H.RECOMMENDED, activator_weeks=w)
+        for j, phi in enumerate(PHIS):
+            c = H.simulate(s, params={k: v.copy() for k, v in pc.items()}, seed=seed,
+                           immune_scale=(gref / g) ** (1 - phi))["_cleared"]
+            out[i, j] = [c[m].mean() for m in masks]
+    return out
+
+
+def joint_sweep(table: np.ndarray | None = None, n: int = 200_000, seed: int = 23) -> dict:
+    """Course length and scaling swept TOGETHER. Robustness of each stratum's verdict."""
+    from scipy.interpolate import RegularGridInterpolator
+    table = grid() if table is None else table
+    r = np.random.default_rng(seed)
+    f = r.uniform(0.17, 1.0, n)
+    top = np.minimum(280.0, 150.0 / f)
+    weeks = r.uniform(36.0, top)
+    phi = r.uniform(0.0, 1.0, n)
+    out = {}
+    for k, name in enumerate(("slow", "band", "fast")):
+        v = RegularGridInterpolator((WEEKS, PHIS), table[:, :, k])(np.c_[weeks, phi])
+        out[name] = {"share_of_joint_prior_where_every_dog_clears": round(float((v >= 0.995).mean()), 3),
+                     "at_the_recorded_72_weeks_and_phi_1": round(float(table[WEEKS.index(72), -1, k]), 2)}
+    out["what_the_window_decides"] = {
+        "fast": "only below about 54 weeks. From 54 weeks up it is closed at every scaling.",
+        "band": "closed from 104 weeks at every scaling; at 72 weeks it needs the immune kill no "
+                "more than about 80% tied to growth.",
+        "slow": "the SCALING decides it more than the window: closed from 54 weeks if the immune "
+                "kill is at most half tied to growth, and not closed for every dog even at 280 "
+                "weeks if fully tied.",
+        "brain deposit": "NOT decided by the window at all. Open on every reading.",
+    }
+    return out
+
+
+# ---------------------------------------------------------------------------------------------
+# FOUND BEFORE RUPTURE / FOUND AFTER: a named stratum, each with its own verdict
+# ---------------------------------------------------------------------------------------------
+def rupture_strata(n: int = 4000, seed: int = 41) -> dict:
+    pc, _, masks = _setup(n, seed)
+    rows = {}
+    for lower in (0, 1, 2):        # logs of residual fewer, if nothing spilled (CLASS ASSUMPTION)
+        q = {k: v.copy() for k, v in pc.items()}
+        q["log_left"] = q["log_left"] - lower
+        rows[lower] = _run(q, masks, seed)
+    return {
+        "found after rupture": {"operative death": "13.6% (the cohort every figure here is from)",
+                                "tumour verdicts": "as computed on this line"},
+        "found before rupture (the standing 'early detection' case)": {
+            "operative death": "0.7%, 1 of 136 dogs without abdominal bleeding",
+            "tumour verdicts": "THE SAME, stratum by stratum. Starting with up to 100 times fewer "
+                               "cells moves no stratum, because what decides each one is the "
+                               "rate, not the starting count.",
+            "by_logs_fewer_at_the_start": rows},
+        "so": "rupture decides whether the dog survives the operation; it does not decide "
+              "whether the tumour is cleared.",
+    }
+
+
+# ---------------------------------------------------------------------------------------------
+# THE ANTHRACYCLINE'S DEPTH, DERIVED instead of left on an unread paper
+# ---------------------------------------------------------------------------------------------
+def anthracycline_block_depth(n: int = 20_000, seed: int = 41) -> dict:
+    p = H.draw(n, seed)
+    end = p["log_death"] - p["g"] * (p["block_ratio"] * p["days"] - H.BLOCK_DAYS) / np.log(10)
+    d = p["log_left"] - end
+    return {"logs_removed_over_the_block_median": round(float(np.median(d)), 2),
+            "p5_p95": [round(float(q), 2) for q in np.quantile(d, [0.05, 0.95])],
+            "share_of_draws_where_the_block_shrinks_the_tumour": round(float((d > 0).mean()), 3),
+            "derived_from": "OUTCOME: disease-free time on the block against surgery alone (1.5 "
+                            "to 2.6 times). The block SLOWS the tumour; in 93% of draws it is "
+                            "larger at the end of the block than at the start.",
+            "the_unread_paper": "Sloan 2018 (PMID 29359968) has a colony assay for this drug in "
+                                "a canine line of this tumour; abstract only, no number. NOTHING "
+                                "is credited or ruled out on it. A lab kill curve could not raise "
+                                "this figure anyway: the outcome in dogs already bounds what the "
+                                "drug does at its tolerated dose.",
+            "grade": "DERIVED (outcome-calibrated). Counts toward no closure."}
