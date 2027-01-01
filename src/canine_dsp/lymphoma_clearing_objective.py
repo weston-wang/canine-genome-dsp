@@ -60,10 +60,21 @@ _BUDGET_CACHE: dict = {}
 
 
 def _profile_fingerprint(live) -> tuple:
-    """Every organ load the named agents carry, so a profile edit invalidates the budget cache (M.119)."""
-    from .core import lymphoma_toxicity as _TX
+    """Every organ load the named agents carry, so a profile edit invalidates the budget cache (M.119).
 
-    out = []
+    M.139 EXTENDS THIS AND THE REASON IS THE DEFECT ITSELF. M.119 fingerprinted the toxicity PROFILES and stopped
+    there, but `budget_ok` reads the element-wise maximum of each profile load and the DERIVED rule-of-three table
+    in `lymphoma_survivability`, which the key did not cover. So an experiment that varied a DERIVED rate and
+    re-ran the budget got the PRE-CHANGE answer -- the same false negative M.119 itself was written to stop, one
+    table further out. It cost a confident wrong reading in this session: the intraventricular construct's
+    neurotoxicity charge looked INERT, unchanged even when set to zero, and the true answer is that it decides the
+    row. A cache key must cover every table the cached function reads, not the one that was wrong last time.
+    """
+    from .core import lymphoma_toxicity as _TX
+    from . import lymphoma_survivability as _SV
+
+    out = [("__derived__", tuple(sorted((d.agent, str(d.axis), round(float(d.rate), 6) if d.rate is not None else None, bool(d.derived))
+                                        for d in _SV.DERIVED)))]
     for nm in sorted(live):
         try:
             pr = _TX.profile_for(nm)

@@ -3731,3 +3731,54 @@ def test_the_t_cns_row_does_not_close_and_the_reason_is_an_inequality_rather_tha
     v = pool["vorinostat (HDAC inhibitor)"]
     assert v.access == 0.06 and v.efflux_substrate is False and v.division_gated is False
     assert v.potency * v.access * v.duty < A.GROWTH_PER_DAY     # and it is worth nothing on its own
+
+
+def test_the_it_cart_neurotoxicity_figure_is_derived_and_the_cache_key_covers_the_table_it_reads():
+    """M.139. The one figure the T CNS row turns on, derived rather than carried as a transfer.
+
+    Two things are pinned. First the SUBSTANCE: the stored charge is a rule-of-three upper bound sitting
+    at the 99.4th percentile of its own Jeffreys posterior, and the row closes for every value below
+    0.2422 -- which includes the posterior's conservative 95th percentile, so the closure does not need
+    a generous reading of the evidence.
+
+    Second the MACHINERY, and this is the part that nearly produced a confident wrong answer: the budget
+    cache key fingerprinted the toxicity profiles (M.119's repair) but not the DERIVED table that
+    `budget_ok` also reads, so varying the figure returned the pre-change answer and the charge looked
+    inert. The guard drives a real change through the real cache and asserts the answer moves and
+    returns -- it fails if the key stops covering that table.
+    """
+    import canine_dsp.lymphoma_it_cart_neurotoxicity as N
+    import canine_dsp.lymphoma_survivability as SV
+    import canine_dsp.lymphoma_sustained as S
+    import canine_dsp.lymphoma_clearing_objective as C
+
+    assert N.the_stored_figure_is_a_bound_sitting_in_the_tail_of_its_own_posterior()
+    assert N.the_row_closes_at_the_conservative_quantile_and_the_failure_region_is_an_inequality()
+    assert N.the_favourable_end_is_reported_as_unverified_not_as_closing()
+    assert N.the_denominator_asymmetry_runs_against_the_dog_and_is_stated()
+
+    CNS = "CNS sanctuary (behind the blood-brain barrier)"
+    IT = "CD5 + CD7 dual-target CAR-T, intraventricular/intrathecal [buildable]"
+    SYS = "CD5 + CD7 dual-target CAR-T (canine binder) [buildable]"
+    PUMP = "continuous intrathecal cytarabine (pump) [buildable]"
+    point = {**dict(S.CLEARING_PROGRAMME[("T", CNS)]), "hydroxychloroquine (autophagy)": 1.0,
+             PUMP: 0.15, SYS: 0.99, IT: 0.75}
+
+    entry = next(d for d in SV.DERIVED if d.agent == "CD5 + CD7 dual-target CAR-T")
+    assert entry.rate == N.STORED_RATE and "38145560" in entry.basis
+    # it is charged on the brain axis as well as the immune one, which is why one figure sets both corners
+    loads = SV.derived_loads_for_injured_organ(IT)
+    assert len({str(k) for k in loads}) == 2 and all(abs(v - N.STORED_LOAD) < 1e-9 for v in loads.values())
+
+    original = entry.rate
+    try:
+        # NO manual cache clearing: the key itself must notice. Fails if _profile_fingerprint stops
+        # covering DERIVED -- the M.119 defect one table out.
+        assert C.two_phase_budget("T", CNS, point, level=0.90)["ok"] is False
+        entry.rate = N.POSTERIOR_QUANTILES["q0.95"]
+        assert C.two_phase_budget("T", CNS, point, level=0.90)["ok"] is True, "stale cache: key misses DERIVED"
+        assert C.two_phase_budget("T", CNS, point, level=0.50)["ok"] is True
+        entry.rate = original
+        assert C.two_phase_budget("T", CNS, point, level=0.90)["ok"] is False, "the change did not revert"
+    finally:
+        entry.rate = original

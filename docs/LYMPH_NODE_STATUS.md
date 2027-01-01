@@ -5407,3 +5407,77 @@ here turned on a new agent.
 Guard `test_the_t_cns_row_does_not_close_and_the_reason_is_an_inequality_rather_than_a_search_gap` recomputes the
 E5-reaching set from the live pool and fails if the stored table drifts from the model. **Guard state: 14 of 133
 executed across M.129–M.138, all passing; the other 119 are not claimed.**
+
+## M.139 -- the figure the T CNS row turns on, derived. THE ROW CLOSES, and M.138 named the wrong number
+
+**Correction to M.138 first.** M.138 said the number was the 0.30 profile literal transferred from human
+CNS-**solid**-tumour trials. **That literal is not what the computation uses.** `budget_ok` charges the
+**element-wise maximum** of the stored profile load and the DERIVED rule-of-three table in
+`lymphoma_survivability` (its own docstring says so, M.45), and the derived entry is larger, so it wins. The real
+figure is:
+
+> `DERIVED[10]`: agent *CD5 + CD7 dual-target CAR-T*, **rate 0.333, load 0.666** — "human CD5 CAR-T: no grade ≥3 CRS
+> or neurotoxicity in 9 treated (PMID 38145560); rule of three gives 3/9."
+
+and by `ORGAN_OF_INJURY` it is charged **in full on CNS_LOCAL as well as IMMUNE_MEDIATED** ("splitting a zero-event
+bound would lower both"). So **one number sets both of this row's corners** — M.118's immune one and M.138's brain
+one. That is a better answer than M.138's: one figure, one derivation.
+
+**How the error surfaced, and it is M.119's defect one table further out.** Varying the figure changed nothing —
+the budget returned CNS_LOCAL 1.250 even with the charge set to **zero**, which reads as "the charge is inert".
+Stale cache: `_profile_fingerprint` covers the toxicity PROFILES (M.119's own repair) but not the DERIVED table that
+`budget_ok` also reads. **The same false negative M.119 was written to prevent, on the next table out.** Fixed by
+putting DERIVED in the key. General lesson, second outing: **a cache key must cover every table the cached function
+reads, not the one that was wrong last time.** Without the fix this section would have reported "the neurotoxicity
+charge does not matter".
+
+**The derivation.** The module's own stated rule (lines 221–223) is the Jeffreys posterior Beta(k+½, n−k+½); for
+0 of 9 that is **Beta(0.5, 9.5)**. Rates, load = 2× rate: mean 0.050, median 0.024, q0.90 0.136, **q0.95 0.187**,
+q0.975 0.238, q0.99 0.301. **The stored 0.333 is the q0.9938 — the 99.4th percentile.** It was never meant as a
+central estimate: a rule of three is a 95% upper confidence limit for a zero-event observation, and charging it as
+the rate reads a bound at its extreme end, which the project instruction forbids ("a graded input enters the
+computation at its grade; for a bound, a prior with its mass below the flagged value").
+
+**The inequality — the deliverable.** Bisected to 1e-4 against the live model: **the row closes iff the grade-3+
+rate r ≤ 0.2422** under the 90th-percentile chance constraint (**≤ 0.2612** at the central estimate), i.e. load
+≤ 0.485 / 0.522. **Posterior mass below the threshold: 97.7% and 98.2%.**
+
+**THE ROW CLOSES.** At the posterior's **conservative** q0.95 (rate 0.1874, load 0.3747), the point pump 0.15 /
+systemic 0.99 / intraventricular 0.75 requires **0.12/day — at or below the transfer prior's floor of 0.119, so
+share 1.000, a verdict rather than a share** — and is affordable at the 90th-percentile chance constraint
+(CNS_LOCAL **0.809**) *and* at the central estimate (**0.743**). The 2.3% that fails is exactly the region at and
+above the rule-of-three bound.
+
+**Verdict at both ends.** Top end (r = 0.333, the stored bound): **does not close**, CNS_LOCAL 1.316 / 1.250 — M.138's
+corner is real at that value. Conservative end (r = 0.187): **closes**, as above. Bottom end (r → 0): **not cleanly
+verified, and the reason is a defect, not a constraint** — at the 90th percentile the MARROW charge *rises as this
+harm rate falls* (0.721 at r=0.10, 1.242 at 0.05, **2.327** at 0.024). Lowering a harm rate cannot raise a charge, so
+that is impossible and is a bug; deterministic, not sampling noise. It does **not** touch the verdict region, where
+between r=0.136 and r=0.2422 the worst axis is CNS_LOCAL and behaves monotonically. So the threshold stands but
+"it closes across the whole lower range" is **not** claimed. Found, not fixed.
+
+**The denominator, and what it excludes that a dog's brain does not.** Nine human patients given CD5 CAR-T, zero
+grade ≥3 events. Two exclusions, **both running against the dog**:
+
+1. **The grading scale cannot be applied to a dog at all.** Grade ≥3 neurotoxicity there is ICANS, scored by the ICE
+   instrument — orientation questions, naming, following commands, **writing a sentence**, attention. None is
+   assessable in a dog. So the human denominator counts events detectable by asking the patient to speak and write;
+   in a dog only seizure or obtundation registers. **The two consequences run opposite ways and must not be
+   conflated:** the *observed* rate in a dog under-counts, while the *consequence* is worse, because the early
+   grades that trigger steroid rescue in people are invisible and the event progresses before anyone acts. Shrinking
+   the charge to a "detected rate" is therefore the wrong direction.
+2. **The route is not the same route.** Those 9 had the construct **systemically**. Charging their rate to an
+   intraventricular product is a route transfer on top of a species transfer, and intraventricular delivery puts the
+   product in direct contact with the neuraxis. Direction: unfavourable.
+
+**So the posterior is read at q0.95, not at its mean** (0.050 is not defensible given both directions) — **and the
+row closes there, so the closure does not depend on reading the evidence generously.** It fails only where a 95%
+upper confidence *limit* is used as if it were a *rate*.
+
+**Not claimed:** that the row closes for every admissible value (it does not; the failing region is stated as
+r > 0.242); that the stored figure is wrong *as a bound* (it is correct as a bound and is being used as a rate);
+that the low end is verified; that any other agent's load was re-derived.
+
+Guard `test_the_it_cart_neurotoxicity_figure_is_derived_and_the_cache_key_covers_the_table_it_reads` drives a real
+change through the real cache and asserts the answer moves and reverts. **Guard state: 16 of 134 executed across
+M.129–M.139, all passing; the other 118 are not claimed.**
