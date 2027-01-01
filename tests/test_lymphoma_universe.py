@@ -2719,3 +2719,89 @@ def test_the_inherited_car_t_window_is_stored_as_a_floor_and_never_as_a_measurem
     assert points["floor (stored, conservative)"] < points["geometric mean"] < points["ceiling"]
     # the ceiling may not exceed the longest window this catalogue already tolerates
     assert points["ceiling"] == 365.0
+
+
+# --- M.110: the two guards for the defect M.109 found --------------------------------------------
+
+
+def test_a_figure_named_as_corrected_is_read_from_the_store_by_the_function_that_uses_it():
+    """M.106 said the CAR-T window correction was "applied". It was not: it was applied inside a
+    throwaway in-process computation while the stored profile still read 50.0 days, so a closure was
+    reported against a value this repository did not hold. A COMPUTATION IS NOT A CHANGE.
+
+    The durable check is not that the stored number equals anything, but that the CONSUMER reads the
+    STORE. So this moves the stored window and asserts the verdict moves with it -- if the consumer had
+    a hardcoded window, or read the status document rather than the store, the verdict would not budge
+    and this test would fail. It also asserts the store is restored, since a guard that leaks state
+    into its neighbours is worse than no guard."""
+    from canine_dsp import (lymphoma_clearing_objective as CO, lymphoma_windows as LW)
+    from canine_dsp.core import lymphoma_toxicity as LTX
+
+    at_floor = CO.verdict_for_the_stored_clearing_programme("B", CO.CNS)
+    above = CO.verdict_for_the_stored_clearing_programme(
+        "B", CO.CNS, window_days=LW.window_points()["geometric mean"])
+
+    assert at_floor["window_days"] == LW.TANDEM_CART_WINDOW_STORED
+    assert at_floor["clearing"]["clears_from"] > above["clearing"]["clears_from"], (
+        "the verdict did not move when the window did, so the consumer is not reading the store"
+    )
+    assert at_floor["closes"] is False and above["closes"] is True
+
+    # the store is left exactly as it was found
+    prof = LTX.profile_for("tandem CD19/CD20 CAR-T (canine binder) [buildable]")
+    assert prof.sustainable_days == LW.TANDEM_CART_WINDOW_STORED
+    assert prof.hard_cap_days == LW.TANDEM_CART_WINDOW_STORED
+
+
+def test_every_module_this_line_reports_from_has_a_caller_in_the_computation_path():
+    """M.109 found three functions written this session that were called by NOTHING -- not by the audit,
+    not by another module, not by a test -- while their results were being reported as this line's
+    answer. A module the report cites but nothing calls is a result that exists only in prose.
+
+    Asserts each such module is imported by something other than itself, and that the clearing path in
+    particular is reached from the audit, which is what `failing()` walks."""
+    import pathlib
+
+    src = pathlib.Path(__file__).resolve().parents[1] / "src" / "canine_dsp"
+    reported_from = [
+        "lymphoma_clearing_objective",   # the clearing objective and the two-phase charge
+        "lymphoma_windows",              # the window floor-plus-prior
+        "lymphoma_haplo",                # the no-donor stratum's derived factor
+        "lymphoma_nk",                   # the derived NK rate
+    ]
+    texts = {f.name: f.read_text() for f in src.rglob("*.py")}
+    for module in reported_from:
+        callers = [n for n, t in texts.items() if n != f"{module}.py" and module in t]
+        assert callers, (
+            f"{module} is reported from but nothing imports it, so its result exists only in prose"
+        )
+
+    # and the clearing path specifically must be reachable from the audit
+    audit = texts["lymphoma_standard_audit.py"]
+    assert "lymphoma_clearing_objective" in audit and "CLEARING_PROGRAMME" in audit
+
+
+def test_the_stored_clearing_programme_agrees_with_the_model_and_names_why_each_row_stands():
+    """The store-versus-computation check, asserted through the audit so a drift breaks `failing()`.
+
+    CLOSED here means the requirement sits at or below the transfer prior's OWN FLOOR (about 0.119/day),
+    so the row clears for every value the evidence allows. That is not a share of a prior used as a
+    verdict, which M.79 forbids -- it is the verdict holding across the whole supported range, with the
+    share reported beside it."""
+    from canine_dsp import lymphoma_standard_audit as LA, lymphoma_sustained as LS
+
+    item = LA.stored_clearing_programme_item()
+    assert item.passes and item.grade == "DERIVED", item.reason
+    assert item not in LA.failing()
+
+    # the graft is stored, and in the rows M.95/M.99 put it in
+    assert LS.GRAFT in LS.CLEARING_PROGRAMME[("B", LS.SYSTEMIC)]
+    assert LS.GRAFT in LS.CLEARING_PROGRAMME[("T", LS.SYSTEMIC)]
+    # and rabacfosadine is gone from the B body row, which is what made it affordable and survivable
+    assert "rabacfosadine" not in LS.CLEARING_PROGRAMME[("B", LS.SYSTEMIC)]
+    assert "rabacfosadine" in LS.REPORTED_PROGRAMME[("B", LS.SYSTEMIC)], (
+        "the margin-optimal record must be kept intact beside the clearing one -- M.81's finding that "
+        "the two objectives differ is only evidenced while both exist"
+    )
+    # the CNS row that depends on the window is stored as two answers, not one
+    assert LS.CLEARING_PROGRAMME_RESULT[("B", LS.CNS)]["closes"] == "only above the window floor"

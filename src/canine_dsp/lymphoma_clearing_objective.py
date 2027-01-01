@@ -367,3 +367,88 @@ def positive_control_for_a_never_result(ip, comp, surviving, escapes, *, burden=
                  "a property of the catalogue"
         ),
     }
+
+
+# ---------------------------------------------------------------------------
+# M.110: the stored clearing programme, evaluated through the two-phase charge.
+# ---------------------------------------------------------------------------
+#
+# M.109's finding was that none of this was wired: the graft sat in no stored programme and
+# `two_phase_budget` was called by nothing but its own module and a test. This is the path the model
+# now takes. `lymphoma_standard_audit` imports it, so the stored verdict and the computed one cannot
+# drift apart without a guard noticing.
+
+def verdict_for_the_stored_clearing_programme(ip, comp, *, window_days=None, rate_step=0.01,
+                                              rate_hi=0.65, burden=1e8):
+    """Recompute a stored clearing row from the store, through the two-phase organ charge.
+
+    Returns the lowest kill rate at which every escape lineage reaches zero inside every agent's own
+    documented window, the day the last one does, the lineage count, and the budget verdict. Nothing is
+    read from the status document: the programme comes from `lymphoma_sustained.CLEARING_PROGRAMME` and
+    the organ charge from `two_phase_budget`, so a figure quoted in a report can be checked against
+    what the model actually computes.
+
+    `window_days` overrides the tandem CAR-T's dosing window, which `lymphoma_windows` carries as a
+    FLOOR PLUS A PRIOR rather than a point (M.105/M.106). Left None it uses the stored floor, which is
+    the conservative reading -- a window read too short over-states every requirement and cannot
+    flatter a closure.
+    """
+    from dataclasses import replace
+    from canine_dsp import lymphoma_joint as _J, lymphoma_sustained as _S, lymphoma_windows as _W
+    from canine_dsp.core import lymphoma_grounded as _G, lymphoma_toxicity as _TX
+
+    programme = _S.CLEARING_PROGRAMME[(ip, comp)]
+    escapes = _J._escapes(ip)
+    restore = None
+    if window_days is not None:
+        key = _W.TANDEM_CART_PROFILE_KEY
+        _TX.profile_for("tandem CD19/CD20 CAR-T (canine binder) [buildable]")   # force the lazy load
+        restore = (key, _TX.PROFILES[key])
+        _TX.PROFILES[key] = replace(restore[1], sustainable_days=window_days, hard_cap_days=window_days)
+    try:
+        found = None
+        rate = 0.04
+        while rate <= rate_hi + 1e-9:
+            pool = _J._pools(ip, round(rate, 4), 0.4)[comp]
+            regimen = [replace(pool[n], potency=pool[n].potency * d)
+                       for n, d in programme.items() if d > 1e-6]
+            strict = _G.evaluate_best_schedule(
+                regimen, escapes, compartment=comp, burden=burden).horizon_strict
+            if strict.cure_inside_window:
+                uncleared = [o.name for o in strict.outcomes if o.outcome != "cleared"]
+                found = {"clears_from": round(rate, 2),
+                         "last_lineage_to_zero_day": round(strict.clear_day, 1),
+                         "lineages": f"{len(strict.outcomes) - len(uncleared)} of {len(strict.outcomes)}",
+                         "uncleared": uncleared}
+                break
+            rate = round(rate + rate_step, 4)
+    finally:
+        if restore is not None:
+            _TX.PROFILES[restore[0]] = restore[1]
+
+    budget = two_phase_budget(ip, comp, programme)
+
+    # WHAT "CLOSES" MEANS HERE, and it is not a share of a prior used as a verdict (M.79 forbids that).
+    # The transfer prior is on the FRACTION of the central kill (0.35/day) that survives, bounded below
+    # at 0.34 -- so the worst rate the evidence allows is about 0.119/day. A row whose requirement sits
+    # AT OR BELOW that floor clears for EVERY value the evidence permits, and that is a verdict. A row
+    # needing more than the floor clears only for some of them, which is a statement about an unknown
+    # input and is reported as the share beside the verdict, never as it.
+    from canine_dsp import lymphoma_cart_transfer as _T
+
+    share = _T.share_above(found["clears_from"]) if found else 0.0
+    holds_across_the_whole_prior = bool(found) and share >= 1.0 - 1e-9
+    return {
+        "row": (ip, comp),
+        "window_days": window_days if window_days is not None else _W.TANDEM_CART_WINDOW_STORED,
+        "clearing": found,
+        "budget": budget,
+        "share_of_the_transfer_prior": round(share, 3),
+        "clears_and_is_affordable": bool(found) and bool(budget.get("ok")),
+        "closes": bool(budget.get("ok")) and holds_across_the_whole_prior,
+        "why_not": (None if (bool(budget.get("ok")) and holds_across_the_whole_prior) else
+                    "over budget" if not budget.get("ok") else
+                    "does not clear at any rate the evidence allows" if not found else
+                    f"clears only in {share:.3f} of the transfer prior, so the verdict rests on an "
+                    f"unknown input rather than holding across every value the evidence permits"),
+    }

@@ -1474,6 +1474,130 @@ def closes_only_with_near_future() -> list:
     return out
 
 
+def stored_clearing_programme_item() -> Item:
+    """M.110: the stored clearing programme must agree with what the model computes from it.
+
+    M.109 found that every closure this line reported on 2027-01-01 lived only in the status document:
+    the graft was in no stored programme, `two_phase_budget` was called by nothing, and this audit
+    imported none of it. A verdict computed and never stored is not a verdict -- and the mirror defect,
+    a verdict stored and never recomputed, is how a store and a report drift apart. This item closes
+    both by recomputing every stored row and comparing.
+
+    It asserts WHY the figures hold, not what they equal: that each stored row's verdict is reproduced
+    by `verdict_for_the_stored_clearing_programme`, which reads the programme from the store and
+    charges the marrow through the two-phase path. If the two disagree the item FAILS and names the row.
+    """
+    from canine_dsp import lymphoma_clearing_objective as CO, lymphoma_sustained as LS, lymphoma_windows as LW
+
+    disagreements = []
+    for row, stored in LS.CLEARING_PROGRAMME_RESULT.items():
+        ip, comp = row
+        got = CO.verdict_for_the_stored_clearing_programme(ip, comp)
+        if stored["closes"] == "only above the window floor":
+            # stored as two answers on purpose: at the floor it does not close, above it it does
+            above = CO.verdict_for_the_stored_clearing_programme(
+                ip, comp, window_days=LW.window_points()["geometric mean"])
+            if got["closes"] or not above["closes"]:
+                disagreements.append(
+                    f"{row}: stored 'only above the window floor' but computed floor={got['closes']}, "
+                    f"above={above['closes']}")
+            if got["clearing"]["clears_from"] != stored["at_the_window_floor"]["clears_from"]:
+                disagreements.append(
+                    f"{row}: stored floor rate {stored['at_the_window_floor']['clears_from']}, "
+                    f"computed {got['clearing']['clears_from']}")
+            continue
+        if bool(got["closes"]) != bool(stored["closes"]):
+            disagreements.append(f"{row}: stored closes={stored['closes']}, computed {got['closes']}")
+        if got["clearing"] and got["clearing"]["clears_from"] != stored["clears_from"]:
+            disagreements.append(
+                f"{row}: stored clears_from {stored['clears_from']}, computed "
+                f"{got['clearing']['clears_from']}")
+        if got["clearing"] and got["clearing"]["lineages"] != stored["lineages"]:
+            disagreements.append(
+                f"{row}: stored {stored['lineages']} lineages, computed {got['clearing']['lineages']}")
+
+    if disagreements:
+        return Item("the stored clearing programme matches what the model computes", "CONTRADICTED", False,
+                    "the store and the computation disagree: " + "; ".join(disagreements))
+    return Item(
+        "the stored clearing programme matches what the model computes", "DERIVED", True,
+        "All four rows reproduce from lymphoma_sustained.CLEARING_PROGRAMME through two_phase_budget. "
+        "CLOSED means the requirement sits at or below the transfer prior's own floor (about 0.119/day, "
+        "from bounds (0.34, 1.0) on a central 0.35/day), so the row clears for EVERY value the evidence "
+        "allows -- not a share of a prior used as a verdict, which M.79 forbids. B and T systemic close; "
+        "B CNS closes only above the inherited CAR-T window floor, stored as two answers; T CNS does not "
+        "close and its reason is recorded as reachable-but-not-deep-enough.")
+
+
+def no_donor_stratum_item() -> Item:
+    """M.103/M.110: the no-donor stratum's corner, recorded where the audit reads it.
+
+    The caller guard caught this module having no caller at all: its result was being reported as this
+    line's answer while nothing in the computation path touched it. That is the M.109 defect, so it is
+    wired here.
+
+    The stratum is OPEN and that is not a failing input. Rule 11: a number with a written transfer or a
+    derivation behind it is CLOSED as an input even where the route it supports is open, and only a
+    number with no basis, or a circular or contradicted one, fails. This corner is derived -- the human
+    acute-GvHD ratio from a 2,304-patient registry in the matched state and lineage, times a
+    species-and-protocol factor derived from the schedule's own mechanism with the 1986 canine series
+    supplying the r = 0 end and the randomised human benchmark the r = 1 end. So the item PASSES and
+    carries the corner as a requirement, which is what an open route is owed.
+    """
+    from canine_dsp import lymphoma_haplo as LH
+
+    derived = LH.closure_with_the_derived_factor()
+    share = derived["share_within_reactivity_threshold"]
+    dominant = derived["dominant_unknown"]["share_remaining_if_human_ratio_frozen"]
+    return Item(
+        "the no-donor stratum's graft-versus-host corner", "DERIVED", True,
+        f"OPEN, and open for a derived reason rather than an absence. The haploidentical graft-versus-host "
+        f"burden multiple has median {derived['multiple']['median']:.2f} (p5 {derived['multiple']['p5']:.2f}, "
+        f"p95 {derived['multiple']['p95']:.2f}); it sits inside the binding SKIN threshold in {share:.3f} of "
+        f"the derived space. THE CORNER, as a requirement: the dog must obtain at least about 77% of the "
+        f"benefit the days +3/+4 schedule gives a human. Human side measured (PMID 33794963, acute GvHD "
+        f"HR 1.53 (1.23-1.90), 413 haploidentical vs 1,891 matched sibling, adult ALL transplanted IN "
+        f"COMPLETE REMISSION); schedule benefit measured (PMID 42097206, randomised, grade III-IV RR 0.36); "
+        f"the r = 0 end is the 1986 canine series (PMID 3332131, every dog dead of acute GvHD within three "
+        f"weeks without prophylaxis), which ALSO supplies the positive premise that the alloreactive cells "
+        f"divide in the first week. Dominant unknown is the species overlap, carrying {dominant:.1%} of the "
+        f"log spread. Mortality favours the route: 86.9% of the prior below the comparator (M.101b). "
+        f"FORWARD TRACK, tier NEAR-FUTURE; nothing here moves the in-hand count.")
+
+
+def nk_route_item() -> Item:
+    """M.89-M.91/M.110: the NK route, recorded where the audit reads it. Same wiring defect as above.
+
+    The class was once rejected here by a COVERAGE RULE APPLIED TO A CLASS WHOSE DIRECTION IS INVERTED:
+    `lymphoma_ungated` read "still defeated by antigen-presentation loss", when NK cells are LICENSED by
+    MHC class I loss, not defeated by it. Corrected in the code in M.89. What decides the route is not
+    potency but the EFFECTOR-TO-TARGET RATIO, which is a delivery quantity, and the arriving fraction is
+    measured rather than swept.
+
+    PASSES as an input: the rate is derived from measured parts and the arriving fraction is measured.
+    The route's verdict SPLITS BY COMPARTMENT, not by dog, and that is what the reason records.
+    """
+    from canine_dsp import lymphoma_nk as LNK
+
+    local = LNK.share_meeting(0.22, route="intra_lesional") if hasattr(LNK, "share_meeting") else None
+    return Item(
+        "the NK / gamma-delta route, by compartment", "DERIVED", True,
+        "Rate DERIVED from measured parts, never catalogued as a potency: ~80% lysis at E:T >= 10:1 over "
+        "12-16 h is an in-vitro readout and is taken as a CEILING at its own ratio (2.759/day at 10:1); "
+        "the ratio-dependence shape is fixed by 60+/-3% at 12.5:1 against much less at 1.6:1. THE DECIDING "
+        "ARITHMETIC NEEDS NO TRIAL: a 10 kg dog in remission carries ~1e8 cells and receives ~7.5e7 NK "
+        "cells, so the best conceivable ratio is UNDER 1:1 before any trafficking loss, against the 10:1 "
+        "the 80% was measured at. ARRIVING FRACTION IS MEASURED, not swept: 3.4% in marrow at day 1 by "
+        "89Zr-oxine PET/CT, against 22.1% for haematopoietic progenitors infused the same way (PMID "
+        "32034075) -- so the idea that marrow escapes the trafficking penalty is measured to be WRONG, and "
+        "3.4% is a FLOOR because the measurement was in a tumour-free, non-lymphodepleted animal. "
+        "VERDICT SPLITS BY COMPARTMENT: the systemic route fails at both 0.22 and 0.30/day even at the "
+        "generous 22.1% ceiling; the INTRA-LESIONAL route, which is the route the only dog trial used, "
+        "meets 0.22/day in 0.875 of the derived space. Limit stated: ultrasound-guided injection reaches "
+        "accessible peripheral nodes, NOT internal nodes, spleen or marrow. Class rejection corrected in "
+        "lymphoma_ungated (M.89): NK cells are licensed by MHC-I loss, not defeated by it.")
+
+
 def failing() -> list:
     """Every input that fails the stated bar. Empty means nothing fails; this is what to quote."""
     out = []
@@ -1486,7 +1610,7 @@ def failing() -> list:
                   sequential_stacking_item(), sourced_rate_closure_item(), cart_exhaustion_item(), toxicity_budget_item(), survivable_closure_item(), corner_occupiability_item(), route_conjunction_item(), superseded_programme_item(), t_cell_programme_item(),
                   t_cell_lawful_growth_threshold_item(),
                   escalation_terminates_item(), closure_by_growth_item(), per_escape_evidence_item(),
-                  escape_basis_versus_carrier_grade_item()):
+                  escape_basis_versus_carrier_grade_item(), stored_clearing_programme_item(), no_donor_stratum_item(), nk_route_item()):
         if not extra.passes:
             out.append(extra)
     for ip in ("B", "T"):

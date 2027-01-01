@@ -317,6 +317,8 @@ LAWFUL_PROGRAMS = {
 #: Provenance: maximise the worst reachable route's margin subject to every organ budget holding in 90% of the sampled space
 #: (each agent's load entered at the 90th percentile of its own trial posterior) and a 10% cap on death or organ loss. Verified
 #: over the sweep: closes in 100% of draws, budget holds in 98.5% (`lymphoma_optimization.verify_over_the_sweep`).
+GRAFT = "allogeneic DLA-identical HCT (graft-versus-lymphoma)"
+
 REPORTED_PROGRAMME = {
     ("B", SYSTEMIC): {"cyclophosphamide": 0.5474,
                       "rabacfosadine": 1.0,
@@ -348,6 +350,86 @@ REPORTED_PROGRAMME_RESULT = {
     ("B", CNS): {"worst_margin": 0.0383, "death": 0.0550, "share_closed": 1.00, "share_inside_budget": 0.902},
     ("T", CNS): {"worst_margin": 0.0303, "death": 0.0550, "share_closed": 1.00, "share_inside_budget": 1.000},
 }
+
+
+#: ---------------------------------------------------------------------------------------------------------------------
+#: THE CLEARING PROGRAMME (sections M.95, M.99, M.102, M.106; STORED in M.110 after M.109 found it had never been stored).
+#: ---------------------------------------------------------------------------------------------------------------------
+#:
+#: M.109 found that every closure this line reported on 2027-01-01 existed only in docs/LYMPH_NODE_STATUS.md: the graft was
+#: in no stored programme, `two_phase_budget` was called by nothing, and the audit imported none of it. A verdict computed
+#: and never stored is not a verdict. This is the store.
+#:
+#: IT IS A SEPARATE OBJECT FROM `REPORTED_PROGRAMME` ON PURPOSE, AND THE REASON IS M.81. REPORTED_PROGRAMME is
+#: MARGIN-optimal: `chance_constrained` maximising the worst route's margin. This is CLEARING-optimal: selected on reaching
+#: zero soonest inside the same safety limits. M.81's whole finding was that those two differ and that the margin objective
+#: cannot see an agent whose value is in time -- so overwriting the margin-optimal record with this one would delete the
+#: evidence for the finding. Both are kept, and THIS is the one the report cites.
+#:
+#: Provenance per row, each verified lineage-by-lineage rather than from a requirement figure:
+#:   (B, SYSTEMIC) M.95  -- reported programme MINUS rabacfosadine PLUS the graft, marrow charged in two phases.
+#:   (T, SYSTEMIC) M.99  -- reported programme PLUS the graft, marrow charged in two phases.
+#:   (B, CNS)      M.102/M.106 -- reported doses x0.99 PLUS the intraventricular anti-CD20 antibody. THE x0.99 IS NOT A
+#:                 COSMETIC TRIM: at the stored doses this row breaches the 90%-reading budget by 0.3% (MARROW 1.003), and
+#:                 M.105 records that the trim moves NO row's verdict -- it only removes that breach.
+#:   (T, CNS)      M.102 -- reported doses x0.99. No affordable deepening agent exists for this row (ten improve the
+#:                 requirement and every one is over budget), so it is stored as the best available and NOT as a closure.
+CLEARING_PROGRAMME = {
+    ("B", SYSTEMIC): {"cyclophosphamide": 0.5474,
+                      "tandem CD19/CD20 CAR-T (canine binder) [buildable]": 0.9503,
+                      "autologous tumour vaccine (APAVAC-type, HSPPC + hydroxyapatite)": 1.0,
+                      "dTERT genetic vaccine (Tel-eVax-type)": 0.6975,
+                      "cytarabine ocfosfate, oral continuous": 0.5488,
+                      GRAFT: 1.0},
+    ("T", SYSTEMIC): {"cyclophosphamide": 0.2363,
+                      "CD5 + CD7 dual-target CAR-T (canine binder) [buildable]": 0.7288,
+                      "autologous T-cell add-back after chemotherapy": 1.0,
+                      "dTERT genetic vaccine (Tel-eVax-type)": 1.0,
+                      "cytarabine ocfosfate, oral continuous": 1.0,
+                      GRAFT: 1.0},
+    ("B", CNS): {"continuous intrathecal cytarabine (pump) [buildable]": 0.0958 * 0.99,
+                 "tandem CD19/CD20 CAR-T (canine binder) [buildable]": 1.0 * 0.99,
+                 "high-dose thiotepa-based consolidation with autologous stem-cell rescue [human regimen]": 0.5765 * 0.99,
+                 "anti-CD20 monoclonal antibody, intraventricular/intrathecal [buildable route]": 1.0},
+    ("T", CNS): {"continuous intrathecal cytarabine (pump) [buildable]": 0.3090 * 0.99,
+                 "CD5 + CD7 dual-target CAR-T (canine binder) [buildable]": 1.0 * 0.99,
+                 "high-dose thiotepa-based consolidation with autologous stem-cell rescue [human regimen]": 0.3459 * 0.99,
+                 "CD5 + CD7 dual-target CAR-T, intraventricular/intrathecal [buildable]": 0.0168 * 0.99},
+}
+
+#: What each row actually achieves, stored so the report cannot drift from it. `clears_from` is the lowest kill rate at
+#: which every escape lineage reaches zero inside every agent's own documented window; `share` is the fraction of the
+#: transfer prior supporting that rate, reported as ROBUSTNESS OF THE VERDICT and never as the verdict (M.79).
+#:
+#: THE (B, CNS) ROW IS STORED AS TWO ANSWERS, NOT ONE, AND THAT IS THE HONEST FORM. Its closure depends on the tandem
+#: CAR-T's dosing window, which M.105 found is an in-vitro-only figure inherited from a mouse-binder construct and which
+#: `lymphoma_windows` now carries as a floor plus a prior rather than a point. AT THE FLOOR the row does not close; ABOVE
+#: the floor it does. Storing only the favourable end would be a reading at a bound chosen because it flatters.
+CLEARING_PROGRAMME_RESULT = {
+    ("B", SYSTEMIC): {"closes": True, "clears_from": 0.11, "share": 1.000, "last_lineage_to_zero_day": 174.0,
+                      "lineages": "23 of 23", "whole_course_mortality": 0.0101, "section": "M.95"},
+    ("T", SYSTEMIC): {"closes": True, "clears_from": 0.11, "share": 1.000, "last_lineage_to_zero_day": 186.1,
+                      "lineages": "22 of 22", "whole_course_mortality": 0.0101, "section": "M.99"},
+    ("B", CNS): {"closes": "only above the window floor", "section": "M.106",
+                 "at_the_window_floor": {"closes": False, "clears_from": 0.19, "share": 0.513,
+                                         "last_lineage_to_zero_day": 104.2},
+                 "above_the_window_floor": {"closes": True, "clears_from": 0.08, "share": 1.000,
+                                            "last_lineage_to_zero_day": 113.9},
+                 "lineages": "23 of 23", "whole_course_mortality": 0.0641},
+    ("T", CNS): {"closes": False, "clears_from": 0.23, "share": 0.213, "last_lineage_to_zero_day": 228.0,
+                 "lineages": "22 of 22", "whole_course_mortality": 0.0641, "section": "M.102",
+                 "why_open": "reachable but not deep enough: ten agents improve the requirement and every one is over "
+                             "budget at full dose (cheapest breaches hydroxychloroquine MARROW 1.184 and the "
+                             "intraventricular CD7 CAR-T CNS_LOCAL 1.513)"},
+}
+
+
+def clearing_regimen(ip: str, comp: str = SYSTEMIC) -> list:
+    """The stored CLEARING programme as Agent objects at their stored doses. The counterpart of `reported_regimen`."""
+    from dataclasses import replace
+    pool = J._pools(ip, J.CENTRAL["kill"], J.CENTRAL["duty"])[comp]
+    return [replace(pool[name], potency=pool[name].potency * dose)
+            for name, dose in CLEARING_PROGRAMME[(ip, comp)].items()]
 
 
 def reported_regimen(ip: str, comp: str = SYSTEMIC, *, car_keep: float | None = None) -> list:
