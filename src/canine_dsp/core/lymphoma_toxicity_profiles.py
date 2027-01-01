@@ -21,6 +21,14 @@ from __future__ import annotations
 
 from .lymphoma_toxicity import PROFILES, Organ as O, ToxicityProfile as P
 
+#: M.119: the two ocular charges are FUNCTIONS of the protocol components they assume -- the saline eye rinse
+#: through each cytarabine infusion, and total body irradiation delivered below 0.048 Gy/min. They were literals
+#: that silently presupposed both, so dropping either changed NOTHING in the model: the numbers were read and the
+#: conditions behind them were not. Relayed from histiocyte: the computed-versus-stored guard checks that each
+#: name the REPORT cites has a caller, so it cannot catch a repair nothing cites at all. Imported here so the
+#: ledger reads the conditions. Turning a component off now moves the charge and breaches the eye.
+from canine_dsp import lymphoma_eye as _EYE
+
 # ---- CHOP backbone --------------------------------------------------------------------------------
 # 15-week CHOP (PMID 26279153) is 105 days: the practice window for the pulsed cytotoxics.
 _CHOP_DAYS = 105.0
@@ -138,7 +146,7 @@ PROFILES["cytarabine CRI (q14d)"] = P(
     # PROTOCOL, so the charge is 0.472 x (0.174/0.660) / (1/3) = 0.373. WITHOUT the rinse it is 1.416 and breaches
     # the eye on its own. The 3 g/m2 IV dose bounds the oral route from above, so this is a CEILING. Derived in
     # lymphoma_eye.py; charged here, because a harm the ledger does not carry is a harm nobody pays.
-    extra_loads=((O.OCULAR, 0.373),),
+    extra_loads=((O.OCULAR, _EYE.cytarabine_ocular_load()),),
     sustainable_days=84.0, hard_cap_days=None, reversible=True)
 
 PROFILES["cytarabine CRI (q7d)"] = P(
@@ -154,7 +162,7 @@ PROFILES["cytarabine CRI (q7d)"] = P(
     # PROTOCOL, so the charge is 0.472 x (0.174/0.660) / (1/3) = 0.373. WITHOUT the rinse it is 1.416 and breaches
     # the eye on its own. The 3 g/m2 IV dose bounds the oral route from above, so this is a CEILING. Derived in
     # lymphoma_eye.py; charged here, because a harm the ledger does not carry is a harm nobody pays.
-    extra_loads=((O.OCULAR, 0.373),),
+    extra_loads=((O.OCULAR, _EYE.cytarabine_ocular_load()),),
     sustainable_days=84.0, hard_cap_days=None, reversible=True)
 
 PROFILES["intrathecal cytarabine"] = P(
@@ -409,7 +417,7 @@ PROFILES["allogeneic DLA-identical HCT (graft-versus-lymphoma)"] = P(
     # should carry -- the same shape as the eye defect, a harm recorded in one entry and absent from the one in
     # use. It stays uncharged because "presumed" is not a rate and inventing one would be tuning; PULMONARY is
     # likewise unloaded by every other agent here, so it is inert either way. Named in lymphoma_eye.ORGAN_CENSUS.
-    extra_loads=((O.OCULAR, 0.105), (O.ENDOCRINE, 0.20)),
+    extra_loads=((O.OCULAR, _EYE.graft_ocular_load()), (O.ENDOCRINE, 0.20)),
     sustainable_days=166.0, hard_cap_days=166.0, reversible=False)
 PROFILES["dTERT genetic vaccine (Tel-eVax-type)"] = P(
     O.IMMUNE_MEDIATED, 0.05, True,
@@ -428,7 +436,7 @@ PROFILES["cytarabine ocfosfate, oral continuous"] = P(
     # PROTOCOL, so the charge is 0.472 x (0.174/0.660) / (1/3) = 0.373. WITHOUT the rinse it is 1.416 and breaches
     # the eye on its own. The 3 g/m2 IV dose bounds the oral route from above, so this is a CEILING. Derived in
     # lymphoma_eye.py; charged here, because a harm the ledger does not carry is a harm nobody pays.
-    extra_loads=((O.OCULAR, 0.373),),
+    extra_loads=((O.OCULAR, _EYE.cytarabine_ocular_load()),),
     sustainable_days=84.0, hard_cap_days=None, reversible=True)
 PROFILES["CD3xCD20 bispecific T-cell engager (canine-specific) [needs development]"] = P(
     O.IMMUNE_MEDIATED, 0.35, False,

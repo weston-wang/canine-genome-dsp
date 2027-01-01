@@ -4634,3 +4634,35 @@ graft's skin GVHD is separately on `SKIN`, and its endocrine injury is now on `E
 
 All four rows re-run after the charge: unchanged (B systemic `IMMUNE_MEDIATED` 0.997, T systemic `MARROW` 1.192
 still failing, B CNS 0.956, T CNS `CNS_LOCAL` 0.991).
+
+### M.119 fourth addendum — the eye repair made readable by the computation
+
+Histiocyte found the unconnected-repair defect in its own eye charge and named the blind spot: the
+computed-versus-stored guard all three lines rely on checks that each name **the report cites** has a caller in the
+working code, so **it cannot catch a repair that nothing cites at all**. The eye repair was exactly that shape. The
+charges 0.373 and 0.105 *are* the rinse-adjusted and low-dose-rate values, and they are read — but the **rinse** and
+the **dose rate** existed only in comments, so dropping either changed nothing in the model. The numbers were read;
+the conditions they rest on were not. Calling them "required components of the protocol" meant nothing enforceable.
+
+Repaired: `lymphoma_eye.PROTOCOL_COMPONENTS`, with `cytarabine_ocular_load()` and `graft_ocular_load()` derived
+from it, and `core/lymphoma_toxicity_profiles.py` now **calls those functions** instead of carrying literals (three
+cytarabine entries and the graft entry). Verified in a fresh process with the rinse turned off:
+
+| | ocular charge | B systemic | T systemic |
+|---|---|---|---|
+| both components given | 0.373 | OK, `IMMUNE_MEDIATED` 0.997 | `MARROW` 1.192 |
+| rinse turned off | 1.416 | **FAILS, `OCULAR` 1.633** | **FAILS, `OCULAR` 2.728** |
+
+So the component is load-bearing in the ledger and not only in the prose. The CNS rows are unchanged because they
+carry the intrathecal pump rather than oral ocfosfate, which is correct. Guarded by
+`test_the_eye_repair_is_read_by_the_computation_and_not_only_described`, which runs the flip **in a subprocess** —
+the profiles call these functions at load time, so flipping the flag in-process would not rebuild an
+already-built profile, and a guard that silently tested nothing is precisely what is being guarded against.
+
+**On the one-column-per-treatment cause:** the graft entry now carries four axes (`IMMUNE_MEDIATED`, `MARROW`,
+`OCULAR`, `ENDOCRINE`), so it is no longer one column for a treatment that reaches several organs. The remaining
+gap of that family is named and left uncharged above: the conditioning's presumed pulmonary fibrosis, which has no
+rate. **On the immunity worth adopting:** every correction in M.119 was made by *adding* an axis or an entry rather
+than by editing an existing value in place, so nothing's "before" quietly became its "after" — except the two
+ocular literals, which were replaced by calls to the functions that compute them, and the guard above pins that by
+comparing the off state against the on state rather than against itself.

@@ -452,3 +452,44 @@ GATE_IS_WIRED = {
                                 "re-run, confirm the gate bites",
 }
 
+# --- THE TWO LEVERS, MADE READABLE BY THE COMPUTATION RATHER THAN DESCRIBED BESIDE IT ---------------
+# M.119, fourth pass, relayed from histiocyte: the computed-versus-stored guard every line relies on checks that
+# each name THE REPORT CITES has a caller in the working code, so it cannot catch a repair that nothing cites at
+# all. A repair described in conversation and never referenced in a file passes it silently. The eye repair was
+# exactly that shape: the charges 0.373 and 0.105 are the rinse-adjusted and low-dose-rate values, but the RINSE
+# and the DOSE RATE existed only in comments, so dropping either would have changed nothing in the model. The
+# numbers were read; the conditions they rest on were not. Now the profiles call these functions, so turning a
+# component off moves the charge, breaches the eye and fails the gate -- which is what "required component of the
+# protocol" has to mean if it means anything.
+PROTOCOL_COMPONENTS = {
+    "saline eye rinse through each cytarabine infusion": True,
+    "TBI delivered below 0.048 Gy/min": True,
+}
+
+
+def cytarabine_ocular_load(rinse: bool | None = None) -> float:
+    """The cytarabine ocular charge, as a FUNCTION of whether the rinse is given. Read by the profile."""
+    on = PROTOCOL_COMPONENTS["saline eye rinse through each cytarabine infusion"] if rinse is None else rinse
+    return round(charge(0.472 * (RINSE_RATIO if on else 1.0)), 3)
+
+
+def graft_ocular_load(low_dose_rate: bool | None = None) -> float:
+    """The conditioning's cataract charge, as a FUNCTION of the dose rate. Read by the profile."""
+    on = PROTOCOL_COMPONENTS["TBI delivered below 0.048 Gy/min"] if low_dose_rate is None else low_dose_rate
+    band = "low (< 0.048 Gy/min)" if on else "high (>= 0.09 Gy/min)"
+    return round(charge(CATARACT_BY_DOSE_RATE[band]), 3)
+
+
+def dropping_a_component_must_breach_the_eye() -> dict:
+    """What the guard asserts: each component is load-bearing ON THE LEDGER, not only in the prose."""
+    hcq = CHARGED_TODAY[1]
+    both = hcq + cytarabine_ocular_load(True) + graft_ocular_load(True)
+    no_rinse = hcq + cytarabine_ocular_load(False) + graft_ocular_load(True)
+    no_slow = hcq + cytarabine_ocular_load(True) + graft_ocular_load(False)
+    return {
+        "both components given": {"total": round(both, 3), "breaches": both > 1.0},
+        "rinse dropped": {"total": round(no_rinse, 3), "breaches": no_rinse > 1.0},
+        "low dose rate dropped": {"total": round(no_slow, 3), "breaches": no_slow > 1.0},
+        "each_is_load_bearing": both <= 1.0 < min(no_rinse, no_slow),
+    }
+

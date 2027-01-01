@@ -3219,3 +3219,49 @@ def test_the_organ_budget_gate_actually_reads_the_ocular_axis_and_the_cache_trac
         "restoring the profile did not restore the verdict, so the cache is not tracking profile contents in "
         "both directions"
     )
+
+
+def test_the_eye_repair_is_read_by_the_computation_and_not_only_described() -> None:
+    """M.119. The protocol components behind the ocular charges must be LOAD-BEARING in the ledger.
+
+    Relayed from histiocyte: the computed-versus-stored guard checks that each name THE REPORT cites has a caller
+    in the working code, so it cannot catch a repair that nothing cites at all. The eye repair was that shape --
+    the charges were the rinse-adjusted and low-dose-rate values, but the rinse and the dose rate lived only in
+    comments, so dropping either changed nothing in the model.
+
+    Run in a SUBPROCESS, because the profiles call these functions at load time: flipping the flag in this
+    process would not rebuild a profile already built, and a guard that silently tested nothing is the very thing
+    being guarded against here.
+    """
+    import subprocess
+    import sys
+    from pathlib import Path
+
+    from canine_dsp import lymphoma_eye as EYE
+
+    # the arithmetic half: each component is load-bearing on the eye total
+    d = EYE.dropping_a_component_must_breach_the_eye()
+    assert d["each_is_load_bearing"], d
+    assert not d["both components given"]["breaches"]
+    assert d["rinse dropped"]["breaches"] and d["low dose rate dropped"]["breaches"]
+
+    # the wiring half: with the rinse off, the GATE fails and names the ocular axis
+    src = Path(__file__).resolve().parents[1] / "src"
+    prog = (
+        "from canine_dsp import lymphoma_eye as E\n"
+        "E.PROTOCOL_COMPONENTS['saline eye rinse through each cytarabine infusion'] = False\n"
+        "from canine_dsp.core import lymphoma_toxicity as TX\n"
+        "TX.profile_for('hydroxychloroquine')\n"
+        "from canine_dsp import lymphoma_sustained as S, lymphoma_clearing_objective as CO\n"
+        "k = next(x for x in S.CLEARING_PROGRAMME_WITH_CLOSER if x[0]=='B' and 'systemic' in x[1])\n"
+        "r = CO.two_phase_budget(k[0], k[1], S.CLEARING_PROGRAMME_WITH_CLOSER[k], level=0.90)\n"
+        "p = r.get('phase_2_after_engraftment', r)\n"
+        "print(r.get('ok'), p.get('worst_axis'))\n"
+    )
+    out = subprocess.run([sys.executable, "-c", prog], capture_output=True, text=True,
+                         env={"PYTHONPATH": str(src), "PATH": "/usr/bin:/bin"}, timeout=900)
+    assert out.returncode == 0, out.stderr[-2000:]
+    assert "False" in out.stdout and "OCULAR" in out.stdout.upper(), (
+        f"turning the eye rinse off does not breach the ocular axis, so the charge does not actually depend on "
+        f"the component it is named for: {out.stdout!r}"
+    )
