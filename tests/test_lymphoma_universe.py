@@ -2837,3 +2837,81 @@ def test_the_clearing_store_item_grades_under_current_inputs_and_refuses_to_grad
         LSV.CYTARABINE_OUTCOME_KILL = saved
 
     assert LS.clearing_inputs_differ() == {}, "the guard leaked state into its neighbours"
+
+
+def test_the_b_brain_closure_carries_a_coverage_floor_and_the_bound_is_proved() -> None:
+    """Coverage caps a LOG TOTAL, not a rate, and the B-brain closure turns on where that cap falls.
+
+    Two halves, and the first needs no model at all.  (a) THE BOUND IS ALGEBRA: a route covering fraction c
+    leaves N(1-c) survivors whatever its kill, so its ceiling is -log10(1-c) with no free parameter -- checked
+    here against the definition and against the inherited worked example (0.70 coverage over 278 days is 0.0019
+    logs/day), so a revision of any rate on this line cannot overturn it.  (b) THE FLOOR IS COMPUTED: the two
+    decisive rows of `B_CNS_BY_COVERAGE` are recomputed from the stored programme, asserting that the closure
+    CLOSES at half coverage and DOES NOT at a quarter.  Written to assert why the verdict holds (it is
+    conditional on a delivery property, which `access` cannot express because access multiplies a rate) rather
+    than to pin the verdict, so a quiet re-closure at low coverage breaks it too.
+    """
+    import math
+    from dataclasses import replace
+
+    from canine_dsp import lymphoma_coverage as C
+    from canine_dsp import lymphoma_clearing_objective as CO
+    from canine_dsp import lymphoma_sustained as S
+    from canine_dsp import lymphoma_joint as J
+    from canine_dsp import lymphoma_cart_transfer as TR
+    from canine_dsp import lymphoma_windows as W
+    from canine_dsp.core import lymphoma_grounded as GR
+    from canine_dsp.core import lymphoma_toxicity as TX
+
+    # (a) the bound is a theorem: independent of burden, rate and window.
+    for c in (0.1, 0.5, 0.7, 0.94, 0.999):
+        assert math.isclose(C.max_logs_from_coverage(c), -math.log10(1 - c))
+        for n in (1e5, 1e8, 1e11):                      # the ceiling does not depend on the burden
+            assert math.isclose(math.log10(n) - math.log10(n * (1 - c)), C.max_logs_from_coverage(c))
+    assert C.max_logs_from_coverage(1.0) == math.inf
+    inherited = C.whole_target_beats_partial(0.01, 278, 0.70)
+    assert round(inherited["partial_route_logs_per_day_equivalent"], 4) == 0.0019
+    assert inherited["whole_target_wins"]
+    # and no focal route clears this line's CNS compartment alone
+    assert C.no_partial_route_clears_the_cns_alone()["coverage_required"] > 0.9999
+
+    # access is the WRONG object for a focal route, and this is why: it scales a rate, so it always reaches zero.
+    assert "anti-CD20 monoclonal antibody, intraventricular/intrathecal [buildable route]" in C.FOCAL_ROUTES
+
+    # (b) the floor, recomputed at the two decisive coverages from the stored programme.
+    ab = "anti-CD20 monoclonal antibody, intraventricular/intrathecal [buildable route]"
+    prog = dict(S.CLEARING_PROGRAMME[("B", CO.CNS)])
+    TX.profile_for("tandem CD19/CD20 CAR-T (canine binder) [buildable]")
+    key, gm = W.TANDEM_CART_PROFILE_KEY, W.window_points()["geometric mean"]
+    original = TX.PROFILES[key]
+    try:
+        for coverage in (0.25, C.B_CNS_COVERAGE_FLOOR):
+            TX.PROFILES[key] = replace(original, sustainable_days=gm, hard_cap_days=gm)
+            escapes, found = J._escapes("B"), None
+            for kill in [round(0.04 + 0.01 * i, 2) for i in range(62)]:
+                pool = J._pools("B", kill, 0.4)[CO.CNS]
+                regimen = []
+                for name, dose in prog.items():
+                    agent = pool[name]
+                    if name == ab:
+                        agent = replace(agent, access=agent.access * coverage)
+                    regimen.append(replace(agent, potency=agent.potency * dose))
+                horizon = GR.evaluate_best_schedule(regimen, escapes, compartment=CO.CNS,
+                                                    burden=1e8).horizon_strict
+                if horizon.cure_inside_window:
+                    found = kill
+                    break
+            assert found is not None, f"no rate clears at coverage {coverage}"
+            share = TR.share_above(found)
+            stored_kill, stored_share, _ = C.B_CNS_BY_COVERAGE[coverage]
+            assert found == stored_kill, f"coverage {coverage}: computed {found}/day, stored {stored_kill}/day"
+            assert math.isclose(share, stored_share, abs_tol=5e-3)
+            if coverage >= C.B_CNS_COVERAGE_FLOOR:
+                assert share >= 1.0 - 1e-9, "the closure must hold at its own stated coverage floor"
+            else:
+                assert share < 1.0 - 1e-9, (
+                    "a quarter coverage must NOT close -- if it does, the floor has moved and the verdict "
+                    "is being reported on a condition the model no longer requires"
+                )
+    finally:
+        TX.PROFILES[key] = original

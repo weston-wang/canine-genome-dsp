@@ -4019,3 +4019,69 @@ call `A.failing()` directly, over 16 call sites**, each executing sixteen beam s
 finish in this container (it was killed at 590 s three times, and one single test,
 `test_the_model_does_not_contradict_the_canine_maintenance_null`, takes 198 s on its own). **"40 of 107 passed and none
 failed" is the honest statement; the suite is not green and is not claimed to be.**
+
+## M.111 — coverage enters a log requirement as a logarithm, and the B-cell brain closure now carries a coverage floor (2027-01-01)
+
+Three checks inherited from the Histiocyte line, run against this line's own rows. One moves a verdict; two do
+not, and the reasons matter as much as the result.
+
+**(a) COVERAGE IS A CEILING ON A TOTAL, NOT A MULTIPLIER ON A RATE — and it moves the B-brain verdict.**
+Stored as a theorem in `lymphoma_coverage.py` rather than as a worked example. A route reaching fraction `c` of
+a compartment leaves `N(1-c)` survivors *whatever its kill rate or window*, so its ceiling is `-log10(1-c)`,
+with no free parameter and no prior on anything. Two corollaries, both checkable in two terms:
+
+- **No focal route ever clears a compartment alone.** Clearing this line's CNS burden (1e8 × 1.2e-3 = 1.2e5
+  cells, 5.08 logs) would need `c ≥ 0.99999167`. Nothing reaches that, so a focal route contributes *alongside*
+  a whole-compartment agent and is never credited with clearing one.
+- **A weaker whole-target agent beats a stronger partial one**, iff `r·T > -log10(1-c)`. The inherited worked
+  example reproduces exactly from the inequality: 70% coverage over a 278-day course is 0.0019 logs/day.
+
+Why this is not the `access` field restated: **access multiplies a RATE**, so `access=0.5` halves the speed and
+still reaches zero given time. Coverage caps the **total**, and no amount of time or potency recovers it. The
+catalogue has only the first object. The agent this bites is the one the B-cell brain closure rests on — the
+**intraventricular anti-CD20 antibody carries `access=1.0`**, which for a 150 kDa protein delivered into CSF is
+an assertion, not a measurement, since parenchymal penetration from CSF is diffusion-limited against bulk flow.
+
+Re-running the stored row with its access scaled by a coverage fraction, above the 135-day CAR-T window floor:
+
+| coverage | required kill | share of prior | clear day | closes |
+|---|---|---|---|---|
+| 0.00 | 0.14/day | 0.931 | 111 | no |
+| 0.25 | 0.13/day | 0.979 | 107 | no |
+| **0.50** | **0.11/day** | **1.000** | **113** | **yes** |
+| 1.00 | 0.08/day | 1.000 | 114 | yes |
+
+So **the B-cell brain closure is now reported conditional on a coverage floor of one half** — a statement about
+a delivery route, not about a dog. Audited as `coverage_is_a_logarithm_item()`, graded **DERIVED, not OPEN**:
+the condition is derived and its code path is named, which under rule 11 is closed; it would open only if the
+antibody's coverage were *measured* below 0.50 in a dog, a measurement that changes a number rather than an
+absence. At the window *floor* (50 days) the row was already not closing (0.19/day, share 0.513), so the
+coverage result does not change that row's status, only the one above the floor. Guard:
+`test_the_b_brain_closure_carries_a_coverage_floor_and_the_bound_is_proved`, which recomputes the two decisive
+rows and is verified to fail when a quarter-coverage row is rigged to close.
+
+**(b) THE CELL-ARRIVAL ARITHMETIC DOES NOT APPLY HERE, and the reason is in the derivation's shape.** Spleen and
+Histiocyte both found they had computed an effector's arrival as the chance it sits inside the deposit at the
+moment it enters — right for a molecule, wrong for a cell that crawls for weeks, where what decides encounter is
+the volume swept. `lymphoma_nk.py` never does that: it derives the rate from an **effector-to-target ratio**,
+with trafficking entering the ratio's numerator as a delivered fraction, and never multiplies by the fraction of
+a compartment a deposit occupies. So the 3.4% marrow figure (PMID 32034075) stands as what it is and nothing
+downstream of it was computed in the wrong shape. The sweep-volume argument would run *in this line's favour*,
+which is why it is not being taken: it needs a canine NK migration speed this line does not have, and the
+inherited one is a ceiling measured in inflamed brain in six cells, with covering-once-is-not-sufficient and
+non-overlapping-paths both flattering on top of that.
+
+**(c) NO GUARD ON THIS LINE DEFENDS A GAP.** Swept the suite for assertions that a row is open, a candidate
+forward-only, a figure uncatalogued or a rate underived. The specific one named — whether a guard pins
+`required_rescue_kill`'s by-construction zero-coverage return — is clean: that function has **no test at all**
+asserting its output, and the one reference to it outside its module is a comment in
+`lymphoma_clearing_objective.py` recording that it was superseded *because* it embodied the defect it was used
+to test for. The `is None` assertions that the sweep surfaced are negative characterisations of named routes
+(radiation without methotrexate never clears) or, more often, the opposite of a gap
+(`needs_tier_C_agent is None`, i.e. nothing forward is required).
+
+**Audit state after this section:** all **16** audit guards have now executed against the M.110 stored model,
+all passing, including the two outstanding ones
+(`the_reachable_escape_depth_is_two_and_b_cell_closes_it_lawfully_today` and
+`the_model_does_not_contradict_the_canine_maintenance_null`, 2 passed in 443 s). `failing()` returns one item;
+`wrongly_reported_as_gaps()` returns nine, all passing.

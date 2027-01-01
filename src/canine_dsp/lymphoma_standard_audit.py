@@ -1612,6 +1612,39 @@ def nk_route_item() -> Item:
         "lymphoma_ungated (M.89): NK cells are licensed by MHC-I loss, not defeated by it.")
 
 
+def coverage_is_a_logarithm_item() -> Item:
+    """Coverage enters a log requirement as a logarithm, and the B-brain closure carries a coverage floor.
+
+    Graded DERIVED, not OPEN. The bound -log10(1-c) is a theorem with no free parameter: it assumes the most
+    favourable possible kill and still caps the total. What it leaves is not an unmeasured quantity but a
+    CONDITION on the closure, and the condition is stated with the code path that would change it
+    (lymphoma_coverage.B_CNS_BY_COVERAGE, recomputed by the guard of the same name). Under rule 11 a condition
+    stated with its derivation is closed; the row would only open if the antibody's coverage were MEASURED
+    below 0.50 in a dog, which is a measurement that would change a number, not an absence.
+    """
+    from canine_dsp import lymphoma_coverage as C
+
+    floor = C.B_CNS_COVERAGE_FLOOR
+    closes_at_floor = C.B_CNS_BY_COVERAGE[floor][1] >= 1.0 - 1e-9
+    fails_below = C.B_CNS_BY_COVERAGE[0.25][1] < 1.0 - 1e-9
+    alone = C.no_partial_route_clears_the_cns_alone()
+    return Item(
+        name="the B-cell brain closure carries a coverage floor, and no focal route clears a compartment alone",
+        grade="DERIVED",
+        passes=closes_at_floor and fails_below and alone["coverage_required"] > 0.9999,
+        reason=(
+            f"A route covering fraction c removes at most -log10(1-c) logs, whatever its kill rate or window, "
+            f"because its survivors are N(1-c); so clearing {alone['burden_cells']:.3g} CNS cells alone would need "
+            f"c >= {alone['coverage_required']:.8f} and no delivery route reaches that. The intraventricular "
+            f"anti-CD20 antibody carries access=1.0, which for a 150 kDa protein in CSF is an assertion; scaling it "
+            f"by coverage, the B-brain row CLOSES at c >= {floor} and does NOT close at c = 0.25 (required kill "
+            f"{C.B_CNS_BY_COVERAGE[0.25][0]}/day, share {C.B_CNS_BY_COVERAGE[0.25][1]:.3f}). The verdict is "
+            f"therefore reported conditional on a coverage floor of one half, a statement about a delivery route "
+            f"and not about a dog. NOT a gap under rule 11: the condition is derived and its code path is named."
+        ),
+    )
+
+
 def failing() -> list:
     """Every input that fails the stated bar. Empty means nothing fails; this is what to quote."""
     out = []
@@ -1624,7 +1657,8 @@ def failing() -> list:
                   sequential_stacking_item(), sourced_rate_closure_item(), cart_exhaustion_item(), toxicity_budget_item(), survivable_closure_item(), corner_occupiability_item(), route_conjunction_item(), superseded_programme_item(), t_cell_programme_item(),
                   t_cell_lawful_growth_threshold_item(),
                   escalation_terminates_item(), closure_by_growth_item(), per_escape_evidence_item(),
-                  escape_basis_versus_carrier_grade_item(), stored_clearing_programme_item(), no_donor_stratum_item(), nk_route_item()):
+                  escape_basis_versus_carrier_grade_item(), stored_clearing_programme_item(), no_donor_stratum_item(), nk_route_item(),
+                  coverage_is_a_logarithm_item()):
         if not extra.passes:
             out.append(extra)
     for ip in ("B", "T"):
