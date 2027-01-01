@@ -3614,3 +3614,61 @@ it from canine data rather than from preference: a canine mismatched graft given
 cyclophosphamide schedule, reporting acute GvHD incidence against a matched canine arm. That is the measurement the
 factor stands in for, and nothing in the 1986 series supplies it, because that series gave cyclophosphamide as continuing
 prophylaxis rather than as the burst.
+
+## M.102 - depth on the brain rows. The B row moves a long way on an AFFORDABLE agent; the T row does not
+
+Following M.101: these rows bind on depth, so budget headroom buys nothing and the search is a mechanism that gets
+deeper, not a better dose of the same one. **A rate in the top 0.4% of a transfer range is not a rate to hope for.**
+
+**WHICH ROWS THE 1% DOSE REDUCTION MOVES, stated plainly so nothing reads as closed because the budget was trimmed: it
+moves NO row's verdict.** It only removes a 0.3% / 0.0% breach under the over-charging reading. B brain still needs
+0.31/day (share 0.004) and T brain still needs 0.23/day (share 0.213) after it. **Nothing below is closed by a dose trim.**
+
+### The B brain row: the intraventricular anti-CD20 antibody, and it is affordable
+
+Every CNS agent absent from the reported B brain programme was offered (27 of them). Results at x0.99 on the base doses:
+
+| addition | clears at | share of prior | day | budget | mortality |
+|---|---|---|---|---|---|
+| none (reported) | 0.31/day | 0.004 | 59 | inside | 0.0641 |
+| **intraventricular/intrathecal anti-CD20 antibody** | **0.19/day** | **0.513** | 104 | **INSIDE** | 0.0641 |
+| intraventricular tandem CD19/CD20 CAR-T | 0.11/day | 1.000 | 114 | over | 0.0641 |
+| antibody + graft | 0.11/day | 1.000 | 105 | over | 0.0641 |
+| CD3xCD20 engager | 0.04/day | 1.000 | 81 | over | 0.0641 |
+
+**The antibody by the local route takes the requirement from the top 0.4% of the transfer range to 51% of it, and is the
+only one of these that the budget affords.** It is a buildable ROUTE for an agent already in dog trials by the systemic
+route, whose rate is measured in dogs (M.83/M.86), and it reads no new antigen.
+
+**Why the stronger three are refused, and the refusal is conservative.** At central estimates the two CAR-T combinations
+are **not over at all**; they are refused only by the 90% reading, at **IMMUNE_MEDIATED 1.93**, and that axis is carried
+by the CAR-Ts' **zero-event rule-of-three bounds**, which over-charge by construction (M.95 recorded the same thing on
+the body row). The antibody-plus-graft combination is genuinely over at central estimates (MARROW 1.176), and the two
+loaders are the thiotepa consolidation (0.577) and the graft (0.600) -- two marrow-replacing agents charged together,
+which is the M.97 shape and not a new finding.
+
+**Re-solving the doses around a pinned agent does NOT help here and the reason is instructive**: pinning either the
+intraventricular CAR-T or the graft returns 0.26/day at share 0.079, *worse* than simply adding the antibody at full
+dose, and **in both solutions the antibody is dropped**. That is M.81 again -- the LP solving "the rest" still maximises
+a margin, so it discards the antibody for the same reason it once discarded the graft. **The pinning repair fixed the
+pinned agent's visibility, not the objective of the solve around it.** Recorded as a live limit of the repair, not worked
+around.
+
+**Verdict, B brain: still OPEN, reachable-and-not-deep-enough, best affordable position 0.19/day at share 0.513.** A
+coin flip on an input is robustness, not a verdict (M.79), so this is an improvement of two orders of magnitude in the
+supported share and **not a closure**.
+
+### The T brain row: nothing affordable improves it
+
+Ten additions improve the requirement. **Every one of them is over budget at full dose**, the cheapest breaches being
+hydroxychloroquine (MARROW 1.184) and the intraventricular CD7 CAR-T (CNS_LOCAL 1.513, which would take the requirement
+to 0.15/day at share 0.864). So on the T brain row, once depth is sought, **harm does re-enter** -- not at the reported
+programme, which is inside, but at every agent that would deepen it. That is the genuine version of the claim M.101
+withdrew, and it applies to the T brain row only.
+
+**Verdict, T brain: OPEN, reachable-and-not-deep-enough, best position 0.23/day at share 0.213, and no affordable
+deepening agent in the catalogue.** The two nearest are named above with their breaches, so the next search is a kill
+that does not load MARROW or CNS_LOCAL -- which is the same requirement the both-targets-lost hole has, and may be one
+search rather than two.
+
+**In-hand count unchanged: B body and T body close; both brain rows open on depth; the no-donor stratum open.**
