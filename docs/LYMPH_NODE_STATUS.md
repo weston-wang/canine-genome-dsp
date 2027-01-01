@@ -3248,3 +3248,61 @@ strict reading and 1.148 even at a quarter dose alongside the reported programme
 this option stands: **free on the survival gate for a dog in remission, and refused by the toxicity gate.** The two were
 being conflated, and M.81's "not worth its mortality at any cap" -- computed against the superseded cap -- is superseded by
 this: at the current conditioning it has no mortality to be worth.
+
+## M.95 - the B-cell body closes: drop rabacfosadine, add the graft, charge the marrow in two phases
+
+The marrow objection to the graft (M.94) was the same conflation one level down, and challenging it produced the first
+programme on this line that clears every lineage, at a rate the evidence fully supports, at lower treatment mortality than
+the one currently recommended.
+
+**The objection was an artefact of charging one figure across the whole course.** A graft *replaces* the compartment, so the
+marrow allowance before and after engraftment are not the same allowance:
+
+| | MARROW, strict reading | inside? |
+|---|---|---|
+| one figure across the course (current model) | **1.598** | no |
+| phase 1, conditioning and pre-engraftment (graft alone) | **0.600** | yes |
+| phase 2, after engraftment (programme alone, new compartment) | **1.005** | no, by 0.5% |
+
+So the refusal came from **summing the two phases**, not from either one. Phase 2 was still marginally over, which is itself
+worth recording: **the reported programme sits at the marrow limit even without the graft.** The three marrow loaders are
+cyclophosphamide (0.300 x 0.55), rabacfosadine (0.250 x 1.00) and oral cytarabine (0.350 x 0.55) -- and rabacfosadine is the
+one at full dose, and the one M.81 already found carries five fatal cycles.
+
+**Dropping rabacfosadine and adding the graft, with the marrow charged in two phases:**
+
+| | reported programme | this programme |
+|---|---|---|
+| clears from | 0.30/day (share of prior **0.009**) | **0.11/day (share 1.000)** |
+| lineages cleared | 22 of 23 (E5 relapses day 105) | **23 of 23, E5 cleared day 56.5** |
+| last lineage to zero | day 60 (but E5 never) | **day 174, inside every window** |
+| worst organ axis | MARROW 1.005 | IMMUNE_MEDIATED 0.999 -- marrow no longer binds |
+| whole-course treatment mortality | **0.2090** | **0.0101** |
+
+**And it is insensitive to antigen loss, which is the hole it was built to fill.** Re-run under each antigen state:
+
+| antigen state | clears from | share | day | E5 |
+|---|---|---|---|---|
+| CD20 intact | 0.11/day | 1.000 | 174 | cleared |
+| **CD20 lost (tandem keeps CD19)** | **0.11/day** | **1.000** | **174** | **cleared** |
+| CD19 and CD20 both lost | never | 0.000 | - | - |
+
+The figures under CD20 loss are **identical**, because E5's closer here is the graft, which reads no antigen. That is exactly
+what M.85 said the line lacked and M.89-M.93 failed to supply by any other route.
+
+**The small-denominator check, which was the right thing to ask.** The graft's 0 of 10 is not a zero. Under a Jeffreys
+posterior, Beta(0.5, 10.5): median 2.2%, 90th percentile 12.4%, 95th 17.1%, 99th 27.6%. Whole-course mortality for this
+programme at each: 0.032, 0.133, **0.179**, 0.307. **At the 95th percentile of the graft's own mortality prior this programme
+still kills fewer dogs than the reported programme does at its point estimate (0.2090).** The verdict does not move on the
+denominator, which is the robustness statement rather than the verdict.
+
+**Conditions, each stated rather than buried.**
+1. **The two-phase marrow charge is a proposed modelling change**, not the model's current behaviour. It is justified by
+   compartment replacement and it is the thing to implement next; every figure above depends on it.
+2. **Phase 2 is razor-thin**: IMMUNE_MEDIATED 0.999 against 1.000. Any upward revision of an immune load breaks it.
+3. **A DLA-identical donor is required**, so this is a stratum (dog with a donor / without), not a universal answer. For a
+   dog without one the line is back to M.86's 0.22/day at share 0.276.
+4. **The graft's kill and its graft-versus-host harm come from the same reactivity** and cannot be separated, which is the
+   histiocyte line's finding. It is credited with one kill and charged one harm; neither can be engineered away from the
+   other at this target.
+5. Residual open stratum: **CD19 and CD20 both lost**, which no combination clears.
