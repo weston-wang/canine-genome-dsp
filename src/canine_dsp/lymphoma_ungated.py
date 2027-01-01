@@ -276,9 +276,25 @@ RESCUE_CLASSES = {
                "the rule that nothing is gated on a test.",
     },
     "NK-cell or gamma-delta effector product": {
-        "answers": False,
-        "why": "Not T-cell-exhaustion-bound in the same way, but it is still defeated by antigen-presentation loss on the "
-               "record's own coverage rule, which is one of the four open routes.",
+        "answers": True,
+        "settled_in": "M.89 (2027-01-01); this entry previously read False and the reason was INVERTED",
+        "why": "CORRECTED. The old reason -- 'still defeated by antigen-presentation loss on the record\'s own coverage "
+               "rule' -- applied a coverage rule mechanically to the one class for which its DIRECTION IS REVERSED. NK "
+               "cells are not defeated by MHC class I loss, they are LICENSED by it (missing-self). Loss or mismatch of "
+               "MHC-I is sufficient to trigger NK-mediated rejection of RESTING LYMPHOCYTES in vivo, this disease\'s own "
+               "cell type and state (PMID 15162434, from the group that formulated the hypothesis); MHC-I expression "
+               "determines whether HAEMATOPOIETIC PROGENITORS are NK targets, with b2m-deficient marrow progenitors far "
+               "more susceptible and CFU proliferation almost abolished (PMID 9413748), which speaks to E5, the lineage "
+               "that stops both B-cell programmes. Corroborated from the other side: builders of HLA-I/II-knockout "
+               "universal CAR-T had to engineer IN an NK inhibitory ligand because rejection from loss of self-recognition "
+               "is unresolved (PMID 39856752). So this class covers BOTH lineages the best antigen-free programme cannot "
+               "clear -- antigen-presentation loss, and exhaustion, which the old entry already conceded it is not bound "
+               "by. Exists in dogs: two first-in-dog trials, autologous and allogeneic, CD3-NKp46+ product from "
+               "unmanipulated PBMCs, no serious adverse events (PMID 38631708); 19-fold expansion and 259e6 cells, with "
+               "radiotherapy raising cytotoxicity to ~80% at E:T>=10:1 and increasing tumour homing (PMID 29254507), and "
+               "radiation is already an antigen-free agent in this catalogue. NO CANINE KILL RATE AGAINST LYMPHOMA EXISTS "
+               "(the dog trials are osteosarcoma and melanoma), so NO RATE IS CATALOGUED: a graded transfer or outcome "
+               "calibration with a written direction, then a sweep, then a verdict. Tier NEAR-FUTURE.",
     },
 }
 
