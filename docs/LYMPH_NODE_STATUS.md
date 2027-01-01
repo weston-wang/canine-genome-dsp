@@ -3033,3 +3033,47 @@ in the target species, a stated path, dose and kill still to be derived.
 
 **Languages**: searched in English. One of the three mechanism anchors is from a Chinese institution, published in English.
 A non-English search specifically for canine NK work is owed and is not claimed here.
+
+## M.90 - the NK rate derived from its measured parts, and the answer turns on the ROUTE, not the potency
+
+M.89 found the closer and deliberately catalogued no rate. `lymphoma_nk.py` derives one instead, from parts that are
+measured, and sweeps it. Nothing here enters the catalogue: the output is a prior over a forward-track agent, reported as a
+share of the requirement across the whole prior.
+
+**Measured inputs, each with the state it was measured in** (PMID 29254507, doi 10.1186/s40425-017-0305-7): infused dose
+**7.5e6 NK cells/kg**, two **intra-lesional** injections a week apart after radiotherapy; cytotoxicity **~80% at
+effector:target >= 10:1 in a 12-16 h assay**, canine NK against canine osteosarcoma lines; the cytokine-activated variant
+**60 +/- 3% at 12.5:1 and much less at 1.6:1**, which fixes the SHAPE of the ratio dependence and rules out a flat reading;
+expansion 19-fold, **yield 259e6 cells**, which caps what one product can contain.
+
+**The transfer and its direction.** These are canine NK cells, so there is no species transfer -- but the targets are
+osteosarcoma, in vitro, and an in-vitro lysis fraction is a forbidden readout for an in-vivo rate on this line's own rules.
+It is therefore taken as a **CEILING at its own ratio**: 80% over 14 h is **2.759/day at 10:1**. The derivation's whole
+weight then falls on the ratio actually achievable, and that is where the answer lives.
+
+**The arithmetic that decides it.** A 10 kg dog in remission carries about 1e8 tumour cells and receives about 7.5e7 NK
+cells, so the best conceivable ratio is **under 1:1 before any trafficking loss**, against the 10:1 at which 80% was
+measured. Swept over weight (5-15 kg, non-large breed), trafficking (log-uniform 0.3%-30%) and the ratio exponent (0.5-1.0):
+
+| delivery | median effector:target | derived rate/day (p5 / median / p95) | share meeting 0.22/day (the M.86 requirement) |
+|---|---|---|---|
+| **systemic** | 0.021 | 0.0023 / **0.033** / 0.207 | **0.042** |
+| **intra-lesional** (the trial's own) | 0.749 | 0.173 / **0.392** / 0.749 | **0.875** |
+
+**So the NK closer works, and it works only if it is put into the node rather than into the vein.** Systemically infused it
+meets the B-cell requirement in 4% of the prior and does not close the row; delivered into the lesion it meets it in 88%.
+Against the harder 0.30/day (the requirement if the antibody is absent or CD20 is lost) the figures are 1.3% and 70.5%. This
+is the line's standing lesson arriving from a new direction: **the binding constraint here is the effector-to-target ratio,
+which is a delivery quantity, not a potency one** -- and the only dog trial of this modality already used the local route.
+
+**Dominant unknown: trafficking.** Freezing it removes the most spread (0.641 of the log range remains, against 0.711 for
+the ratio exponent and **0.991 for body weight**). So Wes's non-large-breed ruling, which genuinely narrows other rows, makes
+almost no difference to this one, and the thing to measure first is what share of an infused dose arrives -- not how hard the
+cells kill.
+
+**The limit this creates, stated rather than implied, and it is the per-site question.** Multicentric lymphoma is not one
+lesion. Ultrasound-guided injection reaches the accessible peripheral nodes; it does not reach internal nodes, the spleen or
+the marrow, and those stay on the systemic figure of 4%. So the honest verdict is **split by compartment, not by dog**:
+accessible nodal disease is closed by the local route, while marrow and deep nodal disease is not, and that split is the next
+thing to score site by site. It also means the radiation pairing has to be scored per site for the same reason, with its
+fractions and anaesthetic episodes charged, which is not yet done.
