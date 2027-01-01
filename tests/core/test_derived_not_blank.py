@@ -38,3 +38,12 @@ def test_the_cleared_mice_are_a_back_test_and_nothing_is_credited_from_them():
         assert (rows[f"radiosensitivity {hi_a}/Gy, free level {ratio} x IC50"]["cells_lost_reading_needed"]
                 <= rows[f"radiosensitivity {lo_a}/Gy, free level {ratio} x IC50"]["cells_lost_reading_needed"])
     assert "neither is credited" in r["what_it_settles"]
+
+
+def test_the_donor_effect_is_all_or_nothing_by_a_named_stratum_and_its_harm_is_carried():
+    g = d.donor_effect_by_whether_the_donor_is_primed()
+    assert g["donor cells not primed to the recipient"]["rate_per_day"] == 0.0
+    p = g["donor cells primed to the recipient"]
+    assert p["beats_growth_at_the_fast_end"] and not p["beats_growth_at_the_slow_end"]
+    assert set(p["harm"]) == {"graft-versus-host disease", "marrow aplasia"}
+    assert g["track"].startswith("FORWARD")

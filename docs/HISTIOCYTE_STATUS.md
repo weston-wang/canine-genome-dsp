@@ -6441,3 +6441,12 @@ mouse exposure and the radiosensitivity prior: the cleared brains need a cells-l
 2.09, above 1.0 at the low-exposure end. So the split is high or the pairing is more than additive.
 NOT CREDITED and the 0.58-0.82 range NOT narrowed: the direction is evidence, the number is not in the
 text. It is the first observation of this drug with radiation taking a brain tumour to zero.
+
+## 2027-01-01: the marrow's donor effect, from dogs, by named stratum
+
+`derived_not_blank.donor_effect_by_whether_the_donor_is_primed` (PMID 10807798, abstract only, FORWARD).
+Unprimed donor lymphocytes changed nothing in 8 of 8 mixed-chimera dogs: under tolerance the donor
+effect is ZERO and the marrow row is open. Donor lymphocytes primed to the recipient took 8 of 8 to
+more than 98% donor in 2-12 weeks: at least 0.038-0.230/day against marrow growth of 0.0807, holding in
+78% of that range (up from 50% on class figures), with graft-versus-host disease in 2 of 8 and marrow
+aplasia in 1 of 8. Measured against normal host cells, not this tumour.

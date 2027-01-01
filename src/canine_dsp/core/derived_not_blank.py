@@ -178,3 +178,40 @@ def the_split_back_tested_on_the_cleared_mice() -> dict:
         "both move every irradiated row this line's way, and neither is credited. What would turn "
         "the direction into a number is the values behind the paper's Figure 3E.")
     return out
+
+
+#: THE DONOR EFFECT, TIGHTENED FROM DOGS AND SPLIT INTO ITS STRATUM (PMID 10807798, Blood 2000,
+#: ABSTRACT ONLY, so forward and labelled). In matched littermate dogs with stable mixed blood
+#: chimerism: lymphocytes from an UNPRIMED donor changed nothing in 8 of 8 over 10-47 weeks, so under
+#: tolerance the donor effect on host blood-forming cells is zero; lymphocytes from a donor PRIMED to
+#: the recipient's minor antigens took 8 of 8 to more than 98% donor within 2 to 12 weeks, at the
+#: price of graft-versus-host disease in 2 and marrow aplasia in 1. The earlier range (class figures
+#: from assay depth) put no stratum on this; the dog data say the effect is all or nothing by
+#: whether the donor cells are primed.
+HOST_SHARE_BEFORE = 0.5          # a mixed chimera; the paper's dogs were stable mixed chimeras
+HOST_SHARE_AFTER = 0.02          # "greater than 98% donor": a bound, the true depth is at least this
+CONVERSION_WEEKS = (2.0, 12.0)
+PRIMED_DONOR_HARM = {"graft-versus-host disease": (2, 8), "marrow aplasia": (1, 8)}
+
+
+def donor_effect_by_whether_the_donor_is_primed() -> dict:
+    """The marrow row by named stratum, route to the bar = a mechanism that keeps killing."""
+    from . import sites
+
+    bar = sites.growth_bar(sites.MARROW_SITE)
+    logs = math.log10(HOST_SHARE_BEFORE / HOST_SHARE_AFTER)
+    fast = logs * LN10 / (CONVERSION_WEEKS[0] * 7.0)
+    slow = logs * LN10 / (CONVERSION_WEEKS[1] * 7.0)
+    return {
+        "donor cells not primed to the recipient": {
+            "rate_per_day": 0.0, "verdict": "OPEN: under tolerance the donor cells leave host cells alone"},
+        "donor cells primed to the recipient": {
+            "rate_per_day_at_least": (round(slow, 4), round(fast, 4)),
+            "marrow_growth_bar_per_day": round(bar, 4),
+            "beats_growth_at_the_slow_end": slow > bar, "beats_growth_at_the_fast_end": fast > bar,
+            "robustness_across_the_range": round(max(0.0, min(1.0, (fast - bar) / (fast - slow))), 3),
+            "why_at_least": "98% donor is where the assay stopped counting, so the depth is a floor",
+            "harm": PRIMED_DONOR_HARM,
+            "verdict": "closes by the second route where the rate exceeds growth; not at the slow end"},
+        "track": "FORWARD: abstract only, and measured against normal host cells, not this tumour",
+    }
