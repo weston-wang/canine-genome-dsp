@@ -18,6 +18,7 @@ from canine_dsp.core import derived_not_blank as dnb
 from canine_dsp.core import sites as site_mod
 from canine_dsp.core import the_marrow_graft_restored as graft
 from canine_dsp.core import metabolic as met
+from canine_dsp.core import the_window as twin
 
 
 def e(s) -> str:
@@ -294,6 +295,43 @@ def three_closures_side_by_side() -> str:
   October's. The window is.</p></div>"""
 
 
+def the_window_section() -> str:
+    """The one figure every requirement on this page divides by."""
+    b = twin.what_binds_each_length()
+    t = twin.every_open_row_across_the_window(n=20_000)["by_window"]
+    names = {"perfused soft tissue (spleen, liver, lung, node, skin, kidney, heart)": "Soft organs",
+             "the fluid inside the skull": "Fluid inside the skull",
+             "bone marrow as a TUMOUR site": "Marrow"}
+    head = "".join(f"<th>{int(w)} days</th>" for w in twin.WINDOWS_READ_AT)
+    body = ""
+    for key, label in names.items():
+        cells = "".join(
+            f"<td>{t[int(w)][key]['rate_needed_at_the_strict_reading']:.3f} "
+            f"({t[int(w)][key]['share_that_supplies_it']:.0%})</td>" for w in twin.WINDOWS_READ_AT)
+        body += f"<tr><td><b>{label}</b></td>{cells}</tr>"
+    rows = "".join(
+        f"<tr><td><b>{k}</b></td><td>{v['days']:.0f} days</td><td>{v['binds']}</td></tr>"
+        for k, v in b["by_modality"].items())
+    return f"""<div class="verdict now"><h2>The one figure everything on this page divides by</h2>
+  <p>Every requirement here is logs of cells divided by the days of treatment, so one number sets all
+  of them. That number was <b>278 days, which is how long one dog in one case report was given
+  lomustine &mdash; a drug this programme does not contain.</b> It sat in the divisor rather than in a
+  killing rate, which is why every check of the killing rates walked straight past it.</p>
+  <p>It is also not one number. A radiation course, a daily tablet and an operation do not share a
+  limit, and three different things were being called a limit: a documented harm, which is a real one;
+  where a report stopped, which bounds what is known and not what a dog can take; and the longest
+  anyone happened to try, which is not a limit at all.</p>
+  <table><thead><tr><th>Part of the programme</th><th>How long it can run</th><th>What sets that</th></tr></thead>
+  <tbody>{rows}</tbody></table>
+  <p>Every open row read at half the old figure, at it, at double, and at the length the tablets' own
+  evidence supports. Each cell is the rate still needed per day, and in brackets the share of the swept
+  range that supplies it, at the least favourable reading.</p>
+  <table><thead><tr><th>Site</th>{head}</tr></thead><tbody>{body}</tbody></table>
+  <p><b>The two soft rows hold even at half the old figure. The marrow is the row this number decides:
+  1% of its range at 139 days against 60% at 820.</b> No longer course is documented in this disease in
+  English, Japanese, Chinese or Korean.</p></div>"""
+
+
 def main(src: str, out: str) -> None:
     page = open(src).read()
     page = page.replace("</style>", CSS + "</style>", 1)
@@ -306,7 +344,7 @@ def main(src: str, out: str) -> None:
                            '<span class="num">project/histiocyte</span>. The current answer is first; '
                            "the earlier page is kept underneath, marked superseded.</p>\n")
     body, tail = rest.rsplit("<footer>", 1)
-    open(out, "w").write(head + "</header>\n" + three_closures_side_by_side() + render() + '<div class="old">' + body + "</div>\n<footer>" + tail)
+    open(out, "w").write(head + "</header>\n" + the_window_section() + three_closures_side_by_side() + render() + '<div class="old">' + body + "</div>\n<footer>" + tail)
     print(f"wrote {out}")
 
 
