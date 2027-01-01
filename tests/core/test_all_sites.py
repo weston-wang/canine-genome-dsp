@@ -149,3 +149,49 @@ def test_the_dose_lever_inverts_once_the_budget_is_joined():
             > rows["100 mg/kg"]["share_of_the_joint_space_the_weakest_row_reaches_zero_in"])
     assert rows["200 mg/kg"]["joint"] < rows["100 mg/kg"]["joint"]
     assert j["the_joint_optimum"] == "150 mg/kg"
+
+
+def test_every_version_named_in_the_cns_comparison_exists_in_the_history():
+    import subprocess
+
+    from canine_dsp.core import every_version_of_the_cns as evc
+
+    for v in evc.VERSIONS:
+        out = subprocess.run(["git", "cat-file", "-t", v.commit], cwd="/tmp/hist",
+                             capture_output=True, text=True)
+        # if the repository is not at /tmp/hist this check cannot run; it must not pass silently
+        if out.returncode != 0 and "Not a git repository" in out.stderr:
+            import pytest
+            pytest.skip("this worktree is not the branch the comparison was drawn from")
+        assert out.stdout.strip() == "commit", f"{v.commit} is not a commit on this branch"
+
+
+def test_the_version_comparison_does_not_rank_by_recency():
+    from canine_dsp.core import every_version_of_the_cns as evc
+
+    c = evc.the_comparison()
+    # the lowest charge ever held is NOT the current one, and the record says why
+    assert c["lowest_treatment_death_ever_held"]["commit"] != evc.VERSIONS[-1].commit
+    assert "discount" in c["did_any_superseded_version_charge_less_death"]
+    # and the current version is not claimed as best outright
+    assert "THE BEST VERSION IS NOT THE RECORDED ONE" in c["is_the_current_version_the_best"]
+    # three versions had no mortality term at all, which is the real shape of the progress
+    assert c["versions_with_no_mortality_term_at_all"] == 3
+
+
+def test_no_candidate_is_excluded_for_want_of_a_measurement():
+    from canine_dsp.core import the_cns_stress_test as cst
+
+    d = cst.the_second_closers_derived()
+    intrathecal = d["1. an intrathecal S-phase agent, derived"]
+    # the ceiling is a property of the MECHANISM, so it does not need the dose
+    assert intrathecal["logs_over_the_documented_window"][1] > 8.0
+    assert intrathecal["track"].startswith("FORWARD")
+    # dasatinib is excluded by EXPOSURE, which survives a better endpoint; the old refusal did not
+    assert "EXPOSURE" in d["2. dasatinib as a ceiling rather than a refusal"]["track"]
+    # and persistence is a requirement derived from canine physiology, at the unfavourable corner too
+    persistence = d["3. persistence in dog cerebrospinal fluid, derived"]
+    assert persistence["canine_physiology_instead"]["turnovers_per_day"][0] > 0.5
+    assert "UNFAVOURABLE CORNER" in persistence["the_answer"]
+    # the point of the exercise: the row stops inheriting one unknown with no second opinion
+    assert "fail differently" in d["what_this_changes_about_the_weakest_row"]

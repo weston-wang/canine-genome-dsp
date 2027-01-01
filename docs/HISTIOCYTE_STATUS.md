@@ -7554,3 +7554,83 @@ three. Reporting the row's 0.81 at 200 mg/kg without the budget beside it would 
 error as reporting 0.724 against a poor comparator. The joint is itself nearly flat between 100 and
 150, and what is not flat there is evidence class: 100 and 200 mg/kg are the two **measured** canine
 doses and 150 is an interpolation.
+
+## 2027-01-01 — EVERY VERSION OF THE CNS TREATMENT SIDE BY SIDE, AND THE THREE CANDIDATES DERIVED
+
+Wes: "Compare all versions of the treatments and make sure this is really the best." The instruction
+behind it is the one that matters: do not report a version as best because it is the latest.
+`core/every_version_of_the_cns.py` holds eight versions from the commits, each with its agents,
+evidence class, field, dose, window and treatment death, and a test asserts every commit named is
+really on this branch. **Three of the eight had no mortality term at all.**
+
+| version | when | CNS evidence class | field | treatment death | brain tissue | fluid inside the skull |
+|---|---|---|---|---|---|---|
+| 63151e4 | 1 Oct | margin | none | not modelled | OPEN −0.0491 | OPEN −0.0360 |
+| 06667f7 | 2 Oct | margin, derived 1.17/day | none | not modelled | CLOSED +0.59 | CLOSED +0.61 |
+| fb154e9 | 30 Dec | margin, measured canine levels | ultrasound, gain 4.95 | not modelled | CLOSED +0.1490 | CLOSED +0.1664 |
+| 3caa43a | 31 Dec 02:21 | margin + net survival | 10×4 Gy charged, zero kill | **0.2445** | CLOSED on a margin | CLOSED on a margin |
+| 565a6a3 | 31 Dec 23:23 | reaching zero, per term | none in the kill | 0.3028 | NOT HELD −0.0076 | +0.0688 vs 0.0745 |
+| f620be1 | 31 Dec 23:50 | reaching zero, field credited | bed 10×4, brain, spine | 0.3028 | reaches zero, 10.0 logs | open between 5.3 and 8 logs |
+| ae2b271 | 1 Jan 04:25 | reaching zero, derived forward rows | as above, 16 episodes | 0.2723 | 0.739 of the prior | 0.54 of the joint space |
+| fa89518 | 1 Jan 05:29 | reaching zero, late ceiling enforced | fractionation **solved** | 0.2723 | 0.905 | 0.879 / **0.606** |
+
+**Did any superseded version close the CNS rows more robustly? No, and not because the later ones are
+later.** Robustness in the sense this line now uses — the share of a joint space in which a row
+reaches zero — was not computed anywhere before 31 December, so the earlier versions have no
+robustness figure to compare. What they have are margins, and the largest of them, October's +0.59 and
++0.61 per day, rests on a kill rate eighteen times too high by its own source's numbers (a 20 µM total
+plasma peak read as free brain drug at 97.4–98.2% binding). A margin is also a different claim.
+
+**Did any superseded version charge less death? Yes, one, and it had not earned it.** 3caa43a charged
+**0.2445** against 0.2723 now. The whole difference is the craniotomy's conditioning range of 0.5 to
+1.0 — a halving for an otherwise-healthy dog with no published stratification behind it, withdrawn as
+a discount rather than superseded by a better model. **The only real reduction in the table is 0.3028
+→ 0.2723**, from dropping the sonication sessions and the barrier opening because they bought no kill,
+at unchanged depth.
+
+**And the best version is not the recorded one.** The same programme at 2.5 Gy per fraction scores
+0.570 against 0.537 on net survival, at every reading of the late ceiling and both ends of the late
+transfer, carrying twelve more anaesthetic episodes while doing so. It is not yet the recorded
+programme because adopting it re-scores every row that reads `COURSE_OF_RECORD`, which is a deliberate
+change rather than a bundled one.
+
+**What October still contributes:** the delivery insight. Its central kill rate does not survive its
+source and twelve of its sixteen closures were structural, but what it found — that this line is
+limited by where a drug can be put rather than by which drug it is — is what the current version runs
+on, now as a field with an address rather than a molecule that crosses. Wes remembered that correctly.
+
+### The three candidates, derived instead of recorded as absent
+
+Three of the four candidates on the weakest row had been filed as excluded **for want of a
+measurement**, which is not a reason. Each is now derived from mechanism and canine physiology.
+
+**An intrathecal S-phase agent is not excluded, and leaving it out was wrong.** An S-phase-specific
+agent removes at most the cells in S phase while it is present, whatever its concentration — so the
+ceiling per dose is the S-phase fraction and the dose need not be known. At 0.10–0.40 in S phase that
+is 0.046–0.222 logs per dose, and over the documented window at weekly dosing **0.9 to 8.9 logs**
+against the 9 the visible-deposit row carries. At the bottom of the sweep it closes nothing; at the
+top it closes the row alone. **It fails on the S-phase fraction, not on radiosensitivity**, which is
+exactly the independence the row needs. What blocks it is the puncture count, and an implanted
+ventricular access device converts 20–40 meningeal punctures into one implantation plus skin sticks at
+0.042–0.125 of once-paid death (PMID 34624852). That device was scored earlier and filed as serving a
+row that was already closed; on the corrected table it serves **the one row that needs it**. Forward
+track, swept, nothing credited in hand.
+
+**Dasatinib is excluded, and now by computation rather than by readout class.** Granting its whole
+viability effect as cell death, the question becomes exposure: as a P-glycoprotein substrate its
+concentration in the fluid is 0.05–0.75 nM against the 9–10 nM measured in this tumour's own canine
+lines, **12 to 200 times short**. That exclusion survives any future death readout; the readout-class
+refusal did not.
+
+**Persistence in dog cerebrospinal fluid is a prediction, not a gap.** According to PubMed, total CSF
+formation in dogs of 12–17 kg is 0.065 mL/min, measured by inulin clearance
+([DOI 10.1111/j.1600-0404.1975.tb01354.x](https://doi.org/10.1111/j.1600-0404.1975.tb01354.x)). Scaled
+to a non-large breed that is 38.5–109.2 mL/day against a compartment of 7–42 mL, so the fluid is
+replaced 0.9–15.6 times a day and a cell that neither divides nor adheres washes out with a half-life
+of **1.1 to 18.1 hours**. Even at the unfavourable corner that is shorter than the fastest doubling
+time a lymphocyte achieves. **So persistence here requires adhesion to the leptomeninges rather than
+residence in the fluid**, which is a property a construct can be designed against and scored on.
+
+**What this changes about the weakest row:** it no longer inherits one unknown with no second opinion.
+The verdict is unchanged — open, forward track — but the row now has two closers that fail
+differently, and that is worth more than either central estimate.

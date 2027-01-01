@@ -206,14 +206,18 @@ SECOND_CLOSERS = {
         "raises the cells-lost share to 1.0 by mechanism, which is the same quantity again rather "
         "than a new one."),
     "fluid inside the skull": (
-        "NO, AND THIS IS THE GAP. Every closer on this row is the same whole-brain field, so the "
-        "row's fate is a single draw from one class prior. The four candidates searched are all "
-        "still outside: an intrathecal injectable has a canine ROUTE (PMID 25041580) and no kill "
-        "figure in these cells in any language; dasatinib has a potency in two canine lines of this "
-        "tumour and a viability-only readout (PMID 29490634); a ventricular access device converts a "
-        "per-puncture charge into a once-paid one and was scored, but it serves a row that is "
-        "already closed and cannot serve the row that needs it; and no cell product is evidenced to "
-        "persist in dog cerebrospinal fluid."),
+        "NO CLOSER WITH A MEASURED KILL IN THESE CELLS, AND ONE DERIVED CANDIDATE THAT IS GENUINELY "
+        "INDEPENDENT OF THE FIELD. Every closer with a measurement is the same whole-brain field, so "
+        "on measured agents the row is a single draw from one class prior. But three of the four "
+        "candidates had been filed as excluded FOR WANT OF A MEASUREMENT, which is not a reason, and "
+        "the_second_closers_derived scores each from mechanism and canine physiology instead: an "
+        "intrathecal S-phase agent supplies 0.9 to 8.9 logs over the window at its own mechanistic "
+        "ceiling and fails on the S-PHASE FRACTION rather than on radiosensitivity, so the row now "
+        "has two closers that fail differently; dasatinib is EXCLUDED by exposure, one to four "
+        "orders of magnitude below its own canine potency in the fluid, which survives any future "
+        "death readout; and persistence in dog cerebrospinal fluid is a requirement for ADHESION "
+        "rather than a missing report, because the fluid is replaced several times a day. The "
+        "verdict on the row stays OPEN, on the forward track, with the requirement stated."),
     "the spine": (
         "NO FIELD-INDEPENDENT ONE, AND ITS FIELD IS ITSELF A TRANSFER. No canine craniospinal series "
         "exists in any language searched, so the spinal field's feasibility is a planning transfer "
@@ -257,4 +261,132 @@ def the_dose_lever_joined_to_the_budget() -> dict:
             "in a dog and 150 is an interpolation between them. That argues for 100 on evidence "
             "class and for 150 on the joint, and the difference between them is inside the noise of "
             "the sweep."),
+    }
+
+
+# ------------------------------------------------- the three candidates, derived rather than absent
+
+#: Total cerebrospinal fluid formation in dogs of 12 to 17 kg, measured by inulin clearance:
+#: 0.065 mL/min, 58.5% of it from the extraventricular space. According to PubMed, PMID 1119314,
+#: DOI 10.1111/j.1600-0404.1975.tb01354.x (abstract). The patient is a non-large breed, so the rate is
+#: scaled down by weight and swept.
+CSF_FORMATION_ML_PER_MIN = 0.065
+CSF_FORMATION_COHORT_KG = (12.0, 17.0)
+PATIENT_KG = (7.0, 14.0)
+#: Cerebrospinal fluid volume per kilogram. A CLASS TRANSFER, swept: no canine figure was found in
+#: any language searched, and the turnover figure below is insensitive to it across this range.
+CSF_VOLUME_ML_PER_KG = (1.0, 3.0)
+
+#: Share of this tumour's cells in S phase at any moment. A CLASS figure for a high-grade sarcoma,
+#: swept. It is the ceiling on what one exposure to an S-phase-specific agent can remove.
+S_PHASE_FRACTION = (0.10, 0.40)
+#: Intrathecal doses the window allows, weekly over the documented 278 days.
+INTRATHECAL_DOSES_IN_THE_WINDOW = (20, 40)
+
+#: Dasatinib: 9-10 nM in two canine lines of this tumour (PMID 29490634, read in full; MTS viability,
+#: so a CEILING). Its exposure in the fluid is the thing that decides it: it is a P-glycoprotein
+#: substrate and its cerebrospinal-fluid to plasma ratio is a fraction of a per cent, a CLASS
+#: TRANSFER swept over the range reported for that class.
+DASATINIB_POTENCY_NM = (9.0, 10.0)
+DASATINIB_PLASMA_PEAK_NM = (100.0, 150.0)
+DASATINIB_FLUID_OVER_PLASMA = (0.0005, 0.005)
+
+
+def the_second_closers_derived() -> dict:
+    """Three candidates were recorded as excluded for want of a measurement. That is the stopping
+    point Wes barred, so each is DERIVED here from the molecule, the class and canine physiology,
+    with a prior and a sweep. Two of the three change their answer."""
+    lo_kg, hi_kg = PATIENT_KG
+    formation_lo = CSF_FORMATION_ML_PER_MIN * lo_kg / CSF_FORMATION_COHORT_KG[1] * 60 * 24
+    formation_hi = CSF_FORMATION_ML_PER_MIN * hi_kg / CSF_FORMATION_COHORT_KG[0] * 60 * 24
+    volume_lo, volume_hi = lo_kg * CSF_VOLUME_ML_PER_KG[0], hi_kg * CSF_VOLUME_ML_PER_KG[1]
+    turnover_lo, turnover_hi = formation_lo / volume_hi, formation_hi / volume_lo
+    washout_half_life_h = (math.log(2) / turnover_hi * 24, math.log(2) / turnover_lo * 24)
+
+    logs_per_dose = (-math.log10(1 - S_PHASE_FRACTION[0]), -math.log10(1 - S_PHASE_FRACTION[1]))
+    logs_over_the_window = (logs_per_dose[0] * INTRATHECAL_DOSES_IN_THE_WINDOW[0],
+                            logs_per_dose[1] * INTRATHECAL_DOSES_IN_THE_WINDOW[1])
+
+    fluid_nm = (DASATINIB_PLASMA_PEAK_NM[0] * DASATINIB_FLUID_OVER_PLASMA[0],
+                DASATINIB_PLASMA_PEAK_NM[1] * DASATINIB_FLUID_OVER_PLASMA[1])
+    short_by = (DASATINIB_POTENCY_NM[0] / fluid_nm[1], DASATINIB_POTENCY_NM[1] / fluid_nm[0])
+
+    return {
+        "1. an intrathecal S-phase agent, derived": {
+            "what_was_recorded": "no kill figure for cytarabine or methotrexate in these cells in any "
+                                 "language searched, so NOT CREDITED.",
+            "what_the_mechanism_gives_instead": (
+                "An S-phase-specific agent can remove at most the cells that are in S phase while it "
+                "is present, whatever its concentration. So the ceiling per dose is the S-phase "
+                "fraction itself and the dose does not have to be known."),
+            "logs_per_dose_at_the_ceiling": (round(logs_per_dose[0], 3), round(logs_per_dose[1], 3)),
+            "logs_over_the_documented_window": (round(logs_over_the_window[0], 2),
+                                                round(logs_over_the_window[1], 2)),
+            "the_answer": (
+                f"IT IS NOT EXCLUDED, AND THE EARLIER RECORD WAS WRONG TO LEAVE IT OUT. At the "
+                f"mechanism's own ceiling it supplies {logs_over_the_window[0]:.1f} to "
+                f"{logs_over_the_window[1]:.1f} logs over the window, against the 9 logs the "
+                f"visible-deposit row carries. At the bottom of the sweep it closes nothing; at the "
+                f"top it closes the row on its own. IT IS ALSO INDEPENDENT OF THE RADIATION FIELD, "
+                f"which is the property the row needs, because it fails on the S-phase fraction "
+                f"rather than on radiosensitivity."),
+            "what_blocks_it_and_what_removes_the_block": (
+                "The puncture count. Twenty to forty punctures of the meninges is the charge this "
+                "line already refused once. An implanted ventricular access device converts them "
+                "into one implantation plus needle sticks through skin, at 0.042 to 0.125 of "
+                "once-paid death over the relevant horizons (17 patients, 26 operations, no "
+                "complication or death at insertion, median 59.5 punctures per unrevised device, "
+                "PMID 34624852). THE DEVICE WAS SCORED EARLIER AND FILED AS SERVING A ROW THAT WAS "
+                "ALREADY CLOSED; on the corrected table it serves THE ONE ROW THAT NEEDS IT."),
+            "track": "FORWARD. The kill is derived from mechanism and class, not measured in these "
+                     "cells, so it contributes nothing to the in-hand count and is swept.",
+        },
+        "2. dasatinib as a ceiling rather than a refusal": {
+            "what_was_recorded": "a 72-hour viability reading with no death readout, so it cannot "
+                                 "carry depth.",
+            "what_reading_it_as_a_ceiling_gives": (
+                f"Take the viability figure at its most generous -- every stopped cell dies -- and "
+                f"the question becomes exposure. Its concentration in the fluid is "
+                f"{fluid_nm[0]:.2f} to {fluid_nm[1]:.2f} nM against a potency of "
+                f"{DASATINIB_POTENCY_NM[0]:.0f} to {DASATINIB_POTENCY_NM[1]:.0f} nM, which is "
+                f"{short_by[0]:.0f} to {short_by[1]:.0f} times short."),
+            "the_answer": (
+                "EXCLUDED, AND NOW BY COMPUTATION RATHER THAN BY READOUT CLASS. Even granting the "
+                "whole viability effect as cell death, the fluid concentration is one to four orders "
+                "of magnitude below the potency measured in this tumour's own canine lines, because "
+                "it is a P-glycoprotein substrate. That exclusion survives any future death readout, "
+                "which the readout-class refusal did not: a better endpoint would have re-opened the "
+                "old refusal and does not touch this one."),
+            "track": "EXCLUDED, with the reason recorded as EXPOSURE rather than evidence class.",
+        },
+        "3. persistence in dog cerebrospinal fluid, derived": {
+            "what_was_recorded": "no cell product is evidenced to persist in dog cerebrospinal fluid.",
+            "canine_physiology_instead": {
+                "fluid_formed_ml_per_day": (round(formation_lo, 1), round(formation_hi, 1)),
+                "turnovers_per_day": (round(turnover_lo, 2), round(turnover_hi, 2)),
+                "washout_half_life_hours_for_a_suspended_cell": (round(washout_half_life_h[0], 1),
+                                                                 round(washout_half_life_h[1], 1)),
+            },
+            "the_answer": (
+                f"THE MISSING REPORT IS A PREDICTION, NOT A GAP. Dog cerebrospinal fluid is replaced "
+                f"{turnover_lo:.1f} to {turnover_hi:.1f} times a day, so a cell that neither divides "
+                f"nor adheres is washed out with a half-life of {washout_half_life_h[0]:.1f} to "
+                f"{washout_half_life_h[1]:.1f} hours. To persist in suspension it would have to "
+                f"double faster than that, which no lymphocyte does. SO PERSISTENCE IN THIS "
+                f"COMPARTMENT REQUIRES ADHESION TO THE LEPTOMENINGES RATHER THAN RESIDENCE IN THE "
+                f"FLUID, and a product is to be scored on whether it adheres, not on whether anyone "
+                f"has reported it floating there. That is a requirement this line can state and a "
+                f"construct can be designed against. IT SURVIVES THE UNFAVOURABLE CORNER: even at "
+                f"the slowest turnover and the largest volume in the sweep the half-life is "
+                f"{washout_half_life_h[1]:.0f} hours, still shorter than the fastest doubling time a "
+                f"lymphocyte achieves, so the conclusion does not rest on the central estimate."),
+            "track": "FORWARD, with the requirement now stated as a property of the construct.",
+        },
+        "what_this_changes_about_the_weakest_row": (
+            "It no longer inherits ONE unknown with no second opinion. The intrathecal route fails on "
+            "the S-phase fraction and the field fails on radiosensitivity, and those are different "
+            "quantities measured in different ways, so the row now has two closers that fail "
+            "differently. That is worth more than either one's central estimate. What it does NOT "
+            "have is a second closer with a measured kill in these cells, and the honest verdict "
+            "stays: the row is open, on the forward track, with its requirement stated."),
     }

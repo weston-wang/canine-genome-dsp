@@ -104,6 +104,7 @@ DECLARED: dict[str, str] = {
     "the_cns_stress_test.the_joint_space": "RADIOSENSITIVITY",
     "the_cns_stress_test.the_weakest_link": "RADIOSENSITIVITY",
     "the_cns_stress_test.the_dose_lever_joined_to_the_budget": "POTENCY_AND_EXPOSURE",
+    "the_cns_stress_test.the_second_closers_derived": "POTENCY_AND_EXPOSURE",
     "the_late_cost_priced.the_verdict_at_both_ends_of_the_late_transfer": "RADIOSENSITIVITY",
     "the_late_cost_priced.against_the_one_canine_comparison": "RADIOSENSITIVITY",
     "the_death_charge_itemised.the_variant_that_maximises_net_survival": "RADIOSENSITIVITY",
