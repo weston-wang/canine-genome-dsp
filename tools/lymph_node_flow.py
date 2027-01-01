@@ -72,7 +72,66 @@ def _verdict(f) -> str:
                 100 * p["share_inside_budget"]))
     return ("<table><thead><tr><th>lineage and site</th><th>worst margin, per day</th><th>death</th>"
             "<th>routes closed</th><th>routes open</th><th>inside the organ budget</th></tr></thead><tbody>%s"
-            "</tbody></table>" % "".join(rows))
+            "</tbody></table>" % "".join(rows)) + _conditions()
+
+
+def _conditions() -> str:
+    """Sections M.111-M.116: the conditions each verdict carries, the strata, and the closer.
+
+    The margin table above is the SUPERSEDED objective (M.81) and is kept as what it is. What the line now
+    reports is clearing, per stratum, with each condition named -- so this block is generated from the stores
+    and modules that hold those results rather than written out, for the reason section M.52 gives.
+    """
+    from canine_dsp import lymphoma_antigen_loss as AL
+    from canine_dsp import lymphoma_coverage as CV
+    from canine_dsp import lymphoma_marrow_stratum as MS
+    from canine_dsp import lymphoma_sustained as S
+    from canine_dsp.core import lymphoma_grounded as GR
+
+    strata = "".join(
+        "<tr class=%s><td>%s</td><td>%s</td></tr>" % (
+            ("bad" if v is None else "ok"), E(k),
+            "does not close at any supported rate" if v is None
+            else "closes at %.2f/day, share %.3f, day %.1f" % v)
+        for k, v in AL.STRATA.items())
+
+    marrow = MS.verdict(GR.GROWTH_PER_DAY)
+    with_closer = AL.MARROW_STRATUM_WITH_THE_CLOSER
+    ocular = AL.ocular_bound()
+    graft = AL.the_graft_cannot_close_the_presentation_loss_lineage()
+
+    return (
+        "<h3>The closer, and the antigen-loss strata</h3>"
+        "<p class=w>The line now reports <code>CLEARING_PROGRAMME_WITH_CLOSER</code> for the body rows: the "
+        "first store plus exactly one agent, %s. Both stores are kept, because overwriting the first would "
+        "delete the comparison that shows the closer does anything.</p>"
+        "<table><thead><tr><th>stratum</th><th>result</th></tr></thead><tbody>%s</tbody></table>"
+        "<p class=w><b>A graft-type replacement cannot close the both-antigens-lost row at any dose.</b> %s</p>"
+        "<h3>Coverage enters a log requirement as a logarithm</h3>"
+        "<p class=w>A route reaching fraction c of a compartment leaves N(1-c) survivors whatever its kill rate "
+        "or window, so its ceiling is -log10(1-c), with no free parameter. Two consequences on this line. "
+        "Clearing the CNS compartment alone would need c &ge; %.6f, so no focal route ever clears a compartment "
+        "by itself. And the intra-lesional route beats a weaker whole-compartment route only if the injected "
+        "nodes hold over %.1f%% of body burden, which is contradicted wherever the marrow is infiltrated &mdash; "
+        "so that route is bounded out of the systemic-closer job.</p>"
+        "<p class=w>The B-cell brain row therefore carries a <b>coverage floor of %.2f</b> for the "
+        "intraventricular antibody: it closes at or above that and not below.</p>"
+        "<h3>The marrow-infiltrated stratum</h3>"
+        "<p class=w>%s On the kill side both body rows are OPEN in the first store, and the closer closes both "
+        "at every residual tested to 1e10 &mdash; B %s, T %s at that burden &mdash; so the openness was a "
+        "property of the stored programme, not of the stratum.</p>"
+        "<h3>The one cost that is bounded rather than closed</h3>"
+        "<p class=w>The closer's ocular risk. Longest course %s. %s On a cumulative-dose equivalence that is "
+        "%s of the exposure at which human risk is still under 1%%, and the course would have to run %.1f years "
+        "to reach it &mdash; but %s</p>" % (
+            E(AL.CLOSER), strata, E(graft["conclusion"]),
+            CV.no_partial_route_clears_the_cns_alone()["coverage_required"],
+            100 * CV.the_intralesional_nk_route_cannot_be_the_systemic_closer()["weakest_requirement"],
+            CV.B_CNS_COVERAGE_FLOOR,
+            E(marrow["toxicity_side"]), with_closer[1e10]["B"], with_closer[1e10]["T"],
+            E(ocular["duration_half"]), E(ocular["daily_dose_half"]),
+            E(ocular["cumulative_equivalence"]), ocular["binds_at_years"],
+            E(ocular["equivalence_is_an_assumption"])))
 
 
 def _escape_map(f) -> str:

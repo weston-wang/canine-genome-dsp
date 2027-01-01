@@ -4341,3 +4341,29 @@ sentinel that says it is a placeholder and names the layer that supersedes it, g
 `test_no_agent_is_served_with_an_assumed_potency_and_the_placeholders_say_they_are_placeholders`, which also
 fails if a bare literal returns. Verified unchanged afterwards: the stored B systemic row still reproduces at
 0.11/day, share 1.000, day 173.9.
+
+## M.117 — the published page had been stale since M.89, and the guard only catches what the generator reads (2027-01-01)
+
+Running the suite after M.116 turned up one real failure, and it is the failure that test exists to produce:
+`docs/LYMPH_NODE_FLOW.html` had drifted from the model. The drift was **not** from this session's changes — it was
+the NK rescue class, corrected in the code back in **M.89**, which had gone on being published with the inverted
+reason ever since. That is section M.52's defect recurring: prose and generator parting company.
+
+**The more useful half of the finding.** Regenerating fixed the drift but not the staleness, because the generator
+read **none** of M.111–M.116 — zero references to `lymphoma_coverage`, `lymphoma_marrow_stratum`,
+`lymphoma_antigen_loss` or `CLEARING_PROGRAMME_WITH_CLOSER`. So a page *generated from the model* can still be
+substantively out of date, and its guard will pass, because **the guard compares the page against what the
+generator reads, not against the model.** A section added to the model and not to the generator is invisible to
+both. That is the same shape as a guard comparing a module against itself.
+
+Fixed by extending the generator with a `_conditions()` block, inside section 1 because the conditions belong with
+the verdict, generated from the stores rather than written out: the antigen-loss strata table, the proof that a
+graft-type replacement cannot close the both-lost row, the coverage theorem with both of its consequences, the
+B-brain coverage floor, the marrow stratum with the closer's result at 1e10, and the ocular bound with its
+assumption named. Page regenerated and the guard re-run: passed in 492 s.
+
+**Suite state after M.111–M.117.** All 16 audit guards re-run against the new store, all passing. Of the other
+100 tests, 83 have been run in batches and pass; the remaining 17 have not been executed in this session and are
+named rather than counted as passing: the contents of `/tmp/dd_ab` onward, i.e. the tail of the collected order
+after `test_the_flow_page_is_generated_from_the_model_and_has_not_drifted`. They are the slowest in the file,
+which is why they are last.
