@@ -7119,3 +7119,59 @@ among the agents on this record.
 is not in that deleted region, so co-deletion is not the explanation and is not claimed. What answers it
 is the canine time course itself — 2 of 12 lines could use citrulline to keep growing and **none** could
 use ornithine, so 10 of 12 cannot remake it. Measured, not inferred from a chromosome.
+
+## 2027-01-01 — the exposure priced: duration is not what binds, anatomy is
+
+The question the time course left was whether the condition that killed the dog cells — enzyme present,
+substrate gone — can be delivered to a site in a living dog for three days. Priced
+(`metabolic.the_exposure_priced`), and the answer moves the problem somewhere useful.
+
+**Duration is not the binding term, and the trough worry is answered by the trials' own troughs.** With
+the **arginase** — the same enzyme class as the dish — the median arginine level was held **at 2.5 µM,
+the lower limit of quantification, in all four dose cohorts after the second weekly injection**, with
+depletion sustained **two weeks** at the chosen dose and no dose-limiting toxicity in 23 patients
+(PubMed PMID 34287772, [DOI](https://doi.org/10.1007/s10637-021-01149-8)). Fourteen days against the
+three the dish required is **4.67×**, continuous rather than saw-toothed.
+
+**The enzyme choice decides whether the floor is reached at all.** With the **deiminase**, samples were
+drawn once weekly *just before dosing* — troughs — and by week 18 arginine was suppressed only to **one
+third of baseline** against a baseline of 22.3–109 µM, with anti-enzyme antibodies rising from week 4
+(PMID 35466524, read in full, [DOI](https://doi.org/10.1111/pcmr.13042)). At the middle of that range
+that is **21.9 µM, about 8.8× the arginase floor**. The two also differ in their *product*: the deiminase
+leaves citrulline, which 2 of 12 canine lines could use and which is literally how normal cells and T
+cells are spared; the arginase leaves ornithine, which no canine line could use but which feeds the
+polyamine escape. **Each enzyme's product is the next escape, and they are different escapes.** Giving
+both is refused on mechanism, not harm: they act on the same substrate, so they do not compound — they
+only add a second product and a second immunogen. What compounds with the arginase is the decarboxylase
+inhibitor scored earlier.
+
+**What binds is where the enzyme is, against where the cells are.** A pegylated enzyme of this size stays
+in the plasma; the cells sit in the interstitium, which local protein turnover keeps feeding. So the
+gradient runs the unfavourable way: **a site can be no emptier than the blood, and is above it by
+whatever is released there.** Swept at 1.0–8.0× plasma, a site sees 2.5 / 11.3 / 20.0 µM. The in-vivo
+work says exactly this — arginase depleted plasma *and tumour* arginine while **sparing liver** arginine,
+and the readout was latency beyond 100 days against 45.5, **not regression** (PMID 40813699). Plasma
+empty, tissue low but not empty, is the whole story of every delay-not-death result, and it is why the
+dish kills: there, enzyme and cell share one compartment.
+
+**And the row this agent is needed for is the row where that objection does not bite.** Marrow sinusoids
+are discontinuous, so marrow extracellular fluid *is* plasma — there is no gradient to close. That is
+vascular anatomy, not a property of the drug. Soft organs and the fluid spaces do have one, and there the
+capped reading stands until a route puts the enzyme, or an arginine-consuming construct, inside the
+tissue.
+
+**The marrow row's verdict now carries the condition rather than a rate:** it closes if the arginase is
+held at the assay floor across the required days, which its own trial demonstrates for two weeks per
+dose, **and** the site is one where plasma is the extracellular fluid, which marrow is.
+
+**Normal tissue over that window** is charged from the whole-body readout — 23 patients, weekly to
+2.7 mg/kg, no dose-limiting toxicity, 18 drug-related events mostly grade 1 — as a **rule-of-three bound
+of 0.130** on the limiting grade, charged to gut lining, immune compartment and marrow *together*,
+because a whole-body event readout cannot be split between them without inventing the split. One
+asymmetry must not be borrowed: the deiminase's safety rests on the citrulline it leaves, and the
+arginase leaves none, so its normal-tissue safety comes from its own trials. The only canine
+normal-tissue figure remains the 9-day marrow recovery — one tissue in one dog, silent on gut and immune.
+
+**The capped reading stays on the record.** 2.5 µM *is* the assay floor, so the true value is censored
+below it; the record may read it neither as zero nor as a burden. For a dog whose blood is emptied only
+to that floor, the capped reading is the honest answer everywhere the gradient is open.

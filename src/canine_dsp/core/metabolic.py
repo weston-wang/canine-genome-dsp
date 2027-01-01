@@ -976,3 +976,136 @@ def the_polyamine_partner() -> dict:
         },
         "searched": "English, Japanese, Chinese and Korean",
     }
+
+
+# ---------------------------------------------------------------------------------------------
+# THE EXPOSURE PRICED: CAN TOTAL EMPTINESS BE HELD IN A LIVING ANIMAL FOR THREE DAYS
+# ---------------------------------------------------------------------------------------------
+#: The canine time course measures DAYS OF STARVATION and the trials measure DAYS OF DEPLETION, which
+#: are the same units, so the two can be matched directly rather than through a kill rate.
+#: WHAT THE TRIALS ACHIEVED, READ AT THE TROUGH AND NOT AT THE PEAK:
+#:  - ARGINASE (the enzyme the canine experiment itself used): the median arginine level was held AT
+#:    2.5 uM, the lower limit of quantification, in ALL FOUR dose cohorts after the SECOND weekly
+#:    injection, and depletion was sustained for TWO WEEKS at the chosen dose, 23 patients, no
+#:    dose-limiting toxicity (PMID 34287772). Weekly dosing therefore has no inter-dose rebound: the
+#:    level is continuous, not a saw-tooth, which is the regime the study says kills.
+#:  - DEIMINASE (the other licensed route): samples were drawn ONCE A WEEK JUST BEFORE DOSING, so they
+#:    are troughs, and by week 18 arginine was suppressed only to ONE THIRD OF BASELINE against a
+#:    baseline of 22.3-109 uM; anti-enzyme antibody titres rose from week 4 and plateaued by week 13
+#:    (PMID 35466524, read in full). A third of baseline is about eight times the arginase floor.
+#: SO THE ENZYME CHOICE DECIDES WHETHER THE FLOOR IS REACHED AT ALL, and the two enzymes differ again
+#: in their PRODUCT: the deiminase makes citrulline, which 2 of 12 canine lines could use and which
+#: normal cells and T cells reconvert through the cationic transporter - that product IS its
+#: therapeutic window. The arginase makes ornithine, which NO canine line could use but which feeds
+#: the polyamine escape. Each enzyme's product is the next escape, and they are different escapes.
+TROUGH_SHARE_OF_BASELINE_ON_THE_DEIMINASE = 1.0 / 3.0
+BASELINE_ARGININE_UM = (22.3, 109.0)
+DAYS_HELD_AT_THE_FLOOR_PER_DOSE = 14.0
+DEPLETION_COHORT_WITHOUT_A_LIMITING_EVENT = 23
+#: The binding term is NOT duration and NOT dose. A pegylated enzyme of this size stays in the plasma,
+#: the cells live in the interstitium, and local protein turnover releases arginine there, so the
+#: gradient runs the UNFAVOURABLE way: a deposit's interstitium can be no emptier than plasma and is
+#: above it by whatever is released locally. The in-vivo work says exactly that - arginase depleted
+#: PLASMA AND TUMOUR arginine but SPARED LIVER arginine, and the readout was extended latency rather
+#: than regression (PMID 40813699). Plasma empty, tissue low but not empty, is the whole story of
+#: every delay-not-death result, and it is why the dish kills: there, enzyme and cell share one
+#: compartment. Swept as a ratio rather than assumed.
+INTERSTITIUM_OVER_PLASMA = (1.0, 8.0)
+#: AND THE ROW THIS AGENT IS NEEDED FOR IS THE ROW WHERE THAT OBJECTION DOES NOT BITE. Marrow
+#: sinusoids are discontinuous, so marrow extracellular fluid IS plasma; there is no gradient to close.
+#: Soft organs and the fluid spaces have one. That is a statement about vascular anatomy, not about
+#: this drug, and it is why the marrow row can rest on an agent the other rows cannot yet use.
+SITES_WITH_NO_GRADIENT_TO_CLOSE = ("marrow",)
+
+
+def the_exposure_priced(n: int = 20_000, seed: int = 71) -> dict:
+    """Whether the condition the canine dish required can be delivered to a site in a living dog."""
+    import random as _random
+
+    rng = _random.Random(seed)
+    lo, hi = INTERSTITIUM_OVER_PLASMA
+    draws = sorted(rng.uniform(lo, hi) for _ in range(n))
+    at_floor = TRACE_ARGININE_IN_THE_TRIALS_UM
+    # the deiminase's trough, for comparison, at the middle of the reported baseline range
+    mid_baseline = sum(BASELINE_ARGININE_UM) / 2.0
+    deiminase_trough = mid_baseline * TROUGH_SHARE_OF_BASELINE_ON_THE_DEIMINASE
+    needed = DAYS_TO_PREVENT_RECOVERY_WITH_THE_ENZYME["lymphoid"]
+    return {
+        "is_duration_the_binding_term": {
+            "days_needed_by_the_dish": needed,
+            "days_held_at_the_floor_per_dose": DAYS_HELD_AT_THE_FLOOR_PER_DOSE,
+            "multiple": round(DAYS_HELD_AT_THE_FLOOR_PER_DOSE / needed, 2),
+            "verdict": ("NO. Weekly arginase holds the level at the assay floor CONTINUOUSLY for two "
+                        "weeks, which is nearly five times the three days the dish required, and with "
+                        "no inter-dose rebound. The worry that a weekly agent leaves a rescuing "
+                        "trough between doses is answered by the trial's own trough samples."),
+        },
+        "which_enzyme": {
+            "arginase_trough_um": at_floor,
+            "deiminase_trough_um": round(deiminase_trough, 1),
+            "ratio": round(deiminase_trough / at_floor, 1),
+            "verdict": ("THE ARGINASE, and not as a preference. The deiminase does not reach the floor "
+                        "at all once antibodies appear, and its product is the very substrate 2 of 12 "
+                        "canine lines could use. The arginase reaches the floor and holds it, and its "
+                        "product is one no canine line could use - at the price of the polyamine "
+                        "escape, which now has a scored partner of its own."),
+            "is_a_second_enzyme_wanted": ("NO. Both act on the same substrate, so giving them together "
+                                          "does not compound; it only adds a second product and a "
+                                          "second immunogen. What compounds with the arginase is the "
+                                          "decarboxylase inhibitor, which blocks its product's escape."),
+        },
+        "what_actually_binds": {
+            "axis": "where the enzyme is, against where the cells are",
+            "interstitium_over_plasma_swept": INTERSTITIUM_OVER_PLASMA,
+            "implied_site_concentration_um": (round(at_floor * draws[0], 2),
+                                              round(at_floor * draws[n // 2], 2),
+                                              round(at_floor * draws[-1], 2)),
+            "why_it_runs_the_wrong_way": ("a pegylated enzyme of this size stays in the plasma while "
+                                          "the cells sit in the interstitium, which local protein "
+                                          "turnover keeps feeding, so a site can be no emptier than "
+                                          "the blood and is above it by whatever is released there"),
+            "the_in_vivo_evidence_agrees": ("arginase depleted plasma and tumour arginine while "
+                                            "SPARING LIVER arginine, and the readout was latency "
+                                            "beyond 100 days against 45.5, not regression "
+                                            "(PMID 40813699) - plasma empty, tissue low but not empty"),
+        },
+        "so_which_rows_can_use_it_now": {
+            "no_gradient_to_close": SITES_WITH_NO_GRADIENT_TO_CLOSE,
+            "why": ("marrow sinusoids are discontinuous, so marrow extracellular fluid is plasma. That "
+                    "is vascular anatomy rather than a property of this drug, and it means THE ONE ROW "
+                    "THIS AGENT IS NEEDED FOR IS THE ROW WHERE THE GRADIENT OBJECTION DOES NOT BITE."),
+            "rows_that_still_need_the_gradient_closed": ("soft organs and the fluid spaces, where the "
+                                                        "capped reading stands until a route puts the "
+                                                        "enzyme, or an arginine-consuming construct, "
+                                                        "inside the tissue"),
+        },
+        "the_normal_tissue_charge_over_that_window": {
+            "whole_body_readout": (f"{DEPLETION_COHORT_WITHOUT_A_LIMITING_EVENT} patients, weekly to "
+                                   "2.7 mg/kg, NO dose-limiting toxicity, 18 drug-related events "
+                                   "mostly grade 1 (PMID 34287772). A zero-event cohort for the "
+                                   "limiting grade, so a bound and not a rate"),
+            "rule_of_three_bound": round(3.0 / DEPLETION_COHORT_WITHOUT_A_LIMITING_EVENT, 3),
+            "charged_to": "gut lining, immune compartment and marrow together, because a whole-body "
+                          "adverse-event readout cannot be split between them without inventing a split",
+            "the_asymmetry_that_must_not_be_borrowed": (
+                "the deiminase's safety rests on its product: normal cells and T cells remake arginine "
+                "from the citrulline it leaves behind. The ARGINASE leaves no citrulline, so its "
+                "normal-tissue safety cannot be borrowed from deiminase trials and has to come from "
+                "its own, which it does"),
+            "the_one_canine_normal_tissue_figure": (
+                f"a healthy dog's marrow progenitors recovered fully after "
+                f"{HEALTHY_MARROW_RECOVERED_AFTER_DAYS:.0f} days of the same high-dose exposure, which "
+                "is one tissue in one dog and says nothing about the gut or the immune compartment"),
+        },
+        "the_marrow_rows_verdict_now_carries_the_condition": (
+            "the marrow row reads: closes IF the arginase is held at the assay floor across the "
+            "required days, which its own trial demonstrates for two weeks per dose, AND the site is "
+            "one where plasma is the extracellular fluid, which marrow is. The condition is an "
+            "EXPOSURE, stated as a concentration and a duration, NOT a kill rate."),
+        "the_capped_reading_stays_on_the_record": (
+            "for a dog whose blood is emptied only to the assay's floor - which is all any trial has "
+            "demonstrated, since 2.5 uM IS the floor and the true value is censored below it - the "
+            "capped reading is the honest answer everywhere the gradient is open. Both readings are "
+            "published; neither is quoted alone."),
+        "searched": "English, Japanese, Chinese and Korean",
+    }

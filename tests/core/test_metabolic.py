@@ -197,3 +197,23 @@ def test_the_polyamine_blocker_is_scored_as_a_partner_not_recorded_as_an_explana
     assert "hearing" in r["what_it_costs"]["charged_to"]
     # and the make-your-own question is answered by measurement, not by co-deletion
     assert "measured rather than inferred" in r["can_the_cell_remake_the_substrate"]["so"]
+
+
+def test_the_exposure_is_priced_and_duration_is_not_what_binds():
+    r = mb.the_exposure_priced(n=4_000)
+    # the dish's requirement is in days and the trial answers in days, with room to spare
+    assert r["is_duration_the_binding_term"]["multiple"] > 4.0
+    assert r["is_duration_the_binding_term"]["verdict"].startswith("NO")
+    # the deiminase does not reach the floor the arginase holds
+    assert r["which_enzyme"]["ratio"] > 5.0
+    # a second enzyme on the same substrate is refused for a mechanistic reason, not a harm reason
+    assert r["which_enzyme"]["is_a_second_enzyme_wanted"].startswith("NO")
+    # what binds is where the enzyme is, and the gradient runs the unfavourable way
+    site = r["what_actually_binds"]["implied_site_concentration_um"]
+    assert site[0] >= mb.TRACE_ARGININE_IN_THE_TRIALS_UM and site[-1] > site[0]
+    # and the row this agent is needed for is the row with no gradient to close
+    assert "marrow" in r["so_which_rows_can_use_it_now"]["no_gradient_to_close"]
+    # the harm is a bound from a zero-event cohort and is not split between organs by invention
+    assert r["the_normal_tissue_charge_over_that_window"]["rule_of_three_bound"] == round(3.0 / 23.0, 3)
+    # the capped reading is still on the record
+    assert "capped reading is the honest answer" in r["the_capped_reading_stays_on_the_record"]
