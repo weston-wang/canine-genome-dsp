@@ -30,3 +30,15 @@ def test_the_fluid_level_is_never_read_above_the_free_level_in_blood_without_say
         c, m = (row[k]["clears_up_to_logs_by_cells_lost_reading"][1.0]
                 for k in ("capped at the free level in blood", "as measured in the fluid"))
         assert c <= m
+
+
+def test_soft_organs_stay_open_in_hand_and_the_derived_agent_is_kept_on_the_forward_track():
+    s = a.soft_organs()
+    assert not any(s["in_hand"]["reaches_zero"].values())
+    clod = s["forward"]["liposomal clodronate every two weeks"]["by_cells_lost_reading"]
+    need = [clod[x]["killed_per_dose_needed"] for x in (1.0, 0.82, 0.58)]
+    rob = [clod[x]["robustness_in_the_per_dose_prior"] for x in (1.0, 0.82, 0.58)]
+    # the less of the tablets' effect is cell death, the more the second agent must do
+    assert need == sorted(need) and rob == sorted(rob, reverse=True)
+    assert a.CLODRONATE_KILLED_PER_DOSE[1] == 0.69      # never above what the dish showed
+    assert "takes up" in a.CLODRONATE_STRATUM

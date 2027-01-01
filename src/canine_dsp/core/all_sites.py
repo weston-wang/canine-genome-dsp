@@ -108,3 +108,60 @@ def the_fluid_rows_at_both_ends_of_the_dose_reading() -> dict:
     finally:
         fl.ROUTE = original
     return out
+
+
+#: LIPOSOMAL CLODRONATE, RE-SCORED. It was dropped with its potency recorded as ASSUMED (0.06/day,
+#: combination_search) and "no kill measurement". Its source, read in full on 2027-01-01 (PMID
+#: 19760220, DOI 10.1007/s00262-009-0763-y), measures cell death in THIS tumour in THIS species:
+#: three canine lines (DH82, MH-1, MH-2), annexin V with propidium iodide, early-apoptotic cells
+#: 3.5% to 21.6% at 48 h, viability down 69% (DH82) and 45% (MH-1) at 72 h at 5% by volume, killing
+#: tied to how well a cell takes liposomes up; and in five pet dogs given 0.5 mL/kg every two weeks,
+#: two or three doses, two had regression at several sites including lung, liver and adrenal. The
+#: dropping was valid for the brain (liposomes do not cross) and was never re-scored for the organs
+#: that clear liposomes from blood, which are the commonest sites of this disease.
+#: What is NOT measured is the fraction killed per dose in a dog, so that is derived: the dish gives
+#: 45-69% at a level (5%) above the roughly 0.6% a dose reaches in blood, for 72 h against hours in
+#: circulation, while the tumour cell concentrates the liposome by eating it. Prior log-uniform from
+#: 5% to the dish ceiling of 69% per dose. DERIVED, so it is on the forward track and in no count.
+CLODRONATE_KILLED_PER_DOSE = (0.05, 0.69)
+CLODRONATE_DOSE_INTERVAL_DAYS = 14.0
+CLODRONATE_STRATUM = ("whether the tumour cell still takes up particles: the paper ties killing to "
+                      "uptake, and three of the five dogs did not respond")
+
+
+def soft_organs() -> dict:
+    """The soft-organ row with each option that adds depth, in hand and forward kept apart."""
+    row = every_site()[sites.PERFUSED_SOFT_TISSUE]
+    need = row["logs_to_remove"]
+    drugs = {s: row["by_dose"][100][s]["logs_from_the_drugs"] for s in ebe.SHARES}
+    doses = ebe.WINDOW_DAYS / CLODRONATE_DOSE_INTERVAL_DAYS
+    lo, hi = CLODRONATE_KILLED_PER_DOSE
+    alo, ahi = graft.ALPHA_PER_GY
+    out = {"in_hand": {"logs_from_the_drugs_at_100_mg_per_kg": drugs, "logs_to_remove": need,
+                       "reaches_zero": {s: v >= need for s, v in drugs.items()},
+                       "why_open": "reachable, not deep enough"},
+           "forward": {}}
+    clod = {}
+    for s, d in drugs.items():
+        short = max(0.0, need - d)
+        f = 1.0 - 10 ** (-short / doses)
+        clod[s] = {"logs_short": round(short, 2), "killed_per_dose_needed": round(f, 3),
+                   "robustness_in_the_per_dose_prior": round(
+                       max(0.0, min(1.0, math.log(hi / max(f, lo)) / math.log(hi / lo))), 3)}
+    out["forward"]["liposomal clodronate every two weeks"] = {
+        "by_cells_lost_reading": clod, "stratum": CLODRONATE_STRATUM,
+        "harm": "fever in one of five dogs, nothing else recorded, blood values not published; the "
+                "pilot gave two or three doses and this gives about twenty, which is outside what "
+                "was measured", "doses": round(doses)}
+    cond = {}
+    for s, d in drugs.items():
+        alpha = max(0.0, (need - d) * LN10 / 20.0)      # 10 Gy in one fraction: ln kill = 20 x alpha
+        cond[s] = {"alpha_needed_per_gy": round(alpha, 3),
+                   "robustness_in_the_class_prior": round(max(0.0, min(1.0, (ahi - alpha) / (ahi - alo))), 3)}
+    out["forward"]["whole-body conditioning with the marrow graft"] = {
+        "by_cells_lost_reading": cond,
+        "cost": "the graft's own treatment death, 0.20 without a brain mass (the_marrow_graft_restored)"}
+    out["forward"]["the stop-then-kill pairing"] = (
+        "moves the cells-lost reading towards 1.0, where the row is still 0.23 logs short at 100 "
+        "mg/kg: it narrows the row and does not close it alone")
+    return out

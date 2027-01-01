@@ -6398,3 +6398,17 @@ while plasma rises 1.12-fold; that is possible only at the top of the 3-7% free-
 body sites use the bottom. The rise is now a range, 1.42- to 3.15-fold
 (the_dose_lever.level_multiple_bounds). Fluid inside the skull, six whole-brain sessions, 125 mg/kg:
 clears 7.0 / 5.8 logs at the capped end against 8.6 / 7.2 as measured.
+
+## 2027-01-01: soft organs and marrow (`all_sites.soft_organs`, `derived_not_blank`)
+
+SOFT ORGANS, in hand: OPEN, 0.23 / 1.54 / 3.28 logs short at a cells-lost reading of 1.0 / 0.82 / 0.58.
+FORWARD, derived and in no count:
+- Liposomal clodronate every two weeks. RECOVERED: it had been dropped with its potency "assumed" and
+  "no kill measurement", but its source (PMID 19760220, read in full) measures apoptosis in three
+  canine lines of this tumour and regression in two of five dogs. Dropping it was right for the brain
+  and was never re-scored for the organs that take liposomes up. Needs 2.6% / 16% / 32% of cells
+  killed per dose; holds in 100% / 55% / 30% of a per-dose prior of 5-69%. Stratum: whether the
+  tumour cell still takes up particles.
+- Whole-body conditioning with the graft: needs 0.03 / 0.18 / 0.38 per Gy; 100% / 94% / 49% of the prior.
+MARROW: drugs 0 logs; closes only by the second route to the bar, the donor cells' continuing kill,
+derived at 0.046-0.115/day against growth of 0.0807: holds in 50% of that range.
