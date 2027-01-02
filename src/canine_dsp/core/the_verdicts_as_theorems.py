@@ -5296,7 +5296,13 @@ def the_platelet_sparing_agent_scored_rather_than_listed() -> dict:
             "but it does so BY lowering the permeability that the reach term is. The two are not "
             "independent inputs to be multiplied; they are one quantity read twice. "
             f"AND THE POTENCY LOSS ALONE ({potency_cost:.1f}-fold) ALREADY EXCEEDS THE FACTOR THE "
-            "ROW NEEDED, in the easy direction, with no barrier in the way."),
+            "ROW NEEDED, in the easy direction, with no barrier in the way. *** THAT LAST CLAUSE "
+            "IS COMPUTED FROM AN ABSTRACT-ONLY FIGURE AND THEREFORE CARRIES NO PART OF THE "
+            "REFUSAL. A derived quantity inherits the worst grade among its inputs, and this "
+            "branch had the rule in prose while a sentence reading as a second independent "
+            "argument sat inside the same function. The refusal is the mechanism above it, which "
+            "is read in the review's own words; removing this clause removes a magnitude and "
+            "nothing else. ***"),
         "WHICH_MEMBER_COMES_CLOSEST_AND_WHY_IT_STILL_FAILS": (
             "The phosphate prodrug, and it is worth saying why, because its failure is structurally "
             "different. Its active form carries the PARENT'S scaffold -- the bulk is REMOVED on "
@@ -6881,4 +6887,81 @@ def what_destroys_canine_brain_parenchyma_and_whether_it_is_contact_killing() ->
             "BETTER THAN ONE unless they fail for different reasons -- and these fail for the same "
             "reason, the uncharged normal-brain cost, so THIS IS NOT A SECOND CLOSER. It is one route "
             "with two ways of being wrong about the same axis."),
+    }
+
+#: Targets killed and the ratio and assay length they were measured at, IN ONE EXPERIMENT -- the
+#: control arm of the soft-tissue sarcoma tumour-infiltrating-lymphocyte assay already read on this
+#: branch. Kept as a triple because the whole point is that the three may not be separated.
+THE_CONTROL_ARM_AS_ONE_SOURCE = (0.22, 10.0, 4.0)
+
+
+def the_headroom_recomputed_from_one_source_rather_than_two() -> dict:
+    """*** THIS NARROWS MY OWN HEADLINE OF THIS PASS. The 10- to 40-fold floor paired an
+    effector-to-target ratio from one experiment with a serial killing rate from another.
+    """
+    from . import radiation_depth as rd
+
+    killed, et, hours = THE_CONTROL_ARM_AS_ONE_SOURCE
+    assert et == REQUIRED_EFFECTOR_TO_TARGET, (
+        "the ratio in the requirement and the ratio in the source must be the same number, or the "
+        "single-source derivation is itself cross-sourced")
+    per_effector = killed / et * (24.0 / hours)
+    g = rd.GROWTH_PER_DAY / rd.LN10
+    cross_lo, cross_hi = (min(SERIAL_KILLING_TARGETS_PER_EFFECTOR_PER_DAY),
+                          max(SERIAL_KILLING_TARGETS_PER_EFFECTOR_PER_DAY))
+    rows = {}
+    for residual in (WORST_CASE_FIELD_RESIDUAL_LOGS, round(
+            WORST_CASE_FIELD_RESIDUAL_LOGS + rd.logs_removed(
+                min(ADMISSIBLE_ALPHA_PER_GY), rd.COURSE_OF_RECORD), 3)):
+        rows[residual] = {
+            days: {
+                "needed_per_effector_per_day": round(
+                    (1.0 - 10.0 ** (-(g + residual / days))) / et, 5),
+                "headroom_from_one_source": round(
+                    per_effector / ((1.0 - 10.0 ** (-(g + residual / days))) / et), 2),
+                "what_the_cross_sourced_pairing_claimed": (
+                    round(cross_lo / ((1.0 - 10.0 ** (-(g + residual / days))) / et), 0),
+                    round(cross_hi / ((1.0 - 10.0 ** (-(g + residual / days))) / et), 0)),
+            } for days in ENGRAFTED_PERSISTENCE_DAYS}
+    boundary = per_effector * et / (1.0 - 10.0 ** (-g))
+    return {
+        "*** THE DEFECT, AND IT IS IN MY OWN HEADLINE RATHER THAN IN THE CATALOGUE ***": (
+            f"I reported a headroom floor of {cross_lo * et:.0f}- to {cross_hi * et:.0f}-fold that "
+            "needed no measurement, by dividing one by the effector-to-target ratio and comparing it "
+            "with measured serial killing. THE TWO FACTORS COME FROM DIFFERENT EXPERIMENTS, and worse "
+            f"than cross-sourced they are NOT INDEPENDENT: {et:.0f}:1 is stored as 'the ratio at which "
+            "deep lysis WAS MEASURED, taken as the requirement', so it already embeds how much killing "
+            "one effector does. Dividing by it and then multiplying by a separately measured "
+            "per-effector rate compares the same capacity against itself."),
+        "*** THE REPAIR, FROM ONE EXPERIMENT AND THEREFORE WITHOUT A PAIRING ***": (
+            f"The control arm of the sarcoma assay carries the ratio, the share killed and the assay "
+            f"length together: {killed:.0%} of targets at {et:.0f}:1 in {hours:.0f} hours, which is "
+            f"{per_effector:.4f} kills per effector per day IN THE SAME EXPERIMENT. Against the "
+            f"cross-sourced {cross_lo:.0f} to {cross_hi:.0f} per day that is a "
+            f"{cross_lo / per_effector:.1f}- to {cross_hi / per_effector:.1f}-fold disagreement -- AND "
+            "THE DISAGREEMENT IS THE SUPPRESSION ITSELF, which this branch already recorded as sitting "
+            "inside that control arm and as a FLOOR on the cost rather than a ceiling."),
+        "headroom_by_residual_and_persistence": rows,
+        "*** WHAT THE NUMBERS BECOME, AND THEY ARE MUCH SMALLER ***": (
+            f"Headroom falls from the 47- to 475-fold I reported to "
+            f"{rows[WORST_CASE_FIELD_RESIDUAL_LOGS][min(ENGRAFTED_PERSISTENCE_DAYS)]['headroom_from_one_source']:.1f}"
+            f"- to "
+            f"{rows[WORST_CASE_FIELD_RESIDUAL_LOGS][max(ENGRAFTED_PERSISTENCE_DAYS)]['headroom_from_one_source']:.1f}"
+            f"-fold with the field kept. THE BOUNDARY FALLS FROM 187-FOLD TO {boundary:.1f}-FOLD. That "
+            "is the number the existence argument now has to clear, and clearing 25-fold is a far "
+            "harder thing to assert than clearing 187-fold. THE ROW IS NARROWER THAN I REPORTED IT AN "
+            "HOUR AGO AND THE NARROWING IS MINE, NOT THE MEDICINE'S."),
+        "the_boundary_from_one_source": round(boundary, 1),
+        "*** WHAT DOES NOT CHANGE, SO THE NARROWING IS NOT OVERSTATED EITHER ***": (
+            "The SHAPE stands: the two conditions are still one inequality, the requirement is still "
+            "bounded above by the target population, and the field's in-hand verdict for brain tissue "
+            "is untouched because it never read either figure. The row's mark is unchanged. And the "
+            "same single source carries a named repair: blocking one inhibitory pathway took that "
+            f"control arm from {killed:.0%} to 43%, which is about two-fold of the "
+            f"{boundary:.0f}-fold now needed -- quoted from the same experiment, so it is not a new "
+            "pairing."),
+        "not_claimed": (
+            "No verdict flips and no count moves. The serial-killing range is NOT withdrawn as a "
+            "measurement; what is withdrawn is multiplying it by a ratio that already contains a "
+            "killing outcome. Both numbers stay on the record with the states they were measured in."),
     }

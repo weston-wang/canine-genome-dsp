@@ -137,6 +137,8 @@ DECLARED: dict[str, str] = {    "the_verdicts_as_theorems.the_sensitiser_reconci
         "POTENCY_AND_EXPOSURE",
     "the_verdicts_as_theorems.what_destroys_canine_brain_parenchyma_and_whether_it_is_contact_killing":
         "POTENCY_AND_EXPOSURE",
+    "the_verdicts_as_theorems.the_headroom_recomputed_from_one_source_rather_than_two":
+        "POTENCY_AND_EXPOSURE",
     "the_verdicts_as_theorems.the_platelet_clearance_route_scored_as_a_transfer": "TOXICITY",
     "before_it_is_reported.the_order_of_work_checked": "RESIDUAL_BURDEN",
     "the_verdicts_as_theorems.where_the_withdrawn_exclusion_is_stated_in_prose": "RESIDUAL_BURDEN",

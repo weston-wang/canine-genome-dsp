@@ -3185,3 +3185,60 @@ def test_the_derivation_is_named_as_unavailable_rather_than_left_to_be_rediscove
     assert "THIRD spatial finding" in sp.replace("THIRD SPATIAL FINDING", "THIRD spatial finding"), (
         "the count is the point: the dose map, the field split and where the cells sit are one defect "
         "class on this site, and losing the count loses the pattern")
+
+
+def test_the_headroom_is_derived_from_one_experiment_and_not_from_a_pairing():
+    """The relayed cross-sourcing check, fired on this pass's own headline."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    out = thm.the_headroom_recomputed_from_one_source_rather_than_two()
+    killed, et, hours = thm.THE_CONTROL_ARM_AS_ONE_SOURCE
+    assert et == thm.REQUIRED_EFFECTOR_TO_TARGET, (
+        "the repair is only single-sourced if the ratio in the requirement is the ratio in the "
+        "source; if the store's ratio moves, this derivation is cross-sourced again and must fail")
+    defect = out["*** THE DEFECT, AND IT IS IN MY OWN HEADLINE RATHER THAN IN THE CATALOGUE ***"]
+    assert "NOT INDEPENDENT" in defect and "same capacity against itself" in defect, (
+        "the reason is not merely that two sources were used: the ratio already embeds a killing "
+        "outcome, so it is not a free parameter to divide by")
+    rows = out["headroom_by_residual_and_persistence"]
+    for residual, by_days in rows.items():
+        for days, r in by_days.items():
+            claimed_lo, claimed_hi = r["what_the_cross_sourced_pairing_claimed"]
+            assert r["headroom_from_one_source"] < claimed_lo, (
+                "the single-source headroom must be smaller than what the pairing claimed at every "
+                "residual and persistence, or the narrowing has not been applied")
+            assert r["headroom_from_one_source"] > 1.0, (
+                "it must still exceed one, or the route would fail outright and the mark would move")
+    assert out["the_boundary_from_one_source"] < 187.0
+
+
+def test_the_narrowing_is_not_overstated_and_the_serial_killing_range_is_not_withdrawn():
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    out = thm.the_headroom_recomputed_from_one_source_rather_than_two()
+    keeps = out["*** WHAT DOES NOT CHANGE, SO THE NARROWING IS NOT OVERSTATED EITHER ***"]
+    assert "two conditions are still one inequality" in keeps
+    assert "in-hand verdict for brain tissue is untouched" in keeps, (
+        "the field's verdict never read either figure, so a correction to the consolidation's "
+        "arithmetic must not be allowed to travel to it")
+    assert "not a new pairing" in keeps, (
+        "the named repair is quoted from the same experiment, which is the whole discipline here")
+    assert "NOT withdrawn as a measurement" in out["not_claimed"], (
+        "what is withdrawn is the multiplication, not the serial-killing measurement, and conflating "
+        "the two would discard a figure that was read at its source")
+
+
+def test_a_derived_figure_inherits_the_worst_grade_among_its_inputs():
+    from canine_dsp.core import before_it_is_reported as bir
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    out = bir.does_any_passing_figure_rest_on_a_failing_one()
+    shared = out["consumers_reading_both_a_passing_and_a_failing_figure"]
+    assert shared, (
+        "this census is only meaningful while such consumers exist; if the registry changes so that "
+        "none do, the guard should be re-pointed rather than quietly passing on an empty set")
+    for consumer, sides in shared.items():
+        assert sides["passing"] and sides["failing"]
+    rendered = thm.the_platelet_sparing_agent_scored_rather_than_listed()
+    clause = rendered["SO_IS_A_TENTH_MORE_EXPOSURE_REACHABLE_FROM_THESE_PARTS"]
+    assert "CARRIES NO PART OF THE REFUSAL" in clause, (
+        "the one computed clause resting on an abstract-only figure is marked where it is rendered, "
+        "not only where it was diagnosed")
+    assert "inherits the worst grade among its inputs" in clause

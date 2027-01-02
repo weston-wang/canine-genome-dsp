@@ -647,3 +647,50 @@ def the_deposited_data_check_run_over_the_passing_figures() -> dict:
             "checked, because a figure that may not be reported cannot be wrong in a way that "
             "matters yet."),
     }
+
+
+def does_any_passing_figure_rest_on_a_failing_one() -> dict:
+    """Relayed check: a grade does not propagate along the arithmetic that produced a figure.
+
+    Census of which consumers read a passing and a failing figure at once, because a derived quantity
+    inherits the WORST grade among its inputs and nothing here enforced that.
+    """
+    passing, failing = {}, {}
+    for name, p in THE_FIGURES_REPORTED_TONIGHT.items():
+        consumers = p.read_from_the_store_by
+        consumers = consumers if isinstance(consumers, tuple) else (consumers,)
+        (passing if p.how_far_it_was_read in DEPTHS_THAT_PASS else failing)[name] = consumers
+    shared = {}
+    for fname, fcons in failing.items():
+        for pname, pcons in passing.items():
+            both = set(fcons) & set(pcons)
+            for one in both:
+                shared.setdefault(one, {"passing": set(), "failing": set()})
+                shared[one]["passing"].add(pname)
+                shared[one]["failing"].add(fname)
+    return {
+        "counts": {"passing": len(passing), "failing_or_provisional": len(failing)},
+        "consumers_reading_both_a_passing_and_a_failing_figure": {
+            k: {"passing": sorted(v["passing"]), "failing": sorted(v["failing"])}
+            for k, v in sorted(shared.items())},
+        "*** THE RULE THIS BRANCH HAD IN PROSE AND NOT IN FORCE ***": (
+            "A DERIVED QUANTITY INHERITS THE WORST GRADE AMONG ITS INPUTS. Sharing a consumer is not "
+            "by itself a defect -- a function may read a failing figure and decline to rest on it, "
+            "which both consumers below claim in their own text. The defect is a computed clause "
+            "inside such a function that reads as an independent argument. One was found and marked "
+            "at the point where it is rendered: the degrader's potency-loss clause, computed from "
+            "two abstract-only values and phrased as though it settled the row by itself."),
+        "*** AND THE SAME CHECK ON A SWEEP RATHER THAN A GRADE ***": (
+            "The companion defect is a corner assembled from two sources at once. THIS LINE HAD ONE, "
+            "IN THIS PASS'S OWN HEADLINE: an effector-to-target ratio stored as 'the ratio at which "
+            "deep lysis was measured' was divided into one and then compared with a serial killing "
+            "rate from a different experiment, which compares the same capacity against itself. "
+            "Recomputed from a single experiment the headroom falls from 47-475 fold to 6.3-15.7 and "
+            "the boundary from 187-fold to 24.7. SEE the_verdicts_as_theorems."
+            "the_headroom_recomputed_from_one_source_rather_than_two."),
+        "what_to_run_after_any_new_figure": (
+            "Both halves, because they catch different things: this census for grades, and for every "
+            "swept or paired quantity ask whether its factors came from ONE experiment. A pairing of "
+            "two sources is worst where one of them is not a free parameter but an outcome."),
+    }
+

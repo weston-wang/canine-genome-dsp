@@ -10865,3 +10865,34 @@ The row stays OPEN, BY HOST BIOLOGY and no count moves. The headroom floor and t
 The magnitude can in principle be DERIVED rather than measured: the destroyed share of an affected region divided by the infiltrate density is targets killed per effector per day in parenchyma, and pathology reports both in principle. The denominator was looked for in the comparative study these diseases rest on (PubMed 14665754, DOI 10.1292/jvms.65.1233, J Vet Med Sci, Japanese veterinary pathology). IT IS DESCRIPTIVE AND SEMI-QUANTITATIVE: macrophages and lymphocytes 'predominant', CD3-positive cells 'tended to be greater' in one disease WITHOUT REACHING SIGNIFICANCE, and no density per unit area or volume anywhere. ABSTRACT ONLY. SO THE DERIVATION HAS NO DENOMINATOR AND IS NOT TAKEN -- named here so a later pass does not re-discover it as new work.
 
 It distinguishes PERIVASCULAR from PARENCHYMAL infiltration and reports parenchymal infiltration of one macrophage marker as COMMON in the granulomatous disease and LIMITED in the necrotizing one, alongside perivascular cuffing. A CONSOLIDATION HAS TO ACT IN PARENCHYMA, so where the cells of these diseases sit decides whether they demonstrate anything about the compartment the route works in. ON ONE MARKER IN ONE ABSTRACT THAT IS NOT ESTABLISHED AND NOTHING IS CONCLUDED FROM IT -- but it is the THIRD spatial finding of this pass, after the dose map the harm layer cannot represent and the field split the dose layer can. THE RECURRING DEFECT ON THIS SITE IS SPATIAL, NOT PHARMACOLOGICAL.
+
+## 2027-01-02, AFTER THE RELAYED GRADING CHECKS: MY HEADLINE WAS CROSS-SOURCED
+
+I reported a headroom floor of 10- to 40-fold that needed no measurement, by dividing one by the effector-to-target ratio and comparing it with measured serial killing. THE TWO FACTORS COME FROM DIFFERENT EXPERIMENTS, and worse than cross-sourced they are NOT INDEPENDENT: 10:1 is stored as 'the ratio at which deep lysis WAS MEASURED, taken as the requirement', so it already embeds how much killing one effector does. Dividing by it and then multiplying by a separately measured per-effector rate compares the same capacity against itself.
+
+The control arm of the sarcoma assay carries the ratio, the share killed and the assay length together: 22% of targets at 10:1 in 4 hours, which is 0.1320 kills per effector per day IN THE SAME EXPERIMENT. Against the cross-sourced 1 to 4 per day that is a 7.6- to 30.3-fold disagreement -- AND THE DISAGREEMENT IS THE SUPPRESSION ITSELF, which this branch already recorded as sitting inside that control arm and as a FLOOR on the cost rather than a ceiling.
+
+
+| residual | persistence | needed per effector per day | headroom, one source | what the pairing claimed |
+| --- | --- | --- | --- | --- |
+| 3.87 logs | 49 d | 0.02109 | 6.3x | 47-190x |
+| 3.87 logs | 270 d | 0.00842 | 15.7x | 119-475x |
+| 6.788 logs | 49 d | 0.03120 | 4.2x | 32-128x |
+| 6.788 logs | 270 d | 0.01067 | 12.4x | 94-375x |
+
+Headroom falls from the 47- to 475-fold I reported to 6.3- to 15.7-fold with the field kept. THE BOUNDARY FALLS FROM 187-FOLD TO 24.7-FOLD. That is the number the existence argument now has to clear, and clearing 25-fold is a far harder thing to assert than clearing 187-fold. THE ROW IS NARROWER THAN I REPORTED IT AN HOUR AGO AND THE NARROWING IS MINE, NOT THE MEDICINE'S.
+
+
+The SHAPE stands: the two conditions are still one inequality, the requirement is still bounded above by the target population, and the field's in-hand verdict for brain tissue is untouched because it never read either figure. The row's mark is unchanged. And the same single source carries a named repair: blocking one inhibitory pathway took that control arm from 22% to 43%, which is about two-fold of the 25-fold now needed -- quoted from the same experiment, so it is not a new pairing.
+
+
+### The grade-propagation census
+
+A DERIVED QUANTITY INHERITS THE WORST GRADE AMONG ITS INPUTS. Sharing a consumer is not by itself a defect -- a function may read a failing figure and decline to rest on it, which both consumers below claim in their own text. The defect is a computed clause inside such a function that reads as an independent argument. One was found and marked at the point where it is rendered: the degrader's potency-loss clause, computed from two abstract-only values and phrased as though it settled the row by itself.
+
+
+Consumers reading a passing and a failing figure at once: the_platelet_sparing_agent_scored_rather_than_listed, which_depleting_enzyme_and_the_row_scored_for_each.
+
+
+Not claimed: No verdict flips and no count moves. The serial-killing range is NOT withdrawn as a measurement; what is withdrawn is multiplying it by a ratio that already contains a killing outcome. Both numbers stay on the record with the states they were measured in.
+

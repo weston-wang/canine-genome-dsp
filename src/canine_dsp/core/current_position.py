@@ -131,7 +131,9 @@ def _the_two_axes_missed_entirely() -> dict:
     split = thm.the_field_split_scored_and_what_it_does_to_the_spine()
     onecond = thm.the_two_open_conditions_are_one_inequality_in_two_variables()
     destroys = thm.what_destroys_canine_brain_parenchyma_and_whether_it_is_contact_killing()
+    onesource = thm.the_headroom_recomputed_from_one_source_rather_than_two()
     from . import before_it_is_reported as bir
+    grades = bir.does_any_passing_figure_rest_on_a_failing_one()
     gate = bir.the_gate_run_over_everything_standing()
     order = bir.the_order_of_work_checked()
     return {
@@ -185,6 +187,18 @@ def _the_two_axes_missed_entirely() -> dict:
                  "REPORT ***"],
         "the_spine_is_what_decides_the_trade":
             both["*** AND THE SPINE IS WHAT DECIDES IT, NOT BRAIN TISSUE ***"],
+        "the_headroom_was_cross_sourced_and_is_recomputed":
+            onesource["*** THE DEFECT, AND IT IS IN MY OWN HEADLINE RATHER THAN IN THE CATALOGUE ***"],
+        "the_headroom_repaired_from_one_experiment":
+            onesource["*** THE REPAIR, FROM ONE EXPERIMENT AND THEREFORE WITHOUT A PAIRING ***"],
+        "what_the_headroom_numbers_become":
+            onesource["*** WHAT THE NUMBERS BECOME, AND THEY ARE MUCH SMALLER ***"],
+        "what_the_narrowing_does_not_change":
+            onesource["*** WHAT DOES NOT CHANGE, SO THE NARROWING IS NOT OVERSTATED EITHER ***"],
+        "a_derived_input_inherits_the_worst_grade_among_its_inputs":
+            grades["*** THE RULE THIS BRANCH HAD IN PROSE AND NOT IN FORCE ***"],
+        "the_same_check_run_on_a_sweep_rather_than_a_grade":
+            grades["*** AND THE SAME CHECK ON A SWEEP RATHER THAN A GRADE ***"],
         "the_existence_argument_narrowed_in_this_species":
             destroys["*** THE QUALIFICATION, AGAINST MY OWN ARGUMENT, APPLIED HERE RATHER THAN "
                      "NOTED ***"],
