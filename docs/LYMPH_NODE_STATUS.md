@@ -7907,3 +7907,33 @@ the ledger's convention, and it decides whether the 9.1% loads this axis in the 
 Recorded per rule 20(f): PMID 31760314 (eryaspase phase IIb, pancreatic cancer) carries a published erratum
 (PMID 32151460, Eur J Cancer 2020;130:275-276) whose abstract is not available — **recorded unread**. It is on
 the pancreatic-cancer paper, not the ALL paper supplying the 9.1%, so no figure used here depends on it.
+
+## M.188 -- the convention question is resolved, against my own speculation
+
+ROW STATE: B CNS open at M.147, open now.
+
+Read through the resolver (`core/lymphoma_toxicity.profile_for`), not by indexing `PROFILES` directly — my
+first attempt used `.get(name)` and returned None for two agents, because the resolver does head-matching and
+**raises on both unknown and ambiguous names** (lines 203–207). The standing rule about a lookup that must not
+fall open is satisfied here, and my lookup was what was wrong, not the model.
+
+**Of the five agents the scored B CNS programme gives, exactly one loads IMMUNE_MEDIATED:** the tandem
+CD19/CD20 CAR-T, primary axis, budget_fraction **0.350**. The stored fractions sum to 0.350, not 0.956 —
+M.181's 0.956 is the phase-2 figure at the conservative quantile, i.e. this fraction carried through `derate`
+and the quantile multiplier. Both are right and they are different objects; quoting one as the other would be
+the M.142 defect.
+
+**This resolves M.187's open question against me.** M.187 speculated that charging an acute premedicable
+allergy to this axis might be wrong because the 0.956 is "mostly cumulative on-target B-cell aplasia", and
+said that might matter more than the rate. **It does not.** The sole contributor carries `reversible=True` and
+`cumulative=False`, so the axis's only existing load is already a reversible non-cumulative event and an
+asparaginase hypersensitivity is the same kind of object. Charging it there is consistent with the convention
+the axis already uses, and the escape hatch does not exist. Applied at once rather than held, because it is
+unfavourable.
+
+Worth recording about the 0.350 itself: its `dose_limiting_event` reads "in vitro only (PMID 42480604);
+toxicity and persistence in vivo NOT FOUND". So the figure that refuses asparaginase rests on an agent whose
+in vivo toxicity was never measured. **Under rule 11 that is not a gap** — it is a graded input with a written
+basis, and M.148 already read this row at each agent's own posterior and found the carrier undercharged
+3.333×, so the evidential direction is toward a *larger* load. Recorded so a later pass does not mistake "in
+vitro only" for "unsupported" and try to relax it.

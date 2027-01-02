@@ -88,3 +88,43 @@ def the_ceiling_is_not_read_as_the_naive_rate_and_the_threshold_is_inside_the_in
     if "is not a choice" not in THE_INEQUALITY["WHICH_READING_THIS_IS_AND_WHY_IT_IS_THE_RIGHT_ONE"]:
         return False
     return "Not an assay" in WHAT_WOULD_MOVE_THE_ROW
+
+
+# M.188. THE CONVENTION QUESTION M.187 RAISED IS RESOLVED, AND IT RESOLVES AGAINST MY OWN SPECULATION.
+# Read through the resolver (core/lymphoma_toxicity.profile_for), not by indexing PROFILES directly -- my first
+# attempt used `.get(name)` and returned None for two agents, because the resolver does head-matching and RAISES
+# on both unknown and ambiguous names. The standing rule about a lookup that must not fall open is SATISFIED
+# here (lymphoma_toxicity.py:203-207), and my lookup was the thing that was wrong, not the model.
+THE_AXIS_HAS_EXACTLY_ONE_CONTRIBUTOR = {
+    "measured_from_the_store": (
+        "Of the five agents the scored B CNS programme gives, exactly ONE loads IMMUNE_MEDIATED: the tandem "
+        "CD19/CD20 CAR-T, primary axis, budget_fraction 0.350. The stored immune fractions sum to 0.350, not to "
+        "0.956 -- M.181's 0.956 is the PHASE-2 figure at the conservative quantile, i.e. this fraction carried "
+        "through derate and the quantile multiplier. Both numbers are right and they are different objects; "
+        "quoting one as the other would be the M.142 defect."),
+    "IT_RESOLVES_M187s_OPEN_QUESTION_AGAINST_ME": (
+        "M.187 speculated that charging an acute premedicable allergy to this axis might be wrong because the "
+        "0.956 is 'mostly cumulative on-target B-cell aplasia', and said that question might matter more than "
+        "the rate. IT IS NOT. The sole contributor carries reversible=True and cumulative=False. So the axis's "
+        "only existing load is ALREADY a reversible, non-cumulative event, and an asparaginase hypersensitivity "
+        "is the same kind of object. CHARGING IT THERE IS CONSISTENT WITH THE CONVENTION THE AXIS ALREADY USES, "
+        "and the escape hatch M.187 flagged does not exist. Applied at once rather than held, because it is "
+        "unfavourable: it removes the one route by which the 9.1% might not have loaded this axis."),
+    "what_is_worth_recording_about_the_0_350_ITSELF": (
+        "Its dose_limiting_event reads 'in vitro only (PMID 42480604); toxicity and persistence in vivo NOT "
+        "FOUND'. So the figure that refuses asparaginase rests on an agent whose in vivo toxicity was never "
+        "measured. Under rule 11 that is NOT a gap -- it is a graded input with a written basis, and M.148 "
+        "already read this row at each agent's own posterior and found the carrier UNDERCHARGED 3.333x, so the "
+        "evidential direction is toward a LARGER load rather than a smaller one. Recorded so a later pass does "
+        "not mistake 'in vitro only' for 'unsupported' and try to relax it."),
+}
+
+
+def the_convention_question_is_closed_against_the_favourable_reading() -> bool:
+    """Guard: M.187's convention escape hatch must stay closed, and the 0.350 must not be re-opened as a gap."""
+    d = THE_AXIS_HAS_EXACTLY_ONE_CONTRIBUTOR
+    if "reversible=True and cumulative=False" not in d["IT_RESOLVES_M187s_OPEN_QUESTION_AGAINST_ME"]:
+        return False
+    if "does not exist" not in d["IT_RESOLVES_M187s_OPEN_QUESTION_AGAINST_ME"]:
+        return False
+    return "NOT a gap" in d["what_is_worth_recording_about_the_0_350_ITSELF"]
