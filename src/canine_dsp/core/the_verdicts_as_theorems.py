@@ -10054,6 +10054,25 @@ def the_two_pairings_share_a_first_member_and_differ_in_their_second() -> dict:
             "DOI 10.1038/s41467-025-60039-2) -- which is this line's own history repeating, since "
             "delivery was the lever here before."),
 
+        "*** AND THE REQUIREMENT I HAVE BEEN QUOTING IS THE WRONG FORM OF IT ***": (
+            "2.02x growth is the COVERING figure -- the field dropped entirely. But the route is "
+            "AFFORDABLE AS AN ADDITION (derate 0.8696, above the 0.5814 cliff), so the addition is the "
+            "form that should be priced, and it is cheaper. Recomputed at the BINDING end, which is the "
+            "WORST admissible alpha, because a row closes only if it closes for every admissible value: "
+            "at 0.12/Gy the derated field delivers 2.538 logs of the 6.787 needed, leaving 4.249, "
+            "*** WHICH IS 1.640x UNTREATED GROWTH AT THE STORED 278-DAY WINDOW -- 2.280x at half the "
+            "window and 1.320x at double. *** The gap is nearer half again than double."),
+
+        "*** THE SMALL CORRECTION THAT RUNS AGAINST IT, APPLIED RATHER THAN FILED ***": (
+            "The brief's own figure was 3.868 logs and 1.583x, computed with the field AT FULL DOSE. "
+            "The addition DERATES THE FIELD, which is the whole point of Rule L, so the shortfall rises "
+            "to 4.249 logs and the requirement to 1.640x. A THREE AND A HALF PER CENT INCREASE IN WHAT "
+            "THE ROUTE MUST DELIVER, small but in the unfavourable direction and now in the store. AND "
+            "NOTE WHY THE ROW HANGS ON ONE END: at the best admissible alpha the derated field alone "
+            "delivers 10.151 logs against 6.787, closing the row by itself with nothing added. THE "
+            "ENTIRE ROW IS DECIDED AT THE BOTTOM OF THE RADIOSENSITIVITY RANGE, which is what makes a "
+            "second closer worth more here than a better figure for the first."),
+
         "*** HOW FAR THOSE WERE READ AND WHAT IS AND IS NOT TAKEN FROM THEM ***": (
             "ABSTRACTS ONLY, AND NO FIGURE IS TAKEN. Under this project's rules an agent counts toward "
             "no closure and is ruled out by nothing on an abstract alone, and neither of these agents is "

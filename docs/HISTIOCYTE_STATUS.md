@@ -12587,3 +12587,24 @@ and answered, the binding axis identified with 0.5701 of computed headroom, the 
 third member established by a computed refusal of the alternative, and that version's class shown to reach
 parenchyma. **What remains is the arithmetic: no rate, no canine data in this disease, and the 2.02×
 requirement unmet.** That is a different kind of open than it was this morning.
+
+## 2027-01-02 22:10 — THE REQUIREMENT WAS BEING QUOTED IN THE WRONG FORM
+
+2.02× growth is the **covering** figure, with the field dropped entirely. But the route is affordable as an
+**addition** (derate 0.8696, above the 0.5814 cliff), so the addition is the form that should be priced,
+and it is cheaper.
+
+Recomputed at the **binding** end — the worst admissible radiosensitivity, because a row closes only if it
+closes for every admissible value. At 0.12/Gy the derated field delivers 2.538 logs of the 6.787 needed,
+leaving 4.249, which is **1.640× untreated growth at the stored 278-day window** (2.280× at half, 1.320× at
+double). The gap is nearer half again than double.
+
+**The small correction that runs against it.** The brief's own figure was 3.868 logs and 1.583×, computed
+with the field at full dose. The addition derates the field, so the shortfall rises to 4.249 logs and the
+requirement to 1.640× — a 3.5% increase in what the route must deliver, small but unfavourable, and now in
+the store rather than in prose.
+
+**And why the row hangs on one end.** At the best admissible radiosensitivity the derated field alone
+delivers 10.151 logs against 6.787, closing the row by itself with nothing added. The entire row is decided
+at the bottom of the radiosensitivity range — which is exactly what makes a second closer worth more here
+than a better figure for the first.

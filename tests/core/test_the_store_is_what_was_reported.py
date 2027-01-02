@@ -5400,3 +5400,41 @@ def test_the_protac_access_finding_withdraws_an_objection_without_entering_a_fig
         "XL01126's exposure says nothing quantitative about DT2216's; without this the next session "
         "borrows the value"
     )
+
+
+def test_the_routes_requirement_is_stated_for_the_addition_at_the_binding_alpha():
+    """Why: 2.02x is the covering figure and the route is affordable as an addition, so the addition is
+    the form to price. And a row closes only if it closes at EVERY admissible radiosensitivity, so the
+    requirement belongs at the worst end -- at the best end the derated field closes alone. Recomputed
+    from the store, including the derate the brief's own 1.583x left out."""
+    from canine_dsp.core import toxicity as tox
+    from canine_dsp.core import radiation_depth as rd
+    from canine_dsp.core import catalogue as cat
+    from canine_dsp.core import escape_by_escape as ebe
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    lo, hi = thm.ADMISSIBLE_ALPHA_PER_GY
+    need = 6.5 + cat.GROWTH_PER_DAY * rd.COURSE_DAYS / rd.LN10
+    field = [p for n, p in tox.PROFILES.items() if "radiation" in n.lower()][:1]
+    rest = [tox.PROFILES[n] for n in ("temozolomide", "hydroxychloroquine (autophagy)",
+                                      "arginine depletion (pegylated arginine deiminase)")]
+    derate = min(tox.derating_required(field + rest).values())
+
+    short_worst = need - lo * derate * 56.0 / rd.LN10
+    growth = cat.GROWTH_PER_DAY / rd.LN10
+    fold = (short_worst / ebe.WINDOW_DAYS + growth) / growth
+    assert short_worst > 0, "if the worst admissible alpha closes alone the row is closed, not open"
+    assert need - hi * derate * 56.0 / rd.LN10 <= 0, (
+        "the best admissible alpha must still close alone; if it no longer does, the row is short at "
+        "BOTH ends and the whole forward requirement has to be re-derived"
+    )
+    said = thm.the_two_pairings_share_a_first_member_and_differ_in_their_second()
+    joined = " ".join(v for v in said.values() if isinstance(v, str))
+    assert f"{fold:.3f}x" in joined, (
+        f"the stated fold must be what these layers compute for the ADDITION at the binding alpha "
+        f"(store says {fold:.3f}x); a typed figure is a computation reported as a verdict"
+    )
+    assert "in the unfavourable direction" in joined, (
+        "the derate raises the requirement above the brief's own 1.583x, and a correction against the "
+        "programme is applied rather than filed"
+    )
