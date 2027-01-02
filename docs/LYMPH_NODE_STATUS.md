@@ -10317,3 +10317,51 @@ three routes, so it cannot count toward a closure under the project's own bar); 
 class's, so any IMiD here is admissible only inside a clearing course, never as maintenance; neither drug has been
 through the budget gate, priceable since M.227; rule-20(f) sweep not run on any of the five new sources, so every
 figure on this row is SWEPT AT ZERO.
+
+## M.236 — the antibody strips the CAR-T's target, and the binding lineage is immune anyway
+
+**Row state: B CNS open at M.147, open now. No verdict moves. Nothing scored.**
+
+The histiocyte line's method — *"read your notes in pairs, both halves were already written down"* — run on the
+two IMMUNE_EFFECTOR agents M.234 showed carry 100% of the kill reaching E5. Both halves were indeed already in
+this branch, months apart.
+
+**Half one, in the catalogue:** `vulnerable_to = frozenset({'antigen_density'}) if len(ants) == 1 else
+frozenset()`. The tandem construct's immunity to antigen density is granted **purely by having two antigens**,
+and nothing checks whether another programme agent attacks one of them. **Half two, in M.228:** "rituximab itself
+reduces CD20, so the escape is partly therapy-induced" — written as a fact about the escape, never read as a fact
+about an agent pair. So: the antibody's killing step removes the antigen its partner depends on, converting a
+dual-target construct into a single-target one.
+
+**Verified against a primary source** (PMID 39774793, PMC12782986, doi 10.1182/blood.2024024846, NIH/NHLBI):
+"Fcγ receptor-dependent effector mechanisms kill tumor cells but **can promote antigen loss through
+trogocytosis**… **within 24 hours after ofatumumab administration to patients with CLL, circulating tumor cells
+had lost CD20**." This is M.207's shape one level across — **the antibody's killing step is its antigen-stripping
+step**, so per the standing instruction on mechanism-as-toxicity it cannot be engineered away at that target.
+Scope: CLL, human, ofatumumab, circulating cells — indirect on four axes. **And the obvious defence fails:** the
+antibody's note says complement is limited in CSF, but trogocytosis is FcγR-dependent, not complement-dependent,
+and the CSF has FcγR-bearing macrophages this programme already relies on. Worse, the published repair is an
+anti-C3d antibody requiring the complement deposition CSF lacks — **so here the escape transfers and the repair
+does not.**
+
+**Applied, and it corrects my own expectation.** At the stored programme's doses: **E5 unchanged, 0.0872 both
+ways, change exactly 0.0000.** E7 loses the CAR-T from its cover set entirely, 0.1862 → 0.1273/day, −32%, going
+from 2.1× growth to 1.4× growth and **staying covered** by the pump and the thiotepa consolidation. I had written
+down that the margin would collapse, on the grounds that M.228 recorded E7 at 1.3121/day = 14.5× growth because
+the construct carries no density tag. Two corrections: 1.3121 was measured at **full dose** and is a different
+object (rule 18(b)); and even stripped, E7 keeps two covering agents.
+
+**Why the binding lineage is immune, and it is a coherence check that could have failed.** E5's `defeats` set is
+empty, so the density tag has no claim on it in either direction. M.228 found a density **inducer** cannot help E5
+(0.2033 with and without, identical); M.236 finds density **stripping** cannot hurt it (0.0872 with and without,
+identical). Same code path, opposite signs, consistent — had stripping bitten E5 while induction could not help
+it, one of the two sections would be wrong.
+
+**What this establishes:** that M.234's machinery was worth building — an antagonistic pair exists in this
+programme, is documented in patients, and the ledger had no entry for it; and that the method works, since the
+pair was found by reading two of this branch's own notes against each other. **What it does not:** any change of
+verdict, so under rule 19(c) it is not news. **Five of the six programme pairs remain unchecked** — unscored, not
+absent. Cross-line shape worth keeping: both antagonisms found today (this one, and clodronate depleting the
+macrophages anti-CD47 needs) are **between same-axis agents, and in both the pair was already described in the
+two agents' own notes**. Same-axis agents are typed additive because they act by the same mechanism, which is
+also why they are most likely to compete for it — the additive typing and the antagonism risk have one cause.
