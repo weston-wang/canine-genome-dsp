@@ -1570,6 +1570,80 @@ THE_CLEARED_SHARE_IN_CLOSED_FORM = {
 }
 
 
+THE_SIZE_LAW_IS_WRITTEN_IN_THREE_PLACES_AND_TWO_DISAGREE = {
+    "how it was found": (
+        "The relayed correction to my own census method: 'no reader outside the module' is TOO "
+        "CRUDE, because a constant consumed by a reached function IS reached -- the test is "
+        "TRANSITIVE REACHABILITY OF FUNCTIONS from the reported position. Re-run that way over this "
+        "line: 758 functions defined, 166 transitively reached from verdict(), and *** 15 OF 70 "
+        "PROOF FUNCTIONS REACH NO VERDICT. *** All eight of my recent stores came back reached, so "
+        "the wiring was right; the crude census had no false positives here but it had a FALSE "
+        "NEGATIVE, and that false negative is the finding below."
+    ),
+    "THE LOAD-BEARING ONE, CHOSEN BY LOAD AND NOT BY EASE": (
+        "p67_what_counts_as_detectable_for_scattered_deposits is UNREACHED, and it is reached only "
+        "through p68 -- which P70 SUPERSEDED and which is declared uncalled. So the function that "
+        "DERIVED the detection burden reaches nothing. P70 does not call it: *** P70 RE-TYPES THE "
+        "WHOLE SIZE LAW INLINE, *** the alpha prior and the deposit count both, and computes the "
+        "burden-to-largest ratio again at hsa_proofs.py:8105-8106."
+    ),
+    "AND THE DOCSTRING THAT SAYS OTHERWISE IS FALSE": (
+        "_deposit_draw's own docstring reads 'One place, so a correction reaches every proof that "
+        "uses it'. IT IS NOT ONE PLACE. rho ~ U(0.67, 1.5) is a bare literal at hsa_proofs.py:1202 "
+        "(_deposit_draw), :7621 (p67) and :8106 (p70). This is the project's divisor rule exactly: a "
+        "figure written as separate literals, where a correction in one leaves the rest reporting "
+        "the old value while every guard compares a module against itself."
+    ),
+    "*** AND THE DEPOSIT COUNT DOES NOT AGREE BETWEEN THEM. THIS IS THE REAL DEFECT. ***": (
+        "_deposit_draw draws the count LOG-UNIFORM ON 1 TO 10. p67 and p70 draw it LOG-UNIFORM ON 3 "
+        "TO 100. Those are different priors for the same quantity, one an order of magnitude wider, "
+        "and they are not a duplicated literal but a DISAGREEING one. The cleared share (P1, P75, "
+        "P76) is computed under 1-10; the detection burden and route B (P67, P70) under 3-100."
+    ),
+    "what the disagreement is worth, measured rather than asserted": {
+        "route B, log10 cells, under 3-100 as p67/p70 are written": (8.44, 8.85, 9.36),
+        "route B under _deposit_draw's own 1-10": (8.31, 8.58, 9.01),
+        "route B under the widest union 1-100": (8.35, 8.74, 9.32),
+        "so the median moves": "0.27 logs between the two priors actually in the file",
+    },
+    "DIRECTION, AND IT IS THE OPPOSITE-SENSITIVITY SHAPE P74 FOUND AGAIN": (
+        "A LOWER detection burden makes the margin proof MORE conservative, because the implied rate "
+        "is ln(D/N0)/t and D is the numerator -- so on the margin the disagreement is FAVOURABLE. On "
+        "the ordering claim it is UNFAVOURABLE, because route B falls toward route A. The margin "
+        "proof holds under every one of the three priors; the ordering claim stays WITHDRAWN under "
+        "all three. SO NO VERDICT MOVES, and that is the whole report."
+    ),
+    "*** THE PRICE, AND ON THIS LINE THE COIN-FLIP LANDED BADLY. ***": (
+        "Relayed: the cost of a proposition reaching no verdict is usually NOT a wrong number, it is "
+        "DUPLICATED WORK AND A COIN-FLIP ON WHETHER THE SECOND PASS AGREES WITH THE FIRST -- that "
+        "line re-derived an unreached proposition from scratch hours later and arrived at the same "
+        "answer BY LUCK. THE SAME THING HAPPENED HERE AND THE SECOND PASS DISAGREED. P70 re-derived "
+        "p67's size law from scratch for route B, and the two do not agree: p67 and p70 share a count "
+        "prior with each other but NOT with _deposit_draw, and the quantity moves 0.27 logs between "
+        "the priors actually in the file. So this line holds the unlucky instance of their shape, "
+        "which is the one worth carrying: a re-derivation that agrees tells you nothing, and one that "
+        "disagrees is how you find out the first was unreached."
+    ),
+    "HOW THE REPAIR IS REPORTED, AND IT IS NOT A COUNT OF FUNCTIONS WIRED": (
+        "Relayed and taken: report the SHARE OF THE AFFECTED FAMILY NOW REACHED. Proof functions "
+        "transitively reached from verdict(): *** 55 OF 70, with 15 named and unreached. *** p73 was "
+        "unreached and is now reached; p76 was wired at birth. THE DEFECT IS NOT REPAIRED and is not "
+        "reported as repaired. AND THIS JUDGEMENT IS PROVISIONAL FOR THE SAME REASON THEY GAVE: I "
+        "classified the other 14 from their names and headlines, not by reading each whole, so 'not "
+        "load-bearing' is an assessment of a headline. p67 is the one I read, and it was the one that "
+        "mattered. Understating how many are load-bearing runs in the FLATTERING direction."
+    ),
+    "WHAT IS NOT DONE HERE, DELIBERATELY": (
+        "THE PRIOR IS NOT CHANGED AND p67 IS NOT BULK-WIRED. Which count prior is right is an "
+        "evidence question this pass did not answer, and picking the one that flatters a figure is "
+        "tuning. Relayed with the method and taken: wiring twenty things to make a number go away is "
+        "the same error as leaving them. The defect is NOT reported as repaired -- it is named, "
+        "priced at 0.27 logs, and held by a guard that fails if the three sites stop agreeing on rho "
+        "or if the count priors are silently reconciled without a stated reason."
+    ),
+}
+
+
 THE_FILTERED_SET_CENSUS = {
     "the relayed check": (
         "From the histiocyte line: A MAXIMUM OVER SURVIVORS GETS BETTER AS THE SURVIVORS GET FEWER. "
@@ -1666,8 +1740,11 @@ THE_MASS_VOLUME_QUANTITY_IS_PUBLISHED = {
         "and by when it bled, which are not properties of the dog's weight. The honest position is "
         "the one that line took on its own: SAY WHERE BODY SIZE BOUNDS NOTHING rather than claim the "
         "narrowing everywhere. Here it plausibly bounds the CEILING, through abdominal capacity, and "
-        "bounds the FLOOR not at all -- and the paper above is what would settle it, at a reading "
-        "depth this environment cannot reach."
+        "bounds the FLOOR not at all. NOT DEFERRED TO A READING: the consequence is SWEPT instead, "
+        "and P75's volume-ceiling table is that sweep -- the share with route A below route B runs "
+        "0.418 / 0.463 / 0.501 / 0.572 as the ceiling falls 500 / 300 / 200 / 100 cm3, so the "
+        "verdict is the same at every ceiling in that range and what moves is only which end carries "
+        "the burden."
     ),
 }
 
@@ -1703,6 +1780,8 @@ def p76_the_cleared_share_is_a_cdf_in_closed_form(n_mc: int = 40_000, seed: int 
         "monotone_non_decreasing_in_the_radiation_term": monotone,
         "THE_MASS_VOLUME_QUANTITY_IS_PUBLISHED": THE_MASS_VOLUME_QUANTITY_IS_PUBLISHED,
         "THE_FILTERED_SET_CENSUS": THE_FILTERED_SET_CENSUS,
+        "THE_SIZE_LAW_IS_WRITTEN_IN_THREE_PLACES_AND_TWO_DISAGREE":
+            THE_SIZE_LAW_IS_WRITTEN_IN_THREE_PLACES_AND_TWO_DISAGREE,
         "THE REDUNDANCY TEST HAS NO INSTANCE ON THIS ROW": (
             "Relayed with it: a redundancy claim is tested by asking whether the PAIR survives at the "
             "unfavourable end of BOTH priors at once. THIS LINE MAKES NO SUCH CLAIM TO TEST -- the "

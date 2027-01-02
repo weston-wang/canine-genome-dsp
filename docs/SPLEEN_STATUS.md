@@ -9490,3 +9490,76 @@ rather than assumed, because "the set happens to be constant" is what a guard sh
 lymph node line reached on its lineage maximum.
 
 **No row verdict moves.** The brain row is open on delivery with one closer.
+
+## The transitive census, and the survival gate the position never read (2027-01-02)
+
+**My own census method was too crude, and the relayed correction found a real miss.** "No reader outside
+the module" is the wrong test, because a constant consumed by a reached function *is* reached; the test is
+**transitive reachability of functions from the reported position**. Re-run that way: 758 functions defined,
+**166 transitively reached from `verdict()`**, and **15 of 70 proof functions reach no verdict**. All eight
+of my recent stores came back reached, so the wiring was right — the crude census had no false positives
+here, but it had a false negative, and the false negative is what follows.
+
+### The size law is written in three places and two of them disagree
+
+`p67_what_counts_as_detectable_for_scattered_deposits` is unreached, and is reached *only* through P68,
+which P70 superseded and which is declared uncalled. So the function that **derived** the detection burden
+reaches nothing, and **P70 re-types the whole size law inline**. `_deposit_draw`'s own docstring says "One
+place, so a correction reaches every proof that uses it" — **it is not one place**: ρ ~ U(0.67, 1.5) is a
+bare literal at `hsa_proofs.py:1202`, `:7621` and `:8106`.
+
+**And the deposit count does not agree between them.** `_deposit_draw` draws it log-uniform on **1 to 10**;
+P67 and P70 draw it log-uniform on **3 to 100**. Not a duplicated literal — a *disagreeing* one.
+
+| deposit-count prior | route B 5th | median | 95th |
+|---|---|---|---|
+| 3–100, as P67/P70 are written | 8.44 | 8.85 | 9.36 |
+| 1–10, `_deposit_draw`'s own law | 8.31 | 8.58 | 9.01 |
+| 1–100, the widest union | 8.35 | 8.74 | 9.32 |
+
+0.27 logs between the two priors actually in the file. **Direction is the opposite-sensitivity shape P74
+found again:** a lower detection burden makes the margin proof *more* conservative and the ordering claim
+*worse*. The margin proof holds under all three priors; the ordering claim stays withdrawn under all three.
+**No verdict moves.**
+
+**The price, and here the coin-flip landed badly.** Relayed: the cost of a proposition reaching no verdict
+is usually not a wrong number but duplicated work and a coin-flip on whether the second pass agrees. That
+line's re-derivation agreed by luck. **Mine disagreed.** A re-derivation that agrees tells you nothing; one
+that disagrees is how you find out the first was unreached.
+
+**The prior is not changed and P67 is not bulk-wired.** Which count prior is right is an evidence question
+this pass did not answer, and picking the one that flatters a figure is tuning. The repair is reported as
+the share of the family reached — **55 of 70** — not as a count of functions wired, and **the defect is not
+reported as repaired**. That judgement on the other 14 is **provisional**: I classified them from names and
+headlines, not by reading each whole, and P67 is the one I read.
+
+### The survival gate: the number was consulted, the gate was not
+
+This line raised the original "a cap in one module and the quantity it caps in another", so it is the one
+obliged to check itself. Transitive reachability says the mortality **ledger** is reached
+(`treatment_death` → `hsa_net_survival.treatment_mortality`), but **every net-survival function is not**:
+`net_survival_both_ways`, `the_gate_bites`, `closing_the_early_curve`, `which_share_at_which_horizon`,
+`tamponade_stratum`, all unreached.
+
+That matters because `MORTALITY_CAP = 0.05` was **retired** as this line's gate — correctly, since a cap
+rejects a programme for the size of its trial — and the replacement Wes named was net survival: alive under
+the programme against alive under no treatment, failing a programme that kills more dogs than the disease
+would. **That is `net_survival_both_ways`, and the position did not read it.**
+
+**The gate does bite, and that was already proved:** twenty embolization sessions, and two operations with
+almost no tumour control, are both rejected under **both** comparators. So the defect here is narrower than
+on the other lines — the gate works and was shown to work, inside a function the verdict never called. Now
+wired, with a guard that fails if a constructed failure starts passing. **Wiring changes no verdict:** net
+survival 0.5715 against no treatment and 0.4575 against standard of care, both passing.
+
+**Checked and clean here:** the failing-item assertions already carry the item's *name*
+(`[g.name.split(',')[0] for g in sa.failing()] == [ONLY_FAILURE]`), not a bare count, so a different row
+opening while this one closes would not pass silently.
+
+### One suite failure, and it was mine
+
+Full suite over the final state: **1,687 passed, 1 failed in 37m37s.** The failure was
+`test_no_gated_wording_survives_anywhere_in_the_line` firing on a sentence **I had just written** — "the
+paper above is what would settle it" — which defers an answer to a reading, exactly what Wes's rule bars.
+Replaced with the sweep that answers it instead: P75's volume-ceiling table, share 0.418 / 0.463 / 0.501 /
+0.572 as the ceiling falls 500 / 300 / 200 / 100 cm³, so the verdict is the same at every ceiling in range.

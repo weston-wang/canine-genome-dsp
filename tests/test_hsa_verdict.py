@@ -2869,3 +2869,56 @@ def test_the_requirement_maximum_is_over_a_set_of_constant_size():
     assert "FIXED three-stratum dict" in P.THE_FILTERED_SET_CENSUS[
         "THE OTHER INSTANCE THE RELAY NAMED, CHECKED AND CLEAN"]
 
+
+def test_the_size_law_sites_still_agree_on_rho_and_the_count_disagreement_stays_named():
+    """THE TRANSITIVE-REACHABILITY FINDING, HELD. The deposit-size law is written as bare literals in
+    three places and _deposit_draw's docstring falsely claims it is one. rho still agrees across the
+    three; the COUNT does not (1-10 against 3-100), which is a disagreeing literal and not a
+    duplicated one. This guard fails if rho stops agreeing, or if the count priors are silently
+    reconciled -- reconciling them is an evidence question, and picking the flattering one is
+    tuning."""
+    import re
+    src = pathlib.Path(P.__file__).read_text()
+    rho_sites = re.findall(r"uniform\(0\.67, 1\.5", src)
+    assert len(rho_sites) == 3, (
+        f"the rho prior is now at {len(rho_sites)} sites, not 3. If a site was added, the divisor "
+        f"rule is being broken again; if one was removed, say in THE_SIZE_LAW_IS_WRITTEN_IN_THREE_"
+        f"PLACES_AND_TWO_DISAGREE which and why")
+    counts = re.findall(r"np\.log\(3\.0\), np\.log\(100\.0\)", src)
+    assert len(counts) == 2, f"the 3-100 count prior is at {len(counts)} sites, not 2"
+    assert "np.exp(rng.uniform(0, np.log(10), n))" in src, (
+        "_deposit_draw's 1-10 count prior has changed; if the two were reconciled, the reason must "
+        "be stated in the store, because reconciling them moves route B by 0.27 logs")
+    d = P.THE_SIZE_LAW_IS_WRITTEN_IN_THREE_PLACES_AND_TWO_DISAGREE
+    key = [k for k in d if "DOES NOT AGREE" in k][0]
+    assert "DISAGREEING" in d[key]
+    assert "NOT reported as repaired" in d["WHAT IS NOT DONE HERE, DELIBERATELY"]
+    # and the verdict must carry it, not just the module
+    v = V.verdict()
+    carried = v["forward_track_for_the_brain_row"][
+        "the_cleared_share_is_a_cdf_in_closed_form"][
+        "the_size_law_is_written_in_three_places_and_two_disagree"]
+    assert "0.27 logs" in carried["what the disagreement is worth, measured rather than asserted"][
+        "so the median moves"]
+
+
+def test_the_survival_gate_is_consulted_by_the_position_and_still_bites():
+    """Wes's own constraint, which this line raised the original version of: a cap in one module and
+    the quantity it caps in another. The mortality LEDGER was reached from verdict() all along, but
+    every net-survival function was not -- including net_survival_both_ways, which is the form that
+    REPLACED the retired MORTALITY_CAP. Asserts the verdict reads it and that a programme built to
+    fail is still rejected, so the gate cannot stop being consulted silently."""
+    v = V.verdict()
+    g = v["the_survival_gate"]
+    assert g["passes_against_both"] is True
+    assert g["net_survival_median_against_no_treatment"] > 0.0
+    fails = g["A_PROGRAMME_BUILT_TO_FAIL_IS_REJECTED"]
+    assert fails, "the constructed failures have disappeared; the gate can no longer be shown to bite"
+    for name, arms in fails.items():
+        for comparator, passed in arms.items():
+            assert passed is False, (
+                f"'{name}' now PASSES against {comparator}. A programme built to fail must fail, or "
+                f"the gate is not a gate. Do not relax this: it is Wes's constraint that the "
+                f"treatment cannot kill the patient")
+    assert "retired as the gate" in g["WHAT_WAS_RETIRED_AND_WHY"]
+

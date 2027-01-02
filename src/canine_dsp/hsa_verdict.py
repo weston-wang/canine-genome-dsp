@@ -612,8 +612,41 @@ def verdict(n: int = 4000, seed: int = 41, robustness: bool = False) -> dict:
             "NO VERDICT MOVES AND THAT IS THE WHOLE REPORT"],
         "the_mass_volume_quantity_is_published":
             _p76["THE_MASS_VOLUME_QUANTITY_IS_PUBLISHED"],
+        "the_filtered_set_census": _p76["THE_FILTERED_SET_CENSUS"],
+        "the_size_law_is_written_in_three_places_and_two_disagree":
+            _p76["THE_SIZE_LAW_IS_WRITTEN_IN_THREE_PLACES_AND_TWO_DISAGREE"],
         "the_redundancy_test_is_inapplicable_here":
             _p76["THE REDUNDANCY TEST HAS NO INSTANCE ON THIS ROW"],
+    }
+
+    # THE SURVIVAL GATE, WIRED. Relayed: a third line found a cap in one module and the quantity it
+    # caps in another -- and THIS line raised the original version of that problem, so it is the one
+    # obliged to check itself. Transitive reachability from verdict() says: the mortality LEDGER is
+    # reached (treatment_death -> hsa_net_survival.treatment_mortality, both True), but EVERY
+    # net-survival function is NOT -- net_survival_both_ways, the_gate_bites, closing_the_early_curve,
+    # which_share_at_which_horizon and tamponade_stratum all False.
+    # That matters because MORTALITY_CAP = 0.05 was RETIRED as this line's gate, correctly, since a
+    # cap rejects a programme for the SIZE OF ITS TRIAL -- and the replacement Wes named in its place
+    # was net survival, alive under the programme against alive under no treatment, failing a
+    # programme that kills more dogs than the disease would. THAT IS net_survival_both_ways, AND THE
+    # POSITION DID NOT READ IT. The gate does bite: two constructed failures (twenty embolization
+    # sessions; two operations with almost no tumour control) are rejected under BOTH comparators.
+    # So the defect here is narrower than on the other lines -- the gate works and was proved to
+    # work, in a function the verdict never called. Wiring changes NO verdict: both readings pass
+    # against both comparators.
+    _ns = N.net_survival_both_ways()
+    out["the_survival_gate"] = {
+        "net_survival_median_against_no_treatment":
+            _ns["otherwise_healthy"]["nothing"]["net_survival_median"],
+        "net_survival_median_against_standard_of_care":
+            _ns["otherwise_healthy"]["standard_of_care"]["net_survival_median"],
+        "passes_against_both": (_ns["otherwise_healthy"]["nothing"]["passes"]
+                               and _ns["otherwise_healthy"]["standard_of_care"]["passes"]),
+        "treatment_mortality": _ns["otherwise_healthy"]["treatment_mortality"],
+        "A_PROGRAMME_BUILT_TO_FAIL_IS_REJECTED": _ns["constructed_failures_still_fail"],
+        "WHAT_WAS_RETIRED_AND_WHY": (
+            "MORTALITY_CAP = 0.05 is retired as the gate, because a cap rejects a programme for the "
+            "size of its trial. This is the replacement, and until now it reached no verdict."),
     }
 
     # THE GATE MUST REACH THE VERDICT, OR IT IS THE DEFECT IT EXISTS TO STOP. The uncalled-function
