@@ -182,6 +182,8 @@ _M146_GUARD = (
 )
 
 DECLARED = {
+    "the_quotient_is_not_a_residual_blood_artefact": _M146_GUARD,
+    "the_shape_is_sufficient_alone_and_the_access_is_not": _M146_GUARD,
     "the_resected_tissue_reading_is_used_for_geometry_and_not_as_an_access_ratio": _M146_GUARD,
     "the_fourth_access_figure_is_bounded_and_not_replaced": _M146_GUARD,
     "the_non_detection_is_never_transferred_to_another_compound": _M146_GUARD,

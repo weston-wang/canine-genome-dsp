@@ -7519,3 +7519,41 @@ analogue. The open row's deciding quotient is NOT inflated by that defect: hydro
 WHOLE-BRAIN HOMOGENATE in a primate (M.155), which averages over the gradient rather than reading its favourable
 end. Recorded because it would have been inflated had that numerator been a tumour-centre measurement -- which is
 exactly what a later pass reaching for "a measured tumour concentration" would be tempted to substitute.
+
+## M.180 -- three checks from the spleen line; the third gives this row its sharpest statement
+
+ROW STATE: B CNS open at M.147, open now. Stored as `lymphoma_which_unknown_decides.py`, 2 guards.
+
+**(1) THE RESIDUAL-BLOOD TEST, RUN BY DIVISION, AND IT CANNOT BITE HERE FOR AN ARITHMETIC REASON.** Their case
+was a brain:plasma ratio of 0.0310 -- essentially the cerebral blood volume of an unperfused mouse brain. My
+numerator is 21.99 and my denominator ~100, which is **709x away from that signature**. A residual-blood artefact
+can only pull a measured tissue concentration TOWARD plasma; it cannot manufacture a 22-fold or 100-fold
+ACCUMULATION. Both arms of the quotient are accumulations, so both are immune, and the direction is favourable --
+for a lysosomotropic drug residual blood DILUTES the tissue value, making 21.99 a FLOOR with respect to this
+defect. No correction is taken from that: a favourable direction on a defect that does not occur is not a gain.
+
+**(3) THE SNAPSHOT-AND-RESTORE EXISTS AND IS THE SAFE VARIANT, for two independent reasons both of which were
+checked.** `growth_sensitivity` snapshots four pieces of model state and restores them in a `finally`. First, the
+restore is `__kwdefaults__.update(saved)` and NOT a wholesale dict replacement, so a key written in between is not
+dropped -- the failure mode on this shape is a LEAK, the opposite of theirs. Second and decisive: **the results are
+not recorded inside the snapshot's scope at all** -- `rows` is a local list returned directly, so there is no dict
+for a restore to overwrite. A snapshot around a computation is safe; a snapshot around a RESULT STORE is the defect.
+**The adjacent thing that looked like a defect is load-bearing:** the same block divides by `base =
+GROWTH_PER_DAY` imported from the catalogue while saving `G.GROWTH_PER_DAY` from the grounded module, which reads
+like the separate-literals defect the instruction names for divisors. It is not -- there is ONE definition, and the
+import-time binding is exactly what keeps `base` a stable baseline while the sweep MUTATES `G.GROWTH_PER_DAY`. A
+shared mutable reference would have made the scaling wrong.
+
+**(2) WHICH UNKNOWN DECIDES -- AND THEIR FINDING REPRODUCES BEFORE IT IS OVERTAKEN.** By swing, **neither
+dominates**: shape 0.11723 -> 0.13626 (range 0.01903, ratio 1.162x) against access 0.10219 -> 0.11932 (range
+0.01713, ratio 1.168x), and BOTH straddle the 0.11900 floor. So narrowing either alone would not obviously have
+been the right axis, exactly as they found on their own line.
+**BUT THE ASYMMETRY DECIDES IT, AND A VARIANCE RANKING WOULD HAVE MISSED THIS.** Best access with the WORST shape
+(n=2 at x=0.22) gives 0.13551 -- **still open**. Worst access with the BEST shape (n=1 at x=0.11) gives 0.11723 --
+**closes**. So THE SHAPE'S FAVOURABLE END IS SUFFICIENT ON ITS OWN AND THE ACCESS'S IS NOT, and that holds for
+every value of the other unknown inside its range rather than at a central point.
+**THE CONSEQUENCE FOR WHAT TO SEARCH: THE LAGNEAUX DOSE-RESPONSE CURVE IS NOT MERELY THE DOMINANT OUTSTANDING
+ITEM, IT IS THE ONLY ONE THAT CAN CLOSE THIS ROW.** Reading the ABSTRACT_ONLY denominator cannot -- even at its
+most favourable value an unfavourable shape leaves the row open. This CORRECTS M.160's basis while keeping its
+conclusion: the shape decides not because its swing is larger (it is marginally smaller) but because it is the only
+unknown whose favourable end suffices alone.
