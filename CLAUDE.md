@@ -269,17 +269,26 @@ Concrete failures (so the rules have a reason):
 
 ## Where things live
 
-Verify with `git branch -a`; this list can drift.
+Verify with `git branch -r`; this list can drift. **The table below was badly stale until 2027-01-02: it named
+`claude/canine-hs-analysis-graft`, `claude/codex-branch-audit-clfeiz` and
+`claude/duplicate-codex-prefix-branch-lt1qh6`, NONE of which exist on the remote any more.** Rule 1 sends every
+session to read other branches, so a wrong table silently turns "I searched the record" into "I searched
+nothing". Re-verify before relying on it.
 
 | branch | what it holds |
 |---|---|
 | `main` | base DSP engine, melanoma and osteosarcoma benchmarks. No durable-response work. |
-| `claude/canine-hs-analysis-graft` (PR #3) | **Histiocytic sarcoma** pipeline. `src/canine_dsp/core/` (regimen object model, catalogue, combination search, `tolerable_search`, `toxicity`, `evidence`), `pkpd.py`, `docs/THERAPY_STRATEGY.md`, `docs/CONSOLIDATED_REPORT.md`, `docs/PRIOR_ART_COMBINATIONS.md`. **The method reference.** |
-| `claude/codex-branch-audit-clfeiz` (PR #5 open; the earlier PR #2 is closed) | **Hemangiosarcoma** durable-response analysis: `docs/HSA_DURABLE_RESPONSE.md` and the `hsa_*` modules. |
-| `claude/duplicate-codex-prefix-branch-lt1qh6` (PR #4) | The codex branch as of `66cfa76`, merged with `main`, plus the **lymphoma** work: `docs/LYMPH_NODE_DURABLE_RESPONSE.md`, `docs/LYMPH_NODE_PLAIN_LANGUAGE.html`, `docs/LYMPH_NODE_STATUS.md`, `src/canine_dsp/lymphoma_*.py`, `src/canine_dsp/core/lymphoma_*.py`. |
+| `project/histiocyte` | **Histiocytic sarcoma** (HS). Historically the method reference: regimen object model, catalogue, combination search, `tolerable_search`, `toxicity`, `evidence`, `pkpd.py`. |
+| `project/spleen` | **Hemangiosarcoma** (HSA) durable-response analysis. |
+| `project/lymph-node` | **Lymphoma**, B and T lineage, systemic and CNS. `docs/LYMPH_NODE_STATUS.md`, `src/canine_dsp/lymphoma_*.py`, `src/canine_dsp/core/lymphoma_*.py`. |
+| `project/blood`, `project/bone`, `project/mammary`, `project/mast-cell`, `project/oral`, `project/bladder`, `project/soft-tissue` | the other disease lines, each with its own escape ledger and status document. |
+| `platform/lymph-node` | the 22-disease breadth layer with the lymphoma dossier. Read-only; nothing merged either way. |
 
-Read the lymphoma state without switching branches:
-`git show origin/project/lymph-node:docs/LYMPH_NODE_STATUS.md`
+PRs 3, 4, 5 and 11-13 were CLOSED UNMERGED on purpose: the disease branches stay INDEPENDENT by the user's
+standing decision. Do not open a PR to merge one line into another.
+
+Read another line's state without switching branches:
+`git show origin/project/<line>:docs/<LINE>_STATUS.md`
 
 ## Terminology
 
