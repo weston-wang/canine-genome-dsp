@@ -10521,3 +10521,55 @@ single figure can take both away. A guard asserts that by inspecting the source 
 The carrier's share must not be read as an answer: it is high because the unbound fraction is swept
 log-uniformly over two decades and only the bottom is punishing. The honest headline is the both-ends
 statement, not the share.
+
+## 2027-01-02 — BOTH BACKUPS TURNED INTO VERDICTS, AND THEY DIVERGE
+
+Three questions were outstanding on the two second closers for brain tissue. All three are answered and
+the two candidates now sit in different places.
+
+**The budget check, which had to run first because it could have invalidated both.** Input independence
+was proved earlier: no single figure takes both backups away. That says nothing about whether both can
+be GIVEN. A budget is an organ.
+
+- **The carrier FAILS it, and this branch already said so in words.** `brain_end_to_end` records that
+  the molecule "adds platelet harm on the marrow axis, which the spinal field also loads". The drugs
+  spend 0.513 of that axis at the adopted dose; the spinal field takes 0.25 to 0.50 of active marrow on
+  top. Room left for any platelet harm at all: 0.237 / 0.112 / **−0.013**. At the unfavourable field
+  share the axis is over before the carrier is given. It is not a second closer while the spine is in
+  the field. Found by being told to look, not by looking.
+- **The consolidation route PASSES it.** Its harm is on-target against normal scavenger macrophages —
+  red-pulp, Kupffer, alveolar — charged to spleen, liver and lung, and a brain-plus-spine field
+  irradiates none of them.
+- **The charge it does NOT carry, named rather than waved away:** an effector population killing inside
+  the parenchyma causes cytokine-mediated injury and oedema in normal brain, which is the CNS_LOCAL axis
+  the field already fills — the same collision that refused the transporter block. Nothing on this
+  branch charges it. Fourth instance of this line's own family: a cost the model has no dimension for is
+  a cost of zero, and zero is not neutral. Reported beside the verdict, never netted into it.
+- A favourable re-reading is offered and refused: the platelet fall is peripheral clearance by liver
+  macrophages, not a production failure, so on a strict organ reading the two loads should not sum. A
+  dog with half its active marrow irradiated and peripheral platelet destruction bleeds whatever the two
+  mechanisms are called. The conservative charge stands.
+
+**The realised fraction derived here rather than borrowed.** The 3%–47% figure rested on an in-dish rate
+transferred from another line, which this project admits as machinery and refuses as a value. Rather
+than source it, the requirement is re-expressed in a quantity belonging to the effector: kills per
+effector per day. At the unfavourable corner of every prior at once each delivered effector must kill
+one tumour cell every **41 days**; at the favourable corners, one per 3,610 and 8,274 days. Measured
+single-cell serial killing for this class is 1 to 4 targets **per day** — 41- to 164-fold more than
+required. **Killing capacity is not this route's binding constraint at any point of any prior.**
+
+What remains is persistence and whether an arrived effector still works. Arrival is established (CD3+
+cells within canine brain tumour tissue); function at arrival is not (FOXP3+ regulatory cells
+co-distribute, CD163-high macrophages rise with grade). **Verdict: OPEN, BY HOST BIOLOGY.** Not "not
+deep enough", not "not reachable", not "unresolvable" — and a different reason from the primary
+closer's, which fails on a radiosensitivity.
+
+**What each carrier parameter must reach.** Only the product of the unbound brain fraction and the
+released share enters the inequality, so either can pay for the other; brain mass cancels. The product
+must reach 7.98e-05 at the hardest corner and 8.86e-06 at the easiest. At half the payload released
+that is an unbound fraction of **1.60e-04** (hardest) or 8.86e-06 (easiest). The released share is not
+the problem — carriers of this class release a fifth to three fifths of a lipophilic payload over days.
+**No formulation of this molecule has a published brain unbound fraction at all**, and the swept range
+for a molecule of this lipophilicity straddles what is needed. So it has a threshold, a unit, and a
+measurement anyone can make in brain homogenate without a dog — **and no demonstration. It is a target,
+not a candidate**, and it fails the budget check regardless.

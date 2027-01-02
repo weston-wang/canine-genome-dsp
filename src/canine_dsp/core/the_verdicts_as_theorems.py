@@ -5418,6 +5418,8 @@ WHY_EACH_UNCLOSED_ROW_IS_UNCLOSED = {
         "OPEN, BY PROOF",
     "brain tissue, on the senolytic with the clearing cell removed":
         "UNRESOLVABLE ON THE EVIDENCE",
+    "brain tissue, on a consolidation by a living effector":
+        "OPEN, BY HOST BIOLOGY",
     "brain tissue, on the transporter stack":
         "OPEN, BY HARM",
     "brain tissue and the spine, on the field at the bottom of the admissible range":
@@ -5961,4 +5963,168 @@ def the_two_backups_swept_jointly() -> dict:
             "FRACTION of the in-dish killing; for the carrier it is the UNBOUND FRACTION IN BRAIN "
             "TISSUE. Both are properties of a construct rather than of a barrier or a patient, which "
             "is why this pass ends with two buildable targets and not with a request for a scan."),
+    }
+
+# ------------------------------- whether input independence carries to the budget. It does not, once.
+
+#: Measured single-cell serial killing for a cytotoxic effector of this class, targets per day.
+#: A property of the effector rather than of any product, which is why it needs no cross-line number.
+SERIAL_KILLING_TARGETS_PER_EFFECTOR_PER_DAY = (1.0, 4.0)
+
+
+def does_the_independence_carry_to_the_toxicity_budget() -> dict:
+    """Asked because two backups sharing no INPUT can still share an ORGAN, and one of them does.
+
+    This is the check that separates them, and it sends the two to different verdicts.
+    """
+    from . import radiation_depth as rd
+    from . import the_cns_stress_test as cns
+
+    spent = cns.MARROW_ALREADY_SPENT[cns.ADOPTED_TABLET_DOSE_MG]
+    room = {f: 1.0 - spent - f for f in rd.MARROW_IN_THE_SPINAL_FIELD}
+    return {
+        "WHY_THE_QUESTION_IS_NOT_THE_ONE_ALREADY_ANSWERED": (
+            "Independence of INPUTS says no single figure can take both backups away. It says "
+            "nothing about whether both can be GIVEN. A budget is an organ, and two mechanisms with "
+            "no shared parameter can still injure the same organ as the radiation."),
+        "*** THE CARRIER FAILS THIS CHECK, AND THE BRANCH ALREADY SAID SO IN WORDS ***": (
+            f"The platelet harm belongs to the MOLECULE, not to the vehicle, and it is charged to the "
+            f"marrow axis -- which the spinal field also loads. brain_end_to_end already states this "
+            f"in prose and computes the room left. The drugs spend {spent:.3f} of that axis at the "
+            f"adopted dose and the spinal field takes {min(rd.MARROW_IN_THE_SPINAL_FIELD):.2f} to "
+            f"{max(rd.MARROW_IN_THE_SPINAL_FIELD):.2f} of active marrow on top. SO THE ROOM LEFT FOR "
+            f"ANY PLATELET HARM AT ALL IS {room[0.25]:.3f} AT THE FAVOURABLE FIELD SHARE, "
+            f"{room[0.375]:.3f} AT THE CENTRAL ONE, AND {room[0.50]:.3f} AT THE UNFAVOURABLE ONE -- "
+            f"where the axis is already over before the carrier is given. THE CARRIER IS NOT A "
+            f"SECOND CLOSER WHILE THE SPINE IS IN THE FIELD. I found this by being told to look, "
+            f"not by looking: it was on the branch and my independence claim did not reach it."),
+        "marrow_room_left_by_field_share": room,
+        "*** AND THE CONSOLIDATION ROUTE PASSES IT, WHICH IS WHY THE TWO NOW DIVERGE ***": (
+            "Its harm is ON-TARGET against normal scavenger macrophages -- red-pulp, Kupffer and "
+            "alveolar -- so it is charged to spleen, liver and lung, and a brain-plus-spine field "
+            "irradiates none of them. The branch already charges it to those organs and explicitly "
+            "not to marrow. SO OF THE TWO BACKUPS, EXACTLY ONE SURVIVES THE BUDGET, and it is the "
+            "one whose harm is on-target and therefore could never be engineered away."),
+        "*** THE CHARGE THE CONSOLIDATION ROUTE DOES NOT CARRY, NAMED RATHER THAN WAVED AWAY ***": (
+            "An effector population killing inside the parenchyma causes cytokine-mediated injury "
+            "and oedema in normal brain, which is the CNS_LOCAL axis the field already fills -- the "
+            "same collision that refused the transporter block. NOTHING ON THIS BRANCH CHARGES IT. "
+            "That is the FOURTH instance of this line's own family: a cost the model has no "
+            "dimension for is a cost of zero, and zero is not neutral. IT IS NOT AN ARGUMENT "
+            "AGAINST THE ROUTE AND IT IS NOT EVIDENCE FOR IT; it is a term the ledger cannot "
+            "express, reported beside the verdict and never netted into it."),
+        "THE_FAVOURABLE_RE_READING_THAT_IS_OFFERED_AND_REFUSED": (
+            "This line's rule is that harm is charged to the ORGAN INJURED, not to the mechanism. "
+            "The dog study shows the platelet fall is PERIPHERAL CLEARANCE by liver macrophages, "
+            "not a production failure, so on a strict reading the organ injured is not the marrow "
+            "and the two loads should not sum. REFUSED, AND DELIBERATELY: a dog with half its "
+            "active marrow irradiated AND peripheral platelet destruction bleeds, whatever the two "
+            "mechanisms are called, so the loads are not independent IN THE PATIENT even where they "
+            "are different organs. Taking the re-reading would be reading a bound at its flattering "
+            "end, which this line refuses in both directions. The conservative charge stands."),
+    }
+
+
+def the_realised_fraction_derived_here_rather_than_borrowed() -> dict:
+    """The door's last unknown, derived from effector biology with no cross-line figure in it.
+
+    Asked for because a rate borrowed from another line does not transfer as a value. The derivation
+    removes the need for it entirely, which is better than sourcing it.
+    """
+    import math
+
+    from . import radiation_depth as rd
+
+    g = rd.GROWTH_PER_DAY
+    residual = WORST_CASE_FIELD_RESIDUAL_LOGS
+    door = the_consolidation_door_and_what_fits_through_it()
+    ratios = (door["effector_to_target_at_the_unfavourable_corner"],
+              door["effector_to_target_at_the_favourable_corner"])
+    per_effector = {}
+    for t in ENGRAFTED_PERSISTENCE_DAYS:
+        k = g + residual * rd.LN10 / t
+        fraction_per_day = 1.0 - 10.0 ** (-k)
+        for ratio in ratios:
+            per_effector[(t, round(ratio))] = fraction_per_day / ratio
+    worst = max(per_effector.values())
+    lo_serial, hi_serial = SERIAL_KILLING_TARGETS_PER_EFFECTOR_PER_DAY
+    return {
+        "WHY_THE_BORROWED_CEILING_IS_NOT_NEEDED_AT_ALL": (
+            "The in-dish rate was a cross-line transfer, which this project admits as machinery and "
+            "refuses as a value. Rather than source it, the requirement is re-expressed in a "
+            "quantity that belongs to the EFFECTOR rather than to any product: kills per effector "
+            "per day. That is measured for this cell class directly and needs no transfer."),
+        "THE_REQUIREMENT_PER_EFFECTOR": {
+            f"{int(t)} days, ratio {r}:1": f"one kill per {1.0 / v:.0f} days"
+            for (t, r), v in per_effector.items()},
+        "*** AND IT IS MET BY ONE TO TWO ORDERS AT THE WORST CORNER ***": (
+            f"At the unfavourable corner of every prior at once -- shortest persistence, lightest "
+            f"dog, lowest trafficking -- each delivered effector must kill one tumour cell every "
+            f"{1.0 / worst:.0f} days. Measured single-cell serial killing for this class is "
+            f"{lo_serial:.0f} to {hi_serial:.0f} targets PER DAY, which is "
+            f"{lo_serial / worst:.0f}- to {hi_serial / worst:.0f}-fold more than required. SO KILLING "
+            f"CAPACITY IS NOT THE BINDING CONSTRAINT OF THIS ROUTE AT ANY POINT OF ANY PRIOR, AND "
+            f"THE 3 TO 47 PER CENT FIGURE IS SUPERSEDED BY A DERIVATION THAT NEEDS NO CEILING."),
+        "WHAT_THE_ROUTE_THEREFORE_TURNS_ON, AND IT IS NOT POTENCY OR DELIVERY": (
+            "Two things only: whether the population persists, and whether an effector that has "
+            "ARRIVED still works. The first is bounded by the 49-day canine figure and the 270-day "
+            "human ceiling. The second is the named corner already on this branch -- canine brain "
+            "tumour series show CD3+ cells WITHIN the tissue, so arrival is established, while "
+            "FOXP3+ regulatory cells co-distribute and CD163-high macrophages rise with grade. "
+            "ARRIVAL ESTABLISHED, FUNCTION AT ARRIVAL NOT."),
+        "*** THE VERDICT, AND ITS SUB-KIND IS THE POINT ***": (
+            "OPEN, BY HOST BIOLOGY -- the suppressive microenvironment at the site of arrival. NOT "
+            "'not deep enough', because capacity exceeds the requirement by one to two orders at "
+            "every corner; NOT 'not reachable', because arrival is measured; NOT 'unresolvable', "
+            "because no input's provenance straddles the verdict. AND THAT IS A DIFFERENT REASON "
+            "FROM THE PRIMARY CLOSER'S, which fails on a radiosensitivity. A second covering that "
+            "fails for an unrelated reason is the thing this site has been short of, and this one "
+            "does -- it is just not yet a closure."),
+    }
+
+
+def what_each_carrier_parameter_must_reach() -> dict:
+    """Asked for as a value per parameter, because that is the difference between a target and a
+    candidate."""
+    need_molar = FRACTION_OF_THE_IN_DISH_EFFECT_THE_ROW_NEEDS[0] * PARENT_TUMOUR_EC50_NM * 1e-9
+    products = {}
+    for brain_g in BRAIN_MASS_G:
+        grams_free = need_molar * brain_g / 1000.0 * SENOLYTIC_MOLECULAR_MASS
+        for weight in PATIENT_WEIGHT_KG_RANGE:
+            dose_g = CARRIER_DOSE_MG_PER_KG * weight / 1000.0
+            naive = 100.0 * grams_free / dose_g / brain_g
+            for delivered in CLASS_PERCENT_INJECTED_DOSE_PER_GRAM:
+                products[(brain_g, weight, delivered)] = naive / delivered
+    hardest = max(products.values())
+    easiest = min(products.values())
+    lo_rel, hi_rel = PAYLOAD_RELEASED_SHARE
+    return {
+        "THE_TWO_PARAMETERS_COLLAPSE_TO_THEIR_PRODUCT": (
+            "Only the product of the unbound fraction in tissue and the released share appears in "
+            "the inequality, so the target is one number and either parameter can pay for the "
+            "other. Brain mass cancels between the amount needed and the per-gram unit, which is a "
+            "property of the unit rather than a coincidence."),
+        "the_product_that_must_be_reached": (easiest, hardest),
+        "*** WHAT EACH PARAMETER MUST REACH, STATED AS A VALUE ***": (
+            f"At the hardest corner the product must reach {hardest:.2e}. With at least half the "
+            f"payload released ({hi_rel:.2f}) that is an unbound fraction in brain tissue of "
+            f"{hardest / hi_rel:.2e}; with only a twentieth released ({lo_rel:.2f}) it is "
+            f"{hardest / lo_rel:.2e}. At the easiest corner the same two values are "
+            f"{easiest / hi_rel:.2e} and {easiest / lo_rel:.2e}."),
+        "WHETHER_ANY_DEMONSTRATED_FORMULATION_REACHES_IT": (
+            f"THE RELEASED SHARE IS NOT THE PROBLEM: carriers of this class are measured releasing "
+            f"a fifth to three fifths of a lipophilic payload over days, so that term sits on the "
+            f"favourable side of its own prior and can be engineered further. THE UNBOUND FRACTION "
+            f"IS THE WHOLE QUESTION, and NO FORMULATION OF THIS MOLECULE HAS A PUBLISHED BRAIN "
+            f"UNBOUND FRACTION AT ALL -- so the answer is that no demonstrated formulation is known "
+            f"to reach it and none is known to fail it. The swept range for a molecule of this "
+            f"lipophilicity and protein binding, {UNBOUND_FRACTION_IN_BRAIN_TISSUE[0]:.0e} to "
+            f"{UNBOUND_FRACTION_IN_BRAIN_TISSUE[1]:.0e}, STRADDLES the "
+            f"{hardest / hi_rel:.1e} needed at favourable release."),
+        "*** SO THE CARRIER IS A TARGET AND NOT YET A CANDIDATE, AND THAT IS THE HONEST WORD ***": (
+            "A candidate is a thing that has been shown to do what the row needs. This has a "
+            "threshold, a unit, and a measurement anyone can make in brain homogenate without a "
+            "dog -- which is more than the row had this morning -- and no demonstration. IT IS A "
+            "TARGET. And because it fails the budget check while the spine is in the field, even "
+            "reaching the threshold would not make it a second closer by itself."),
     }

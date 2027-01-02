@@ -115,6 +115,10 @@ DECLARED: dict[str, str] = {    "the_verdicts_as_theorems.the_sensitiser_reconci
         "POTENCY_AND_EXPOSURE",
     "the_verdicts_as_theorems.the_carrier_sized_as_a_delivered_dose": "POTENCY_AND_EXPOSURE",
     "the_verdicts_as_theorems.the_two_backups_swept_jointly": "POTENCY_AND_EXPOSURE",
+    "the_verdicts_as_theorems.does_the_independence_carry_to_the_toxicity_budget": "TOXICITY",
+    "the_verdicts_as_theorems.the_realised_fraction_derived_here_rather_than_borrowed":
+        "POTENCY_AND_EXPOSURE",
+    "the_verdicts_as_theorems.what_each_carrier_parameter_must_reach": "POTENCY_AND_EXPOSURE",
     "the_verdicts_as_theorems.the_platelet_clearance_route_scored_as_a_transfer": "TOXICITY",
     "before_it_is_reported.the_order_of_work_checked": "RESIDUAL_BURDEN",
     "the_verdicts_as_theorems.where_the_withdrawn_exclusion_is_stated_in_prose": "RESIDUAL_BURDEN",

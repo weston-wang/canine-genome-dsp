@@ -119,6 +119,9 @@ def _the_two_axes_missed_entirely() -> dict:
     door = thm.the_consolidation_door_and_what_fits_through_it()
     phi = thm.what_realised_fraction_of_the_dish_the_door_needs()
     carr = thm.the_carrier_sized_as_a_delivered_dose()
+    budget = thm.does_the_independence_carry_to_the_toxicity_budget()
+    derived = thm.the_realised_fraction_derived_here_rather_than_borrowed()
+    target = thm.what_each_carrier_parameter_must_reach()
     from . import before_it_is_reported as bir
     gate = bir.the_gate_run_over_everything_standing()
     order = bir.the_order_of_work_checked()
@@ -130,6 +133,30 @@ def _the_two_axes_missed_entirely() -> dict:
         "the_figures_that_fail_the_gate_and_what_follows":
             gate["THE_TWO_THAT_FAIL_AND_WHAT_FOLLOWS"],
         "what_the_reporting_gate_cannot_do": gate["WHAT_THIS_GATE_CANNOT_DO"],
+        "the_carrier_fails_the_budget_check_the_branch_already_held":
+            budget["*** THE CARRIER FAILS THIS CHECK, AND THE BRANCH ALREADY SAID SO IN WORDS ***"],
+        "the_consolidation_route_passes_the_budget_check":
+            budget["*** AND THE CONSOLIDATION ROUTE PASSES IT, WHICH IS WHY THE TWO NOW DIVERGE ***"],
+        "the_charge_the_consolidation_route_does_not_carry":
+            budget["*** THE CHARGE THE CONSOLIDATION ROUTE DOES NOT CARRY, NAMED RATHER THAN WAVED "
+                   "AWAY ***"],
+        "the_favourable_re_reading_of_the_platelet_charge_refused":
+            budget["THE_FAVOURABLE_RE_READING_THAT_IS_OFFERED_AND_REFUSED"],
+        "why_the_borrowed_ceiling_is_not_needed":
+            derived["WHY_THE_BORROWED_CEILING_IS_NOT_NEEDED_AT_ALL"],
+        "the_per_effector_requirement_is_met_by_orders":
+            derived["*** AND IT IS MET BY ONE TO TWO ORDERS AT THE WORST CORNER ***"],
+        "what_the_consolidation_route_turns_on":
+            derived["WHAT_THE_ROUTE_THEREFORE_TURNS_ON, AND IT IS NOT POTENCY OR DELIVERY"],
+        "the_consolidation_routes_verdict_and_its_sub_kind":
+            derived["*** THE VERDICT, AND ITS SUB-KIND IS THE POINT ***"],
+        "what_each_carrier_parameter_must_reach":
+            target["*** WHAT EACH PARAMETER MUST REACH, STATED AS A VALUE ***"],
+        "whether_any_demonstrated_formulation_reaches_it":
+            target["WHETHER_ANY_DEMONSTRATED_FORMULATION_REACHES_IT"],
+        "the_carrier_is_a_target_and_not_yet_a_candidate":
+            target["*** SO THE CARRIER IS A TARGET AND NOT YET A CANDIDATE, AND THAT IS THE HONEST "
+                   "WORD ***"],
         "why_the_consolidation_route_is_the_independent_one":
             door["WHY_THIS_ROUTE_AND_NOT_ANOTHER"],
         "why_the_half_life_theorem_does_not_bite_on_a_living_effector":

@@ -2647,3 +2647,95 @@ def test_the_swept_share_is_not_offered_as_the_verdict():
         "*** AND WHY THE CARRIER'S SHARE MUST NOT BE READ AS THE ANSWER ***"], (
         "the carrier's share is driven by the shape of a prior on a two-decade unknown and must say "
         "so, or a reader takes 0.97 for a probability of success")
+
+
+def test_input_independence_does_not_carry_to_the_budget_and_the_check_separates_the_two():
+    """Two backups sharing no input can still share an organ with the radiation. One does."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    from canine_dsp.core import radiation_depth as rd
+    from canine_dsp.core import the_cns_stress_test as cns
+    out = thm.does_the_independence_carry_to_the_toxicity_budget()
+    spent = cns.MARROW_ALREADY_SPENT[cns.ADOPTED_TABLET_DOSE_MG]
+    room = out["marrow_room_left_by_field_share"]
+    for share, left in room.items():
+        assert abs(left - (1.0 - spent - share)) < 1e-9, (
+            "the room must be recomputed from the store, not typed: the whole finding is that the "
+            "field and the molecule land on one axis")
+    assert min(room.values()) <= 0.0, (
+        "at the unfavourable field share the marrow axis is already over before any platelet harm; "
+        "if that stops being true the carrier's budget refusal must be re-derived, not assumed")
+    assert "NOT A SECOND CLOSER WHILE THE SPINE IS IN THE FIELD" in out[
+        "*** THE CARRIER FAILS THIS CHECK, AND THE BRANCH ALREADY SAID SO IN WORDS ***"]
+    assert "already" in out[
+        "*** THE CARRIER FAILS THIS CHECK, AND THE BRANCH ALREADY SAID SO IN WORDS ***"].lower(), (
+        "it was on the branch before tonight and must not be reported as found")
+    assert "not to marrow" in out[
+        "*** AND THE CONSOLIDATION ROUTE PASSES IT, WHICH IS WHY THE TWO NOW DIVERGE ***"]
+    assert rd.MARROW_IN_THE_SPINAL_FIELD  # the field share is read from the store, not invented
+
+
+def test_the_uncharged_cns_term_is_named_and_not_netted():
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    out = thm.does_the_independence_carry_to_the_toxicity_budget()
+    key = ("*** THE CHARGE THE CONSOLIDATION ROUTE DOES NOT CARRY, NAMED RATHER THAN WAVED AWAY ***")
+    assert "NOTHING ON THIS BRANCH CHARGES IT" in out[key]
+    assert "never netted into it" in out[key], (
+        "an unexpressible cost is reported beside a verdict, never folded into it")
+    assert "FOURTH instance" in out[key], (
+        "this is a family this line tracks; losing the count loses the pattern")
+
+
+def test_the_flattering_re_reading_of_the_platelet_charge_is_refused():
+    """A favourable correction held because it flatters is the same defect as an unfavourable one
+    held because it does not."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    out = thm.does_the_independence_carry_to_the_toxicity_budget()
+    text = out["THE_FAVOURABLE_RE_READING_THAT_IS_OFFERED_AND_REFUSED"]
+    assert "REFUSED" in text
+    assert "bleeds" in text, (
+        "the reason is that the two loads are not independent in the patient even where they are "
+        "different organs; without that the refusal is arbitrary")
+    assert "conservative charge stands" in text
+
+
+def test_the_realised_fraction_is_derived_from_effector_biology_not_borrowed():
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    out = thm.the_realised_fraction_derived_here_rather_than_borrowed()
+    assert "refuses as a value" in out["WHY_THE_BORROWED_CEILING_IS_NOT_NEEDED_AT_ALL"]
+    key = "*** AND IT IS MET BY ONE TO TWO ORDERS AT THE WORST CORNER ***"
+    assert "SUPERSEDED" in out[key], (
+        "the 3-to-47-per-cent figure rested on a cross-line ceiling and must be marked superseded "
+        "where it is rendered, not merely left behind")
+    assert "CAPACITY IS NOT THE BINDING CONSTRAINT" in out[key]
+    lo, hi = thm.SERIAL_KILLING_TARGETS_PER_EFFECTOR_PER_DAY
+    assert lo < hi and lo > 0
+
+
+def test_the_consolidation_routes_verdict_names_a_sub_kind_that_differs_from_the_primarys():
+    """A second covering earns its keep by failing for an unrelated reason."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    rows = thm.WHY_EACH_UNCLOSED_ROW_IS_UNCLOSED
+    mark = rows["brain tissue, on a consolidation by a living effector"]
+    assert mark == "OPEN, BY HOST BIOLOGY", mark
+    out = thm.the_realised_fraction_derived_here_rather_than_borrowed()
+    verdict = out["*** THE VERDICT, AND ITS SUB-KIND IS THE POINT ***"]
+    for excluded in ("not deep enough", "not reachable", "unresolvable"):
+        assert excluded in verdict.lower(), (
+            "the verdict must say which sub-kinds it is NOT, because each names a different next step")
+    assert "different reason from the primary closer" in verdict.lower()
+
+
+def test_each_carrier_parameter_has_a_value_to_reach_and_the_honest_word_is_target():
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    out = thm.what_each_carrier_parameter_must_reach()
+    easiest, hardest = out["the_product_that_must_be_reached"]
+    assert 0.0 < easiest < hardest
+    lo_fu, hi_fu = thm.UNBOUND_FRACTION_IN_BRAIN_TISSUE
+    lo_rel, hi_rel = thm.PAYLOAD_RELEASED_SHARE
+    assert lo_fu < hardest / hi_rel < hi_fu, (
+        "the unbound fraction needed at favourable release must fall INSIDE its swept range, which "
+        "is what makes this a threshold rather than a refusal or a closure")
+    assert "NO FORMULATION OF THIS MOLECULE HAS A PUBLISHED BRAIN UNBOUND FRACTION" in out[
+        "WHETHER_ANY_DEMONSTRATED_FORMULATION_REACHES_IT"]
+    assert "IT IS A TARGET" in out[
+        "*** SO THE CARRIER IS A TARGET AND NOT YET A CANDIDATE, AND THAT IS THE HONEST WORD ***"]
