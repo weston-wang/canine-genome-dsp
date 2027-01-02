@@ -249,6 +249,15 @@ def the_row_is_close_to_its_threshold_in_both_directions() -> bool:
     return (THE_REQUIREMENT - store) < 0.001 and (THE_REQUIREMENT / steep) > 5.0
 
 
+#: Retrieval attempted and failed, recorded so the next pass does not repeat it.
+RETRIEVAL_ATTEMPTS = {
+    "PMC full text": "no PMC version exists -- pubmed_pmc linkset for 11167827 is empty",
+    "publisher DOI": "https://doi.org/10.1046/j.1365-2141.2001.02553.x redirects to onlinelibrary.wiley.com and "
+                     "returns a client error; nothing of the page retrieved",
+    "what is still untried": "an institutional copy, or the figure as reproduced in a later review that cites it "
+                             "(which would grade SECOND_HAND under rule 20(f) and sits below ABSTRACT_ONLY)",
+}
+
 #: What is actually outstanding, stated so it is not read as an assay dependency.
 WHAT_IS_OUTSTANDING = ("a dose-response curve that is ALREADY PUBLISHED (PMID 11167827) in a paper whose body this "
                        "environment cannot fetch. That is a statement about RETRIEVAL, not a proposed experiment, "

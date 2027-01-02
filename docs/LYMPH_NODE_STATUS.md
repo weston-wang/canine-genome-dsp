@@ -6808,3 +6808,8 @@ What is outstanding is **a curve that is already published**, in a paper whose b
 That is a statement about retrieval, not a proposed experiment — the distinction the bar on test-gated rows turns on.
 
 Stored as `lymphoma_access_inside_the_law.py`, 10 guards.
+
+**Retrieval attempted and failed** (recorded so the next pass does not repeat it): no PMC version exists — the
+`pubmed_pmc` linkset for 11167827 is empty — and the publisher DOI redirects to Wiley and returns a client error with
+nothing retrieved. Still untried: an institutional copy, or the figure as reproduced in a later review, which would
+grade SECOND_HAND and therefore sit *below* ABSTRACT_ONLY under rule 20(f).
