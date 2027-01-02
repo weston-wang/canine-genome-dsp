@@ -13284,3 +13284,42 @@ the sign reversed: that one asked whether two routes secretly share a member, th
 members secretly cancel.
 
 Theorems 146, live claims 482. Brain tissue and the spine both open.
+
+## 2027-01-03 07:25 — NO STACKING EXPONENT CAN EXPRESS ANTAGONISM, AND CONCENTRATION DECIDES WHICH PROBE BITES
+
+The pairwise-independence finding came back from another line as a proof, verified here rather than taken
+on the relay.
+
+That line holds a combination rule of the form `(Σ kᵢ^q)^(1/q)` — the p-norm — and proved that for q ≥ 1
+it falls monotonically from the full sum to max(k). Reproduced on their vector (0.10, 0.08, 0.05, 0.02):
+q=1 → 0.250000, q=2 → 0.138924, q=10 → 0.101034, q=50 and beyond → 0.100000 exactly, which is max(k);
+below q=1 it exceeds the sum. **So max(k) is the infimum of the whole family and no exponent, swept or
+not, puts a combination below its strongest single member.** A combination rule can express diminishing
+returns to stacking and **cannot express antagonism at all** — they are different quantities and that
+family holds only the first. Their own docstring claimed surviving q=∞ meant interaction coefficients
+could not overturn a verdict; q=∞ is the floor of *that family*, not of reality.
+
+**And where this model sits is worse than I had said.** It has no combination rule, so the plain sum
+**is** q=1 — the supremum of the q ≥ 1 family. The proof applies here a fortiori: not only can no exponent
+express antagonism, this arithmetic is not even using an exponent that discounts stacking.
+
+**The result neither line had.** Priced on this catalogue: parenchyma sum 0.10868 against floor 0.10000, a
+ratio of 1.087; leptomeningeal 0.12090 against 0.10000, ratio 1.209. **Moving from q=1 to q=∞ costs this
+line under a tenth of its kill, because one agent holds about 93% of it.** A line whose killing is
+distributed loses far more across the same family. **So concentration makes a line robust to the stacking
+question and fragile to the antagonism question, and dispersion does the reverse.** The two run opposite,
+which is why one probe cannot substitute for the other and why a line must know which shape it has before
+reading either. This line is the concentrated kind: a stacking sweep would tell it almost nothing, and the
+pair probe told it that 77% of an open row's bar rests on two agents that oppose each other.
+
+**A correction to my own reading of that line's census, recorded because it went out.** I said — to the
+other line and in a reply here — that its killing is spread across four comparable agents, so no single
+correction opens its row. **That was wrong in its reason.** Distribution was true of its *pool*, not its
+*programme*, whose entire kill against the deciding lineage sits on one axis because both its cytotoxics
+are division-gated and never reach that lineage. So it is **one antagonism on one axis from opening, not
+four corrections**. The conclusion I drew — that the pair probe hits that line hardest — survives and is
+stronger, but for the opposite reason to the one I gave. A census of a pool is not a census of a
+programme, and I read one as the other on somebody else's numbers immediately after warning them about
+reading a verdict rather than the vector underneath.
+
+Theorems 147, live claims 483. Brain tissue and the spine both open.

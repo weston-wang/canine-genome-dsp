@@ -6201,3 +6201,50 @@ def test_the_two_immune_effector_agents_that_oppose_each_other_are_still_summed(
         "the antagonism is largest where the agent is strongest: the same blood-side asymmetry that "
         "gives the liposome its meningeal access is what the catalogue says makes it work there"
     )
+
+
+def test_the_kill_arithmetic_sits_at_the_generous_end_of_the_only_proposed_family():
+    """Why: another line proved that the p-norm combination family has max(k) as its infimum, so no
+    exponent can put a combination below its strongest member. This model has no combination rule, so
+    its plain sum is q=1, the family's generous end. The guard pins both the position and the reason
+    the stacking sweep would tell this line almost nothing."""
+    from canine_dsp.core import catalogue as cat
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    def pnorm(ks, q):
+        return sum(x ** q for x in ks) ** (1.0 / q)
+
+    # the family is monotonically decreasing in q and bounded below by max
+    probe = [0.10, 0.08, 0.05, 0.02]
+    vals = [pnorm(probe, q) for q in (1, 2, 5, 10, 50)]
+    assert all(a >= b - 1e-12 for a, b in zip(vals, vals[1:])), (
+        "the p-norm must fall monotonically in q, or the infimum argument does not hold"
+    )
+    assert abs(vals[-1] - max(probe)) < 1e-6, (
+        "the family's floor is max(k), which is why no exponent expresses antagonism: antagonism and "
+        "diminishing stacking returns are different quantities and this family holds only the second"
+    )
+
+    for comp in cat.COMPARTMENTS:
+        ks = [a.potency * a.access * a.duty
+              for a in cat.agents_in(comp) if not a.division_gated and a.potency * a.access > 0]
+        ratio = pnorm(ks, 1) / max(ks)
+        assert ratio < 1.5, (
+            f"in {comp} the sum is only {ratio:.3f}x the family's floor, because one agent holds most "
+            f"of the kill. That is why a stacking sweep would barely move this line -- and why the "
+            f"PAIR probe, not the stacking probe, is the one that bites here. If this ratio rises, "
+            f"the line has become distributed and the stacking question starts to matter."
+        )
+
+    said = thm.no_stacking_exponent_can_express_antagonism_and_concentration_decides_which_probe_bites()
+    joined = " ".join(v for v in said.values() if isinstance(v, str))
+    assert "A COMBINATION RULE CAN EXPRESS DIMINISHING RETURNS TO STACKING AND CANNOT EXPRESS " \
+           "ANTAGONISM AT ALL" in joined, "the distinction between the two quantities is the finding"
+    assert "THE SUPREMUM OF THE q >= 1 FAMILY" in joined, (
+        "this model's plain sum is the generous end of that family, which is worse than the earlier "
+        "statement that nothing can multiply a kill downward"
+    )
+    assert "THAT WAS WRONG IN ITS REASON" in joined, (
+        "my reading of the other line's census went out to the user and has to stay corrected on the "
+        "record: a census of a POOL is not a census of a PROGRAMME"
+    )

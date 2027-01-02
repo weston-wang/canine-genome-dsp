@@ -7824,8 +7824,8 @@ def the_interstitial_route_scored_against_brain_tissue() -> dict:
 #: 100 rather than 99 because the census function below is itself one of them, and it is reached.
 #: That is the only legitimate reason this number moves; every other movement means a proposition
 #: was added or lost and the census must be re-run rather than the constant edited.
-PUBLIC_THEOREMS = 146
-THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 146
+PUBLIC_THEOREMS = 147
+THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 147
 THEOREMS_STILL_OWED_A_CONSUMER = 0
 
 
@@ -11124,6 +11124,73 @@ def the_programme_pairs_an_agent_that_depletes_the_effector_another_one_requires
             "them hold on the notes alone. IT IS THE SAME SHAPE AS THE SHARED-KILLING-STEP PROBE WITH "
             "THE SIGN REVERSED: that one asked whether two routes secretly share a member, this one "
             "asks whether two members secretly cancel."),
+    }
+
+
+def no_stacking_exponent_can_express_antagonism_and_concentration_decides_which_probe_bites() -> dict:
+    """Earned from another line's proof, verified here rather than taken on the relay, and it yields a
+    result neither line had: the two probes run in opposite directions with a line's concentration."""
+    from canine_dsp.core import catalogue as cat
+
+    def pnorm(ks, q):
+        return sum(x ** q for x in ks) ** (1.0 / q)
+
+    shape = {}
+    for comp in cat.COMPARTMENTS:
+        ks = [a.potency * a.access * a.duty
+              for a in cat.agents_in(comp) if not a.division_gated]
+        ks = [x for x in ks if x > 0]
+        shape[comp] = (pnorm(ks, 1), max(ks), pnorm(ks, 1) / max(ks))
+
+    paren = shape[cat.COMPARTMENTS[0]]
+    lepto = shape[cat.COMPARTMENTS[1]]
+
+    return {
+        "*** THE PROOF, VERIFIED HERE AND NOT TAKEN ON THE RELAY ***": (
+            "Another line holds a combination rule of the form (sum k_i**q)**(1/q) -- the p-norm -- and "
+            "proved that for q >= 1 it falls monotonically from the full sum to max(k). Reproduced on "
+            "their own vector (0.10, 0.08, 0.05, 0.02): q=1 gives 0.250000, q=2 0.138924, q=10 "
+            "0.101034, q=50 and beyond 0.100000 exactly, which is max(k); below q=1 it EXCEEDS the "
+            "sum. *** SO max(k) IS THE INFIMUM OF THE WHOLE FAMILY AND NO EXPONENT, SWEPT OR NOT, PUTS "
+            "A COMBINATION BELOW ITS STRONGEST SINGLE MEMBER. A COMBINATION RULE CAN EXPRESS "
+            "DIMINISHING RETURNS TO STACKING AND CANNOT EXPRESS ANTAGONISM AT ALL -- THEY ARE "
+            "DIFFERENT QUANTITIES AND ONE FAMILY HOLDS ONLY THE FIRST. *** Their own docstring claimed "
+            "that surviving q=infinity meant interaction coefficients could not overturn a verdict; "
+            "q=infinity is the floor of THAT FAMILY, not of reality, so surviving winner-takes-all "
+            "proves independence from STACKING and not from INTERACTION."),
+
+        "*** AND WHERE THIS MODEL SITS IN THAT FAMILY, WHICH IS WORSE THAN I HAD SAID ***": (
+            "This line has NO combination rule at all, so the plain sum IS q=1 -- THE SUPREMUM OF THE "
+            "q >= 1 FAMILY. The proof therefore applies here a fortiori: not only can no exponent "
+            "express antagonism, this model is not even using an exponent that discounts stacking. I "
+            "had recorded the gap as 'nothing can multiply a kill downward'; the sharper statement is "
+            "that the arithmetic sits at the most generous point of the only family anyone has "
+            "proposed, and that the family's floor would not help."),
+
+        f"*** THE RESULT NEITHER LINE HAD: THE TWO PROBES RUN OPPOSITE WITH CONCENTRATION ***": (
+            f"Priced on this catalogue: in invaded parenchyma sum {paren[0]:.5f} against floor "
+            f"{paren[1]:.5f}, a ratio of {paren[2]:.3f}; leptomeningeally {lepto[0]:.5f} against "
+            f"{lepto[1]:.5f}, ratio {lepto[2]:.3f}. *** MOVING FROM q=1 TO q=INFINITY COSTS THIS LINE "
+            f"UNDER A TENTH OF ITS KILL, BECAUSE ONE AGENT HOLDS ABOUT 93% OF IT. A line whose killing "
+            f"is DISTRIBUTED loses far more across the same family. SO CONCENTRATION MAKES A LINE "
+            f"ROBUST TO THE STACKING QUESTION AND FRAGILE TO THE ANTAGONISM QUESTION, AND DISPERSION "
+            f"DOES THE REVERSE. The two run in opposite directions, which is why one probe cannot "
+            f"substitute for the other and why a line must know which shape it has before reading "
+            f"either. *** This line is the concentrated kind: the stacking sweep would tell it almost "
+            f"nothing and the pair probe told it that 77% of an open row's bar rests on two agents "
+            f"that oppose each other."),
+
+        "*** A CORRECTION TO MY OWN READING OF THAT LINE'S CENSUS, RECORDED BECAUSE IT WENT OUT ***": (
+            "I told the user, and told that line, that its killing is spread across four comparable "
+            "agents so no single correction opens its row. THAT WAS WRONG IN ITS REASON. The line "
+            "corrects that distribution was true of its POOL and not of its PROGRAMME, whose entire "
+            "kill against the deciding lineage sits on ONE axis because both its cytotoxics are "
+            "division-gated and never reach that lineage. *** SO IT IS ONE ANTAGONISM ON ONE AXIS FROM "
+            "OPENING, NOT FOUR CORRECTIONS. The conclusion I drew -- that the pair probe hits that "
+            "line hardest -- survives and is STRONGER, but for the opposite reason to the one I gave, "
+            "which is exactly the kind of right-answer-wrong-reason that travels unchecked. A CENSUS "
+            "OF A POOL IS NOT A CENSUS OF A PROGRAMME, and I read one as the other on somebody else's "
+            "numbers after warning them about reading a verdict rather than the vector underneath.*"),
     }
 
 
