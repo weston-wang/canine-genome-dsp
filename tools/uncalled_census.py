@@ -182,6 +182,7 @@ _M146_GUARD = (
 )
 
 DECLARED = {
+    "the_candidate_is_recorded_with_its_negative_and_neither_is_scored": _M146_GUARD,
     "methotrexate_is_refused_on_kill_and_the_derivation_is_not_owed": _M146_GUARD,
     "the_rows_do_not_share_an_inequality_and_the_thin_margin_is_not_reported": _M146_GUARD,
     "the_engager_closure_is_refused_and_the_stratum_defect_is_recorded": _M146_GUARD,

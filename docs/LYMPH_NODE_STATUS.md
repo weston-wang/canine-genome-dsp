@@ -8698,3 +8698,49 @@ construct 0.05950) all load a spent axis and are refused on budget. The one agen
 0.00139 and is refused on kill. **The row is not waiting on a better figure for any of them: it needs an agent
 that is simultaneously non-division-gated and charged on a free axis, and the catalogue contains no such agent.**
 That is a property of the catalogue, stated as one, rather than a probability.
+
+## M.206 -- A CANDIDATE MATCHING THE M.205 SHAPE, RECORDED WITH ITS NEGATIVE AND NOT SCORED
+
+M.205 named the shape needed: non-division-gated kill on a free axis, reaching the intact barrier. **Marizomib
+matches it.** It also carries a 749-patient randomised negative. Stored as `lymphoma_marizomib_candidate.py`, one
+guard. **Every figure below is ABSTRACT_ONLY, which under rule 21(b) caps anything derived from them at
+ABSTRACT_ONLY. Nothing is scored and nothing may be until the reads below are done in full.** Row open at M.147,
+open now.
+
+**WHY IT MATCHES.** PMID 26681765 (Di, Neuro-Oncology 2016, PMC4864261): marizomib distributes into brain at **30%
+of blood levels in rats** and inhibits baseline chymotrypsin-like proteasome activity by **>30% in monkey brain
+tissue** -- a pharmacodynamic readout in the compartment at issue, rule 14's preferred proxy rather than an
+inference into it. The same abstract states **bortezomib and carfilzomib have little activity against malignant
+gliomas in vivo**, so the class does not transfer and marizomib is the member that does. Proteasome inhibition is
+**not division-gated** (it kills quiescent plasma cells), which is precisely the property M.205 showed
+methotrexate lacks. And PMID 27117181 (Harrison, Clin Cancer Res 2016, 86 patients): *"Marizomib does not exhibit
+the severe peripheral neuropathy or hematologic toxicity observed with other proteasome inhibitors"* -- **MARROW is
+this row's axis at 1.200, and sparing it is exactly what the brief asks for.**
+
+**A CONFOUND CAUGHT BEFORE IT WAS USED, AND IT WOULD HAVE MIS-CHARGED THE AXIS.** PMID 29076150 reports grade >=3
+neutropenia 29%, anaemia 11%, thrombocytopenia 11%, which would charge marizomib ~0.87 on MARROW and refuse it
+outright. **That arm is marizomib PLUS POMALIDOMIDE plus dexamethasone, and pomalidomide is itself
+myelosuppressive** -- the figure is an outcome of the combination and already contains the partner's marrow
+toxicity, so charging it to marizomib double-counts (rule 21(c) exactly). The single-agent study is the right
+source on the merits. The confound runs in the **favourable** direction, so it is recorded for that reason, and
+the combination figure stays on the record rather than being dropped.
+
+**THE NEGATIVE, RECORDED BEFORE THE FAVOURABLE FIGURES ARE WORKED.** PMID 38502052 (Roth, Neuro-Oncology 2024),
+EORTC 1709 / CCTG CE.8, phase 3, 749 randomised: OS 17 vs 16.5 months (HR 1.04, p=.64), PFS 6.0 vs 6.3 (HR 0.97,
+p=.67), MGMT-unmethylated 14.5 vs 15.1 (HR 1.13, p=.27), **more grade 3/4 events in the marizomib arm**. It
+measures marizomib's added benefit on top of TMZ/RT in newly diagnosed glioblastoma and finds none. Under the
+standing rule that is **indirect** for this line -- another tumour, another backbone, a different proteasome
+dependence, and the class does have measured lymphoid activity (bortezomib is licensed in myeloma and mantle
+cell). **But indirect is not dismissed: a null in 749 randomised patients is the strongest single piece of
+evidence about this compound in a brain compartment that exists, the added grade 3/4 events bear on a budget this
+row has no room in, and it may well refuse the candidate.**
+
+Rule 20(f): PMID 40439869, the review framing marizomib's clinical failure, **carries a published correction at
+PMID 40576723, UNREAD**. Nothing here depends on it, but the notice was returned and is recorded.
+
+**READS OWED BEFORE ANY NUMBER IS SCORED**, named so the next pass does not score from abstracts: Di 2016 in full
+(is the 30% a measured ratio or modelled, in what matrix, at what time -- and **a PD inhibition percentage is not
+an access fraction and must not be substituted for one**, which is the M.200 coincidence-of-units trap); Harrison
+2016 in full (grade 3/4 rates by organ, since "no hematologic toxicity" is not a rate); Roth 2024 in full (which
+events were added, which decides the axis, and whether the null has a mechanism that would transfer to a lymphoid
+target); and the unsearched canine question -- any proteasome-inhibitor exposure in dogs, in any language.
