@@ -4553,3 +4553,30 @@ def test_the_windows_two_uses_stay_duals_and_the_clean_result_keeps_its_reason()
         "above the prior's floor the central reading has become the generous one")
 
     assert "CLOSES_NOTHING" in out, "three clean checks move no verdict and must not read as progress"
+
+
+def test_the_on_target_charge_never_claims_to_cover_the_population_its_anchors_exclude():
+    """The swept normal-scavenger rate is anchored on two liposome depletions, and the rat one reports
+    that microglia were NOT depleted. Asserts the record says which populations the gate actually covers,
+    so "the gate passes at both ends" cannot be read as covering the irreplaceable one.
+    """
+    from canine_dsp.core import metabolic, the_evidence_register as reg
+    import inspect
+
+    src = inspect.getsource(metabolic)
+    assert "did NOT deplete the microglial cells" in src or "NOT DEPLETE MICROGLIA" in src.upper(), (
+        "the anchor's own exclusion must sit beside the anchor; without it the rate reads as covering "
+        "every normal macrophage and the comment above it says 'wherever they are'")
+    assert "RECOVERABLE ONE" in src.upper(), (
+        "what makes the priced populations affordable is that they come back; that is the reason, and "
+        "a guard on the rate's value would not catch its loss")
+
+    entry = reg.FORWARD["bispecific engager, antibody-drug conjugate and radionuclide against CD204"]
+    closes = entry["what_it_would_close"]
+    assert "RECOVERABLE POPULATIONS ONLY" in closes.upper(), (
+        "the narrowing must travel with the claim it narrows, not live only in metabolic.py")
+    assert "still PRICED rather than a veto" in closes, (
+        "this narrows the charge and does not convert it into a refusal; the project charges harm and "
+        "does not veto on it, and the priced part remains affordable")
+    assert "PRICED AT NOTHING" in closes.upper(), (
+        "an unmeasured harm priced at zero is the defect being recorded; naming it is the whole point")

@@ -568,6 +568,45 @@ is also why age is not an input to this search at all.
   concentration, with a pan-caspase rescue (PMID 39204194). The permitted-endpoint list was too
   NARROW, not wrong.
 
+## 2027-01-02 13:45 -- THE SAFETY FIGURE BEHIND THIS AGENT WAS MEASURED ON THE WRONG CELLS
+
+The lymph node line passed back a sharper version of its own lesson: when a relayed question sends you to
+the literature, grep not the question's subject but **the agent's own entry** -- all three of the things it
+had missed were in fields attached to the agent it was evaluating. Run here on the CD204 cell product, the
+consolidation both open rows rest on.
+
+It found something at once, and it is a defect of mine rather than a gap. The normal-macrophage expression
+of CD204 was **already on this record in four places and already priced** -- `metabolic.NORMAL_SCAVENGER_
+HARM_DEATHS` at (1, 5) over a cohort of 20, swept at both ends, labelled a class assumption;
+`the_evidence_register` stating the gate passes at both ends; `buildable` charging it on the immune axis;
+`toxicity` naming on-target depletion of normal macrophage lineage. So the record was handling it the way
+this project requires -- harm charged, not used as a veto.
+
+**But the class anchor does not measure the population that matters.** According to PubMed, PMID 11438173
+([DOI](https://doi.org/10.1016/s0165-5728(01)00282-x), Polfliet et al., J Neuroimmunol 2001) states in its
+own abstract that *clodronate liposomes did not deplete the microglial cells*. What it depletes is the
+**perivascular and meningeal** macrophages, and those are what repopulate from day 14; its peripheral effect
+is "temporal and mild ... restored within 1 week". Every population in that anchor is a recoverable one, and
+the one that cannot be rebuilt is not in it at all. The comment above the figure read "depletes normal
+scavenger cells *wherever they are*", which is wider than the evidence beneath it.
+
+So the swept rate and the gate that passes at both ends cover the recoverable populations and price the
+microglial one at nothing, because nothing here measures it. That runs against the programme -- the
+reassurance is narrower than it reads -- and is applied in place rather than filed as a caveat, in both
+modules, with a guard asserting the narrowing travels with the claim.
+
+What it does **not** establish: sparing microglia is a property of a liposome's uptake, not of the CD204
+target, so it says nothing about whether a CD204-directed product would spare them. The charge stays a
+charge and the priced part stays affordable; what is withdrawn is that the gate covers the whole on-target
+cost.
+
+It also sharpens yesterday's charge-versus-veto finding rather than contradicting it: the split was derived
+from lineage origin, and this record's own source now shows the measured anchors sit entirely on the
+recoverable side of it.
+
+No row moved. Brain tissue and the spine remain open, and the counts are unchanged.
+
+
 ## 2027-01-02 13:20 -- THREE RELAYED CHECKS, ALL CLEAN, AND TWO WERE ANSWERED BEFORE THEY WERE ASKED
 
 The spleen line found a figure serving as an efficacy numerator and a harm exposure denominator at once,

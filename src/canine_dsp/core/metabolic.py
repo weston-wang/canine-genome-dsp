@@ -426,6 +426,17 @@ def the_marrow_on_a_depletion_and_a_targeted_product(n: int = 40_000, seed: int 
 #: take the drug CLASS at its maximum effect and label it a class assumption, not a measurement.
 #: The class evidence, all of it from depleting these same cells with liposomes:
 #:   rat, one dose into the ventricle: the population is gone and refills from day 14 (PMID 11438173)
+#:   *** THAT ANCHOR DOES NOT MEASURE MICROGLIA AND THE PAPER SAYS SO IN ITS OWN ABSTRACT, READ
+#:   2027-01-02: 'Clodronate liposomes did NOT deplete the microglial cells.' What it depletes is the
+#:   PERIVASCULAR AND MENINGEAL macrophages, and those are what repopulate from day 14; the peripheral
+#:   effect it reports is 'temporal and mild ... restored within 1 week'. SO EVERY POPULATION IN THIS
+#:   ANCHOR IS A RECOVERABLE ONE, AND THE ONE THAT CANNOT BE REBUILT IS NOT IN IT AT ALL. The comment
+#:   above said 'depletes normal scavenger cells WHEREVER THEY ARE', which is wider than the evidence
+#:   under it: the swept rate and the gate that passes at both ends cover the recoverable populations
+#:   and price the microglial one at nothing, because nothing here measures it. THAT RUNS AGAINST THE
+#:   PROGRAMME -- the reassurance is narrower than it reads -- and is applied here rather than filed.
+#:   Note what it does NOT establish: sparing microglia is a property of a LIPOSOME's uptake, not of
+#:   the CD204 target, so it says nothing about whether a CD204-directed product would spare them.
 #:   mouse, depleted then infected: 9 of 12 reached the end point against 1 of 9 (PMID 40988032)
 #: Direction only, so the rate is declared as a range over the whole course and swept at both ends.
 NORMAL_SCAVENGER_HARM_DEATHS = (1, 5)        # over a cohort of 20, i.e. 5% to 25% of the course

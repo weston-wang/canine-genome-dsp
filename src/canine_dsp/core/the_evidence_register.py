@@ -206,7 +206,7 @@ FORWARD.update({
                                "add a marrow-limiting payload to the same antibody and are not swept. "
                                "CD204 is on normal macrophages; that harm is PRICED in "
                                "metabolic.NORMAL_SCAVENGER_HARM_DEATHS as a class assumption at "
-                               "maximum effect and the gate passes at both ends.",
+                               "maximum effect and the gate passes at both ends. *** NARROWED 2027-01-02: THE GATE PASSES ON THE RECOVERABLE POPULATIONS ONLY. Both class anchors behind that rate are liposome depletions, and the rat one states that clodronate liposomes DID NOT DEPLETE MICROGLIA (PMID 11438173) -- what it depletes is perivascular and meningeal macrophages, repopulating from day 14, with the peripheral effect restored within a week. Microglia are established before birth and maintained by local self-renewal, so they are the population this charge cannot cover, AND THEY ARE PRICED AT NOTHING BECAUSE NOTHING MEASURES THEM. The harm is still PRICED rather than a veto, and the priced part is still affordable; what is withdrawn is that the gate covers the whole on-target cost. ***",
         "rate": "DERIVED and swept for the engager over the cell-kill grid at antibody access.",
         "kept_by": "core/buildable.py",
     },
