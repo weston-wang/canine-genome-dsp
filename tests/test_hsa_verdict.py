@@ -2620,3 +2620,38 @@ def test_p72_the_refusal_clears_by_an_inequality_and_the_factor_is_computed_from
     assert live["kappa_median"] == c["kappa median"], "reported kappa must equal the computed one"
     assert live["share_reaching_the_clearing_threshold_alone"] == c["share reaching it"]
     assert abs(c["clearing threshold"] / c["kappa median"] - c["factor needed to cross"]) < 0.05
+
+
+# --- P73: the implied exponent --------------------------------------------------------------------
+
+def test_p73_the_reported_critical_exponents_are_the_computed_ones():
+    r = P.p73_the_implied_exponent()
+    stored = r["store"]["critical_exponent"]
+    live = r["computed_critical_exponent"]
+    assert abs(live["worst cell, R_mech median"] - stored["worst cell, R_mech median"]) < 0.002
+    assert abs(live["easiest requirement, R_mech max"] - stored["easiest requirement, R_mech max"]) < 0.002
+
+
+def test_p73_the_exponent_is_load_bearing_not_inert():
+    """At h = 0 the delivery term contributes nothing and R_mech alone must fail every cell. If an
+    edit ever makes R_mech reach the easiest requirement on its own, the exponent stops deciding the
+    row and this whole proposition has to be re-scored rather than left standing."""
+    r = P.p73_the_implied_exponent()
+    assert r["at_h_zero_does_any_cell_close"] is False
+    assert r["R_mech"]["max"] < r["requirements"]["easiest"]
+
+
+def test_p73_the_condition_is_recorded_as_a_condition_not_a_closure_or_a_refusal():
+    s = P.THE_IMPLIED_EXPONENT
+    assert "NOT THE VERDICT" in s["what_changes"]
+    assert "condition and not as a closure or a refusal" in s["what_changes"]
+    # the damaging ordering must stay NOT excluded; claiming otherwise reads the premise as evidence
+    assert "NOT established by the low Kp,uu" in s["what_i_got_wrong_first_and_corrected_before_reporting"]
+    assert "both saturated" in s["the_three_admissible_orderings"]
+
+
+def test_p73_the_saturation_result_is_credited_to_the_axis_it_was_applied_on():
+    s = P.THE_IMPLIED_EXPONENT["this_line_already_knew_the_effect_saturates"]
+    assert "DOSE axis" in s and "COMPARTMENT axis" in s, (
+        "the point is that the line's own saturation result was applied on one axis and not the "
+        "other; losing that wording loses the finding")

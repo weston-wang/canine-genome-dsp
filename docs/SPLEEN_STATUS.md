@@ -9187,3 +9187,61 @@ Recorded so the two are known to be one item.
 Stored as `hsa_proofs.THE_EXTRAPOLATION_AND_RANGE_END_CHECKS`, three guards including one that asserts
 the boundary is located rather than asserted to be far away, and one that recomputes the crossing factor
 from the live function.
+
+## 2027-01-02 — P73: the identity implies an exponent of 1, and nobody wrote it down
+
+Relayed from the lymph node line: *ask which of a verdict's inputs is a SHAPE rather than a value, because
+no sweep over stored numbers finds one.* They pointed at `R = R_mech × R_deliv`. They were right to.
+
+**What the identity assumes.** R is a ratio of radiosensitising **effect**; `R_deliv` is a ratio of unbound
+**concentration**. Writing R as their product asserts that effect is linear in concentration. Explicitly:
+R = R_mech × (concentration ratio)^h, and the stored identity is h = 1.
+
+**This line already knew the effect saturates.** P16 is a saturation result and P54 used it — "BENEFIT is
+CONCAVE because the enhancement saturates (P16)". The concavity was established on the **dose** axis and
+never applied to the **compartment** axis, where the same curve decides whether a concentration advantage
+becomes a selectivity advantage at all.
+
+**The critical exponent**, at the measured olaparib tumour-to-normal ratio of 4.07:
+
+| requirement | R_mech | h\* |
+|---|---|---|
+| easiest, 1.3659 | median 1.104 | 0.152 |
+| easiest, 1.3659 | max 1.221 | 0.080 |
+| worst cell, 1.5267 | median 1.104 | 0.231 |
+| worst cell, 1.5267 | max 1.221 | 0.159 |
+
+**The row survives any exponent above about a quarter, and fails everywhere at h = 0.** At full saturation
+the delivery term contributes nothing and R = R_mech, whose maximum is 1.221 against an easiest requirement
+of 1.3659, so a fully saturated enhancement closes no cell at any fractionation. The exponent is
+load-bearing, not inert — which is the lymph node finding exactly: the verdict turns on a shape nobody
+examined, while the access figure this line spent sessions narrowing moves it much less.
+
+**A latent tension in the store, the same issue one level down.** `S_full` is labelled "class range AT FULL
+EFFECT" and both compartments are computed from it, so `R_mech` is a ratio at **matched, full** exposure and
+`R_deliv` supplies the **unmatched** part. The product is the correct composition for h = 1, but the
+coherence of the two factors rests on a dose-response form that appears in neither.
+
+**Where the exponent sits, as far as structure decides it.** The exponent is a local slope, so the question
+is where each compartment sits relative to the saturation knee. Only three orderings are admissible, since
+the tumour concentration exceeds the normal-brain one by construction:
+
+- both below the knee — h = 1 exactly, the stored identity is right;
+- tumour saturated, normal brain below — R = E_max/(k·C_b), which *rises* as C_b falls, so the product form
+  **understates** selectivity;
+- both saturated — h = 0, the product overstates, and the row fails.
+
+**Corrected before reporting:** I first wrote that the row's premise of low normal-brain exposure excludes
+the third case. It does not. Kp,uu ≤ 0.12 of an unbound plasma concentration orders of magnitude above a
+nanomolar PARP-inhibition IC50 can still saturate the target in normal brain. "Brain is below the knee" is
+**not** established by the low Kp,uu, and claiming it would have been reading the premise as evidence.
+
+**What changes.** Not the verdict: the row is UNDECIDED ON DELIVERY with one closer, as before. The
+**requirement list** changes — closure at this site carries a previously invisible condition, h ≥ 0.231 at
+the worst cell, meaning the enhancement must not be more than about three-quarters saturated across the
+compartment pair. A condition on a shape, recorded as a condition and not as a closure or a refusal. This
+line's own P16 is the nearest evidence for it, applied on the wrong axis.
+
+Stored as `hsa_proofs.p73_the_implied_exponent()` with `THE_IMPLIED_EXPONENT`, four guards including one
+asserting the exponent stays load-bearing (if R_mech ever reaches the easiest requirement alone, the whole
+proposition must be re-scored) and one holding the both-saturated ordering as NOT excluded.

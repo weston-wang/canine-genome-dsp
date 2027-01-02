@@ -8328,3 +8328,143 @@ THE_EXTRAPOLATION_AND_RANGE_END_CHECKS = {
         ),
     },
 }
+
+
+# =================================================================================================
+# P73. THE IDENTITY R = R_mech x R_deliv IMPLIES AN EXPONENT OF 1, AND NOBODY WROTE IT DOWN.
+# =================================================================================================
+#
+# Relayed from the lymph-node line: "ask which of a verdict's inputs is a SHAPE rather than a value,
+# because no sweep over stored numbers finds one." Their closer multiplied a kill rate by a
+# concentration ratio, valid only if kill is linear in concentration, which an IC50 relationship is
+# not; at an implied exponent of 2 the closer contributed nothing. They pointed at this identity.
+# THEY WERE RIGHT TO. IT IS THE SAME SHAPE AND IT IS LOAD-BEARING HERE TOO.
+#
+# WHAT THE IDENTITY ASSUMES. R is a ratio of radiosensitising EFFECT between two compartments;
+# R_deliv is a ratio of unbound CONCENTRATION. Writing R = R_mech x R_deliv therefore asserts that
+# effect is LINEAR IN CONCENTRATION. Written with the exponent explicit,
+#
+#       R = R_mech x (concentration ratio) ** h,      and the stored identity is h = 1.
+#
+# THIS LINE ALREADY KNEW THE EFFECT SATURATES. P16 is a saturation result and P54 used it: "BENEFIT
+# is CONCAVE because the enhancement saturates (P16)". So the concavity was established, applied to
+# the DOSE axis, and never applied to the COMPARTMENT axis, where the same curve decides whether a
+# concentration advantage becomes a selectivity advantage at all.
+#
+# THE CRITICAL EXPONENT, COMPUTED. h* = ln(R* / R_mech) / ln(ratio), at the measured olaparib
+# tumour-to-normal ratio of 4.07:
+#
+#       requirement        R_mech        h*       closure needs h above
+#       easiest  1.3659    median 1.104  0.152
+#       easiest  1.3659    max    1.221  0.080
+#       worst    1.5267    median 1.104  0.231
+#       worst    1.5267    max    1.221  0.159
+#
+# *** SO THE ROW SURVIVES ANY EXPONENT ABOVE ABOUT A QUARTER, AND FAILS EVERYWHERE AT h = 0. *** At
+# full saturation the delivery term contributes nothing and R = R_mech, whose MAXIMUM is 1.221
+# against an EASIEST requirement of 1.3659 -- so a fully saturated enhancement closes no cell at any
+# fractionation. The exponent is load-bearing, not inert, which is exactly the lymph-node finding:
+# the verdict turns on a shape nobody had examined, while the access figure this line spent sessions
+# narrowing moves it much less.
+#
+# AND THERE IS A LATENT TENSION IN THE STORE, WHICH IS THE SAME ISSUE ONE LEVEL DOWN. S_full is
+# labelled "class range AT FULL EFFECT" and BOTH compartments are computed from it, so R_mech is a
+# ratio at MATCHED, FULL exposure in tumour and normal brain. Multiplying that by a concentration
+# ratio then supplies the UNMATCHED part. The two are orthogonal and the product is right only under
+# a stated dose-response; none is stated anywhere in the module. Read without one, R_mech grants
+# normal brain its full effect while R_deliv simultaneously claims normal brain has less drug and
+# therefore less effect. THAT IS NOT A NUMERICAL ERROR -- the product is the correct composition for
+# h = 1 -- but the coherence of the two factors rests on an assumption that appears in neither.
+#
+# WHERE THE EXPONENT ACTUALLY SITS, AS FAR AS THE STRUCTURE DECIDES IT. The exponent is a LOCAL
+# SLOPE, so the question is where each compartment sits relative to the saturation knee, and only
+# three orderings are admissible because the tumour concentration exceeds the normal-brain one by
+# construction (the measured ratio is 4.07 > 1):
+#   * BOTH BELOW THE KNEE: h = 1 exactly, the stored identity is right.
+#   * TUMOUR SATURATED, NORMAL BRAIN BELOW: R = E_max / (k C_b), which RISES as C_b falls, FASTER
+#     than the linear ratio. The product form UNDERSTATES selectivity here.
+#   * BOTH SATURATED: h = 0, the product overstates, and the row fails.
+# THE THIRD IS THE ONLY DAMAGING ONE AND IT IS NOT EXCLUDED. I first wrote that the row's premise of
+# low normal-brain exposure rules it out, AND THAT IS WRONG: Kp,uu <= 0.12 of an unbound plasma
+# concentration that is itself orders of magnitude above a nanomolar PARP-inhibition IC50 can still
+# saturate the target in normal brain. So "brain is below the knee" is NOT established by the low
+# Kp,uu, and claiming it would have been reading the premise as evidence.
+#
+# WHAT THIS DOES TO THE ROW. NOTHING TO THE VERDICT: the row is UNDECIDED ON DELIVERY and has one
+# closer, as it was. What changes is the REQUIREMENT LIST -- closure at this site now carries a
+# condition that was previously invisible, h >= 0.231 at the worst cell, i.e. the enhancement must
+# not be more than about three-quarters saturated across the compartment pair. That is a condition on
+# a SHAPE, and this line's own P16 is the nearest evidence for it, applied on the wrong axis.
+# Recorded as a CONDITION, not as a closure and not as a refusal.
+
+THE_IMPLIED_EXPONENT = {
+    "the_identity": "R = R_mech x R_deliv",
+    "what_it_assumes": "that radiosensitising EFFECT is linear in unbound CONCENTRATION, because "
+                       "R is a ratio of effects and R_deliv is a ratio of concentrations. Written "
+                       "out: R = R_mech x (concentration ratio) ** h, with the stored identity h = 1.",
+    "this_line_already_knew_the_effect_saturates": (
+        "P16 is a saturation result and P54 used it ('BENEFIT is CONCAVE because the enhancement "
+        "saturates'). The concavity was established on the DOSE axis and never applied to the "
+        "COMPARTMENT axis, where the same curve decides whether a concentration advantage becomes a "
+        "selectivity advantage at all."
+    ),
+    "critical_exponent": {
+        "easiest requirement, R_mech median": 0.152,
+        "easiest requirement, R_mech max": 0.080,
+        "worst cell, R_mech median": 0.231,
+        "worst cell, R_mech max": 0.159,
+    },
+    "at_full_saturation_the_row_fails_everywhere": (
+        "h = 0 gives R = R_mech, whose maximum is 1.221 against an easiest requirement of 1.3659, "
+        "so a fully saturated enhancement closes no cell at any fractionation. The exponent is "
+        "load-bearing, not inert."
+    ),
+    "the_latent_tension_in_the_store": (
+        "S_full is labelled 'class range AT FULL EFFECT' and both compartments are computed from it, "
+        "so R_mech is a ratio at MATCHED full exposure and R_deliv supplies the unmatched part. The "
+        "product is the correct composition for h = 1, but the coherence of the two factors rests on "
+        "a dose-response form that appears in neither."
+    ),
+    "the_three_admissible_orderings": {
+        "both below the knee": "h = 1 exactly; the stored identity is right",
+        "tumour saturated, normal brain below": "R = E_max / (k C_b), which RISES as C_b falls, so "
+                                                "the product form UNDERSTATES selectivity",
+        "both saturated": "h = 0; the product overstates and the row fails",
+    },
+    "what_i_got_wrong_first_and_corrected_before_reporting": (
+        "I wrote that the row's premise of low normal-brain exposure excludes the both-saturated "
+        "case. It does not: Kp,uu <= 0.12 of an unbound plasma concentration orders of magnitude "
+        "above a nanomolar PARP-inhibition IC50 can still saturate the target in normal brain. "
+        "'Brain is below the knee' is NOT established by the low Kp,uu, and claiming it would have "
+        "been reading the premise as evidence."
+    ),
+    "what_changes": (
+        "NOT THE VERDICT -- the row is UNDECIDED ON DELIVERY with one closer, as before. The "
+        "REQUIREMENT LIST changes: closure at this site carries a previously invisible condition, "
+        "h >= 0.231 at the worst cell, i.e. the enhancement must not be more than about "
+        "three-quarters saturated across the compartment pair. A condition on a SHAPE, recorded as a "
+        "condition and not as a closure or a refusal."
+    ),
+}
+
+
+def p73_the_implied_exponent(ratio: float = 4.07) -> dict:
+    """Recompute the critical exponent from the store, so the reported figures cannot drift."""
+    import math
+    rm = {"median": 1 + CYCLING_SHARE_MEASURED["median"] * 0.4,
+          "max": 1 + CYCLING_SHARE_MEASURED["max"] * 0.4}
+    need = {"%s, %d fx" % (s, n): differential_needed(g, n)
+            for s, g in STRATUM_GROWTH.items() for n in (1, 5)}
+    easiest, worst = min(need.values()), max(need.values())
+    crit = {}
+    for lab, R in (("easiest requirement", easiest), ("worst cell", worst)):
+        for rl, rv in rm.items():
+            crit["%s, R_mech %s" % (lab, rl)] = round(math.log(R / rv) / math.log(ratio), 3)
+    return {
+        "store": THE_IMPLIED_EXPONENT,
+        "computed_critical_exponent": crit,
+        "R_mech": {k: round(v, 4) for k, v in rm.items()},
+        "requirements": {"easiest": round(easiest, 4), "worst": round(worst, 4)},
+        "at_h_zero_does_any_cell_close": bool(rm["max"] >= easiest),
+        "the_condition_this_adds": round(max(crit.values()), 3),
+    }
