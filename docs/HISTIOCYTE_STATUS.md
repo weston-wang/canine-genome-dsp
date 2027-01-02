@@ -568,6 +568,56 @@ is also why age is not an input to this search at all.
   concentration, with a pan-caspase rescue (PMID 39204194). The permitted-endpoint list was too
   NARROW, not wrong.
 
+## 2027-01-02 15:00 -- THE EFFECTOR DOSE IS A LEVER THE BRIEF LEFT OUT
+
+The lymph node line corrected a rule relayed into the brief: "a rate below growth removes nothing at any
+value" is true of an agent expected to clear **alone** and false of a combination member, whose contribution
+sums. Applied here it reaches further than the correction stated.
+
+**The stored requirement is per effector.** It is (fraction of targets needed per day) / (E:T), so M times
+the effectors lowers the requirement per effector M-fold and raises the tolerable suppression M-fold. The
+brief stated the axis condition only for an agent *added* to the programme and treated the existing
+consolidation's dose as fixed. It is not fixed. A row short of one quantity should have had every lever on
+that quantity enumerated before a search was written, so this is a correction to the brief rather than to a
+verdict.
+
+| effector dose | clears inside the window | clears eventually |
+|---|---|---|
+| 1.00x (brief as written) | 120x to 480x | **187x to 747x** |
+| 1.40x (axis cap, antibody kept) | 168x to 672x | 262x to 1046x |
+| 2.00x (axis cap, antibody dropped) | 240x to 960x | 374x to 1495x |
+
+The bolded pair reproduces the stored bars exactly, and that is the positive control. **Two reconstructions
+of this quantity in the same hour were wrong** -- one inverted the supply term and returned 2-fold, the
+other confused the requirement ceiling (1/(E:T) per effector) with the supply -- and both were caught only
+by checking against the stored figures instead of publishing the reconstruction. A derived quantity that
+does not reproduce the stored one at the stored inputs is not a refinement of it.
+
+**What buys the widening is a reason for suspicion rather than comfort.** It is bought by dropping the
+checkpoint antibody, which this branch's own agent-reachability census found reaches no reported claim and
+which is held behind an uncited 0.02 logs/day figure that is below growth and so cannot occupy the
+persistence route at all. The widening therefore appears to cost nothing the record can see, and a gain that
+costs nothing is usually a cost the model cannot represent. Its removal must be re-scored per site under
+this project's rule that nothing is credited to a departed agent, not assumed free.
+
+**The assumption, in the generous direction:** harm is taken to scale linearly with effector dose. Cytokine
+release is this product's dose-limiting event and it is the mechanism rather than an off-target effect, and
+mechanism-driven harm typically scales worse than linearly. No canine dose-toxicity curve exists for a cell
+product in brain. So 1.40 and 2.00 are ceilings on the dose and the widening is an upper bound on the
+widening -- stated rather than swept, because a flat sweep over an unmeasured curve is generous, not neutral.
+
+**Closes nothing, and the reason is exact:** the suppression fold is unmeasured and unbounded above.
+Multiplying the tolerable value by at most two does not close a row whose unknown has no upper bound.
+
+The brief now also says which half a candidate is filtered for, which is what the relayed correction turns
+on. As an **addition** the row is budget-limited: 0.20 of CNS_LOCAL is free, the candidates ask 0.25, 0.40
+and 0.70, and a sub-growth contribution is admissible because contributions sum. As a **sole covering** of
+the field's failure region it is agent-limited: the whole 0.80 is free and a sub-growth rate *is*
+disqualifying, because nothing else carries the row there. Both readings are true, of different objects.
+
+No row moved. 256 store guards pass.
+
+
 ## 2027-01-02 14:30 -- BOTH OPEN ROWS AS ONE SEARCH BRIEF
 
 The coordinator passed over the form of the spleen line's result rather than its content: it turned its gap

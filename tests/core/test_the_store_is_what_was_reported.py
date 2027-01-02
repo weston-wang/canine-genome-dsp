@@ -4678,3 +4678,48 @@ def test_no_stale_planted_fault_is_left_in_the_source_to_be_read_as_a_finding():
         "a planted fault is still in the source from an interrupted test run, and the censuses will "
         "read it as a real uncalled function: " + "; ".join(offenders) +
         " -- restore with git checkout before trusting any census output")
+
+
+def test_the_effector_dose_table_reproduces_the_stored_bars_at_unit_mass():
+    """Two reconstructions of this quantity were wrong within one hour. This guard is the positive
+    control that caught them: a derived table must reproduce the STORED bars at the stored inputs, or it
+    is not a refinement of them. It also pins the generous assumption, since a widening taken without it
+    would read as progress in the medicine.
+    """
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    out = thm.the_effector_dose_is_a_free_parameter_the_brief_never_named()
+    table = out["tolerable_suppression_by_effector_dose"]
+
+    unit = next(v for k, v in table.items() if k.startswith("1.00"))
+    assert unit["suppression tolerated to clear EVENTUALLY"] == "187x to 747x", (
+        "at unit effector dose the table must return the stored 187-fold and 747-fold bars; if it does "
+        "not, the derivation has the supply term wrong and every other row of the table is wrong too")
+
+    # the widening must be exactly proportional to dose -- that is the whole mechanism of the finding
+    doubled = next(v for k, v in table.items() if k.startswith("2.00"))
+    assert doubled["suppression tolerated to clear EVENTUALLY"].startswith("374x"), (
+        "tolerance scales linearly with dose because the requirement is PER EFFECTOR; a non-linear "
+        "result here means the dose entered somewhere it should not")
+
+    generous = next(v for k, v in out.items() if "GENEROUS DIRECTION" in k)
+    assert "MECHANISM rather than an off-target effect" in generous, (
+        "cytokine release being the mechanism is why linear scaling is generous; without that the "
+        "ceiling reads as a measurement")
+    assert "CEILINGS ON THE DOSE" in generous, (
+        "the doses are ceilings, so the widening is an upper bound on the widening")
+
+    cost = next(v for k, v in out.items() if "WHAT BUYS THE WIDENING" in k)
+    assert "A GAIN THAT COSTS NOTHING IS USUALLY A COST THE MODEL CANNOT REPRESENT" in cost, (
+        "the widening is bought by dropping an agent the census found inert, which is exactly when "
+        "this project requires suspicion rather than comfort")
+    assert "re-scored per site" in cost, (
+        "nothing is credited to a departed agent; assuming the antibody's removal is free is the "
+        "defect this line has already made once")
+
+    halves = out["which_half_of_the_brief_a_candidate_is_filtered_for"]
+    assert "BUDGET-LIMITED" in halves and "AGENT-LIMITED" in halves, (
+        "both readings are true of different objects and the filter differs between them")
+    assert "contributions sum" in halves, (
+        "a sub-growth rate disqualifies a sole covering and not a combination member; collapsing the "
+        "two is the rule that was relayed here and corrected")

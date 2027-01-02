@@ -171,6 +171,7 @@ def _the_two_axes_missed_entirely() -> dict:
     panelwrong = thm.why_an_immunohistochemistry_panel_is_the_wrong_place_to_shop_for_a_target()
     twojobs = thm.the_window_serves_two_reciprocal_jobs_and_they_are_one_inequality()
     brief = thm.the_search_brief_for_the_two_open_rows()
+    dose = thm.the_effector_dose_is_a_free_parameter_the_brief_never_named()
     hidstate = thm.are_the_hidden_rows_closed_in_the_wrong_state()
     fluidcell = thm.can_a_cell_in_the_fluid_reach_a_deposit_in_tissue()
     localbot = thm.can_the_local_route_close_the_bottom_of_the_brain_tissue_range()
@@ -289,6 +290,8 @@ def _the_two_axes_missed_entirely() -> dict:
             {k: v for k, v in trioargmax.items() if isinstance(v, str)},
         "the_wrong_state_finding_retracted":
             {k: v for k, v in wrongstate.items() if isinstance(v, str)},
+        "the_effector_dose_is_a_free_parameter_the_brief_never_named":
+            {k: v for k, v in dose.items() if isinstance(v, str)},
         "the_search_brief_for_the_two_open_rows":
             {k: v for k, v in brief.items() if isinstance(v, str)},
         "the_window_serves_two_reciprocal_jobs_and_they_are_one_inequality":

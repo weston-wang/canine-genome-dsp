@@ -7808,8 +7808,8 @@ def the_interstitial_route_scored_against_brain_tissue() -> dict:
 #: 100 rather than 99 because the census function below is itself one of them, and it is reached.
 #: That is the only legitimate reason this number moves; every other movement means a proposition
 #: was added or lost and the census must be re-run rather than the constant edited.
-PUBLIC_THEOREMS = 117
-THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 117
+PUBLIC_THEOREMS = 118
+THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 118
 THEOREMS_STILL_OWED_A_CONSUMER = 0
 
 
@@ -8823,6 +8823,98 @@ def the_search_brief_for_the_two_open_rows() -> dict:
             "This is a statement of what is owed, not a closure, and it adds no agent. Its value is "
             "that it can be run against a catalogue: four exclusions, one rate, one axis budget and "
             "one evidence kind turn an open row into a filter."),
+    }
+
+
+def the_effector_dose_is_a_free_parameter_the_brief_never_named() -> dict:
+    """The lymph node line corrected a rule relayed to this brief: "a rate below growth removes nothing
+    at any value" is true of an agent expected to clear ALONE and false of a combination member, whose
+    contribution sums. Applied here it reaches further than the correction stated -- it exposes that the
+    EXISTING agent's own dose is a lever the brief never mentioned.
+    """
+    from . import radiation_depth as rd
+    from . import toxicity
+
+    g = rd.GROWTH_PER_DAY / rd.LN10
+    base = toxicity.PROFILES["CD204 cell therapy"].budget_fraction
+    antibody = toxicity.PROFILES["anti-PD-1 (gilvetmab)"].budget_fraction
+
+    def tolerance(rate: float, logs_per_day: float, mass: float) -> float:
+        need = (1.0 - 10.0 ** (-logs_per_day)) / (REQUIRED_EFFECTOR_TO_TARGET * mass)
+        return rate / need
+
+    masses = {"1.00 (the brief as written)": 1.0,
+              "1.40 (axis cap, checkpoint antibody KEPT)": (1.0 - antibody) / base,
+              "2.00 (axis cap, checkpoint antibody DROPPED)": 1.0 / base}
+    table = {}
+    for label, m in masses.items():
+        win = [tolerance(r, g + WORST_CASE_FIELD_RESIDUAL_LOGS / 278.0, m)
+               for r in SERIAL_KILLING_TARGETS_PER_EFFECTOR_PER_DAY]
+        ever = [tolerance(r, g, m) for r in SERIAL_KILLING_TARGETS_PER_EFFECTOR_PER_DAY]
+        table[label] = {"suppression tolerated to clear INSIDE the window":
+                        f"{win[0]:.0f}x to {win[1]:.0f}x",
+                        "suppression tolerated to clear EVENTUALLY":
+                        f"{ever[0]:.0f}x to {ever[1]:.0f}x"}
+
+    return {
+        "*** THE REQUIRED RATE IS PER EFFECTOR, SO THE EFFECTOR DOSE DIVIDES IT, AND THE BRIEF NEVER "
+        "SAID SO ***": (
+            "The stored requirement is (fraction of targets needed per day) / (E:T), so M times the "
+            "effectors lowers the requirement per effector M-fold and RAISES THE TOLERABLE SUPPRESSION "
+            "M-FOLD. The brief stated the axis condition only for an agent ADDED to the programme and "
+            "treated the existing consolidation's dose as fixed. IT IS NOT FIXED, and a row short of "
+            "one quantity should have had every lever on that quantity enumerated before a search was "
+            "written. THAT IS THE CORRECTION, AND IT IS TO THE BRIEF RATHER THAN TO A VERDICT."),
+
+        "the_positive_control_that_says_the_arithmetic_is_right": (
+            "At mass 1.00 the table below reproduces the stored 187-fold and 747-fold bars exactly. "
+            "Two earlier reconstructions of this quantity in the same hour were WRONG -- one inverted "
+            "the supply term and returned 2-fold, the other confused the requirement ceiling "
+            "(1/(E:T) per effector) with the supply -- and both were caught only by checking against "
+            "the stored figures rather than publishing the reconstruction. A derived quantity that "
+            "does not reproduce the stored one at the stored inputs is not a refinement of it."),
+
+        "what_the_immune_axis_allows": (
+            f"The consolidation loads {base} of the immune axis and the checkpoint antibody {antibody}, "
+            f"so with the antibody kept there is {1.0 - antibody:.2f} to spend and the effector dose can "
+            f"reach {(1.0 - antibody) / base:.2f} times base; with the antibody dropped, "
+            f"{1.0 / base:.2f} times base. Those are the only two masses an admissible programme "
+            "reaches, which is why the table has three rows and not a sweep."),
+
+        "tolerable_suppression_by_effector_dose": table,
+
+        "*** WHAT BUYS THE WIDENING, AND WHY THAT IS A REASON FOR SUSPICION RATHER THAN COMFORT ***": (
+            "Dropping the checkpoint antibody -- which this branch's own agent-reachability census found "
+            "REACHES NO REPORTED CLAIM, and which is held behind an uncited 0.02 logs/day figure that "
+            "is BELOW growth and therefore cannot occupy the persistence route at all. So the widening "
+            "appears to cost nothing the record can see, AND A GAIN THAT COSTS NOTHING IS USUALLY A "
+            "COST THE MODEL CANNOT REPRESENT. Its removal must be re-scored per site under this "
+            "project's own rule that nothing is credited to a departed agent, NOT assumed free here."),
+
+        "*** THE ASSUMPTION, AND IT IS IN THE GENEROUS DIRECTION ***": (
+            "HARM IS TAKEN TO SCALE LINEARLY WITH EFFECTOR DOSE. Cytokine release is this product's "
+            "dose-limiting event and it is the MECHANISM rather than an off-target effect, and a "
+            "mechanism-driven harm typically scales worse than linearly with dose. No canine "
+            "dose-toxicity curve exists for a cell product in brain, so nothing here can derive the "
+            "curve. THEREFORE 1.40 AND 2.00 ARE CEILINGS ON THE DOSE AND THE WIDENING IS AN UPPER "
+            "BOUND ON THE WIDENING -- stated rather than swept, because a flat sweep over an unmeasured "
+            "curve is generous and not neutral."),
+
+        "closes_nothing_and_the_reason_is_exact": (
+            "The suppression fold is unmeasured and unbounded above. Multiplying the tolerable value by "
+            "at most two does not close a row whose unknown has no upper bound, and the row still fails "
+            "beyond the widened bar. WHAT CHANGES IS THE ADMISSIBLE REGION, BY A FACTOR OF AT MOST TWO "
+            "AND ONLY UNDER A GENEROUS HARM ASSUMPTION. No count moves and no verdict moves."),
+
+        "which_half_of_the_brief_a_candidate_is_filtered_for": (
+            "Stated because the relayed correction turns on it. AS AN ADDITION the row is "
+            "BUDGET-LIMITED: 0.20 of CNS_LOCAL is free and the three candidates ask 0.25, 0.40 and "
+            "0.70, so the filter is the axis load and a sub-growth contribution is admissible because "
+            "contributions sum. AS A SOLE COVERING of the field's failure region the row is "
+            "AGENT-LIMITED: the whole 0.80 is free and the filter is the evidence kind, where a "
+            "sub-growth rate IS disqualifying because nothing else is carrying the row there. BOTH "
+            "READINGS ARE TRUE, OF DIFFERENT OBJECTS, and a candidate must be told which one it is "
+            "being filtered against before either filter means anything."),
     }
 
 
