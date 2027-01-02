@@ -182,6 +182,7 @@ _M146_GUARD = (
 )
 
 DECLARED = {
+    "the_bound_is_not_read_as_a_level_and_the_unfavourable_fork_is_carried": _M146_GUARD,
     "the_withdrawal_and_the_missing_axis_both_stand": _M146_GUARD,
     "the_refuted_mechanism_is_recorded_as_refuted_and_the_adverse_half_is_present": _M146_GUARD,
     "the_depletion_depth_is_the_binding_question_and_is_unanswered": _M146_GUARD,

@@ -7816,3 +7816,51 @@ M.181's 0.044 of IMMUNE_MEDIATED headroom, not on the primary one.
 fraction against 0.044; an outcome-calibrated canine kill rate for **the pair** — and per rule 21(c) the
 combination index is an OUTCOME already embedding both agents, so it may not be multiplied by a separate
 per-agent rate; and the canine TP53 rate for M.184's stratum.
+
+## M.186 -- the pancreatic axis derived, and a construct that addresses both blockers (one of them only apparently)
+
+ROW STATE: B CNS open at M.147, open now. Stored as `lymphoma_pancreatic_axis.py`, 1 guard. **The axis is
+DERIVED here and deliberately NOT YET ADDED to the enum.**
+
+**THE CANINE RATE DOES NOT EXIST AND THE SOURCE SAYS SO.** According to PubMed there is exactly one canine
+report (Schleis, Can Vet J 2011, PMID 22379203): one dog, and its own abstract states the "pathophysiology and
+**incidence rate in veterinary patients are unknown and sparsely documented**". So the rate is derived from the
+human anchor and labelled a species transfer, never swept flat.
+
+**THE HUMAN ANCHOR, AND THE MORTALITY IS DELIBERATELY NOT TAKEN FROM THE INCIDENCE PAPER.** Incidence 7.3% in
+192 paediatric ALL patients (PMID 19801948). Severity *conditional on the event* from the largest series there
+is — Ponte di Legno, **465 patients with the event** pooled across 26 trials and 18 groups (PMID 28736188): 2%
+died, 21% needed insulin, 26% pseudocysts, 8% ventilated; at one year 11% still insulin-dependent or in pain;
+on re-exposure **46% had a second episode**. The incidence paper reports 43.8% mortality in its pancreatitis
+group, but its own analysis attributes that to "concurrent systemic infection and complications of underlying
+diseases" — charging it to the drug would charge the leukaemia's deaths to pancreatitis, so the 2% is used.
+
+**THE DERIVATION: PANCREATIC budget load 0.219** (incidence 0.073 over the one-in-three serious-event budget),
+treatment-mortality term 0.00146, persisting harm 0.00803. Graded TRANSFERRED, and per rule 21(b) the derived
+load inherits the shallowest input, ABSTRACT_ONLY.
+
+**THE CONSTRUCT THAT ADDRESSES BOTH BLOCKERS — AND THE TWO ADVANTAGES ARE NOT THE SAME KIND OF THING.**
+L-asparaginase **encapsulated in the patient's own erythrocytes** (GRASPA/eryaspase), phase 2, 30 patients
+aged ≥55 with Ph-negative ALL (PMID 26094614). Clinical-stage, so NEAR-FUTURE under rule 13. Depletes
+asparagine below 2 µmol/L for ≥7 days in 85% at 100 IU/kg, 71% at 150, and **not at all at 50** — so there is a
+threshold.
+*Advantage one is measured, and it is M.183's ceiling:* "anti-asparaginase antibodies were detected in 50% of
+patients ... **without decrease of encapsulated L-asparaginase activity**." The antibodies form and the enzyme
+keeps working, because it sits inside a red cell where antibody cannot reach it. A **measured presence**, and
+exactly the durability ceiling M.183 identified, addressed by construct rather than dose.
+*Advantage two looks better and cannot be shown:* "no allergic reaction or clinical pancreatitis was observed"
+— zero events in 30. By the rule of three that bounds the rate at 10%, i.e. a pancreatic load of **0.300,
+worse than the native enzyme's measured 0.219**. The small trial cannot show the construct safer than the large
+cohort shows the native one. M.177's level-or-bound form catching a trap in the **favourable** direction.
+*And the injury did occur:* the same sentence continues "**despite 17% of grade 3/4 lipase elevation**". So
+pancreatic injury happened in about one in six and only the syndrome was absent. Both readings are stated
+because the convention decides it: the ledger's field is `dose_limiting_event` (the syndrome, 0.300 at the
+bound), but the standing rule says harm is charged to the organ injured, which gives 0.17/0.3333 = **0.510**,
+more than twice the native figure. **The unfavourable reading is the one the standing rule requires**, so
+0.510 is carried unless the ledger's convention is argued in writing.
+
+**WHERE THIS LEAVES THE CANDIDATE.** The pancreatic load is large — 0.219 native, 0.300 to 0.510 encapsulated —
+and it is affordable **only because it is a fresh axis**: axes combine freely and nothing in this programme
+loads the pancreas. That is the whole reason this candidate survived M.181's finding that every normal lymphoma
+axis is spent. Still not derived: the secondary IMMUNE_MEDIATED fraction, which lands on 0.044 of headroom and
+is the thing most likely to refuse this; a canine kill rate for **the pair**; and the canine TP53 rate.
