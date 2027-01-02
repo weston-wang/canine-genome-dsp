@@ -5172,3 +5172,45 @@ def test_the_cd208_surface_refusal_is_marked_withdrawn_wherever_it_appears():
         "The replacement refusal must name WHY it cannot be engineered away at that target: the "
         "programme's own killing is the inducer, on normal cells."
     )
+
+
+def test_the_metabolic_screens_organ_filter_is_reconciled_against_what_the_budget_charges():
+    """Why: MetabolicClass.organ_free vetoes an organ clash while toxicity.derating_required prices
+    one, and the screen's computed count of passing classes is reported. Every figure here is
+    recomputed from both layers, so the guard fails if either the screen or the budget moves and the
+    reconciliation is not re-done. It asserts the DISAGREEMENT is recorded, not any particular count."""
+    from canine_dsp.core import metabolic as met
+    from canine_dsp.core import toxicity as tox
+    from canine_dsp.core import radiation_depth as rd
+    from canine_dsp.core import catalogue as cat
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    single = [c for c in met.METABOLIC_SCREEN
+              if sum(1 for v in (c.substrate_dependency, c.reaches_brain, c.organ_free, c.anchored)
+                     if not v) == 1]
+    organ_only = [c for c in single if not c.organ_free]
+    assert organ_only, (
+        "the finding rests on there being classes that fail the organ filter ALONE; if none remains, "
+        "either the screen was corrected or a filter moved, and the theorem must be re-derived"
+    )
+
+    theta = (6.5 + cat.GROWTH_PER_DAY * rd.COURSE_DAYS / rd.LN10) * rd.LN10 / 56.0
+    cliff = theta / max(thm.ADMISSIBLE_ALPHA_PER_GY)  # share of course below which nothing closes
+    base = [tox.PROFILES[n] for n in ("temozolomide", "hydroxychloroquine (autophagy)")]
+    field = [p for n, p in tox.PROFILES.items() if "radiation" in n.lower()][:1]
+    arg = tox.PROFILES["arginine depletion (pegylated arginine deiminase)"]
+    der = tox.derating_required(field + base + [arg])
+    worst = min(der.values()) if der else 1.0
+    assert worst > cliff, (
+        "arginine depletion fails the screen's organ filter yet the budget derates the programme only "
+        "to a value ABOVE the cliff below which no admissible radiosensitivity closes the row. If this "
+        "ever reverses, the screen's veto and the budget's price agree and the theorem is withdrawn, "
+        f"not softened (derate {worst:.4f} vs cliff {cliff:.4f})"
+    )
+
+    said = thm.the_metabolic_screens_headline_rests_on_a_veto_the_budget_prices_instead()
+    joined = " ".join(v for v in said.values() if isinstance(v, str))
+    assert "IT DOES NOT CLOSE THE ROW" in joined, (
+        "affordable on the toxicity axis is not enough kill; without that the finding reads as the "
+        "metabolic axis reopening rather than as its refusal being the wrong kind"
+    )

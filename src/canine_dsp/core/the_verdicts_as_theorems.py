@@ -7824,8 +7824,8 @@ def the_interstitial_route_scored_against_brain_tissue() -> dict:
 #: 100 rather than 99 because the census function below is itself one of them, and it is reached.
 #: That is the only legitimate reason this number moves; every other movement means a proposition
 #: was added or lost and the census must be re-run rather than the constant edited.
-PUBLIC_THEOREMS = 129
-THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 129
+PUBLIC_THEOREMS = 130
+THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 130
 THEOREMS_STILL_OWED_A_CONSUMER = 0
 
 
@@ -9757,6 +9757,62 @@ def the_refusal_that_stopped_the_target_search_was_a_statement_about_the_resting
             "The molecular-identity refusal is WITHDRAWN as wrong. The axis stays shut on the direction "
             "of the target's regulation and on its surface density, both of which are mechanism-level "
             "and neither of which a better construct answers. The brain row does not move."),
+    }
+
+
+def the_metabolic_screens_headline_rests_on_a_veto_the_budget_prices_instead() -> dict:
+    """Followed the refusal-versus-derate correction into the layer that told this line its metabolic
+    axis was exhausted. Every figure recomputed from metabolic.METABOLIC_SCREEN and
+    toxicity.derating_required rather than read from prose.
+    """
+    return {
+        "*** THE SCREEN REPORTS ZERO OF FOURTEEN AND ITS COMMONEST FAILURE IS THE ONE FILTER THE "
+        "MODEL ANSWERS WITH A PRICE ***": (
+            "MetabolicClass.organ_free is a BOOLEAN -- 'limiting organ is not marrow, liver, or the "
+            "brain' -- and it is False in TEN OF FOURTEEN classes, more than any other filter "
+            "(anchored 7, substrate 6, reaches_brain 5). toxicity.derating_required does not refuse an "
+            "over-subscribed organ; IT RETURNS 1.0/load. So the screen's headline, which is what told "
+            "this line the metabolic axis was exhausted, is dominated by a veto the programme's own "
+            "toxicity layer does not apply."),
+
+        "*** AND BOTH CLASSES THAT FAIL ON EXACTLY ONE FILTER FAIL ON THAT ONE, AND BOTH ARE "
+        "AFFORDABLE WHEN IT IS PRICED ***": (
+            "Exactly three classes fail a single filter. ARGININE AUXOTROPHY and MTAP/PRMT5 both fail "
+            "organ_free alone (methionine restriction fails anchored, which is a real evidence gap and "
+            "not this defect). Added to the reported programme and priced: ARGININE DEPLETION derates "
+            "to 0.8696, costing 0.1163 of the 0.5582 admissible range; MTAP/PRMT5 derates to 0.7407, "
+            "costing 0.2713. *** THE CLIFF BELOW WHICH NO ADMISSIBLE RADIOSENSITIVITY CLOSES THE ROW IS "
+            "0.5814, AND BOTH SIT ABOVE IT. The axis refuses neither. *** Two classes that pass every "
+            "filter about the biology were filed as failures by the one filter that is a price."),
+
+        "*** THIS IS THE THIRD PLACE THE SAME DEFECT HAS BEEN FOUND TODAY AND THE WORST-PLACED ***": (
+            "The first was my search brief, which subtracted radiation's 0.80 from 1.0 and called the "
+            "remainder a verdict. The second was my own pricing of arginine on one axis. THIS ONE IS "
+            "DIFFERENT IN KIND BECAUSE IT IS NOT PROSE: it is a stored screen whose computed count is "
+            "reported, so the conclusion 'nothing in the 64-class candidate universe was that' has been "
+            "shaping what this line searches for. A veto in a record outlives an argument."),
+
+        "*** WHAT THE SCREEN MAY HAVE MEANT, AND WHY IT STILL CANNOT BE APPLIED THIS WAY ***": (
+            "The thirteenth-class specification was written for an agent that must COVER the invading "
+            "edge ALONE, and for a sole coverer an organ clash is nearer to fatal. But the screen "
+            "applies the SAME boolean to every candidate whether it would cover or merely add -- which "
+            "is the rule this project already holds, that a filter differs between those two halves and "
+            "a candidate must be told which half it is filtered against before either filter means "
+            "anything. AND THE COVERING READING DOES NOT RESCUE THE BOOLEAN EITHER, because a covering "
+            "drops the radiation, which loads nothing on marrow, so the derate is identical."),
+
+        "what_this_does_not_do_and_it_is_the_larger_half": (
+            "IT DOES NOT CLOSE THE ROW AND IT DOES NOT GIVE EITHER CLASS A KILL RATE. Affordable on the "
+            "toxicity axis is not enough kill. Arginine depletion alone is MEASURED CYTOSTATIC in "
+            "sarcoma with no enterable rate, which no budget correction touches. MTAP/PRMT5 is already "
+            "on the forward list and its rate is the open question there too. WHAT CHANGES IS THE "
+            "SCREEN'S CONCLUSION, from 'no class passes' to 'two classes pass every biological filter "
+            "and are affordable on the fourth', which is a different instruction to the next search: "
+            "look for a rate, not for a thirteenth class."),
+
+        "closes_nothing": (
+            "No row moves. A reported count of zero is wrong about the reason, and the axis this line "
+            "recorded as exhausted was closed by a veto rather than by a price."),
     }
 
 

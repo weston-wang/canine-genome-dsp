@@ -12413,3 +12413,30 @@ gets stronger. A line that learns only the favourable half of this rule will reo
 
 The guard defending the old refusal had been hardened against the wrong failure mode: it was written to
 stop the refusal weakening into an expression argument, and what failed was the location premise itself.
+
+## 2027-01-02 19:45 — THE METABOLIC AXIS WAS CLOSED BY A VETO, NOT BY A PRICE
+
+Followed the refusal-versus-derate correction into the layer that told this line its metabolic axis was
+exhausted. `MetabolicClass.organ_free` is a boolean — "limiting organ is not marrow, liver, or the brain"
+— and `toxicity.derating_required` does not refuse an over-subscribed organ, it returns `1.0/load`.
+
+**`organ_free` is False in ten of fourteen classes, more than any other filter** (anchored 7, substrate 6,
+reaches_brain 5). So the screen's reported count of zero passing classes is dominated by a veto the
+programme's own toxicity layer does not apply.
+
+**Exactly three classes fail a single filter, and two of them fail that one.** Arginine auxotrophy and
+MTAP/PRMT5 both fail `organ_free` alone; methionine restriction fails `anchored`, which is a real evidence
+gap and not this defect. Added to the reported programme and priced: arginine depletion derates to
+**0.8696**, costing 0.1163 of the 0.5582 admissible range; MTAP/PRMT5 derates to **0.7407**, costing
+0.2713. The cliff below which no admissible radiosensitivity closes the row is **0.5814**, and both sit
+above it. The axis refuses neither.
+
+This is the third place the same defect has turned up today and the worst-placed. The first two were
+prose — my search brief, and my own pricing of arginine on one axis. This one is a stored screen whose
+count is reported, so "nothing in the 64-class candidate universe was that" has been shaping what this
+line searches for. A veto in a record outlives an argument.
+
+**What it does not do, and this is the larger half.** It gives neither class a kill rate. Arginine
+depletion alone is measured cytostatic in sarcoma, which no budget correction touches, and MTAP/PRMT5's
+rate is the open question on the forward list. What changes is the instruction to the next search: look
+for a rate, not for a thirteenth class.
