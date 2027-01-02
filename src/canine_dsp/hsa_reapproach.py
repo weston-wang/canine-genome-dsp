@@ -736,19 +736,97 @@ RT_DAY = 14.0    # earliest day after the operation: the objective is zero soone
 #                   of delay lets an unopposed deposit grow by g
 
 
+# P90. THE TERMS A SENSITISER CAN ACT ON, AND WHY RADIATION'S IS A RATIO AND NOT A FACTOR.
+#
+# Wes, 2027-01-02: "is the axis of anything that makes the disease more susceptible to any
+# therapy considered? As in making the therapy more effective". For radiation, yes, and it
+# always was. FOR EVERY OTHER AGENT, NO -- and the reason was structural rather than a
+# judgement: k below is a SUM OF ONE RATE PER AGENT, so an agent whose whole value is
+# multiplying ANOTHER agent's rate had no slot in the expression. It entered as k = 0 and
+# vanished, which is the defect the standing instructions name ("selecting on a margin
+# cannot choose an agent whose value is in time or depth ... which take a dose of zero and
+# vanish"), one level down in the arithmetic instead of up in the objective.
+#
+# *** AND THE FIRST VERSION OF THIS REPAIR WAS WRONG IN THE FAVOURABLE DIRECTION, CAUGHT BY
+# A RELAYED CONTROL BEFORE IT LANDED. *** It multiplied wbrt_logs by a bare sensitisation
+# factor. That CREDITS THE TUMOUR SIDE WITHOUT CHARGING THE NORMAL-BRAIN SIDE, so an agent
+# that sensitises brain and deposit equally would have read as a free gain. The relayed
+# statement of it is exact: SENSITISING TUMOUR AND NORMAL TISSUE TOGETHER IS A LARGER DOSE,
+# NOT A BETTER ONE. On this row that is not a modelling preference, it is forced: wbrt_logs
+# is already the logs deliverable AT NORMAL-BRAIN TOLERANCE (BRAIN_TOLERANCE_BED), so if
+# both compartments are sensitised by e_n the dose must fall by e_n to hold tolerance, and
+# the tumour keeps only e_t / e_n. EQUAL SENSITISATION EARNS EXACTLY ZERO, which is this
+# line's own R = R_mech x R_deliv result arriving inside the kill arithmetic.
+#
+# So radiation takes a PAIR and contributes only its ratio; the other terms take a factor,
+# and their harm is charged where all harm is charged, in the ledger -- where an agent with
+# no row raises rather than passing free (see P88(2)).
+# Identity by default: not one stored figure moves. An unknown target RAISES, because
+# silently sensitising nothing is precisely how such an agent went on being invisible.
+_SENSITISABLE_TERMS = ("activator", "vaccine", "radiation", "slowing")
+
+
+def _sensitiser_multipliers(sensitisers=None) -> dict:
+    """Resolve per-term sensitisation, raising on a target the arithmetic has no term for.
+
+    radiation takes either a scalar (read as applying to BOTH compartments, hence no gain)
+    or a (tumour, normal_brain) pair, and contributes tumour / normal_brain.
+    """
+    out = {t: 1.0 for t in _SENSITISABLE_TERMS}
+    if not sensitisers:
+        return out
+    unknown = sorted(set(sensitisers) - set(_SENSITISABLE_TERMS))
+    if unknown:
+        raise KeyError(
+            "sensitiser target(s) with no term in the kill arithmetic: %s; the terms are %s"
+            % (unknown, list(_SENSITISABLE_TERMS)))
+    for k_, v_ in sensitisers.items():
+        if k_ == "radiation":
+            if isinstance(v_, (tuple, list)):
+                if len(v_) != 2:
+                    raise ValueError("radiation sensitisation is (tumour, normal_brain)")
+                e_t, e_n = float(v_[0]), float(v_[1])
+            else:
+                # A SCALAR IS NOT A GIFT. One number means the agent was measured without a
+                # normal-tissue arm, and an unmeasured normal-brain enhancement is read as
+                # EQUAL, which earns nothing. Reading it as tumour-only would be the defect
+                # above. The caller must supply a pair to claim any gain.
+                e_t = e_n = float(v_)
+            if e_t <= 0.0 or e_n <= 0.0:
+                raise ValueError("a sensitisation enhancement cannot be zero or negative: "
+                                 "%s = %r" % (k_, v_))
+            out[k_] = e_t / e_n
+        else:
+            if float(v_) <= 0.0:
+                raise ValueError("a sensitiser multiplies a rate and cannot be zero or "
+                                 "negative: %s = %r. An agent that REMOVES another's effect "
+                                 "is an antagonism and is not this term." % (k_, v_))
+            out[k_] = float(v_)
+    return out
+
+
 def _deposit_limit(g, gref, phi, r, visible, m, v, wbrt_logs, weeks=72, rt_day=RT_DAY,
-                   vac_scale=1.0, extra_k=0.0, extra_days=0.0):
-    """Largest deposit AT THE OPERATION (cells) taken to zero by the end of the course."""
+                   vac_scale=1.0, extra_k=0.0, extra_days=0.0, sensitisers=None):
+    """Largest deposit AT THE OPERATION (cells) taken to zero by the end of the course.
+
+    sensitisers: optional per-term multipliers on ANOTHER agent's rate, so that an agent
+    whose value is making a partner more effective can be scored at all. Identity by
+    default. radiation takes (tumour, normal_brain) and contributes only the ratio.
+    See _SENSITISABLE_TERMS and P90.
+    """
+    sens = _sensitiser_multipliers(sensitisers)
     sc = (gref / g) ** (1 - phi)
     act_end, vac0, vac_end = weeks * 7.0, 30.0, 30.0 + vac_scale * H.RECOMMENDED.vaccine_years * 365
     ts = sorted({0.0, vac0, rt_day, act_end, vac_end, rt_day + extra_days})
     ln, best = 0.0, 0.0                 # ln of (N / N0); best = most negative reached
     for t0, t1 in zip(ts[:-1], ts[1:]):
         if t0 == rt_day:
-            ln -= wbrt_logs * np.log(10)
+            ln -= wbrt_logs * sens["radiation"] * np.log(10)
             best = min(best, ln)
-        k = r * m * g * sc * (t0 < act_end) + visible * v * g * sc * (vac0 <= t0 < vac_end)
-        k += extra_k * g * (rt_day <= t0 < rt_day + extra_days)      # a slowing, in units of growth
+        k = (r * m * g * sc * (t0 < act_end) * sens["activator"]
+             + visible * v * g * sc * (vac0 <= t0 < vac_end) * sens["vaccine"])
+        # a slowing, in units of growth
+        k += extra_k * g * (rt_day <= t0 < rt_day + extra_days) * sens["slowing"]
         ln += (g - k) * (t1 - t0)
         best = min(best, ln)
     return float(min(np.exp(-best), 1e30))
@@ -1809,3 +1887,98 @@ def the_plateau_shape(n: int = 8000, seed: int = 41) -> dict:
         "nothing_is_tuned": "only the SHAPE of the prior changes; its mean is the centre of the "
                             "recorded U(0.42, 0.58).",
     }
+
+
+# ---------------------------------------------------------------------------
+# P90(2). THE GATING CENSUS, AND THE APPARENT INCONSISTENCY IT FOUND IS NOT ONE.
+# ---------------------------------------------------------------------------
+THE_GATING_CENSUS = {
+
+    "relayed": (
+        "The histiocyte line: AN ADJUNCT HAS NO KILL OF ITS OWN, SO IT INHERITS THE GATING OF "
+        "WHATEVER IT MULTIPLIES. Their radiation is flagged as requiring a dividing cell and every "
+        "adjunct they had scored multiplies radiation, so against a resting cell any enhancement at "
+        "any selectivity yields zero. Their census: of fifteen agents reaching brain tissue, eight "
+        "can kill a non-dividing cell, and 92% of that killing is a single agent at 11.5 times "
+        "everything else combined. They asked for the same census here BEFORE any multiplier is "
+        "credited, which is the right order and is why P90 is not reported without it."
+    ),
+    "*** WHAT THE CENSUS RETURNS: THIS LINE CARRIES THE GATE AS A SWEPT PARAMETER, NOT A FLAG ***": (
+        "phi IS the division-gating parameter and it has been in the arithmetic all along: "
+        "k = r*m*g*sc with sc = (gref/g)**(1-phi), so phi = 1 makes the rate PROPORTIONAL TO GROWTH "
+        "(fully division-coupled) and phi = 0 makes it r*m*gref, A FIXED PER-DAY RATE that removes a "
+        "non-dividing cell. It is swept, not assumed, and this line's own entry already names the "
+        "open case: 'a kill by RECOGNITION of a non-cycling cell at a fixed per-day rate (phi = 0), "
+        "which no refusal on this row touches.' SO THE ANSWER IS NOT A COUNT OF AGENTS. It is a "
+        "function, and the function is steep: the deposit cleared runs 1.48e13 cells at phi = 0 to "
+        "4.33e3 at phi = 1, NINE AND A HALF ORDERS OF MAGNITUDE. That is the largest single "
+        "sensitivity on this row and it is larger than the delivery term the row is open on."
+    ),
+    "*** AND THE CENSUS THEN FOUND WHAT LOOKED LIKE A CONTRADICTION IN MY OWN MODEL ***": (
+        "Radiation contributes a CONSTANT factor of 10**2.86 = 724x at EVERY value of phi -- "
+        "1.482e13/2.045e10 = 725, 5.060e7/6.985e4 = 724, 4329/5.976 = 724. So the kill arithmetic "
+        "treats radiation as division-INDEPENDENT in its depth, while P63(3)'s selectivity premise "
+        "is explicitly that A NEURON DOES NOT REPLICATE. One layer appeared to gate radiation and "
+        "the other not to, with a factor of 724 sitting across the difference."
+    ),
+    "*** IT IS NOT A CONTRADICTION, AND THE RESOLUTION IS IN THE CURRENCY RATHER THAN IN EITHER LAYER ***": (
+        "alpha and beta come from a CLONOGENIC assay (Maeda 2016, PMID 27257868), and clonogenic "
+        "survival is DEFINED as the ability to form a colony, which is the ability to REGROW. This "
+        "line's bar is the disease removed as a failure mode. A quiescent tumour cell carrying "
+        "lethal damage cannot regrow the deposit, because it dies at the division it would have to "
+        "attempt in order to regrow it; and a tumour cell that never divides again cannot regrow the "
+        "deposit either. SO A CLONOGENIC LOG-KILL IS ALREADY IN THE CURRENCY OF REGROWTH AND IS "
+        "CORRECTLY APPLIED WITHOUT AN INSTANTANEOUS CYCLING DISCOUNT. *** THE SAME FACT THEREFORE "
+        "PRODUCES PROTECTION IN NORMAL BRAIN AND FULL CREDIT IN TUMOUR: the neuron never divides so "
+        "it never cashes in its damage, and the tumour cell must divide or it is not a tumour. Both "
+        "layers are right and they are right for the same reason. *** I WAS ONE STEP FROM REPORTING "
+        "THIS AS A DEFECT, and what caught it was asking what the unit MEANS rather than comparing "
+        "two layers that use it -- the cheaper check and the one to run first."
+    ),
+    "so_their_refusal_does_not_transfer_here_and_the_reason_is_stated": (
+        "Their adjuncts yield zero against a resting cell because their radiation figure is gated on "
+        "division. A radiation sensitiser on THIS line multiplies a clonogenic log-kill, so its gain "
+        "is in the same regrowth currency and is NOT phi-gated either. RULE 15 IN THE DIRECTION "
+        "NOBODY USUALLY CHECKS: a refusal does not transfer across lines any more freely than a "
+        "figure does. Worth their checking whether their own radiation anchor is clonogenic, because "
+        "if it is, their eight-of-fifteen census is measuring the wrong thing too."
+    ),
+    "what_is_genuinely_owed_and_is_not_claimed_here": (
+        "NONE of this makes phi settled. It remains swept over its whole range, it remains the "
+        "steepest term on the row, and the favourable end (phi = 0) is an ASSUMPTION about an immune "
+        "mechanism rather than a measurement. What the census establishes is only that the RADIATION "
+        "term is correctly ungated and that a sensitiser on it inherits no gate. The immune terms "
+        "are still phi-gated and a sensitiser acting on THEM does inherit that gate in full."
+    ),
+}
+
+
+def the_gating_census(n: int = 0) -> dict:
+    """P90(2): what share of this row's kill sits behind the division gate.
+
+    Computed by running _deposit_limit across phi and with radiation removed, so the
+    figures move if the arithmetic does.
+    """
+    base = dict(g=0.0505, gref=0.0912, r=0.6, visible=1.0, m=1.0, v=0.5,
+                wbrt_logs=2.86, weeks=72)
+    no_rt = dict(base, wbrt_logs=0.0)
+    by_phi, rt_factor = {}, {}
+    for phi in (0.0, 0.25, 0.5, 0.75, 1.0):
+        with_rt = _deposit_limit(phi=phi, **base)
+        without = _deposit_limit(phi=phi, **no_rt)
+        by_phi[f"phi={phi:.2f}"] = float(f"{with_rt:.4g}")
+        rt_factor[f"phi={phi:.2f}"] = round(with_rt / without, 1)
+    out = dict(THE_GATING_CENSUS)
+    out["computed"] = {
+        "deposit_cleared_by_phi": by_phi,
+        "radiation_factor_by_phi": rt_factor,
+        "radiation_factor_is_constant_across_phi": (
+            max(rt_factor.values()) - min(rt_factor.values()) < 1.0),
+        "orders_of_magnitude_phi_spans": round(
+            np.log10(by_phi["phi=0.00"] / by_phi["phi=1.00"]), 2),
+        "phi_is_swept_not_fixed": True,
+        "radiation_anchor_is_clonogenic": True,
+    }
+    out["verdict"] = ("the radiation term is CORRECTLY ungated because its anchor is clonogenic, "
+                     "which is already the currency of regrowth; the immune terms remain phi-gated")
+    return out

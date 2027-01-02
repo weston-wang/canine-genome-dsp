@@ -10635,3 +10635,84 @@ carries the budget as the **bare literal `0.33` inside a prose string**, not as 
 candidate's affordability would not move with it. That is P85's coupling risk confirmed in its worst
 available form. Their lesson stands in full: read the function before writing a repair against your
 own description of the defect.
+
+## P90 (2027-01-02). Sensitisation as an axis, after Wes asked for it
+
+**Wes, 2027-01-02:** *"I guess in general, is the axis of anything that makes the disease more
+susceptible to any therapy considered? As in making the therapy more effective"*.
+
+**The answer was: for radiation yes, for everything else no, and the reason was structural rather
+than a judgement.** `hsa_reapproach._deposit_limit` builds `k` as a **sum of one rate per agent**, so
+an agent whose whole value is multiplying *another* agent's rate had no slot in the expression. It
+entered as `k = 0` and vanished. That is the defect the standing instructions name — selecting on a
+margin cannot choose an agent whose value is in time or depth, which take a dose of zero and vanish —
+arriving one level down, inside the arithmetic rather than up in the objective. A sensitiser, a
+resistance reverser, an efflux or repair blocker, a hypoxia or metabolic conditioner, or an agent
+that induces a dependency the cell does not currently have could not be scored at all.
+
+**The repair, and the error in its first version.** A multiplier per term, identity by default, so
+not one stored figure moves. The first version multiplied `wbrt_logs` by a bare sensitisation
+factor. **That credits the tumour side without charging the normal-brain side**, so an agent
+sensitising deposit and brain equally would have read as a free gain. A relayed control caught it
+before it landed, and its statement of the principle is exact: *sensitising tumour and normal tissue
+together is a larger dose, not a better one.* On this row that is forced rather than preferred,
+because `wbrt_logs` is already the logs deliverable **at normal-brain tolerance**: if both
+compartments are sensitised by `e_n` the dose must fall by `e_n` to hold tolerance, and the tumour
+keeps only `e_t / e_n`. **Equal sensitisation earns exactly zero**, which is this line's own
+`R = R_mech × R_deliv` result arriving inside the kill arithmetic. Radiation therefore takes a
+`(tumour, normal_brain)` pair and contributes only the ratio; a bare scalar is read as **equal**,
+never as tumour-only, because one number means the agent was measured with no normal-tissue arm.
+
+**Two planted controls, both asserted.** A perfectly selective agent with no kill of its own must
+change the verdict, and before this it was indistinguishable from giving nothing. A non-selective one
+must earn exactly zero at 1.2x, 1.4x, 2x and 5x. An agent favouring normal brain must make things
+worse rather than be clamped at zero. An unknown target raises, because silently sensitising nothing
+is precisely how such an agent went on being invisible. And the benefit slot creates no agent that is
+credited without being charged: harm is still charged in the ledger, where an agent with no row
+raises (P88(2)).
+
+## P90(2). The gating census, and the contradiction it found is not one
+
+Relayed, and the order was right: **an adjunct has no kill of its own, so it inherits the gating of
+whatever it multiplies** — run the census before crediting any multiplier. On the histiocyte line
+every adjunct multiplies a radiation figure flagged as needing a dividing cell, so against a resting
+cell any enhancement at any selectivity yields zero.
+
+**What the census returns here: this line carries the gate as a swept parameter, not a flag.** `phi`
+has been in the arithmetic all along — `sc = (gref/g)**(1-phi)`, so `phi = 1` makes the rate
+proportional to growth and `phi = 0` makes it a fixed per-day rate that removes a non-dividing cell.
+It is swept, and the entry naming the open case was already there. So the answer is not a count of
+agents but a function, and it is steep: the deposit cleared runs **1.48e13 cells at `phi = 0` to
+4.33e3 at `phi = 1`, 9.53 orders of magnitude** — a larger sensitivity than the delivery term the row
+is open on.
+
+**Then it found what looked like a contradiction in this model.** Radiation contributes a **constant
+724.4x at every value of `phi`**, computed not assumed. So the kill arithmetic treats radiation as
+division-independent in its depth while `P63(3)`'s selectivity premise is explicitly that a neuron
+does not replicate.
+
+**It is not a contradiction, and the resolution is in the currency rather than in either layer.**
+Alpha and beta come from a **clonogenic** assay (Maeda 2016, PMID 27257868), and clonogenic survival
+is *defined* as the ability to form a colony, which is the ability to regrow. This line's bar is the
+disease removed as a failure mode. A quiescent tumour cell carrying lethal damage cannot regrow the
+deposit, because it dies at the division it would have to attempt in order to regrow it. So a
+clonogenic log-kill is already in the currency of regrowth and is correctly applied without an
+instantaneous cycling discount. **The same fact produces protection in normal brain and full credit
+in tumour**: the neuron never divides so it never cashes in its damage, and the tumour cell must
+divide or it is not a tumour. Both layers are right, for the same reason. I was one step from
+reporting this as a defect, and what caught it was asking what the unit *means* rather than comparing
+two layers that use it.
+
+**So the relayed refusal does not transfer, and the reason is stated.** A radiation sensitiser here
+multiplies a clonogenic log-kill, so its gain is in the same regrowth currency and inherits no gate.
+Rule 15 in the direction nobody usually checks: **a refusal does not transfer across lines any more
+freely than a figure does.**
+
+**What is not claimed.** None of this makes `phi` settled. It stays swept over its whole range, it is
+the steepest term on the row, and its favourable end is an assumption about an immune mechanism
+rather than a measurement. The census establishes only that the *radiation* term is correctly ungated
+and that a sensitiser on it inherits no gate. **The immune terms remain `phi`-gated, and a sensitiser
+acting on those inherits that gate in full.**
+
+**Row verdict: unchanged. Open on delivery with one closer, open before and open now.** Nothing is
+credited to any sensitiser; the slot exists so that such an agent can be scored at all.

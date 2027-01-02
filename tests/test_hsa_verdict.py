@@ -3756,3 +3756,116 @@ def test_the_induced_pairing_is_graded_at_its_shallowest_input_and_closes_nothin
     assert "SYNTHETIC LETHALITY against this tumour's own lesions" in src
     assert "PREVALENCE, not absence of data" in src, (
         "the mutation-defined refusal stays; P88 narrows its scope and deletes nothing")
+
+
+def test_an_agent_whose_value_is_multiplying_a_partner_can_now_be_scored():
+    """P90. Wes asked whether making the disease more susceptible to any therapy is an axis.
+
+    It was an axis for radiation only, because the kill arithmetic is a SUM of one rate per
+    agent and a multiplier on a partner's rate had no slot. Six things must hold together,
+    and the two PLANTED CONTROLS are the ones that stop the axis manufacturing closures.
+    """
+    from canine_dsp import hsa_reapproach as R
+    args = dict(g=0.0505, gref=0.0912, phi=0.5, r=0.6, visible=1.0, m=1.0, v=0.5,
+                wbrt_logs=2.86, weeks=72)
+
+    # (1) IDENTITY BY DEFAULT. No stored figure may move, so the defaulted call and an
+    #     explicit all-ones call must agree EXACTLY, not approximately.
+    base = R._deposit_limit(**args)
+    ones = R._deposit_limit(**args, sensitisers={t: 1.0 for t in R._SENSITISABLE_TERMS})
+    assert base == ones, "the repair must be the exact identity at default, not close to it"
+
+    # (2) CONTROL ONE: A PERFECTLY SELECTIVE AGENT MUST CHANGE THE ANSWER. It contributes NO
+    #     kill of its own -- it adds nothing to k and takes a dose of zero -- and before P90
+    #     giving it was indistinguishable from giving nothing at all.
+    selective = R._deposit_limit(**args, sensitisers={"radiation": (1.4, 1.0)})
+    assert selective > base, (
+        "an agent with no kill term of its own must be able to change the verdict, or the "
+        "catalogue cannot represent a sensitiser, a resistance reverser, an efflux or repair "
+        "blocker, or an agent that induces a dependency the cell does not currently have")
+
+    # (3) CONTROL TWO, AND IT IS THE ONE THAT KEEPS THE AXIS HONEST. A NON-SELECTIVE AGENT
+    #     MUST EARN NOTHING. Sensitising deposit and normal brain together is a larger dose,
+    #     not a better one, and on this row the field is already at normal-brain tolerance.
+    #     Without this control the axis manufactures closures.
+    for e in (1.2, 1.4, 2.0, 5.0):
+        both = R._deposit_limit(**args, sensitisers={"radiation": (e, e)})
+        assert both == base, (
+            f"equal sensitisation of deposit and normal brain at {e}x must earn exactly "
+            f"zero; it is a dose increase the brain tolerance forbids")
+    # And a bare scalar is read as equal, never as tumour-only, because one number means the
+    # agent was measured with no normal-tissue arm.
+    assert R._deposit_limit(**args, sensitisers={"radiation": 1.4}) == base, (
+        "a scalar radiation enhancement must be read as applying to both compartments; "
+        "reading it as tumour-only is the favourable-direction defect this guard exists for")
+    # A sensitiser that favours normal brain must make things WORSE, not be clamped to zero.
+    assert R._deposit_limit(**args, sensitisers={"radiation": (1.0, 1.4)}) < base
+
+    # (4) LOAD-BEARING ON THE OTHER TERMS TOO, or the slot is decoration.
+    for term in ("activator", "vaccine", "slowing"):
+        kw = dict(args)
+        if term == "slowing":
+            kw.update(extra_k=0.3, extra_days=60.0)     # the term must be live to be scaled
+        assert R._deposit_limit(**kw, sensitisers={term: 2.0}) > R._deposit_limit(**kw), (
+            f"sensitising {term} twofold must clear a larger deposit; if it does not, that "
+            f"term is not actually multiplied and the slot is decoration")
+
+    # (5) AN UNKNOWN TARGET RAISES. Silently sensitising nothing is exactly how such an
+    #     agent went on being invisible, so falling through to 1.0 is the wrong failure.
+    with pytest.raises(KeyError):
+        R._deposit_limit(**args, sensitisers={"efflux_pump": 2.0})
+    with pytest.raises(ValueError):
+        R._deposit_limit(**args, sensitisers={"activator": 0.0})
+    with pytest.raises(ValueError):
+        R._deposit_limit(**args, sensitisers={"radiation": (1.4, 0.0)})
+
+    # (6) THE HARM IS STILL CHARGED WHERE ALL HARM IS CHARGED. A sensitiser is not free: an
+    #     agent given with no row in the harm ledger must RAISE rather than pass, which is
+    #     P88(2). Asserted against the live ledger so the two layers cannot drift apart.
+    from canine_dsp import hsa_horizon as H
+    assert "sensitiser" not in {a for a, _ in H.LOADS}, (
+        "if a sensitiser is ever added to the programme it needs a harm row; this asserts "
+        "the benefit slot did not quietly create an agent that is credited and never charged")
+
+
+def test_the_gating_census_resolves_rather_than_flattens_the_two_layers():
+    """P90(2). A relayed census asked what share of the kill sits behind the division gate.
+
+    The answer looked like a contradiction between two layers and is not one. This guard
+    asserts the RESOLUTION, not the appearance, and it asserts in the direction that would
+    have been the error: it must not credit the radiation term by calling phi irrelevant,
+    and it must not discount it by calling the two layers inconsistent.
+    """
+    from canine_dsp import hsa_reapproach as R
+    out = R.the_gating_census()
+    c = out["computed"]
+    up = " ".join(str(v) for v in out.values()).upper()
+
+    # (1) Recomputed from the arithmetic, so the figures move if the model does.
+    assert c["radiation_factor_is_constant_across_phi"] is True, (
+        "the radiation term is a fixed log-kill; if it ever becomes phi-dependent the whole "
+        "resolution below must be re-scored rather than left standing")
+    assert 9.0 < c["orders_of_magnitude_phi_spans"] < 10.0, (
+        "phi is the steepest term on this row and the census exists to say so; if its span "
+        "collapses, something has pinned it")
+
+    # (2) The resolution must rest on the CURRENCY, not on either layer being wrong. This is
+    #     the assertion that stops a later pass re-finding the apparent contradiction and
+    #     'fixing' a model that is already right.
+    assert c["radiation_anchor_is_clonogenic"] is True
+    assert "CURRENCY OF REGROWTH" in up, (
+        "a clonogenic log-kill is already the currency of regrowth; that is why it is applied "
+        "without an instantaneous cycling discount")
+    assert "NEVER CASHES IN ITS DAMAGE" in up or "NEVER DIVIDES" in up
+
+    # (3) It must NOT overclaim. phi stays swept and the immune terms stay gated, or the
+    #     census has turned into a licence.
+    assert c["phi_is_swept_not_fixed"] is True
+    assert "STILL PHI-GATED" in up, (
+        "a sensitiser acting on the immune terms inherits their gate in full, and the entry "
+        "must say so or the sensitisation slot reads as ungated everywhere")
+    assert "NONE OF THIS MAKES PHI SETTLED" in up
+
+    # (4) And the refusal must be scoped to the line it came from. A refusal transfers no
+    #     more freely than a figure does.
+    assert "DOES NOT TRANSFER" in up

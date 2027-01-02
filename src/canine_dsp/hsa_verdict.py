@@ -838,6 +838,8 @@ def verdict(n: int = 4000, seed: int = 41, robustness: bool = False) -> dict:
     out["the_two_candidates_may_be_one_pair"] = P.the_two_candidates_may_be_one_pair()
     out["the_second_closer_is_priced_off_the_gate"] = (
         P.the_second_closer_is_priced_off_the_gate())
+    # P90. The sensitisation slot and the gating census that had to come before it.
+    out["the_gating_census"] = R.the_gating_census()
     out["what_is_not_short_on_the_brain_row"] = P.WHAT_IS_NOT_SHORT_ON_THE_BRAIN_ROW
     # P81, 2027-01-02. The vaccine is one of the four outcome-calibrated systemic agents, so what
     # its number is and is not reaches every stratum's closure. Surfaced here rather than left in
