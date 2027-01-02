@@ -4607,3 +4607,74 @@ def test_the_barrier_route_is_never_offered_to_an_effector_and_says_why():
     assert "the charge the brain" in note and "arrive together" in note, (
         "this line's coupling says the inflammation that recruits is the inflammation it is charged "
         "for; recording the gain without the charge is how the axis would look cheap")
+
+
+def test_the_search_brief_is_a_filter_and_not_a_restatement_of_the_gap():
+    """A brief earns its keep only if it excludes candidates. Asserts each exclusion carries the reason
+    it excludes, that the unsearchable terms are named, and that the brief is recomputed from the store
+    rather than typed -- a brief with stale numbers would send a search at the wrong rate.
+    """
+    import math
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    from canine_dsp.core import escape_by_escape as ebe, catalogue
+
+    out = thm.the_search_brief_for_the_two_open_rows()
+
+    # the rate must follow the stored window and growth, not a literal
+    rate = out["THE_LOGS_AND_THE_RATE"]
+    expected = 3.87 * math.log(10) / ebe.WINDOW_DAYS
+    assert f"{expected:.4f}" in rate, (
+        "the required rate must be computed from the stored window; typed, it would survive a change "
+        "to the window and send a search at the wrong number")
+    assert f"{expected + catalogue.GROWTH_PER_DAY:.4f}" in rate, (
+        "the gross rate must follow the stored growth rate for the same reason")
+
+    ex = out["THE_FOUR_STRUCTURAL_EXCLUSIONS_EACH_WITH_ITS_REASON"]
+    assert len(ex) == 4, "four exclusions; losing one silently widens the search"
+    for name, reason in ex.items():
+        assert len(reason) > 120, f"the exclusion {name!r} must carry its reason, not just its name"
+    assert "UNRELATED reason" in ex["not mediated by a cytotoxic effector cell"], (
+        "this exclusion rests on the second-closer rule; without it a second effector agent reads as "
+        "a second closer")
+    assert "PERMANENTLY rather than pending data" in ex["not linear in the radiosensitivity"], (
+        "a structural exclusion must not read as awaiting a measurement")
+    assert "provenance sets the sign" in ex["not working through oxygen"], (
+        "the oxygen answer differs in sign across the three lines and the reason must travel with it, "
+        "or a relayed check re-runs it here")
+    assert "VETO" in ex["if targeted: on the cell surface, and not carried by microglia"], (
+        "the charge and the veto are different verdicts and collapsing them loses the whole point")
+
+    not_short = next(v for k, v in out.items() if "WHAT IS NOT SHORT" in k)
+    for term in ("PERSISTENCE", "THE WINDOW", "ARRIVAL", "THE KILLING RATE"):
+        assert term in not_short, f"{term} must stay named as unsearchable, or it gets searched again"
+
+    assert "closes_nothing" in out, "a brief is what is owed, not a closure"
+
+
+def test_no_stale_planted_fault_is_left_in_the_source_to_be_read_as_a_finding():
+    """This line requires its censuses to bite on a PLANTED fault, which means a test writes a stub
+    into a source file and removes it afterwards. A run killed mid-test leaves the stub behind, and the
+    next census reads it as a genuine uncalled function. That happened on 2027-01-02: two census guards
+    failed naming log_kill.py::summary, which no edit had touched, and the stub was still in the tree
+    from a run terminated by a timeout. Nothing was committed, because git status was read first.
+
+    This guard catches the stale plant AS a stale plant, so it cannot be reported as a defect again.
+    """
+    import pathlib
+    import canine_dsp.core as core_pkg
+
+    core = pathlib.Path(core_pkg.__file__).parent
+    offenders = []
+    for path in sorted(core.glob("*.py")):
+        text = path.read_text()
+        # the planting tests use a bare stub returning a constant, with no docstring and no argument
+        for stub in ("def summary():\n    return 1.0",
+                     "def report():\n    return 1.0",
+                     "def table():\n    return 1.0"):
+            if stub in text:
+                offenders.append(f"{path.name}: {stub.splitlines()[0]}")
+
+    assert not offenders, (
+        "a planted fault is still in the source from an interrupted test run, and the censuses will "
+        "read it as a real uncalled function: " + "; ".join(offenders) +
+        " -- restore with git checkout before trusting any census output")

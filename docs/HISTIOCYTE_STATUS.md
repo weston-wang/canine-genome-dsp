@@ -568,6 +568,56 @@ is also why age is not an input to this search at all.
   concentration, with a pan-caspase rescue (PMID 39204194). The permitted-endpoint list was too
   NARROW, not wrong.
 
+## 2027-01-02 14:30 -- BOTH OPEN ROWS AS ONE SEARCH BRIEF
+
+The coordinator passed over the form of the spleen line's result rather than its content: it turned its gap
+from "find a better sensitiser" into a specification a catalogue can be filtered against. Done here for both
+open rows, and **one brief serves both** -- the spine carries brain tissue's threshold exactly (0.2792 per
+Gy over the course of record), so its residual is the same and its requirement is the same inequality rather
+than an analogous one. One agent meeting this brief closes both; any agent inheriting the suppression gate
+closes neither.
+
+**The logs and the rate.** With the field kept, at the worst admissible radiosensitivity: 3.87 logs, which
+over the 278-day window is 0.0321 logs-equivalent per day net of growth and 0.0871 gross -- 1.58 times the
+untreated growth rate. With no field at all: 6.79 logs, 0.0562 net and 0.1112 gross, 2.02 times growth. The
+second figure is the one to design against for a covering, because there the field is not carrying the row.
+
+**The axis that must be free.** CNS_LOCAL. Radiation occupies 0.80, so an added agent has 0.20 to live in
+and the three other agents on that axis ask 0.25, 0.40 and 0.70 -- none fits. A covering for the bottom 44%
+of the admissible radiosensitivity has the whole 0.80. So: either load at most 0.20, or be a covering rather
+than an addition.
+
+**The kind of evidence the potency must come from**, and this is the condition that has disqualified every
+candidate so far: a cells-lost rate measured in brain parenchyma, or transferred in with the transfer
+written down. Refused: an objective response share, a median survival, a time to progression, a
+transcriptional programme, an infiltration count, a surface-receptor phenotype.
+
+**Four structural exclusions, each carrying its reason.** Not mediated by a cytotoxic effector cell, because
+both rows already rest on one and a second inherits the same gate. Not linear in the radiosensitivity,
+because it would fail in exactly the region the field fails -- which retired the beta emitters permanently
+rather than pending data. Not working through oxygen, settled here and not to be re-run: this line's alpha
+was derived in vivo and already contains the oxygen effect of the tumour it was read from, so a sensitiser's
+ceiling is the zero-hypoxia reading, and the sign differs from the other two lines because the provenance
+sets the sign. And if targeted: on the cell surface and not carried by microglia.
+
+**What is not short, recorded so it is not searched again:** persistence (5.8 logs of depth at the shortest
+stored persistence at no suppression), the window, arrival (17:1 at the joint worst corner against a
+measured 10:1), and the killing rate itself (headroom floor 10- to 40-fold at every persistence). Four
+searches that cannot pay, and naming them is most of what the brief is for. The one quantity that remains is
+the suppression fold.
+
+### A near-miss worth a guard of its own
+
+Two census guards failed naming `log_kill.py::summary`, a function no edit of mine had touched. It was a
+**planted fault left behind by my own terminated run** -- this line requires its censuses to bite on a
+planted stub, so a test writes one into a source file and removes it afterwards, and a run killed by a
+timeout leaves it there for the next census to read as a genuine uncalled function. Caught by reading
+`git status` before believing the failure; nothing was committed, and a grep confirms no stub is committed
+anywhere on the branch. A new guard now catches a stale plant as a stale plant.
+
+No row moved.
+
+
 ## 2027-01-02 14:00 -- THE BEAM CANNOT CARRY A CELL, AND THE MODEL ALREADY SAID SO
 
 The lymph node line asked whether this line's focused-ultrasound work could raise **endogenous** effector

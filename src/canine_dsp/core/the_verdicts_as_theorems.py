@@ -7808,8 +7808,8 @@ def the_interstitial_route_scored_against_brain_tissue() -> dict:
 #: 100 rather than 99 because the census function below is itself one of them, and it is reached.
 #: That is the only legitimate reason this number moves; every other movement means a proposition
 #: was added or lost and the census must be re-run rather than the constant edited.
-PUBLIC_THEOREMS = 116
-THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 116
+PUBLIC_THEOREMS = 117
+THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 117
 THEOREMS_STILL_OWED_A_CONSUMER = 0
 
 
@@ -8726,6 +8726,103 @@ def the_window_serves_two_reciprocal_jobs_and_they_are_one_inequality() -> dict:
             "Three checks, three clean results, no verdict moved and no count moved. The output is the "
             "grep order: A QUESTION ARRIVING BY RELAY IS NOT EVIDENCE THAT IT IS UNANSWERED, and on "
             "this branch two of these three were answered before they were asked."),
+    }
+
+
+def the_search_brief_for_the_two_open_rows() -> dict:
+    """Both open rows stated as a specification a catalogue can be filtered against, rather than as a
+    gap: the logs, the rate, the axis that must be free, the kind of evidence the potency has to come
+    from, and the structural exclusions with the reason for each. Form borrowed from the spleen line,
+    which turned "find a better sensitiser" into a brief; the content is this line's own.
+    """
+    import math
+    from . import escape_by_escape as ebe
+    from . import catalogue
+
+    ln10 = math.log(10)
+    t, g = ebe.WINDOW_DAYS, catalogue.GROWTH_PER_DAY
+    with_field, no_field = 3.87, 6.79
+    net_w, net_n = with_field * ln10 / t, no_field * ln10 / t
+
+    return {
+        "*** ONE BRIEF SERVES BOTH ROWS, WHICH IS THE FIRST THING A SEARCH NEEDS TO KNOW ***": (
+            "The spine carries brain tissue's threshold EXACTLY (0.2792 per Gy over the course of "
+            "record), so its residual is the same and its requirement is THE SAME INEQUALITY rather "
+            "than an analogous one. One agent meeting this brief closes both; and any agent that "
+            "inherits the suppression gate closes NEITHER. That is why the brief is written once."),
+
+        "THE_LOGS_AND_THE_RATE": (
+            f"With the field kept, at the worst admissible radiosensitivity: {with_field} logs, which "
+            f"over the {t:.0f}-day window is {net_w:.4f} logs-equivalent per day NET of growth and "
+            f"{net_w + g:.4f} per day gross -- {(net_w + g) / g:.2f} times the untreated growth rate. "
+            f"With no field at all: {no_field} logs, {net_n:.4f} net and {net_n + g:.4f} gross, "
+            f"{(net_n + g) / g:.2f} times growth. THE SECOND FIGURE IS THE ONE TO DESIGN AGAINST if "
+            "the agent is a covering for the field's failure region, because there the field is not "
+            "carrying the row."),
+
+        "THE_AXIS_THAT_MUST_BE_FREE": (
+            "CNS_LOCAL. Radiation occupies 0.80 of it, so an agent that is ADDED to the programme has "
+            "0.20 to live in, and the three other agents loading that axis ask 0.25, 0.40 and 0.70 -- "
+            "NONE FITS. An agent that REPLACES the field over the bottom 44 per cent of the "
+            "admissible radiosensitivity has the whole 0.80 available, because the field is not "
+            "carrying the row there. SO THE BRIEF IS: EITHER LOAD AT MOST 0.20 OF CNS_LOCAL, OR BE A "
+            "COVERING RATHER THAN AN ADDITION. Getting that distinction wrong is how this line "
+            "manufactured a harm refusal and withdrew it within the hour."),
+
+        "*** THE KIND OF EVIDENCE THE POTENCY MUST COME FROM, AND THIS IS THE CONDITION THAT HAS "
+        "DISQUALIFIED EVERY CANDIDATE SO FAR ***": (
+            "A CELLS-LOST RATE -- cells killed per unit time -- measured in brain parenchyma, or "
+            "transferred into it with the transfer written down. REFUSED BY THIS LINE'S READOUT RULE, "
+            "each for the same reason that it bounds the kill from the wrong side or not at all: an "
+            "objective response share, a median survival, a time to progression, a transcriptional "
+            "programme, an infiltration count, and a surface-receptor phenotype. That rule is why two "
+            "independent groups have measured AROUND the suppression fold rather than at it, and why "
+            "the one agent behind the persistence route is held there by an uncited figure."),
+
+        "THE_FOUR_STRUCTURAL_EXCLUSIONS_EACH_WITH_ITS_REASON": {
+            "not mediated by a cytotoxic effector cell": (
+                "Both rows already rest on one such agent, gated on the suppression fold. A second "
+                "effector-cell agent inherits THE SAME GATE, so it is not a second closer under this "
+                "line's own rule that a second closer must fail for an UNRELATED reason."),
+            "not linear in the radiosensitivity": (
+                "The field already carries the upper 56 per cent. Anything whose kill scales with "
+                "alpha fails in exactly the region the field fails, which is what retired the "
+                "beta-emitting half of the radionuclide class PERMANENTLY rather than pending data."),
+            "not working through oxygen": (
+                "SETTLED ON THIS BRANCH AND NOT TO BE RE-RUN: this line's radiosensitivity was derived "
+                "IN VIVO, so it already contains the oxygen effect of the tumour it was read from, and "
+                "a sensitiser's ceiling is exactly the zero-hypoxia reading. Five functions here carry "
+                "it. NOTE THE SIGN DIFFERS FROM THE OTHER TWO LINES, whose figures come from an "
+                "air-saturated dish -- the provenance sets the sign, not the biology."),
+            "if targeted: on the cell surface, and not carried by microglia": (
+                "The surface condition refused CD208 and S100, which are lysosomal and cytoplasmic. The "
+                "microglial condition is the population the priced on-target charge does NOT cover, "
+                "because both class anchors behind that charge are liposome depletions that spared "
+                "microglia. Peripheral macrophage binding is a CHARGE and is priced; microglial "
+                "binding is a VETO, because that population is maintained by local self-renewal."),
+        },
+
+        "*** WHAT IS NOT SHORT, RECORDED SO IT IS NOT SEARCHED AGAIN ***": (
+            "PERSISTENCE: at no suppression the row closes at the fastest measured killing rate at the "
+            "SHORTEST stored persistence, with 5.8 logs of depth, so persistence was never what was "
+            "missing. THE WINDOW: a longer one cannot close it, because past the suppression bar the "
+            "realised kill never exceeds growth and no duration multiplies a negative. ARRIVAL: at the "
+            "joint worst corner -- smallest patient, lowest trafficking share -- the consolidation "
+            "still arrives at 17:1 against the 10:1 the killing was measured at. THE KILLING RATE "
+            "ITSELF: the headroom floor is 10- to 40-fold and holds at every persistence. FOUR "
+            "SEARCHES THAT CANNOT PAY, AND NAMING THEM IS MOST OF WHAT THIS BRIEF IS FOR."),
+
+        "so_the_one_quantity_that_remains": (
+            "How many fold the normal-brain compartment costs an arrived effector. The row fails at "
+            "every persistence beyond 187-fold at the floor of the measured killing rate and 747-fold "
+            "at its top; at the stored persistence range it tolerates 47- to 475-fold with the field "
+            "kept. Nothing measures it in brain parenchyma in any species. A BOUND ON THE FOLD WOULD "
+            "CLOSE IT; A BETTER KILLING RATE WOULD NOT."),
+
+        "closes_nothing": (
+            "This is a statement of what is owed, not a closure, and it adds no agent. Its value is "
+            "that it can be run against a catalogue: four exclusions, one rate, one axis budget and "
+            "one evidence kind turn an open row into a filter."),
     }
 
 
