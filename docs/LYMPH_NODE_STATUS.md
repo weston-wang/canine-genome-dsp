@@ -6257,3 +6257,48 @@ On the affordable programme the stratum closes **further, to 1e11**, at 0.05/0.0
 stratum" remains, which is the B CNS row. Guards re-pointed rather than relaxed: M.150's attribution table is kept
 as the superseded before-state with `AFTER_M151` live beside it, and M.149's sweep guard now asserts the counts
 question no longer decides the row.
+
+## M.152 -- A MONOTONICITY TEST THAT LOOKED LIKE A DEFECT, AND THE REAL INCONSISTENCY BEHIND IT
+
+Chasing a marker-free mechanism for the B CNS row turned up something that had to be settled first. Adding
+`zanubrutinib` to that programme **at a dose of 0.001** -- about 0.00004/day of kill -- flipped the row from
+clearing to failing at every rate, and so did adding it **with potency forced to zero**. An agent that can do
+nothing changing a verdict is the signature of an artefact, so it was chased before either candidate was reported.
+
+**IT IS NOT AN ARTEFACT.** `evaluate` calls `derate`, which builds `regimen_profiles` **from the agent names** and
+scales every agent's kill down to keep the regimen inside its organ budget. An agent that is PRESENT occupies
+budget whether or not it contributes, and everything else is de-rated to pay for it. The zero-potency flip is the
+model saying "you added a harm for no benefit", which is right.
+
+**THE REAL FINDING IS THE INCONSISTENCY IT EXPOSED, AND IT REACHES EVERY ROW.**
+- **The clock** (`evaluate` -> `derate` -> `regimen_profiles`) charges harm at **full profile strength**, because a
+  dose is represented everywhere on this line as `replace(agent, potency=potency * dose)` -- which scales the KILL
+  only, while the profile is looked up by NAME. A half-dose agent is charged a full dose of harm in the de-rating.
+- **The organ budget** (`two_phase_budget` -> `budget_ok`) charges `load x q x dose`, scaling harm **by** dose, as
+  M.150's exact decomposition showed.
+
+So the two halves of every verdict use different conventions for the same quantity.
+
+**THE DIRECTION, WHICH IS WHY NOTHING ALREADY REPORTED IS WITHDRAWN.** The clock OVER-charges harm below full dose,
+de-rates the kill too hard, and so returns a clearing requirement that is a **CEILING**. Every closure computed
+through it is **understated, never flattered**; every row reported OPEN may be open only under the over-charge.
+- **M.151 (T systemic, CLOSES) STANDS and is stronger than reported**: its 0.05/day requirement came from the clock
+  with the cytarabine at 0.50 but charged as though at 1.0, while affordability came from the budget, which scaled
+  the dose correctly.
+- **M.147 (B CNS, OPEN)** combined a clock requirement with a budget affordability ceiling, so its corner is not
+  wrong but not tight either. It is the row to re-derive once the conventions agree.
+
+**NOT FIXED HERE, DELIBERATELY.** Making the clock scale harm by dose moves the requirement on every row at once.
+That is a change to the instrument that decides every verdict, and it is not being slipped in beside a closure: it
+is named, its direction is stated, and it is left for a pass of its own. A favourable correction to a CONVENTION is
+applied and labelled as such, never reported as progress in the medicine, so no row is re-reported as closed on it.
+
+**WHAT THE B CNS SEARCH FOUND BEFORE THIS INTERVENED, HELD AS PROVISIONAL** under rule 18(d), because the
+conventions above are unsettled and the contradicting guards for a closure have not been run. The specification is
+a marker-free CNS kill of **>= 0.04/day** at the transfer floor. Hydroxychloroquine -- marker-free, presentation-
+independent, `vulnerable_to = ()`, not division-gated, and **absent from the B CNS programme** because the closer
+store adds it to systemic rows only -- delivers 0.0852/day at its stored brain access. Adding it takes the row from
+0.13 to **0.12 at the admissible unfavourable access of 0.11** and to 0.11 at 0.20 and above, budget fine at
+IMMUNE_MEDIATED 0.969. Adding **panobinostat** (marker-free, not division-gated, 0.0288/day) on top reaches
+**0.11 at access 0.11** with the budget still passing. That is a candidate closure at the unfavourable end and it
+is NOT claimed as one.
