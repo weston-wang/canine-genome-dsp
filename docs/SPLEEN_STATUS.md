@@ -9424,3 +9424,69 @@ Also relayed: a redundancy claim is tested by asking whether the **pair** surviv
 of **both** priors at once. This line makes no such claim — the brain row has one closer with a measurement
 behind it, and a second closer is a stated *requirement* rather than a scored pair. Recorded as
 **inapplicable here, not as passed**; it becomes live the moment a second closer is scored.
+
+## The mass-volume quantity is published after all, and the filtered-set census (2027-01-02)
+
+### A correction to my own claim: the range I called unpublished is published, in this disease
+
+P71 and P75 recorded the ruptured splenic mass volume as **searched and unpublished**, and P75 rested its
+refusal to narrow the 5–500 cm³ range on both ends being unsourced. **The quantity is published, in this
+disease, and my search missed it because I searched the object rather than the clinical metric.** I searched
+"tumor volume weight splenectomy"; it is indexed as *mass-to-splenic-volume ratio* and *splenic weight as a
+percentage of body weight* — named metrics a clinician computes. **Rule 14 for the third time on this line.**
+
+According to PubMed: Mallinckrodt and Gottfried, "Mass-to-splenic volume ratio and splenic weight as a
+percentage of body weight in dogs with malignant and benign splenic masses: 65 cases (2007–2008)", *J Am Vet
+Med Assoc* 2011;239(10):1325-7, PMID 22044329, [DOI](https://doi.org/10.2460/javma.239.10.1325). 65 dogs,
+splenectomy, splenic weight and dimensions **and the mass's own dimensions** recorded at surgery, **30 of 65
+(46%) hemangiosarcoma** — the right disease and the right operation, not a transfer.
+
+**Graded ABSTRACT_ONLY, and that decides what may be done with it.** No PMC record; the abstract carries the
+direction and no values. Under rule 21(b) anything derived from it inherits ABSTRACT_ONLY, so **it may not
+narrow the stored range and may not be reported as closing the overlap.** What it does is retire the claim
+that no source exists. The direction it reports is favourable — benign masses had *higher* mass-to-splenic-
+volume ratio and *higher* splenic weight as a percentage of body weight than hemangiosarcoma, so in this
+disease the mass is a smaller share of the spleen, pushing volume toward the floor of the range, and P75's
+sweep says lowering the ceiling raises the ordered share. **Nothing is applied:** a favourable direction with
+no number attached is a direction to record, and applying it would be tuning.
+
+Also recorded, filed as a **base rate at presentation and not a stratum**, the same as O'Byrne 2019:
+Fleming, Giuffrida, Runge et al., *Vet Surg* 2018;47(8):1031-1038, PMID 30246401,
+[DOI](https://doi.org/10.1111/vsu.12963) — 742 dogs split at 20 kg, splenic haemorrhage in 43.2% of small
+dogs against 61.3% of large, hemangiosarcoma more frequent in large dogs (p = 0.011). It says a non-large dog
+presenting with haemoperitoneum is *less likely to have this tumour*; it says nothing about the tumour's size
+in a non-large dog that has it, which is the quantity the sweep needs.
+
+**What the relayed scaling item reaches.** A spleen scales close to linearly with the animal where a brain
+does not — correct, and why this was worth searching again. But it reaches **the organ and not the tumour**:
+a ruptured mass is limited by its own capsular mechanics and by when it bled, which are not properties of the
+dog's weight. It plausibly bounds the ceiling through abdominal capacity and bounds the floor not at all.
+
+### The filtered-set census: a real hole, and the stored point is not what saves it
+
+Relayed: **a maximum over survivors gets better as the survivors get fewer.** `icv_requirement` is computed
+over the survivors of `deposits_surviving_the_radiation` — exactly a filtered set, which shrinks as the
+radiation term rises.
+
+| ×L | 0.25 | 0.50 | 0.75 | 1.00 | 1.50 | 2.00 |
+|---|---|---|---|---|---|---|
+| survivors of 60,000 | 31,942 | 10,422 | 2,901 | **788** | 67 | **8** |
+| median requirement | 0.01279 | 0.01374 | 0.01369 | 0.01313 | 0.01365 | 0.01619 |
+| p95 requirement | 0.01893 | 0.01904 | 0.01913 | 0.01905 | 0.01890 | **0.01865** |
+| share under 1% entry | 0.331 | 0.283 | 0.274 | 0.306 | 0.358 | 0.125 |
+
+**The p95 is at its best value in the whole table where the survivor set has eight members**, and both the
+median and the share-under-1% are non-monotonic — the share *improves* from ×0.75 to ×1.50 while survivors
+fall from 2,901 to 67. **No reported figure is wrong:** the stored term sits at ×1.00 with 788 of 60,000, and
+the consuming entry already says "these are the SURVIVING deposits only" with the cleared share beside it.
+**The defect is that nothing held it there** — the statistic does not carry its own denominator, so a future
+change to the term could take it to eight draws silently, in the flattering direction. Now guarded with a
+floor of 200 and a message that says not to relax it.
+
+**The other instance the relay named, checked and clean.** Requirements are also a maximum over *cells* —
+`max(differential_needed(g, n) for g in STRATUM_GROWTH.values())`. That set is a fixed three-stratum dict
+crossed with a fixed tuple of fraction counts, the same size at every point, so it is like-for-like. Asserted
+rather than assumed, because "the set happens to be constant" is what a guard should pin. Same answer the
+lymph node line reached on its lineage maximum.
+
+**No row verdict moves.** The brain row is open on delivery with one closer.

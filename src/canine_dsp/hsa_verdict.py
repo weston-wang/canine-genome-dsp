@@ -610,6 +610,8 @@ def verdict(n: int = 4000, seed: int = 41, robustness: bool = False) -> dict:
             _p76["monotone_non_decreasing_in_the_radiation_term"],
         "no_verdict_moves": _p76["THE_CLEARED_SHARE_IN_CLOSED_FORM"][
             "NO VERDICT MOVES AND THAT IS THE WHOLE REPORT"],
+        "the_mass_volume_quantity_is_published":
+            _p76["THE_MASS_VOLUME_QUANTITY_IS_PUBLISHED"],
         "the_redundancy_test_is_inapplicable_here":
             _p76["THE REDUNDANCY TEST HAS NO INSTANCE ON THIS ROW"],
     }

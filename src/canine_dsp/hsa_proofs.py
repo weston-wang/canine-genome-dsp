@@ -1570,6 +1570,108 @@ THE_CLEARED_SHARE_IN_CLOSED_FORM = {
 }
 
 
+THE_FILTERED_SET_CENSUS = {
+    "the relayed check": (
+        "From the histiocyte line: A MAXIMUM OVER SURVIVORS GETS BETTER AS THE SURVIVORS GET FEWER. "
+        "Its givable-course statistic went from 0.004 back to 0.386 as the assumed dose was pushed, "
+        "because the rows it was protecting had DROPPED OFF THE TABLE and the worst surviving value "
+        "belonged to a row never in danger. Ask of every summary figure: is it defined over a "
+        "FILTERED set, and does it carry the SIZE of that set? The lymph node line then ran it and "
+        "found a real hole in something it had just stored."
+    ),
+    "INSTANCE FOUND, AND IT IS REAL": (
+        "icv_requirement is computed over THE SURVIVORS of deposits_surviving_the_radiation, which "
+        "is exactly a filtered set and shrinks as the radiation term rises. Measured over 60,000 "
+        "draws at multiples of the stored term: survivors 31,942 / 10,422 / 2,901 / 788 / 67 / 8 at "
+        "x0.25 / x0.50 / x0.75 / x1.00 / x1.50 / x2.00. *** THE p95 REQUIREMENT IS AT ITS BEST VALUE "
+        "IN THE WHOLE TABLE (0.01865) WHERE THE SURVIVOR SET HAS EIGHT MEMBERS, *** and the median "
+        "requirement is NON-MONOTONIC (0.01279, 0.01374, 0.01369, 0.01313, 0.01365, 0.01619), as is "
+        "the share needing under one per cent entry (0.331, 0.283, 0.274, 0.306, 0.358, 0.125) -- "
+        "which IMPROVES from x0.75 to x1.50 while the survivors fall from 2,901 to 67."
+    ),
+    "WHAT SAVES THE STORED POINT, AND IT IS NOT THE GUARD": (
+        "The stored term sits at x1.00 with 788 survivors of 60,000, which is an adequate denominator "
+        "for a median and a p95, and the consuming entry ALREADY says 'these are the SURVIVING "
+        "deposits only' with the cleared share beside it, from which the count can be reconstructed. "
+        "SO NO REPORTED FIGURE IS WRONG. The defect is that NOTHING HOLDS IT THERE: the statistic "
+        "does not carry its own denominator, and a future change to the radiation term could take it "
+        "to eight draws silently, in the flattering direction."
+    ),
+    "THE OTHER INSTANCE THE RELAY NAMED, CHECKED AND CLEAN": (
+        "Requirements are also a MAXIMUM OVER CELLS -- max(differential_needed(g, n) for g in "
+        "STRATUM_GROWTH.values()). That set is a FIXED three-stratum dict crossed with a fixed tuple "
+        "of fraction counts, the same at every point, so it is like-for-like and carries no hole. "
+        "Same answer the lymph node line reached on its lineage maximum. Asserted rather than "
+        "assumed, because 'the set happens to be constant' is exactly what a guard should pin."
+    ),
+    "direction of the defect": (
+        "FLATTERING. A thinner survivor set is made of the LARGER deposits, so a harder requirement "
+        "is expected; what actually happens at the extreme is that the p95 improves, because a p95 "
+        "over eight draws is not a p95. The input's noise and the statistic's blindness point the "
+        "same way, which is the shape the one-sided-bound check exists for."
+    ),
+}
+
+
+THE_MASS_VOLUME_QUANTITY_IS_PUBLISHED = {
+    "WHAT THIS CORRECTS, AND IT IS MINE": (
+        "P71 and P75 recorded the ruptured splenic mass volume as SEARCHED AND UNPUBLISHED, and P75 "
+        "rested its refusal to narrow the range on both ends being unsourced. *** THE QUANTITY IS "
+        "PUBLISHED, IN THIS DISEASE, AND MY SEARCH MISSED IT BECAUSE I SEARCHED THE OBJECT AND NOT "
+        "THE CLINICAL METRIC. *** I searched 'tumor volume weight splenectomy'; the quantity is "
+        "indexed as MASS-TO-SPLENIC-VOLUME RATIO and SPLENIC WEIGHT AS A PERCENTAGE OF BODY WEIGHT, "
+        "which are named metrics a clinician computes. RULE 14 A THIRD TIME ON THIS LINE: name the "
+        "measurable proxy and search THAT. A quantity is not absent because the phrase I chose for "
+        "it returns nothing."
+    ),
+    "the paper": (
+        "Mallinckrodt and Gottfried, 'Mass-to-splenic volume ratio and splenic weight as a "
+        "percentage of body weight in dogs with malignant and benign splenic masses: 65 cases "
+        "(2007-2008)', J Am Vet Med Assoc 2011;239(10):1325-7, PMID 22044329, "
+        "doi 10.2460/javma.239.10.1325. 65 dogs, splenectomy, splenic weight AND dimensions AND the "
+        "mass's own dimensions recorded at surgery. 30 of 65 (46%) HEMANGIOSARCOMA -- THE RIGHT "
+        "DISEASE AND THE RIGHT OPERATION, not a transfer."
+    ),
+    "GRADE: ABSTRACT_ONLY, AND THAT DECIDES WHAT MAY BE DONE WITH IT": (
+        "No PMC record; the abstract carries the DIRECTION and NO VALUES. Under rule 21(b) anything "
+        "derived from it inherits ABSTRACT_ONLY, so this may NOT narrow the stored range and may NOT "
+        "be reported as closing the overlap. What it does is retire the claim that no source exists."
+    ),
+    "the direction it reports, which is favourable and therefore stated as a direction only": (
+        "Dogs with BENIGN masses had a significantly HIGHER mean mass-to-splenic-volume ratio and "
+        "HIGHER mean splenic weight as a percentage of body weight than dogs with hemangiosarcoma. "
+        "So in THIS disease the mass is a SMALLER share of the spleen than a benign-mass series "
+        "would suggest, which pushes the tumour volume toward the FLOOR of the stored 5-500 cm3 "
+        "range rather than its ceiling. P75's sweep says lowering the CEILING RAISES the share with "
+        "route A below route B (0.418 at 5-500, 0.572 at 5-100), so the direction is FAVOURABLE. "
+        "NOTHING IS APPLIED: a favourable direction with no number attached is not a correction to "
+        "apply, it is a direction to record, and applying it would be tuning."
+    ),
+    "THE SECOND PAPER, AND IT IS A BASE RATE NOT A STRATUM": (
+        "Fleming, Giuffrida, Runge et al., 'Anatomic site and etiology of hemorrhage in small versus "
+        "large dogs with spontaneous hemoperitoneum', Vet Surg 2018;47(8):1031-1038, PMID 30246401, "
+        "doi 10.1111/vsu.12963. 742 dogs, split at 20 kg. Splenic hemorrhage in 43.2% (95% CI "
+        "34.3-52.4) of SMALL dogs against 61.3% (57.0-65.6) of large; hemangiosarcoma associated "
+        "with splenic hemorrhage and MORE FREQUENT IN LARGE dogs (p = 0.011). *** THIS IS THE SAME "
+        "SHAPE AS O'BYRNE 2019 AND IS FILED THE SAME WAY: A BASE RATE AT PRESENTATION, NOT A "
+        "STRATUM. *** It says a non-large dog presenting with haemoperitoneum is less likely to have "
+        "this tumour; it says NOTHING about the tumour's size in a non-large dog that has it, which "
+        "is the quantity the sweep needs. Recorded so no future pass mistakes it for the narrowing."
+    ),
+    "WHAT THE RELAYED SCALING ITEM DOES AND DOES NOT REACH": (
+        "Relayed from the histiocyte line: a body-size finding transfers in FORM but not in SIZE, and "
+        "a SPLEEN scales close to linearly with the animal where a brain does not. Correct, and it "
+        "is why this was worth searching again. BUT IT REACHES THE ORGAN AND NOT THE TUMOUR. A "
+        "normal spleen scales with the dog; a ruptured MASS is limited by its own capsular mechanics "
+        "and by when it bled, which are not properties of the dog's weight. The honest position is "
+        "the one that line took on its own: SAY WHERE BODY SIZE BOUNDS NOTHING rather than claim the "
+        "narrowing everywhere. Here it plausibly bounds the CEILING, through abdominal capacity, and "
+        "bounds the FLOOR not at all -- and the paper above is what would settle it, at a reading "
+        "depth this environment cannot reach."
+    ),
+}
+
+
 def p76_the_cleared_share_is_a_cdf_in_closed_form(n_mc: int = 40_000, seed: int = 22) -> dict:
     """P76. The radiation term enters as a threshold, so the cleared share is a CDF in closed form.
 
@@ -1599,6 +1701,8 @@ def p76_the_cleared_share_is_a_cdf_in_closed_form(n_mc: int = 40_000, seed: int 
         "rows": rows,
         "identity_holds_at_every_point": all(r["identity_holds_exactly"] for r in rows.values()),
         "monotone_non_decreasing_in_the_radiation_term": monotone,
+        "THE_MASS_VOLUME_QUANTITY_IS_PUBLISHED": THE_MASS_VOLUME_QUANTITY_IS_PUBLISHED,
+        "THE_FILTERED_SET_CENSUS": THE_FILTERED_SET_CENSUS,
         "THE REDUNDANCY TEST HAS NO INSTANCE ON THIS ROW": (
             "Relayed with it: a redundancy claim is tested by asking whether the PAIR survives at the "
             "unfavourable end of BOTH priors at once. THIS LINE MAKES NO SUCH CLAIM TO TEST -- the "

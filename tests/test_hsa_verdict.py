@@ -2809,3 +2809,63 @@ def test_the_recent_propositions_are_read_by_the_computation_not_only_by_tests()
     assert fwd["the_implied_exponent"]["critical_exponents"], (
         "the exponent condition h >= 0.231 must reach the verdict, not sit in the proof module")
 
+
+def test_the_mass_volume_quantity_is_recorded_as_published_not_as_absent():
+    """The correction to my own P71/P75 claim that the ruptured mass volume is unpublished. It is
+    published, in this disease, and the search missed it by searching the object rather than the
+    clinical metric. Asserts the correction stays, that it is graded ABSTRACT_ONLY so nothing is
+    narrowed on it, and that the small-vs-large paper stays filed as a BASE RATE and not a stratum."""
+    m = P.THE_MASS_VOLUME_QUANTITY_IS_PUBLISHED
+    assert "22044329" in m["the paper"] and "hemangiosarcoma" in m["the paper"].lower()
+    grade = [v for k, v in m.items() if k.startswith("GRADE")][0]
+    assert "ABSTRACT_ONLY" in grade and "may NOT narrow" in grade, (
+        "the grade must forbid narrowing the stored range, or a later pass will narrow it")
+    base = m["THE_SECOND_PAPER, AND IT IS A BASE RATE NOT A STRATUM" if
+             "THE_SECOND_PAPER, AND IT IS A BASE RATE NOT A STRATUM" in m
+             else "THE SECOND PAPER, AND IT IS A BASE RATE NOT A STRATUM"]
+    assert "NOT A STRATUM" in base and "30246401" in base
+    # A CHECK THAT CANNOT FAIL IS NOT A CHECK, and the first version of this test ended in an
+    # `or True` -- rule 20(f)'s defect, written into the guard meant to hold rule 20. The verdict
+    # must actually carry the record.
+    v = V.verdict()
+    carried = v["forward_track_for_the_brain_row"][
+        "the_cleared_share_is_a_cdf_in_closed_form"]["the_mass_volume_quantity_is_published"]
+    assert "22044329" in carried["the paper"]
+    assert "ABSTRACT_ONLY" in [x for k, x in carried.items() if k.startswith("GRADE")][0]
+
+
+def test_a_statistic_over_survivors_carries_the_size_of_that_set():
+    """THE RELAYED FILTERED-SET CHECK, RUN ON THIS LINE. A maximum over survivors gets better as the
+    survivors get fewer. icv_requirement is computed over the survivors of the radiation, which is a
+    filtered set that shrinks as the term rises, and at twice the stored term the p95 reads its BEST
+    value in the table over EIGHT draws. No reported figure is wrong -- the stored point has 788 of
+    60,000 -- so this guard holds it there rather than re-scoring anything."""
+    import numpy as np
+    base = P.RADIATION_LOGS_AT_THE_DEPOSIT
+    N, cleared = P.deposits_surviving_the_radiation(np.random.default_rng(7), 60_000)
+    assert len(N) >= 200, (
+        f"the survivor set has fallen to {len(N)} of 60,000, so a median or p95 computed over it is "
+        f"not a median or a p95. Either raise n_mc or stop reporting quantiles over survivors; do "
+        f"NOT relax this bound, because a thinner set reads BETTER here (the p95 is at its best in "
+        f"the table over 8 draws)")
+    assert P.RADIATION_LOGS_AT_THE_DEPOSIT == base
+    # the census must keep saying the defect is in the flattering direction
+    c = P.THE_FILTERED_SET_CENSUS
+    assert "FLATTERING" in c["direction of the defect"]
+    assert "EIGHT MEMBERS" in c["INSTANCE FOUND, AND IT IS REAL"]
+
+
+def test_the_requirement_maximum_is_over_a_set_of_constant_size():
+    """The second instance the relay named. Requirements are a maximum over CELLS, and that set must
+    be the same size at every point or the maximum is not like-for-like. Here it is a fixed
+    three-stratum dict crossed with a fixed tuple of fraction counts; asserted rather than assumed,
+    because 'the set happens to be constant' is exactly what a guard should pin."""
+    sizes = {n: len([P.differential_needed(g, n) for g in P.STRATUM_GROWTH.values()])
+             for n in (1, 2, 3, 5)}
+    assert len(set(sizes.values())) == 1, (
+        f"the requirement maximum is taken over sets of differing size {sizes}, so comparing the "
+        f"maxima across fraction counts is not like-for-like")
+    assert set(sizes.values()) == {len(P.STRATUM_GROWTH)} == {3}
+    assert "FIXED three-stratum dict" in P.THE_FILTERED_SET_CENSUS[
+        "THE OTHER INSTANCE THE RELAY NAMED, CHECKED AND CLEAN"]
+
