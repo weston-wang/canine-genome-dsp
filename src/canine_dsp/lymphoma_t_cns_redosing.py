@@ -173,10 +173,62 @@ THE_FAILURE_REGION = {
     "systemic window 28 d": 0.12,
     "burden 1e9": 0.14,
     "intraventricular total dose 1.00 (one infusion)": 0.13,
+    # M.167: the FOURTH inequality, and the one that asks what KIND of quantity an infusion is.
+    # Histiocyte proved that a suppression requirement grows with the logarithm of what is left while a
+    # ONE-TIME treatment removes it linearly, and this row is that pairing: the closure above is reached by
+    # giving the construct TWICE, which this model represents as a DOUBLED DOSE ON A SUSTAINED RATE. If the
+    # second infusion instead delivers a FRACTION f of the first -- the shape a cell product plausibly has,
+    # since it enters a compartment the first already depleted -- the requirement moves as below.
+    "second infusion delivers f=0.75 of the first": 0.12,
+    "second infusion delivers f=0.50 of the first": 0.13,
+    "second infusion delivers f=0.25 of the first": 0.14,
+    "second infusion delivers f=0.00 of the first": 0.16,
     "reading": "the closure needs an intraventricular window of about 100 days rather than the bare 76.7, the "
                "systemic construct at its 50-day canine floor, and the line's STATED entry burden of 1e8. It "
                "fails at ten times that burden, and that is reported rather than absorbed.",
 }
+
+#: M.167. What the f sweep establishes, and how f itself is graded.
+THE_SECOND_INFUSION_MUST_BE_FULLY_EFFECTIVE = {
+    "requirement": "f = 1.00. At f = 0.75 the requirement is 0.12/day against the 0.11900 floor: OPEN.",
+    "budget_is_not_what_fails": "CNS_LOCAL runs 0.770 / 0.818 / 0.865 / 0.913 / 0.960 across f = 0 to 1, "
+                                "inside 1.0 at every point. The kill decides this, not the organ budget.",
+    "f_is_TRANSFERRED_not_MEASURED": (
+        "BrainChild-03 arm C dosed weeks 1 and 3 of each 4-week course and measured PEAK CSF CAR-T at "
+        "COURSE 1 WEEK 3 -- after the SECOND infusion -- with persistence through course 9. A peak at the "
+        "second administration is evidence IN THE COMPARTMENT AT ISSUE, under repeat dosing, that the second "
+        "infusion adds rather than attenuates. It does not measure f, so f = 1.00 is TRANSFERRED."),
+    "what_cuts_the_other_way": (
+        "CD5 and CD7 are PAN-T, so the construct depletes the T-cell compartment it needs, and the second "
+        "infusion enters a compartment the first has already depleted of antigen-positive targets. A real "
+        "prior for f < 1, with no measurement behind it -- which is why the row is stated as REQUIRING "
+        "f = 1 rather than as comfortable at it."),
+    "verdict_unchanged": "T CNS closed at M.142 and closes now. This enlarges the FAILURE REGION, which the "
+                         "section already reports in kind; it is not a re-grade of the row.",
+}
+
+
+def the_closure_requires_the_second_infusion_to_be_fully_effective() -> bool:
+    """Guard: the f sweep is present, monotone, and its 0.75 point does NOT close.
+
+    Asserts WHY the row is a knife-edge rather than pinning the numbers: the requirement must rise as f
+    falls (so the parameter is genuinely read), and the nearest point below f=1 must sit ABOVE the floor.
+    If an edit ever makes f=0.75 close, this row stops being conditional on exact linearity and the
+    section must be re-scored rather than kept as a knife-edge.
+    """
+    keys = [f"second infusion delivers f={f} of the first" for f in ("0.00", "0.25", "0.50", "0.75")]
+    vals = [THE_FAILURE_REGION[k] for k in keys]
+    if sorted(vals, reverse=True) != vals:
+        return False                      # the requirement must FALL as f rises, or f is not being read
+    if vals[-1] <= TRANSFER_PRIOR_FLOOR:
+        return False                      # f=0.75 must NOT close, or the closure is not a knife-edge
+    if THE_CLOSURE["requirement_per_day"] > TRANSFER_PRIOR_FLOOR:
+        return False                      # and f=1 must still close, or the section is already withdrawn
+    d = THE_SECOND_INFUSION_MUST_BE_FULLY_EFFECTIVE
+    return ("TRANSFERRED" in d["f_is_TRANSFERRED_not_MEASURED"]
+            and "PAN-T" in d["what_cuts_the_other_way"]
+            and "closed at M.142 and closes now" in d["verdict_unchanged"])
+
 
 WHAT_THIS_DOES_NOT_TOUCH = (
     "The T SYSTEMIC row. It closed at 37.3 days on the dog's own number at M.141 and still fails its phase-2 "

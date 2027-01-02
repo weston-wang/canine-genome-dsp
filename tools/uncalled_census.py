@@ -182,6 +182,8 @@ _M146_GUARD = (
 )
 
 DECLARED = {
+    # M.167: the f sweep on the T CNS closure.
+    'the_closure_requires_the_second_infusion_to_be_fully_effective': _M146_GUARD,
     # M.165: scope of the concavity result, after the Spleen line refused the transfer.
     'the_concavity_result_is_scoped_to_this_line': _M146_GUARD,
     # M.164: bracket census.
