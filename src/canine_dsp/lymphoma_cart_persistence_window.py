@@ -43,7 +43,16 @@ fails is how long they last. That distinction decides the search, which is the r
 a reach problem calls for a delivery route, a duration problem calls for a construct or a host change, and the
 candidates below are all of the second kind.
 
-=== WHY THE CANINE FIGURES ARE A FLOOR AND NOT A BOUND ON THE CLASS (rule 15, and it cuts our way here) ===
+=== WHY THE CANINE FIGURES ARE A FLOOR -- THE REASON BELOW IS WITHDRAWN AT M.142, THE CONCLUSION STANDS ===
+
+WITHDRAWN AT M.142, AND THE ORIGINAL WORDING IS KEPT BELOW SO THE WITHDRAWAL CAN BE CHECKED. The 28-day and
+50-day figures DO NOT COME FROM THE mRNA STUDY. They come from PMID 32002286, which used LENTIVECTORS --
+stably transduced. PMID 27401141 is a separate, earlier, one-dog experiment. A SECOND claim below is also
+withdrawn: CAMA does not explain the 28-day loss, because in that dog CAR was undetectable after day 28 and
+CAMA was first detected at DAY 38. Both were taken from abstracts. The CONCLUSION (a floor) survives, on six
+measured conditions set out in lymphoma_t_cns_redosing.WHY_THE_CANINE_DURATIONS_ARE_A_FLOOR: a tenth of the
+target dose, no lymphodepletion, a superseded product phenotype, antigen loss on a single-target construct,
+rescue chemotherapy starting on day 50 itself, and CAMA in the one dog it does fit.
 
 THE FIRST-IN-CANINE CAR-T WAS mRNA-ELECTROPORATED, WHICH IS TRANSIENT BY CONSTRUCTION. Panjwani 2016 (PMID
 27401141, DOI 10.1038/mt.2016.146) states it in the abstract: CAR expression was "efficient and TRANSIENT", the
@@ -106,6 +115,9 @@ EVIDENCE_KIND_OF_THE_CEILING = "the longest detectable persistence in a human se
 
 #: Bisected to 0.1 d against the live model: the window at or above which each row closes AS A VERDICT.
 THRESHOLD_DAYS = {"T systemic": 37.3, "T CNS": 76.7}
+#: M.142: 76.7 is reached, on the SCHEDULE axis -- see lymphoma_t_cns_redosing. The closing configuration
+#: needs about 100 days rather than the bare 76.7, and a SECOND intraventricular infusion; one is not enough.
+SUPERSEDED_AT_M142 = ("The T CNS row is no longer open. Repeat intraventricular dosing (PMID 36259971: 40 infusions, no DLT, CSF CAR-T through course 9) closes it at 0.11/day with the second infusion charged.")
 
 REQUIREMENT_BY_WINDOW = {      # window days -> (T CNS per-day, share), stored programme with the closer
     14.0: (0.60, 0.000), 28.0: (0.30, 0.009), 50.0: (0.17, 0.694), 135.0: (0.10, 1.000), 270.0: (0.09, 1.000),
@@ -165,8 +177,16 @@ def the_conditional_closure_is_stated_rather_than_absorbed() -> bool:
 
 
 def the_canine_negative_is_scoped_to_the_construct_that_produced_it() -> bool:
-    """Guard: the mRNA trial's non-persistence may not be read as a bound on the class."""
-    return "TRANSIENT BY CONSTRUCTION" in __doc__ and "27401141" in __doc__
+    """Guard: REPLACED AT M.142, NOT RELAXED. It used to assert the mRNA reason; that reason is withdrawn.
+
+    It now asserts that the withdrawal is RECORDED here and that the floor rests on the measured conditions
+    instead, so reinstating the mRNA story as the basis -- or dropping the conditions -- breaks the suite.
+    """
+    from . import lymphoma_t_cns_redosing as _R
+    return ("WITHDRAWN AT M.142" in __doc__
+            and "LENTIVECTORS" in __doc__
+            and "DAY 38" in __doc__
+            and _R.the_canine_figures_are_read_as_a_floor_for_six_stated_reasons())
 
 
 # --- the oral cytarabine marrow charge, asked and answered honestly (M.141) ---------------------------

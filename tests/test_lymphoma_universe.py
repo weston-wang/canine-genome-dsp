@@ -4045,3 +4045,74 @@ def test_the_persistence_route_is_an_inequality_in_the_window_and_the_canine_tab
     )
     # the threshold must lie between the two, which is what a bisection means
     assert PW.best_measured_canine_day() < PW.THRESHOLD_DAYS["T CNS"] <= PW.WINDOW_STORED
+
+
+def test_the_t_cns_row_closes_on_a_second_intraventricular_infusion_and_the_harm_is_charged():
+    """M.142. Recompute the closure from the store, and assert WHY it holds rather than what it equals.
+
+    Three things must hold together, and each would break for a different reason:
+      - the row closes at or below the transfer prior floor, so it is a verdict and not a share;
+      - the organ budget passes at the 90th percentile WITH the second infusion charged in full;
+      - ONE infusion at the same window does NOT close, which is what makes the schedule the operative axis
+        rather than the inherited window.
+    """
+    from dataclasses import replace
+    from canine_dsp import (lymphoma_joint as J, lymphoma_sustained as S,
+                            lymphoma_clearing_objective as CO, lymphoma_t_cns_redosing as R)
+    from canine_dsp.core import lymphoma_grounded as G, lymphoma_toxicity as TX
+
+    key = next(k for k in S.CLEARING_PROGRAMME_WITH_CLOSER if k[0] == "T" and "CNS" in k[1])
+    base = dict(S.CLEARING_PROGRAMME_WITH_CLOSER[key])
+    sysc = next(n for n in base if "CAR-T" in n and "intraventricular" not in n)
+    itc = next(n for n in base if "CAR-T" in n and "intraventricular" in n)
+    TX.profile_for(sysc)
+
+    def requirement(it_total, it_window):
+        ip, comp = key
+        programme = dict(base)
+        programme[itc] = it_total
+        saved = {sysc: TX.PROFILES[sysc], itc: TX.PROFILES[itc]}
+        TX.PROFILES[sysc] = replace(saved[sysc], sustainable_days=R.CANINE_CENSORED_FLOOR_DAYS,
+                                    hard_cap_days=R.CANINE_CENSORED_FLOOR_DAYS)
+        TX.PROFILES[itc] = replace(saved[itc], sustainable_days=float(it_window),
+                                   hard_cap_days=float(it_window))
+        try:
+            escapes = J._escapes(ip)
+            rate = 0.04
+            while rate <= 0.65 + 1e-9:
+                pool = J._pools(ip, round(rate, 4), 0.4)[comp]
+                reg = [replace(pool[n], potency=pool[n].potency * d)
+                       for n, d in programme.items() if d > 1e-6 and n in pool]
+                st = G.evaluate_best_schedule(reg, escapes, compartment=comp,
+                                              burden=R.THE_CLOSURE["burden"]).horizon_strict
+                if st.cure_inside_window:
+                    return round(rate, 3), round(st.clear_day, 1), len(st.outcomes)
+                rate += 0.01
+            return None, None, None
+        finally:
+            for n, p in saved.items():
+                TX.PROFILES[n] = p
+
+    two = R.THE_CLOSURE["intraventricular_construct"]
+    rate, day, lineages = requirement(two["dose_total"], two["window_days"])
+    assert rate is not None, "the stored closing configuration no longer clears at any rate"
+    assert rate == R.THE_CLOSURE["requirement_per_day"], (rate, R.THE_CLOSURE["requirement_per_day"])
+    assert rate <= R.TRANSFER_PRIOR_FLOOR, "a verdict requires the requirement at or below the prior floor"
+    assert day == R.THE_CLOSURE["clear_day"] and f"{lineages} of {lineages}" == R.THE_CLOSURE["lineages"]
+
+    doses = dict(base)
+    doses[itc] = two["dose_total"]
+    b = CO.two_phase_budget(key[0], key[1], doses, level=R.THE_CLOSURE["budget_level"])
+    assert b["ok"], "the second infusion's harm must be affordable, not merely stated"
+    phase2 = next(b[k] for k in b if k.startswith("phase_2"))
+    assert phase2["worst_axis"] == R.THE_CLOSURE["phase_2_worst"][0]
+    assert round(phase2["value"], 3) == R.THE_CLOSURE["phase_2_worst"][1]
+
+    one_rate, _, _ = requirement(1.00, two["window_days"])
+    assert one_rate > R.TRANSFER_PRIOR_FLOOR, (
+        "one infusion now closes, so the closure would rest on the inherited window rather than on the "
+        "schedule -- re-score the section")
+    assert R.the_second_infusion_and_not_the_window_is_what_closes_it()
+    assert R.the_harm_of_the_second_infusion_is_charged_and_the_overcharge_credit_is_not_taken()
+    assert R.the_two_m141_claims_are_withdrawn_rather_than_edited_away()
+    assert R.the_failure_region_is_stated_as_inequalities_and_includes_the_unfavourable_ones()

@@ -142,6 +142,15 @@ THE_CLOSURE_IS_CONDITIONAL_ON_THE_PERSISTENCE_WINDOW = (
     "lymphoma_cart_persistence_window."
 )
 
+#: M.142 MEETS THAT CONDITION, on the SCHEDULE axis rather than the construct axis. A SECOND
+#: intraventricular infusion (repeat intracranial CAR-T dosing is clinically demonstrated: PMID 36259971, 40
+#: infusions, no dose-limiting toxicity, CSF CAR-T through course 9) closes the row at 0.11/day with the
+#: second infusion's harm charged in full. The window used is TWO TIMES the canine censored floor, so no
+#: human persistence number is needed. Details and the failure region: lymphoma_t_cns_redosing.
+THE_WINDOW_CONDITION_IS_MET_AT_M142 = (
+    "M.141 left this row needing a persistence window of 76.7 days against a canine measurement of 50. M.142 reaches it by GIVING THE INTRAVENTRICULAR CONSTRUCT TWICE rather than by claiming a longer-lived construct. One infusion at the same window does NOT close (0.13/day), so the schedule is the operative axis."
+)
+
 THE_ROUTE_IT_TAKES = (
     "The project's SECOND closure route, not the strict one. E5 reaches zero after the CAR-T's documented "
     "window, on the permanently replaced compartment the graft and the conditioning leave behind -- the same "

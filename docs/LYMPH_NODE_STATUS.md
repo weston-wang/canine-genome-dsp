@@ -5722,3 +5722,74 @@ time-average CSF level of 0.3 µM, against the pump's 0.3444/day at a held 3 µM
 No persistence duration is entered for any candidate and no potency moved. A mechanism with a direction is not a
 count of days, and inventing one would immediately close the row it is aimed at. The route stays **open** — but
 open as an inequality with a named threshold, a measured floor and a stated search, rather than as a label.
+
+## M.142 — the T CNS row closes on a schedule, and two of my own M.141 claims are withdrawn
+
+M.141 left this row open with the requirement as an inequality: it closes iff the construct's persistence
+window is at least **76.7 days**, against a best canine measurement of 50. **76.7 is reached**, on the
+**schedule** axis rather than the construct axis.
+
+**Two withdrawals first, both found by reading the whole paper behind the canine figures rather than its
+abstract.** (1) M.141 justified the floor by arguing the first-in-canine CAR-T was mRNA-electroporated and so
+transient by construction. **The 28 and 50 day figures do not come from that study.** They come from PMID
+32002286, which used **lentivectors** — permanently, stably transduced. PMID 27401141 is a separate earlier
+one-dog experiment. (2) M.141 relayed the abstract's "CAMA was associated with CAR T cell loss". In the dog
+that produced the 28-day figure, CAR "could not be detected after day 28" while "**CAMA were detected at day
+38**". The antibody postdates the loss it was said to cause. CAMA fits the *other* dog (day 18 against a
+day-50 node peak), not the number M.141 built its story on. **An abstract states an association; only the body
+gives the dates that can refute it.**
+
+**The conclusion survives on six measured conditions, all pointing upward.** (a) Dose: target 1×10⁶ CAR-T/kg;
+delivered 0.28–6.60×10⁵/kg, and **~1×10⁵/kg — a tenth — in the dog giving the 50-day figure**; CAR expression
+1.51–6.62%; the authors' own words, "despite administration of low doses". (b) Lymphodepletion: busulfan
+4 mg/kg ×2, or cyclophosphamide 50 mg/m² PO ×4 d, or **none**. (c) Phenotype: four of five used CD28 and
+IL-2/IL-21, the generation the authors then replaced with BB-ζ and IL-7/IL-15 *for persistence*. (d) Antigen
+loss in both dogs where CAR was detectable (CD20int at d21/d36; CD20 exons 4–5 deleted) — the programme's
+construct is dual-target, which is the design answer to that. (e) **The 50-day figure is right-censored**: it
+is the node *peak*, and rescue chemotherapy started on day 50 itself. A population at its peak, cut off the
+same day, gives no upper bound on its own persistence. (f) CAMA, in the one dog it fits.
+
+**The move that closes it.** 76.7 days is how long the kill must *continue*. That is a requirement on one
+product's lifespan only if the product is given **once** — and the catalogue models these constructs as a
+single administration with a window, so the schedule axis was never offered to the row.
+
+**It is not a proposal.** BrainChild-03 arm C (PMID 36259971, NCT04185038, Seattle Children's) gives B7-H3
+CAR-T through a CNS catheter on weeks 1 and 3 of each 4-week course: **40 infusions** across three evaluable
+patients (10, 18, 12), **no dose-limiting toxicity**, no steroids or tocilizumab, no ICU admission; the one
+neurological event returned to baseline within 48 hours. **CSF CAR-T persisted through course 9** — of the
+order of 225 days — peaking at 64% of CSF lymphocytes. That is a measurement **in the compartment at issue**,
+which under rule 14 outranks an inference from circulating blood in a dog. And the trial ran **deliberately
+without lymphodepletion** ("not feasible during a repeated dosing regimen"), so **that route is dropped from
+the CNS programme rather than charged** — a reduction in harm, not an unclaimed gain.
+*Transferred:* the route's deliverability and the CSF persistence achievable under repeat dosing.
+*Not transferred:* the target's toxicity. B7-H3 is not pan-lymphoid and CD5/CD7 are, so an intraventricular
+CD5/CD7 construct depletes CSF T cells as its **own mechanism** (the M.118 finding). That stays charged.
+
+**The closure, computed, with the second infusion charged in full.** Systemic construct unchanged at one dose
+and at the **canine censored floor of 50 days**; intraventricular construct given **twice at 0.70 each**
+(total 1.40) with a 100-day window, which is two times that same canine floor. At the line's stated entry
+burden of 1e8:
+
+| | |
+|---|---|
+| requirement | **0.11/day** against the 0.119/day transfer prior floor → **CLOSES** |
+| last lineage to zero | day **78.2**, **22 of 22** cleared |
+| organ budget, 90th pct | phase 1 MARROW 0.594; phase 2 **CNS_LOCAL 0.960** — both inside 1.0 |
+
+Harm is charged **linearly in the number of infusions**. Against 40 infusions with no DLT that is almost
+certainly an over-charge, and **the credit is not taken**: the row closes under the harsher charge. 1.40 rather
+than 1.50 because at 1.50 it also closes (0.10/day) but CNS_LOCAL reaches 0.987, a protocol sitting on its
+constraint; it goes over at 1.55. **One infusion is not enough even at a 100-day window (0.13/day)**, so the
+closure is bought by the second infusion and not by the window.
+
+**Failure region, stated rather than sampled.** Intraventricular window 77 d → 0.12 (so ~100 d is needed, not
+the bare 76.7). Systemic window 28 d → 0.12. **Burden 1e9 → 0.14, open, on 25 lineages.** The burden condition
+is the line's stated entry condition, so 1e8 is a premise rather than a gap — but the row fails at ten times
+it, and that is reported rather than absorbed. This is a **narrow** closure.
+
+**Untouched:** the T systemic row. It closed at 37.3 days on the dog's own number at M.141 and still fails its
+phase-2 MARROW budget at 1.079, on a charge anchored in measured canine toxicity. It needs a different agent or
+schedule and nothing here addresses it.
+
+Stored as `src/canine_dsp/lymphoma_t_cns_redosing.py` with seven guards; the suite test recomputes the
+requirement, the budget and the one-infusion counterfactual from the store.
