@@ -45,6 +45,19 @@ STANDARD_OF_CARE = {
              "PMID 29553895). The 10-year point is not zero but is below half a percent: no CHOP series reports a survivor "
              "at that horizon.",
     "interpolated": (365,),
+    # M.175, from histiocyte's denominator finding. THIS CURVE IS NOT ONE COHORT, and the splice is
+    # load-bearing: the gate reads the WORST horizon, and three of the four rows are decided at DAY 30.
+    # The day-30 value is a COMPLETE-RESPONSE RATE (21 of 22, PMID 29553895), from a DIFFERENT study from
+    # the 730-day point (the CHOP-only arm of PMID 37700548, whose own n is not recorded here). A CR rate
+    # is not survival: a dog can be alive without a complete response, so CR <= survival and 0.95
+    # UNDERSTATES the comparator at that horizon. Direction: understating the comparator OVERSTATES this
+    # programme's advantage, so the day-30 net is a CEILING and not an estimate. The gate still passes on
+    # every row -- at a plausible true 30-day survival near 0.99 the net falls from +0.0500 to about
+    # +0.0100, which is a fifth of the margin and still positive -- but the MARGIN is overstated and is
+    # reported as a ceiling. The day-180 point carries NO stated source at all and is not marked
+    # interpolated; that is the gap, recorded rather than filled, because filling it needs a source.
+    "day_30_is_a_ceiling_not_an_estimate": True,
+    "day_180_has_no_stated_source": True,
 }
 
 #: Untreated disease. Reported as the magnitude of what a programme buys, never as the gate.

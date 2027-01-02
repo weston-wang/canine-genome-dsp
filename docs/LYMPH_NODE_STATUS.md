@@ -7301,3 +7301,56 @@ returns `passes=False`, run in-process at M.172, beside a pre-existing should-fa
 the uncalled census is green with the new declaration.
 
 **Row state unchanged: B CNS open at M.147, open now.**
+
+## M.175 — Histiocyte's three single-sourcing findings run against my own repair. Two clean, one real, and the real one is in the gate I wired an hour ago
+
+**(1) The figure hiding in a default argument — checked, and my census was complete.** Their precise census found
+**four default arguments** holding their growth bar, invisible at every call site and invisible to a count of module
+constants. **My eleven-site grep was `^TRANSFER_PRIOR_FLOOR = 0.119`, which would have missed exactly that.** Re-run
+for defaults and bare comparisons (`def …0.119`, `= 0.119`, `< 0.119`, `>= 0.119`): **no function default holds
+either floor.** The only other hits are two `EXACT_REQUIREMENT_*` constants at 0.11933 — a *requirement*, a different
+quantity from the floor — and prose. The 50-day floor is clean the same way: its only literals are the three
+catalogue profiles M.174 bound by guard. **So both censuses are complete, and now with a check behind that claim
+rather than an assumption.** Their warning about a comment claiming to be the one place is noted and is why M.171's
+claim is carried by `no_module_keeps_its_own_copy_of_the_floor()` rather than by a comment.
+
+**(2) Their denominator defect reproduces, in the mortality gate I wired at M.172, and it is load-bearing.**
+`STANDARD_OF_CARE` is **not one cohort**. Its day-730 point is the CHOP-only arm of PMID 37700548 (whose own n is not
+recorded), while its **day-30 point is a complete-response rate, 21 of 22, from a different study** (PMID 29553895).
+
+**A complete-response rate is not survival** — a dog can be alive without a complete response — so CR ≤ survival and
+**0.95 understates the comparator**. Understating the comparator **overstates this programme's advantage**.
+
+**And the splice is exactly where three of the four rows are decided**, because the gate reads the *worst* horizon and
+the worst horizon differs by row:
+
+| row | day 30 | day 180 | day 365 | day 730 | day 3650 | decided at |
+|---|---|---|---|---|---|---|
+| B CNS | +0.0500 | +0.2255 | +0.5359 | +0.8259 | **+0.0035** | day 3650 |
+| B systemic, T systemic, T CNS | **+0.0500** | — | — | — | — | day 30 |
+
+So **three rows' gates turn on the spliced point**. At a plausible true 30-day CHOP survival near 0.99 the margin
+falls from +0.0500 to about **+0.0100** — still positive, so **the gate still passes on every row**, but a fifth the
+size. **Those nets are therefore CEILINGS, not estimates**, and are now labelled as such in the store
+(`day_30_is_a_ceiling_not_an_estimate`) and **in the audit item's own reason**, because rule 20 says the grade travels
+in the same sentence as the figure.
+
+**The remaining gap, recorded rather than filled:** the **day-180 point carries no stated source at all** and is not
+marked interpolated. Filling it needs a source, so it is named (`day_180_has_no_stated_source`).
+
+**And the B CNS row is decided at ten years, where both sides are below one per cent** and the comparator's 0.005
+rests on *"no CHOP series reports a survivor at that horizon"* — an argument, not a measurement. **This is not a
+conflict with the project bar, and saying so matters:** the gate asks whether the treatment kills the patient, which
+Wes set as net survival against standard of care; the disease bar is permanence and explicitly *not* a probability of
+being alive at a date. Conflating the two would be the error, so the item now says which question it is answering.
+
+**(3) "A repair announced in a heading is not a repair" — checked against my own two claims.** M.171's is structural
+(a guard that greps for re-declarations, which fails if a twelfth copy appears) and M.174's is a comparison across the
+import boundary that fails on divergence; **neither is a heading, and neither was confirmed by printing a value** —
+their point that a signature print shows the same number whether the figure is a literal or a read is well taken, and
+is why M.171 was verified by grepping for surviving definitions rather than by comparing values.
+
+**Verified over the final state:** the gate item passes, grades DERIVED, carries both qualifications in its reason,
+and `failing()` still returns exactly the one B CNS item.
+
+**Row state unchanged: B CNS open at M.147, open now.**

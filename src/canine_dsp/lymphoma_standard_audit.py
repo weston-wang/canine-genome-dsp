@@ -1905,7 +1905,17 @@ def treatment_mortality_gate_item() -> Item:
                 "the no-treatment comparison cannot bind, so it sizes the benefit and never decides the verdict. "
                 "NOTE THE THINNEST MARGIN: the B-cell CNS row clears by +0.0035 at its worst horizon, which is the "
                 "row that is open on other grounds anyway -- reported rather than absorbed, because a gate passed "
-                "by three thousandths is a different statement from one passed by five hundredths" +
+                "by three thousandths is a different statement from one passed by five hundredths. "
+                "WHICH HORIZON DECIDES EACH ROW, because the gate reads the worst one and they differ: the three "
+                "+0.0500 rows are decided at DAY 30, where the comparator is a COMPLETE-RESPONSE RATE borrowed "
+                "from a different study and used as survival -- CR <= survival, so that comparator is understated "
+                "and those nets are CEILINGS, not estimates (at a true 30-day survival near 0.99 the margin falls "
+                "to about +0.0100, still positive and a fifth as large). The B-cell CNS row is decided at DAY "
+                "3650, where both sides are below one per cent and the comparator's 0.005 rests on an argument "
+                "rather than a measurement. NOT A CONFLICT WITH THE PROJECT BAR: this gate asks whether the "
+                "treatment kills the patient, which Wes set as net survival against standard of care, and that is "
+                "a different question from the disease bar, which is permanence and explicitly not a probability "
+                "of being alive at a date. Conflating the two would be the error" +
                 ("" if passes else f". FAILS at: {', '.join(bad)}"))
 
 
