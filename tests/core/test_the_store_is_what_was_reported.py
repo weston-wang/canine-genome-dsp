@@ -1893,3 +1893,146 @@ def test_the_correction_does_not_reach_the_use_that_is_still_right():
     starvation = str(covers).lower()
     assert "corrected in place" in starvation
     assert "resupply" in starvation
+
+
+def test_the_enzyme_choice_is_a_property_of_the_agent_and_not_a_sweep():
+    """The row turns on which product the enzyme makes, which is fixed per molecule."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    products = thm.DEPLETING_ENZYMES_AND_THEIR_PRODUCTS
+    feeds = [k for k, (_, v) in products.items() if v]
+    assert len(feeds) == 1, "exactly one reaction yields the precursor the brain recycles"
+    assert "deiminase" in feeds[0].lower()
+    for name, (product, v) in products.items():
+        if "arginase" in name.lower():
+            assert "ornithine" in product and not v, name
+
+
+def test_the_class_keeps_its_member_with_no_clinical_molecule():
+    """The forward list never empties, and a reaction nobody built is not a reaction refused."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    assert thm.ENZYME_WITH_NO_CLINICAL_MOLECULE in thm.DEPLETING_ENZYMES_AND_THEIR_PRODUCTS
+    text = " ".join(str(v) for v in thm.which_depleting_enzyme_and_the_row_scored_for_each().values())
+    assert "no clinical molecule" in text.lower()
+
+
+def test_the_deiminase_refusal_rests_on_a_measured_resistance_mechanism_not_on_the_derivation():
+    """What was derived last night is the field's own documented resistance pathway."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    out = thm.which_depleting_enzyme_and_the_row_scored_for_each()
+    key = "*** THE DEIMINASE FEEDS ITS OWN DEFEAT AND THAT IS MEASURED, NOT DERIVED ***"
+    assert "rebiopsy" in out[key].lower()
+    assert abs(thm.SHARE_PROGRESSING_WITH_THE_RECYCLING_ENZYME_BACK - 1.0 / 3.0) < 1e-9
+
+
+def test_the_brain_trial_is_read_as_a_refusal_and_never_as_credit():
+    """An absent response bounds a kill from above; a present one bounds it from below."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    assert thm.GLIOMA_TRIAL_OBJECTIVE_RESPONSES == 0
+    assert thm.GLIOMA_TRIAL_STABLE_DISEASE < thm.GLIOMA_TRIAL_PATIENTS
+    out = thm.which_depleting_enzyme_and_the_row_scored_for_each()
+    text = " ".join(str(v) for v in out.values()).lower()
+    assert "bounds it from above" in text and "refused as" in text
+
+
+def test_the_enzyme_switch_is_reported_as_improving_the_row_and_not_closing_it():
+    """Baseline recycling survives the switch, so the sweep stays."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    text = thm.which_depleting_enzyme_and_the_row_scored_for_each()["what_the_switch_does_and_does_not_buy"]
+    assert "improved and not closed" in text.lower()
+    assert "nitric oxide synthase" in text.lower()
+
+
+def test_the_unfavourable_narrowing_of_the_enzyme_answer_is_stated_not_netted():
+    """The whole-body synthesis share runs against the argument and is kept."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    out = thm.which_depleting_enzyme_and_the_row_scored_for_each()
+    text = out["HONEST_NARROWING_AGAINST_THE_TIDY_READING"].lower()
+    assert "10-15%" in text
+    assert "magnitude is not" in text
+
+
+def test_the_multiplicative_charge_is_recorded_as_inexpressible_rather_than_invented():
+    """A fabricated additive equivalent would put a number where the model has no quantity."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    out = thm.the_multiplicative_charge_the_ledger_cannot_express()
+    assert "cannot express it" in out["THE_DEFECT_STATED_PLAINLY"].lower()
+    assert out["agents_of_this_kind_in_the_catalogue"]
+    text = " ".join(str(v) for v in out.values()).lower()
+    assert "which rows" not in text or "brain tissue" in text
+
+
+def test_a_cost_with_no_dimension_is_named_as_a_family_of_three():
+    """Duration, half-life and now the multiplicative cut are one defect, not three accidents."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    text = thm.the_multiplicative_charge_the_ledger_cannot_express()[
+        "THIRD_INSTANCE_OF_ONE_FAMILY_ON_THIS_LINE"].lower()
+    for word in ("duration", "half-life", "multiplicative"):
+        assert word in text
+    assert "zero is not neutral" in text.replace("\n", " ")
+
+
+def test_the_cut_is_not_charged_to_the_brain_because_the_multiplier_is_already_normalised():
+    """It costs the partner's other sites, which is why no per-organ budget catches it."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    text = thm.the_multiplicative_charge_the_ledger_cannot_express()[
+        "WHAT_THE_CUT_ACTUALLY_COSTS_AND_WHY_IT_IS_NOT_A_BRAIN_CHARGE"].lower()
+    assert "already normalised" in text
+    assert "every other site" in text
+
+
+def test_the_twelve_per_cent_is_one_factor_payable_on_either_side_of_a_product():
+    """Closure is reach times multiplier, so the failure region is a hyperbola."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    out = thm.the_twelve_per_cent_gap_as_an_inequality()
+    need = thm.FRACTION_OF_THE_IN_DISH_EFFECT_THE_ROW_NEEDS[0]
+    reach_top = thm.UNBOUND_BRAIN_TO_PLASMA_PRIOR[1]
+    device = thm.ULTRASOUND_ACCESS_MULTIPLIER
+    assert abs(out["multiplier_needed_at_the_top_of_the_reach_prior"] - need / reach_top) < 1e-9
+    assert abs(out["reach_needed_at_the_measured_multiplier"] - need / device) < 1e-9
+    # The same factor whichever side it is read from: that is what makes it one number.
+    assert abs(out["shortfall_as_one_factor"]
+               - out["reach_needed_at_the_measured_multiplier"] / reach_top) < 1e-9
+    assert 1.10 < out["shortfall_as_one_factor"] < 1.13
+
+
+def test_the_gap_is_reported_as_below_the_resolution_of_its_inputs_and_not_as_a_near_miss():
+    """Neither input is a measurement with a spread, so 12 per cent is unresolvable."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    out = thm.the_twelve_per_cent_gap_as_an_inequality()
+    text = out["*** AND THE FACTOR IS SMALLER THAN THE PROVENANCE OF EITHER INPUT ***"].lower()
+    assert "not a quantitative miss" in text
+    assert "nearly closes" in text and "nearly fails" in text
+
+
+def test_more_sessions_are_refused_by_the_form_of_the_quantity_not_by_a_budget():
+    """A concentration ratio does not accumulate, so no schedule buys the factor."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    routes = thm.the_twelve_per_cent_gap_as_an_inequality()[
+        "WHICH_ADMISSIBLE_THINGS_CAN_SUPPLY_THE_FACTOR"]
+    text = routes["more sonication sessions"].lower()
+    assert "concentration ratio" in text and "not a cumulative dose" in text
+
+
+def test_exactly_one_admissible_thing_covers_the_factor_and_it_is_the_forward_molecule():
+    """And it follows from the refusal above it: the cap it lifts is a mechanism, not a measurement."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    routes = thm.the_twelve_per_cent_gap_as_an_inequality()[
+        "WHICH_ADMISSIBLE_THINGS_CAN_SUPPLY_THE_FACTOR"]
+    covering = [k for k, v in routes.items() if "***" in v]
+    assert covering == ["THE PLATELET-SPARING DEGRADER"], covering
+    assert "mechanism" in routes["a higher dose of the senolytic"].lower()
+    # The state covers it and is not a treatment, so it must not be counted as one.
+    assert "not a treatment" in routes["the disrupted barrier state"].lower()

@@ -108,7 +108,31 @@ def _the_two_axes_missed_entirely() -> dict:
     resupply = thm.the_resupply_rate_derived_and_swept()
     prose = thm.where_the_withdrawn_exclusion_is_stated_in_prose()
     state = thm.was_the_brain_refusal_derived_in_the_state_this_tumour_presents_in()
+    enz = thm.which_depleting_enzyme_and_the_row_scored_for_each()
+    mchg = thm.the_multiplicative_charge_the_ledger_cannot_express()
+    gap = thm.the_twelve_per_cent_gap_as_an_inequality()
     return {
+        "which_depleting_enzyme_the_row_turns_on":
+            enz["THE_CLASS_IS_TWO_REACTIONS_AND_BOTH_HAVE_MOLECULES_IN_PEOPLE"],
+        "the_deiminase_feeds_its_own_defeat_and_it_is_measured":
+            enz["*** THE DEIMINASE FEEDS ITS OWN DEFEAT AND THAT IS MEASURED, NOT DERIVED ***"],
+        "the_only_brain_trial_of_this_class":
+            enz["*** AND THE ONLY BRAIN TRIAL OF THIS CLASS MEASURED THE PRODUCT RISING AND REMOVED "
+                "NOTHING ***"],
+        "the_arginase_is_the_agent_choice":
+            enz["*** THE ARGINASE IS THE AGENT CHOICE, AND IT IS A REAL ONE ***"],
+        "what_the_enzyme_switch_does_not_buy": enz["what_the_switch_does_and_does_not_buy"],
+        "the_refuelling_cell_is_this_tumours_own_lineage":
+            enz["AND_THE_REFUELLING_CELL_IS_THIS_TUMOUR'S_OWN_LINEAGE"],
+        "the_multiplicative_charge_has_no_term_at_all": mchg["THE_DEFECT_STATED_PLAINLY"],
+        "which_rows_are_scored_as_if_the_cut_were_zero":
+            mchg["WHICH_ROWS_ARE_SCORED_AS_IF_IT_WERE_ZERO"],
+        "the_third_instance_of_a_cost_with_no_dimension":
+            mchg["THIRD_INSTANCE_OF_ONE_FAMILY_ON_THIS_LINE"],
+        "the_twelve_per_cent_as_an_inequality": gap["THE_INEQUALITY"],
+        "the_twelve_per_cent_is_inside_its_own_inputs_resolution":
+            gap["*** AND THE FACTOR IS SMALLER THAN THE PROVENANCE OF EITHER INPUT ***"],
+        "what_can_supply_the_factor": gap["WHICH_ADMISSIBLE_THINGS_CAN_SUPPLY_THE_FACTOR"],
         "the_pump_blocker_is_charged_to_the_brain":
             blocker["THE_ORGAN_IT_INJURES_AND_IT_IS_THE_WORST_ONE_AVAILABLE"],
         "and_the_charge_withdraws_the_stack_rather_than_qualifying_it":
