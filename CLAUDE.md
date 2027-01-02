@@ -303,6 +303,46 @@ Concrete failures (so the rules have a reason):
    `what_may_be_reported_as_a_result` beside `what_must_be_labelled_provisional` WITH THE CONDITION EACH
    FAILING FIGURE FAILS, because an omitted item reads as a passing one.
 
+21. **A DERIVED QUANTITY INHERITS THE WORST GRADE *AND* THE SHALLOWEST READING AMONG ITS INPUTS, AND A QUANTITY BUILT
+   BY MULTIPLICATION IS ALSO CHECKED FOR WHAT IT ALREADY EMBEDS.** Reached independently on three lines in one
+   evening, which is why it is a rule and not a line note. Rule 20 established that the grading vocabulary lives in
+   the store and the report flattens it; this is the same defect one level down, inside the arithmetic, where no
+   per-figure check can see it. THE TWO HALVES ARE SEPARATE AND BOTH ARE REQUIRED.
+   (a) **THE GRADE.** A quantity computed from others is graded at the worst of them, never at its own best half.
+   (b) **THE READING DEPTH, WHICH IS THE HALF THAT GETS DROPPED.** It also inherits the SHALLOWEST reading --
+       FULL_TEXT over ABSTRACT_ONLY is ABSTRACT_ONLY, and anything over SECOND_HAND is SECOND_HAND. Grade and depth
+       are different axes: a MEASURED figure read only in an abstract is still abstract-read, and averaging the two
+       axes into one word is how a closure gets reported on half a reading.
+   THE WORKED CASE, AND IT IS WHY THIS EARNS A NUMBER. The Lymph node line's last open row reduces to a single
+   quotient -- an access fraction that is (brain:plasma)/(tumour:plasma) -- whose NUMERATOR is now measured in the
+   right compound in a primate and read in full, and whose DENOMINATOR is a round "100-fold" from an abstract whose
+   body no repository will serve. The numerator alone closes the row. Graded by its better half it would have been
+   reported as a closure; graded by this rule it is ABSTRACT_ONLY and stays unreported. A quotient is the dangerous
+   shape because each half looks like a finished figure on its own.
+   (c) **WHAT A PRODUCT ALREADY CONTAINS.** Before multiplying two figures, ask whether either is an OUTCOME rather
+       than a free parameter, because an outcome already embeds the other factor and the product double-counts. The
+       Histiocyte line's headline figure died here: it divided a capacity floor by a stored effector-to-target ratio
+       and multiplied by a separately measured per-cell killing rate, but the stored ratio was THE RATIO AT WHICH
+       DEEP LYSIS WAS MEASURED and already contained the killing; redone from one assay carrying ratio, share killed
+       and assay length together, the capacity fell from ten-to-forty-fold to 6-16 and the failure boundary from
+       187-fold to 25-fold. The Spleen line holds the MIRROR, a trap set rather than sprung: its mechanism ratio
+       passes BECAUSE the sensitiser figure is graded a swept class assumption, and a measured sensitiser-enhancement
+       ratio comes from a clonogenic assay on exponentially growing cells, so it ALREADY contains the proliferative
+       discount and multiplying it by a Ki-67 share would double-discount about 3.5x. SO AN "UPGRADE" FROM AN
+       ASSUMPTION TO A SOURCED FIGURE CAN INTRODUCE AN ERROR THAT THE ASSUMPTION DID NOT HAVE: before substituting a
+       measured value, divide by the assay's own proliferative fraction, and check every figure queued for
+       upgrading for the same shape. The defect hides behind the phrase "this bound needs no measurement".
+   (d) **A FRACTION OF DNA IS NOT A FRACTION OF CELLS**, found by the Spleen line against its own favourable
+       reading. An aneuploid tumour with gains carries more DNA per cell than a stromal or blood cell, so a
+       DNA-derived fraction OVERSTATES the cell fraction by order 10-25%. Check every burden, residual or fraction
+       on every line for that substitution; it is invisible to any check that reads only the number.
+   WHAT THE SAVING CONVENTION IS, BECAUSE NAMING IT IS CHEAPER THAN RE-DERIVING ANYTHING. An outcome-calibrated rate
+   is safe exactly when its entry WRITES DOWN THE COMPARTMENT IT WAS READ IN -- the Lymph node construct's potency
+   survives this census only because its entry says "at CSF access 1.0", which is what makes a later access
+   multiplier a transfer rather than a second discount. An outcome rate with no compartment stated is the dangerous
+   form. Hold all of it as a function the suite runs, in which a derived figure carrying a better grade or depth than
+   its inputs RAISES rather than passing.
+
 ## Standing standards for the cancer durable-response work (the user's words)
 
 - "make sure every mechanism and every escape is closed by either real data or rigorous model, potency,
