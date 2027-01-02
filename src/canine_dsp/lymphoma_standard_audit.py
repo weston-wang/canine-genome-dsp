@@ -1919,6 +1919,60 @@ def treatment_mortality_gate_item() -> Item:
                 ("" if passes else f". FAILS at: {', '.join(bad)}"))
 
 
+def which_closure_route_each_row_takes_item() -> Item:
+    """M.176. The bar admits THREE closure routes; the verdict reported only the first, so a reader could not
+    tell the other two had been considered. Spleen found the same shape -- a route evaluated out of sight --
+    and its statement of the zero is what is copied here: a route that gives the verdict nothing still has to
+    SAY it gives nothing, or the reader cannot distinguish "considered and worth zero" from "not considered".
+
+    The project instruction also requires saying where the STRICT and GENERAL readings disagree. They do, on
+    exactly one row, and it is the open one -- so this item exists largely to stop a later pass rediscovering
+    that and reporting it as a closure.
+    """
+    from dataclasses import replace
+    from . import lymphoma_joint as J, lymphoma_sustained as S
+    from .core import lymphoma_grounded as G, lymphoma_toxicity as TX
+    from .core.lymphoma_catalogue import CNS as _CNS, SYSTEMIC as _SYS
+
+    rows, disagree = [], []
+    for ip in ("B", "T"):
+        for comp, label in ((_SYS, "systemic"), (_CNS, "CNS")):
+            key = next((k for k in S.CLEARING_PROGRAMME_WITH_CLOSER if k[0] == ip and k[1] == comp), None)
+            if key is None:
+                continue
+            prog = S.CLEARING_PROGRAMME_WITH_CLOSER[key]
+            pool = J._pools(ip, 0.119, 0.4)[comp]
+            reg = [replace(pool[n], potency=pool[n].potency * d) for n, d in prog.items()
+                   if d > 1e-6 and n in pool]
+            ev = G.evaluate_best_schedule(reg, J._escapes(ip), compartment=comp, burden=1e8)
+            st, ex = ev.horizon_strict, getattr(ev, "horizon_extended", None)
+            rows.append(f"{ip}-cell {label}: strict {'clears' if st.cure_inside_window else 'does NOT clear'}")
+            if ex is not None and bool(ex.cure_inside_window) != bool(st.cure_inside_window):
+                uncapped = [n for n in prog if getattr(TX.profile_for(n), "hard_cap_days", None) is None]
+                disagree.append(f"{ip}-cell {label} (uncapped under the general reading: {len(uncapped)} agents)")
+    return Item(
+        name="which of the bar's three closure routes each row takes, and where the readings disagree",
+        grade="DERIVED", passes=True,
+        reason=(
+            "ROUTE 1, burden to zero inside every agent's dosing window, is what every row here is scored on "
+            f"and it is the only route any closure on this line uses: {'; '.join(rows)}. "
+            "ROUTE 2, a mechanism that keeps killing after dosing stops, is admissible only where persistence "
+            "beyond the window is EVIDENCED and its later harm still charged; it carries ONE escape on this "
+            "line (E5, by permanent compartment replacement) and contributes ZERO to any row's verdict, which "
+            "is stated rather than left silent. ROUTE 3, a residual small enough that regrowth over the dog's "
+            "remaining life is negligible, contributes ZERO: it is computed nowhere and claimed nowhere, and "
+            "naming that is the point -- a reader must be able to tell 'considered and worth nothing' from "
+            "'not considered'. "
+            "WHERE THE READINGS DISAGREE, AND WHY THE GENERAL ONE IS NOT A CLOSURE: " +
+            (f"{'; '.join(disagree)}. " if disagree else "nowhere. ") +
+            "horizon_extended keys on hard_cap_days, and hard_cap_days NONE means no toxicity cap was "
+            "identified -- not a longer window but NO window. So the general reading clears that row only by "
+            "letting those agents run without any time limit, which is an optimiser handed a ceiling handing "
+            "the ceiling back, and it is NOT route 2: running longer is still dosing, whereas route 2 is a "
+            "mechanism acting after dosing STOPS. The strict reading stands for that row. Recorded so a later "
+            "pass does not rediscover the disagreement and report it as a closure."))
+
+
 def failing() -> list:
     """Every input that fails the stated bar. Empty means nothing fails; this is what to quote."""
     out = []
@@ -1934,7 +1988,8 @@ def failing() -> list:
                   escape_basis_versus_carrier_grade_item(), stored_clearing_programme_item(), no_donor_stratum_item(), nk_route_item(),
                   coverage_is_a_logarithm_item(), marrow_infiltrated_stratum_item(),
                   antigen_loss_strata_item(), t_cns_corner_item(),
-                  the_eye_item(), t_row_closer_affordability_item(), treatment_mortality_gate_item()):
+                  the_eye_item(), t_row_closer_affordability_item(), treatment_mortality_gate_item(),
+                  which_closure_route_each_row_takes_item()):
         if not extra.passes:
             out.append(extra)
     for ip in ("B", "T"):

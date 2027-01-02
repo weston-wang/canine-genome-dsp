@@ -148,7 +148,11 @@ def no_module_keeps_its_own_copy_of_the_floor() -> bool:
     import re as _re, pathlib as _pathlib
     here = _pathlib.Path(__file__).parent
     pat = _re.compile(r"^TRANSFER_PRIOR_FLOOR *= *[0-9]", _re.M)
-    offenders = [q.name for q in here.glob("lymphoma_*.py")
+    # M.176: rglob, not glob, and the whole package. The first version globbed ONE directory, so a literal
+    # re-declared under core/ would have been invisible to the guard meant to catch exactly that -- the same
+    # shape as a guarding assertion that matches its own substring in prose. Latent rather than live (core/
+    # declares no such literal today), found by asking what the check CANNOT see rather than whether it passes.
+    offenders = [str(q.relative_to(here)) for q in here.rglob("*.py")
                  if q.name != _pathlib.Path(__file__).name and pat.search(q.read_text())]
     return not offenders
 

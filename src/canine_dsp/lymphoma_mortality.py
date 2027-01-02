@@ -292,3 +292,54 @@ def reported_programme_gate(ip: str, comp, **kw) -> dict:
 #: neither a mortality cap nor an organ budget rejects this shape, because each procedure passes both on its own.
 SHOULD_FAIL = ("allogeneic DLA-identical HCT", "high-dose thiotepa-based consolidation", "rabacfosadine")
 SHOULD_FAIL_CONTROL = {30: 0.9, 180: 0.5, 365: 0.3, 730: 0.1, 3650: 0.02}
+
+# M.176. WHERE THE BINDING HORIZON SITS, AND WHETHER ITS IDENTITY MOVES.
+# From histiocyte: where a requirement is a maximum over rows, ask not how much the margin moves but
+# WHETHER THE ARGMAX MOVES -- a sensitivity analysis on one table cannot show a change of identity.
+# M.175 found the comparator's day-30 value is a COMPLETE-RESPONSE RATE (21/22, PMID 29553895) spliced
+# into a survival curve, so it understates the comparator and overstates this programme's advantage.
+# Sweeping it from 0.95 to 1.00 and re-running the gate (NOT subtracting by hand -- histiocyte found a
+# by-hand subtraction differ from a re-run by 0.062 on the same question):
+BINDING_HORIZON_UNDER_THE_SPLICE = {
+    ("B", "systemic"): {"binds": 30, "runner_up": (180, 0.2800), "switches_at": None},
+    ("T", "CNS"):      {"binds": 30, "runner_up": (3650, 0.1932), "switches_at": None},
+    ("B", "CNS"):      {"binds": 3650, "runner_up": (30, 0.0500), "switches_at": 0.997},
+    "verdict": ("The identity is STABLE where it decides anything: two rows never switch at any comparator "
+                "value up to 1.00, and B CNS switches at 0.997 with BOTH sides passing (+0.0035 and "
+                "+0.0500), so the gate's verdict holds for EVERY value in the range rather than at a point. "
+                "The margin narrows a lot (+0.0500 -> +0.0100 at a true 30-day survival of 0.99) and the "
+                "verdict does not move, which is the distinction worth keeping."),
+    "the_asymmetry_behind_the_monotonicity": (
+        "STATED BECAUSE A CLEAN MONOTONE TABLE READS AS REASSURANCE AND THIS ONE IS NOT. The sweep moves "
+        "the COMPARATOR only; this programme's own day-30 survival carries no comparator term, so the two "
+        "arms are not exposed to the premise together. The monotonicity is therefore a property of that "
+        "asymmetry and NOT evidence that the result is robust to the underlying curve shape. What IS "
+        "evidence is the argmax stability above, which is a different claim."),
+    "no_confidence_interval_is_load_bearing_here": (
+        "An interval on a summary statistic does not bound the distribution it summarises. Checked: no CI "
+        "enters this gate, so the defect has nothing to act on."),
+}
+
+
+def the_binding_horizon_identity_is_stable_under_the_splice() -> bool:
+    """M.176 guard. Recomputes the argmin at both ends and asserts the IDENTITY claim, not the margin."""
+    import copy as _c
+    from . import lymphoma_sustained as _S
+    from .core.lymphoma_catalogue import CNS as _C, SYSTEMIC as _Y
+    for k, rec in BINDING_HORIZON_UNDER_THE_SPLICE.items():
+        if not isinstance(k, tuple) or not isinstance(rec, dict):
+            continue
+        ip, lab = k
+        comp = _C if lab == "CNS" else _Y
+        got = []
+        for v in (0.95, 0.99):
+            c = _c.deepcopy(STANDARD_OF_CARE); c["alive"][30] = v
+            g = net_survival(list(_S.CLEARING_PROGRAMME_WITH_CLOSER[(ip, comp)]),
+                             disease_control=disease_control_from_the_model(ip, comp), comparator=c)
+            n = {r["day"]: r["net"] for r in g["rows"]}
+            got.append(min(n, key=n.get))
+            if min(n.values()) <= 0.0:
+                return False            # every row must still PASS at both ends
+        if got[0] != rec["binds"] or got[1] != rec["binds"]:
+            return False                # identity must not move across the plausible range
+    return True

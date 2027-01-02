@@ -182,6 +182,8 @@ _M146_GUARD = (
 )
 
 DECLARED = {
+    "the_binding_horizon_identity_is_stable_under_the_splice": _M146_GUARD,
+    # M.176: the three-routes item is called by failing(); no declaration needed, listed for the record.
     # M.174: the measured canine floor, compared across the import boundary core/ forbids.
     'the_core_profiles_carry_the_measured_floor_and_not_a_literal': _M146_GUARD,
     # M.171: the floor's single definition and its two guards.

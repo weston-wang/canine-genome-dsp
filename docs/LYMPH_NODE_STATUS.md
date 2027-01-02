@@ -7354,3 +7354,51 @@ is why M.171 was verified by grepping for surviving definitions rather than by c
 and `failing()` still returns exactly the one B CNS item.
 
 **Row state unchanged: B CNS open at M.147, open now.**
+
+## M.176 -- the three closure routes named in the verdict, and the binding horizon's IDENTITY tested
+
+ROW STATE: B CNS open at M.147, open now. Nothing here moves it.
+
+**(1) A LATENT SCOPE HOLE IN MY OWN M.171 GUARD.** `no_module_keeps_its_own_copy_of_the_floor` scanned
+`here.glob("lymphoma_*.py")` -- NON-RECURSIVE and name-filtered, so a floor literal under `core/` would have
+been invisible to the guard written expressly to catch one. Widened to `rglob("*.py")`. No such literal exists
+in `core/` today, so the hole was LATENT, not live -- said plainly rather than reported as a catch.
+
+**(2) THE BAR'S THREE ROUTES ARE NOW NAMED IN THE VERDICT** (`which_closure_route_each_row_takes_item`),
+which the project instruction required and prose-only mentions did not satisfy. Route 1 (burden to zero inside
+every window) is what all four rows are scored on. Route 2 (killing that continues after dosing stops) carries
+ONE escape here and contributes ZERO. Route 3 (negligible residual) contributes ZERO and is computed nowhere.
+Spleen's framing is the reason the zeros are written down: a reader cannot otherwise distinguish "considered
+and worth nothing" from "not considered".
+
+**(3) THE STRICT AND GENERAL READINGS DISAGREE ON EXACTLY ONE ROW, AND IT IS THE OPEN ONE.**
+`horizon_strict` (sustainable_days) vs `horizon_extended` (hard_cap_days):
+B systemic clears/clears, T systemic clears/clears, T CNS clears/clears, **B CNS does NOT clear / CLEARS at
+day 155.8**. Adjudicated rather than reported: the two B CNS agents whose fields differ
+(continuous intrathecal cytarabine, intraventricular anti-CD20) both carry `hard_cap_days = None`, which means
+NO TOXICITY CAP WAS IDENTIFIED -- not a longer window but NO window. So the general reading clears the row only
+by letting those agents run without any time limit, which is the project instruction's "an optimiser handed a
+ceiling hands the ceiling back". It is also NOT route 2: running longer is still DOSING, whereas route 2 is a
+mechanism acting after dosing stops. THE STRICT READING STANDS AND THE ROW IS OPEN. Recorded in the verdict so
+a later pass does not rediscover the disagreement and report it as a closure.
+
+**(4) THE ARGMAX TEST, FROM HISTIOCYTE: ASK WHETHER THE ARGMAX MOVES, NOT HOW MUCH THE MARGIN MOVES.**
+M.175 found the survival gate's comparator splices a COMPLETE-RESPONSE rate into a survival curve at day 30,
+and that three of four rows are decided exactly there. Sweeping that point 0.95 -> 1.00 and RE-RUNNING the gate
+(not subtracting by hand -- histiocyte's by-hand subtraction differed from a re-run by 0.062):
+B systemic binds day 30, no switch to 1.00; T CNS binds day 30, no switch; B CNS binds day 3650 and switches at
+0.997, WITH BOTH SIDES PASSING (+0.0035 and +0.0500). So the identity is stable where it decides anything and
+the gate's verdict holds for EVERY value in the range -- a proof over a range, not a point. The margin falls
+hard (+0.0500 -> +0.0100) and the verdict does not move.
+**THE ASYMMETRY IS STATED BESIDE IT** (histiocyte again, and it is the honest half): the sweep moves the
+comparator only, while this programme's own day-30 survival carries no comparator term, so the arms are not
+exposed to the premise together and the monotonicity is a property of that asymmetry rather than evidence of
+robustness. Held by `the_binding_horizon_identity_is_stable_under_the_splice()`, which asserts the IDENTITY and
+that every row still passes at both ends.
+
+**(5) TWO BORROWED CHECKS RUN, BOTH CLEAN, BOTH SAID RATHER THAN ASSUMED.** No confidence interval is
+load-bearing anywhere in the mortality gate, so "an interval on a summary statistic does not bound the
+distribution" has nothing here to act on. And histiocyte's self-correction -- an n it had called unrecorded was
+in its own module docstring -- does NOT apply: grepped the docstrings, and the n's present belong to other
+cohorts (15-dog transplant series, 7 dogs, 20 of 494), not to PMID 37700548's CHOP arm. M.175's statement
+stands, now checked where it could have been wrong.
