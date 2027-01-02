@@ -10204,3 +10204,50 @@ from one day to the persistence maximum. Three of the four modules named for thi
 in `hsa_uncalled_census`, and the fourth, `hsa_persister_evidence`, is reached through
 `hsa_route8_alternatives` and `hsa_standard_audit`. So the class is not invisible here, and the reason
 is stated rather than assumed.
+
+### P82. The two tracks of the brain row disagreed, and the conservative reading settles it
+
+P78 found the disagreement. The selectivity track calls `differential_needed` on **untreated** stratum
+rates, giving the deposit no systemic kill and no systemic growth suppression, declining credit and
+suppression as a pair, which is consistent. `arginine_for_the_brain`, which the verdict **also**
+reads, passes the activator's m0 (median 1.299) and the vaccine's v (median 0.500) straight into
+`_deposit_limit`. Both cannot be right, and nothing on the branch reconciled them.
+
+The direction was never symmetric. Three of the four systemic agents are calibrated on **whole-dog
+survival endpoints** (the activator a 32-dog hazard ratio in this disease, the vaccine 1 − 136/235,
+the brake a measured arrest fraction). `hsa_horizon` already states the principle: *"an agent credited
+with a measured clinical outcome pays no patient-model penalty, because it is already inside the
+number."* Those dogs still died, so a separate brain-deposit log-kill for the same agent double-counts
+the outcome (rule 21(c)).
+
+Computed both ways from the module's own function rather than argued, share of the agent prior where
+every occult deposit clears, at 12 / 24 / 48 / 120 weeks:
+
+| stratum | as stored, systemic credited | conservative, no systemic credit |
+|---|---|---|
+| slow | 0.085 / 0.122 / 0.272 / 0.778 | 0.000 / 0.000 / 0.000 / 0.000 |
+| band | 0.000 / 0.000 / 0.261 / 0.692 | 0.000 / 0.000 / 0.000 / 0.000 |
+| fast | 0.000 / 0.000 / 0.283 / 0.529 | 0.000 / 0.000 / 0.000 / 0.000 |
+
+**The whole apparent value of the metabolic axis at this deposit is the systemic credit.** Removed, it
+is zero in every stratum at every window, in every draw. So the axis is zero here on **both** readings,
+for two different reasons: on a T-cell-unreadable deposit because a slowing below growth removes no
+cells, which is arrest rather than kill; and on a readable one because the partner it leans on is
+credited at a site where crediting it double-counts. Its own reading always said it was *"a partner for
+the vaccine on a readable deposit and nothing else"*, and that was right. What is new is that the
+partnership itself rests on the double-count.
+
+**This is a bracket, not a re-parameterisation.** The truth could sit between the two columns if some
+systemic effect genuinely reaches the brain that is not already inside the survival endpoint, which
+the endpoint cannot distinguish either way. What is established is the direction and the conservative
+end, and the conservative end is the one consistent with the rest of the row. The stored column is
+**kept** beside it, because deleting it removes the comparison that shows what the premise is worth.
+
+**The row is unmoved:** open on delivery with one closer, before and now. This removes an apparent
+contributor from the forward track; it was never counted as a closer.
+
+**And the guard caught a defect in itself.** The first version checked the recomputed bracket and
+passed a planted violation of the *stored* table documenting it, because nothing compared the two.
+That is this line's recurring defect, a stored record graded against itself, inside a guard written
+the same hour. The guard now asserts the stored table agrees with the computation, and was re-proved
+to fail on the same plant.

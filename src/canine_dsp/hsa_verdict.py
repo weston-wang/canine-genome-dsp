@@ -367,7 +367,13 @@ def verdict(n: int = 4000, seed: int = 41, robustness: bool = False) -> dict:
             _R.THE_CANINE_NORMAL_TISSUE_PATTERN_DIFFERS_IN_THE_ORGAN_THAT_BINDS,
         "the_row_is_unmoved": _R.THE_ROW_IS_UNMOVED_AND_THAT_SENTENCE_IS_THE_WHOLE_REPORT}
     _fwd["radiosensitiser_with_the_whole_brain_course"] = _R.sensitiser_from_the_papers()
-    _fwd["depleting_enzyme"] = _R.arginine_for_the_brain()["reading"]
+    # P82: the reading alone hid the bracket. The enzyme track's apparent value at the deposit is
+    # ENTIRELY the systemic credit, and the selectivity track on this same row credits nothing. Both
+    # columns reach the verdict now, with the conservative one named as the consistent reading.
+    _arg = _R.arginine_for_the_brain()
+    _fwd["depleting_enzyme"] = _arg["reading"]
+    _fwd["depleting_enzyme_without_crediting_the_outcome_calibrated_agents"] =         _arg["the_same_bracket_without_crediting_the_outcome_calibrated_agents"]
+    _fwd["the_two_tracks_disagreed_and_the_conservative_reading_settles_it"] =         _R.THE_TWO_TRACKS_DISAGREED_AND_THE_CONSERVATIVE_READING_SETTLES_IT
     _fwd["neither_track_moves_the_other"] = \
         STORED["forward_track_for_the_brain_row"]["neither_track_moves_the_other"]
     out["forward_track_for_the_brain_row"] = _fwd

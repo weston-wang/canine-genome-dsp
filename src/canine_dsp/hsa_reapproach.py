@@ -1017,10 +1017,98 @@ def arginine_for_the_brain(n: int = 4000, seed: int = 41) -> dict:
                            for p_, k_ in zip(phi, k)])
             row[f"{weeks} weeks"] = round(float(ok.mean()), 3)
         out[f"{name} / T-cell-readable, with vaccine + 30 Gy in 5"] = row
+    # P82, 2027-01-02. THE SAME BRACKET COMPUTED WITHOUT CREDITING THE TWO OUTCOME-CALIBRATED
+    # AGENTS AT THE DEPOSIT, which is what the sensitiser track assumes. See
+    # THE_TWO_TRACKS_DISAGREED_AND_THE_CONSERVATIVE_READING_SETTLES_IT below.
+    conservative = {}
+    for name, mask in zip(("slow", "band", "fast"), masks):
+        gs = float(np.median(g[mask]))
+        row = {}
+        for weeks in (12, 24, 48, 120):
+            ok = np.array([_deposit_limit(gs, gref, p_, 0.0, 1, 0.0, 0.0, 2.86, extra_k=k_,
+                                          extra_days=weeks * 7.0) >= OCCULT_CEILING_CELLS
+                           for p_, k_ in zip(phi, k)])
+            row[f"{weeks} weeks"] = round(float(ok.mean()), 3)
+        conservative[f"{name} / T-cell-readable, enzyme + 30 Gy in 5, NO systemic credit"] = row
+    out["the_same_bracket_without_crediting_the_outcome_calibrated_agents"] = conservative
     out["reading"] = ("share of the agent prior where every occult deposit clears, IF the "
                       "tumour lacks the enzyme. Robustness, not dogs. The depleting enzyme is "
-                      "a partner for the vaccine on a readable deposit and nothing else.")
+                      "a partner for the vaccine on a readable deposit and nothing else. "
+                      "*** AND P82 SHARPENS WHY: on the conservative reading, where the activator "
+                      "and the vaccine are NOT credited at the deposit, this track is 0.000 in "
+                      "EVERY stratum at EVERY window. So the partnership is the whole of its "
+                      "value, and the partner is credited at a site where crediting it "
+                      "double-counts a whole-dog survival endpoint. ***")
     return out
+
+
+# ---------------------------------------------------------------------------------------------
+# P82. THE TWO TRACKS OF THE BRAIN ROW DISAGREED, AND THE CONSERVATIVE READING SETTLES IT.
+# ---------------------------------------------------------------------------------------------
+# P78 found the disagreement: hsa_proofs' selectivity track calls differential_needed on UNTREATED
+# stratum rates, giving the deposit NO systemic kill and NO systemic growth suppression -- credit
+# and suppression declined as a pair, which is consistent. arginine_for_the_brain, which the verdict
+# ALSO reads, passes the activator's m0 (median 1.299) and the vaccine's v (median 0.500) straight
+# into _deposit_limit. Both cannot be right.
+#
+# THE DIRECTION WAS NEVER SYMMETRIC, because three of the four systemic agents are calibrated on
+# WHOLE-DOG SURVIVAL ENDPOINTS (the activator from a 32-dog hazard ratio in this disease, the
+# vaccine from 1 - 136/235, the brake from a measured arrest fraction). hsa_horizon states the
+# principle already: "an agent credited with a MEASURED CLINICAL OUTCOME pays no patient-model
+# penalty, because it is already inside the number." Those dogs still died, so a separate
+# brain-deposit log-kill for the same agent double-counts the outcome (rule 21(c)).
+#
+# COMPUTED BOTH WAYS FROM THE MODULE'S OWN FUNCTION RATHER THAN ARGUED:
+#   slow   12/24/48/120 weeks: 0.085 / 0.122 / 0.272 / 0.778  ->  0.000 / 0.000 / 0.000 / 0.000
+#   band   12/24/48/120 weeks: 0.000 / 0.000 / 0.261 / 0.692  ->  0.000 / 0.000 / 0.000 / 0.000
+#   fast   12/24/48/120 weeks: 0.000 / 0.000 / 0.283 / 0.529  ->  0.000 / 0.000 / 0.000 / 0.000
+#
+# SO THE METABOLIC AXIS IS ZERO AT THIS DEPOSIT ON BOTH READINGS, AND THE TWO ZEROES HAVE DIFFERENT
+# REASONS. On a T-cell-UNREADABLE deposit it was already zero because a slowing below growth removes
+# no cells -- ARREST IS NOT KILL. On a READABLE deposit it is zero too, once the partner it leans on
+# is not credited at a site where crediting it double-counts. Its own reading said "a partner for the
+# vaccine and nothing else", and that was right; what is new is that the partnership itself rests on
+# the double-count, so the axis contributes nothing here that survives the row's own premise.
+THE_TWO_TRACKS_DISAGREED_AND_THE_CONSERVATIVE_READING_SETTLES_IT = {
+    "the_disagreement": (
+        "the selectivity track credits NO systemic agent at the deposit (it calls "
+        "differential_needed on UNTREATED stratum rates, declining kill and suppression as a pair); "
+        "arginine_for_the_brain credits the activator's m0 and the vaccine's v there. The verdict "
+        "reads BOTH. Nothing on the branch reconciled them."),
+    "why_the_conservative_track_is_the_consistent_one": (
+        "three of the four systemic agents are calibrated on WHOLE-DOG SURVIVAL, which already "
+        "contains whatever they did at every site including the brain, and those dogs still died. "
+        "hsa_horizon states the principle; rule 21(c) is the general form. Crediting a separate "
+        "brain log-kill to such an agent double-counts the outcome."),
+    "computed_both_ways": {
+        "as_stored__systemic_credited": {
+            "slow": [0.085, 0.122, 0.272, 0.778],
+            "band": [0.0, 0.0, 0.261, 0.692],
+            "fast": [0.0, 0.0, 0.283, 0.529],
+            "windows_weeks": [12, 24, 48, 120]},
+        "conservative__no_systemic_credit": {
+            "slow": [0.0, 0.0, 0.0, 0.0],
+            "band": [0.0, 0.0, 0.0, 0.0],
+            "fast": [0.0, 0.0, 0.0, 0.0],
+            "windows_weeks": [12, 24, 48, 120]},
+    },
+    "the_finding": (
+        "THE WHOLE APPARENT VALUE OF THE METABOLIC AXIS AT THIS DEPOSIT IS THE SYSTEMIC CREDIT. "
+        "Removed, it is 0.000 in every stratum at every window, in every draw. So the axis is zero "
+        "here on BOTH readings, for two DIFFERENT reasons: on an unreadable deposit because arrest "
+        "is not kill, and on a readable one because its partner is credited where crediting "
+        "double-counts."),
+    "what_this_is_NOT": (
+        "it is a BRACKET, not a re-parameterisation. The truth could sit between the two columns if "
+        "some systemic effect genuinely reaches the brain that is NOT already inside the survival "
+        "endpoint -- a possibility the endpoint cannot distinguish either way. What is established "
+        "is the direction and the conservative end, and the conservative end is the one consistent "
+        "with the rest of the row. The stored column is KEPT beside it, because deleting it removes "
+        "the comparison that shows what the premise is worth."),
+    "the_row_is_unmoved": (
+        "OPEN ON DELIVERY WITH ONE CLOSER, before and now. This removes an apparent contributor from "
+        "the forward track; it was never counted as a closer, and its own reading already said so."),
+}
 
 
 RADIOSENSITISER = {

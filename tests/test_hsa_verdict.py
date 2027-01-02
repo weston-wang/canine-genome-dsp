@@ -3328,3 +3328,64 @@ def test_the_vaccine_harm_and_efficacy_read_one_trial_and_the_shared_number_is_n
     graded = entry["how_that_is_graded__AND_IT_IS_NOT_A_REFUSAL"]
     assert "NOT a contradiction" in graded
     assert "HISTORICAL" in graded
+
+
+def test_the_enzyme_track_carries_both_readings_and_the_conservative_one_is_zero():
+    """P82. Two tracks of this row disagreed about whether a systemic agent reaches the deposit.
+    The guard holds the reconciliation, not the numbers.
+
+    (a) BOTH COLUMNS REACH THE VERDICT. Carrying only the crediting column is how an apparent
+        contributor survives; carrying only the conservative one deletes the comparison that shows
+        what the premise is worth. Rule: keep both, name which is consistent.
+    (b) THE CONSERVATIVE COLUMN IS ZERO THROUGHOUT, recomputed rather than quoted. If an edit ever
+        makes it non-zero, the metabolic axis has acquired value at this deposit that does not come
+        from the systemic credit, and the row must be re-scored rather than left as it stands.
+    (c) THE CREDITING COLUMN IS NOT ZERO THROUGHOUT, so the bracket genuinely brackets. A guard
+        asserting only (b) would pass on a constant table, which is the saturation defect relayed
+        from another line.
+    (d) THE REASON IS CARRIED, not just the result: crediting a whole-dog survival endpoint at one
+        site double-counts it.
+    """
+    from canine_dsp import hsa_reapproach as R
+    from canine_dsp import hsa_verdict as V
+
+    fwd = V.verdict()["forward_track_for_the_brain_row"]
+    conservative = fwd["depleting_enzyme_without_crediting_the_outcome_calibrated_agents"]
+    settle = fwd["the_two_tracks_disagreed_and_the_conservative_reading_settles_it"]
+    assert settle is R.THE_TWO_TRACKS_DISAGREED_AND_THE_CONSERVATIVE_READING_SETTLES_IT
+
+    # (b) recomputed from the module, every stratum and window
+    assert conservative, "the conservative bracket must be present, not empty"
+    for stratum, row in conservative.items():
+        assert row, f"{stratum} must carry its windows"
+        for window, share in row.items():
+            assert share == 0.0, (
+                f"{stratum} at {window} is {share}: the metabolic axis has gained value at this "
+                f"deposit that does not come from the systemic credit, so the row must be "
+                f"re-scored rather than reported unchanged")
+
+    # (b2) THE STORED TABLE MUST AGREE WITH THE COMPUTATION IT DOCUMENTS. Added after a planted
+    # violation of the stored literal PASSED: the loop above reads the COMPUTED bracket, so a
+    # stored table documenting it could drift freely. That is this line's recurring defect, a
+    # stored record graded against itself.
+    stored_conservative = settle["computed_both_ways"]["conservative__no_systemic_credit"]
+    for stratum, row in conservative.items():
+        key = stratum.split(" /")[0]
+        assert all(v == 0.0 for v in stored_conservative[key]), (
+            f"the stored conservative row for {key} disagrees with the recomputed bracket, which "
+            f"is all zero; a stored table that can drift from its own computation is a record "
+            f"graded against itself")
+        assert len(stored_conservative[key]) == len(row), (
+            f"the stored row for {key} must carry the same number of windows as the computation")
+
+    # (c) the bracket must actually bracket
+    credited = settle["computed_both_ways"]["as_stored__systemic_credited"]
+    assert any(v > 0.0 for k, vals in credited.items() if k != "windows_weeks" for v in vals), (
+        "the crediting column must be non-zero somewhere, or this guard passes on a constant table")
+
+    # (d) the reason, and that the stored column is kept rather than deleted
+    assert "double-count" in settle["the_finding"].lower()
+    assert "KEPT" in settle["what_this_is_NOT"], (
+        "the stored column must be kept beside the conservative one; deleting it removes the "
+        "comparison that shows what the premise is worth")
+    assert "OPEN ON DELIVERY WITH ONE CLOSER" in settle["the_row_is_unmoved"]
