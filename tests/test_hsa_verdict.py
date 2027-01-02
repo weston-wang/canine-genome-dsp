@@ -2450,7 +2450,12 @@ def test_p69_the_conservatism_claim_does_not_hold_over_the_derived_range():
     assert rows["10^9.13"][2] is False, "the high end of P67's derived detection burden must leave the bar NOT conservative"
     assert all(rows[k][2] for k in ("10^7.47", "10^8.47", "1e9")), "only the high end fails; if another row flips, re-score"
     # and it is a genuine inversion, not a rounding artefact of a table with one value in it
-    assert len({v[0] for v in rows.values()}) == len(rows), "a saturated table cannot show an inversion"
+    assert len({v[0] for v in rows.values()}) == len(rows), (
+        "a saturated table cannot show an inversion. RELAYED WARNING, 2027-01-02: if this fires "
+        "after someone recomputes a frozen table, it is firing CORRECTLY -- a stronger agent can "
+        "make the swept ends agree, and agreeing ends mean the inversion this proposition reports "
+        "no longer exists. THE REPAIR IS TO RE-SCORE P69, NOT TO LOOSEN THIS ASSERTION, because a "
+        "guard pinned to a conclusion defends that conclusion.")
 
 
 def test_p69_is_recomputed_from_the_store_and_reproduces_the_stored_derivation():
