@@ -6837,3 +6837,50 @@ other rows** and should not be re-raised as one.
 *The B CNS figure here is 0.18128 rather than M.153's 0.11933 because this runs the stored programme without the
 M.147 schedule and window settings. The cross-mode comparison is what this section asserts; the absolute figures are
 the stored row's, not the re-scheduled row's.*
+
+## M.164 — My own bracket, censused for an end checked less hard than its partner. It was, and it corrects M.161's reason for waiting
+
+The Histiocyte line checked the careful end of its capacity bracket thoroughly and took the generous end on trust —
+and the end it checked was the one supporting conclusions it already held; checked equally, the generous end cleared
+and a refusal was withdrawn. It asked every line to census its brackets, naming mine because its two ends give
+opposite verdicts. **The census finds the same defect here, mirrored.**
+
+- **Favourable end (exponent 1) — grounded.** It is the line's *own implemented law*: `k = ln(1+C/IC50)/T`
+  corresponds to viability `S = 1/(1+C/IC50)` at `t=T`, i.e. **exactly 50% viability at C = IC50** — the
+  definitional reading of an IC50, and the law every other derived potency on this line uses.
+- **Unfavourable end (exponent 2–3) — no source at all.** It was my own generic assumption about cytotoxic curves.
+  Searched properly before saying so: no published Hill slope or curve-steepness figure for hydroxychloroquine or
+  chloroquine in any cell type is findable from here.
+
+**So the end I checked hard was the one supporting the row's standing verdict (open), and the unchecked end was the
+grounded one.** Same shape as theirs, opposite sign: their asymmetry protected conclusions they held, mine protected
+a row's openness. A bracket whose ends disagree must have both ends sourced to the same depth, or the verdict is set
+by whichever end got the attention.
+
+**What this does not licence.** An unsourced exponent does not become 1 because nobody published a 2. The line's law
+is a *convention* — defensible, definitional, uniformly applied, but still a convention, and the source's own curve
+is what would confirm it for this compound. Under rule 11 a number with no basis at all is genuinely open, and the
+exponent has none. The census changes **which end carries the burden, not the verdict.**
+
+**It corrects M.161's stated reason for waiting, which conflated two questions.** Is the line's law the right law for
+this compound? *Open; needs the curve.* Does access belong inside whatever law the line uses? **Settled, and
+independent of the first** — a potency is a kill rate *at* a concentration, so the compartment rate is the rate at
+the compartment's concentration, whatever the shape. M.161 gave the first as a reason to defer the second, and the
+project rule says that is wrong in terms: holding a favourable correction because it flatters is the same defect as
+holding an unfavourable one.
+
+**Why it is still not applied in this pass — a named implementation hazard, not a judgement about direction.**
+Reading every consumer of the field (four in the package): `core/regimen.py:156` computes `potency × access × duty`,
+the kill term and the thing to correct; `core/lymphoma_grounded.py:235,239` use `a.access < 1.0` **as a sentinel** to
+detect the CNS variant of prednisolone and venetoclax (neither is one of the four, but the field carries control
+flow, not only a number); `lymphoma_coverage.py` states in its own docstring that access multiplies a kill **rate**
+and is a different object from a coverage fraction, confirming the fix belongs in the rate. **The hazard:** the
+obvious implementation — folding the ratio into potency and setting access to 1.0, which is what `derive(access=…)`
+is built for — **would silently invalidate M.118's saturation guard**, which sweeps brain access 0.11→1.00 and
+asserts the T CNS row saturates across it. After the fold that sweep runs over a field that no longer means what it
+meant, and the guard keeps **passing on a meaningless sweep** — a check that cannot fail, the defect rule 20(f)
+names. The alternative, teaching the kill term the law, touches a generic function every agent uses. Either way a
+guard needs repairing, which is why this is the next task rather than a same-pass edit — rule 20(e): a confident
+correction that needs a second correction spends the user's trust twice.
+
+**Row state unchanged: B CNS open at M.147, open now.**

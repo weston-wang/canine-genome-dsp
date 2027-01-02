@@ -182,6 +182,11 @@ _M146_GUARD = (
 )
 
 DECLARED = {
+    # M.164: bracket census.
+    'the_bracket_was_asymmetrically_checked_and_says_so': _M146_GUARD,
+    'the_census_does_not_convert_into_a_closure': _M146_GUARD,
+    'm161s_stated_reason_is_corrected_rather_than_repeated': _M146_GUARD,
+    'the_hazard_is_named_before_the_edit_not_after': _M146_GUARD,
     # M.163: antigen-density inertness across rows.
     'the_inconsistency_is_inert_on_every_row_in_both_directions': _M146_GUARD,
     'the_adverse_direction_was_tested_not_just_the_favourable_one': _M146_GUARD,

@@ -269,3 +269,130 @@ def a_decidable_condition_is_not_a_verdict() -> bool:
     is outstanding must be named as retrieval of a published curve rather than as an experiment to run."""
     return (ROW_STATE.startswith("B CNS open") and "ALREADY PUBLISHED" in WHAT_IS_OUTSTANDING
             and "not a proposed experiment" in WHAT_IS_OUTSTANDING)
+
+
+# ==========================================================================================================
+# M.164. MY OWN BRACKET, CENSUSED FOR AN END CHECKED LESS HARD THAN ITS PARTNER -- AND IT WAS. THE DEFECT
+# RUNS THE OTHER WAY FROM THE HISTIOCYTE LINE'S, AND IT CORRECTS M.161's REASON FOR WAITING.
+#
+# The Histiocyte line checked the careful end of its capacity bracket thoroughly and took the generous end on
+# trust, and the end it checked was the one supporting conclusions it already held; checked equally, the generous
+# end cleared and a refusal was withdrawn. It asked every line to census its own brackets, naming mine because its
+# two ends give opposite verdicts. THE CENSUS FINDS THE SAME DEFECT HERE, MIRRORED:
+#   FAVOURABLE END (exponent 1): grounded. It is the line's OWN implemented law. k = ln(1 + C/IC50)/T corresponds
+#     to viability S = 1/(1 + C/IC50) at t = T, which is EXACTLY 50% viability at C = IC50 -- the definitional
+#     reading of an IC50, and the law every other agent's derived potency on this line is computed with.
+#   UNFAVOURABLE END (exponent 2-3): NO SOURCE AT ALL. It was my own generic assumption about cytotoxic curves.
+#     Searched for it properly before saying so -- no published Hill slope or curve-steepness figure for
+#     hydroxychloroquine or chloroquine in any cell type is findable from here.
+# SO THE END I CHECKED HARD WAS THE ONE SUPPORTING THE ROW'S STANDING VERDICT (open), AND THE UNCHECKED END WAS
+# THE GROUNDED ONE. Same shape, opposite sign: that line's asymmetry protected its conclusions, mine protected a
+# row's openness. A bracket whose ends disagree must have BOTH ends sourced to the same depth, or the verdict is
+# being set by whichever end got the attention.
+#
+# WHAT THIS DOES NOT LICENCE. An unsourced exponent does not become 1 because nobody published a 2. The line's law
+# is a CONVENTION -- defensible, definitional and uniformly applied, but still a convention, and the source's own
+# curve is what would confirm it for this compound. Under rule 11 a number with no basis at all is genuinely open,
+# and the exponent has no basis; what the census changes is WHICH END carries the burden, not the verdict.
+#
+# AND IT CORRECTS M.161's STATED REASON FOR NOT APPLYING THE FIX, WHICH CONFLATED TWO QUESTIONS.
+#   - IS THE LINE'S LAW THE RIGHT LAW for this compound?  Open; needs the curve.
+#   - DOES ACCESS BELONG INSIDE WHATEVER LAW THE LINE USES?  SETTLED, and independent of the first. A potency is
+#     a kill rate AT a concentration, so the compartment rate is the rate at the compartment's concentration,
+#     whatever the law's shape.
+# M.161 gave the first as a reason to defer the second. That is wrong, and the project's own rule says so in
+# terms: holding a favourable correction because it flatters is the same defect as holding an unfavourable one,
+# and the remedy is to APPLY it and label it a correction to a bound rather than progress in the medicine.
+#
+# WHY IT IS STILL NOT APPLIED IN THIS PASS -- A NAMED IMPLEMENTATION HAZARD, NOT A JUDGEMENT ABOUT DIRECTION.
+# Reading every consumer of the field (four in the package) produced a specific, checkable risk:
+#   * core/regimen.py:156 computes potency * access * duty -- the kill term, and the thing to correct.
+#   * core/lymphoma_grounded.py:235,239 use `a.access < 1.0` AS A SENTINEL to detect the CNS variant of
+#     prednisolone and venetoclax. Neither is one of the four, so they are untouched -- but the idiom means the
+#     field carries control flow, not just a number.
+#   * lymphoma_coverage.py states IN ITS OWN DOCSTRING that `Agent.access` multiplies a kill RATE and is a
+#     different object from a coverage fraction -- which confirms the fix belongs in the rate.
+#   * THE HAZARD: the obvious implementation, folding the ratio into potency and setting access to 1.0 (what
+#     derive(access=...) is built for), WOULD SILENTLY INVALIDATE M.118's SATURATION GUARD, which sweeps brain
+#     access from 0.11 to 1.00 and asserts the T CNS row saturates across it. After the fold that sweep would be
+#     over a field that no longer means what it meant, and the guard would keep PASSING on a meaningless sweep --
+#     a check that cannot fail, which is the defect rule 20(f) names.
+# So the choice is between folding into potency (breaks that sweep's meaning) and teaching the kill term the law
+# (touches a generic function used by every agent). That is a design decision with a guard to repair either way,
+# and rule 20(e) is explicit that a confident correction needing a second correction spends the user's trust
+# twice. IT IS THE NEXT THING TO DO, with the hazard named so it is not discovered afterwards.
+# ==========================================================================================================
+
+BRACKET_CENSUS = {
+    "favourable_end_exponent_1": {
+        "grounded": True,
+        "basis": "the line's own implemented law. k = ln(1+C/IC50)/T is viability S = 1/(1+C/IC50) at t=T, i.e. "
+                 "exactly 50% viability at C = IC50 -- the definitional reading of an IC50, and the law every "
+                 "other derived potency on this line uses.",
+    },
+    "unfavourable_end_exponent_2_to_3": {
+        "grounded": False,
+        "basis": "NONE. My own generic assumption about cytotoxic curves. Searched before saying so: no published "
+                 "Hill slope or curve-steepness figure for hydroxychloroquine or chloroquine is findable here.",
+    },
+    "the_asymmetry": "The end I checked hard was the one supporting the row's standing verdict (open); the "
+                     "unchecked end was the grounded one. Same shape as the Histiocyte line's, opposite sign -- "
+                     "theirs protected conclusions they held, mine protected a row's openness.",
+    "what_it_does_not_licence": "An unsourced exponent does not become 1 because nobody published a 2. The law is "
+                                "a convention, and under rule 11 a number with no basis at all is genuinely open. "
+                                "The census changes which end carries the burden, not the verdict.",
+}
+
+M161_REASONING_CORRECTED = (
+    "M.161 gave 'the curve is unread' as a reason to defer the inside-versus-outside fix. That conflated two "
+    "questions: whether the line's law is the right law (open, needs the curve) and whether access belongs inside "
+    "whatever law the line uses (settled, independent of the first). Holding a favourable correction because it "
+    "flatters is the same defect as holding an unfavourable one.")
+
+#: Every consumer of the field, read rather than assumed, with the hazard each one creates.
+ACCESS_FIELD_CONSUMERS = {
+    "core/regimen.py:156": "potency * access * duty -- the kill term, and the thing to correct",
+    "core/lymphoma_grounded.py:235,239": "uses `a.access < 1.0` AS A SENTINEL for the CNS variant of prednisolone "
+                                         "and venetoclax; neither is one of the four, but the field carries "
+                                         "control flow and not only a number",
+    "lymphoma_coverage.py": "its docstring states that access multiplies a kill RATE and is a different object "
+                            "from a coverage fraction -- which confirms the fix belongs in the rate",
+    "lymphoma_standard_audit.py:65": "display only",
+}
+
+THE_IMPLEMENTATION_HAZARD = (
+    "Folding the ratio into potency and setting access to 1.0 -- what derive(access=...) is built for -- WOULD "
+    "SILENTLY INVALIDATE M.118's saturation guard, which sweeps brain access 0.11 to 1.00 and asserts the T CNS "
+    "row saturates across it. After the fold that sweep runs over a field that no longer means what it meant and "
+    "the guard keeps PASSING on a meaningless sweep: a check that cannot fail, the defect rule 20(f) names. The "
+    "alternative, teaching the kill term the law, touches a generic function every agent uses. Either way a guard "
+    "needs repairing, which is why it is the next task rather than a same-pass edit.")
+
+
+def the_bracket_was_asymmetrically_checked_and_says_so() -> bool:
+    """Guard: the census must record that the UNFAVOURABLE end is the ungrounded one. If a later pass reverses
+    which end is sourced, the verdict's burden moves and this section must be re-scored."""
+    c = BRACKET_CENSUS
+    return (c["favourable_end_exponent_1"]["grounded"] is True
+            and c["unfavourable_end_exponent_2_to_3"]["grounded"] is False
+            and "searched before saying so" in c["unfavourable_end_exponent_2_to_3"]["basis"].lower())
+
+
+def the_census_does_not_convert_into_a_closure() -> bool:
+    """Guard, and the important one: finding the unfavourable end unsourced must NOT be read as establishing the
+    favourable end. The section must keep both statements."""
+    return ("does not become 1" in BRACKET_CENSUS["what_it_does_not_licence"]
+            and "genuinely open" in BRACKET_CENSUS["what_it_does_not_licence"])
+
+
+def m161s_stated_reason_is_corrected_rather_than_repeated() -> bool:
+    """Guard: the two questions M.161 conflated must stay separated, so a later pass does not re-derive the same
+    wrong reason for waiting."""
+    return "conflated two questions" in M161_REASONING_CORRECTED
+
+
+def the_hazard_is_named_before_the_edit_not_after() -> bool:
+    """Guard: rule 20(e) -- a correction needing a second correction spends trust twice. The guard that the
+    obvious implementation would silently invalidate must be named here, with why it would keep passing."""
+    return ("M.118" in THE_IMPLEMENTATION_HAZARD and "cannot fail" in THE_IMPLEMENTATION_HAZARD
+            and len(ACCESS_FIELD_CONSUMERS) == 4)
