@@ -25,9 +25,10 @@ dev = ["pytest>=8", "ruff>=0.6"]
 
 [project.scripts]
 canine-dsp = "canine_dsp.cli:main"
+canine-onc = "canine_onc.cli:main"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/canine_dsp"]
+packages = ["src/canine_dsp", "src/canine_onc"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

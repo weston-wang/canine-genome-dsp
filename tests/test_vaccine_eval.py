@@ -1,4 +1,7 @@
 import numpy as np
+import pytest
+
+pytest.importorskip("torch", reason="vaccine_eval imports the torch RNN; skipped on CPU-only envs")
 
 from canine_dsp.vaccine_eval import impulse_features
 

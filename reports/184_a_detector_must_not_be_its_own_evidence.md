@@ -1,0 +1,103 @@
+# Report 184 — A detector must not be its own evidence
+
+**Status:** completed (infrastructure detector). **Route touched:** none.
+**Route moved:** no. **Module:** `canine_onc.escape.path_tracking_audit`
+(15 exports, 4 tests). No ledger entry: a defect detector is not a computational
+prediction.
+
+Report 183 fixed one instance of a defect and named the general detector without
+building it. This is that detector, and building it found two things report 183 did
+not say.
+
+## 1. A literal-only scan would have called the defect class closed
+
+The original defect was a **string literal**: the module held
+`"data/raw/brake_axis_sequences/brake_axis.fasta"`, and `.gitignore` excludes
+`data/raw/*`. The obvious detector scans for path-shaped string literals.
+
+Report 183's own fix replaced that literal with a **tuple of components** —
+`("data", "raw", "brake_axis_sequences", "brake_axis.fasta")` — joined by
+`Path(*parts)`, kept deliberately as a secondary fallback. A slash-matching scan
+cannot see it. So:
+
+```
+ignored_among_literals                            = 0
+ignored_among_component_tuples                    = 1
+a_literal_only_scan_would_report_the_class_closed = True
+but_a_gitignored_reference_remains                = True
+```
+
+A literal-only detector would have reported the class closed while the repository
+still contained a reference to a gitignored path — **and the reference it missed was
+introduced by the fix the detector was built to verify.** The audit therefore scans
+both forms and triages rather than assuming every hit is a bug: a gitignored path is a
+**KNOWN DEFECT** when it is the only source and a **LEGITIMATE FALLBACK** when a
+tracked candidate precedes it.
+
+## 2. The detector was reporting itself, and that corrupted its own finding
+
+The first working version scanned 49 references and flagged 16. Two of the flagged
+literals were **in the audit module itself** — it necessarily writes the gitignored
+path it audits, in its docstring and in `the_report_183_instance_is_fixed()`. That did
+not merely add noise; it inverted the central finding, making
+`a_literal_only_scan_would_report_the_class_closed` come out **False** when the only
+reason a literal-only scan saw anything was that the audit was talking about itself.
+
+`_source_files()` now excludes this module. **A detector must not be its own
+evidence.** The same trap caught the refusal test one level out: the synthetic
+offender path it constructs read as a live defect until fixtures were excluded by
+AGENTS.md invariant 1's `synthetic_*` convention, which makes them mechanically
+separable from real data references.
+
+## 3. Noise is how a detector stops being read
+
+The remaining 13 flagged items were not paths: pytest node ids
+(`tests/test_x.py::test_y`), glob patterns (`src/canine_onc/**/*.py`), and
+cross-branch provenance tags (`branch:<name>/docs/FILE.md`). Excluding them is not
+cosmetic. A detector that reports a dozen non-paths as risks is a detector nobody
+reads, and that noise is exactly what would hide the one real finding.
+
+After tightening: **26 references scanned, 1 finding, 0 known defects.**
+
+## The refusal check
+
+Report 150's rule applies to guards as much as to brackets: one that could not have
+refused measures nothing. This one was checked by reintroducing the defect —
+reordering the loader's candidates so the gitignored path comes first:
+
+| loader state | KNOWN DEFECT | `no_known_defect_remains` |
+|---|---|---|
+| gitignored path first (regressed) | **1** | **False** |
+| tracked path first (as shipped) | 0 | True |
+
+The detector refuses. The regression was reverted and the working tree verified clean
+against `HEAD`.
+
+## Design notes
+
+- **The ignore test is computed, not shelled out to git.** `canine_onc` is CPU-only and
+  dependency-light, and an audit that cannot run without a working `git` is an audit
+  that silently stops running. `.gitignore` is a tracked file; its `dir/*` entries are
+  read directly. Only the `dir/*` and `!negation` forms this repository uses are
+  interpreted — this is not a general `.gitignore` engine, and that limit is stated.
+- **The claim is `load_bearing=False`.** It is software verification, not biological
+  evidence, and a test asserts it can never become load-bearing for a route.
+
+## What this does not establish
+
+1. It cannot see a path assembled at runtime from a variable, an f-string, or a catalog
+   entry — only string literals and tuples of string constants.
+2. It does not implement general `.gitignore` semantics, so a different ignore pattern
+   could hide a file from CI undetected.
+3. It checks that CI can **see** a file, never that its content is right; report 183
+   verified the sequences separately against UniProt.
+4. It does not cover `scripts/`, which are run deliberately rather than by CI, nor data
+   fetched over the network rather than named in source.
+5. A `LATENT RISK` verdict is not a bug: an absent-but-not-ignored path may legitimately
+   be generated by a step the audit cannot see.
+6. A real data file named `synthetic_*` would be skipped, by the fixture convention above.
+
+## Verdict
+
+`route_moved: False`. No biological finding changed. `program_closure_summary()` is
+unchanged — **9 closed, L6 partial, 0 open, NOT DURABLE**.

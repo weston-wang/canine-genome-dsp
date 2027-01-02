@@ -1,0 +1,552 @@
+{
+  "version": "0.1.0",
+  "generated": "2026-12-15",
+  "scope": "Canine lymphoma (Phase 1) extended to the 22 enumerated disease universes, and from 2026 to the immune/viral/cell-therapy modalities (checkpoint, vaccine, oncolytic virus, adoptive cells). Research-hypothesis use only; NOT clinical guidance.",
+  "evidence_legend": {
+    "approved_canine": "FDA-CVM/EMA-approved canine product, or entrenched canine standard of care",
+    "investigational_canine": "canine trials / conditional approval; not yet fully established",
+    "approved_human_translatable": "human-approved, used canine off-label or with credible translation",
+    "preclinical": "preclinical only",
+    "unsupported": "claim without credible evidence"
+  },
+  "target_notes": "targets are molecular targets as gene symbols; 'DNA' is a lesion-level pseudo-node for genotoxic agents without a single protein target (see canine_onc.lymphoma.DRUG_TARGET_LINKS). Weights are relative engagement estimates, not measured affinities.",
+  "therapies": [
+    {
+      "name": "cyclophosphamide",
+      "chembl_id": "CHEMBL1200796",
+      "drug_class": "alkylating agent (oxazaphosphorine prodrug)",
+      "mechanism": "Hepatic activation to 4-hydroxycyclophosphamide -> aldophosphamide -> phosphoramide mustard, which forms interstrand DNA crosslinks and arrests proliferation.",
+      "targets": {
+        "DNA": 1.0
+      },
+      "targets_inferred": false,
+      "regulatory_status": "human-approved; CHOP backbone component in canine lymphoma",
+      "species_evidence": "approved_canine",
+      "toxicity_classes": [
+        "myelosuppression",
+        "gi",
+        "urothelial"
+      ],
+      "pk_notes": "Prodrug; sterile hemorrhagic cystitis risk (acrolein) mitigated by timing/diuresis.",
+      "sources": [
+        "ChEMBL:CHEMBL1200796",
+        "consensus:ACVIM-CHOP"
+      ]
+    },
+    {
+      "name": "doxorubicin",
+      "chembl_id": "CHEMBL53463",
+      "drug_class": "anthracycline",
+      "mechanism": "Topoisomerase II poison (TOP2A) plus DNA intercalation and ROS generation; stabilises cleavable complexes causing double-strand breaks.",
+      "targets": {
+        "TOP2A": 1.0
+      },
+      "targets_inferred": false,
+      "regulatory_status": "human-approved; CHOP backbone component in canine lymphoma",
+      "species_evidence": "approved_canine",
+      "toxicity_classes": [
+        "myelosuppression",
+        "cardiac",
+        "gi"
+      ],
+      "pk_notes": "Cumulative dose-dependent cardiotoxicity; lifetime dose cap applies.",
+      "sources": [
+        "ChEMBL:CHEMBL53463",
+        "consensus:ACVIM-CHOP"
+      ]
+    },
+    {
+      "name": "vincristine",
+      "chembl_id": "CHEMBL90555",
+      "drug_class": "vinca alkaloid",
+      "mechanism": "Binds beta-tubulin (TUBB) at the vinca site, inhibiting microtubule polymerisation and arresting mitosis.",
+      "targets": {
+        "TUBB": 1.0
+      },
+      "targets_inferred": false,
+      "regulatory_status": "human-approved; CHOP backbone component in canine lymphoma",
+      "species_evidence": "approved_canine",
+      "toxicity_classes": [
+        "neuropathy",
+        "gi",
+        "myelosuppression"
+      ],
+      "pk_notes": "Peripheral neuropathy and ileus are dose-limiting; vesicant.",
+      "sources": [
+        "ChEMBL:CHEMBL90555",
+        "consensus:ACVIM-CHOP"
+      ]
+    },
+    {
+      "name": "prednisolone",
+      "chembl_id": "CHEMBL131",
+      "drug_class": "glucocorticoid",
+      "mechanism": "Glucocorticoid receptor (NR3C1) agonist; induces apoptosis in malignant lymphocytes and suppresses inflammatory/survival transcription.",
+      "targets": {
+        "NR3C1": 1.0
+      },
+      "targets_inferred": false,
+      "regulatory_status": "approved; CHOP backbone component in canine lymphoma",
+      "species_evidence": "approved_canine",
+      "toxicity_classes": [
+        "gi",
+        "immunosuppression",
+        "pu_pd"
+      ],
+      "pk_notes": "Prior steroid exposure may induce P-glycoprotein and blunt subsequent chemo response.",
+      "sources": [
+        "ChEMBL:CHEMBL131",
+        "consensus:ACVIM-CHOP"
+      ]
+    },
+    {
+      "name": "L-asparaginase",
+      "chembl_id": "CHEMBL2108989",
+      "drug_class": "enzyme (asparagine depletion)",
+      "mechanism": "Depletes extracellular L-asparagine; lymphoma cells with low asparagine synthetase (ASNS) cannot compensate and undergo apoptosis.",
+      "targets": {
+        "ASNS": 1.0
+      },
+      "targets_inferred": true,
+      "regulatory_status": "human-approved; widely used at canine lymphoma induction (off-label)",
+      "species_evidence": "approved_human_translatable",
+      "toxicity_classes": [
+        "hypersensitivity",
+        "pancreatitis",
+        "gi"
+      ],
+      "pk_notes": "ASNS is a dependency, not a binding target; anaphylaxis risk on repeat dosing.",
+      "sources": [
+        "ChEMBL:CHEMBL2108989",
+        "consensus:ACVIM"
+      ]
+    },
+    {
+      "name": "lomustine",
+      "chembl_id": "CHEMBL514",
+      "drug_class": "nitrosourea alkylating agent",
+      "mechanism": "Lipophilic DNA alkylation and carbamoylation; interstrand crosslinks. Common canine rescue agent.",
+      "targets": {
+        "DNA": 1.0
+      },
+      "targets_inferred": false,
+      "regulatory_status": "human-approved; canine lymphoma rescue (off-label)",
+      "species_evidence": "approved_human_translatable",
+      "toxicity_classes": [
+        "myelosuppression",
+        "hepatic",
+        "gi"
+      ],
+      "pk_notes": "Delayed, sometimes cumulative myelosuppression; hepatotoxicity monitoring advised.",
+      "sources": [
+        "ChEMBL:CHEMBL514",
+        "consensus:ACVIM"
+      ]
+    },
+    {
+      "name": "chlorambucil",
+      "chembl_id": "CHEMBL515",
+      "drug_class": "alkylating agent (nitrogen mustard)",
+      "mechanism": "DNA alkylation/crosslinking; slow-acting, used in indolent B-cell lymphoma.",
+      "targets": {
+        "DNA": 1.0
+      },
+      "targets_inferred": false,
+      "regulatory_status": "human-approved; canine indolent lymphoma (off-label)",
+      "species_evidence": "approved_human_translatable",
+      "toxicity_classes": [
+        "myelosuppression",
+        "gi"
+      ],
+      "pk_notes": "Oral; well tolerated at metronomic dosing.",
+      "sources": [
+        "ChEMBL:CHEMBL515",
+        "consensus:ACVIM"
+      ]
+    },
+    {
+      "name": "rabacfosadine",
+      "chembl_id": "CHEMBL3137324",
+      "drug_class": "acyclic nucleotide analog (PMEG prodrug)",
+      "mechanism": "Prodrug of PMEG; PMEGpp inhibits DNA polymerases, blocking DNA synthesis preferentially in lymphoid cells.",
+      "targets": {
+        "DNA": 1.0
+      },
+      "targets_inferred": false,
+      "regulatory_status": "FDA-CVM approved (Tanovea) for canine lymphoma",
+      "species_evidence": "approved_canine",
+      "toxicity_classes": [
+        "myelosuppression",
+        "gi",
+        "dermatologic",
+        "pulmonary"
+      ],
+      "pk_notes": "Cumulative pulmonary fibrosis risk; dermatopathy reported.",
+      "sources": [
+        "ChEMBL:CHEMBL3137324",
+        "PMID:28370378"
+      ]
+    },
+    {
+      "name": "toceranib",
+      "chembl_id": "CHEMBL2103833",
+      "drug_class": "receptor tyrosine kinase inhibitor",
+      "mechanism": "Multi-target RTK inhibitor (KIT, VEGFR2/KDR, PDGFR); anti-angiogenic and anti-proliferative.",
+      "targets": {
+        "KIT": 1.0,
+        "KDR": 0.8,
+        "PDGFRB": 0.8
+      },
+      "targets_inferred": false,
+      "regulatory_status": "FDA-CVM approved (Palladia) for canine mast cell tumour; lymphoma use off-label/investigational",
+      "species_evidence": "approved_canine",
+      "toxicity_classes": [
+        "gi",
+        "myelosuppression",
+        "hypertension",
+        "renal"
+      ],
+      "pk_notes": "Proteinuria and hypertension monitoring; GI toxicity dose-limiting.",
+      "sources": [
+        "ChEMBL:CHEMBL2103833",
+        "consensus:ACVIM"
+      ]
+    },
+    {
+      "name": "verdinexor",
+      "chembl_id": "CHEMBL3545187",
+      "drug_class": "selective inhibitor of nuclear export (SINE)",
+      "mechanism": "XPO1/CRM1 inhibitor; blocks nuclear export of tumour-suppressor proteins and dampens NF-kB, restoring apoptotic control.",
+      "targets": {
+        "XPO1": 1.0
+      },
+      "targets_inferred": false,
+      "regulatory_status": "conditionally investigated/approved pathway for canine lymphoma",
+      "species_evidence": "investigational_canine",
+      "toxicity_classes": [
+        "gi",
+        "anorexia",
+        "thrombocytopenia"
+      ],
+      "pk_notes": "Oral SINE; anorexia and weight loss commonly reported.",
+      "sources": [
+        "ChEMBL:CHEMBL3545187",
+        "consensus:canine-SINE-trials"
+      ]
+    },
+    {
+      "name": "bortezomib",
+      "chembl_id": "CHEMBL325041",
+      "drug_class": "proteasome inhibitor",
+      "mechanism": "Reversible 20S proteasome (PSMB5) inhibitor; stabilises IkB to block NF-kB, inducing apoptosis in NF-kB-dependent lymphoma.",
+      "targets": {
+        "PSMB5": 1.0
+      },
+      "targets_inferred": false,
+      "regulatory_status": "human-approved; repurposing candidate for NF-kB-driven canine lymphoma (preclinical/early)",
+      "species_evidence": "preclinical",
+      "toxicity_classes": [
+        "neuropathy",
+        "gi",
+        "thrombocytopenia"
+      ],
+      "pk_notes": "Peripheral neuropathy dose-limiting in humans; canine PK/tolerability not established.",
+      "sources": [
+        "ChEMBL:CHEMBL325041",
+        "consensus:repurposing-hypothesis"
+      ]
+    },
+    {
+      "name": "masitinib",
+      "chembl_id": "CHEMBL1908391",
+      "drug_class": "receptor tyrosine kinase inhibitor",
+      "mechanism": "Selective inhibitor of KIT, PDGFR and LYN; blocks KIT-driven mast-cell survival/proliferation.",
+      "targets": {
+        "KIT": 1.0,
+        "PDGFRB": 0.7,
+        "LYN": 0.6
+      },
+      "targets_inferred": false,
+      "regulatory_status": "approved (EU, Masivet/Kinavet) for canine mast cell tumour",
+      "species_evidence": "approved_canine",
+      "toxicity_classes": [
+        "gi",
+        "renal",
+        "myelosuppression"
+      ],
+      "pk_notes": "Protein-losing nephropathy/proteinuria monitoring required.",
+      "sources": [
+        "ChEMBL:CHEMBL1908391",
+        "consensus:ACVIM-MCT"
+      ]
+    },
+    {
+      "name": "imatinib",
+      "chembl_id": "CHEMBL941",
+      "drug_class": "receptor/non-receptor tyrosine kinase inhibitor",
+      "mechanism": "Inhibits KIT, ABL1 and PDGFR; active against KIT-mutant mast cell tumour and BCR-ABL-like disease.",
+      "targets": {
+        "KIT": 1.0,
+        "ABL1": 0.8,
+        "PDGFRB": 0.7
+      },
+      "targets_inferred": false,
+      "regulatory_status": "human-approved; canine mast cell tumour / rare BCR-ABL leukemia (off-label)",
+      "species_evidence": "approved_human_translatable",
+      "toxicity_classes": [
+        "gi",
+        "myelosuppression",
+        "hepatic"
+      ],
+      "pk_notes": "Canine dosing differs from human; hepatotoxicity monitoring.",
+      "sources": [
+        "ChEMBL:CHEMBL941",
+        "consensus:ACVIM-MCT"
+      ]
+    },
+    {
+      "name": "carboplatin",
+      "chembl_id": "CHEMBL1351",
+      "drug_class": "platinum alkylating-like agent",
+      "mechanism": "Forms platinum-DNA intrastrand adducts/crosslinks, arresting replication; canine osteosarcoma adjuvant standard.",
+      "targets": {
+        "DNA": 1.0
+      },
+      "targets_inferred": false,
+      "regulatory_status": "human-approved; canine osteosarcoma/carcinoma standard (off-label)",
+      "species_evidence": "approved_human_translatable",
+      "toxicity_classes": [
+        "myelosuppression",
+        "gi"
+      ],
+      "pk_notes": "Renally cleared; less nephrotoxic/emetogenic than cisplatin; no forced diuresis.",
+      "sources": [
+        "ChEMBL:CHEMBL1351",
+        "consensus:canine-OSA"
+      ]
+    },
+    {
+      "name": "cisplatin",
+      "chembl_id": "CHEMBL11359",
+      "drug_class": "platinum alkylating-like agent",
+      "mechanism": "Platinum-DNA crosslinks; older osteosarcoma agent, largely supplanted by carboplatin in dogs.",
+      "targets": {
+        "DNA": 1.0
+      },
+      "targets_inferred": false,
+      "regulatory_status": "human-approved; canine use (off-label)",
+      "species_evidence": "approved_human_translatable",
+      "toxicity_classes": [
+        "renal",
+        "gi",
+        "myelosuppression"
+      ],
+      "pk_notes": "Nephrotoxic; requires saline diuresis; CONTRAINDICATED in cats (fatal pulmonary edema).",
+      "sources": [
+        "ChEMBL:CHEMBL11359",
+        "consensus:canine-OSA"
+      ]
+    },
+    {
+      "name": "piroxicam",
+      "chembl_id": "CHEMBL527",
+      "drug_class": "non-selective NSAID (COX inhibitor)",
+      "mechanism": "Inhibits COX-1/COX-2 (PTGS1/PTGS2); anti-tumour activity in COX-2-overexpressing canine carcinomas (urothelial, oral, nasal).",
+      "targets": {
+        "PTGS2": 1.0,
+        "PTGS1": 0.6
+      },
+      "targets_inferred": false,
+      "regulatory_status": "human-approved; canine urothelial/squamous carcinoma mainstay (off-label)",
+      "species_evidence": "approved_human_translatable",
+      "toxicity_classes": [
+        "gi",
+        "renal"
+      ],
+      "pk_notes": "GI ulceration and renal risk; often combined with chemotherapy.",
+      "sources": [
+        "ChEMBL:CHEMBL527",
+        "consensus:canine-UC"
+      ]
+    },
+    {
+      "name": "vinblastine",
+      "chembl_id": "CHEMBL159",
+      "drug_class": "vinca alkaloid",
+      "mechanism": "Binds beta-tubulin (TUBB), inhibiting microtubule assembly and arresting mitosis; used in mast cell tumour and urothelial carcinoma.",
+      "targets": {
+        "TUBB": 1.0
+      },
+      "targets_inferred": false,
+      "regulatory_status": "human-approved; canine MCT/urothelial (off-label)",
+      "species_evidence": "approved_human_translatable",
+      "toxicity_classes": [
+        "myelosuppression",
+        "gi"
+      ],
+      "pk_notes": "Myelosuppression dose-limiting; vesicant.",
+      "sources": [
+        "ChEMBL:CHEMBL159",
+        "consensus:ACVIM-MCT"
+      ]
+    },
+    {
+      "name": "melphalan",
+      "chembl_id": "CHEMBL852",
+      "drug_class": "alkylating agent (nitrogen mustard)",
+      "mechanism": "DNA alkylation/crosslinking; backbone of canine multiple myeloma therapy with prednisolone.",
+      "targets": {
+        "DNA": 1.0
+      },
+      "targets_inferred": false,
+      "regulatory_status": "human-approved; canine multiple myeloma standard (off-label)",
+      "species_evidence": "approved_human_translatable",
+      "toxicity_classes": [
+        "myelosuppression",
+        "gi"
+      ],
+      "pk_notes": "Cumulative thrombocytopenia; dose on response/counts.",
+      "sources": [
+        "ChEMBL:CHEMBL852",
+        "consensus:canine-MM"
+      ]
+    },
+    {
+      "name": "hydroxyurea",
+      "chembl_id": "CHEMBL467",
+      "drug_class": "ribonucleotide reductase inhibitor",
+      "mechanism": "Inhibits ribonucleotide reductase (RRM1/RRM2), depleting dNTPs and blocking DNA synthesis; used for cytoreduction in chronic leukemias/polycythemia.",
+      "targets": {
+        "RRM2": 1.0,
+        "RRM1": 0.6
+      },
+      "targets_inferred": false,
+      "regulatory_status": "human-approved; canine chronic leukemia/polycythemia (off-label)",
+      "species_evidence": "approved_human_translatable",
+      "toxicity_classes": [
+        "myelosuppression",
+        "gi"
+      ],
+      "pk_notes": "Oral cytoreductive; monitor counts; not curative.",
+      "sources": [
+        "ChEMBL:CHEMBL467",
+        "consensus:canine-leukemia"
+      ]
+    },
+    {
+      "name": "c4G12 (HFC-L1) anti-PD-L1",
+      "drug_class": "immune checkpoint inhibitor (canine-chimerised anti-PD-L1 mAb)",
+      "mechanism": "Blocks PD-L1/PD-1 ligation, relieving T-cell inhibition. Kill is delivered by the effector lymphocyte (perforin/granzyme), not by the antibody itself.",
+      "targets": {
+        "CD274": 1.0
+      },
+      "targets_inferred": false,
+      "regulatory_status": "investigational; dosed in client-owned dogs at 2-5 mg/kg q2w, not licensed",
+      "species_evidence": "investigational_canine",
+      "toxicity_classes": [
+        "immune-mediated"
+      ],
+      "pk_notes": "Tolerated at 5 mg/kg q2w with no grade >=3 treatment-related events reported; ORR 10-14% across mixed histotypes -- low, so this cannot carry a closure on efficacy alone.",
+      "sources": [
+        "PMID:28827658",
+        "PMID:41083373"
+      ]
+    },
+    {
+      "name": "gilvetmab (anti-canine PD-1)",
+      "drug_class": "immune checkpoint inhibitor (caninized anti-PD-1 mAb)",
+      "mechanism": "Blocks PD-1 on T cells, relieving checkpoint inhibition; cytotoxicity is effector-cell mediated.",
+      "targets": {
+        "PDCD1": 1.0
+      },
+      "targets_inferred": false,
+      "regulatory_status": "conditionally licensed (USDA) for canine melanoma and mast cell tumour",
+      "species_evidence": "investigational_canine",
+      "toxicity_classes": [
+        "immune-mediated"
+      ],
+      "pk_notes": "Conserved PD-1/PD-L1 axis engaged by an obtainable canine product; efficacy data still limited.",
+      "sources": [
+        "PMID:42710546",
+        "PMID:42247661",
+        "PMID:42274559"
+      ]
+    },
+    {
+      "name": "dCelyvir (ICOCAV17 oncolytic adenovirus)",
+      "drug_class": "oncolytic virotherapy (canine adenovirus carried in autologous mesenchymal stem cells)",
+      "mechanism": "Cell-carried oncolytic canine adenovirus; lyses tumour cells directly and liberates tumour antigen, priming an immune response. Lysis does not require the host apoptotic machinery.",
+      "targets": {
+        "TUMOUR_CELL_LYSIS": 1.0
+      },
+      "targets_inferred": true,
+      "regulatory_status": "investigational; systemic endovenous dosing in canine high-grade glioma",
+      "species_evidence": "investigational_canine",
+      "toxicity_classes": [
+        "infusion-related"
+      ],
+      "pk_notes": "Ten dogs, weekly IV for 8 weeks: well tolerated, 2 partial responses (76% and 86% tumour-size reduction) and 3/7 stable disease. Anti-CAV antibody titres correlated with circulating virus, so pre-existing immunity may limit redosing.",
+      "sources": [
+        "PMID:36600663"
+      ]
+    },
+    {
+      "name": "caninized anti-CD20 mAb",
+      "drug_class": "therapeutic antibody (anti-CD20)",
+      "mechanism": "Binds CD20 on B cells; kill via ADCC/CDC -- effector-mediated, not dependent on the tumour's intrinsic apoptotic machinery.",
+      "targets": {
+        "MS4A1": 1.0
+      },
+      "targets_inferred": false,
+      "regulatory_status": "investigational canine products established",
+      "species_evidence": "investigational_canine",
+      "toxicity_classes": [
+        "infusion-related",
+        "immune-mediated"
+      ],
+      "pk_notes": "Carries a target-escape route: CD20 loss with exons 4-5 absent is observed in dogs (PMID:32002286).",
+      "sources": [
+        "PMID:38662527",
+        "PMID:32002286"
+      ]
+    },
+    {
+      "name": "Oncept (xenogeneic tyrosinase DNA vaccine)",
+      "drug_class": "therapeutic cancer vaccine (xenogeneic DNA)",
+      "mechanism": "Human tyrosinase DNA breaks tolerance to canine tyrosinase, priming anti-tyrosinase T-cell immunity against melanocytic tumour cells.",
+      "targets": {
+        "TYR": 1.0
+      },
+      "targets_inferred": false,
+      "regulatory_status": "USDA-licensed for stage II-III canine oral melanoma",
+      "species_evidence": "approved_canine",
+      "toxicity_classes": [
+        "injection-site"
+      ],
+      "pk_notes": "Licensed and mechanism-registered, but the survival benefit is CONTESTED in the veterinary oncology community; licensure is not efficacy.",
+      "sources": [
+        "PMID:36356074"
+      ]
+    },
+    {
+      "name": "anti-CD20 CAR-T (canine)",
+      "drug_class": "adoptive cell therapy (chimeric antigen receptor T cells)",
+      "mechanism": "Autologous T cells engineered against CD20; kill by perforin/granzyme, downstream of the mitochondrial apoptotic checkpoint and independent of target-cell division.",
+      "targets": {
+        "MS4A1": 1.0
+      },
+      "targets_inferred": false,
+      "regulatory_status": "investigational; first-in-canine trial completed",
+      "species_evidence": "investigational_canine",
+      "toxicity_classes": [
+        "cytokine-release",
+        "immune-mediated"
+      ],
+      "pk_notes": "MEASURED CANINE NEGATIVE: the first-in-canine anti-CD20 CAR-T with canine BBz did NOT persist and drove CD20-negative antigen-loss outgrowth. Human-BBz/FceRgI improvements and tandem CD19/CD20 constructs remain preclinical/in-vitro. This agent must not license a closure.",
+      "sources": [
+        "PMID:41376156",
+        "PMID:42480604"
+      ]
+    }
+  ]
+}
