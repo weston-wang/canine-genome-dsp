@@ -8050,3 +8050,37 @@ def p70_the_residual_corner_resolves(n_mc: int = 60_000, seed: int = 181) -> dic
             "every stored figure, so it changes in one pass with the full suite behind it."
         ),
     }
+
+
+# The mass-volume search, run and empty, recorded so it is not re-run from scratch. P70 names it as
+# the larger of the two unknowns driving route A's width, and it is the one that is searchable.
+THE_MASS_VOLUME_SEARCH = {
+    "what_was_wanted": "volume or weight of the ruptured splenic mass at splenectomy, in cm3 or g, "
+                       "for malignant canine splenic tumours -- currently swept log-uniform 5-500 cm3",
+    "languages": ("English", "Japanese"),
+    "queries_run_and_empty": (
+        "canine splenic hemangiosarcoma tumor volume weight splenectomy (0 hits)",
+        "splenic mass dogs ultrasound size malignancy (4 hits, none carrying a volume)",
+        "Japanese-script query (the PubMed interface here does not tokenise CJK, so the Japanese "
+        "route is unavailable through this tool rather than empty -- stated rather than called clean)",
+    ),
+    "nearest_relevant_and_what_it_carries": {
+        "source": "O'Byrne K, Hosgood G, Vet Rec 2019;184(20):620", "pmid": "31040215",
+        "doi": "10.1136/vr.104983", "read": "ABSTRACT_ONLY",
+        "n_dogs": 234,
+        "what_it_says": "55% malignant overall; small-breed dogs 2.3x more likely than large-breed "
+                        "to have BENIGN disease, and when malignant, one-third as likely to have "
+                        "this tumour.",
+        "why_it_does_not_move_the_row": (
+            "it is a PREVALENCE statement about which dogs present with this disease, and the "
+            "patient is defined as having it. It narrows nothing in the kill or growth arithmetic. "
+            "Recorded because the patient is a non-large breed and a future pass may mistake this "
+            "for a stratum: it is not one, it is a base rate at presentation."
+        ),
+    },
+    "still_open": (
+        "no published volume or weight distribution for the ruptured splenic mass was found. The "
+        "5-500 cm3 sweep stays, and it contributes log10 sd 0.577 to route A, slightly more than the "
+        "post-operative cell-free DNA concentration it is paired with."
+    ),
+}
