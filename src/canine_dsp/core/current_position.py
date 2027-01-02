@@ -167,6 +167,7 @@ def _the_two_axes_missed_entirely() -> dict:
     exprfrac = thm.the_alpha_halfs_requirement_turned_into_an_expression_fraction()
     carrier = thm.what_carrier_the_alpha_candidate_needs_and_the_search_that_came_back_empty()
     tgtrefused = thm.the_target_refused_on_normal_canine_tissue_and_why_it_was_predictable()
+    chargeveto = thm.which_normal_macrophages_are_a_charge_and_which_are_a_veto()
     hidstate = thm.are_the_hidden_rows_closed_in_the_wrong_state()
     fluidcell = thm.can_a_cell_in_the_fluid_reach_a_deposit_in_tissue()
     localbot = thm.can_the_local_route_close_the_bottom_of_the_brain_tissue_range()
@@ -285,6 +286,8 @@ def _the_two_axes_missed_entirely() -> dict:
             {k: v for k, v in trioargmax.items() if isinstance(v, str)},
         "the_wrong_state_finding_retracted":
             {k: v for k, v in wrongstate.items() if isinstance(v, str)},
+        "which_normal_macrophages_are_a_charge_and_which_are_a_veto":
+            {k: v for k, v in chargeveto.items() if isinstance(v, str)},
         "the_target_refused_on_normal_canine_tissue_and_why_it_was_predictable":
             {k: v for k, v in tgtrefused.items() if isinstance(v, str)},
         "what_carrier_the_alpha_candidate_needs_and_the_search_that_came_back_empty":

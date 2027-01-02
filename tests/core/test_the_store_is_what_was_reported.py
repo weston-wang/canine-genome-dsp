@@ -4456,3 +4456,32 @@ def test_a_lineage_marker_is_never_presented_as_a_target_strength_without_its_no
     assert "THAT IS THE HALF THAT KILLS IT" in measured, (
         "this branch has repeatedly fixed a claim in one place and left it standing in another; the "
         "function that presented the target as a strength must carry the refusal too")
+
+
+def test_the_two_macrophage_populations_are_not_collapsed_into_one_harm():
+    """Peripheral macrophages are replaced from marrow and microglia are not, so the same marker carries
+    two different kinds of cost. Asserts the ORDERING survives and that it is graded as derived from
+    lineage origin rather than read as a measurement.
+    """
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    out = thm.which_normal_macrophages_are_a_charge_and_which_are_a_veto()
+
+    split = next(v for k, v in out.items() if "CHARGE AND THE MICROGLIAL HALF IS A VETO" in k)
+    assert "LOCAL SELF-RENEWAL" in split and "RECOVERABLE" in split, (
+        "the distinction rests on where each population comes from; without that it is an assertion "
+        "about two harm rates and a revision of either would overturn it")
+
+    spec = out["SO_THE_FORWARD_SPECIFICATION_NARROWS_AND_THAT_IS_THE_USEFUL_PART"]
+    assert "A TARGET MICROGLIA DO NOT CARRY" in spec, (
+        "the wider specification may be empty for a macrophage-lineage tumour, so narrowing it is the "
+        "whole value; losing the narrow form sends the search after something that cannot exist")
+
+    grade = out["HOW_THIS_IS_GRADED_AND_WHAT_IT_IS_NOT"]
+    assert "not measured on this branch" in grade and "CLOSES NOTHING" in grade, (
+        "no canine microglial repopulation figure exists here and none may be invented; and an ordering "
+        "between two harms is not a closure")
+
+    # The peripheral half must not read as cheap just because it is recoverable.
+    periph = out["WHAT_THIS_BRANCH_ALREADY_KNOWS_THAT_BEARS_ON_THE_PERIPHERAL_HALF"]
+    assert "NO SAFETY ANCHOR" in periph and "does not make it cheap" in periph

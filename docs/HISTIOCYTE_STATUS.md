@@ -343,6 +343,36 @@ target not carried by normal macrophages — a different search from a better is
 and the same forward item the lymph node line was left with. No verdict moves: the row was open and is
 open, and this replaces one named blocker with a better-specified one. Counts unmoved.
 
+## 2027-01-02 12:40 — WHICH NORMAL MACROPHAGES ARE A CHARGE AND WHICH ARE A VETO
+
+"A target not carried by normal macrophages" is the forward item the refusal leaves, and it is **too
+wide**. Normal macrophage populations are not alike in what losing them costs, and the difference follows
+from where each comes from rather than from any figure.
+
+**The peripheral half is a charge and the microglial half is a veto, and the reason is lineage origin
+rather than any harm rate.** Tissue macrophages in liver, spleen, lung and gut are continuously replaced
+from marrow-derived monocytes, so depleting them is a recoverable injury — costly, chargeable, and of the
+kind this project weighs rather than refuses. **Microglia are not**: they are established before birth and
+maintained by local self-renewal rather than monocyte replacement, so an irreparable-damage agent that
+binds them removes a population the dog cannot rebuild. Same marker, same mechanism, two different kinds
+of cost.
+
+**So the forward specification narrows, and that is the useful part.** Not "a target normal macrophages do
+not carry" — which may be empty for a macrophage-lineage tumour, since the tumour *is* a macrophage. The
+requirement is **a target microglia do not carry**, with peripheral macrophage binding priced as a harm
+rather than treated as a disqualification. Materially easier, and the one to search against.
+
+**What this branch already knows about the peripheral half.** Liposomal clodronate is in this catalogue and
+its mechanism *is* macrophage depletion, so the peripheral question is not hypothetical here. The branch's
+own entry records that it has **no safety anchor in any species** and was charged the whole single-agent
+budget for that reason. Peripheral macrophage depletion is chargeable in principle and expensive on this
+record — the distinction above does not make it cheap.
+
+Graded **derived from lineage origin, not measured here**: no canine figure for microglial repopulation
+after an ablating insult is on this record and none is invented. It is the argument-from-mechanism form
+this line looks for first — it decides an *ordering* between two harms and survives a revision of either
+rate. It closes nothing; it narrows the search the target refusal opened. Counts unmoved.
+
 ## CURRENT POSITION, 1 January 2027 (read this first; it supersedes every block below)
 
 **THE PROGRAMME AS ADOPTED, AND IT IS READ FROM HERE RATHER THAN ASSERTED.** The tablets are

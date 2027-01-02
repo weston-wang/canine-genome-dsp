@@ -7808,8 +7808,8 @@ def the_interstitial_route_scored_against_brain_tissue() -> dict:
 #: 100 rather than 99 because the census function below is itself one of them, and it is reached.
 #: That is the only legitimate reason this number moves; every other movement means a proposition
 #: was added or lost and the census must be re-run rather than the constant edited.
-PUBLIC_THEOREMS = 113
-THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 113
+PUBLIC_THEOREMS = 114
+THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 114
 THEOREMS_STILL_OWED_A_CONSUMER = 0
 
 
@@ -8574,6 +8574,44 @@ def the_target_refused_on_normal_canine_tissue_and_why_it_was_predictable() -> d
             "MACROPHAGES -- a different search from a better isotope or a smaller carrier, and the same "
             "forward item the lymph node line was left with. NO VERDICT MOVES: the row was open and is "
             "open, and this replaces one named blocker with a better-specified one."),
+    }
+
+
+def which_normal_macrophages_are_a_charge_and_which_are_a_veto() -> dict:
+    """"A target not carried by normal macrophages" is the forward item the refusal leaves, and it is
+    TOO WIDE. Normal macrophage populations are not alike in what losing them costs, and the difference
+    follows from where each one comes from rather than from any figure.
+    """
+    return {
+        "*** THE PERIPHERAL HALF IS A CHARGE AND THE MICROGLIAL HALF IS A VETO, AND THE REASON IS "
+        "LINEAGE ORIGIN RATHER THAN ANY HARM RATE ***": (
+            "Tissue macrophages in liver, spleen, lung and gut are continuously replaced from "
+            "marrow-derived monocytes, so depleting them is a RECOVERABLE INJURY -- costly, chargeable, "
+            "and of the kind this project weighs rather than refuses. MICROGLIA ARE NOT: they are "
+            "established before birth and maintained by LOCAL SELF-RENEWAL rather than by monocyte "
+            "replacement, so an irreparable-damage agent that binds them removes a population the dog "
+            "cannot rebuild. SAME MARKER, SAME MECHANISM, TWO DIFFERENT KINDS OF COST."),
+
+        "SO_THE_FORWARD_SPECIFICATION_NARROWS_AND_THAT_IS_THE_USEFUL_PART": (
+            "Not 'a target normal macrophages do not carry' -- that may be empty for a macrophage-"
+            "lineage tumour, since the tumour IS a macrophage. The requirement is A TARGET MICROGLIA DO "
+            "NOT CARRY, with peripheral macrophage binding priced as a harm rather than treated as a "
+            "disqualification. That is a materially easier specification and it is the one to search "
+            "against."),
+
+        "WHAT_THIS_BRANCH_ALREADY_KNOWS_THAT_BEARS_ON_THE_PERIPHERAL_HALF": (
+            "Liposomal clodronate is in this catalogue and its mechanism IS macrophage depletion, so "
+            "the peripheral question is not hypothetical here. And the branch's own entry records that "
+            "it has NO SAFETY ANCHOR IN ANY SPECIES and was charged the whole single-agent budget for "
+            "that reason. So peripheral macrophage depletion is chargeable IN PRINCIPLE and is "
+            "expensive ON THIS RECORD -- the distinction drawn above does not make it cheap."),
+
+        "HOW_THIS_IS_GRADED_AND_WHAT_IT_IS_NOT": (
+            "DERIVED FROM LINEAGE ORIGIN, not measured on this branch: no canine figure for microglial "
+            "repopulation after an ablating insult is on this record, and none is invented. It is the "
+            "argument-from-mechanism form this line looks for first -- it decides an ORDERING between "
+            "two harms and would survive a revision of either rate. IT CLOSES NOTHING; it narrows the "
+            "search that the target refusal opened, and the row stays open on the same count."),
     }
 
 
