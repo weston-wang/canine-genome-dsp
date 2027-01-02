@@ -13098,3 +13098,35 @@ compartments and a sulfa-conjugate cleaved by gut flora are not alike, and the g
 them as though they were.
 
 Theorems 143, live claims 479. Brain tissue and the spine both open.
+
+## 2027-01-03 05:05 — THE REVERSER FLIPS A BOOLEAN, AND MY CLAIM THAT THE MACHINERY EXISTED IS NARROWED
+
+Another line predicted this defect in my code without seeing it, having found the same shape in its own
+package, and warned that "a coverage switch cannot express 'this agent makes that one twice as good', and
+it reads like a multiplier until you look."
+
+**It was right.** `sensitiser_axis.apply_to` carried, in my own words, that it is "the mirror of
+`mgmt_escape`'s divide, which is the proof that the move was always available". **Wrong in the half that
+matters.** `under_mgmt` takes a **boolean** state and, where true, divides the potency of agents whose
+lesion is MGMT's substrate. The fold belongs to the **state**, not to an agent, and O6-benzylguanine
+appears nowhere in that function: its benefit is expressed by flipping `COMPETENT` to `SILENCED` — a
+**coverage switch, not a multiplier**.
+
+**So the gap is worse than I reported, not better.** Not "a multiplier pointed the wrong way" but **no
+agent-level multiplier at all**: no object in this model has ever been able to hold "this agent makes that
+one N times better". That makes `sensitiser_axis` genuinely new machinery rather than a mirror of existing
+machinery, which is a larger claim than the one I withdrew and has to be defended as one.
+
+**Their second warning, run on my own arithmetic.** They found their gate reports only its worst axis, so a
+charge that never overtakes the binding axis is invisible and looks exactly like a charge that was never
+applied — they lost an hour to it. I used `min(values())` for the marrow derate. Reading the full vector
+instead: MARROW 1.1500 and CNS_LOCAL 0.2500, one axis over, the other slack by a wide margin. **The figure
+holds**, but it held by luck rather than by construction, and a guard now reads the vector and fails if a
+second axis ever approaches 1.0, which is the case where the minimum misleads.
+
+Their census came back structurally opposite to mine on their own catalogue: nineteen agents can kill a
+non-dividing cell and the killing is **distributed** — top agent 22.9% and 0.3× the rest combined — where
+mine has one closer at 11.5:1. Same probe, opposite answer, so a correction to any single agent opens my
+row and not theirs.
+
+Theorems 144, live claims 480. Brain tissue and the spine both open.

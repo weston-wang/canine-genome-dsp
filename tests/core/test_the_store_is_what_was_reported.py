@@ -5977,3 +5977,56 @@ def test_the_generic_access_is_named_as_one_molecules_figure_and_its_precedent_r
         "the only agent with measured access is a CDK4/6 inhibitor and cannot touch the population "
         "this row turns on, which is why the gap survived earlier work"
     )
+
+
+def test_the_reverser_in_this_model_is_a_coverage_switch_and_not_a_multiplier():
+    """Why: I reported that the multiplier move 'was always available and only ever pointed
+    downward'. Another line predicted, without seeing this code, that the reverser would flip a
+    boolean instead. It does. This pins the corrected reading so the easier one does not return."""
+    import inspect
+    from canine_dsp.core import mgmt_escape as mg, sensitiser_axis as sa
+
+    src = inspect.getsource(mg.under_mgmt)
+    assert "state.competent" in src, (
+        "the re-pricing is driven by a BOOLEAN state, which is the point: the fold belongs to the "
+        "state rather than to any agent"
+    )
+    assert "benzylguanine" not in src.lower() and "o6bg" not in src.lower(), (
+        "the reverser appears nowhere in the function that applies the fold. Its benefit is "
+        "expressed by flipping COMPETENT to SILENCED, so it is a coverage switch. If an agent name "
+        "ever enters here, the model has gained an agent-level multiplier and this must be re-read."
+    )
+    doc = " ".join((sa.apply_to.__doc__ or "").split())  # the text wraps; compare on one line
+    assert "COVERAGE SWITCH, NOT A MULTIPLIER" in doc, (
+        "the correction has to live on the function that replaced it, or the next reader inherits "
+        "my claim that the machinery already existed"
+    )
+    assert "WORSE than I reported" in doc, (
+        "the direction matters: the gap is not a multiplier pointed the wrong way but the absence of "
+        "any agent-level multiplier, and a withdrawal quotes what it withdraws"
+    )
+
+
+def test_the_binding_axis_is_read_from_the_vector_and_not_only_from_the_minimum():
+    """Why: another line reported that its gate returns only its worst axis, so a charge that never
+    overtakes the binding axis is invisible and looks exactly like a charge that was never applied.
+    I used min(values()) for the marrow derate. This reads the whole vector instead."""
+    from canine_dsp.core import toxicity as tox
+
+    names = ["temozolomide", "hydroxychloroquine (autophagy)",
+             "arginine depletion (pegylated arginine deiminase)"]
+    profs = [tox.PROFILES[n] for n in names]
+    loads = tox.axis_loads(profs)
+    over = {ax.name: v for ax, v in loads.items() if v > 1.0}
+
+    assert len(over) == 1 and "MARROW" in over, (
+        f"the reported derate assumed marrow is the only over-subscribed axis. The full vector says "
+        f"{ {ax.name: round(v, 4) for ax, v in loads.items()} }. If a second axis ever goes over, "
+        f"min(values()) would still report one number and the second would be invisible."
+    )
+    # and the non-binding axis must be genuinely slack, not merely below the binder
+    slack = [v for ax, v in loads.items() if v <= 1.0]
+    assert slack and max(slack) < 0.9, (
+        "a non-binding axis sitting just under 1.0 would become binding under any upward correction, "
+        "which is the case where reading only the minimum misleads"
+    )

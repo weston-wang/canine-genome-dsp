@@ -60,8 +60,21 @@ class Sensitiser:
 
 
 def apply_to(agents, sensitiser: Sensitiser, end: int = 0):
-    """Rebuild the programme with the partner's potency multiplied. The mirror of mgmt_escape's
-    divide, which is the proof that the move was always available and only ever pointed downward.
+    """Rebuild the programme with the partner's potency multiplied.
+
+    *** CORRECTED 2027-01-03, AFTER ANOTHER LINE PREDICTED THIS EXACT DEFECT SIGHT-UNSEEN. I had
+    written that this is "the mirror of mgmt_escape's divide, which is the proof that the move was
+    always available". THAT WAS WRONG IN THE HALF THAT MATTERS. mgmt_escape.under_mgmt takes a
+    BOOLEAN state and, where it is true, divides the potency of agents whose lesion is MGMT's
+    substrate. The fold belongs to the STATE, not to an agent, and O6-benzylguanine APPEARS NOWHERE
+    IN THAT FUNCTION: its benefit is expressed by flipping COMPETENT to SILENCED -- A COVERAGE
+    SWITCH, NOT A MULTIPLIER. So no object in this model has ever carried "this agent makes that one
+    N times better", and the gap is WORSE than I reported rather than better: not a multiplier
+    pointed the wrong way, but no agent-level multiplier at all. The other line found the same shape
+    on its own package -- its efflux reverser and density inducer both flip a boolean too -- and
+    warned that a coverage switch "reads like a multiplier until you look". It did. ***
+
+    `end` selects which end of the swept fold -- 0 low, 1 high. A verdict is owed at both.
 
     `end` selects which end of the swept fold -- 0 low, 1 high. A verdict is owed at both.
     """
