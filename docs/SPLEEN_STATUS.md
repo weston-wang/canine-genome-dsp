@@ -9136,3 +9136,54 @@ is closure-shaped, so its worst-admissible-pair reading is correct; P69's invers
 its corner was never shown occupied. That asymmetry is why P70 resolves P69 rather than contradicting it.
 
 Stored as `hsa_proofs.THE_PRODUCTS_CENSUS`, five guards. Affected test file re-run green (168 tests).
+
+## 2027-01-02 — P72: which end the proof divides by, and the extrapolation check
+
+Two relayed checks, both run.
+
+**Which end the 1.61× divides by.** The margin is `bar / implied_rate(residual 5th, detection burden
+95th)`, and the implied rate rises with the detection burden, so the margin divides by the **upper** end
+of the 7–9 mm threshold — and that whole range is abstract-only, so unlike the histiocyte case there is
+no better-read half to fall back on. The repair is not a grade, it is a **boundary**:
+
+| threshold upper end | detection burden, 95th | implied rate | margin |
+|---|---|---|---|
+| 9 mm (published) | 10^9.36 | 0.0343/day | 1.61 |
+| 12 mm | 10^9.65 | 0.0395 | 1.39 |
+| 15 mm | 10^9.90 | 0.0440 | 1.25 |
+| 20 mm | 10^10.23 | 0.0502 | 1.10 |
+| 30 mm | 10^10.73 | 0.0593 | **0.93** |
+| 50 mm | 10^11.37 | 0.0710 | 0.77 |
+
+**The bar is conservative for every threshold upper end up to 20 mm, against a published 9 mm.** That is
+a stronger statement than 1.61× because it names the boundary instead of a point, and a 30 mm nodule
+missed on a radiograph is not a reading any source supports: the paper's figure is for *reliable*
+detection and the modality misses 91% of what CT sees, both of which push the effective limit toward the
+published end. The other end of the pair is the well-read one — the residual's 5th percentile, from a
+paper read in full including its Methods — which is why this survives at all.
+
+**The extrapolation check, and it clears but not because the assumption is absent.** One site:
+`pi3k_mtor_per_day_effect` converts a 72-hour viable fraction to a rate as `kappa = (−ln v / 3) / g_vitro`.
+The shape differs from the relayed defect and the difference is the answer: theirs multiplied a four-hour
+killing *share* by six, extrapolating forward beyond the assay on an assumption of linearity in time;
+this infers a constant exponential *rate* from an endpoint **inside** the measured window, which is the
+right functional form for a growth process and extrapolates nothing past 72 hours. The assumption is
+still there — that the net rate is constant across the 72 hours — and its direction is genuinely
+ambiguous: if the effect builds, the averaged rate understates the steady state and would flatter the
+agent; if it wanes, through drug degradation in unreplenished medium over three days, it overstates it.
+So the honest form is a bracket and the bracket contains 1.
+
+It clears anyway, **by an inequality rather than by a reading**: kappa median 0.292, 5th–95th
+0.113–0.715, clearing threshold 1.403, share reaching it 0.0000. Crossing would need a factor of **4.8**,
+and no constant-rate-versus-building-rate correction over three days produces that. Note which way the
+exposure ran: this is a refusal, so the dangerous direction is *understatement*, which is the branch that
+would flatter the agent. Checking only the direction that suits the existing verdict is the defect this
+census exists to catch, so both branches were checked.
+
+Third relayed item needs no action: the trap P71 set, that a cycling term belongs to an agent needing
+mitosis and never to the field, is already written down on the histiocyte line in its local form.
+Recorded so the two are known to be one item.
+
+Stored as `hsa_proofs.THE_EXTRAPOLATION_AND_RANGE_END_CHECKS`, three guards including one that asserts
+the boundary is located rather than asserted to be far away, and one that recomputes the crossing factor
+from the live function.

@@ -8220,3 +8220,111 @@ THE_PRODUCTS_CENSUS = {
         "asymmetry is why P70 resolves P69 instead of contradicting it."
     ),
 }
+
+
+# =================================================================================================
+# P72. THE TWO REMAINING RELAYED CHECKS, BOTH RUN. ONE SHARPENS A FIGURE I REPORTED, ONE CLEARS.
+# =================================================================================================
+#
+# CHECK 1 (relayed, reading-depth half): "worth checking your 1.61x conservatism and any reported
+# share against which end of a range they divide by." RUN, AND IT IS THE RIGHT QUESTION.
+#
+# The margin is BAR_IN_USE / implied_rate(residual at its 5th, detection burden at its 95th), and
+# implied_rate rises with the detection burden. So the margin divides by the detection burden read
+# at the UPPER end of the 7-9 mm threshold -- and that whole range is abstract-only, so unlike the
+# histiocyte case there is no better-read half to fall back on. The repair is not a grade, it is a
+# BOUNDARY: sweep the threshold's upper end and say where the claim would stop holding.
+#
+#     upper end of threshold    detection burden, 95th    implied rate    margin
+#         9 mm (published)              10^9.36            0.0343/day      1.61
+#        12 mm                          10^9.65            0.0395          1.39
+#        15 mm                          10^9.90            0.0440          1.25
+#        20 mm                          10^10.23           0.0502          1.10
+#        30 mm                          10^10.73           0.0593          0.93   <- fails here
+#        50 mm                          10^11.37           0.0710          0.77
+#
+# *** THE CLAIM HOLDS FOR EVERY THRESHOLD UPPER END UP TO 20 MM, AGAINST A PUBLISHED 9 MM. *** That
+# is a far stronger statement than "1.61x", because it names the boundary instead of a point, and a
+# 30 mm nodule being missed on a radiograph is not a reading any source supports -- the paper's own
+# figure is for RELIABLE detection and the modality misses 91% of what CT sees, both of which push
+# the effective limit toward the published end rather than past 20 mm. The 1.61x stays as the
+# figure at the published threshold; the boundary is what the proof actually says.
+# AND THE OTHER END IS THE WELL-READ ONE, which is why this survives: the residual is read at its
+# 5th percentile, and that comes from a paper read in full including its Methods.
+#
+# CHECK 2 (relayed, 21(d) -- what an extrapolation assumes): "check any of your rates that were
+# scaled from an assay's own duration to a daily figure." RUN. ONE SITE, AND IT CLEARS, BUT NOT
+# BECAUSE THE ASSUMPTION IS ABSENT.
+#
+# hsa_agent_models.pi3k_mtor_per_day_effect converts a 72-hour viable fraction into a rate as
+# kappa = (-ln v / 3) / g_vitro. THE SHAPE IS DIFFERENT FROM THE HISTIOCYTE DEFECT AND THE
+# DIFFERENCE IS THE WHOLE ANSWER. Theirs multiplied a four-hour killing SHARE by six, which
+# extrapolates a share FORWARD BEYOND the assay and assumes linearity in time. This one infers a
+# CONSTANT EXPONENTIAL RATE from an endpoint INSIDE the measured window, which is the correct
+# functional form for a growth process and extrapolates nothing past 72 hours.
+# THE ASSUMPTION IS STILL THERE -- that the net rate is constant across the 72 hours -- AND ITS
+# DIRECTION IS GENUINELY AMBIGUOUS, which is worth writing down rather than waving at:
+#   * if the effect BUILDS (exposure accumulates, pathway inhibition takes hours), the averaged rate
+#     UNDERSTATES the steady-state effect, which would flatter the agent;
+#   * if it WANES (drug degradation in medium that is typically not replenished over three days),
+#     the averaged rate OVERSTATES it.
+# The second is the commoner in practice, so the honest form is a bracket and the bracket contains 1.
+# *** IT CLEARS ANYWAY, AND BY AN INEQUALITY RATHER THAN BY A READING. *** The verdict there is that
+# kappa never reaches the clearing threshold: median 0.292, 5th-95th 0.113-0.715, threshold 1.403,
+# share reaching it 0.0000. CROSSING WOULD NEED A FACTOR OF 4.8, and no constant-rate-versus-
+# building-rate correction over three days produces 4.8x. So the refusal survives every value the
+# assumption can take, which is the form that cannot be overturned by a later revision.
+# NOTE WHICH WAY THE EXPOSURE WENT: this is a REFUSAL, so the dangerous direction is understatement,
+# and understatement is exactly the branch that would flatter the agent. Checking only the direction
+# that suits the existing verdict is the defect this census exists to catch, so both were checked.
+#
+# CHECK 3 (relayed): the trap P71 set -- that a cycling term belongs to an agent needing mitosis and
+# never to the field -- is already written down on the histiocyte line in its local form, before
+# anyone set it there. No action; recorded so the two are known to be the same item.
+
+THE_EXTRAPOLATION_AND_RANGE_END_CHECKS = {
+    "which_end_the_margin_divides_by": {
+        "the_margin": "bar / implied rate at (residual 5th percentile, detection burden 95th)",
+        "the_end_it_divides_by": "the UPPER end of the 7-9 mm threshold, which is abstract-only "
+                                 "throughout, so there is no better-read half to fall back on",
+        "the_other_end_is_the_well_read_one": "the residual's 5th percentile, from a paper read in "
+                                              "full including its Methods",
+        "the_repair_is_a_boundary_not_a_grade": {
+            "9 mm (published)": 1.61, "12 mm": 1.39, "15 mm": 1.25,
+            "20 mm": 1.10, "30 mm": 0.93, "50 mm": 0.77,
+        },
+        "what_the_proof_actually_says": (
+            "the bar is conservative for every threshold upper end up to 20 mm, against a published "
+            "9 mm. A 30 mm nodule missed on a radiograph is not a reading any source supports."
+        ),
+    },
+    "rates_scaled_from_an_assay_duration": {
+        "sites_found": ("hsa_agent_models.pi3k_mtor_per_day_effect, "
+                        "kappa = (-ln v / 3) / g_vitro from a 72-hour viable fraction",),
+        "why_the_shape_differs_from_the_relayed_defect": (
+            "theirs multiplied a four-hour killing SHARE by six, extrapolating a share forward "
+            "beyond the assay on an assumption of linearity in time. This infers a constant "
+            "exponential RATE from an endpoint inside the measured window, which is the right "
+            "functional form for a growth process and extrapolates nothing past 72 hours."
+        ),
+        "the_assumption_that_is_still_there": "that the net rate is constant across the 72 hours",
+        "its_direction_is_ambiguous_and_both_branches_were_checked": {
+            "effect builds": "averaged rate UNDERSTATES the steady state -- would flatter the agent",
+            "effect wanes": "averaged rate OVERSTATES it -- drug degradation in unreplenished medium "
+                            "over three days, the commoner case",
+            "so": "the honest form is a bracket and the bracket contains 1",
+        },
+        "it_clears_by_an_inequality": {
+            "kappa median": 0.292, "kappa 5th-95th": (0.113, 0.715),
+            "clearing threshold": 1.403, "share reaching it": 0.0,
+            "factor needed to cross": 4.8,
+            "reading": "no constant-rate-versus-building-rate correction over three days produces "
+                       "4.8x, so the refusal survives every value the assumption can take.",
+        },
+        "why_both_directions_had_to_be_checked": (
+            "this is a REFUSAL, so the dangerous direction is UNDERSTATEMENT, which is the branch "
+            "that would flatter the agent. Checking only the direction that suits the existing "
+            "verdict is the defect this census exists to catch."
+        ),
+    },
+}

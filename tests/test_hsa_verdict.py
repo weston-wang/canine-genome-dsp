@@ -2590,3 +2590,33 @@ def test_p71_p70_carries_its_grade_in_its_own_result_not_only_in_the_census():
         "the margin must carry the grade of the worse half of the product it is computed from, "
         "in the result itself -- an omitted grade reads as a measured one")
     assert "CEILING" in r["ROUTE_A_IS_A_CEILING, NOT A POINT (P71)"]
+
+
+# --- P72: the relayed extrapolation and range-end checks ------------------------------------------
+
+def test_p72_the_margin_is_stated_as_a_boundary_and_the_boundary_is_above_the_published_threshold():
+    c = P.THE_EXTRAPOLATION_AND_RANGE_END_CHECKS["which_end_the_margin_divides_by"]
+    b = c["the_repair_is_a_boundary_not_a_grade"]
+    assert b["9 mm (published)"] > 1.0 and b["20 mm"] > 1.0, "must hold at and well above the published threshold"
+    assert b["30 mm"] < 1.0, "the boundary must be located, not merely asserted to be far away"
+    # monotone in the threshold's upper end, or the sweep is not measuring what it claims
+    order = [b["9 mm (published)"], b["12 mm"], b["15 mm"], b["20 mm"], b["30 mm"], b["50 mm"]]
+    assert order == sorted(order, reverse=True)
+
+
+def test_p72_the_extrapolation_check_was_run_in_both_directions():
+    c = P.THE_EXTRAPOLATION_AND_RANGE_END_CHECKS["rates_scaled_from_an_assay_duration"]
+    d = c["its_direction_is_ambiguous_and_both_branches_were_checked"]
+    assert "UNDERSTATES" in d["effect builds"] and "OVERSTATES" in d["effect wanes"]
+    assert "contains 1" in d["so"], "a bracket that excludes 1 would be a claim, not a check"
+    assert "UNDERSTATEMENT" in c["why_both_directions_had_to_be_checked"]
+
+
+def test_p72_the_refusal_clears_by_an_inequality_and_the_factor_is_computed_from_the_store():
+    from canine_dsp.hsa_agent_models import pi3k_mtor_per_day_effect
+    live = pi3k_mtor_per_day_effect()
+    c = P.THE_EXTRAPOLATION_AND_RANGE_END_CHECKS["rates_scaled_from_an_assay_duration"][
+        "it_clears_by_an_inequality"]
+    assert live["kappa_median"] == c["kappa median"], "reported kappa must equal the computed one"
+    assert live["share_reaching_the_clearing_threshold_alone"] == c["share reaching it"]
+    assert abs(c["clearing threshold"] / c["kappa median"] - c["factor needed to cross"]) < 0.05
