@@ -4723,3 +4723,52 @@ def test_the_effector_dose_table_reproduces_the_stored_bars_at_unit_mass():
     assert "contributions sum" in halves, (
         "a sub-growth rate disqualifies a sole covering and not a combination member; collapsing the "
         "two is the rule that was relayed here and corrected")
+
+
+def test_the_two_toxicity_scales_are_never_compared_and_the_gates_cns_sum_is_marked_a_floor():
+    """toxicity.PROFILES holds budget FRACTIONS of a one-in-three serious-event budget; survivable.Load
+    holds raw grade-3+ PROBABILITIES summed against 1.0. Both are live and delivery_budget reads both.
+    A number taken from one and compared with the other is wrong by a factor of three. Asserts the
+    record says so, and that the gate's empty CNS sum is marked as a floor rather than as the charge.
+    """
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    from canine_dsp.core import survivable as sv, toxicity, independent_mechanism as im
+
+    # the structural facts the finding rests on, asserted against the modules themselves
+    cns_rows = [ld for lds in sv.LOADS.values() for ld in lds
+                if ld.organ.name in ("CNS_LOCAL", "SEIZURE")]
+    assert not cns_rows, (
+        "if survivable.LOADS ever gains a CNS row the finding below is stale and the gate's sum is no "
+        "longer marizomib's alone -- re-derive before trusting the recorded floor")
+    assert "radiation" not in sv.LOADS, (
+        "radiation appearing in LOADS would mean the gate has started charging it; the whole finding "
+        "is that it does not")
+    assert toxicity.PROFILES["radiation"].budget_fraction == 0.8, (
+        "the other representation still says radiation owns 0.80 of that axis; the disagreement "
+        "between the two is the finding")
+    assert any(ld.organ.name == "CNS_LOCAL" for ld in im.MARIZOMIB_LOADS), (
+        "marizomib's CNS charge lives in a third place, which is why reading PROFILES alone made it "
+        "look uncharged")
+
+    out = thm.the_cns_axis_is_represented_three_ways_and_the_gate_sums_the_empty_one()
+
+    unit = next(v for k, v in out.items() if "UNIT ERROR" in k)
+    assert "wrong by a factor of three" in unit, (
+        "the two scales differ by the one-in-three budget; without that stated, the next pass "
+        "compares them again")
+
+    found = next(v for k, v in out.items() if "RUNS AGAINST THE PROGRAMME" in k)
+    assert "GENEROUS on this axis" in found, (
+        "an empty charge on a live axis makes the gate loose, which favours every row reported as "
+        "closing; the direction must be on the record")
+
+    assert "floor rather than as the charge" in out["why_it_is_recorded_rather_than_repaired"], (
+        "marizomib's rows alone are a floor on the CNS charge, not the charge")
+    assert "NOT A RATE" in out["why_it_is_recorded_rather_than_repaired"], (
+        "the reason it cannot be repaired is that the 0.80 was never a rate; without that the gap "
+        "reads as an oversight somebody could fill by arithmetic")
+
+    corr = out["and_it_corrects_the_brief_i_published_two_hours_ago"]
+    assert "internally consistent" in corr and "not the gate's arithmetic" in corr, (
+        "the brief's filter is consistent within its own representation and is still not the gate's; "
+        "collapsing either half misstates what a candidate passing the brief has established")

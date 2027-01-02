@@ -568,6 +568,60 @@ is also why age is not an input to this search at all.
   concentration, with a pan-caspase rescue (PMID 39204194). The permitted-endpoint list was too
   NARROW, not wrong.
 
+## 2027-01-02 15:45 -- THE CNS AXIS IS REPRESENTED THREE WAYS AND THE GATE SUMS THE EMPTY ONE
+
+The lymph node line found marizomib refused on its line by its own CNS access evidence -- the trialists
+state twice that the CNS events *are* their evidence of barrier penetration, so the measurement that
+qualified the agent is the one that refuses it. It asked this line to check the same agent, which sits in
+the reported programme at full dose.
+
+**The check is clean, and this line did it better.** `independent_mechanism.MARIZOMIB_LOADS` already carries
+CNS_LOCAL at 0.132 low (the excess, 33.4% against 20.2%) and 0.334 high (the whole rate), SEIZURE at 0.115
+and 0.143 for the psychiatric excess with a note that it shares the CNS-irritability axis with radiation,
+and MARROW at 0.0 low with the trial's own statement that haematological profiles did not differ between
+arms -- which is the marrow-sparing finding the other line sent. Every row reads "measured in people". I
+re-read the trial at source today (according to PubMed, PMID 38502052,
+[DOI](https://doi.org/10.1093/neuonc/noae053), 749 patients, Table 2) and every figure matches.
+
+**And I was one step from reporting a programme-breaking defect that does not exist.** `toxicity.PROFILES`
+has no marizomib entry, and on that alone I had it as an agent in the reported programme charged on no axis
+at all -- with `net_survival`'s own note that grade 3/4 organ events "belong to the toxicity budget in
+core/survivable.py" reading as a hand-off never received. It was received, in a third place. Third time
+today that reading one layer nearly produced a false finding, and the first where the false finding would
+have been that the reported programme fails its own gate.
+
+**The unit error is the part that generalises.** I derived a load of 0.40 by dividing the 13.2-point excess
+by a one-in-three serious-event budget, which is the `toxicity.PROFILES` convention, and compared it against
+`survivable.Load` values, which are raw grade-3-or-worse probabilities summed against 1.0. Two toxicity
+representations on two scales, both live, both read by `delivery_budget`. A number taken from one and
+compared with the other is wrong by a factor of three before any argument begins.
+
+**What the check actually found, and it runs against the programme.** `survivable.LOADS` carries no rows at
+all on CNS_LOCAL or SEIZURE across its twelve agents, and radiation is not one of its keys. So in the layer
+the survivability gate sums, the CNS axis is carried entirely by marizomib and radiation contributes
+nothing -- while `toxicity.PROFILES` says radiation occupies 0.80 of that axis and the late-effect layer
+prices it as a BED occupancy of 1.000 at the bed. Three representations of one agent's CNS cost, on three
+scales, and the gate sums the one that is empty. The gate is therefore generous on this axis by an amount
+nothing here can quantify, which is the unfavourable direction for the programme and the favourable one for
+every row reported as closing.
+
+Recorded rather than repaired: the missing quantity is radiation's grade-3-or-worse CNS event probability,
+and this branch already records that the 0.80 is not a rate -- its source says only that the course length
+that would work cannot be given. A budget fraction cannot become a probability without the rate it was never
+derived from, so filling the gate would be tuning. **What is owed is a grade 3+ CNS rate for the course of
+record**, and until it exists the gate's CNS sum is marizomib's alone and must be read as a floor.
+
+**It also corrects the brief published two hours ago**, which told two lines and the coordinator that
+radiation occupies 0.80 so an added agent has 0.20. That arithmetic is in the PROFILES representation and
+the gate does not read it. The filter is not wrong about the candidates, since they are priced in the same
+representation and the comparison is internally consistent -- but it is not the gate's arithmetic, and a
+candidate passing the brief still has to pass a gate whose CNS sum is on another scale. Said plainly rather
+than re-derived favourably, because the favourable re-derivation was available and that is the reason to
+distrust it.
+
+No row moved. 257 store guards pass.
+
+
 ## 2027-01-02 15:00 -- THE EFFECTOR DOSE IS A LEVER THE BRIEF LEFT OUT
 
 The lymph node line corrected a rule relayed into the brief: "a rate below growth removes nothing at any

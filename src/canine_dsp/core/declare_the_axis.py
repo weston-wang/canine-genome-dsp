@@ -264,6 +264,7 @@ DECLARED: dict[str, str] = {    "the_verdicts_as_theorems.the_sensitiser_reconci
     "the_verdicts_as_theorems.the_window_serves_two_reciprocal_jobs_and_they_are_one_inequality": "RESIDUAL_BURDEN",
     "the_verdicts_as_theorems.the_search_brief_for_the_two_open_rows": "POTENCY_AND_EXPOSURE",
     "the_verdicts_as_theorems.the_effector_dose_is_a_free_parameter_the_brief_never_named": "TOXICITY",
+    "the_verdicts_as_theorems.the_cns_axis_is_represented_three_ways_and_the_gate_sums_the_empty_one": "TOXICITY",
     "the_late_cost_priced.the_fractionation_solved": "RADIOSENSITIVITY",
     "the_late_cost_priced.the_operation_scored_in_and_out": "RESIDUAL_BURDEN",
     "the_late_cost_priced.both_readings_of_the_ceiling": "RADIOSENSITIVITY",

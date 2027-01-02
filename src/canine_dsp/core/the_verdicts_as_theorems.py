@@ -7808,8 +7808,8 @@ def the_interstitial_route_scored_against_brain_tissue() -> dict:
 #: 100 rather than 99 because the census function below is itself one of them, and it is reached.
 #: That is the only legitimate reason this number moves; every other movement means a proposition
 #: was added or lost and the census must be re-run rather than the constant edited.
-PUBLIC_THEOREMS = 118
-THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 118
+PUBLIC_THEOREMS = 119
+THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 119
 THEOREMS_STILL_OWED_A_CONSUMER = 0
 
 
@@ -8915,6 +8915,82 @@ def the_effector_dose_is_a_free_parameter_the_brief_never_named() -> dict:
             "sub-growth rate IS disqualifying because nothing else is carrying the row there. BOTH "
             "READINGS ARE TRUE, OF DIFFERENT OBJECTS, and a candidate must be told which one it is "
             "being filtered against before either filter means anything."),
+    }
+
+
+def the_cns_axis_is_represented_three_ways_and_the_gate_sums_the_empty_one() -> dict:
+    """The lymph node line relayed that marizomib is refused on its line by its own CNS access
+    evidence, and asked this line to check the same agent -- which sits in the reported programme at
+    full dose. The check came back clean, better than clean, and on the way it found something else.
+    """
+    from . import survivable as sv
+    from . import toxicity
+    from . import independent_mechanism as im
+
+    cns_rows = [(a, ld) for a, lds in sv.LOADS.items() for ld in lds
+                if ld.organ.name in ("CNS_LOCAL", "SEIZURE")]
+
+    return {
+        "*** THE RELAYED CHECK IS CLEAN, AND THIS LINE DID IT BETTER AND FROM THE SAME FULL TEXT ***": (
+            "independent_mechanism.MARIZOMIB_LOADS already carries Organ.CNS_LOCAL at 0.132 low "
+            "(the excess, 33.4% against 20.2%) and 0.334 high (the whole rate); Organ.SEIZURE at "
+            "0.115 low and 0.143 high for the psychiatric excess, explicitly noted as sharing the "
+            "CNS-irritability axis with radiation; and Organ.MARROW at 0.0 low with the trial's own "
+            "statement that the haematological profiles did not differ between arms, which is the "
+            "marrow-sparing finding the other line sent. Every row reads 'measured in people', so the "
+            "transfer is written down. Re-read at source today (PMID 38502052, DOI "
+            "10.1093/neuonc/noae053, 749 patients, Table 2) and every figure matches."),
+
+        "*** AND I WAS ONE STEP FROM REPORTING A PROGRAMME-BREAKING DEFECT THAT DOES NOT EXIST ***": (
+            "toxicity.PROFILES has NO marizomib entry, and on that alone I had it as an agent in the "
+            "reported programme charged on no axis at all -- with net_survival's own note that grade "
+            "3/4 organ events 'belong to the toxicity budget in core/survivable.py' reading as a "
+            "hand-off that was never received. IT WAS RECEIVED, IN A THIRD PLACE. Third time today "
+            "that reading one layer nearly produced a false finding, and the first where the false "
+            "finding would have been that the reported programme fails its own gate."),
+
+        "*** THE UNIT ERROR THAT CAME WITH IT, BECAUSE IT IS THE PART THAT GENERALISES ***": (
+            "I derived a load of 0.40 by dividing the 13.2-point excess by a one-in-three "
+            "serious-event budget, which is the toxicity.PROFILES convention, and compared it against "
+            "survivable.Load values, WHICH ARE RAW GRADE-3-OR-WORSE PROBABILITIES SUMMED AGAINST 1.0. "
+            "TWO TOXICITY REPRESENTATIONS ON TWO SCALES, BOTH LIVE, BOTH READ BY delivery_budget. A "
+            "number taken from one and compared with the other is wrong by a factor of three before "
+            "any argument begins."),
+
+        "*** WHAT THE CHECK ACTUALLY FOUND, AND IT RUNS AGAINST THE PROGRAMME ***": (
+            f"survivable.LOADS carries {len(cns_rows)} rows on CNS_LOCAL or SEIZURE across its twelve "
+            "agents -- none -- AND RADIATION IS NOT ONE OF ITS KEYS AT ALL. So in the layer the "
+            "survivability gate actually sums, THE CNS AXIS IS CARRIED ENTIRELY BY MARIZOMIB AND "
+            "RADIATION CONTRIBUTES NOTHING, while toxicity.PROFILES says radiation occupies 0.80 of "
+            "that very axis and the late-effect layer prices it as a BED occupancy of 1.000 at the "
+            "bed. THREE REPRESENTATIONS OF ONE AGENT'S CNS COST, ON THREE SCALES, AND THE GATE SUMS "
+            "THE ONE THAT IS EMPTY. The gate is therefore GENEROUS on this axis by an amount nothing "
+            "here can quantify, which is the unfavourable direction for the programme and the "
+            "favourable one for every row reported as closing."),
+
+        "why_it_is_recorded_rather_than_repaired": (
+            "The missing quantity is radiation's grade-3-or-worse CNS event probability, and this "
+            "branch already records that the 0.80 is NOT A RATE: its source says only that 'the "
+            "course length that would work cannot be given'. A budget fraction cannot be converted "
+            "into a probability without the rate it was never derived from, so inventing one to fill "
+            "the gate would be the tuning this project bars. WHAT IS OWED IS A GRADE 3+ CNS RATE FOR "
+            "THE COURSE OF RECORD, and until it exists the gate's CNS sum is marizomib's alone and "
+            "must be read as a floor rather than as the charge."),
+
+        "and_it_corrects_the_brief_i_published_two_hours_ago": (
+            "The brief told two other lines and the coordinator that radiation occupies 0.80 of "
+            "CNS_LOCAL so an added agent has 0.20, and that the three candidates asking 0.25, 0.40 "
+            "and 0.70 therefore do not fit. THAT ARITHMETIC IS IN THE PROFILES REPRESENTATION AND THE "
+            "GATE DOES NOT READ IT. The filter is not wrong about the candidates -- they are all "
+            "priced in the same representation, so the comparison is internally consistent -- but it "
+            "is not the gate's arithmetic, and a candidate that passes the brief still has to pass a "
+            "gate whose CNS sum is on another scale. Said plainly rather than re-derived favourably, "
+            "because the favourable re-derivation is available and that is the reason to distrust it."),
+
+        "closes_nothing": (
+            "No row moves and no count moves. One relayed check came back clean, one false alarm of "
+            "mine was stopped before it was reported, and one real looseness in the survivability "
+            "gate is now written down with the quantity it needs named."),
     }
 
 
