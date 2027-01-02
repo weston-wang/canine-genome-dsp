@@ -3242,3 +3242,94 @@ def test_a_derived_figure_inherits_the_worst_grade_among_its_inputs():
         "the one computed clause resting on an abstract-only figure is marked where it is rendered, "
         "not only where it was diagnosed")
     assert "inherits the worst grade among its inputs" in clause
+
+
+def test_a_quotient_inherits_the_worse_reading_depth_of_its_two_halves():
+    """Relayed from the lymph node line, and it convicts this pass's own robustness table."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    out = thm.which_reported_figures_are_quotients_graded_by_their_better_half()
+    ends = out["*** THE TWO ENDS OF THE ADMISSIBLE INTERVAL ARE NOT READ TO THE SAME DEPTH ***"]
+    assert "READ IN FULL" in ends and "ABSTRACT ONLY" in ends, (
+        "the defect is only visible while both depths are named at once; naming one is how the "
+        "quotient came to be graded by its better half")
+    assert out["the_share_and_the_cliff_both_carry"].startswith("ABSTRACT_ONLY")
+    assert out["the_threshold_carries"].endswith("passes")
+    regrade = thm.the_programme_re_graded_over_a_reduced_field()
+    carried = regrade["*** THE GRADE THIS TABLE CARRIES, WHICH IS NOT THE GRADE OF THE "
+                      "THRESHOLDS ***"]
+    assert "ABSTRACT-ONLY" in carried and "may not be quoted" in carried, (
+        "the grade must be marked where the table is rendered, not only where it was diagnosed")
+    assert "unaffected" in carried, (
+        "and the same mark must say that the thresholds do not inherit it, or a later pass will "
+        "discard a verdict along with the robustness figure")
+
+
+def test_the_corner_check_is_applied_to_open_verdicts_and_not_to_the_fields_closures():
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    out = thm.which_reported_figures_are_quotients_graded_by_their_better_half()
+    asym = out["*** AND THE CORNER RULE IS ASYMMETRIC, WHICH CUTS THE OTHER WAY ***"]
+    assert "is what 'holds for every" in asym, (
+        "for a closure, reading both inputs at their unfavourable ends is the meaning of the claim "
+        "rather than a defect in it")
+    assert "unoccupied corner is not a failure mode" in asym
+    assert "must NOT be run against the field's closures to soften them" in asym, (
+        "the asymmetry is the guard's point: the same check that narrowed an open row would, applied "
+        "to a closure, manufacture a softening nobody computed")
+    assert "No verdict moves" in out["not_claimed"]
+
+
+def test_the_headroom_is_a_bracket_because_killing_is_not_linear_in_time():
+    """Third narrowing of one figure, and the guard holds the bracket rather than either end."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    out = thm.the_headroom_bracketed_because_killing_is_not_linear_in_time()
+    killed, et, hours = thm.THE_CONTROL_ARM_AS_ONE_SOURCE
+    assert hours < 24.0, (
+        "the defect only exists while the assay is shorter than a day; if the source is ever "
+        "replaced by a day-long measurement this guard should be re-pointed, not deleted")
+    rows = out["headroom_bracketed"]
+    for residual, by_days in rows.items():
+        for days, r in by_days.items():
+            assert (r["headroom_with_no_extrapolation"]
+                    < r["headroom_if_killing_were_linear_in_time"]), (
+                "the conservative end must be the smaller one at every corner, or the bracket has "
+                "been assembled the wrong way round")
+    b = out["the_boundary_bracketed"]
+    assert b["no_extrapolation"] < b["linear_in_time"] < 187.0, (
+        "both ends must sit below the cross-sourced 187-fold that was withdrawn earlier, so a later "
+        "pass cannot quietly restore it")
+    assert "THIN IS THE WORD FOR IT" in out["not_claimed"]
+
+
+def test_the_field_free_corner_claim_is_withdrawn_and_the_refusal_gains_a_computed_reason():
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    out = thm.the_headroom_bracketed_because_killing_is_not_linear_in_time()
+    res = out["*** AND THE BRACKET CONTAINS ONE, WHICH IS THE RESULT ***"]
+    assert "WITHDRAWN AS UNCONDITIONAL" in res, (
+        "the claim that the route carries the row with no radiation at all held on the linear "
+        "reading only, and any appearance of it must be marked as withdrawn rather than absent")
+    assert "COMPUTED reason to refuse the dose trade" in res, (
+        "the trade had been refused on the tracks rule alone; it now has an arithmetic reason too, "
+        "and losing that sentence would leave the refusal weaker than the evidence supports")
+    rows = out["headroom_bracketed"]
+    worst = min(min(r["headroom_with_no_extrapolation"] for r in by_days.values())
+                for by_days in rows.values())
+    assert worst < 1.0, (
+        "the withdrawal rests on at least one corner falling below one; if no corner does, the claim "
+        "should be restored rather than left withdrawn")
+
+
+def test_the_clean_relayed_checks_state_their_reason_rather_than_passing_blank():
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    from canine_dsp.core import catalogue as cat
+    out = thm.the_three_relayed_checks_that_come_back_clean_and_why()
+    comp = out["outcome_calibrated_rates_without_a_stated_compartment"]
+    assert "STRUCTURALLY SO RATHER THAN BY LUCK" in comp
+    for name in sorted(cat.SMALL_MOLECULE_ACCESS):
+        assert name in comp, (
+            "the compartments are quoted from the catalogue itself, so adding one without a stated "
+            "basis breaks this rather than passing silently")
+    trap = out["*** BUT THE TRAP HAS A LOCAL FORM AND IT IS WORTH WRITING DOWN BEFORE SOMEBODY "
+               "SETS IT ***"]
+    assert "already contain" in trap.lower() and "never to the field" in trap, (
+        "alpha was derived from in-dog results that already contain their tumours' cycling, so a "
+        "future cycling term belongs to an agent needing mitosis and not to the field")

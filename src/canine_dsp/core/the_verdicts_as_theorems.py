@@ -6563,6 +6563,13 @@ def the_programme_re_graded_over_a_reduced_field() -> dict:
             "Radiation is linear in the radiosensitivity and logs are linear in dose, so a field cut "
             "to a share f of its course moves EVERY row's threshold to theta/f. One division per "
             "row, exact, and no Monte Carlo has anything to add to it."),
+        "*** THE GRADE THIS TABLE CARRIES, WHICH IS NOT THE GRADE OF THE THRESHOLDS ***": (
+            "Every share below is divided by the width of the admissible interval and every cliff by "
+            "its ceiling, AND THAT CEILING IS ABSTRACT-ONLY (PubMed 32396662, protocol unstated). So "
+            "these are ROBUSTNESS FIGURES INHERITING AN ABSTRACT-ONLY GRADE and may not be quoted "
+            "without the threshold they were computed from. The thresholds themselves read the "
+            "interval at its FULL-TEXT floor and are unaffected. See "
+            "which_reported_figures_are_quotients_graded_by_their_better_half."),
         "share_of_the_admissible_range_each_row_closes_over": shares,
         "*** THE CLIFF PER ROW: THE SHARE OF THE COURSE BELOW WHICH NO ADMISSIBLE RADIOSENSITIVITY "
         "CLOSES IT ***": cliffs,
@@ -6964,4 +6971,167 @@ def the_headroom_recomputed_from_one_source_rather_than_two() -> dict:
             "No verdict flips and no count moves. The serial-killing range is NOT withdrawn as a "
             "measurement; what is withdrawn is multiplying it by a ratio that already contains a "
             "killing outcome. Both numbers stay on the record with the states they were measured in."),
+    }
+
+
+def which_reported_figures_are_quotients_graded_by_their_better_half() -> dict:
+    """Relayed from the lymph node line: a quotient inherits the WORSE grade of its two halves.
+
+    Run on this line's own interval, and it convicts a table I built in this same pass.
+    """
+    from . import the_cns_stress_test as cns
+
+    lo, hi = ADMISSIBLE_ALPHA_PER_GY
+    width = hi - lo
+    cliffs = {site: theta / hi for site, theta in THRESHOLDS_AT_THE_COURSE_OF_RECORD.items()}
+    return {
+        "*** THE TWO ENDS OF THE ADMISSIBLE INTERVAL ARE NOT READ TO THE SAME DEPTH ***": (
+            f"The floor {lo:.2f} comes from the one dog whose treated field was examined at necropsy, "
+            "PubMed 34556593, READ IN FULL. The ceiling "
+            f"{hi:.2f} comes from a periarticular series, PubMed 32396662, ABSTRACT ONLY, whose "
+            "protocol is not stated -- which is why the canine palliative span had to be swept to get "
+            "a bound at all -- and which reports time to progression rather than whether the "
+            "progression was inside the field. THE STORE SAYS SO IN ITS OWN COMMENT AND CALLS THE "
+            "BOUND WEAK. Nothing had carried that grade forward."),
+        "*** AND IT CONVICTS A TABLE I BUILT IN THIS PASS ***": (
+            f"Every SHARE of the admissible range is (hi - theta)/(hi - lo) and every CLIFF is "
+            f"theta/hi. BOTH DIVIDE BY THE ABSTRACT-ONLY END. So the cliffs I reported tonight -- "
+            f"{cliffs['brain tissue']:.3f} for brain tissue and the spine, and the rest of that table "
+            "-- and every 'closes over 56 per cent of the range' I have said out loud, ARE QUOTIENTS "
+            "INHERITING ABSTRACT-ONLY AND SIT BELOW THIS LINE'S OWN GATE. I graded them by their "
+            "better half, which is the defect exactly."),
+        "*** WHAT THIS DOES NOT TOUCH, AND THE REASON IS THE ASYMMETRY ***": (
+            f"The VERDICTS are thresholds, not shares: brain tissue closes iff alpha >= "
+            f"{THRESHOLDS_AT_THE_COURSE_OF_RECORD['brain tissue']:.3f} and fails on "
+            f"[{lo:.2f}, {THRESHOLDS_AT_THE_COURSE_OF_RECORD['brain tissue']:.3f}). That statement "
+            f"reads the interval AT ITS FLOOR, which is the FULL-TEXT end, and reading a closure at "
+            "its unfavourable end is required rather than optional. SO THE CLOSURES ARE UNAFFECTED "
+            "AND ONLY THE ROBUSTNESS TABLE IS RE-GRADED. The share was always the third thing to "
+            "report and is now the third thing AND below the gate."),
+        "the_share_and_the_cliff_both_carry": "ABSTRACT_ONLY, inherited from the interval's ceiling",
+        "the_threshold_carries": "the floor's own grade, which passes",
+        "*** THE STANDING RULE, STATED FOR THE SHARED FILE AND NOT FOR THIS LINE ONLY ***": (
+            "A QUOTIENT INHERITS THE WORSE READING DEPTH OF ITS TWO HALVES, AND AN INTERVAL IS A "
+            "QUOTIENT WHENEVER ANYTHING IS DIVIDED BY ITS WIDTH. The grade rule had been about "
+            "pass and fail; this extends it to DEPTH, and the thing to look for is a ratio whose "
+            "halves came from different cohorts. It hides wherever a verdict is reported as a share "
+            "of a range, because the range's far end is doing arithmetic nobody graded."),
+        "*** AND THE CORNER RULE IS ASYMMETRIC, WHICH CUTS THE OTHER WAY ***": (
+            "For a CLOSURE, reading both inputs at their unfavourable ends is what 'holds for every "
+            "admissible value' MEANS, so a cross-sourced pair is required there rather than "
+            "suspect. For an OPEN verdict it is not, because an unoccupied corner is not a failure "
+            "mode. THE CHECK I RAN AN HOUR AGO WAS ON THE CONSOLIDATION ROW, WHICH IS OPEN, SO IT "
+            "APPLIED; the same check must NOT be run against the field's closures to soften them."),
+        "not_claimed": (
+            "No verdict moves and no count moves. What moves is the GRADE OF A TABLE: the cliffs and "
+            "the shares are robustness figures carrying an abstract-only inheritance, and they may "
+            "not be quoted without the threshold they were computed from."),
+    }
+
+
+def the_headroom_bracketed_because_killing_is_not_linear_in_time() -> dict:
+    """*** THIRD NARROWING OF THE SAME FIGURE, AND THE LAST: my single-source repair rescaled a
+    four-hour assay to a day, which assumes killing is linear in time. It is not.
+    """
+    from . import radiation_depth as rd
+
+    killed, et, hours = THE_CONTROL_ARM_AS_ONE_SOURCE
+    linear = killed / et * (24.0 / hours)
+    floor = killed / et
+    g = rd.GROWTH_PER_DAY / rd.LN10
+    residual_without = round(WORST_CASE_FIELD_RESIDUAL_LOGS + rd.logs_removed(
+        min(ADMISSIBLE_ALPHA_PER_GY), rd.COURSE_OF_RECORD), 3)
+    rows = {}
+    for residual in (WORST_CASE_FIELD_RESIDUAL_LOGS, residual_without):
+        rows[residual] = {}
+        for days in ENGRAFTED_PERSISTENCE_DAYS:
+            needed = (1.0 - 10.0 ** (-(g + residual / days))) / et
+            rows[residual][days] = {
+                "needed_per_effector_per_day": round(needed, 5),
+                "headroom_with_no_extrapolation": round(floor / needed, 2),
+                "headroom_if_killing_were_linear_in_time": round(linear / needed, 2),
+            }
+    frac = 1.0 - 10.0 ** (-g)
+    return {
+        "*** THE DEFECT, IN THE NUMBER I REPAIRED AN HOUR AGO ***": (
+            f"The control arm measured {killed:.0%} of targets killed in {hours:.0f} HOURS. I "
+            f"multiplied by {24.0 / hours:.0f} to get a daily rate, WHICH ASSUMES KILLING IS LINEAR "
+            "IN TIME. Contact killing is the one thing known not to be: targets in the well deplete, "
+            "effectors need time between engagements, and the assay's endpoint was chosen where the "
+            "signal is read rather than where killing stops. Same family as the relayed shape of a "
+            "potency rescaled by an access ratio on an assumption of linearity in concentration -- "
+            "MINE IS THE TIME ANALOGUE OF IT."),
+        "*** THE HONEST FORM IS A BRACKET, NOT A POINT ***": (
+            f"The two ends need no new measurement. Assume NO further killing after hour "
+            f"{hours:.0f} and the rate is {floor:.4f} per effector per day; assume killing continues "
+            f"linearly and it is {linear:.4f}. The truth is between, because neither zero nor "
+            "linear is right. REPORTED AS THE BRACKET rather than either end, since picking one is "
+            "how this figure went wrong twice already."),
+        "headroom_bracketed": rows,
+        "*** AND THE BRACKET CONTAINS ONE, WHICH IS THE RESULT ***": (
+            f"With the field kept the route clears by "
+            f"{rows[WORST_CASE_FIELD_RESIDUAL_LOGS][min(ENGRAFTED_PERSISTENCE_DAYS)]['headroom_with_no_extrapolation']:.2f}"
+            f"-fold at the short persistence on the conservative end -- it clears, but barely. WITH NO "
+            f"FIELD AT ALL IT DOES NOT CLEAR THERE: "
+            f"{rows[residual_without][min(ENGRAFTED_PERSISTENCE_DAYS)]['headroom_with_no_extrapolation']:.2f}"
+            "-fold, which is below one. *** SO MY EARLIER CLAIM THAT THE ROUTE CARRIES THIS ROW ON "
+            "CAPACITY AT EVERY CORNER WITH NO RADIATION AT ALL IS WITHDRAWN AS UNCONDITIONAL. It "
+            "holds on the linear reading and at the long persistence, and fails at the short "
+            "persistence on the conservative reading. *** That is a COMPUTED reason to refuse the "
+            "dose trade, which until now rested on the tracks rule alone."),
+        "the_boundary_bracketed": {
+            "no_extrapolation": round(floor * et / frac, 1),
+            "linear_in_time": round(linear * et / frac, 1),
+        },
+        "*** WHAT THE BRACKET DOES TO THE EXISTENCE ARGUMENT ***": (
+            f"The suppression the route tolerates falls between {floor * et / frac:.1f}- and "
+            f"{linear * et / frac:.1f}-fold. The existence argument was asked to clear 187-fold this "
+            "evening, then 25-fold, and now between 4 and 25. AT THE CONSERVATIVE END IT CLEARS "
+            "ALMOST NOTHING: a four-fold suppression of cytotoxic function in parenchyma is entirely "
+            "ordinary and the argument cannot exclude it. THE EXISTENCE ARGUMENT NO LONGER CARRIES "
+            "THIS ROW AT THE CONSERVATIVE END OF ITS OWN BRACKET, and saying so is the point of "
+            "having bracketed it."),
+        "not_claimed": (
+            "The mark does not move -- it was OPEN, BY HOST BIOLOGY before any of tonight's three "
+            "narrowings and it is open now, which is why none of them was reported as a reversal. The "
+            "field's in-hand verdict for brain tissue still reads neither figure. What has changed "
+            "across the three is that the route's margin went from comfortable to thin, and THIN IS "
+            "THE WORD FOR IT wherever it is rendered."),
+    }
+
+
+def the_three_relayed_checks_that_come_back_clean_and_why() -> dict:
+    """Clean is a finding only when it says WHY, because a blank and a clean look identical."""
+    from . import catalogue as cat
+
+    compartments = sorted(cat.SMALL_MOLECULE_ACCESS)
+    return {
+        "outcome_calibrated_rates_without_a_stated_compartment": (
+            "NONE, AND STRUCTURALLY SO RATHER THAN BY LUCK. Access in the catalogue is keyed by "
+            f"compartment -- {compartments} -- because the first version of that file gave a "
+            "liposome an access of 1.0 and the search returned it as a single agent closing every "
+            "escape. The false positive forced per-compartment access, which is exactly the "
+            "convention the relayed check asks for: a rate is safe when the entry writes down the "
+            "compartment it was read in. AND THE FILE GOES FURTHER -- every potency is marked "
+            "ASSUMED unless its note says otherwise, so a combination built from assumptions "
+            "reports itself as a hypothesis."),
+        "figures_queued_for_an_upgrade_that_would_double_discount": (
+            "NONE, AND THE REASON IS THAT THIS LINE HAS NO SENSITISER RATIO AT ALL. Radiation here "
+            "is scored through the linear term of the survival curve directly rather than through an "
+            "enhancement ratio, so there is nothing to multiply a cycling share by. The only swept "
+            "class assumption found is a toxicity row, where the shape cannot arise."),
+        "*** BUT THE TRAP HAS A LOCAL FORM AND IT IS WORTH WRITING DOWN BEFORE SOMEBODY SETS IT ***": (
+            "The radiosensitivity interval was DERIVED from two in-dog results -- a sterilised field "
+            "at necropsy and a series that failed to sterilise. BOTH ALREADY CONTAIN WHATEVER "
+            "FRACTION OF THOSE TUMOURS WAS CYCLING. So multiplying this line's alpha by a cycling "
+            "share would double-discount in exactly the relayed way, and this branch's own quiescence "
+            "work is the place it would happen, where two corrections were deliberately NAMED RATHER "
+            "THAN NETTED. The rule for this line: alpha is already a whole-tumour figure, and any "
+            "future cycling term belongs to an agent that needs mitosis, never to the field."),
+        "a_tumour_fraction_of_dna_used_as_a_fraction_of_cells": (
+            "DOES NOT ARISE HERE. The burden is a post-debulking residual carried as the entry "
+            "condition rather than inferred from any sequencing fraction, so there is no DNA-to-cell "
+            "conversion anywhere in the chain that feeds the thresholds. Recorded because the check "
+            "is cheap to re-run and the answer will change if a burden is ever re-derived from a "
+            "molecular measurement."),
     }

@@ -10896,3 +10896,49 @@ Consumers reading a passing and a failing figure at once: the_platelet_sparing_a
 
 Not claimed: No verdict flips and no count moves. The serial-killing range is NOT withdrawn as a measurement; what is withdrawn is multiplying it by a ratio that already contains a killing outcome. Both numbers stay on the record with the states they were measured in.
 
+## 2027-01-02, THE GRADING PASS: A QUOTIENT, A BRACKET, AND THREE CLEAN CHECKS
+
+The floor 0.12 comes from the one dog whose treated field was examined at necropsy, PubMed 34556593, READ IN FULL. The ceiling 0.48 comes from a periarticular series, PubMed 32396662, ABSTRACT ONLY, whose protocol is not stated -- which is why the canine palliative span had to be swept to get a bound at all -- and which reports time to progression rather than whether the progression was inside the field. THE STORE SAYS SO IN ITS OWN COMMENT AND CALLS THE BOUND WEAK. Nothing had carried that grade forward.
+
+Every SHARE of the admissible range is (hi - theta)/(hi - lo) and every CLIFF is theta/hi. BOTH DIVIDE BY THE ABSTRACT-ONLY END. So the cliffs I reported tonight -- 0.581 for brain tissue and the spine, and the rest of that table -- and every 'closes over 56 per cent of the range' I have said out loud, ARE QUOTIENTS INHERITING ABSTRACT-ONLY AND SIT BELOW THIS LINE'S OWN GATE. I graded them by their better half, which is the defect exactly.
+
+The VERDICTS are thresholds, not shares: brain tissue closes iff alpha >= 0.279 and fails on [0.12, 0.279). That statement reads the interval AT ITS FLOOR, which is the FULL-TEXT end, and reading a closure at its unfavourable end is required rather than optional. SO THE CLOSURES ARE UNAFFECTED AND ONLY THE ROBUSTNESS TABLE IS RE-GRADED. The share was always the third thing to report and is now the third thing AND below the gate.
+
+A QUOTIENT INHERITS THE WORSE READING DEPTH OF ITS TWO HALVES, AND AN INTERVAL IS A QUOTIENT WHENEVER ANYTHING IS DIVIDED BY ITS WIDTH. The grade rule had been about pass and fail; this extends it to DEPTH, and the thing to look for is a ratio whose halves came from different cohorts. It hides wherever a verdict is reported as a share of a range, because the range's far end is doing arithmetic nobody graded.
+
+For a CLOSURE, reading both inputs at their unfavourable ends is what 'holds for every admissible value' MEANS, so a cross-sourced pair is required there rather than suspect. For an OPEN verdict it is not, because an unoccupied corner is not a failure mode. THE CHECK I RAN AN HOUR AGO WAS ON THE CONSOLIDATION ROW, WHICH IS OPEN, SO IT APPLIED; the same check must NOT be run against the field's closures to soften them.
+
+
+### The headroom as a bracket
+
+The control arm measured 22% of targets killed in 4 HOURS. I multiplied by 6 to get a daily rate, WHICH ASSUMES KILLING IS LINEAR IN TIME. Contact killing is the one thing known not to be: targets in the well deplete, effectors need time between engagements, and the assay's endpoint was chosen where the signal is read rather than where killing stops. Same family as the relayed shape of a potency rescaled by an access ratio on an assumption of linearity in concentration -- MINE IS THE TIME ANALOGUE OF IT.
+
+The two ends need no new measurement. Assume NO further killing after hour 4 and the rate is 0.0220 per effector per day; assume killing continues linearly and it is 0.1320. The truth is between, because neither zero nor linear is right. REPORTED AS THE BRACKET rather than either end, since picking one is how this figure went wrong twice already.
+
+
+| residual | persistence | needed per effector per day | no extrapolation | if linear in time |
+| --- | --- | --- | --- | --- |
+| 3.87 logs | 49 d | 0.02109 | 1.04x | 6.26x |
+| 3.87 logs | 270 d | 0.00842 | 2.61x | 15.67x |
+| 6.788 logs | 49 d | 0.03120 | 0.71x | 4.23x |
+| 6.788 logs | 270 d | 0.01067 | 2.06x | 12.37x |
+
+With the field kept the route clears by 1.04-fold at the short persistence on the conservative end -- it clears, but barely. WITH NO FIELD AT ALL IT DOES NOT CLEAR THERE: 0.71-fold, which is below one. *** SO MY EARLIER CLAIM THAT THE ROUTE CARRIES THIS ROW ON CAPACITY AT EVERY CORNER WITH NO RADIATION AT ALL IS WITHDRAWN AS UNCONDITIONAL. It holds on the linear reading and at the long persistence, and fails at the short persistence on the conservative reading. *** That is a COMPUTED reason to refuse the dose trade, which until now rested on the tracks rule alone.
+
+
+The suppression the route tolerates falls between 4.1- and 24.7-fold. The existence argument was asked to clear 187-fold this evening, then 25-fold, and now between 4 and 25. AT THE CONSERVATIVE END IT CLEARS ALMOST NOTHING: a four-fold suppression of cytotoxic function in parenchyma is entirely ordinary and the argument cannot exclude it. THE EXISTENCE ARGUMENT NO LONGER CARRIES THIS ROW AT THE CONSERVATIVE END OF ITS OWN BRACKET, and saying so is the point of having bracketed it.
+
+
+### The three checks that come back clean, with their reasons
+
+NONE, AND STRUCTURALLY SO RATHER THAN BY LUCK. Access in the catalogue is keyed by compartment -- ['bone marrow as a TUMOUR site', 'bone, intramedullary and cortical', 'intraretinal / vitreal (inside the blood-retinal barrier)', 'invaded parenchyma, intact barrier', 'leptomeningeal / CSF', 'local / intrathecal / radiation', 'perfused soft tissue (spleen, liver, lung, node, skin, kidney, heart)', 'periarticular / synovial', 'testis / scrotum (inside the blood-testis barrier)', 'uveal / choroidal (fenestrated, outside the inner barrier)'] -- because the first version of that file gave a liposome an access of 1.0 and the search returned it as a single agent closing every escape. The false positive forced per-compartment access, which is exactly the convention the relayed check asks for: a rate is safe when the entry writes down the compartment it was read in. AND THE FILE GOES FURTHER -- every potency is marked ASSUMED unless its note says otherwise, so a combination built from assumptions reports itself as a hypothesis.
+
+NONE, AND THE REASON IS THAT THIS LINE HAS NO SENSITISER RATIO AT ALL. Radiation here is scored through the linear term of the survival curve directly rather than through an enhancement ratio, so there is nothing to multiply a cycling share by. The only swept class assumption found is a toxicity row, where the shape cannot arise.
+
+The radiosensitivity interval was DERIVED from two in-dog results -- a sterilised field at necropsy and a series that failed to sterilise. BOTH ALREADY CONTAIN WHATEVER FRACTION OF THOSE TUMOURS WAS CYCLING. So multiplying this line's alpha by a cycling share would double-discount in exactly the relayed way, and this branch's own quiescence work is the place it would happen, where two corrections were deliberately NAMED RATHER THAN NETTED. The rule for this line: alpha is already a whole-tumour figure, and any future cycling term belongs to an agent that needs mitosis, never to the field.
+
+DOES NOT ARISE HERE. The burden is a post-debulking residual carried as the entry condition rather than inferred from any sequencing fraction, so there is no DNA-to-cell conversion anywhere in the chain that feeds the thresholds. Recorded because the check is cheap to re-run and the answer will change if a burden is ever re-derived from a molecular measurement.
+
+
+Not claimed: The mark does not move -- it was OPEN, BY HOST BIOLOGY before any of tonight's three narrowings and it is open now, which is why none of them was reported as a reversal. The field's in-hand verdict for brain tissue still reads neither figure. What has changed across the three is that the route's margin went from comfortable to thin, and THIN IS THE WORD FOR IT wherever it is rendered.
+

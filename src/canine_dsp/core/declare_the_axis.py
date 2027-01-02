@@ -139,6 +139,10 @@ DECLARED: dict[str, str] = {    "the_verdicts_as_theorems.the_sensitiser_reconci
         "POTENCY_AND_EXPOSURE",
     "the_verdicts_as_theorems.the_headroom_recomputed_from_one_source_rather_than_two":
         "POTENCY_AND_EXPOSURE",
+    "the_verdicts_as_theorems.which_reported_figures_are_quotients_graded_by_their_better_half":
+        "RADIOSENSITIVITY",
+    "the_verdicts_as_theorems.the_headroom_bracketed_because_killing_is_not_linear_in_time":
+        "POTENCY_AND_EXPOSURE",
     "the_verdicts_as_theorems.the_platelet_clearance_route_scored_as_a_transfer": "TOXICITY",
     "before_it_is_reported.the_order_of_work_checked": "RESIDUAL_BURDEN",
     "the_verdicts_as_theorems.where_the_withdrawn_exclusion_is_stated_in_prose": "RESIDUAL_BURDEN",

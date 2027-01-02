@@ -134,6 +134,9 @@ def _the_two_axes_missed_entirely() -> dict:
     onesource = thm.the_headroom_recomputed_from_one_source_rather_than_two()
     from . import before_it_is_reported as bir
     grades = bir.does_any_passing_figure_rest_on_a_failing_one()
+    quot = thm.which_reported_figures_are_quotients_graded_by_their_better_half()
+    brack = thm.the_headroom_bracketed_because_killing_is_not_linear_in_time()
+    clean = thm.the_three_relayed_checks_that_come_back_clean_and_why()
     gate = bir.the_gate_run_over_everything_standing()
     order = bir.the_order_of_work_checked()
     return {
@@ -187,6 +190,29 @@ def _the_two_axes_missed_entirely() -> dict:
                  "REPORT ***"],
         "the_spine_is_what_decides_the_trade":
             both["*** AND THE SPINE IS WHAT DECIDES IT, NOT BRAIN TISSUE ***"],
+        "the_headroom_rescaled_a_four_hour_assay_to_a_day":
+            brack["*** THE DEFECT, IN THE NUMBER I REPAIRED AN HOUR AGO ***"],
+        "the_headroom_as_a_bracket_rather_than_a_point":
+            brack["*** THE HONEST FORM IS A BRACKET, NOT A POINT ***"],
+        "what_the_bracket_withdraws_about_the_field_free_corner":
+            brack["*** AND THE BRACKET CONTAINS ONE, WHICH IS THE RESULT ***"],
+        "what_the_bracket_does_to_the_existence_argument":
+            brack["*** WHAT THE BRACKET DOES TO THE EXISTENCE ARGUMENT ***"],
+        "the_local_form_of_the_double_discount_trap":
+            clean["*** BUT THE TRAP HAS A LOCAL FORM AND IT IS WORTH WRITING DOWN BEFORE SOMEBODY "
+                  "SETS IT ***"],
+        "why_no_outcome_rate_here_lacks_a_compartment":
+            clean["outcome_calibrated_rates_without_a_stated_compartment"],
+        "the_two_ends_of_the_interval_are_not_read_to_one_depth":
+            quot["*** THE TWO ENDS OF THE ADMISSIBLE INTERVAL ARE NOT READ TO THE SAME DEPTH ***"],
+        "every_share_and_cliff_inherits_the_abstract_only_end":
+            quot["*** AND IT CONVICTS A TABLE I BUILT IN THIS PASS ***"],
+        "why_the_closures_are_untouched_by_it":
+            quot["*** WHAT THIS DOES NOT TOUCH, AND THE REASON IS THE ASYMMETRY ***"],
+        "a_quotient_inherits_the_worse_reading_depth":
+            quot["*** THE STANDING RULE, STATED FOR THE SHARED FILE AND NOT FOR THIS LINE ONLY ***"],
+        "the_corner_check_belongs_to_open_verdicts_not_closures":
+            quot["*** AND THE CORNER RULE IS ASYMMETRIC, WHICH CUTS THE OTHER WAY ***"],
         "the_headroom_was_cross_sourced_and_is_recomputed":
             onesource["*** THE DEFECT, AND IT IS IN MY OWN HEADLINE RATHER THAN IN THE CATALOGUE ***"],
         "the_headroom_repaired_from_one_experiment":
