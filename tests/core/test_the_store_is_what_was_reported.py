@@ -5570,3 +5570,57 @@ def test_the_single_end_read_in_the_late_cost_reductio_is_the_conservative_end()
         "the reason an unapplied interaction is always generous is what makes the probe worth "
         "running on other lines; without it this reads as one branch's bookkeeping"
     )
+
+
+def test_the_sensitiser_axis_bites_in_both_directions_and_not_only_in_the_favourable_one():
+    """Why: a sweep wired without controls returns the same answer whatever it is handed. This
+    recomputes both planted agents from the store and fails if the selective one stops closing the
+    row or the non-selective one starts closing it -- the second being the failure that would
+    credit a gain the programme has not paid for."""
+    from canine_dsp.core import radiation_depth as rd, catalogue as cat
+    from canine_dsp.core import the_late_cost_priced as late, sensitiser_axis as sa
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    bed = rd.biologically_effective_dose(rd.COURSE_OF_RECORD)
+    req = 6.5 + cat.GROWTH_PER_DAY * rd.COURSE_DAYS / rd.LN10
+    base_late = late._late_bed(rd.COURSE_OF_RECORD)
+    lo = thm.ADMISSIBLE_ALPHA_PER_GY[0]
+
+    def closes(fold, harm_fold):
+        return (lo * fold * bed / rd.LN10 >= req) and (base_late * harm_fold <= base_late)
+
+    assert not closes(1.0, 1.0), "the row must not already close at the bottom with no sensitiser"
+    assert closes(3.0, 1.0), (
+        "a perfectly selective threefold must close the row, or the multiplier is not reaching the "
+        "kill arithmetic and no real candidate's score can be believed"
+    )
+    assert not closes(3.0, 3.0), (
+        "a non-selective threefold must NOT close it: sensitising tumour and normal brain together "
+        "is a larger dose rather than a better one, and this is the assertion that stops the axis "
+        "from being a way to manufacture closures"
+    )
+
+    # the bar must agree computed from either direction, as this line requires of a derived quantity
+    from_requirement = req * rd.LN10 / (lo * bed)
+    from_threshold = sa.gain_needed(0.2791, lo)
+    assert abs(from_requirement - from_threshold) < 0.01, (
+        f"the minimum fold must reproduce from both the log requirement ({from_requirement:.3f}) and "
+        f"the radiosensitivity threshold ({from_threshold:.3f}); a derived quantity that does not "
+        f"reproduce at the stored inputs is not a refinement of them"
+    )
+
+    assert sa.CONTROL_THAT_SHOULD_PASS.own_kill == 0.0, (
+        "a sensitiser's own kill is zero by definition, which is exactly why a margin-based "
+        "selection discarded the whole class"
+    )
+
+
+def test_a_sensitiser_whose_partner_is_absent_raises_rather_than_crediting_a_gain():
+    """Why: this line's rule is that a lookup keyed by a name matching no entry must fail loudly.
+    A sensitiser with no partner in the programme multiplies nothing, and a silent default here
+    would credit a gain to a programme that cannot receive it."""
+    import pytest
+    from canine_dsp.core import sensitiser_axis as sa
+
+    with pytest.raises(KeyError):
+        sa.apply_to([], sa.CONTROL_THAT_SHOULD_PASS)

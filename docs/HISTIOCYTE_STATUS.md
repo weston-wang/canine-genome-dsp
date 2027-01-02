@@ -12707,3 +12707,39 @@ a returned dict. Not the same defect — provenance for a reported observation r
 verdict turns on — and named so the next census does not count it as the interaction case.
 
 Theorems 134, live claims 470. Rows unchanged: brain tissue and the spine both open.
+
+## 2027-01-03 00:10 — AN AGENT THAT MULTIPLIES ANOTHER AGENT'S KILL COULD NOT ENTER THIS MODEL
+
+Asked whether anything that makes the disease more susceptible to a therapy is scored as an axis. The
+census answers: **in one direction only, downward.** An agent contributes potency × access × duty and
+those contributions are summed across agents. Exactly one place lets one agent change another's potency —
+`mgmt_escape.py:279`, which rebuilds an agent as `potency / fold_resistance`. It divides. Nothing anywhere
+multiplies. So a sensitiser, a resistance reverser, an efflux or repair blocker, a hypoxia or metabolic
+conditioner would carry its toxicity and contribute a kill of zero, and a selection made on margin would
+discard it. That is the defect this project's own rules name, applied to a whole class rather than to one
+omission.
+
+**The class was already in the catalogue, which is how the gap stayed invisible.** O6-benzylguanine sits in
+`toxicity.PROFILES` at marrow 0.85 with no kill of its own — its entire value is that lomustine works after
+it, and in canine lines that value is a fold change in IC50 rather than a rate. The harm was charged in
+full while the benefit had nowhere to go. Its refusal here stands and is sound, because these lines are not
+MGMT-silenced and the resistance is alkylator-class-shaped. But that refuses one sensitiser, not the axis.
+
+**The bar, reproduced from both directions.** The row is decided entirely at the bottom of the
+radiosensitivity range; at the top the field closes it alone. At 0.12/Gy over a BED of 56 Gy the field
+delivers 2.918 logs against 6.7866 required, so the minimum fold is **2.325×**; read the other way, the
+threshold 0.2791/Gy over 0.12/Gy gives 2.326×. The two agree. With the arginine derate paid it is 2.675×.
+
+**The controls, and the axis is only believable because both ran.** A perfectly selective 3× gives 8.755
+logs and leaves the late dose unchanged — **closes**. A non-selective 3× gives the same 8.755 logs and
+raises normal brain's late-effect dose to 360 Gy2 — **does not close**. Tripling the tumour's sensitivity
+and normal brain's together is a larger dose, not a better one.
+
+**How the late cost is tested, because the obvious test is cross-volume.** The stored ceiling is a
+whole-brain equivalent dose (30 Gy in 4 Gy fractions) and the course of record is focal, so comparing 120
+Gy2 against 90 Gy2 compares two volumes and would condemn a course measured safe in 57 dogs (PMID 35775129,
+a randomised trial). The test is therefore relative: does the sensitised course stay at the late dose those
+57 dogs actually received?
+
+Closes no row and names no agent. It gives the axis somewhere to be scored and a number to be scored
+against. Theorems 135, live claims 471.

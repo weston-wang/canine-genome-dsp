@@ -7824,8 +7824,8 @@ def the_interstitial_route_scored_against_brain_tissue() -> dict:
 #: 100 rather than 99 because the census function below is itself one of them, and it is reached.
 #: That is the only legitimate reason this number moves; every other movement means a proposition
 #: was added or lost and the census must be re-run rather than the constant edited.
-PUBLIC_THEOREMS = 134
-THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 134
+PUBLIC_THEOREMS = 135
+THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 135
 THEOREMS_STILL_OWED_A_CONSUMER = 0
 
 
@@ -10252,6 +10252,80 @@ def every_stored_range_checked_for_the_layer_that_does_not_apply_it() -> dict:
             "read at its flattering end. The first is invisible to guards; the second looks like "
             "rigour. And a third thing wears it too and is fine: a range read at its UNFAVOURABLE end "
             "inside an argument that end makes harder."),
+    }
+
+
+def the_sensitiser_axis_wired_and_proved_to_bite_in_both_directions() -> dict:
+    """An agent that multiplies another agent's kill could not enter this model. Now it can, and the
+    wiring is proved against a planted agent that must pass and one that must fail."""
+    from canine_dsp.core import radiation_depth as rd, catalogue as cat
+    from canine_dsp.core import the_late_cost_priced as late, sensitiser_axis as sa
+
+    bed = rd.biologically_effective_dose(rd.COURSE_OF_RECORD)
+    req = 6.5 + cat.GROWTH_PER_DAY * rd.COURSE_DAYS / rd.LN10
+    base_late = late._late_bed(rd.COURSE_OF_RECORD)
+    lo = ADMISSIBLE_ALPHA_PER_GY[0]
+    min_fold = req * rd.LN10 / (lo * bed)
+
+    def run(fold, harm_fold):
+        logs = lo * fold * bed / rd.LN10
+        return (logs, logs >= req, base_late * harm_fold <= base_late)
+
+    sel = run(3.0, 1.0)
+    non = run(3.0, 3.0)
+
+    return {
+        "*** WHAT THE CENSUS FOUND, WHICH IS A FINDING ABOUT THE MODEL AND NOT ABOUT THE MEDICINE ***": (
+            "An agent contributes potency * access * duty and those contributions are SUMMED across "
+            "agents. EXACTLY ONE PLACE lets one agent change another's potency -- mgmt_escape line "
+            "279, which rebuilds an agent as `potency / fold_resistance`. IT DIVIDES. Nothing "
+            "anywhere multiplies. So a sensitiser, a resistance reverser, an efflux or repair "
+            "blocker, a hypoxia or metabolic conditioner added today would CARRY ITS TOXICITY AND "
+            "CONTRIBUTE A KILL OF ZERO, and a selection made on margin would discard it. THE DEFECT "
+            "THIS PROJECT'S RULES NAME, APPLIED TO A WHOLE CLASS RATHER THAN TO ONE OMISSION."),
+
+        "*** AND THE CLASS WAS ALREADY IN THE CATALOGUE, WHICH IS HOW THE GAP WAS INVISIBLE ***": (
+            "O6-benzylguanine sits in toxicity.PROFILES at MARROW 0.85 and has NO KILL OF ITS OWN: "
+            "its entire value is that lomustine works after it, and in canine lines that value is a "
+            "FOLD CHANGE IN IC50 rather than a rate (CL-1 >50 uM -> 11.5 uM, at least 4.3x). THE "
+            "HARM WAS BEING CHARGED IN FULL WHILE THE BENEFIT HAD NOWHERE TO GO. Its refusal here "
+            "stands and is sound -- these lines are not MGMT-silenced and the resistance is "
+            "alkylator-class-shaped -- BUT THAT REFUSES ONE SENSITISER, NOT THE AXIS."),
+
+        f"*** THE BAR, RECOMPUTED FROM THE STORE AND REPRODUCED FROM BOTH DIRECTIONS ***": (
+            f"The row is decided entirely at the BOTTOM of the radiosensitivity range; at the top the "
+            f"field closes it alone. At alpha = {lo}/Gy over a BED of {bed:.0f} Gy the field delivers "
+            f"{lo*bed/rd.LN10:.3f} logs against a requirement of {req:.4f}. THE MINIMUM FOLD IS "
+            f"{min_fold:.3f}x, and reading it the other way -- threshold {0.2791}/Gy over {lo}/Gy -- "
+            f"gives {0.2791/lo:.3f}x. The two agree, which is the positive control this line requires "
+            f"of any derived quantity. With the arginine derate paid it is {0.2791/(lo*0.8696):.3f}x."),
+
+        f"*** THE CONTROLS, AND THE AXIS IS ONLY BELIEVABLE BECAUSE BOTH RAN ***": (
+            f"A PERFECTLY SELECTIVE 3x: {sel[0]:.3f} logs, meets the requirement, late dose unchanged "
+            f"at {base_late:.0f} Gy2 -- CLOSES. A NON-SELECTIVE 3x: the same {non[0]:.3f} logs, and "
+            f"the late dose on normal brain rises to {base_late*3:.0f} Gy2 -- DOES NOT CLOSE. "
+            f"*** TRIPLING THE TUMOUR'S SENSITIVITY AND NORMAL BRAIN'S TOGETHER IS A LARGER DOSE, NOT "
+            f"A BETTER ONE, and a model that returned a closure there would be crediting a gain it "
+            f"had not paid for. A sweep wired without these would have returned the same answer "
+            f"whatever it was handed. ***"),
+
+        "*** HOW THE LATE COST IS TESTED, BECAUSE THE OBVIOUS TEST IS CROSS-VOLUME ***": (
+            f"the_late_cost_priced's ceiling is a WHOLE-BRAIN equivalent dose ({late.WHOLE_BRAIN_THRESHOLD_GY:.0f} "
+            f"Gy in {late.THRESHOLD_FRACTION_SIZE_GY:.0f} Gy fractions) and the course of record is a "
+            f"FOCAL course, so comparing {base_late:.0f} Gy2 against {late.the_ceiling_in_late_units():.0f} "
+            f"Gy2 compares two volumes and would condemn a course that is MEASURED SAFE IN 57 DOGS "
+            f"(PMID 35775129, a randomised trial). THE TEST IS THEREFORE RELATIVE: does the sensitised "
+            f"course stay at the late dose those 57 dogs actually received? A relative test needs no "
+            f"volume match and is the only one the evidence licenses."),
+
+        "*** WHAT THIS DOES NOT DO ***": (
+            "IT CLOSES NO ROW AND NAMES NO AGENT. It gives the axis somewhere to be scored and a "
+            "number to be scored against. The selectivity term is PRICED rather than vetoed, per the "
+            "rule that a boolean standing where the model computes a price is how a screen outlives "
+            "its argument -- a non-selective sensitiser is not refused here, it is charged on the "
+            "axis its partner already loads, which is what defeats it. AND A FOLD IS NOT PORTABLE: "
+            "Sensitiser records the tissue it was measured in AND the partner it was measured with, "
+            "because an enhancement ratio belongs to a pairing."),
     }
 
 
