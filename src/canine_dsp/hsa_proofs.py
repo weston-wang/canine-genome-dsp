@@ -3771,6 +3771,114 @@ def hypoxic_fraction_needed(n_fractions: int = 1, ser: float = BEST_MEASURED_SER
     return out
 
 
+# =============================================================================================
+# P79. THE ASIAN-LANGUAGE SEARCH FINDS A RADIOSENSITISER LICENSED FOR DOGS, AND P36 ALREADY
+#      REFUSES IT -- WITH THE AGENT'S OWN CLONOGENIC ASSAY SUPPLYING THE CONFIRMATION
+# ---------------------------------------------------------------------------------------------
+# The Japanese-language search this line owed on the sensitiser class returned something the
+# English search never did, and it is the strongest exists-today member of its class anywhere:
+# A RADIOSENSITISER APPROVED AS A VETERINARY MEDICINAL PRODUCT FOR DOGS. Japan's Ministry of
+# Agriculture, Forestry and Fisheries granted the approval on 2023-09-15 to MT3 (Revlitin), from
+# work at Azabu University; the product is described as derived from sea urchin and a red alga,
+# and Okayama University of Science's veterinary teaching hospital reports using a sensitiser of
+# this family (SQAP) alongside IMRT. FOUND ONLY IN JAPANESE. That is the right species, an
+# exists-today tier, and the exact mechanism axis this row is open on, so it had to be scored.
+#
+# THE COMPOUND, READ IN FULL. According to PubMed, Takakusagi et al., Cancer Res 78(24):6828-6837,
+# PMID 30301838, PMC8127870, doi 10.1158/0008-5472.CAN-18-1654. SQAP (alpha-sulfoquinovosylacyl-
+# 1,3-propanediol, CG-0321, Toyo Suisan) is a synthetic analogue of the sulfoquinovosylacylglycerol
+# class, which IS originally isolated from higher plants, SEA URCHINS and MARINE ALGAE -- the same
+# natural sources the Japanese product description names.
+#   * IDENTITY GRADED AS AN INFERENCE, NOT A FACT: the approval notice does not name its active
+#     compound. What is documented is the approval, the sources, and a veterinary hospital using
+#     SQAP with IMRT. The refusal below does not depend on the identity, because it is a refusal of
+#     the MECHANISM, so both readings land in the same place.
+#   * MECHANISM, measured four ways: it raises tumour pO2 transiently by facilitating oxygen
+#     dissociation from OXYHAEMOGLOBIN and improving perfusion. sO2 falls 42.9% -> 30.6% while
+#     total haemoglobin rises to 110%; Gd-DTPA AUC over the first 60 s rises 2.4-fold while the
+#     whole-scan AUC does not, so PERFUSION improves and permeability does not. Median pO2 rises
+#     3.1 +/- 1.0 mmHg (SCCVII, baseline 10.0 +/- 3.5) and 4.9 +/- 2.9 (A549, baseline 16.1 +/- 2.6).
+#   * TRANSIENT AND SCHEDULE-CRITICAL: peaks 20-30 min, gone by 60. Growth delay is significant
+#     when 2 Gy follows SQAP by 30 min and ABSENT at 60 or 120 min.
+#
+# *** AND ITS OWN CLONOGENIC ASSAY IS THE TEST P35 SAID WOULD OVERTURN THE REFUSAL, RUN, AND IT
+# *** CAME BACK NEGATIVE. p35's what_would_overturn_it asks for "a measured SER above 1.41 in an
+# *** OXYGENATED cell -- the second being a contradiction in terms". This paper measures exactly
+# *** that and reports NO radiosensitising effect at up to 10 uM in SCCVII or A549 in vitro, and
+# *** none on HUVECs. The authors state the effect "is specific to in vivo tumors". SO P36'S
+# *** PREMISE IS NO LONGER AN INFERENCE FROM WHERE MAEDA'S ASSAY WAS RUN: the agent's own dish
+# *** assay, under culture oxygen, returns R <= 1 directly.
+#
+# WHY THIS AGENT IS THE CLEANEST CASE P36 HAS. A nitroimidazole is an oxygen MIMETIC, so calling
+# its effect "the oxygen effect already counted" takes one step of argument. SQAP DELIVERS ACTUAL
+# OXYGEN. Crediting it on top of an alpha and beta measured under air credits restoring an oxygen
+# status the dish already had, which is P36 with no step of argument at all.
+#
+# AND THE COVERAGE BOUND BINDS IT TOO, INDEPENDENTLY OF P36. Whatever its potency, it can only act
+# on cells that were hypoxic, so p35's second bound applies unchanged: at most 0.155 logs at the
+# largest hypoxic fraction ever measured in any tumour (KHT 400-600 mm3), against 6.00 needed, and
+# zero by construction below the oxygen diffusion distance (no hypoxic core under 1,767 cells at
+# 150 um, 4,188 at 200 um). THE TUMOURS IT WAS MEASURED IN WERE 300-500 mm3 -- three to five orders
+# of magnitude above the deposits this row is about, which is p35's size argument in the agent's own
+# data rather than transferred into it.
+#
+# WHAT IT IS WORTH, RECORDED RATHER THAN DELETED: the same scope p35 already gives the class, the
+# ENHANCING stratum, where a deposit is large enough to have a hypoxic core. There it is now an
+# exists-today, right-species agent instead of a human-trial mechanism, which is a real upgrade to
+# that row's forward list and changes nothing on this one.
+#
+# NO ROW VERDICT MOVES, AND UNDER RULE 19 THAT SENTENCE IS THE WHOLE REPORT. The brain row was
+# open on delivery with one closer before this search and is open on delivery with one closer now.
+THE_LICENSED_CANINE_RADIOSENSITISER = {
+    "what_the_japanese_search_found": (
+        "a radiosensitiser APPROVED AS A VETERINARY MEDICINAL PRODUCT FOR DOGS -- Japan's MAFF, "
+        "2023-09-15, to MT3 (Revlitin), from Azabu University, described as derived from sea urchin "
+        "and a red alga; Okayama University of Science's veterinary hospital reports SQAP with IMRT. "
+        "FOUND ONLY IN JAPANESE, and the English search for this class never returned it."),
+    "the_compound_read_in_full": (
+        "According to PubMed, Takakusagi 2018, Cancer Res 78(24):6828-6837, PMID 30301838, "
+        "PMC8127870, doi 10.1158/0008-5472.CAN-18-1654. SQAP = alpha-sulfoquinovosylacyl-1,3-"
+        "propanediol (CG-0321), a synthetic analogue of a class originally isolated from higher "
+        "plants, SEA URCHINS and MARINE ALGAE."),
+    "the_identity_is_an_inference_not_a_fact": (
+        "the approval notice does not name its active compound. Documented: the approval, the "
+        "natural sources, and a veterinary hospital using SQAP with IMRT. THE REFUSAL DOES NOT "
+        "DEPEND ON IT, because it refuses the MECHANISM."),
+    "mechanism_measured_four_ways": (
+        "raises tumour pO2 by facilitating oxygen dissociation from OXYHAEMOGLOBIN and improving "
+        "perfusion: sO2 42.9% -> 30.6% with total haemoglobin to 110%; Gd-DTPA AUC over the first "
+        "60 s up 2.4-fold while the whole-scan AUC is unchanged (perfusion, not permeability); "
+        "median pO2 +3.1 +/- 1.0 mmHg (SCCVII, baseline 10.0 +/- 3.5) and +4.9 +/- 2.9 (A549, "
+        "baseline 16.1 +/- 2.6). Peaks 20-30 min, gone by 60; the growth delay is present at a "
+        "30-min interval and ABSENT at 60 and 120."),
+    "ITS_OWN_ASSAY_IS_THE_TEST_P35_ASKED_FOR__RUN__AND_NEGATIVE": (
+        "p35's what_would_overturn_it asks for a measured SER above 1.41 IN AN OXYGENATED CELL. "
+        "This paper measures it: NO radiosensitising effect at up to 10 uM in SCCVII or A549 in "
+        "vitro, none on HUVECs, the authors stating the effect is specific to in vivo tumours. "
+        "SO P36'S PREMISE IS NO LONGER INFERRED FROM WHERE MAEDA'S ASSAY WAS RUN -- the agent's own "
+        "dish assay returns R <= 1 directly."),
+    "why_it_is_the_cleanest_case_P36_has": (
+        "a nitroimidazole is an oxygen MIMETIC, so calling its effect the already-counted oxygen "
+        "effect takes one step of argument. SQAP DELIVERS ACTUAL OXYGEN, so crediting it on top of "
+        "an alpha and beta measured under air credits restoring an oxygen status the dish already "
+        "had. P36 with no step of argument at all."),
+    "the_coverage_bound_binds_it_independently": (
+        "whatever its potency it can only act on cells that WERE hypoxic, so p35's second bound "
+        "applies unchanged: at most 0.155 logs at the largest hypoxic fraction ever measured in any "
+        "tumour, against 6.00 needed, and zero by construction below the oxygen diffusion distance "
+        "(no hypoxic core under 1,767 cells at 150 um, 4,188 at 200 um). AND THE TUMOURS IT WAS "
+        "MEASURED IN WERE 300-500 mm3, three to five orders of magnitude above this row's deposits "
+        "-- p35's size argument in the agent's own data rather than transferred into it."),
+    "what_it_IS_worth": (
+        "the ENHANCING stratum, p35's existing scope for the class, where a deposit is large enough "
+        "to have a hypoxic core. There it upgrades the class from a human-trial mechanism to an "
+        "exists-today right-species agent. Recorded, not deleted."),
+    "verdict": (
+        "NO ROW VERDICT MOVES. The brain row was open on delivery with one closer before this "
+        "search and is open on delivery with one closer now."),
+}
+
+
 def p35_hypoxic_cell_sensitiser(n_mc: int = 400_000, seed: int = 35) -> dict:
     rng = np.random.default_rng(seed)
     N0 = _deposit_draw(rng, n_mc)

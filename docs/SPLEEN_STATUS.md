@@ -10017,3 +10017,65 @@ Worth checking anyway because the record had corrected itself here once, having 
 lomustine's depth settled on commit 99cb75a — which is on the histiocyte line and derives its figure
 in another tumour, reached because `git log --all` spans every branch. Already caught, already
 repaired, and it is why the figure is a ceiling rather than a central value.
+
+### P79. The Japanese search finds a radiosensitiser licensed for dogs, and P36 already refuses it
+
+The Japanese-language search this line owed on the sensitiser class returned what the English search
+never did, and it is the strongest exists-today member of its class anywhere: **a radiosensitiser
+approved as a veterinary medicinal product for dogs.** Japan's Ministry of Agriculture, Forestry and
+Fisheries granted the approval on 2023-09-15 to MT3 (Revlitin), from work at Azabu University; the
+product is described as derived from sea urchin and a red alga, and Okayama University of Science's
+veterinary teaching hospital reports using a sensitiser of this family (SQAP) alongside IMRT. Right
+species, exists-today tier, and the exact mechanism axis this row is open on, so it had to be scored.
+
+According to PubMed, Takakusagi et al., *Cancer Res* 78(24):6828-6837, PMID 30301838, PMC8127870,
+[DOI](https://doi.org/10.1158/0008-5472.CAN-18-1654), read in full. SQAP is
+α-sulfoquinovosylacyl-1,3-propanediol (CG-0321), a synthetic analogue of a class originally isolated
+from higher plants, **sea urchins** and **marine algae** — the same natural sources the product
+description names. **The identity is graded as an inference, not a fact:** the approval notice does
+not name its active compound. The refusal below does not depend on it, because it refuses the
+mechanism, so both readings land in the same place.
+
+Mechanism, measured four ways: it raises tumour pO₂ transiently by facilitating oxygen dissociation
+from **oxyhaemoglobin** and improving perfusion. sO₂ falls 42.9% → 30.6% while total haemoglobin
+rises to 110%; Gd-DTPA AUC over the first 60 s rises 2.4-fold while the whole-scan AUC does not, so
+perfusion improves and permeability does not. Median pO₂ rises 3.1 ± 1.0 mmHg (SCCVII, baseline
+10.0 ± 3.5) and 4.9 ± 2.9 (A549, baseline 16.1 ± 2.6). Transient and schedule-critical: it peaks at
+20–30 minutes and is gone by 60, and the growth delay is present at a 30-minute interval and absent
+at 60 and 120.
+
+**And its own clonogenic assay is the experiment P35 named as what would overturn the refusal, run,
+and it came back negative.** P35's `what_would_overturn_it` asks for a measured sensitisation above
+1.41 *in an oxygenated cell*, calling that "a contradiction in terms". This paper measures exactly
+that and reports **no radiosensitising effect at up to 10 µM** in SCCVII or A549 in vitro, and none
+on HUVECs, the authors stating the effect "is specific to in vivo tumors". So P36's premise is no
+longer an inference from where Maeda's assay was run: the agent's own dish assay returns R ≤ 1
+directly.
+
+This is the cleanest case P36 has. A nitroimidazole is an oxygen *mimetic*, so calling its effect the
+already-counted oxygen effect takes one step of argument. SQAP **delivers actual oxygen**, so
+crediting it on top of an α and β measured under air credits restoring an oxygen status the dish
+already had.
+
+The coverage bound binds it independently: whatever its potency it can only act on cells that *were*
+hypoxic, so P35's second bound applies unchanged — at most **0.155 logs** at the largest hypoxic
+fraction ever measured in any tumour, against 6.00 needed, and zero by construction below the oxygen
+diffusion distance (no hypoxic core under 1,767 cells at 150 µm, 4,188 at 200 µm). The tumours it was
+measured in were 300–500 mm³, three to five orders of magnitude above this row's deposits, which is
+P35's size argument in the agent's own data rather than transferred into it.
+
+What it **is** worth, recorded rather than deleted: the enhancing stratum, P35's existing scope for
+the class, where a deposit is large enough to have a hypoxic core. There it upgrades the class from a
+human-trial mechanism to an exists-today, right-species agent.
+
+**No row verdict moves, and under rule 19 that sentence is the whole report.** The brain row was open
+on delivery with one closer before this search and is open on delivery with one closer now.
+
+Two process notes, both this line's recurring defect. **The first attempt to record P79 wrote it onto
+the local `p35` variable inside `verdict()`, which is never put into the result** — only two of its
+values are read. The assignment succeeded and the key was simply absent: the same
+computing-is-not-storing shape as the snapshot restore on the brain row, and the **third instance on
+this branch**. A local name that shares a proof's name is not that proof's output. And **the first
+planted violation of the new guard silently failed to match**, so the guard passed and would have
+been recorded as validated on a vacuous plant; caught by checking the plant had landed before
+trusting the result. The guard now demonstrably fails on a violation and passes without it.

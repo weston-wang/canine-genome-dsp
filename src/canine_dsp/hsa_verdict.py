@@ -253,6 +253,12 @@ def verdict(n: int = 4000, seed: int = 41, robustness: bool = False) -> dict:
     # "the sensitiser direction is closed by proof" was a claim about a family, not about every
     # sensitiser. The subpopulation class is refused separately and by a different argument.
     p35 = P.p35_hypoxic_cell_sensitiser()
+    # P79, wired 2027-01-02. The Japanese-language search owed on the sensitiser class returned a
+    # radiosensitiser LICENSED FOR DOGS, which is the strongest exists-today member this class has
+    # anywhere. It is refused by P36's ceiling and by p35's coverage bound, and -- the reason it is
+    # surfaced here rather than filed -- ITS OWN CLONOGENIC ASSAY IS THE EXPERIMENT p35 NAMED AS
+    # WHAT WOULD OVERTURN THE REFUSAL, run and negative. So a premise that was an inference from
+    # where Maeda's assay sat is now measured in the agent itself.
     # THE BONE ROW, wired 2027-01-01. hsa_bone_coupling.verdict() computed this row's status and
     # nothing read it; the only pointer to the module sat in hsa_deterministic_closure, which
     # hsa_routes.STALE_LAYER records as stale. Surfaced by the module-resolved uncalled sweep.
@@ -792,6 +798,12 @@ def verdict(n: int = 4000, seed: int = 41, robustness: bool = False) -> dict:
     out["corner"]["share_of_the_open_brain_region_with_any_hypoxic_core_at_all"] = \
         p35["the_geometry_makes_it_zero_not_merely_small"]["150 um diffusion limit"][
             "share_of_the_OPEN_region_large_enough_to_have_one"]
+    # P79 SURFACED HERE AND NOT BESIDE ITS COMMENT, AND THE MISTAKE IS WORTH KEEPING: the first
+    # version assigned it onto the local `p35` dict, which verdict() never puts in `out` -- only two
+    # of its values are read, below. The assignment SUCCEEDED and the key was simply absent, the
+    # same computing-is-not-storing shape as the snapshot restore on the brain row. THIRD INSTANCE
+    # ON THIS BRANCH. A local name that shares a proof's name is not that proof's output.
+    out["corner"]["the_licensed_canine_radiosensitiser"] = P.THE_LICENSED_CANINE_RADIOSENSITISER
     out["corner"]["what_would_overturn_the_sensitiser_closure"] = {
         "1": "a MEASURED enhancement above 1.53 in a p53-intact clone of THIS tumour",
         "2": "a cycling share above 0.40 in an occult deposit of THIS tumour",

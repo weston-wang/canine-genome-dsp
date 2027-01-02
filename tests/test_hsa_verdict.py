@@ -3155,3 +3155,63 @@ def test_the_log_target_census_and_what_logs_from_elsewhere_would_be_worth():
     assert P.OCCULT_LOGS == 6.0
     assert "NO AGENT IS CREDITED WITH ANY LOGS" in \
         stored["WHAT_IS_DELIBERATELY_NOT_DONE_HERE__AND_IT_IS_THE_WHOLE_DISCIPLINE"]
+
+
+def test_the_licensed_canine_radiosensitiser_is_refused_for_reasons_that_survive_its_identity():
+    """P79. A radiosensitiser licensed for dogs, found only in Japanese, reaches the verdict and is
+    refused by WHY rather than by a stored number.
+
+    Four things are asserted, and each is a reason rather than a value:
+
+    (a) IT REACHES THE COMPUTATION PATH. An agent assessed in a module nothing calls is not
+        assessed; this line has been caught by that twice.
+    (b) THE REFUSAL DOES NOT REST ON THE IDENTITY INFERENCE. The approval notice does not name its
+        active compound, so the entry grades the identity as an inference. If the refusal needed it,
+        the refusal would be graded no better. It refuses the MECHANISM, so both readings land in
+        the same place -- and the guard fails if the identity entry ever stops saying so.
+    (c) THE COVERAGE BOUND STILL BINDS INDEPENDENTLY OF P36. A ceiling of R <= 1 and a coverage
+        ceiling in logs are two different refusals, and keeping both is what makes the row robust
+        to either being revised. The largest hypoxic fraction ever measured must still leave the
+        removable logs far below the target.
+    (d) ITS OWN ASSAY IS THE TEST p35 ASKED FOR. p35 states what would overturn it; this agent's
+        in-vitro clonogenic result is that test. The guard asserts the two entries still refer to
+        each other, so that a future edit cannot quietly keep the refusal while deleting the
+        measurement that now supports its premise.
+    """
+    from canine_dsp import hsa_proofs as P
+    from canine_dsp import hsa_verdict as V
+
+    entry = V.verdict()["corner"]["the_licensed_canine_radiosensitiser"]
+    assert entry is P.THE_LICENSED_CANINE_RADIOSENSITISER, "P79 must reach the verdict by reference"
+
+    identity = entry["the_identity_is_an_inference_not_a_fact"]
+    assert "DOES NOT DEPEND ON IT" in identity, (
+        "the refusal must be stated as independent of the identity inference; if it ever depends on "
+        "it, the refusal inherits the inference's grade (rule 21(a))")
+    assert "MECHANISM" in identity
+
+    # The coverage bound is p35's, not P79's, and it must still be computed rather than quoted.
+    p35 = P.p35_hypoxic_cell_sensitiser()
+    removable = p35["the_second_bound_needs_no_dose_at_all"][
+        "logs_removable_at_each_measured_hypoxic_fraction"]
+    worst_case_for_the_refusal = max(removable.values())
+    assert worst_case_for_the_refusal < P.OCCULT_LOGS / 10.0, (
+        "the coverage bound must stay an order of magnitude below the target, or the refusal rests "
+        "on P36 alone and this row has one refusal rather than two")
+
+    # Geometry: below the oxygen diffusion distance the share is zero BY CONSTRUCTION, which is the
+    # half of the argument that needs no measurement at all.
+    geometry = p35["the_geometry_makes_it_zero_not_merely_small"]
+    assert len(geometry) == 2, "both diffusion limits must be carried, not one end"
+    for reading in geometry.values():
+        assert reading["largest_deposit_with_no_hypoxic_core_cells"] > 0
+
+    # (d) the two entries must still point at each other.
+    assert "what_would_overturn_it" in p35
+    assert "1.41" in p35["what_would_overturn_it"], (
+        "p35 must still state the SER that would overturn it, because P79's in-vitro negative is "
+        "graded against that number")
+    assert "P35" in entry["ITS_OWN_ASSAY_IS_THE_TEST_P35_ASKED_FOR__RUN__AND_NEGATIVE"].upper()
+
+    # And the verdict must not have been moved by any of it.
+    assert "NO ROW VERDICT MOVES" in entry["verdict"]
