@@ -93,7 +93,50 @@ KNOWN_DISAGREEMENTS: dict[tuple[str, str], str] = {
     ("RGN3067", "MARROW"): "1.80x, same reason as the nerve axis. Derived in force.",
 }
 
-#: Which modules read which collection. The point of writing it down is the last line.
+def who_reads_what() -> dict[str, tuple[str, ...]]:
+    """DERIVED, not stored. Which modules actually read each collection, read off the imports and
+    attribute accesses rather than recorded by hand.
+
+    *** WRITTEN 2027-01-02 BECAUSE THE STORED MAP BELOW HAD ROTTED AND THE ROT REVERSED ITS OWN
+    CONCLUSION. *** The map said PROFILES belongs to "the durability and audit layers" and LOADS to
+    "EVERY CURRENT VERDICT". That distinction is what this module exists to state, and it is no longer
+    true: `the_verdicts_as_theorems` -- THE LAYER THIS LINE'S VERDICTS ARE COMPUTED IN -- now reads
+    BOTH. The map also still names `maintenance_durability`, `standard_audit` and `target_resynthesis`,
+    none of which reads either collection any more, and omits `every_item_in_exactly_one_list`,
+    `re_read_the_gate` and `sites`.
+
+    THE GENERAL POINT, WHICH IS WHY THIS IS DERIVED AND NOT CORRECTED IN PLACE: this module already
+    guards its NUMBERS against rot -- `stale_entries()` fails if a recorded disagreement stops
+    disagreeing -- AND IT GUARDED ITS MAP WITH NOTHING. A record kept to prevent a confusion is only as
+    good as the thing that keeps it current, and a hand-written consumption map is exactly the kind of
+    record that goes stale silently while the suite stays green.
+    """
+    import ast
+    import pathlib
+
+    core = pathlib.Path(__file__).resolve().parent
+    wanted = {"toxicity": "PROFILES", "survivable": "LOADS"}
+    found: dict[str, set[str]] = {f"core.{m}.{c}": set() for m, c in wanted.items()}
+    for path in sorted(core.glob("*.py")):
+        if path.name == pathlib.Path(__file__).name:
+            continue
+        aliases: dict[str, str] = {}
+        tree = ast.parse(path.read_text())
+        for node in ast.walk(tree):
+            if isinstance(node, ast.ImportFrom) and node.level == 1:
+                for a in node.names:
+                    if a.name in wanted:
+                        aliases[a.asname or a.name] = a.name
+        for node in ast.walk(tree):
+            if (isinstance(node, ast.Attribute) and isinstance(node.value, ast.Name)
+                    and aliases.get(node.value.id)
+                    and node.attr == wanted[aliases[node.value.id]]):
+                found[f"core.{aliases[node.value.id]}.{wanted[aliases[node.value.id]]}"].add(path.stem)
+    return {k: tuple(sorted(v)) for k, v in found.items()}
+
+
+#: THE STORED MAP, KEPT ONLY AS THE SUPERSEDED RECORD. Do not read it for the answer; call
+#: who_reads_what(). Its last line was the point of writing it down and is now the part that is wrong.
 WHO_READS_WHAT = {
     "core.survivable.LOADS": (
         "survivable, sites, buildable, independent_mechanism, derived_rates, delivery_budget, "
@@ -101,6 +144,10 @@ WHO_READS_WHAT = {
     "core.toxicity.PROFILES": (
         "durable_regimen, microtubule_route, breed_wide_durability, genotype_tiered_durability, "
         "maintenance_durability, standard_audit - the durability and audit layers"),
+    "*** STALE AS OF 2027-01-02, SEE who_reads_what() ***": (
+        "The split above is no longer the split: the_verdicts_as_theorems reads BOTH collections, so "
+        "PROFILES is not confined to the durability layers and a figure taken from it can reach a "
+        "verdict. maintenance_durability, standard_audit and target_resynthesis read neither any more."),
     "the fault": (
         "standard_audit.GRADES grades PROFILES and not LOADS, so the audit's only toxicity grade "
         "describes a collection no current verdict reads, and the collection every current verdict "

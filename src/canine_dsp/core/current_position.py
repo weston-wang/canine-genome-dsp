@@ -174,6 +174,7 @@ def _the_two_axes_missed_entirely() -> dict:
     dose = thm.the_effector_dose_is_a_free_parameter_the_brief_never_named()
     threeways = thm.the_cns_axis_is_represented_three_ways_and_the_gate_sums_the_empty_one()
     worstorgan = thm.the_harm_census_counted_only_each_agents_worst_organ()
+    maprot = thm.the_consumption_map_rotted_and_the_rot_reversed_its_conclusion()
     hidstate = thm.are_the_hidden_rows_closed_in_the_wrong_state()
     fluidcell = thm.can_a_cell_in_the_fluid_reach_a_deposit_in_tissue()
     localbot = thm.can_the_local_route_close_the_bottom_of_the_brain_tissue_range()
@@ -292,6 +293,8 @@ def _the_two_axes_missed_entirely() -> dict:
             {k: v for k, v in trioargmax.items() if isinstance(v, str)},
         "the_wrong_state_finding_retracted":
             {k: v for k, v in wrongstate.items() if isinstance(v, str)},
+        "the_consumption_map_rotted_and_the_rot_reversed_its_conclusion":
+            {k: v for k, v in maprot.items() if isinstance(v, str)},
         "the_harm_census_counted_only_each_agents_worst_organ":
             {k: v for k, v in worstorgan.items() if isinstance(v, str)},
         "the_cns_axis_is_represented_three_ways_and_the_gate_sums_the_empty_one":

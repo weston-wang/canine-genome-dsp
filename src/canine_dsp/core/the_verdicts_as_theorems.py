@@ -7824,8 +7824,8 @@ def the_interstitial_route_scored_against_brain_tissue() -> dict:
 #: 100 rather than 99 because the census function below is itself one of them, and it is reached.
 #: That is the only legitimate reason this number moves; every other movement means a proposition
 #: was added or lost and the census must be re-run rather than the constant edited.
-PUBLIC_THEOREMS = 120
-THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 120
+PUBLIC_THEOREMS = 121
+THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 121
 THEOREMS_STILL_OWED_A_CONSUMER = 0
 
 
@@ -8965,7 +8965,21 @@ def the_cns_axis_is_represented_three_ways_and_the_gate_sums_the_empty_one() -> 
             "that reading one layer nearly produced a false finding, and the first where the false "
             "finding would have been that the reported programme fails its own gate."),
 
-        "*** THE UNIT ERROR THAT CAME WITH IT, BECAUSE IT IS THE PART THAT GENERALISES ***": (
+        "*** CORRECTED 2027-01-02, AN HOUR AFTER IT WAS WRITTEN: THE 'UNIT ERROR' BELOW IS WRONG ***": (
+            "core/two_toxicity_tables.py -- A MODULE ON THIS BRANCH WRITTEN EXPRESSLY TO RECORD THESE TWO "
+            "TABLES (commit ca6667f) -- already states that they are THE SAME QUANTITY IN DIFFERENT UNITS "
+            "and gives the conversion: survivable.load_from_rate(p) = ln(1-p)/ln(1-1/3). SO THERE IS NO "
+            "INCOMMENSURABILITY AND NO FACTOR OF THREE. At the marizomib rates the exact conversion gives "
+            "0.349 / 1.002 / 0.301 / 0.381 where my naive p/(1/3) gives 0.396 / 1.002 / 0.345 / 0.429 -- "
+            "WITHIN 12 PER CENT ACROSS THE RANGE, not threefold. My derived 0.40 was 13% high, which would "
+            "not have changed any verdict. THE CLAIM BELOW OVERSTATED THE DEFECT AND IS WITHDRAWN; it is "
+            "kept visible because the real error was not a unit error at all but NOT KNOWING THE "
+            "CONVERSION EXISTED, which is the fourth time in one session that reading one layer produced a "
+            "finding the branch already held -- and the first where the layer I had not read was a module "
+            "written specifically to record what I thought I had found. That module also reads BOTH the "
+            "primary and the secondary axis, correctly, while the census written later reads only the "
+            "first. TWO MODULES ON ONE BRANCH, THE OLDER ONE RIGHT."),
+        "the_unit_error_AS_WITHDRAWN": (
             "I derived a load of 0.40 by dividing the 13.2-point excess by a one-in-three "
             "serious-event budget, which is the toxicity.PROFILES convention, and compared it against "
             "survivable.Load values, WHICH ARE RAW GRADE-3-OR-WORSE PROBABILITIES SUMMED AGAINST 1.0. "
@@ -9069,6 +9083,65 @@ def the_harm_census_counted_only_each_agents_worst_organ() -> dict:
         "closes_nothing": (
             "No row moves. One false defect is withdrawn, one real looseness in the brief is corrected "
             "against the programme, and the census now reads both axes."),
+    }
+
+
+def the_consumption_map_rotted_and_the_rot_reversed_its_conclusion() -> dict:
+    """The spleen line relayed that a harm table keyed by (agent, organ) has no primary axis to mistake
+    for the whole, and that its own brain harm is a DOSE CONSTRAINT rather than a load. Both checks were
+    run here; both were right, and following the second one into the late-effect layer turned up that the
+    module recording which table each part of the model reads had gone out of date.
+    """
+    from . import two_toxicity_tables as tt
+
+    derived = tt.who_reads_what()
+    profiles = derived["core.toxicity.PROFILES"]
+    loads = derived["core.survivable.LOADS"]
+
+    return {
+        "*** THE STORED MAP WAS STALE AND THE STALENESS REVERSED THE ONE THING IT EXISTED TO SAY ***": (
+            "two_toxicity_tables.WHO_READS_WHAT recorded that PROFILES belongs to 'the durability and "
+            "audit layers' and LOADS to 'EVERY CURRENT VERDICT AND THE WHOLE-COURSE GATE'. THAT SPLIT IS "
+            f"THE MODULE'S WHOLE POINT AND IT NO LONGER HOLDS: the_verdicts_as_theorems reads BOTH, and "
+            "that is the layer this line's verdicts are computed in. The map also still named "
+            "maintenance_durability, standard_audit and target_resynthesis, none of which reads either "
+            "collection now, and omitted every_item_in_exactly_one_list, re_read_the_gate and sites. "
+            f"DERIVED NOW RATHER THAN STORED: PROFILES {len(profiles)} modules {profiles}; LOADS "
+            f"{len(loads)} modules {loads}."),
+
+        "*** AND THE MODULE GUARDED ITS NUMBERS AGAINST ROT WHILE GUARDING ITS MAP WITH NOTHING ***": (
+            "stale_entries() fails if a recorded disagreement stops disagreeing, so the NUMBERS cannot "
+            "rot silently. The MAP had no such check and rotted silently for exactly that reason. A "
+            "record kept to prevent a confusion is only as good as the thing that keeps it current, and "
+            "a hand-written consumption map is the kind that goes stale while the suite stays green. "
+            "REPAIRED BY DERIVATION, NOT BY CORRECTION: who_reads_what() reads the imports and attribute "
+            "accesses off the source, so it cannot disagree with the code it describes."),
+
+        "what_it_costs_my_own_brief_and_it_is_the_honest_part": (
+            "My search brief's axis condition was computed in PROFILES. Under the map as written that "
+            "would have been a figure from the durability layer quoted into a verdict -- and under the "
+            "module's own rule that 'the derived table is the one in force wherever both exist' it "
+            "should have been computed in LOADS. IT COULD NOT HAVE BEEN: radiation has no row in LOADS "
+            "at all. So the brief was computed in the only table that holds the figure, and the rule "
+            "that says which table governs cannot be applied to a figure only one table has. THAT IS THE "
+            "gap worth naming, and it is narrower than what I wrote an hour ago."),
+
+        "and_the_spleens_second_point_lands_here_too": (
+            "It narrowed its own nervous-system finding: brain harm there is not uncharged, it is a "
+            "TOLERANCE CAP ON THE FIELD that generates the row's radiation ceiling, so the real gap is "
+            "DRUG neurotoxicity rather than brain harm in general. THE SAME IS TRUE HERE AND IT NARROWS "
+            "MY OWN FINDING IN THE SAME DIRECTION: the_cns_stress_test computes its physical dose FROM "
+            "the_late_cost_priced.BED_LATE_CEILING_AS_DELIVERED_GY2, so radiation's CNS cost is spent as "
+            "a cap that sets the deliverable dose rather than as budget consumed, and the course of "
+            "record sits at occupancy 1.000. A HARM SPENT AS A DOSE CONSTRAINT IS NOT AN UNCHARGED HARM, "
+            "AND CHARGING IT AGAIN AS A LOAD WOULD COUNT ONE INJURY TWICE. What is genuinely absent from "
+            "the gate's CNS sum is the DRUG term, which is where this line's aiding agent's ataxia "
+            "landed -- exactly as they predicted."),
+
+        "closes_nothing": (
+            "No row moves. One stored map is replaced by a derived one, one overstated finding of mine "
+            "is withdrawn, and the gate's CNS gap is narrowed from 'radiation contributes nothing' to "
+            "'radiation is charged as a dose cap and what is missing is the drug term'."),
     }
 
 

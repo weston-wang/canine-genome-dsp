@@ -4758,10 +4758,18 @@ def test_the_two_toxicity_scales_are_never_compared_and_the_gates_cns_sum_is_mar
 
     out = thm.the_cns_axis_is_represented_three_ways_and_the_gate_sums_the_empty_one()
 
+    # RE-POINTED 2027-01-02, ONE HOUR AFTER IT WAS WRITTEN. This asserted "wrong by a factor of three",
+    # WHICH WAS MY OWN OVERSTATEMENT AND IS NOW WITHDRAWN: the two tables share a conversion,
+    # load_from_rate(p) = ln(1-p)/ln(1-1/3), and the naive division approximates it to within 12%. The
+    # guard defended my claim rather than the reason for it -- the same failure as the census guard it
+    # was written beside, and mine was the newer one. Now pinned to the reason: that a figure may not be
+    # moved between the tables without the conversion, whatever the size of the error.
     unit = next(v for k, v in out.items() if "UNIT ERROR" in k)
-    assert "wrong by a factor of three" in unit, (
-        "the two scales differ by the one-in-three budget; without that stated, the next pass "
-        "compares them again")
+    assert "conversion" in unit.lower() or "WITHDRAWN" in unit, (
+        "the two tables are the same quantity in different units with a stated conversion; a guard here "
+        "must point at the conversion, not at the size of one miscalculation")
+    assert "the_unit_error_AS_WITHDRAWN" in out, (
+        "the withdrawn claim stays visible under a key that marks it, so it cannot be re-found as new")
 
     found = next(v for k, v in out.items() if "RUNS AGAINST THE PROGRAMME" in k)
     assert "GENEROUS on this axis" in found, (
@@ -4824,3 +4832,45 @@ def test_the_harm_census_reads_both_axes_and_its_withdrawn_empty_column_finding_
         "fails the real accounting; an incomplete filter that excludes correctly is a different defect")
     assert "0.00 on CNS_LOCAL against 0.20 of room" in admitting, (
         "name the agent's own numbers, or the next session re-derives them")
+
+
+def test_the_consumption_map_is_derived_from_the_source_and_not_stored_by_hand():
+    """two_toxicity_tables guarded its disagreement NUMBERS against rot and its consumption MAP with
+    nothing, so the map went stale and the staleness reversed the one distinction the module exists to
+    state. Asserts the map is now derived from the imports, that it disagrees with the stored one in the
+    way recorded, and that the withdrawn factor-of-three claim stays marked as withdrawn.
+    """
+    from canine_dsp.core import two_toxicity_tables as tt
+    from canine_dsp.core import survivable as sv
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    derived = tt.who_reads_what()
+    assert "the_verdicts_as_theorems" in derived["core.toxicity.PROFILES"], (
+        "the stored map's distinction was that PROFILES belongs to the durability layers and not to the "
+        "verdicts; the verdict layer reads it, which is what made the map's conclusion false")
+    assert "the_verdicts_as_theorems" in derived["core.survivable.LOADS"], (
+        "the verdict layer reads both collections, which is the whole finding")
+    for gone in ("maintenance_durability", "standard_audit", "target_resynthesis"):
+        assert all(gone not in v for v in derived.values()), (
+            f"{gone} is named by the stored map and reads neither collection; if it starts reading one "
+            "again the recorded staleness needs re-checking rather than re-asserting")
+
+    # The conversion the two tables share, which is why the 'factor of three' claim was wrong.
+    assert abs(sv.load_from_rate(0.132) - 0.3491) < 1e-3, (
+        "load_from_rate is ln(1-p)/ln(1-1/3); if it ever becomes a plain division by one third the "
+        "withdrawn claim becomes true and must be un-withdrawn")
+    assert abs(sv.load_from_rate(0.132) / (0.132 * 3) - 0.882) < 1e-2, (
+        "the naive division approximates the real conversion to within 12% over this range, which is why "
+        "the overstated finding would not have moved a verdict")
+
+    out = thm.the_cns_axis_is_represented_three_ways_and_the_gate_sums_the_empty_one()
+    correction = next(v for k, v in out.items() if "CORRECTED 2027-01-02" in k)
+    assert "NO FACTOR OF THREE" in correction and "WITHIN 12 PER CENT" in correction
+    assert "the_unit_error_AS_WITHDRAWN" in out, (
+        "the withdrawn claim is kept visible under a key that marks it, never deleted")
+
+    rot = thm.the_consumption_map_rotted_and_the_rot_reversed_its_conclusion()
+    spleen = rot["and_the_spleens_second_point_lands_here_too"]
+    assert "COUNT ONE INJURY TWICE" in spleen, (
+        "a harm spent as a dose constraint is not an uncharged harm; without that the next pass adds a "
+        "radiation load on top of the ceiling that already sets the dose")
