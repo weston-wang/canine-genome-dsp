@@ -490,14 +490,55 @@ def _has_reverser(agents) -> bool:
     return any(a.name == REVERSER for a in agents)
 
 
+def _raised_antigens(agents) -> set:
+    """M.228. Which antigens the programme RAISES on the tumour cell. Programme-level by necessity: an inducer's whole
+    value is what it does to ANOTHER agent's target, so it cannot be seen from one agent at a time."""
+    return {a.raises_antigen_density for a in agents if getattr(a, "raises_antigen_density", "")}
+
+
 def _effective_agents_for(agents, escape):
-    """Against the P-gp clone, a reverser turns the pump's substrates back into ordinary agents."""
-    if escape is PGP and _has_reverser(agents):
-        return [replace(a, efflux_substrate=False) if a.efflux_substrate else a for a in agents]
-    return list(agents)
+    """Against the P-gp clone, a reverser turns the pump's substrates back into ordinary agents; against the
+    antigen-LOW clone, an inducer of that antigen turns its density-vulnerable targeters back into ordinary agents.
+
+    Both are MULTIPLIERS -- agents whose own kill is zero or near it and whose value is restoring someone else's. They
+    are applied here, at the programme level, because that is the only place the relation between two agents is visible.
+    Cumulative rather than early-returning: a programme may hold both, and the first version of this function returned
+    on the efflux branch, which would have silently dropped the inducer from every regimen containing a reverser."""
+    out = list(agents)
+    if escape is PGP and _has_reverser(out):
+        out = [replace(a, efflux_substrate=False) if a.efflux_substrate else a for a in out]
+    # M.228. The density branch. `defeats` carries the tag, so this fires for the antigen-LOW escape and NOT for
+    # antigen loss, which is adjudicated by `removes_antigen` in `covers` and is a different biological claim.
+    if "antigen_density" in getattr(escape, "defeats", frozenset()):
+        raised = _raised_antigens(out)
+        if raised:
+            # Only the density tag is lifted, and only for an agent one of whose OWN targets is raised. Every other
+            # tag an agent carries (macrophage_checkpoint, adhesion_protection, antigen_presentation) is untouched:
+            # raising CD20 says nothing about whether a macrophage will eat the cell or whether MHC is still there.
+            out = [replace(a, vulnerable_to=frozenset(a.vulnerable_to) - {"antigen_density"})
+                   if (set(getattr(a, "antigen_targets", ()) or ()) & raised) else a
+                   for a in out]
+    return out
 
 
-def covers_conjunction(agent, escapes) -> bool:
+def _agent_as_modified_by(programme, agent, escape):
+    """M.228. One agent, carrying whatever a PROGRAMME-LEVEL multiplier does to it against this escape.
+
+    `covers_conjunction` takes a single agent, so on its own it cannot see an inducer or a reverser -- and every caller
+    of it loops over a list it already holds, which is why the repair is to pass that list rather than to build a second
+    path. Identity, not equality: `_effective_agents_for` preserves order and returns either the same object or a
+    `replace` of it, so zipping recovers the right one. Without this the field would exist, be correct, and be read by
+    nothing that computes a verdict -- the defect rule 20 names."""
+    if not programme:
+        return agent
+    src = list(programme)
+    for a0, a1 in zip(src, _effective_agents_for(src, escape)):
+        if a0 is agent:
+            return a1
+    return agent
+
+
+def covers_conjunction(agent, escapes, programme=None) -> bool:
     """Is `agent` still effective against ONE cell carrying ALL of `escapes` at once? (section M.16)
 
     `covered()` answers this per escape, which is right for a single escape and WRONG for a conjunction when the agent is
@@ -510,7 +551,11 @@ def covers_conjunction(agent, escapes) -> bool:
     targets = tuple(getattr(agent, "antigen_targets", ()) or ())
     if targets and removed and all(t in removed for t in targets):
         return False
-    return all(covered([agent], e) for e in escapes)
+    # M.228: resolved per escape, because a multiplier's effect is escape-specific -- a CD20 inducer lifts the density
+    # tag against the antigen-LOW escape and does nothing against any other, which the controls measure rather than
+    # assume. `programme=None` reproduces the previous behaviour exactly, so every caller that does not pass it is
+    # unchanged.
+    return all(covered([_agent_as_modified_by(programme, agent, e)], e) for e in escapes)
 
 
 def kill_against(agents, escape) -> float:

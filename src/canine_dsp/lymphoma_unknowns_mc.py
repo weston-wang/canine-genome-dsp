@@ -109,7 +109,9 @@ def _build(ip: str, extras, agents=None, derived_loads: bool = False, comp: str 
             for c in combinations(range(len(members)), k):
                 s = start + tuple(members[i] for i in c)
                 subsets.append(c)
-                cover.append([G.covers_conjunction(a, s) for a in reg])
+                # M.228: `reg` is the programme, and passing it is what lets an agent whose value is MULTIPLYING
+                # another agent's reach enter the cover matrix the clearing objective reads.
+                cover.append([G.covers_conjunction(a, s, programme=reg) for a in reg])
         mem = np.zeros((len(subsets), len(members)), dtype=bool)
         for r, c in enumerate(subsets):
             mem[r, list(c)] = True

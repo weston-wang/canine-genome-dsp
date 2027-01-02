@@ -9889,3 +9889,76 @@ across five drugs of broadly similar size, which is itself why a class figure ca
 Where it bears on M.220: that worry was whether a ~1500 Da PROTAC crosses at all, and every member of this panel
 is a conventional small molecule. So the panel bounds the small-molecule question and leaves the degrader's own
 access exactly as unmeasured as M.220 recorded it.
+
+## M.227 -- the safety gate can price a new agent now, and my diagnosis of why it could not was wrong twice
+
+Row open at M.147, open now. `budget_ok` and `two_phase_budget` take `agent_objs=`, passed through to `_build`,
+which has accepted it since M.46 and which nothing passed. Before this, a candidate that is not a catalogue entry
+raised `KeyError` **on its name** in `agent_pool` and the gate reported `no harm entry ... inf` — naming the wrong
+cause, because its harm entry could be perfectly present. M.221's whole curve ran with the budget returning `inf` at
+every load including zero.
+
+Deliberately not a second harm registry: `_build` reads profiles through `profile_for` either way, the same store
+the clearing and derate paths read. M.221's "two different harm registries" was wrong and was corrected to the
+spleen line in the same pass. The no-fall-open rule is untouched — an object whose *name* has no profile still
+raises in `regimen_profiles`, verified.
+
+Measured after the change: all four stored rows, both quantiles, identical verdicts, worst axes and values
+(B systemic IMMUNE_MEDIATED 0.828/0.988, T systemic MARROW 0.72/0.999, B CNS IMMUNE_MEDIATED 0.827/0.956,
+T CNS MARROW 0.396 / CNS_LOCAL 0.589). With a candidate injected, the gate returns real verdicts that move
+monotonically with the charged load.
+
+**A correction to M.225's own figure, and it is mine.** M.225 reported that a myelosuppressive repair fits iff its
+serious marrow-event rate is below ~18.3–23.3%. That figure was read **without naming the dose it was charged at**,
+which is precisely the M.211 defect (a nominal load is not a charged load) reproduced one stretch after recording
+it. Measured on the single-phase reading, base MARROW on this row is 0.9801 at the conservative quantile, so the
+tolerable product of load × dose is about 0.02 and a marrow repair has almost no headroom. The two-phase reading is
+the one that governs, because the stem-cell rescue re-derives the marrow limit after engraftment; that table did not
+finish inside the timeout and is owed. **Until it does, M.225's bar stands as provisional under rule 18(b), with the
+missing part named: which end and at which dose.**
+
+## M.228 -- the third form of sensitisation, modelled, and it does not close this row
+
+Wes asked whether anything that makes the disease more susceptible to a therapy is treated as an axis. Two forms
+were already in the record and are unchanged: the **efflux reverser** (M.120 — searched, produced a closure,
+withdrawn because verapamil and valspodar were both tried against E5's own population and neither shifted it) and
+the **radiation sensitiser** (M.126 — multiplier exactly 1 at any dose, because this line's radiation kill comes
+from a clonogenic curve measured in air, which already contains the full oxygen effect).
+
+The third form, an agent that makes the cell **express a target it lacks**, could not be represented at all. A kill
+term is potency × access × duty; `Escape.removes_antigen` lets a lesion take an antigen away and nothing could put
+one back. Added as `Agent.raises_antigen_density`, a field of its own rather than a reuse, per M.120's rule that a
+flag driving both an efficacy term and a harm term cannot model an intervention.
+
+**Scoped to density, not to loss, and that is the part that could have gone wrong favourably.** This ledger holds
+antigen *loss* (removes_antigen set) and E7 antigen-*low* (removes nothing, defeats by the `antigen_density` tag).
+Every source is about low expressors. Wiring it to `removes_antigen`, the field whose name matches, would have closed
+the harder escape on evidence about the easier one.
+
+According to PubMed, the induction is real and in patients: valproate at anticonvulsant doses raised CD20 mRNA and
+surface protein in three DLBCL patients in vivo ([DOI](https://doi.org/10.1186/2162-3619-4-4)), at a concentration
+its mechanism paper calls "clinically achievable and safe, but insufficient for inducing cell death"
+([DOI](https://doi.org/10.1038/leu.2010.157)) — a pure multiplier stated by its own authors. Chidamide reproduces it
+with a patient complete response ([DOI](https://doi.org/10.1038/s41419-019-2210-0)). **The counterweight, recorded
+because it runs against the mechanism:** in CLL patients valproate did *not* raise CD20 in vivo, blocked by EZH2
+recruitment and H3K27me3 ([DOI](https://doi.org/10.18632/oncotarget.16964)). EZH2 is high in stem-like and quiescent
+populations and this row's binding lineage is a quiescent progenitor, so that negative is not merely another
+disease. All four at abstract depth.
+
+The class is already in the catalogue and mis-scored: vorinostat and belinostat are HDAC inhibitors scored entirely
+on their own kill, which for vorinostat is 0.0016/day — a thousandth of what the class is for here.
+
+**What it buys, measured with a pure multiplier of potency 0.0 so the control can fail.** Exactly one escape moves:
+E7, 1.3121 → 1.3404/day, restoring the intraventricular anti-CD20 antibody, with its other two tags untouched and an
+inducer of CD19 leaving the CD20 antibody defeated. Both antigen-loss escapes unchanged to 1e-9.
+
+**It does not close the row, for two measured reasons, the second structural.** E7 was never the binding escape —
+1.3121/day already reaches it, 14.5× growth, because the systemic tandem construct carries no density tag at all.
+And the binding lineage cannot be reached this way: E5's mechanic is efflux with an empty `defeats` set, and kill
+reaching E5 is 0.2033/day with the inducer and 0.2033/day without, identical. Same outcome as the other two forms,
+by a different route — not refuted, not unmeasured, aimed at a mechanic that is not the one holding this row open.
+
+Wired into the verdict rather than left beside it: `covers_conjunction` takes `programme=` and `_build` passes `reg`
+when building the cover matrix the clearing objective reads. All four stored rows re-scored after each step, clear
+days identical to 1e-6. Still owed before any agent is scored: the inducer's toxicity profile, the four bodies read
+in full with the CLL negative first, and a written cross-species transfer.

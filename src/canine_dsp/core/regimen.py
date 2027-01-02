@@ -140,6 +140,23 @@ class Agent:
                                        # these honestly is the difference between a result and a
                                        # hypothesis.
     note: str = ""
+    raises_antigen_density: str = ""   # M.228. WHICH antigen this agent RAISES on the tumour cell, e.g. "CD20".
+                                      # The inverse of Escape.removes_antigen, and a FIELD OF ITS OWN rather than a
+                                      # reuse of an existing flag: M.120 established that `efflux_substrate` drives
+                                      # both an efficacy term and a harm term, so flipping it to model an
+                                      # intervention grants the benefit AND cancels the charge in one edit, both
+                                      # flattering. An inducer therefore carries its own field and its own profile.
+                                      #
+                                      # SCOPED TO DENSITY, NOT TO LOSS, AND THE DISTINCTION IS THE WHOLE POINT. This
+                                      # ledger holds two antigen escapes with different mechanics: CD20/CD19 LOSS
+                                      # (removes_antigen set, antigen_intact False) and E7 ANTIGEN-LOW (removes
+                                      # nothing, antigen_intact TRUE, defeats={"antigen_density"}). The published
+                                      # induction evidence is about LOW EXPRESSORS -- "cell lines with relatively low
+                                      # CD20 expression levels" -- so it acts on the second and not the first.
+                                      # Wiring it to reverse antigen LOSS would close the harder escape on evidence
+                                      # about the easier one, which is both wrong and favourable, i.e. exactly the
+                                      # shape rule 15 exists to stop. It raises a density; it does not resurrect a
+                                      # null.
     vulnerable_to: frozenset = frozenset()   # tags this agent is defeated by (see Escape.defeats)
     resists_axis_independence: bool = False  # True for an agent engineered to work despite a
                                              # generic loss of its own axis, e.g. a CAR-T carrying a

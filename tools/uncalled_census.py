@@ -182,6 +182,7 @@ _M146_GUARD = (
 )
 
 DECLARED = {
+    "the_third_sensitisation_form_is_modelled_and_does_not_close_this_row": _M146_GUARD,
     "the_record_already_held_the_control_and_the_rodent_kp_agrees_with_it": _M146_GUARD,
     "the_gate_runs_and_my_diagnosis_of_why_it_did_not_was_wrong": _M146_GUARD,
     "the_marrow_objection_is_untested_and_the_rig_test_was_invalid": _M146_GUARD,

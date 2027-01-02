@@ -90,7 +90,19 @@ def _profile_fingerprint(live) -> tuple:
     return tuple(out)
 
 
-def budget_ok(ip: str, comp: str, doses: dict, *, level: float = 0.90, n: int = 4000, seed: int = 20261230):
+def _objs_for(agent_objs, doses: dict):
+    """M.227. The agent objects restricted to the agents a phase actually gives, or None when the caller supplied none.
+
+    Returning None rather than an empty list matters: None is what sends `budget_ok` down the catalogue path, so a caller that
+    passes nothing gets exactly the behaviour every stored programme was verified under. An empty list would instead price an
+    empty regimen, which is a different object."""
+    if agent_objs is None:
+        return None
+    return [a for a in agent_objs if a.name in doses]
+
+
+def budget_ok(ip: str, comp: str, doses: dict, *, level: float = 0.90, n: int = 4000, seed: int = 20261230,
+              agent_objs=None):
     """True when every organ total is inside its budget under BOTH the `level` quantile of each agent's own posterior and the
     stored rule-of-three bound (the M.45 element-wise maximum).  Returns (ok, worst_axis, worst_value)."""
     live = {k: v for k, v in doses.items() if v > 1e-9}
@@ -107,11 +119,27 @@ def budget_ok(ip: str, comp: str, doses: dict, *, level: float = 0.90, n: int = 
     # does name OCULAR, once the cache is cleared). A verification that silently reads a stale answer is worse
     # than no verification, because it returns a confident wrong one. Fingerprint is the loads themselves, so any
     # edit to a budget fraction, a secondary axis or an extra load invalidates the entry.
-    ck = (ip, comp, level, n, seed, tuple(sorted(live.items())), _profile_fingerprint(live))
+    # M.227. `agent_objs` joins the key by the NAMES it supplies, which is sufficient and not merely convenient: the budget
+    # reads each agent's LOADS, those come from `profile_for` keyed on the name, and `_profile_fingerprint(live)` already
+    # hashes the loads themselves. An object's potency, access or duty cannot reach a budget verdict at all. So two distinct
+    # objects sharing a name give the same budget by construction, and the key needs nothing from the objects but the fact
+    # that they were supplied -- recorded, because a later pass adding an object-borne load WOULD have to extend this key.
+    ck = (ip, comp, level, n, seed, tuple(sorted(live.items())), _profile_fingerprint(live),
+          None if agent_objs is None else tuple(a.name for a in agent_objs))
     if ck in _BUDGET_CACHE:
         return _BUDGET_CACHE[ck]
     try:
-        b = M._build(ip, (), agents=list(live), derived_loads=True, comp=comp)
+        # M.227. THE AGENT-RESOLUTION PATH, AND IT IS THE WHOLE REPAIR. `agents=` sends `_build` to `agent_pool`, which is
+        # built from the CATALOGUE, so a candidate that is not a catalogue entry raises KeyError ON ITS NAME and the gate
+        # below reports "no harm entry" -- naming the wrong cause, because its harm entry may be perfectly present. Every
+        # candidate evaluation on every row hit this: M.221's whole curve ran with the budget returning inf at every load
+        # INCLUDING zero. `agent_objs=` was already in `_build` for exactly this case (section M.46) and nothing passed it.
+        # Two things this deliberately is NOT. It is not a second harm registry: `_build` reads profiles through
+        # `profile_for` either way, which is the same store the clearing and derate paths read, and the M.221 diagnosis of
+        # "two different harm registries" was wrong. And it does not weaken the no-fall-open rule -- an object whose NAME has
+        # no profile still raises in `regimen_profiles`, which is the condition the rule is about.
+        b = M._build(ip, (), agents=None if agent_objs is not None else list(live),
+                     derived_loads=True, comp=comp, agent_objs=agent_objs)
     except KeyError as exc:                                    # an agent with no harm entry cannot be priced
         out = (False, "no harm entry: %s" % exc, float("inf"))
         _BUDGET_CACHE[ck] = out
@@ -343,7 +371,7 @@ COMPARTMENT_REPLACING = {
 }
 
 
-def two_phase_budget(ip: str, comp: str, doses: dict, *, level: float = 0.90) -> dict:
+def two_phase_budget(ip: str, comp: str, doses: dict, *, level: float = 0.90, agent_objs=None) -> dict:
     """Charge the organ budget in two phases where the programme contains a compartment-replacing agent.
 
     Phase 1 is the conditioning and the period before engraftment: the replacing agent alone, and the replaced organ's
@@ -362,13 +390,17 @@ def two_phase_budget(ip: str, comp: str, doses: dict, *, level: float = 0.90) ->
     live = {k: v for k, v in doses.items() if v > 1e-9}
     replacing = {k: v for k, v in live.items() if k in COMPARTMENT_REPLACING}
     if not replacing:
-        ok, axis, worst = budget_ok(ip, comp, live, level=level)
+        ok, axis, worst = budget_ok(ip, comp, live, level=level, agent_objs=_objs_for(agent_objs, live))
         return {"phases": 1, "ok": ok, "worst_axis": str(axis), "worst_axis_value": round(worst, 3),
                 "note": "no compartment-replacing agent, so this is the ordinary single-phase charge"}
     rest = {k: v for k, v in live.items() if k not in COMPARTMENT_REPLACING}
-    ok1, ax1, w1 = budget_ok(ip, comp, replacing, level=level)
-    ok2, ax2, w2 = budget_ok(ip, comp, rest, level=level) if rest else (True, None, 0.0)
-    okc, axc, wc = budget_ok(ip, comp, live, level=level)
+    # M.227. Each phase is a SUBSET of the dose vector, so the objects must be subset the same way or `_build` would price an
+    # agent the phase does not give. `_objs_for` returns None when nothing was supplied, which keeps the catalogue path
+    # byte-for-byte unchanged for every stored programme -- verified against all four rows at both quantiles before and after.
+    ok1, ax1, w1 = budget_ok(ip, comp, replacing, level=level, agent_objs=_objs_for(agent_objs, replacing))
+    ok2, ax2, w2 = (budget_ok(ip, comp, rest, level=level, agent_objs=_objs_for(agent_objs, rest))
+                    if rest else (True, None, 0.0))
+    okc, axc, wc = budget_ok(ip, comp, live, level=level, agent_objs=_objs_for(agent_objs, live))
     return {"phases": 2,
             "replacing_agents": {k: COMPARTMENT_REPLACING[k] for k in replacing},
             "phase_1_conditioning_and_pre_engraftment": {"ok": ok1, "worst_axis": str(ax1), "value": round(w1, 3)},
