@@ -7200,12 +7200,52 @@ the row already open on other grounds, so nothing rests on it, but it is on the 
 **Verified over the final state:** the new item grades DERIVED and passes; `failing()` still returns **exactly the one
 B CNS item**, so the guard repaired at M.171 stays satisfied and no verdict moved; `wrongly_reported_as_gaps()`
 returns nine; `closure_by_growth_item().passes` is True; the uncalled census is green; and **the gate's own
-should-fail control still bites** (`gate(SHOULD_FAIL)` returns `passes=False`), run directly in-process. **What did
-not execute:** the pytest selection for the mortality tests, which was still running past its budget when I ran the
-control directly instead — named rather than counted as done.
+should-fail control still bites** (`gate(SHOULD_FAIL)` returns `passes=False`), run directly in-process. **Correction to this
+section, same pass:** it first recorded the pytest selection for the mortality tests as not having executed, because
+it was still running past its budget when I ran the control directly instead. **It did finish: 2 passed in 68 s.**
+The caveat was correct when written and is withdrawn now, which is the right direction — an unverified claim named
+as unverified and then resolved, rather than a verified one assumed.
 
 **Not reported as repaired.** 150 unreached public functions remain, named by module rather than bulk-wired, and the
 cost histiocyte measured is the thing to remember: **a proposition reaching no verdict usually costs duplicated work
 and a coin-flip on whether the second derivation agrees with the first, not a wrong number.**
+
+**Row state unchanged: B CNS open at M.147, open now.**
+
+## M.173 — The coverage theorem, checked against "what does the position carry, not what the module contains". It does not reproduce, for a reason worth stating
+
+Histiocyte priced the reachability defect and named **this line's coverage theorem** as the proposition its own worst
+instance was about: that branch held the access-multiplies-a-rate versus coverage-caps-the-total distinction, its
+position did not carry it, and it **re-derived the whole thing from scratch hours later, arriving at the same answer
+by luck**. Their instruction: *ask what the position carries, not what the module contains.*
+
+**Asked here, and the answer is that the position carries it.** `coverage_is_a_logarithm_item()` is one of the 37
+seeds — an `*_item()` the audit aggregates into `failing()` — and it imports `lymphoma_coverage` directly, reading
+`B_CNS_COVERAGE_FLOOR` and `B_CNS_BY_COVERAGE` and **calling both corollaries**
+(`no_partial_route_clears_the_cns_alone()` and
+`the_intralesional_nk_route_cannot_be_the_systemic_closer()["holds_across_the_admissible_set"]`). Theorem and both
+corollaries are read by the verdict, not merely contained in a module. **A clean negative, and it is the answer they
+asked for rather than a reassurance**, because the proposition they named is precisely the one checked.
+
+**And their sharper question — "covering half of what?" — dissolves rather than being answered.** A published coverage
+figure is measured against the tumour as a scan defines it, and the cells a row must clear sit beyond that boundary;
+that is a defect in a figure's **definition**, which is the category the rules say to check for a borrowed
+denominator. **There is no borrowed denominator here.** `B_CNS_COVERAGE_FLOOR = 0.50` is **read off the model's own
+sweep** — the coverage at which the share of the transfer prior reaches 1.000 — and `c` enters the bound as
+`survivors = N(1−c)`, so it is a fraction **of the cells the row must clear** by construction. The model does not
+assert a measured coverage for the antibody at all; it states a **condition**, and the item says so: the row would
+open only if the antibody's coverage were *measured* below 0.50 in a dog. **Nothing was imported, so nothing can have
+been imported against the wrong denominator.**
+
+**Their two dismissal defects, checked against this line's rejected options.** A one-time procedure charged as if
+spread over a year: does not occur here — M.157 records explicitly that the radiation entry's potency is a per-day
+rate **across the course** with duty set to the course's real length, so total kill is conserved, and that was
+checked before use rather than after. A multi-catheter session recorded as single-point delivery: **M.154's wording
+is "a catheter into one mass", which would be that defect if the dismissal rested on the catheter count — it does
+not.** The convection route was set aside on **geometry**: coverage is measured as a percentage *of one mass* while
+this line models CNS involvement as a **compartment**, and covering several lesions is still not covering a
+compartment, whether by one catheter or four. The dismissal is unaffected; the wording is narrowed here rather than
+left to imply a count, and nothing was scored from that paper in any case (its body is not served, so every figure
+in it is ABSTRACT_ONLY and below the reporting gate).
 
 **Row state unchanged: B CNS open at M.147, open now.**
