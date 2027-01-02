@@ -5869,3 +5869,64 @@ message.
 
 The branch table in CLAUDE.md was also **badly stale** — it named three branches that no longer exist on the
 remote, so rule 1's "read the other branches" would have read nothing. Corrected and propagated to all eleven.
+
+## M.145 — the three abstracts, read in full. Two figures change grade and both run against the programme
+
+Rule 18(a) named three figures still resting on abstracts. Read at source: one confirmed, one **re-graded from
+a potency to a ceiling on a combination**, and a claim I made about a dosing schedule turns out backwards.
+
+**The CD5 CAR-T safety bound under the T CNS closure — confirmed, with an erratum nobody had seen.** PMID
+38145560: 17 enrolled, product made for 13 of 14 lines, **infused into 9**, "no grade 3 or higher cytokine
+release syndrome or neurologic events". The denominator of 9 is the infused count and is right, so 3/9 = 0.333
+stands. **But the paper has a published erratum** — Blood 2024;144(12):1349, PMID 39298161 — and neither PMC nor
+this tool serves its text, so *what it corrects is not known here*. Recorded as unread, not as reviewed.
+**Cheap and general: `get_article_metadata` returns a `notices` field naming corrections and retractions, and
+nothing on this line has ever read it.** A retracted source would have passed every guard.
+
+**The intraventricular antibody's potency — re-graded downward.** PMID 38662527, 42 dogs. The stored 0.099/day
+reconstructs exactly from the CD21+ fall (0.04 at d7 → 0.01 at d21: −ln(0.01/0.04)/14 = 0.0990). What the body
+shows and the abstract does not: (a) **it is not a single-agent rate** — every dog also received doxorubicin
+plus one of KPT-9274, TAK-981 or RV1001, and the authors allow that TAK-981 acted additively, citing mouse data
+where it depletes normal B cells alone; (b) **the state excludes the compartment the row needs** — dogs were
+excluded for "evidence of central nervous system involvement", and the store applies the rate inside the CSF at
+access 1.0; (c) **it is not universal** — 3 of 42 had minimal depletion, two fluctuating to 4.8× and 7.15× of
+baseline while in complete remission. Direction **downward**: an over-credit, not an under-credit. So M.143's
+refusal of the 1.5× multiplier is now refused **on evidence as well as on principle**.
+
+**My schedule claim was backwards.** I said "2/7 is already at the documented frequency", citing PMID 24190981 —
+which is a complement-activation and pharmacokinetic study that states no schedule in its abstract, all I had
+read. The documented **canine** schedule is 20 mg/kg loading then 10 mg/kg, **q3w ×4** in three cohorts, q1w ×4
+in one. A duty of 2/7 is **above** the canine dosing frequency, not at it. The refusal holds and gets stronger;
+the reason I gave is withdrawn.
+
+**A shape defect found in the same pass, with no credit taken.** Duty 2/7 was derived from "~1 day of CSF
+*coverage* per dose" — how long the **drug** is present. The measured canine **effect** outlasts the drug by
+months: at day 196, 4–5 months after the last dose, 11 of 17 dogs were still below half of baseline, and in
+healthy dogs B cells were 41–48% of baseline 81 days after one injection. **A pharmacodynamic effect is being
+charged a pharmacokinetic duty.** No credit taken: the same curve **plateaus** near 1% rather than continuing at
+0.099/day, so a longer duty buys a *hold*, and a hold earns nothing under the bar.
+
+**The cytarabine marrow charge — confirmed, and the row fails by more than recorded.** PMID 31769013 is not in
+PMC. Its abstract reports explicit **per-grade counts**, which is the datum itself rather than a claim about
+it — a refinement of rule 18(a): the trap is an abstract asserting an *association* without the dates that
+refute it, not an abstract stating "three dogs: one grade III and two grade IV". The stored 0.346 **is** the
+grade ≥3 thrombocytopenia rate under the ledger's convention (3/26 ÷ ⅓ = 0.3462). My M.141c note that the two
+readings "agree because 9 = 3×3" was arithmetically right but conflated two different events. **Not charged:
+grade III–IV neutropenia** — nine dogs had neutropenia, "grade I or II in most cases", so up to four were grade
+III–IV and none is charged. Grade ≥3 marrow events could be up to 7 of 26, a charge of up to 0.808 against the
+stored 0.346. That does **not** change the T systemic verdict, which already fails at MARROW 1.079: **the row
+fails by more than recorded, not less.**
+
+**And the order-of-work defect, taken from the Spleen line and found here too.** Spleen: "I re-graded a
+conclusion before auditing what it was computed from", which a per-figure gate passes every time. **M.140 is
+exactly that.** It took a row graded OPEN, repaired one input — the toxicity floor — and re-graded the row
+CLOSED, without auditing the other inputs the row was computed against. The very next section found the window
+input was a human maximum read at its maximum. **Had the input audit come first, M.140 would never have been
+reported as a closure.** The form adopted: before re-grading any conclusion, list the inputs it is computed
+from and confirm each was read at source *in this pass*; if one was not, the output is provisional even where
+every figure in it is individually sound.
+
+Spleen's other diagnosis applies verbatim: of its eight withdrawals only one came from not reading a source,
+and the rest were figures the code had **already graded** as a bound or a class assumption and that were
+reported without the grade. *"The vocabulary lives in the store and my messages flattened it."* Same failure
+here — the antibody's entry said TRANSFER and my messages said measured.
