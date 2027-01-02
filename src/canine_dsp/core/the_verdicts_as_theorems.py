@@ -6853,6 +6853,25 @@ def what_destroys_canine_brain_parenchyma_and_whether_it_is_contact_killing() ->
             "recorded as uncharged. The two unknowns on this row were already coupled; on this "
             "mechanism they are THE SAME QUANTITY WITH TWO SIGNS. A zero on that axis is not available "
             "to it, and pricing it needs the spatial dimension the harm layer does not have."),
+        "*** THE DERIVATION I WENT LOOKING FOR, AND WHY IT IS NOT AVAILABLE ***": (
+            "The magnitude can in principle be DERIVED rather than measured: the destroyed share of an "
+            "affected region divided by the infiltrate density is targets killed per effector per day "
+            "in parenchyma, and pathology reports both in principle. The denominator was looked for in "
+            "the comparative study these diseases rest on (PubMed 14665754, DOI 10.1292/jvms.65.1233, "
+            "J Vet Med Sci, Japanese veterinary pathology). IT IS DESCRIPTIVE AND SEMI-QUANTITATIVE: "
+            "macrophages and lymphocytes 'predominant', CD3-positive cells 'tended to be greater' in "
+            "one disease WITHOUT REACHING SIGNIFICANCE, and no density per unit area or volume "
+            "anywhere. ABSTRACT ONLY. SO THE DERIVATION HAS NO DENOMINATOR AND IS NOT TAKEN -- named "
+            "here so a later pass does not re-discover it as new work."),
+        "*** AND THE ABSTRACT RAISES A THIRD SPATIAL QUESTION, WHICH IS WHERE THE CELLS SIT ***": (
+            "It distinguishes PERIVASCULAR from PARENCHYMAL infiltration and reports parenchymal "
+            "infiltration of one macrophage marker as COMMON in the granulomatous disease and LIMITED "
+            "in the necrotizing one, alongside perivascular cuffing. A CONSOLIDATION HAS TO ACT IN "
+            "PARENCHYMA, so where the cells of these diseases sit decides whether they demonstrate "
+            "anything about the compartment the route works in. ON ONE MARKER IN ONE ABSTRACT THAT IS "
+            "NOT ESTABLISHED AND NOTHING IS CONCLUDED FROM IT -- but it is the THIRD spatial finding "
+            "of this pass, after the dose map the harm layer cannot represent and the field split the "
+            "dose layer can. THE RECURRING DEFECT ON THIS SITE IS SPATIAL, NOT PHARMACOLOGICAL."),
         "*** WHAT THIS DOES AND DOES NOT CHANGE ***": (
             "The row stays OPEN, BY HOST BIOLOGY and no count moves. The headroom floor and the "
             "187-fold boundary are unaffected, because both were derived from contact killing and "

@@ -193,6 +193,11 @@ def _the_two_axes_missed_entirely() -> dict:
                      "GOVERN ***"],
         "the_coupling_in_its_sharpest_form":
             destroys["*** THE COST, AND IT IS THE COUPLING IN ITS SHARPEST FORM YET ***"],
+        "the_derivation_that_has_no_denominator":
+            destroys["*** THE DERIVATION I WENT LOOKING FOR, AND WHY IT IS NOT AVAILABLE ***"],
+        "where_the_cells_of_those_diseases_sit":
+            destroys["*** AND THE ABSTRACT RAISES A THIRD SPATIAL QUESTION, WHICH IS WHERE THE CELLS "
+                     "SIT ***"],
         "what_the_interferon_axis_does_not_change":
             destroys["*** WHAT THIS DOES AND DOES NOT CHANGE ***"],
         "the_two_open_conditions_are_one_inequality":

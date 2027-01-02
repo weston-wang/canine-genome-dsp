@@ -3168,3 +3168,20 @@ def test_the_second_depth_mechanism_is_not_counted_as_a_second_closer():
         "normal-brain cost, so counting them as two would be the error this site is most prone to")
     cost = out["*** THE COST, AND IT IS THE COUPLING IN ITS SHARPEST FORM YET ***"]
     assert "SAME QUANTITY WITH TWO SIGNS" in cost and "zero on that axis is not available" in cost
+
+
+def test_the_derivation_is_named_as_unavailable_rather_than_left_to_be_rediscovered():
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    out = thm.what_destroys_canine_brain_parenchyma_and_whether_it_is_contact_killing()
+    d = out["*** THE DERIVATION I WENT LOOKING FOR, AND WHY IT IS NOT AVAILABLE ***"]
+    assert "HAS NO DENOMINATOR" in d and "not re-discover it as new work" in d, (
+        "a derivation attempted and blocked must be recorded with what blocked it, or the next pass "
+        "spends the same search again")
+    assert "ABSTRACT ONLY" in d
+    sp = out["*** AND THE ABSTRACT RAISES A THIRD SPATIAL QUESTION, WHICH IS WHERE THE CELLS SIT ***"]
+    assert "NOT established" in sp.replace("NOT ESTABLISHED", "NOT established"), (
+        "one marker in one abstract supports no conclusion, and the guard must hold that nothing was "
+        "concluded from it")
+    assert "THIRD spatial finding" in sp.replace("THIRD SPATIAL FINDING", "THIRD spatial finding"), (
+        "the count is the point: the dose map, the field split and where the cells sit are one defect "
+        "class on this site, and losing the count loses the pattern")
