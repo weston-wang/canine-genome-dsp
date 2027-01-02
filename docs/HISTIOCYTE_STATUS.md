@@ -422,7 +422,7 @@ barred in the user's own words. The harm table also files
 IMMUNE_MEDIATED, METABOLIC, PROCEDURAL by MECHANISM rather than by
 organ, and the cell product that is the marrow's only closer sits under the first of those,
 charged to none of the spleen, liver or lung its own harm lands in. The columns
-RENAL, SEIZURE, CARDIAC carry no agent the
+ carry no agent the
 programme gives, so they read as passing without being asked; the seizure column is the one
 that is not honest, because the programme irradiates a brain that holds a mass.
 
@@ -567,6 +567,70 @@ is also why age is not an input to this search at all.
   and the count was zero. The same study measures apoptosis directly, below the credited
   concentration, with a pan-caspase rescue (PMID 39204194). The permitted-endpoint list was too
   NARROW, not wrong.
+
+## 2027-01-02 16:15 -- THE HARM CENSUS COUNTED ONLY EACH AGENT'S WORST ORGAN
+
+The spleen line relayed that an organ with no meter trivially has room: its ledger has nine chargeable
+organs and no nervous-system axis at all. Grepped this branch before believing the relay, per the standing
+rule, and the census was already here -- `the_harm_table_censused_both_directions`, which found and
+repaired the eye being charged nothing by three radiation fields sharing one column. Then found the census
+itself was blind.
+
+**It read each agent's worst organ and stopped.** The map was built by taking the first `Organ`-typed field
+of each profile, which is the primary axis, so all ten `secondary_axis` charges in the table were invisible
+to it. It reported RENAL, SEIZURE and CARDIAC as columns with no agent at all. **All three are charged** --
+carboplatin 0.20 renal, radiation 0.55 seizure, osmotic disruption 0.60 seizure, lisavanbulin 0.35 seizure,
+ribociclib 0.50 cardiac -- and once secondary charges are counted, not one column in the table is empty.
+
+**So a finding this line recorded against itself is withdrawn.** The census had written "SEIZURE IS NOT
+HONEST: the programme irradiates a brain that holds a mass, and the column exists for exactly that, yet no
+field is charged on it." Radiation's own `source` field says the opposite in plain words: the seizure load
+"is now CARRIED ON A SHARED AXIS with osmotic disruption rather than described in a note." A later session
+wrote the charge and the census never saw it. That is the rarer direction -- a blind check is usually
+generous -- and it still had to be corrected, because a record that condemns itself wrongly sends the next
+session to repair what is already right. `durable_regimen` records why the shared axis exists: before it,
+radiation sat on CNS_LOCAL and osmotic disruption on PROCEDURAL, so two agents irritating one brain could
+never add. The repair worked and the check could not see it. **The fix landed in one layer and the check
+read another**, which is the shape this branch keeps finding.
+
+**And the half that runs against the programme: the search brief's filter was admitting, not merely
+incomplete.** The brief filtered on CNS_LOCAL alone -- radiation holds 0.80, so 0.20 is free, and the three
+agents on that axis ask 0.25, 0.40 and 0.70, so none fits. That conclusion survives. What does not is the
+filter: **a fourth agent in the same table loads nothing on CNS_LOCAL at all and would therefore have
+passed** -- intra-arterial with osmotic disruption, 0.00 against 0.20 of room. It fails only once seizure is
+counted, at 0.60 against radiation's 0.55. A filter that excludes correctly on the axis it reads and passes
+an agent that fails on the axis it does not read is worse than no filter, because it carries the authority
+of having been applied.
+
+Restated over both axes, radiation occupies 0.80 of CNS_LOCAL and 0.55 of seizure, leaving 0.20 and 0.45,
+and an added agent must fit in both at once: intrathecal sustained release 1.20 / 0.55; lisavanbulin 1.50 /
+0.90; arginine depletion 1.05 / 0.55; intra-arterial with osmotic disruption 0.80 / 1.15. Every one over on
+at least one axis.
+
+**A guard of this line's own was defending the withdrawn conclusion** and failed when the census was fixed:
+it asserted `"SEIZURE" in empty["columns"]`, which is the conclusion rather than the reason. Re-pointed at
+the reason that survives -- that a zero column condemns itself without any rate-to-share mapping -- and it
+now raises with an explanation if seizure ever reads empty again.
+
+### Two more relayed checks, both clean here, with the reasons so they are not re-run
+
+A kill rate derived as a fraction of growth and then tested against growth recovers an identity. Not an
+instance here: every `GROWTH_PER_DAY * days / LN10` on this branch is growth converted to logs over a
+duration, which is regrowth; and `sites.py`'s `g = GROWTH_PER_DAY * bar_multiple` is a **bar**, deliberately
+defined relative to growth and then compared against measured kill rates. Its own docstring says it is the
+test of whether a verdict survives the bar being wrong. A bar defined as a multiple of growth is the correct
+direction; a kill derived from growth is not.
+
+A flat prior on an unmeasured harm is generous rather than neutral. This line already applies that:
+`the_cns_stress_test` states it in those words, and another prior is declared as sitting high rather than
+flat because three findings push the same way. `NORMAL_SCAVENGER_HARM_DEATHS` is a range at the class's
+maximum effect, graded in code as a class assumption and priced at both ends, which is what the project
+instructions prescribe where no anchor exists in any species. **The real instance on this line is worse than
+a flat prior and was already found this morning**: that anchor does not measure microglia at all, so the
+irreplaceable population is priced at zero, below the support of any prior.
+
+294 guards pass across the store, the budget and the regimen. No row moved.
+
 
 ## 2027-01-02 15:45 -- THE CNS AXIS IS REPRESENTED THREE WAYS AND THE GATE SUMS THE EMPTY ONE
 

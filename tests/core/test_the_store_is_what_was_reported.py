@@ -766,12 +766,18 @@ def test_the_harm_table_is_censused_in_both_directions():
     )
     assert "SPLEEN, LIVER AND\nLUNG".replace("\n", " ") in mech["THE_ONE_THAT_BITES"].replace("\n", " ")
     empty = r["EMPTY_COLUMNS_THAT_READ_AS_PASSING_WITHOUT_BEING_ASKED"]
-    assert "SEIZURE" in empty["columns"], (
-        "the programme irradiates a brain holding a mass and nothing is charged on that column"
-    )
-    assert "ZERO IS THE SMALLEST CHARGE" in empty["the_reading"].replace("\n", " "), (
-        "where a column reads zero no rate-to-share mapping is needed to condemn it"
-    )
+    # RE-POINTED 2027-01-02. This guard asserted "SEIZURE" in empty["columns"], which DEFENDED A FINDING
+    # THAT WAS WITHDRAWN: the census read only the primary axis, and radiation carries 0.55 on SEIZURE as
+    # a secondary charge. Pinned to the conclusion, it would have blocked its own correction. Now pinned
+    # to the REASON -- that a zero column condemns itself without any rate-to-share mapping -- which is
+    # the part that survives whatever the table contains.
+    reading = next(v for k, v in empty.items()
+                   if isinstance(v, str) and "ZERO IS THE SMALLEST CHARGE" in v.replace("\n", " "))
+    assert reading, "where a column reads zero no rate-to-share mapping is needed to condemn it"
+    if "SEIZURE" in empty["columns"]:
+        raise AssertionError(
+            "SEIZURE reads empty again, which means the census has gone back to the primary axis alone "
+            "or radiation's secondary charge has been removed; check which before reporting it")
     assert "column per organ it reaches" in r["AGENTS_THE_PROGRAMME_GIVES_WITH_NO_COLUMN"], (
         "the three fields share one column and irradiate more than one organ, which is why the eye was "
         "charged nothing"
@@ -4772,3 +4778,49 @@ def test_the_two_toxicity_scales_are_never_compared_and_the_gates_cns_sum_is_mar
     assert "internally consistent" in corr and "not the gate's arithmetic" in corr, (
         "the brief's filter is consistent within its own representation and is still not the gate's; "
         "collapsing either half misstates what a candidate passing the brief has established")
+
+
+def test_the_harm_census_reads_both_axes_and_its_withdrawn_empty_column_finding_stays_withdrawn():
+    """The census built its organ map from the first Organ-typed field, which is the primary axis, so
+    every secondary_axis charge was invisible and it reported three columns as carrying no agent at all.
+    All three are charged. Asserts the census now reads both axes, that no column is empty once they are
+    counted, and that the withdrawn 'SEIZURE IS NOT HONEST' reading is marked as withdrawn wherever it
+    still appears -- never that it is absent, since a withdrawal must quote what it withdraws.
+    """
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    from canine_dsp.core import toxicity as tox
+    from canine_dsp.core.toxicity import Organ
+
+    charged = set()
+    for p in tox.PROFILES.values():
+        charged.add(p.axis.name)
+        if p.secondary_axis is not None:
+            charged.add(p.secondary_axis.name)
+    uncharged = sorted(o.name for o in Organ if o.name not in charged and o.name != "NONE")
+
+    census = thm.the_harm_table_censused_both_directions()
+    reported = census["EMPTY_COLUMNS_THAT_READ_AS_PASSING_WITHOUT_BEING_ASKED"]["columns"]
+    assert sorted(reported) == uncharged, (
+        "the census must agree with a count that reads BOTH axes; if it drifts back to the primary axis "
+        "alone it will again report charged organs as unmetered")
+
+    assert tox.PROFILES["radiation"].secondary_axis is Organ.SEIZURE, (
+        "the withdrawal below rests on radiation actually carrying a seizure charge; if that charge is "
+        "ever removed the original finding becomes true again and must be un-withdrawn")
+
+    block = census["EMPTY_COLUMNS_THAT_READ_AS_PASSING_WITHOUT_BEING_ASKED"]
+    withdrawal = next(v for k, v in block.items() if "WITHDRAWN" in k)
+    assert "NOT ONE COLUMN IN THE TABLE IS EMPTY" in withdrawal
+    for key, value in block.items():
+        if "SEIZURE IS NOT HONEST" in str(value):
+            assert "WITHDRAWN" in key or "WITHDRAWN" in str(value) or "FALSE" in str(value), (
+                f"the withdrawn reading survives under {key!r} with nothing marking it withdrawn; a "
+                "withdrawal quotes what it withdraws, so the test is that every appearance is marked")
+
+    out = thm.the_harm_census_counted_only_each_agents_worst_organ()
+    admitting = next(v for k, v in out.items() if "COSTS THE SEARCH BRIEF" in k)
+    assert "WAS ADMITTING" in admitting, (
+        "the point is not that the one-axis filter was incomplete but that a fourth agent passes it and "
+        "fails the real accounting; an incomplete filter that excludes correctly is a different defect")
+    assert "0.00 on CNS_LOCAL against 0.20 of room" in admitting, (
+        "name the agent's own numbers, or the next session re-derives them")

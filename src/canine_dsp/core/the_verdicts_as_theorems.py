@@ -1994,11 +1994,17 @@ def the_harm_table_censused_both_directions() -> dict:
     from . import toxicity as tox
     from .toxicity import Organ
 
+    # CORRECTED 2027-01-02: this census read the FIRST Organ-typed field and stopped, which is the
+    # PRIMARY axis, so it was blind to every secondary_axis charge in the table. See
+    # the_harm_census_counted_only_each_agents_worst_organ() below for what that cost.
     by_organ: dict[str, list[str]] = {o.name: [] for o in Organ}
+    by_organ_primary_only: dict[str, list[str]] = {o.name: [] for o in Organ}
     for name, profile in tox.PROFILES.items():
-        organ = next(getattr(profile, f.name) for f in dataclasses.fields(tox.ToxicityProfile)
-                     if isinstance(getattr(profile, f.name), Organ))
-        by_organ[organ.name].append(name)
+        by_organ[profile.axis.name].append(name)
+        by_organ_primary_only[profile.axis.name].append(name)
+        if profile.secondary_axis is not None:
+            by_organ[profile.secondary_axis.name].append(name)
+    del dataclasses
 
     mechanism_labelled = ("IMMUNE_MEDIATED", "METABOLIC", "PROCEDURAL")
     empty = [o for o, agents in by_organ.items() if not agents and o != "NONE"]
@@ -2021,7 +2027,17 @@ def the_harm_table_censused_both_directions() -> dict:
         },
         "EMPTY_COLUMNS_THAT_READ_AS_PASSING_WITHOUT_BEING_ASKED": {
             "columns": empty,
-            "the_reading": (
+            "*** 2027-01-02: THE READING BELOW IS WITHDRAWN AND THE CENSUS THAT PRODUCED IT WAS BLIND ***": (
+                "THE THREE COLUMNS IT CALLS EMPTY -- RENAL, SEIZURE AND CARDIAC -- ARE ALL CHARGED, EACH "
+                "ON A secondary_axis THIS CENSUS DID NOT READ: carboplatin 0.20 RENAL, radiation 0.55 "
+                "SEIZURE, osmotic disruption 0.60 SEIZURE, lisavanbulin 0.35 SEIZURE, ribociclib 0.50 "
+                "CARDIAC. ONCE SECONDARY CHARGES ARE COUNTED NOT ONE COLUMN IN THE TABLE IS EMPTY. The "
+                "sentence below saying SEIZURE IS NOT HONEST because no field is charged on it is FALSE: "
+                "radiation's own source field says in plain words that the seizure load 'is now CARRIED ON "
+                "A SHARED AXIS with osmotic disruption rather than described in a note'. A later session "
+                "wrote the charge and this census never saw it. Kept visible rather than deleted, because "
+                "the withdrawn reading is what a guard must not re-assert."),
+            "the_reading_AS_WITHDRAWN": (
                 "RENAL, SEIZURE and CARDIAC carry no agent at all. CARDIAC is honest -- this line has "
                 "already stated that the only cardiac liability on its forward list is a co-loaded "
                 "inhibitor charged to an otherwise unloaded heart, so the empty column is a true zero. "
@@ -7808,8 +7824,8 @@ def the_interstitial_route_scored_against_brain_tissue() -> dict:
 #: 100 rather than 99 because the census function below is itself one of them, and it is reached.
 #: That is the only legitimate reason this number moves; every other movement means a proposition
 #: was added or lost and the census must be re-run rather than the constant edited.
-PUBLIC_THEOREMS = 119
-THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 119
+PUBLIC_THEOREMS = 120
+THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 120
 THEOREMS_STILL_OWED_A_CONSUMER = 0
 
 
@@ -8991,6 +9007,68 @@ def the_cns_axis_is_represented_three_ways_and_the_gate_sums_the_empty_one() -> 
             "No row moves and no count moves. One relayed check came back clean, one false alarm of "
             "mine was stopped before it was reported, and one real looseness in the survivability "
             "gate is now written down with the quantity it needs named."),
+    }
+
+
+def the_harm_census_counted_only_each_agents_worst_organ() -> dict:
+    """The spleen line relayed that an organ with no meter trivially has room, and that this line's
+    own aiding agent was the first to load the normal-brain axis at all. Grepped this branch first, per
+    the standing rule, and found the census already here -- then found the census itself was blind.
+    """
+    from . import toxicity as tox
+
+    rad = tox.PROFILES["radiation"]
+    second = {n: (p.secondary_axis.name, p.secondary_fraction)
+              for n, p in tox.PROFILES.items() if p.secondary_axis is not None}
+
+    return {
+        "*** THE CENSUS READ EACH AGENT'S WORST ORGAN AND STOPPED ***": (
+            "the_harm_table_censused_both_directions built its organ map by taking the FIRST Organ-typed "
+            f"field of each profile, which is the primary axis, so all {len(second)} secondary_axis "
+            "charges in the table were invisible to it. It reported RENAL, SEIZURE and CARDIAC as columns "
+            "with no agent at all. ALL THREE ARE CHARGED, EACH ON A SECONDARY AXIS, AND ONCE THOSE ARE "
+            "COUNTED NO COLUMN IN THE TABLE IS EMPTY. The census that exists to find unmetered organs was "
+            "itself reading one field of two."),
+
+        "*** AND THE FINDING IT PRODUCED IS NOW WITHDRAWN, IN THE DIRECTION THAT FLATTERS THE RECORD ***": (
+            "It recorded 'SEIZURE IS NOT HONEST: the programme irradiates a brain that holds a mass, and "
+            "the column exists for exactly that, yet no field is charged on it.' RADIATION CARRIES 0.55 ON "
+            "SEIZURE AND ITS OWN source FIELD SAYS SO: the load 'is now CARRIED ON A SHARED AXIS with "
+            "osmotic disruption rather than described in a note'. A later session wrote the charge, and the "
+            "census never saw it, so this branch has been carrying a false defect against itself. That is "
+            "the rarer direction -- a blind check is usually generous -- and it still had to be corrected, "
+            "because a record that condemns itself wrongly sends the next session to repair what is already "
+            "right."),
+
+        "*** WHAT IT COSTS THE SEARCH BRIEF, AND THIS HALF RUNS AGAINST THE PROGRAMME ***": (
+            "The brief filtered candidates on CNS_LOCAL ALONE: radiation holds 0.80, so 0.20 is free, and "
+            "the three agents loading that axis ask 0.25, 0.40 and 0.70, so none fits. That conclusion "
+            "survives. WHAT DOES NOT IS THE FILTER: A FOURTH AGENT IN THE SAME TABLE LOADS NOTHING ON "
+            "CNS_LOCAL AT ALL AND WOULD THEREFORE HAVE PASSED -- intra-arterial with osmotic disruption, "
+            "0.00 on CNS_LOCAL against 0.20 of room. IT FAILS ONLY WHEN SEIZURE IS COUNTED: 0.60 against "
+            "radiation's 0.55 is 1.15 of one axis. SO THE ONE-AXIS FILTER WAS NOT MERELY INCOMPLETE, IT "
+            "WAS ADMITTING. A filter that excludes correctly on the axis it reads and passes an agent that "
+            "fails on the axis it does not read is worse than no filter, because it carries the authority "
+            "of having been applied."),
+
+        "the_axis_condition_restated_over_both_axes": (
+            f"Radiation occupies CNS_LOCAL {rad.budget_fraction:.2f} and SEIZURE {rad.secondary_fraction:.2f}, "
+            f"leaving 0.20 and {1 - rad.secondary_fraction:.2f}. AN ADDED AGENT MUST FIT IN BOTH AT ONCE. "
+            "Intrathecal sustained release 1.20 / 0.55; lisavanbulin 1.50 / 0.90; arginine depletion 1.05 / "
+            "0.55; intra-arterial with osmotic disruption 0.80 / 1.15. EVERY ONE OVER ON AT LEAST ONE AXIS. "
+            "The brief's requirement is therefore stricter than it was published as: a covering rather than "
+            "an addition, or a load at or under 0.20 on CNS_LOCAL AND 0.45 on SEIZURE."),
+
+        "why_a_second_axis_was_there_to_be_missed_at_all": (
+            "durable_regimen records that before the seizure axis existed, radiation sat on CNS_LOCAL and "
+            "osmotic disruption on PROCEDURAL, 'so they could never add and the model called the' pair "
+            "admissible. THE SHARED AXIS WAS ADDED PRECISELY SO TWO AGENTS IRRITATING ONE BRAIN WOULD SUM. "
+            "The repair worked and the census could not see it, which is the shape this branch keeps "
+            "finding: THE FIX LANDS IN ONE LAYER AND THE CHECK READS ANOTHER."),
+
+        "closes_nothing": (
+            "No row moves. One false defect is withdrawn, one real looseness in the brief is corrected "
+            "against the programme, and the census now reads both axes."),
     }
 
 
