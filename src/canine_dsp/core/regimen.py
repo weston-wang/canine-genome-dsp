@@ -154,6 +154,18 @@ class Agent:
                                       # A BETTER ONE, and a multiplier wired to efficacy alone would manufacture a
                                       # closure out of nothing. Default False so the unsafe reading is never the
                                       # silent one -- an agent must CLAIM selectivity, with evidence, to get it.
+    enhancement_is_primed_systemically: bool = False
+                                      # M.233. WHERE the fold has to be delivered. FALSE, the conservative default,
+                                      # means the enhancer must be PRESENT where the killing happens, so the fold is
+                                      # scaled by THIS agent's own access in the compartment being scored. TRUE means
+                                      # the enhancer changes a trafficking effector cell's STATE in the blood and the
+                                      # state travels with the cell into the compartment, so access does not throttle
+                                      # it. Forced by a candidate whose measured human CSF-to-plasma ratio is 1.3-2.4%
+                                      # (PMID 35732975) while M.231 applied every fold FLAT -- at full strength in a
+                                      # compartment the drug barely enters. NOT the double-duty defect M.120 bars:
+                                      # that rule is about one flag driving an efficacy term AND a harm term, whereas
+                                      # access here scales two EFFICACY terms (the agent's own kill and its fold),
+                                      # which is the same physical fact twice and is correct. Never defaulted True.
     raises_antigen_density: str = ""   # M.228. WHICH antigen this agent RAISES on the tumour cell, e.g. "CD20".
                                       # The inverse of Escape.removes_antigen, and a FIELD OF ITS OWN rather than a
                                       # reuse of an existing flag: M.120 established that `efflux_substrate` drives

@@ -10154,3 +10154,69 @@ both attenuates the effect and confers resistance, which would be a resistance m
 
 Not claimed: that a 2-fold enhancement exists. M.231's window says what would be affordable and nothing about what is
 deliverable; confusing the two would be reading a trade-off at its free end, the M.221 defect.
+
+## M.233 — the sensitiser's fold has to be DELIVERED, and the access is what binds
+
+**Row state: B CNS open at M.147, open now. Nothing scored, nothing reported.**
+
+M.232 ended "the fold is the whole question and it is unread". **That is withdrawn here, before it reached
+anyone.** The fold is now read and it is not the question.
+
+**The fold, from the right shape of trial.** AUGMENT (PMID 30897038, doi 10.1200/JCO.19.00010), read in full via
+PMC7035866: phase III, 358 patients, lenalidomide + rituximab vs **placebo** + rituximab. Both arms get the same
+rituximab, so the contrast isolates what the second agent does to the first — which is what an enhancement factor
+means. PFS 39.4 vs 14.1 months, HR 0.46; the paper's own investigator reading is 25.3 vs 14.3, HR 0.51, and it
+names that gap as a limitation, so the bracket **1.77–2.79** is carried rather than the flattering end.
+**It is a CEILING, not a value** (rule 21(c)): lenalidomide has its own cereblon-dependent antilymphoma activity,
+so the arm difference contains direct kill *plus* enhancement. The decomposition exists and is unread — the same
+paper cites a trial of the combination against **lenalidomide alone**. Counterweight carried with it: in the
+marginal-zone subgroup (n=63) the hazard ratio is **1.00** — a class effect that vanishes in one B-cell histology.
+
+**And the fold was never binding. The access is, and it is measured twice, in the compartment at issue.**
+- **Human: CSF-to-plasma 1.3–2.4%**, three patients, oral 20 mg — the same dose and route AUGMENT used
+  (PMID 35732975, doi 10.1007/s00277-022-04893-w, Tokai University / Showa Pharmaceutical University). The
+  mechanism is named in the same paper: influx permeability an order of magnitude below thalidomide and
+  pomalidomide in a monkey BBB model and human placental cells. MEASURED / ABSTRACT_ONLY.
+- **Primate: 11%**, and detected in only 2 of 3 animals (PMID 22109830, PMC3685292). MEASURED / ABSTRACT_ONLY.
+- Rule 14 prefers the agent's own numbers even when worse: **the human figure governs and is the unfavourable one.**
+
+**A defect in M.231, mine, that only a candidate like this could expose.** `_effective_agents_for` applied every
+fold **flat**, with no access term — granting a drug that reaches 1.3–2.4% of the compartment the whole of a
+2.8-fold enhancement inside it. **Direction flattering.** All five of M.231's controls ran at access 1.0, and a
+mechanic tested only at full access cannot show that it ignores access (M.224's shape one level up). Repaired:
+delivered fold is `1 + (f−1)·access` unless the agent claims `enhancement_is_primed_systemically`.
+**The harm side deliberately stays at the nominal fold** — a systemically dosed drug reaches marrow, liver and
+lung at full plasma concentration whatever its CSF ratio is, so **poor compartment access is a pure liability**:
+it cuts the benefit and leaves the cost untouched. Noted in the docstring so it is not "fixed" later.
+
+**The class constant would have flipped the sign.** The histiocyte line asked every line to grep access constants
+keyed by class rather than agent. Here it is `SMALL_MOLECULE_ACCESS = {SYSTEMIC: 1.0, CNS: 0.05}` — one figure for
+every small molecule in the pool. Lenalidomide's own measurement is 2–4× *lower*. Computed: kill reaching E5 is
+**0.0950/day at the class constant against growth 0.0903**, and **0.0892/day at the drug's own low end**. The class
+figure puts the margin above growth and the measurement puts it below. The class spans 1.3% to 42% across three
+compounds measured in one assay, so there is no defensible class value for an IMiD.
+
+**The bifurcation, computed at both ends by the verdict path.** Kill reaching E5 (stored B CNS doses, floor rate
+0.119): baseline 0.0872 → concurrent 0.0892 / 0.0909 (human low / high) → 0.1044 (primate) → **0.2436 primed**.
+Against growth 0.0903 that is **+0.0006/day concurrent and +0.1533/day primed**, at the fold's own *ceiling*.
+A 0.7% margin is a tie, not a clearing. **So the row turns entirely on which state the enhancement is in and not
+at all on the size of the fold** — even the ceiling cannot carry the concurrent reading, and a fold well below it
+still carries the primed one. Controls that could have failed: factor 1.0, access 0.0, and a wrong-axis enhancer
+each leave the kill at 0.0872 exactly; the interpolated values were produced by passing the raw fold and real
+access to the verdict path, then checked against independent arithmetic.
+
+**So the candidate moves within the class, and rule 15's comparison is measured rather than argued.** Ogiya puts
+lenalidomide, thalidomide and pomalidomide through the *same* two assays and names the structural difference;
+lenalidomide is an order of magnitude lower than both. And the class has an **outcome in this row's own
+compartment and disease**: pomalidomide + dexamethasone in relapsed/refractory primary CNS and vitreoretinal
+lymphoma (PMID 30262659, PMC6265643) — ORR 48% of 25, with **6 complete responses**, MTD cohort 50% with 5 CR.
+Complete responses behind an intact blood-brain and blood-retina barrier outrank any plasma ratio inferred into it.
+**Confound named before use:** dexamethasone is independently active in CNS lymphoma and this line already gives
+prednisolone — M.206's confound with the roles reversed. **And it is a kill figure, not an enhancement figure**;
+the two must not be multiplied or substituted. Body UNREAD; nothing scored.
+
+**Owed next:** read PMC6265643 in full; read AUGMENT's lenalidomide-alone comparator to split own-kill from
+enhancement; find pomalidomide's own CSF ratio rather than a bound relative to lenalidomide's; run the rule-20(f)
+corrections sweep on all four sources — **not done, so every figure here is SWEPT AT ZERO**; enter nothing in the
+catalogue until then. Languages searched this pass: English; the governing human measurement comes from a
+Japanese cohort and Japanese institutions.

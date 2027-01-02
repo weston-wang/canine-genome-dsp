@@ -515,6 +515,15 @@ def _effective_agents_for(agents, escape):
     if enh:
         for e in enh:
             f, ax = float(e.enhancement_factor), e.enhances_axis
+            # M.233. THE FOLD IS DELIVERED, NOT DECLARED. M.231 applied `f` flat, which grants a sensitiser its
+            # full fold in a compartment it may barely enter -- and the first real candidate for this mechanic has
+            # a MEASURED human CSF-to-plasma ratio of 1.3-2.4%. Unless the agent claims that it primes a
+            # trafficking effector cell systemically (state travels with the cell), the fold is interpolated by
+            # the agent's own access: at access 1.0 it is f, at access 0 it is 1.0, i.e. inert. Linear because the
+            # underlying per-cell effect is a concentration-dependent enhancement with no measured shape; a shape
+            # would have to be measured before it could be claimed.
+            if not getattr(e, "enhancement_is_primed_systemically", False):
+                f = 1.0 + (f - 1.0) * float(e.access)
             out = [replace(a, potency=a.potency * f)
                    if (a is not e and getattr(a.axis, "name", str(a.axis)) == ax) else a
                    for a in out]
@@ -594,7 +603,17 @@ def _non_selective_enhancement_for(agents) -> dict:
     THIS IS THE HALF THAT MAKES THE MECHANIC HONEST. A sensitiser that acts on tumour and host alike delivers a
     larger dose, not a better one, so whatever it multiplies on the efficacy side it must multiply here too. An
     agent claiming `enhancement_is_selective=True` is exempt and owes evidence for the claim; the default is False so
-    that the unsafe reading is never the silent one."""
+    that the unsafe reading is never the silent one.
+
+    M.233, AND IT LOOKS LIKE A BUG BUT IS NOT, SO DO NOT "FIX" IT: this reads the NOMINAL `enhancement_factor`
+    while the efficacy side now reads the fold interpolated by the enhancer's compartment access. The asymmetry
+    is the physics. A systemically dosed drug reaches marrow, liver and lung at full plasma concentration
+    whatever its CSF ratio is, so the organs it injures see the whole fold while a sanctuary compartment sees
+    1.3-2.4% of it. POOR COMPARTMENT ACCESS IS THEREFORE A PURE LIABILITY -- it cuts the benefit and leaves the
+    cost untouched -- and making these two symmetrical would hand a badly penetrating sensitiser a harm discount
+    it has not earned. Where an enhancer is delivered INTO the compartment instead (intrathecal, intraventricular)
+    its access is 1.0 by construction and the two coincide again, which is the case this asymmetry is waiting for.
+    """
     out = {}
     for e in agents:
         ax, f = getattr(e, "enhances_axis", ""), float(getattr(e, "enhancement_factor", 1.0))
