@@ -8959,3 +8959,62 @@ grading scale and the per-arm denominators. Until then the stored 0.60 stands as
 resolved** than an hour ago: an unsourced literal carrying 86% of the axis that refused every candidate this
 session, which the canine series cannot bound, and whose one human figure is second-hand, from the wrong modality,
 at n=33, and possibly of a narrower syndrome. No direction is claimed.
+
+## M.211 -- THE AXIS FIGURE I QUOTED ALL SESSION IS A NOMINAL SUM, AND THE MARIZOMIB REFUSAL DOES NOT HOLD IN THE FORM M.207 GAVE IT
+
+Stored as `lymphoma_nominal_versus_charged.py`, one guard. Row open at M.147, open now. Nothing reported.
+
+**HOW IT SURFACED.** Sweeping the chronic intrathecal cytarabine charge 0.60 -> 0.63 -> 0.84 -> 2.01 left the
+budget `ok=True` at both levels throughout. M.208's own rule says a flat sweep is the shape of a patch that did
+not take, so the positive control ran first: `profile_for` returns the shared object and `budget_ok`'s cache is
+fingerprinted on the profiles (the M.119 fix), so the mutation *was* seen. **The flatness is real, and the cause
+is that the pump's dose in the stored programme is 0.094842, not 1.0.**
+
+Enumerating every axis of every live agent -- `axis`, `secondary_axis` *and* `extra_loads`, which is what the two
+relayed warnings asked for: antibody CNS_LOCAL 0.10 at dose 1.0; pump CNS_LOCAL 0.60 at dose 0.0948; thiotepa
+MARROW 1.00 **and** GI 0.30; CAR-T IMMUNE_MEDIATED 0.35. No hidden secondary charge on this programme.
+
+**CORRECTION ONE: 0.700 IS A NOMINAL SUM AT FULL DOSE.** The nominal charge is 0.10 + 0.60x0.0948 = **0.157**,
+which is exactly the CNS_LOCAL 0.157 M.181 recorded as the central load. Measured from the store: `budget_ok` on
+the stored programme returns worst axis **IMMUNE_MEDIATED 0.8276** at level 0.50 and **MARROW 0.9801** at level
+0.90. **CNS_LOCAL is not the binding axis on the open row at the doses the programme gives.** At pump dose 1.0 it
+does bind, at 1.2202, `ok=False` -- that is the state my 0.700 described, and the programme is not in it. The
+pump is still 86% of the *nominal* axis and its source still reads ASSUMED; what does not survive is the gloss
+"86% of the axis that refused every candidate", because at the stored doses that axis refused nobody.
+
+**CORRECTION TWO: THE REFUSAL.** M.207 said "0.700 + 0.3977 = 1.0977 -- it exceeds 1.0 on the nervous-system
+excess alone ... the refusal holds at either quantile." Run the way the model charges it, with marizomib's
+measured excess carried by a full-dose CNS_LOCAL agent so nothing is attenuated:
+
+| charged | level 0.50 | level 0.90 |
+|---|---|---|
+| nothing added | ok=True, IMMUNE_MEDIATED 0.8276 | ok=True, MARROW 0.9801 |
+| + nervous-system excess 0.3977 | ok=True, IMMUNE_MEDIATED 0.8276 | ok=True, MARROW 0.9801 |
+| + psychiatric too, 0.7434 | ok=True, CNS_LOCAL 0.9017 | **ok=False, CNS_LOCAL 1.5774** |
+
+**The nervous-system excess alone does not break the budget at either quantile -- it does not even move the
+binding axis.** The refusal needs both excesses *and* the conservative quantile. **So marizomib returns to
+UNSCORED rather than refused**: not division-gated, marrow sparing confirmed in a 749-patient phase 3 body, harm
+now measured. What is *not* withdrawn: the brain-penetration coupling (the trialists' own inference), the refusal
+at the conservative quantile, and the 749-patient null whose stated cause bears on whether any kill figure may be
+credited. None of those is an axis refusal, which is what was reported. And the refusal depends on the Organ enum
+having **no PSYCHIATRIC member**, so both excesses stack on CNS_LOCAL; with its own budget neither would bind.
+
+**WHY NO PER-FIGURE CHECK COULD CATCH IT.** Every figure in M.207 was correct. The defect is that a nominal sum
+and a charged load are not the same kind of quantity, which is invisible to any check reading either one.
+Rule 18(c) exactly: **arithmetic in prose is not a verdict, even when every number in it is sourced, because
+prose does not know what the function multiplies.**
+
+**AND THE CHRONIC ANCHOR NOW EXISTS, RUNNING AGAINST THE PROGRAMME.** Three independent series of *repeated*
+intrathecal liposomal cytarabine, all under steroid prophylaxis: a randomised childhood-ALL trial
+([PMID 27571129](https://doi.org/10.1097/MPH.0000000000000642)) with arachnoiditis in all five initial patients
+on intrathecal prednisolone and, after switching to systemic dexamethasone, neurotoxicity in 6 of 9 patients
+(67%) against 3 of 28 (11%) on triple intrathecal therapy, p=0.002; 4 of 14 adults (28%) with grade 2-3
+neurotoxicity after a median 3.5 courses ([PMID 20953897](https://doi.org/10.1007/s11060-010-0428-x)); and 7 of
+33 prospectively monitored patients (21%) with conus medullaris/cauda equina syndrome, bladder and bowel
+incontinence, **resolving only incompletely over 9-30 months**
+([PMID 20953896](https://doi.org/10.1007/s11060-010-0435-y)). Implied loads 0.63 / 0.84 / 2.01. **The stored 0.60
+sits at or below the bottom of the measured range, so the ASSUMED figure was conservative-to-generous rather than
+inflated, and M.210's quarantined 4% is dead as a chronic figure.** All three are ABSTRACT_ONLY, so under rule
+21(b) the direction is recorded at once and the value is not substituted. Still owed: the pump profile's
+`dose_limiting_event` string cites the withdrawn PMID 25041580 anchor and needs the annotation the engager's got.

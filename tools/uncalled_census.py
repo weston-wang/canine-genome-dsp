@@ -182,6 +182,7 @@ _M146_GUARD = (
 )
 
 DECLARED = {
+    "the_nominal_and_charged_loads_are_distinguished_and_the_refusal_is_withdrawn": _M146_GUARD,
     "the_canine_anchor_is_withdrawn_and_the_human_one_is_quarantined": _M146_GUARD,
     "the_growth_freeze_is_conservative_and_the_spent_axis_is_mostly_assumed": _M146_GUARD,
     "the_duty_is_inert_here_and_the_T_CNS_robustness_is_recorded_not_reported": _M146_GUARD,
