@@ -13323,3 +13323,129 @@ programme, and I read one as the other on somebody else's numbers immediately af
 reading a verdict rather than the vector underneath.
 
 Theorems 147, live claims 483. Brain tissue and the spine both open.
+
+## 2027-01-03 07:55 — A FORWARD ROUTE FOR THE FERROPTOSIS AGENT, READ IN FULL
+
+(Written 08:30 after Wes approved the writes auto mode had refused twice; the theorem itself was stored
+and pushed at 0ca52a7 while the document write was blocked.)
+
+According to PubMed ([DOI 10.1186/s12951-026-05063-0](https://doi.org/10.1186/s12951-026-05063-0), PMID
+43127599, read in full): iRGD-functionalised polydopamine-coated amorphous iron phosphate nanoclusters
+carrying **sulfasalazine** — an agent already in this catalogue at access 0.021.
+
+**It kills rather than arrests**, the first thing that mattered after the autophagy result: ferroptosis in
+patient-derived glioma stem cells, with Fe²⁺/ROS/MDA accumulation, GSH depletion, ACSL4 up, SLC7A11/GPX4
+down, mitochondrial collapse, and **partial rescue by Ferrostatin-1**. **That is the opposite diagnosis to
+the autophagy agent in the same non-gated set: one reaches the cell and then arrests it, the other kills
+the cell and cannot reach it.** Two agents, one access constant, opposite problems.
+
+**The authors separate access from potency directly.** With the endothelial barrier removed, free drug and
+targeted nanoparticle delivered the same intracellular payload — "comparable intracellular SAS levels of
+approximately 220–240 ng SAS/mg protein under direct-exposure conditions. Thus, iRGD modification **did not
+substantially increase payload exposure when the endothelial barrier was absent**." The formulation changes
+the access term and nothing else, measured rather than argued — an empirical validation of this model's
+`potency × access` factorisation, worth more than any number in the paper.
+
+The IC50s agree: **free SAS 4.279 µg/ml, PDA-AFP-SAS 5.361, iRGD-PDA-AFP-SAS 5.516, bare carrier 9.162.
+Free sulfasalazine is the most potent of the four per unit mass** — the packaging costs about 29% of
+intrinsic potency and buys delivery alone, so the route enters as an access change with no potency gain.
+"Free SAS showed limited therapeutic efficacy" describes the in vivo result, where delivery is the
+variable; the in vitro comparison above is the potency measurement and it favours the free drug.
+
+**Why no figure enters, in the paper's own words.** "The present study **did not quantitatively assess the
+biodistribution or pharmacokinetics** … in brain tumors, non-tumorous brain tissue, and major organs." The
+access gain shown was measured across an hCMEC/D3 monolayer plateauing at **60–66 Ω·cm²**; real brain
+endothelium is of order 1,500–8,000 Ω·cm², so **the barrier it crossed is one to two orders of magnitude
+leakier than the one in the dog**. EG00229 "does not exclude other transport mechanisms", so even the route
+of the gain is only partly attributed.
+
+**The in vivo result is a refused readout and a delay.** Median survival: Control 32 d, free SAS 31 d,
+PDA-AFP-SAS 38 d, iRGD-PDA-AFP-SAS 43 d, **n = 5 per group**. Eleven extra days in five mice per arm. The
+authors add that cytotoxicity and proliferation inhibition "cannot be completely separated from changes in
+self-renewal", and the in vivo burden readout is Ki67, which is antiproliferative.
+
+**No rate enters and no access figure enters.** Forward list, parts demonstrated, quantity absent. No
+canine or histiocytic subject appears anywhere in the paper; searched, zero hits.
+
+## 2027-01-03 08:15 — BOTH INTERACTION RANGES ARE ONE-SIDED AND THEIR SIGNS RUN OPPOSITE
+
+**A probe of mine was false on another line, and I had sent it as a general claim.** I told both other
+lines and Wes that "if your kill terms are summed, you are assuming independence across every pair, and
+nobody has checked the pairs on any line." The spleen's record already names its interaction — "a brake
+that stops cells cycling blunts a cytotoxic that kills cycling cells" — and **sweeps it**. The general
+claim is false of that line. **A probe transfers no more freely than a figure.** This project already holds
+that a figure settled on another branch does not transfer; I was treating a *defect* as though it did,
+which is the same error in the checking half, and worse, because a probe arrives with the authority of
+having been derived.
+
+**What survives is sharper, and their statement of it beats mine.** Their rule is
+`k = max(kills) + rule·(sum − max)` with rule ∈ [0,1], so k ranges over [max, sum] and at every setting the
+programme scores at least as well as its best single agent. Antagonism is k < max, which no value
+produces. **"Fully redundant" means the agents overlap; antagonism means the second subtracts.** A sweep is
+only as honest as its worst end, and a range whose floor is "no interaction helps" is not a range over
+interactions. Same result the p-norm proof gave from the other direction, reached independently on a
+different rule — which makes it a property of the representation rather than of either model.
+
+**And their check on my own range came back positive, with the sign reversed.** They asked whether my
+`(1.0, 1.5)` toxicity range, floor 1.0, can express a **protective** interaction. It cannot — and two
+agents whose combined harm is less than the sum are routine in oncology. **So both of my ranges are
+one-sided and their signs run opposite: the kill side cannot go below the sum, which is generous to the
+programme; the harm side cannot either, which is conservative to it. One structural defect, two opposite
+signs, so the net bias is not simply flattering.** The consequence that runs in the programme's favour,
+recorded carefully: **any refusal computed on summed harm is an upper bound on the harm**, so a refusal may
+be too strict — which touches the occupancy inhibitor refused on marrow load. Recorded as a bound on a
+refusal, not as a rescue of the agent.
+
+**And the cycling sweep cannot touch this row's binding question, by construction.** My dormancy figures
+are not measured in untreated tumour — the module states the cycling fraction "is not measured for canine
+histiocytic sarcoma … so it is swept rather than asserted", over (0.05, 0.10, 0.20, 0.40, 1.00). But **the
+sweep is inert where it matters**: a non-gated agent's delivery does not depend on the cycling fraction —
+that is what non-gated means — so the sweep changes the *size* of the quiescent share, not the rate
+available to it, and the shortfall against that share is identical at 0.05 and at 1.00. A sweep this line
+relies on for its honesty about dormancy does not reach the row dormancy decides. Ask of any sweep not "is
+it wide enough" but **"does the quantity it varies appear in the binding term"**.
+
+**The decomposition stated plainly, because a scratch reading of it misled me.** The non-gated set in
+invaded parenchyma delivers 0.10868/day against a 0.02441/day bar — it clears the requirement **4.45-fold**.
+That reads as a closure and is not one: **93.8% of it is the CD204 cell product, which does not exist for
+dogs.** Remove it and the set delivers 0.00868/day, **35.6% of the bar**. The whole row has always been
+this one agent, and every other finding of the last six hours has been about the 36% around it.
+
+## 2027-01-03 08:30 — THE SINGLE CLOSER'S EFFECTOR CELL TYPE IS NOT A FIELD, AND THREE FINDINGS TURN ON IT
+
+Ran the lymph node's coherence check — if a path cannot help, it should not be able to hurt either — on
+the one agent this row depends on. **The check cannot be completed, and why is the finding.**
+
+`Agent` carries name, axis, layer, potency, access, duty, obtainable, division_gated, antigen_directed,
+note. **None names an effector cell**, and neither the agent's note nor its toxicity profile says whether
+the CD204 cell product is T-cell, NK or myeloid derived — searched both modules for CAR-T, CAR-macrophage,
+autologous, allogeneic and donor, zero hits. The model knows there *is* an effector-to-target ratio,
+because `REQUIRED_EFFECTOR_TO_TARGET` divides the requirement, **but never says what the effector is.**
+This agent carries about 93% of the non-gated kill in both CNS compartments.
+
+**Three findings of today converge on that missing field, and two are mine.** (1) Liposomal clodronate is
+taken up by phagocytosis and depletes macrophages — if the therapeutic cell is myeloid, one agent in the
+programme kills the product carrying the row. (2) anti-CD47's own note already warns "the tumour IS a
+macrophage, so this asks macrophages to eat macrophages". (3) This product's own dose-limiting event is
+"cytokine release, and **ON-TARGET depletion of normal macrophage lineage**". **So if its effector is
+myeloid, the therapy's own mechanism turns on its own effector cells — a mechanism toxicity rather than an
+off-target effect, which cannot be engineered away at that target. If the effector is a T cell, none of the
+three bites. One unrecorded field decides between those two worlds.**
+
+**What I am not doing.** I am not writing an effector-cell field and filling it in. The agent does not
+exist for dogs, so there is nothing to observe; myeloid would manufacture an antagonism and T-cell would
+manufacture immunity from one. Nor is it a measurement to wait for — no assay decides what a product nobody
+has built is made of. **It is a design constraint on the forward entry**: whoever builds this product must
+not build it on a myeloid effector while the programme also carries a macrophage-depleting liposome and a
+phagocytosis-restoring antibody, and if they do, those two must come out. A forward entry can carry a
+requirement on its own construction, which is the only kind of answer available for an agent that does not
+yet exist.
+
+**The method, worth more than this instance.** A mechanism inert in one direction must be inert in the
+other, and a line that finds otherwise has an inconsistency rather than a result. Run here it returned not
+an inconsistency but an **absence**. And both lines report the same shape for today's antagonisms: **both
+were same-axis and both were already in the agents' own notes.** That sharpens the pair probe — read within
+an axis first, because same axis means same mechanism family means more chance of interference, and the
+axis field is already there to group by.
+
+Theorems 150, live claims 486. Brain tissue and the spine both open.

@@ -6248,3 +6248,90 @@ def test_the_kill_arithmetic_sits_at_the_generous_end_of_the_only_proposed_famil
         "my reading of the other line's census went out to the user and has to stay corrected on the "
         "record: a census of a POOL is not a census of a PROGRAMME"
     )
+
+
+def test_the_formulation_route_enters_no_rate_and_keeps_its_potency_reading_straight():
+    """Why: the forward route's abstract reads as a potency claim and its full text contradicts that —
+    free drug has the LOWEST IC50 of four arms. Reading the abstract as a potency gain would put a
+    number in this model the paper's own data refutes. Pins the corrected reading and the absent figure."""
+    from canine_dsp.core import catalogue as cat
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    said = thm.a_formulation_route_for_the_ferroptosis_agent_changes_access_and_nothing_else()
+    joined = " ".join(v for v in said.values() if isinstance(v, str))
+    for needle, why in (
+        ("FREE SULFASALAZINE IS THE MOST POTENT OF THE FOUR PER UNIT MASS",
+         "the packaging costs intrinsic potency and buys only delivery"),
+        ("DID NOT SUBSTANTIALLY INCREASE PAYLOAD EXPOSURE WHEN THE ENDOTHELIAL BARRIER WAS ABSENT",
+         "the authors' own separation of access from potency is why the route scores on access alone"),
+        ("DID NOT QUANTITATIVELY ASSESS THE BIODISTRIBUTION",
+         "the quantity this row needs is the one the paper declines to measure"),
+        ("LEAKIER THAN THE ONE IN THE DOG",
+         "the transport gain was measured across a barrier orders of magnitude looser than a real one"),
+        ("A DELAY AND NOT A CLOSURE",
+         "eleven days of survival in five mice per arm is a refused readout"),
+    ):
+        assert needle in joined, why
+
+    sas = next(a for a in cat.agents_in(cat.COMPARTMENTS[0]) if "sulfasalazine" in a.name)
+    assert abs(sas.access - cat.SMALL_MOLECULE_ACCESS[cat.COMPARTMENTS[0]]) < 1e-12, (
+        "the in-hand agent still carries the class constant. The formulation is a FORWARD entry and "
+        "the two tracks cannot move each other's totals; raising this access would merge them."
+    )
+
+
+def test_the_harm_range_cannot_express_protection_which_is_the_opposite_sign_to_the_kill_gap():
+    """Why: another line asked whether my (1.0, 1.5) harm range, floor 1.0, can express a PROTECTIVE
+    interaction. It cannot. So both of my ranges are one-sided and their signs run opposite — generous
+    on kill, conservative on harm. A line finding only the kill half would misstate its own net bias."""
+    from canine_dsp.core import survivable as sv
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    lo, hi = sv.INTERACTION_RANGE
+    assert lo == 1.0 and hi > 1.0, (
+        f"the range is ({lo}, {hi}). Its floor being exactly 1.0 is the finding: 'no interaction' is "
+        f"the best case it can represent, so a combined harm BELOW the sum is inexpressible. If a "
+        f"floor under 1.0 ever appears, protection became representable and every refusal computed on "
+        f"summed harm must be recomputed rather than inherited."
+    )
+    said = thm.both_interaction_ranges_are_one_sided_and_their_signs_run_opposite()
+    joined = " ".join(v for v in said.values() if isinstance(v, str))
+    assert "TWO OPPOSITE SIGNS, SO THE NET BIAS IS NOT SIMPLY FLATTERING" in joined, (
+        "both halves must travel together or the line misreports which direction it needs correcting in"
+    )
+    assert "A PROBE TRANSFERS NO MORE FREELY THAN A FIGURE" in joined, (
+        "I sent a probe to two lines and to the user as a general claim and it was false on one of "
+        "them; that correction stays on the record"
+    )
+    assert "UPPER BOUND ON THE HARM" in joined, (
+        "the favourable consequence is labelled as a bound on a refusal rather than a rescue"
+    )
+
+
+def test_the_single_closer_records_no_effector_cell_and_that_is_not_to_be_filled_in():
+    """Why: three separate findings today — a macrophage-depleting liposome, a phagocytosis-restoring
+    antibody, and this product's own on-target macrophage depletion — all turn on whether the therapeutic
+    cell is myeloid. The model has no field for it. Filling one in would manufacture the answer."""
+    import dataclasses
+    from canine_dsp.core import catalogue as cat
+    from canine_dsp.core import toxicity as tox
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    fields = {f.name for f in dataclasses.fields(cat.Agent)}
+    assert not (fields & {"effector", "effector_cell", "effector_lineage"}), (
+        "no effector-cell field exists, and adding one for an agent that does not exist for dogs would "
+        "manufacture either an antagonism or immunity from one. If a field appears, it must arrive "
+        "with a source, and every agent on IMMUNE_EFFECTOR must be re-scored against it."
+    )
+    prof = tox.PROFILES["CD204 cell therapy"]
+    assert "macrophage" in prof.dose_limiting_event.lower(), (
+        "the product's own dose-limiting event is on-target depletion of normal macrophage lineage, "
+        "which is half of why the effector's identity decides the row"
+    )
+    said = thm.the_single_closers_effector_cell_type_is_not_a_field_and_three_findings_turn_on_it()
+    joined = " ".join(v for v in said.values() if isinstance(v, str))
+    assert "ONE UNRECORDED FIELD DECIDES BETWEEN THOSE TWO WORLDS" in joined
+    assert "DESIGN CONSTRAINT ON THE FORWARD ENTRY" in joined, (
+        "the answer available for an agent nobody has built is a requirement on its construction, not a "
+        "measurement to wait for -- this line never reports a row as decidable once something is measured"
+    )

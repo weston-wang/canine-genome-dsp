@@ -7824,8 +7824,8 @@ def the_interstitial_route_scored_against_brain_tissue() -> dict:
 #: 100 rather than 99 because the census function below is itself one of them, and it is reached.
 #: That is the only legitimate reason this number moves; every other movement means a proposition
 #: was added or lost and the census must be re-run rather than the constant edited.
-PUBLIC_THEOREMS = 148
-THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 148
+PUBLIC_THEOREMS = 150
+THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 150
 THEOREMS_STILL_OWED_A_CONSUMER = 0
 
 
@@ -11261,6 +11261,152 @@ def a_formulation_route_for_the_ferroptosis_agent_changes_access_and_nothing_els
             "opposite problems, so the constant is not a conservative simplification in either "
             "direction. Still owed: the same read for parthenolide and the statin, and no canine or "
             "histiocytic subject appears anywhere in this paper -- searched, zero hits for both."),
+    }
+
+
+def both_interaction_ranges_are_one_sided_and_their_signs_run_opposite() -> dict:
+    """Earned from another line's correction of a probe of mine that was FALSE on their model. The
+    correction is first because it went out to the user as a general claim."""
+    import math
+    from canine_dsp.core import catalogue as cat
+    from canine_dsp.core import dormancy
+    from canine_dsp.core import survivable as sv
+    from canine_dsp.core import radiation_depth as rd
+    from canine_dsp.core import escape_by_escape as ebe
+
+    lo, hi = sv.INTERACTION_RANGE
+    comp = cat.COMPARTMENTS[0]
+    ag = cat.agents_in(comp)
+    nong = [a for a in ag if not a.division_gated]
+    tot = sum(a.potency * a.access * a.duty for a in nong)
+    cell = next(a for a in nong if "CD204" in a.name)
+    ck = cell.potency * cell.access * cell.duty
+    req = 6.5 + cat.GROWTH_PER_DAY * rd.COURSE_DAYS / math.log(10)
+    bar = req / ebe.WINDOW_DAYS
+
+    return {
+        "*** A PROBE OF MINE WAS FALSE ON ANOTHER LINE, AND I HAD SENT IT AS A GENERAL CLAIM ***": (
+            "I told both other lines AND THE USER that 'if your kill terms are summed, you are "
+            "assuming independence across every pair, and nobody has checked the pairs on any line'. "
+            "THE SPLEEN LINE'S RECORD ALREADY NAMES ITS INTERACTION -- 'a brake that stops cells "
+            "cycling blunts a cytotoxic that kills cycling cells' -- AND SWEEPS IT, fully redundant to "
+            "fully independent. The general claim is false of that line. *** A PROBE TRANSFERS NO MORE "
+            "FREELY THAN A FIGURE. This project already holds that a figure settled on another branch "
+            "does not transfer; I had been treating a DEFECT as though it did, which is the same error "
+            "in the checking half rather than the claiming half, and it is worse because a probe "
+            "arrives with the authority of having been derived. *** Corrected here because the wrong "
+            "version reached the user."),
+
+        f"*** WHAT SURVIVES IS SHARPER, AND THEIR STATEMENT OF IT IS BETTER THAN MINE ***": (
+            f"Their rule is k = max(kills) + rule * (sum - max) with rule in [0, 1], so k ranges over "
+            f"[max, sum] and AT EVERY SETTING THE PROGRAMME SCORES AT LEAST AS WELL AS ITS BEST SINGLE "
+            f"AGENT. Antagonism is k < max(kills), which no value of the rule produces. *** 'FULLY "
+            f"REDUNDANT' MEANS THE AGENTS OVERLAP; ANTAGONISM MEANS THE SECOND SUBTRACTS. THEY ARE NOT "
+            f"THE SAME QUANTITY AND A SWEEP OVER THE FIRST IS NOT A SWEEP OVER THE SECOND. A SWEEP IS "
+            f"ONLY AS HONEST AS ITS WORST END, AND A RANGE WHOSE FLOOR IS 'NO INTERACTION HELPS' IS "
+            f"NOT A RANGE OVER INTERACTIONS. *** That is the same result the p-norm proof gave from the "
+            f"other direction, reached independently on a different rule, which is what makes it a "
+            f"property of the representation rather than of either model."),
+
+        f"*** AND THEIR CHECK ON MY OWN RANGE CAME BACK POSITIVE, WITH THE SIGN REVERSED ***": (
+            f"They asked whether my (1.0, 1.5) toxicity range, having 1.0 as its floor, can express a "
+            f"PROTECTIVE interaction. IT CANNOT. survivable.INTERACTION_RANGE = ({lo}, {hi}) spans 'no "
+            f"worse' to '{hi}x worse', and two agents whose combined harm is LESS than the sum are "
+            f"real and routine in oncology -- an organ protectant given with a cytotoxic is exactly "
+            f"that. *** SO BOTH OF MY RANGES ARE ONE-SIDED AND THEIR SIGNS RUN OPPOSITE: the kill side "
+            f"has no cross-agent term at all and therefore cannot go below the sum, which is GENEROUS "
+            f"to the programme; the harm side cannot go below the sum either, which is CONSERVATIVE to "
+            f"it. ONE STRUCTURAL DEFECT, TWO OPPOSITE SIGNS, SO THE NET BIAS IS NOT SIMPLY "
+            f"FLATTERING. *** The consequence that runs in the programme's favour and is therefore "
+            f"recorded carefully: ANY REFUSAL COMPUTED ON SUMMED HARM IS AN UPPER BOUND ON THE HARM, "
+            f"so a refusal may be too strict -- which touches the occupancy inhibitor refused on "
+            f"marrow load. Recorded as a bound on a refusal, not as a rescue of the agent."),
+
+        f"*** AND THE CYCLING SWEEP CANNOT TOUCH THIS ROW'S BINDING QUESTION, BY CONSTRUCTION ***": (
+            f"Applying their parent-state point to my own dormancy figures: mine are NOT measured in "
+            f"untreated tumour -- dormancy.py states the cycling fraction 'is not measured for canine "
+            f"histiocytic sarcoma ... so it is swept rather than asserted', over "
+            f"{dormancy.CYCLING_FRACTION_SWEEP}. So that specific trap is already closed here. BUT THE "
+            f"SWEEP IS INERT WHERE IT MATTERS: a non-gated agent's delivery does not depend on the "
+            f"cycling fraction at all -- that is what non-gated MEANS -- so the sweep changes the SIZE "
+            f"of the quiescent share and not the rate available to it, and the shortfall against that "
+            f"share is identical at 0.05 and at 1.00. *** A SWEEP THIS LINE RELIES ON FOR ITS HONESTY "
+            f"ABOUT DORMANCY DOES NOT REACH THE ROW DORMANCY DECIDES. Worth asking of any sweep: not "
+            f"'is it wide enough' but 'does the quantity it varies appear in the binding term'. ***"),
+
+        f"*** THE DECOMPOSITION STATED PLAINLY, BECAUSE A SCRATCH READING OF IT MISLED ME ***": (
+            f"The non-gated set in invaded parenchyma delivers {tot:.5f}/day against a bar of "
+            f"{bar:.5f}/day -- it CLEARS the requirement {tot/bar:.2f}-fold. That reads as a closure "
+            f"and is not one: {ck/tot*100:.1f}% of it is the CD204 cell product, which this "
+            f"catalogue's own note calls 'structurally the best answer in this project' and which DOES "
+            f"NOT EXIST FOR DOGS. Remove it and the set delivers {tot-ck:.5f}/day, "
+            f"{(tot-ck)/bar*100:.1f}% of the bar. *** THE WHOLE ROW HAS ALWAYS BEEN THIS ONE AGENT, "
+            f"AND EVERY OTHER FINDING OF THE LAST SIX HOURS HAS BEEN ABOUT THE 36% AROUND IT. Stated "
+            f"here because a scratch print of the summed figure read MEETS, and a figure that reads as "
+            f"a closure for the wrong reason is exactly what this project's store-versus-report rule "
+            f"exists to catch. ***"),
+    }
+
+
+def the_single_closers_effector_cell_type_is_not_a_field_and_three_findings_turn_on_it() -> dict:
+    """Found by running another line's coherence check -- if a path cannot help, it should not be able
+    to hurt either -- on the one agent this row depends on. The check cannot be completed, and why
+    it cannot is the finding."""
+    import dataclasses
+    from canine_dsp.core import catalogue as cat
+    from canine_dsp.core import toxicity as tox
+
+    fields = [f.name for f in dataclasses.fields(cat.Agent)]
+    prof = tox.PROFILES["CD204 cell therapy"]
+
+    return {
+        "*** THE ONE AGENT THIS ROW RESTS ON DOES NOT RECORD WHAT CELL DOES THE KILLING ***": (
+            f"Agent carries exactly these fields: {', '.join(fields)}. NONE OF THEM NAMES AN EFFECTOR "
+            f"CELL, and neither the agent's note nor its toxicity profile says whether the CD204 cell "
+            f"product is T-cell, NK or MYELOID derived -- searched both modules for CAR-T, "
+            f"CAR-macrophage, autologous, allogeneic and donor, zero hits. The model knows there IS an "
+            f"effector-to-target ratio, because REQUIRED_EFFECTOR_TO_TARGET divides the requirement, "
+            f"BUT IT NEVER SAYS WHAT THE EFFECTOR IS. *** THIS AGENT CARRIES ABOUT 93% OF THE "
+            f"NON-GATED KILL IN BOTH CNS COMPARTMENTS. The project rule says a row with a single "
+            f"closer is one correction from opening; THE CORRECTION THAT WOULD OPEN THIS ONE IS NOT "
+            f"CURRENTLY EXPRESSIBLE. ***"),
+
+        "*** THREE FINDINGS OF TODAY CONVERGE ON THAT MISSING FIELD, AND TWO ARE MINE ***": (
+            f"(1) liposomal clodronate is taken up by phagocytosis and DEPLETES macrophages -- if the "
+            f"therapeutic cell is myeloid, one agent in the programme kills the product carrying the "
+            f"row. (2) anti-CD47's own note already warns 'the tumour IS a macrophage, so this asks "
+            f"macrophages to eat macrophages' -- the same hazard, already written down for a different "
+            f"agent. (3) This product's own dose-limiting event is "
+            f"'{prof.dose_limiting_event}' -- ON-TARGET DEPLETION OF NORMAL MACROPHAGE LINEAGE. *** SO "
+            f"IF ITS EFFECTOR IS MYELOID, THE THERAPY'S OWN MECHANISM TURNS ON ITS OWN EFFECTOR CELLS, "
+            f"AND THE SELF-LIMITING LOOP IS THE AGENT'S MECHANISM RATHER THAN AN OFF-TARGET EFFECT, "
+            f"WHICH THIS PROJECT REQUIRES BE SAID BECAUSE IT CANNOT BE ENGINEERED AWAY AT THAT TARGET. "
+            f"If the effector is a T cell, none of the three bites. ONE UNRECORDED FIELD DECIDES "
+            f"BETWEEN THOSE TWO WORLDS. ***"),
+
+        "*** WHAT I AM NOT DOING, AND THE REASON IS THE SAME ONE AS EVERY OTHER REFUSAL TODAY ***": (
+            "I am NOT writing an effector-cell field and filling it in. The agent does not exist for "
+            "dogs, so there is nothing to observe; choosing myeloid would manufacture an antagonism "
+            "and choosing T-cell would manufacture immunity from one, and either would be the tuning "
+            "this project bars. NOR is this a measurement to be waited for -- no assay decides what a "
+            "product nobody has built is made of. *** IT IS A DESIGN CONSTRAINT ON THE FORWARD ENTRY, "
+            "AND THAT IS HOW IT IS RECORDED: whoever builds this product must not build it on a "
+            "myeloid effector while this programme also carries a macrophage-depleting liposome and a "
+            "phagocytosis-restoring antibody, and if they do, those two agents must come out. A "
+            "FORWARD ENTRY CAN CARRY A REQUIREMENT ON ITS OWN CONSTRUCTION, WHICH IS CHEAPER THAN ANY "
+            "MEASUREMENT AND IS THE ONLY KIND OF ANSWER AVAILABLE FOR AN AGENT THAT DOES NOT EXIST. ***"),
+
+        "*** THE METHOD, WHICH CAME FROM ANOTHER LINE AND IS WORTH MORE THAN THIS INSTANCE ***": (
+            "Their coherence check: 'an inducer cannot HELP that lineage (identical months ago), "
+            "stripping cannot HURT it (identical today). Same path, opposite signs -- if stripping had "
+            "bitten where induction could not help, one section would be wrong.' *** A MECHANISM THAT "
+            "IS INERT IN ONE DIRECTION MUST BE INERT IN THE OTHER, AND A LINE THAT FINDS OTHERWISE HAS "
+            "AN INCONSISTENCY RATHER THAN A RESULT. *** Run here it did not return an inconsistency; "
+            "it returned an ABSENCE, which is the other thing the check can find. And both lines "
+            "report the same shape for the antagonisms found today: BOTH WERE SAME-AXIS AND BOTH WERE "
+            "ALREADY IN THE AGENTS' OWN NOTES. That sharpens the pair probe into something cheaper "
+            "still -- READ WITHIN AN AXIS FIRST, because same axis means same mechanism family means "
+            "more chance of interference, and the axis field is already there to group by."),
     }
 
 
