@@ -8187,3 +8187,54 @@ be. Whether this line should carry it as a stratum is a separate question and is
 
 None of this is about the CNS, none is about a vaccine arm specifically, and none is read past its abstract. **The
 class stays open with its strongest member unread.**
+
+## M.194 — can a vaccine reach the CNS? The proxy is measured, and it does not transfer to this row.
+
+Rule 14 applied: the concept "does a vaccine reach the CNS" has an operational proxy somebody has already
+assayed — **is the target antigen selectively lost in recurrent intracranial tumour after peripheral
+vaccination**, because antigen loss under selective pressure is only possible if the response acted there.
+Searching the concept returned nothing; searching the proxy found Sampson et al., PMID 20921459 / PMC3020702,
+[doi 10.1200/JCO.2010.28.6963](https://doi.org/10.1200/JCO.2010.28.6963) — an intradermal EGFRvIII peptide vaccine
+in newly diagnosed GBM, reporting **"at recurrence, 82% of patients had lost EGFRvIII expression (P < .001)"**.
+(PMC serves no XML for this article; the body was read from the PMC article page, recorded because it is not the
+usual route.)
+
+**Four independent reasons it does not reach this row, each sufficient on its own.**
+
+1. **The tissue is the site rule 14 deprecates.** Eligibility required **gross total resection (>95%)** — three
+   patients were excluded for less — and progression was defined by MacDonald criteria or **a new enhancing lesion
+   >1 cm**. So the stained tissue is enhancing tissue in a resected, irradiated bed, and enhancement is what a
+   broken barrier means. This row's compartment is the **intact-barrier** sanctuary.
+2. **The authors themselves refuse the strong reading**: "it is difficult to differentiate between elimination of
+   a specific population of tumor cells" and downregulation of the mutant kinase, and the recurrences "continue to
+   express the wild-type EGFR protein". So the 82% evidences immune **pressure**, not immune **killing**. This
+   model needs a kill rate; pressure is not one.
+3. **The denominator is 11, not 18.** "Of 11 recurrent tumors with available material, 9 (82%)" — and one of the
+   two positives had <1% staining cells. The abstract's "82% of patients" is 9 of those with tissue.
+4. **Dosing never stopped.** Three fortnightly vaccinations from four weeks after radiation, then monthly "until
+   radiographic evidence of tumor progression or death". A trial in which dosing runs until progression or death
+   cannot evidence killing that continues *after dosing stops*.
+
+### The class-level statement, which is worth more than the agent
+
+Reason 4 is now the **second independent vaccine trial** — different species, tumour and modality — where dosing
+runs until progression or death. Tel-eVax's authors state the vaccine alone does not work; this one never stops
+dosing. **Therapeutic cancer vaccines are trialled as continued therapy, so the class as trialled cannot evidence
+route 2** — the very route that is the whole reason to want the class.
+
+**This is not a refusal of the class and must not be read as one.** Rule 13 forbids excluding a class because the
+data are absent, and this is a statement about *trial design*, not biology: immune memory plainly outlives its
+antigen exposure, and the project instruction admits route 2 where persistence beyond the dosing window is
+evidenced rather than assumed. The evidence these trials produce is the wrong **shape**, not absent. What would
+change it is a finite vaccine course with burden measured *after* it ends — which is exactly what the Marconato
+molecular remissions might be, and is why that body remains the thing to read. **It also reframes the search: do
+not look for a stronger vaccine, look for a vaccine trial with a defined end and a burden readout after it.**
+
+One adverse item, recorded at once because it lands on a spent axis: one patient had asymptomatic T2 hyperintensity
+that later enhanced, graded **grade 1 leukoencephalopathy**, resolved untreated. Leukoencephalopathy is a CNS_LOCAL
+event and M.157 measured this row's CNS_LOCAL budget as ~97% consumed by the construct's own on-target mechanism,
+so even a grade 1 CNS signal is not free here. (The one severe allergic reaction recurred during an unrelated
+procedure, so its attribution to the vaccine is doubtful on the authors' own account.) 1 of 18 bounds it loosely;
+no load is derived, because nothing is being scored.
+
+**Row state: B CNS open at M.147, open now.**

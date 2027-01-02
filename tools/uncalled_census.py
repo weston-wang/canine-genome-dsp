@@ -182,6 +182,7 @@ _M146_GUARD = (
 )
 
 DECLARED = {
+    "the_proxy_is_measured_and_is_refused_on_compartment_not_on_absence": _M146_GUARD,
     "the_censored_remissions_are_not_read_as_cures": _M146_GUARD,
     "the_class_is_open_and_the_first_agent_is_refused_on_its_own_authors": _M146_GUARD,
     "the_lever_is_refuted_and_my_framing_correction_stands": _M146_GUARD,
