@@ -3554,3 +3554,72 @@ def test_no_organ_is_credited_with_headroom_unless_the_ledger_can_charge_it():
             assert "NO METER" in claim.upper(), (
                 f"{organ!r} appears in the limiting-organ claim without the ledger's inability to "
                 "charge it being stated in the same breath")
+
+
+def test_a_quoted_budget_figure_is_what_the_budget_function_returns():
+    """P86. A NOMINAL SUM OF STORED BUDGET FRACTIONS IS NOT WHAT THE BUDGET CHARGES -- dose and
+    derate sit between them. Relayed from a line that withdrew a refusal over exactly this, having
+    quoted a stored 0.700 for an axis the model charges 0.157 at the dose actually given.
+
+    This line's instance was milder but real and was MY OWN, from this pass: P84 replaced lomustine's
+    marrow entry with the measured count, and the prose figure downstream still read 0.38, which had
+    been computed under the flat sweep. The guard asserts the quoted figures are recomputed from the
+    store by the function that enforces the budget, in BOTH directions:
+      - the with-lomustine figures quoted in CHECKPOINT_AND_LOMUSTINE, and
+      - the no-lomustine snapshot in STORED, which must still reproduce live (it is the column a
+        reader takes the programme's headroom from, so a stale one overstates the room).
+    It also asserts the binding axis is read from the computation rather than named in prose, since
+    adding the agent CHANGES which axis binds.
+    """
+    import dataclasses
+    import re
+
+    from canine_dsp import hsa_horizon as H
+
+    def axes_for(schedule):
+        result = H.cumulative_toxicity(schedule, n=20_000, seed=5)
+        return {organ: info["expected"] for organ, info in result["axes"].items()}, result
+
+    # (a) the STORED no-lomustine snapshot must still be what the function returns.
+    stored = H.STORED["recommended"]["whole_course_loads"]
+    live, live_result = axes_for(H.RECOMMENDED)
+    for organ, value in stored.items():
+        assert organ in live, f"STORED names an axis {organ!r} the computation no longer has"
+        assert abs(live[organ] - value) < 0.02, (
+            f"STORED whole_course_loads[{organ!r}] is {value} but the budget function returns "
+            f"{live[organ]:.3f}. A reader takes the programme's headroom from this column, so a "
+            "stale one overstates the room")
+    assert live_result["worst"] == "immune", (
+        "the binding axis of the recommended programme must be read from the computation")
+
+    # (b) the with-lomustine prose must quote what the function returns, not a superseded figure.
+    with_lomustine, with_result = axes_for(
+        dataclasses.replace(H.RECOMMENDED, lomustine_in_block=True))
+    claim = H.CHECKPOINT_AND_LOMUSTINE["lomustine"]
+    quoted = {float(x) for x in re.findall(r"0\.\d+", claim)}
+    for organ in ("marrow", "liver"):
+        value = with_lomustine[organ]
+        assert any(abs(value - q) < 0.02 for q in quoted), (
+            f"the with-lomustine claim quotes {sorted(quoted)} but the budget function charges "
+            f"{organ} at {value:.3f}; a quoted figure must be what the function returns")
+    # 0.38 was the marrow load under the FLAT sweep P84 replaced. This line's convention is to KEEP
+    # a superseded figure visible rather than delete it, so the test does not forbid the mention --
+    # it forbids the mention WITHOUT the wording that marks it superseded, which is what would
+    # reinstate a figure the store no longer produces.
+    if 0.38 in quoted:
+        assert re.search(r"rather than the flat sweep that gave 0\.38", claim), (
+            "0.38 may appear only as an explicitly superseded figure; quoted bare it reads as the "
+            "current charge, which the store no longer produces")
+        assert abs(with_lomustine["marrow"] - 0.38) > 0.1, (
+            "if the function ever charges marrow near 0.38 again, the superseded label is wrong")
+    assert with_result["worst"] == "marrow", (
+        "adding the agent CHANGES the binding axis, and that must come from the computation")
+    assert with_lomustine["marrow"] > H.BUDGET, (
+        "the refusal of this agent rests on the marrow charge exceeding the budget; if that stops "
+        "being true the refusal must be re-argued rather than left standing")
+
+    # (c) the withdrawn test-gated route must not creep back.
+    assert "WITHDRAWN AS A TEST-GATED ROUTE" in claim, (
+        "the conditional 'only if imaging finds brain disease' use is barred by the standing rule "
+        "that nothing is gated on a test being run, and was also uncharged while the agent would "
+        "still be given")

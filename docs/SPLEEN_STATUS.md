@@ -10422,3 +10422,45 @@ meterless wherever it appears in the claim. This line's recurring defect — a c
 not check is not a constraint — in the organ axis.
 
 **The row does not move: open on delivery with one closer, before and now.**
+
+### P86. A quoted budget figure was not what the budget function returns — and it was mine, from this pass
+
+Relayed from a line that **withdrew a refusal** over exactly this: it had quoted a stored 0.700 for an
+axis the model charges 0.157 at the dose actually given, so the axis it called nearly spent was not
+binding at all. Their formulation is the one to keep: *a nominal sum of stored budget fractions is not
+what the budget charges*, because dose and derate sit between them, and **arithmetic in prose is not a
+verdict even when every number in it is sourced, because prose does not know what the function
+multiplies.**
+
+Checked here, and the instance was my own, from this pass. P84 replaced lomustine's marrow entry with
+the measured count; the prose downstream still read *"with it the whole-course marrow load is 0.38, on
+a load that has no count"*, which had been computed under the flat sweep. Recomputed from the store via
+`cumulative_toxicity(replace(RECOMMENDED, lomustine_in_block=True), n=20000)`:
+
+| axis | stored prose | recomputed |
+|---|---|---|
+| marrow | 0.38 | **0.748** |
+| liver | 0.12 | 0.178 |
+| binding axis | immune (named) | **marrow** (computed) |
+
+So the refusal is far stronger than the stored prose said, and **adding the agent changes which axis
+binds**. Unfavourable to adding the agent, so applied at once and labelled a correction to a bound, not
+progress in the medicine.
+
+**The other column was checked rather than assumed, and is clean.** `STORED["recommended"]["whole_course_loads"]`
+reproduces live to three decimals without lomustine (circulation 0.200, liver 0.120, heart 0.042, marrow
+0.172, bladder 0.134, kidney 0.094, inflammation 0.228, immune 0.283), so that snapshot is not stale and
+P84 did not move it — lomustine is not in `RECOMMENDED`. Worth stating because it is the column a reader
+takes the programme's headroom from, and a stale one would overstate the room.
+
+**A test-gated route withdrawn in the same line.** That entry also said the drug "stays as a brain-reaching
+drug used only if imaging finds brain disease; that conditional use is NOT gated here" — both barred by
+the standing rule that nothing is gated on a test being run, and an agent given with its harm explicitly
+uncharged. Withdrawn.
+
+Guarded in both directions: the quoted with-lomustine figures must equal what `cumulative_toxicity`
+returns, the `STORED` no-lomustine column must still reproduce live, and the binding axis must be read
+from the computation rather than named in prose. The superseded 0.38 may appear only with the wording
+that marks it superseded, which is this line's convention for keeping a replaced figure visible.
+
+**The row does not move: open on delivery with one closer, before and now.**

@@ -716,9 +716,27 @@ CHECKPOINT_AND_LOMUSTINE = {
                            "4 months is 0.311, 6 months 0.364 and fails. It changes clearing by "
                            "under one point; it is there because two routes name it as their "
                            "answer while the vaccine response is being raised.",
-    "lomustine": "out of the routine block: with it the whole-course marrow load is 0.38, on a "
-                 "load that has no count. It stays as a brain-reaching drug used only if imaging "
-                 "finds brain disease; that conditional use is NOT gated here.",
+    # P86, 2027-01-02. WAS "the whole-course marrow load is 0.38, on a load that has no count".
+    # THAT 0.38 WAS COMPUTED UNDER THE FLAT U(0, 0.5) SWEEP THAT P84 REPLACED WITH THE MEASURED
+    # COUNT, so it is STALE -- a quoted figure that is no longer what the budget function returns.
+    # Recomputed from the store via cumulative_toxicity(replace(RECOMMENDED, lomustine_in_block=
+    # True), n=20000): MARROW 0.748, not 0.38, and liver rises 0.12 -> 0.178. The refusal is far
+    # stronger than the stored prose said. Unfavourable to adding the agent, so applied at once and
+    # labelled a correction to a BOUND, not progress in the medicine.
+    # AND THE BINDING AXIS CHANGES WHEN THE AGENT IS ADDED: worst axis is immune at 0.283 without
+    # lomustine and marrow at 0.748 with it. A nominal sum of stored fractions is not what the
+    # budget charges, because dose and derate sit between them -- relayed from a line that withdrew
+    # a refusal over exactly this, having quoted a stored 0.700 for an axis the model charges 0.157.
+    # The no-lomustine column was CHECKED rather than assumed and reproduces STORED exactly
+    # (circulation 0.200, liver 0.120, heart 0.042, marrow 0.172, bladder 0.134, kidney 0.094,
+    # inflammation 0.228, immune 0.283), so that snapshot is not stale and P84 did not move it.
+    "lomustine": "out of the routine block: with it the whole-course marrow load is 0.748 against a "
+                 "budget of 0.33, recomputed from the MEASURED marrow count (P84) rather than the "
+                 "flat sweep that gave 0.38, and it also takes liver from 0.12 to 0.178 and makes "
+                 "MARROW the binding axis in place of immune. Its former conditional use -- 'only "
+                 "if imaging finds brain disease' -- IS WITHDRAWN AS A TEST-GATED ROUTE under the "
+                 "standing rule that nothing is gated on a test being run, and because that use "
+                 "was explicitly not charged here while the agent would still be given.",
 }
 
 # What the open corner needs, read off simulate(RECOMMENDED, persistence_max_days=84), n=40000.
@@ -749,6 +767,20 @@ CORNER_REQUIREMENT = {
                       "THIS LEDGER, so nothing may be concluded about their headroom either way; an "
                       "agent limited by either passes the organ test vacuously.",
     "organs_with_no_meter": ("skin", "nerve"),
+    # P85, NARROWED 2027-01-02 after a line reported the INVERSE defect: a blind census that read
+    # only each agent's PRIMARY organ field condemned that line for harms properly charged on
+    # secondary axes, which sends the next session to repair what is right. Asked of this entry, and
+    # the wording needed narrowing. THE BRAIN-DIRECTED MODALITY'S BRAIN HARM IS NOT UNCHARGED: it is
+    # handled as a DOSE CONSTRAINT rather than a load, via hsa_proofs.BRAIN_TOLERANCE_BED, and that
+    # cap is what generates this row's 3.747-log radiation ceiling -- the tightest constraint on the
+    # row. So the gap above is specifically DRUG NEUROTOXICITY IN A SYSTEMICALLY GIVEN AGENT, not
+    # brain harm in general. (BRAIN_TOLERANCE_BED is itself graded a CLASS ASSUMPTION.)
+    # NOTE ALSO, AGAINST THE SAME DEFECT: this ledger is keyed (agent, organ), so an agent holds one
+    # row per axis and a census over the keys reads every axis by construction. There is no primary
+    # field here to mistake for the whole.
+    "brain_harm_is_constrained_not_uncharged": (
+        "hsa_proofs.BRAIN_TOLERANCE_BED caps the field and generates the 3.747-log radiation "
+        "ceiling, so the gap is DRUG neurotoxicity in a systemic agent, not brain harm in general"),
     "consequence": "every agent that only slows growth is excluded by definition, whatever its "
                    "organ: a brake never brings the kill above growth.",
 }
