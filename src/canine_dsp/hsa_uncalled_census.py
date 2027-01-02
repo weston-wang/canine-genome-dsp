@@ -142,6 +142,14 @@ UNCALLED_AT_THE_SNAPSHOT = frozenset({
     "hsa_proofs.py:ceiling_is_admissible",
     "hsa_proofs.py:corner_propositions",
     "hsa_proofs.py:delivery_propositions",
+    # DECLARED 2027-01-02. P68 reported the three residual routes as disagreeing by four logs and
+    # one pair as structurally impossible. P70 SUPERSEDES it: the contradiction was an artefact of
+    # the lesion threshold P67 swept, and at the staging modality's measured limit the ordering
+    # holds at the median. P68 is KEPT, not deleted -- it carries the comparison that shows what
+    # the correction changed, and this line's rule is that a superseded store stays so nobody
+    # reinstates it as a lost result. It is uncalled BECAUSE it was superseded, which is the one
+    # admissible reason for a conclusion function to have no caller.
+    "hsa_proofs.py:p68_three_routes_to_the_residual_disagree_by_four_logs",
     "hsa_proofs.py:p21_sources_and_the_density_bound",
     "hsa_proofs.py:p23_vessel_wall_handle",
     "hsa_proofs.py:p24_the_search_correction",
