@@ -182,6 +182,7 @@ _M146_GUARD = (
 )
 
 DECLARED = {
+    "the_fourth_access_figure_is_bounded_and_not_replaced": _M146_GUARD,
     "the_non_detection_is_never_transferred_to_another_compound": _M146_GUARD,
     "every_bound_is_pushed_the_way_it_points": _M146_GUARD,
     "the_binding_horizon_identity_is_stable_under_the_splice": _M146_GUARD,

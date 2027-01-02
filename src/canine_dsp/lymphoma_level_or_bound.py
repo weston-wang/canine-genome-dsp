@@ -99,3 +99,58 @@ def the_non_detection_is_never_transferred_to_another_compound() -> bool:
     used only to exclude its OWN agent."""
     rec = THE_CENSUS["panobinostat CSF (<0.3 nM, below the limit of quantification)"]
     return "never transferred to another compound" in rec["direction"] and rec["ok"]
+
+
+# M.178. THE FOURTH ACCESS FIGURE, SEARCHED BY ITS PROXY AND BOUNDED RATHER THAN REPLACED.
+# SMALL_MOLECULE_ACCESS[CNS] = 0.05 is a CLASS ASSUMPTION ("most CHOP small molecules barely enter"),
+# not a doxorubicin measurement, and it is what throttles doxorubicin on the CNS rows. Rule 14 says to
+# name the measurable proxy and search THAT: for "reaches the compartment" it is a measured CSF or
+# resected-tissue concentration. Per PubMed the anthracycline-CSF intersection is small and two entries
+# are measurements in the compartment.
+THE_DOXORUBICIN_ACCESS_BOUND = {
+    "stored": 0.05,
+    "stored_kind": "CLASS ASSUMPTION, graded as such in the catalogue comment -- not a measurement",
+    "proxy_searched": "a measured anthracycline concentration in CSF or in resected tumour tissue",
+    "measurement": (
+        "Pirarubicin (THP) intra-arterially WITH hyperosmotic blood-brain-barrier disruption, 2 glioma "
+        "patients, ventricular CSF, HPLC: CSF PEAK 0.89-0.97% of plasma; CSF AUC 13.1-28.4% of plasma "
+        "(PMID 9556164, doi 10.1248/bpb.21.297, Oita Medical University)."),
+    "why_it_replaces_nothing": (
+        "IT BOUNDS THE STORED FIGURE FROM BOTH SIDES DEPENDING ON WHICH RATIO IS READ, which is the "
+        "definitional trap rule 15 names rather than a number to substitute. The PEAK ratio (~0.009) sits "
+        "FIVE TIMES BELOW the stored 0.05; the AUC ratio (0.131-0.284) sits two-to-six times ABOVE it. The "
+        "model's access multiplies a RATE across a duty cycle, so the AUC ratio is the nearer quantity and "
+        "on that reading the stored value is CONSERVATIVE -- but taking the favourable half alone is "
+        "exactly the defect this module exists to catch."),
+    "and_it_is_an_upper_bound_twice_over": (
+        "Direction, written before use per rule 15: pirarubicin is a tetrahydropyranyl derivative of "
+        "doxorubicin and MORE LIPOPHILIC, which pushes reach UP, so its figure is an upper bound for "
+        "doxorubicin; and it was measured under ACTIVE OSMOTIC BARRIER DISRUPTION with INTRA-ARTERIAL "
+        "delivery, which pushes reach up again. A bound can only be pushed the way it points, so this "
+        "bounds doxorubicin's intact-barrier access FROM ABOVE and cannot raise it."),
+    "depth": "ABSTRACT_ONLY, n=2 case reports, different compound, different route. Under rule 21 any "
+             "quantity derived from it inherits that depth.",
+    "verdict": "THE CLASS ASSUMPTION STANDS, now with a measured upper bound recorded beside it instead of "
+               "nothing. No verdict moves: M.169 established doxorubicin sits at this access on the CNS "
+               "rows and the access-inside-the-law fix multiplies its contribution by at most 1.14.",
+    "still_to_read": (
+        "PMID 34998092 / PMC8741448 (doi 10.1016/j.esmoop.2021.100365), anti-EGFR immunoliposomal "
+        "doxorubicin in relapsed glioblastoma: no or negligible doxorubicin in CSF, but SIGNIFICANT levels "
+        "in RESECTED TUMOUR TISSUE at 24 h -- which is rule 14's preferred proxy for 'reaches the cell'. "
+        "Two cautions to settle IN the full text before anything is scored: it is a LIPOSOMAL formulation, "
+        "and the authors attribute the tissue levels to BBB integrity already DISRUPTED in high-grade "
+        "glioma, which rule 14 deprecates as a site where the barrier is broken. PMC serves it."),
+}
+
+
+def the_fourth_access_figure_is_bounded_and_not_replaced() -> bool:
+    """Guard: the class assumption must still be the stored value, the bound must still be recorded as
+    an upper bound, and the favourable half must not have been taken on its own."""
+    r = THE_DOXORUBICIN_ACCESS_BOUND
+    if r["stored"] != 0.05:
+        return False
+    if "upper bound" not in r["and_it_is_an_upper_bound_twice_over"]:
+        return False
+    if "CLASS ASSUMPTION" not in r["verdict"].upper():
+        return False
+    return "ABSTRACT_ONLY" in r["depth"]

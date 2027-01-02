@@ -7444,3 +7444,44 @@ an identical **1.624 for systemic 0.20, 0.10 and 0.00**. Backing the dose off bu
 frontier is disjoint: 0.70 closes at budget 0.966 (allowed), 0.75 at 1.015 (refused). SO PUTTING A PRIOR WITH
 MASS ABOVE 50 ON THE WINDOW MOVES THE REQUIREMENT FROM 0.21 TO 0.08 AND MOVES NO VERDICT, because affordability
 refuses throughout and the refusal does not come down with dose. Recorded here, not reported.
+
+## M.178 -- the fourth access figure, searched by its proxy and BOUNDED rather than replaced
+
+ROW STATE: B CNS open at M.147, open now.
+
+`SMALL_MOLECULE_ACCESS[CNS] = 0.05` is a CLASS ASSUMPTION ("most CHOP small molecules barely enter"), graded as
+such in the catalogue, and it is what throttles doxorubicin on the CNS rows -- the third of the four IC50-derived
+CNS agents M.169 said the access-inside-the-law fix still needs. Rule 14 says to name the measurable proxy and
+search THAT: for "reaches the compartment" it is a measured CSF or resected-tissue concentration.
+
+**WHAT EXISTS, PER PUBMED.** Pirarubicin intra-arterially WITH hyperosmotic barrier disruption, 2 glioma
+patients, ventricular CSF by HPLC: CSF peak 0.89-0.97% of plasma, CSF AUC 13.1-28.4% of plasma (PMID 9556164,
+doi 10.1248/bpb.21.297, Oita Medical University -- a Japanese group, which is part of the non-English-literature
+instruction being met rather than claimed).
+
+**IT BOUNDS THE STORED FIGURE FROM BOTH SIDES DEPENDING ON WHICH RATIO IS READ, AND THAT IS THE FINDING.** The
+PEAK ratio (~0.009) sits five times BELOW the stored 0.05; the AUC ratio (0.131-0.284) sits two-to-six times
+ABOVE it. The model's access multiplies a RATE across a duty cycle, so the AUC ratio is the nearer quantity and
+on that reading the stored value is conservative -- but taking the favourable half alone is precisely the defect
+M.177 was written to catch, so it is not taken.
+
+**DIRECTION, WRITTEN BEFORE USE (rule 15), AND IT IS AN UPPER BOUND TWICE OVER.** Pirarubicin is a
+tetrahydropyranyl derivative of doxorubicin and MORE LIPOPHILIC, which pushes reach up, so its figure is an upper
+bound for doxorubicin; and it was measured under ACTIVE OSMOTIC DISRUPTION with INTRA-ARTERIAL delivery, which
+pushes reach up again. A bound can only be pushed the way it points, so this bounds doxorubicin's intact-barrier
+access FROM ABOVE and cannot raise it. Depth ABSTRACT_ONLY, n=2, different compound, different route; under rule
+21 anything derived from it inherits that depth.
+
+**VERDICT: THE CLASS ASSUMPTION STANDS, now with a measured upper bound recorded beside it instead of nothing.**
+No verdict moves -- M.169 established doxorubicin sits at this access on the CNS rows and the fix multiplies its
+contribution by at most 1.14.
+
+**VERDINEXOR IS NOW A DEAD END BY TRANSFER RATHER THAN AN OPEN QUESTION.** PubMed returns nothing for verdinexor
+with dog and brain, and the only selinexor CSF datum is the M.177 non-detection, which by the rule established
+there bounds verdinexor in the wrong direction. Its CNS access is 0.050 and cannot move this row either way.
+
+**NEXT, AND NAMED SO IT IS NOT RE-SEARCHED:** PMID 34998092 / PMC8741448 (doi 10.1016/j.esmoop.2021.100365),
+anti-EGFR immunoliposomal doxorubicin in relapsed glioblastoma -- negligible doxorubicin in CSF but SIGNIFICANT
+levels in RESECTED TUMOUR TISSUE at 24 h, which is rule 14's preferred proxy for "reaches the cell". Two cautions
+to settle IN the full text before anything is scored: it is a LIPOSOMAL formulation, and the authors attribute the
+tissue levels to BBB integrity already DISRUPTED in high-grade glioma, which rule 14 deprecates. PMC serves it.
