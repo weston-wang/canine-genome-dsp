@@ -10057,3 +10057,57 @@ owed.
 Not claimed: that the repair works, fails or is scored; nothing entered the catalogue and no kill or harm term moved.
 Nor that continuous infusion is available here — a systemic 24-hour infusion is a route with its own procedural
 charge, and this line's rule is that a continuous route is charged exactly as a drug.
+
+## M.231 -- nothing on this line could raise another agent's kill; built, with both controls
+
+Row open at M.147, open now. Nothing scored — no real agent carries the new fields, and the fields existing close
+nothing. Reached by running the histiocyte line's probe, which is sharper than the route M.228 took.
+
+**The census.** Grep every place an agent's potency or rate is rebuilt by a factor, and check the direction. Theirs
+found one path, dividing — a resistance model. **Mine found none at all: every potency rebuild on this line is by the
+agent's own dose** (`lymphoma_clearing_objective:48`, `:543`, `lymphoma_ungated:135`, `:174`,
+`standard_audit:1945`, plus one bisection sweep). Nothing rebuilt a potency by reference to another agent in either
+direction. The gap is wider here than on their line: the only cross-agent effects were the efflux reverser (M.120)
+and M.228's density inducer, and **both flip a boolean rather than scaling a rate.** That matters because M.217 put
+95% of the antigen-directed kill in one killing step, so an agent raising that effector's per-cell kill is worth more
+than a sixth route — and a model that sums contributions could not score one at any value.
+
+**Three fields, and the third is what stops the mechanic manufacturing closures.** `enhances_axis` (an axis, not a
+named product, so no pass can wire a pair by hand), `enhancement_factor` (1.0 inert, which every existing agent
+carries), and `enhancement_is_selective` — **false by default**. False means the sensitisation hits host tissue too,
+and the organ loads of every agent it enhances are scaled by the same factor. Sensitising tumour and host together is
+a larger dose, not a better one. Efficacy is applied in `_effective_agents_for` (to potency — not to `effective_kill`,
+a derived property, and not to access or duty, which would claim the wrong mechanism); harm in `regimen_profiles`,
+which is the path the budget reads. The two go through different functions, so wiring one and not the other was the
+available mistake.
+
+Gating is respected by construction: the sum runs over agents that already passed `reaches(escape)`, which applies
+the division gate first, so a gated agent's enhanced potency is discarded before summing.
+
+**Controls — two planted or it is worthless; five parts, all pass.**
+- A selective sensitiser with **its own potency at 0.0** takes the kill reaching E5 from **0.2033 → 0.3049 (×1.5) →
+  0.4066 (×2.0) → 0.6099 (×3.0)**, linear to four decimals. An agent contributing no kill triples the kill reaching
+  the lineage that decides this row.
+- A ×3.0 sensitiser on an axis no phase-2 agent carries: 0.2033, unchanged to 1e-9.
+- It does not enhance itself: potency stays 0.05, not 0.15.
+- Non-selective versus selective at the same factor: at ×3.0 the selective one passes (0.9550) and the
+  **non-selective one is refused (1.0395)**. At ×2.0 both pass.
+- **The scaling was read off the profiles rather than inferred**, because M.229 had just shown a charge invisible in
+  the worst-axis output looks exactly like a charge not applied: the CAR-T's IMMUNE_MEDIATED fraction comes back at
+  **1.0500 (0.35 × 3, exact)** and the antibody's CNS_LOCAL at **0.3000 (0.10 × 3, exact)**, uncapped.
+- Not decomposed, and not claimed to be understood: why the charged phase-2 value moves only 0.9550 → 1.0395 for a ×3
+  load scaling. That runs through M.140's quantile machinery, where the anchored axis is un-floored.
+
+**The division-gating census, asked for by the histiocyte line.** B CNS pool, 30 agents: **11 are division-gated and
+hold 1.3456 of 2.1110 total kill, 63.7%**; nineteen can kill a non-dividing cell. **How it differs from theirs is the
+useful part** — their non-dividing-capable killing is 92% one agent at 11.5× everything else combined, a single
+meaningful closer. Mine is distributed: the top agent is **22.9% of it and 0.3× the rest combined** (tandem CAR-T
+0.1750, persistence construct 0.1750, intraventricular tandem 0.1400, hydroxychloroquine 0.0852). A correction to any
+one of them does not open the row. It also qualifies the new mechanic: an enhancement aimed at CYTOTOXIC would reach
+63.7% of the pool's kill and none of the kill against E5. **Which axis a sensitiser enhances matters more than its
+factor** — the same conclusion M.229 reached about harm.
+
+Not claimed: that the row closes; all four stored rows re-score to identical clear days to 1e-6. Nor that a 3×
+selective immune-effector sensitiser exists — control 1 is a statement about the model, and finding a real one whose
+selectivity claim survives is the next job and is not begun. Selectivity is not cheap to evidence, which is exactly
+why the default is false.

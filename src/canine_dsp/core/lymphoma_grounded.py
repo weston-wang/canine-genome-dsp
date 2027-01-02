@@ -507,6 +507,17 @@ def _effective_agents_for(agents, escape):
     out = list(agents)
     if escape is PGP and _has_reverser(out):
         out = [replace(a, efflux_substrate=False) if a.efflux_substrate else a for a in out]
+    # M.231. The ENHANCEMENT branch: an agent that raises the per-cell kill of every agent on a named axis. Applied
+    # before the density branch so a programme may hold both, and applied to POTENCY rather than to effective_kill
+    # because effective_kill is a property derived from potency x access x duty -- writing to it is impossible and
+    # writing to access or duty would claim the wrong mechanism (a sensitiser does not improve delivery).
+    enh = [a for a in out if getattr(a, "enhances_axis", "") and getattr(a, "enhancement_factor", 1.0) != 1.0]
+    if enh:
+        for e in enh:
+            f, ax = float(e.enhancement_factor), e.enhances_axis
+            out = [replace(a, potency=a.potency * f)
+                   if (a is not e and getattr(a.axis, "name", str(a.axis)) == ax) else a
+                   for a in out]
     # M.228. The density branch. `defeats` carries the tag, so this fires for the antigen-LOW escape and NOT for
     # antigen loss, which is adjudicated by `removes_antigen` in `covers` and is a different biological claim.
     if "antigen_density" in getattr(escape, "defeats", frozenset()):
@@ -577,14 +588,36 @@ def margin_for(agents, escape, growth=GROWTH_PER_DAY, f=CYCLING_FRACTION_DEFAULT
 
 # --- toxicity --------------------------------------------------------------------------------------
 
+def _non_selective_enhancement_for(agents) -> dict:
+    """M.231. For each agent, the factor by which a NON-SELECTIVE sensitiser in the programme raises its harm.
+
+    THIS IS THE HALF THAT MAKES THE MECHANIC HONEST. A sensitiser that acts on tumour and host alike delivers a
+    larger dose, not a better one, so whatever it multiplies on the efficacy side it must multiply here too. An
+    agent claiming `enhancement_is_selective=True` is exempt and owes evidence for the claim; the default is False so
+    that the unsafe reading is never the silent one."""
+    out = {}
+    for e in agents:
+        ax, f = getattr(e, "enhances_axis", ""), float(getattr(e, "enhancement_factor", 1.0))
+        if not ax or f == 1.0 or getattr(e, "enhancement_is_selective", False):
+            continue
+        for a in agents:
+            if a is not e and getattr(a.axis, "name", str(a.axis)) == ax:
+                out[a.name] = out.get(a.name, 1.0) * f
+    return out
+
+
 def regimen_profiles(agents, efflux_multiplier: float):
-    """One profile per agent; a reverser charges every P-gp substrate's load."""
+    """One profile per agent; a reverser charges every P-gp substrate's load, and a non-selective sensitiser charges
+    the load of every agent it enhances."""
     reverse = _has_reverser(agents)
+    boost = _non_selective_enhancement_for(agents)
     out = []
     for a in agents:
         p = profile_for(a.name)
         if reverse and a.efflux_substrate:
             p = with_efflux_co_dose(p, efflux_multiplier)
+        if a.name in boost:
+            p = with_efflux_co_dose(p, boost[a.name])   # same operation: scale every organ load by a factor
         out.append(p)
     return out
 

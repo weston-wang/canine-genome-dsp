@@ -140,6 +140,20 @@ class Agent:
                                        # these honestly is the difference between a result and a
                                        # hypothesis.
     note: str = ""
+    enhances_axis: str = ""           # M.231. The name of an Axis whose agents THIS agent makes more effective,
+                                      # e.g. "IMMUNE_EFFECTOR". Wes asked whether making the disease more
+                                      # susceptible to a therapy is an axis; a census of this line found that every
+                                      # place an agent's potency is rebuilt by a factor rebuilds it by THE AGENT'S
+                                      # OWN DOSE. Nothing scaled one agent's rate by another agent's presence, in
+                                      # either direction, so a sensitiser could only ever contribute its own kill.
+    enhancement_factor: float = 1.0   # How much. 1.0 is inert, which is what every existing agent carries.
+    enhancement_is_selective: bool = False
+                                      # FALSE MEANS THE SENSITISATION HITS NORMAL TISSUE TOO, and then the enhanced
+                                      # agents' ORGAN LOADS are scaled by the same factor. This is the whole safety
+                                      # of the mechanic: sensitising tumour and host together is A LARGER DOSE, NOT
+                                      # A BETTER ONE, and a multiplier wired to efficacy alone would manufacture a
+                                      # closure out of nothing. Default False so the unsafe reading is never the
+                                      # silent one -- an agent must CLAIM selectivity, with evidence, to get it.
     raises_antigen_density: str = ""   # M.228. WHICH antigen this agent RAISES on the tumour cell, e.g. "CD20".
                                       # The inverse of Escape.removes_antigen, and a FIELD OF ITS OWN rather than a
                                       # reuse of an existing flag: M.120 established that `efflux_substrate` drives

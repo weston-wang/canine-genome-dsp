@@ -182,6 +182,7 @@ _M146_GUARD = (
 )
 
 DECLARED = {
+    "nothing_could_multiply_and_now_something_can_with_both_controls_passing": _M146_GUARD,
     "the_repair_is_a_schedule_not_an_agent_and_two_things_run_against_it": _M146_GUARD,
     "the_binding_axis_is_immune_not_marrow_and_m225_is_withdrawn": _M146_GUARD,
     "the_third_sensitisation_form_is_modelled_and_does_not_close_this_row": _M146_GUARD,
