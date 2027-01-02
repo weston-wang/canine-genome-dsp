@@ -10716,3 +10716,91 @@ acting on those inherits that gate in full.**
 
 **Row verdict: unchanged. Open on delivery with one closer, open before and open now.** Nothing is
 credited to any sensitiser; the slot exists so that such an agent can be scored at all.
+
+## P91 (2027-01-02). The refusal P90 retires, and it survived its own repair one level down
+
+P90 made a multiplier scorable, so the standing instruction required the consequence to be drawn:
+**a rejection is valid only for the model that produced it**, and an option filed out for having no
+measurement is **unscored, not excluded**. Every refusal whose stated reason was that the effect is
+not the agent's own had to be re-read.
+
+**Rule 1 removed the obvious candidate.** `hsa_horizon.CORNER_SCREEN` disposed of six inhibitors as
+"FAIL rate by definition / they slow growth; none shrinks the tumour alone". **That line was already
+replaced on 2026-12-30**, at Wes's prompting, by `hsa_inhibitors`' class-by-class pass, whose own
+docstring records the diagnosis: *"'By definition' was doing work the evidence should have done."*
+Settled, and not re-raised.
+
+**But the same defect survived inside its own repair.** The module written to remove a by-definition
+refusal still contains one: the PARP and DNA-repair entry's `corner_gate` reads *"FAILS the
+requirement as written, which asks for an agent that shrinks the tumour ALONE on both clones. The
+measured effect is a synergy with a partner drug."* That is a refusal **for being a multiplier**,
+which is exactly what the arithmetic could not represent until P90. Its own `mechanistic_note`
+already said the right thing and was overruled by the gate. **A repair that reproduces the defect it
+fixed, one level down** — the same shape as P90's own first version, and as rule 20's gate that was
+written, tested and called by nothing. *Check every repair for the defect it was written against.*
+
+**The second leg stands, so the entry does not become a closer.** Two further warnings survive P90
+untouched. The evidence is the ultraviolet subtype of the human tumour, not the visceral one this
+case is — a **grade** (indirect, rule 10), and under the stated bar an indirectness is not an
+exclusion. And the partner drug is the one undercut by the flagged MGMT-driven temozolomide
+resistance in canine lines from this tumour — a real mechanistic objection, **but it refuses the
+partner, not this agent**.
+
+**Where P88 meets P91.** P88 found a different partner for the same PARP inhibitor: a histone
+demethylase inhibitor that induces homologous-recombination deficiency transcriptionally. That
+partner **does not depend on MGMT at all**, not being an alkylator. So the one surviving leg is
+answered by the other finding of the same day. The three lock together — P90 makes a synergy
+scorable, P91 identifies the refusal that needed it, P88 supplies a partner immune to the remaining
+objection — and they were reached separately, from different prompts, which is why the convergence
+is recorded rather than assumed.
+
+**Still not a closure, and the reason is the grade rather than the arithmetic.** P88's on-target link
+(PMID 36720973) has no PubMed Central copy and is ABSTRACT_ONLY; by rule 21(b) anything derived from
+it inherits that depth. Nothing is credited, no logs are assigned, and **the row does not move:
+open on delivery with one closer, open before and open now.** The entry changes from REFUSED to
+UNSCORED with its path named.
+
+## P92 (2027-01-02). The programme is selected in a cheaper world than it is graded in
+
+`hsa_horizon.cumulative_toxicity` multiplies the per-day hazard of every agent on a shared axis by
+`synergy = U(1.0, 2.0)`. `hsa_optimize._loads`, which builds the constraints the programme is
+**selected** under, combines the two marrow agents as `1 - (1 - rad) * (1 - epi)` — independence,
+with no synergy term at all. Independence is strictly cheaper than super-additive, so **the
+optimiser searches a cheaper world than the gate enforces**: the standing instruction's own case,
+that the objective a programme is selected by must be the one it is graded on.
+
+**Rule 1 removed most of it.** The multiplier's *status* is already on the record — the comment at
+the site states it is an assumption rather than a measurement and says why it went unquestioned
+("it only ever RAISES a load, so it makes every gate harder"), and
+`hsa_stated_vs_consumed.THE_SYNERGY_MULTIPLIER` computes both readings, marrow 0.136 → 0.172 against
+the 0.33 budget. **None of that is new.** What is not on the record is the asymmetry:
+`THE_SYNERGY_MULTIPLIER`'s `where_it_lives` names exactly two sites and the optimiser is neither —
+correctly, because the optimiser does not have the multiplier. The record documents the assumption's
+**presence** in the gate and is silent on its **absence** in the selector. *A census of where an
+assumption is applied is not a census of where it is missing, and the second is what makes two layers
+disagree.*
+
+**Whether it reaches a verdict, asked before re-grading anything (rule 20(e)).** Censused rather than
+assumed, because "imported by ten modules" is not "used by a verdict". `_loads` has exactly three
+consumer paths, and tracing every live caller of `solve()` gives `hsa_distant_credit.half_credit`
+(read by tests only), `hsa_two_collections.margin_under_each_interaction_rule`, and `hsa_objective`,
+the module that exists to document the margin defect. **Every one is a margin statement and no row
+verdict reads an optimiser load** — which `hsa_proofs` already asserts elsewhere. So no row re-grade
+is owed and none was performed. The one claim it could have carried is
+`margin_under_each_interaction_rule`'s stored `nothing_opens: True`.
+
+**Computed, and the correction runs in our favour, which is why it is labelled.** Applying the gate's
+own multiplier inside the optimiser's marrow term and re-solving gives `worst_margin` 0.9307 at
+synergy 1.0, 0.8924 at 1.265, 0.8668 at 1.5 and 0.8273 at 2.0, the gate's worst case. The optimiser
+**absorbs the whole multiplier by backing the doses off** — the closing agent from 0.360 to 0.313 of
+full dose and the radioligand from 0.825 to 0.716, about 13% each — **and the margin never crosses
+zero.** So the defect is real, it is load-bearing on the doses, and the claim it could have
+overturned survives at the gate's worst case. **A favourable correction is applied and labelled as a
+correction to a bound, never reported as progress in the medicine:** nothing about the disease got
+better here, a disagreement between two of our own layers got measured. Third trap on this line set
+rather than sprung, with P85's meterless organs and P88(2)'s unpriced agent.
+
+The optimiser's own marrow figure is deliberately not quoted beside the gate's: they are computed on
+different agent sets and in different forms, and quoting the two together would be the
+one-calculation-read-twice error this line has already recorded. **Row state: open on delivery with
+one closer, open before and open now.**

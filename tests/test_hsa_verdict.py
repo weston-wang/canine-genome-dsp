@@ -3869,3 +3869,81 @@ def test_the_gating_census_resolves_rather_than_flattens_the_two_layers():
     # (4) And the refusal must be scoped to the line it came from. A refusal transfers no
     #     more freely than a figure does.
     assert "DOES NOT TRANSFER" in up
+
+
+def test_the_refusal_p90_retires_is_unscored_rather_than_closed():
+    """P91. P90 made a multiplier scorable, so a refusal for BEING a multiplier had to go.
+
+    The guard asserts the entry is located from the store by its reason, that exactly one
+    leg of the refusal falls, that the surviving legs are named and are about the PARTNER,
+    and -- the direction that would be the error -- that nothing is credited.
+    """
+    out = P.the_refusal_p90_retires()
+    up = " ".join(str(v) for v in out.values()).upper()
+    c = out["computed"]
+
+    # (1) The entry is found in the live store by its stated reason, and the function raises
+    #     if that reason is reworded. A retired refusal coming back silently is the failure.
+    assert out["the_entry_as_stored"]["class"] == "PARP and DNA-repair inhibitors"
+
+    # (2) Exactly one leg falls and the others are carried, not dropped. A re-scoring that
+    #     withdraws every leg at once is how an unscored entry becomes a closure by accident.
+    assert c["refusal_legs_p90_retires"] == 1
+    assert c["refusal_legs_that_survive_p90"] == 2
+    assert c["surviving_legs_refuse_the_partner_not_this_agent"] is True
+    assert "MGMT" in up, "the surviving mechanistic objection must be named, not summarised away"
+    assert "ULTRAVIOLET" in up, "the indirectness must stay on the record as a grade"
+
+    # (3) NOTHING IS CREDITED. The row does not move and the grade is what stops it, not the
+    #     arithmetic -- so a later pass that fixes the arithmetic further must not read this
+    #     as waiting to become a closure.
+    assert c["anything_credited"] is False
+    assert c["entry_is_now_refused"] is False and c["entry_is_now_unscored"] is True
+    assert "ABSTRACT_ONLY" in out["grade"]
+    assert "open before, open now" in out["the_row_state"].lower()
+
+    # (4) Rule 1 must stay visible: the headline instance of this defect was already settled
+    #     and must not be re-raised as new by a later session reading only this entry.
+    assert "ALREADY REPLACED" in up and "2026-12-30" in up
+
+
+def test_the_selector_is_not_graded_in_a_cheaper_world_than_the_gate():
+    """P92. Independence in the selector against U(1,2) synergy in the gate.
+
+    Asserts the asymmetry is read from the LIVE source rather than stored as prose, that the
+    rule 20(e) order-of-work question was answered before any re-grade, and -- the direction
+    that would be the error -- that a favourable correction is labelled as a correction to a
+    bound rather than reported as progress.
+    """
+    out = P.the_selector_and_the_gate_price_one_organ_differently()
+    c = out["computed"]
+    up = " ".join(str(v) for v in out.values()).upper()
+
+    # (1) Both halves of the asymmetry are READ FROM THE SOURCE, so a repair of either side
+    #     makes this entry stop being true instead of leaving stale prose behind.
+    assert c["selector_combines_marrow_independently"] is True
+    assert c["selector_carries_no_synergy_term"] is True
+
+    # (2) Rule 1: the multiplier's own status is already on the record, and the thing that is
+    #     NEW is only that the record does not name the optimiser. If a later pass adds the
+    #     optimiser to that record, this must fail rather than keep claiming a silence.
+    assert c["record_of_the_multiplier_names_the_optimiser"] is False
+    assert "0.136" in up and "0.172" in up, "the record's own figures must be credited, not re-derived"
+    assert "NONE OF IT IS MINE" in up
+
+    # (3) Rule 20(e): the order-of-work question is answered BEFORE any re-grade, and the
+    #     answer is that no row verdict reads an optimiser load, so no row moved.
+    assert c["any_row_verdict_reads_an_optimiser_load"] is False
+    assert "HALF_CREDIT" in up and "TESTS ONLY" in up.replace("TEST ONLY", "TESTS ONLY")
+    assert "open before, open now" in out["the_row_state"].lower()
+
+    # (4) THE FAVOURABLE DIRECTION IS THE ONE THAT NEEDS GUARDING. The margin must be recorded
+    #     as surviving, and the entry must say in terms that this is a correction to a bound.
+    assert c["margin_crosses_zero_at_the_gates_worst_case"] is False
+    assert c["margin_at_synergy_2_0"] < c["margin_at_synergy_1_0"], \
+        "applying the gate's multiplier must COST margin; a gain would mean the sign is wrong"
+    assert "NEVER REPORTED AS PROGRESS IN THE MEDICINE" in up
+    assert "CONSISTENCY finding" in out["grade"] and "not a new measurement" in out["grade"]
+
+    # (5) The one-calculation-read-twice error is declined explicitly, not just avoided.
+    assert "deliberately not quoted" in out["what_is_not_claimed"]

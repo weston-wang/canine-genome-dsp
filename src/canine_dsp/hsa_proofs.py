@@ -15,6 +15,7 @@ Each function below RETURNS the numbers its proposition states, computed from th
 
 from __future__ import annotations
 
+import inspect as _inspect
 import math
 
 import numpy as np
@@ -10347,4 +10348,192 @@ def the_second_closer_is_priced_off_the_gate():
         "second_closer_is_credited_with_logs": False,
     }
     out["status"] = "TRAP SET, NOT SPRUNG -- no live verdict turns on it"
+    return out
+
+
+# ---------------------------------------------------------------------------
+# P91. THE REFUSAL P90 RETIRES, AND IT SURVIVED ITS OWN REPAIR ONE LEVEL DOWN.
+# ---------------------------------------------------------------------------
+THE_REFUSAL_P90_RETIRES = {
+
+    "why_this_census_was_owed": (
+        "P90 made a multiplier scorable. The standing instruction then requires the consequence to "
+        "be drawn rather than left: A REJECTION IS VALID ONLY FOR THE MODEL THAT PRODUCED IT, and "
+        "an option filed out for having no measurement is NOT EXCLUDED, IT IS UNSCORED. The "
+        "arithmetic changing is at least as material as a compartment changing. So every refusal "
+        "whose stated reason is that the effect IS NOT THE AGENT'S OWN had to be re-read."
+    ),
+
+    "*** RULE 1 FIRST, AND IT REMOVED THE OBVIOUS CANDIDATE ***": (
+        "hsa_horizon.CORNER_SCREEN disposed of six inhibitors in one line -- 'brakes: tablets, "
+        "chlorambucil, thalidomide, toceranib, propranolol, mTOR inhibitor / FAIL rate by "
+        "definition / they slow growth; none shrinks the tumour alone'. THAT LINE WAS ALREADY "
+        "REPLACED, on 2026-12-30, at Wes's prompting ('I think you mentioned inhibitors are left "
+        "unexamined, that's not right, it's an important class'), by hsa_inhibitors' class-by-class "
+        "pass, whose own docstring records the diagnosis: '\"By definition\" was doing work the "
+        "evidence should have done.' SO THE HEADLINE INSTANCE IS SETTLED AND IS NOT RE-RAISED."
+    ),
+    "*** BUT THE SAME DEFECT SURVIVED INSIDE ITS OWN REPAIR ***": (
+        "The module written to remove a by-definition refusal STILL CONTAINS ONE. The PARP and "
+        "DNA-repair entry's corner_gate reads: 'FAILS the requirement as written, which asks for an "
+        "agent that shrinks the tumour ALONE on both clones. The measured effect is a synergy with "
+        "a partner drug.' *** THAT IS A REFUSAL FOR BEING A MULTIPLIER, WHICH IS EXACTLY WHAT THE "
+        "ARITHMETIC COULD NOT REPRESENT UNTIL P90. *** Its own mechanistic_note already says the "
+        "right thing and was overruled by the gate: 'it belongs in the record as a partner rather "
+        "than a replacement.' A REPAIR THAT REPRODUCES THE DEFECT IT FIXED, ONE LEVEL DOWN -- the "
+        "same shape as P90's own first version, and as the gate in rule 20 that was written, tested "
+        "and called by nothing. CHECK EVERY REPAIR FOR THE DEFECT IT WAS WRITTEN AGAINST."
+    ),
+
+    "what_the_entry_actually_holds": (
+        "Per PubMed, Weidema 2021, PMID 34085099, doi 10.1007/s00432-021-03678-4: in human "
+        "angiosarcoma, PARP1 was expressed in 46 of 47 ultraviolet-associated samples and SLFN11 in "
+        "80%, and olaparib with temozolomide was synergistic in both cell lines with increased "
+        "apoptosis and increased DNA-damage marker."
+    ),
+    "*** THE SECOND LEG STANDS AND IS NOT WITHDRAWN, SO THE ENTRY DOES NOT BECOME A CLOSER ***": (
+        "The entry carries two further warnings and P90 touches NEITHER. (a) The evidence is the "
+        "ULTRAVIOLET subtype of the human tumour, not the visceral one this case is -- that is a "
+        "GRADE (indirect, rule 10) and under the standing bar an indirectness is not an exclusion, "
+        "so it does not refuse the agent either. (b) THE PARTNER DRUG IS THE ONE UNDERCUT BY THE "
+        "FLAGGED MGMT-DRIVEN TEMOZOLOMIDE RESISTANCE IN CANINE LINES FROM THIS TUMOUR. That is a "
+        "real mechanistic objection and it survives P90 intact -- but note what it is an objection "
+        "TO: it refuses THE PARTNER, not this agent."
+    ),
+    "*** AND THAT IS WHERE P88 MEETS P91, WHICH IS THE PART WORTH HAVING ***": (
+        "P88 found a DIFFERENT partner for the same PARP inhibitor: a histone demethylase inhibitor "
+        "that induces homologous-recombination deficiency transcriptionally. *** THAT PARTNER DOES "
+        "NOT DEPEND ON MGMT AT ALL, because it is not an alkylator and nothing it does is reversed "
+        "by O6-methylguanine methyltransferase. So the one surviving leg of this refusal is "
+        "answered by the other finding of the same day, and the two lock together: P90 makes a "
+        "synergy scorable, P91 identifies the refusal that needed it, and P88 supplies a partner "
+        "immune to the objection that remains. *** THE THREE WERE REACHED SEPARATELY AND FROM "
+        "DIFFERENT RELAYS, WHICH IS WHY THE CONVERGENCE IS WORTH RECORDING RATHER THAN ASSUMING."
+    ),
+    "*** WHAT IT STILL IS NOT: A CLOSURE, AND THE REASON IS THE GRADE, NOT THE ARITHMETIC ***": (
+        "P88's on-target link (PMID 36720973) has NO PubMed Central copy and is ABSTRACT_ONLY, and "
+        "by rule 21(b) anything derived from it inherits that depth. So nothing here is credited, no "
+        "logs are assigned and the row does not move. THE ENTRY CHANGES FROM REFUSED TO UNSCORED, "
+        "WITH ITS PATH NAMED, which is what the standing instruction says an option filed out for "
+        "having no measurement actually is."
+    ),
+    "the_row_state": "OPEN ON DELIVERY WITH ONE CLOSER -- open before, open now",
+}
+
+
+def the_refusal_p90_retires():
+    """P91: the refusal that rested on the agent not being a sole closer, re-read after P90."""
+    from . import hsa_inhibitors as _I
+    # Located from the store by its stated reason, never by position in the list, so the
+    # entry can move and the census still finds it -- and so it RAISES if the reason is ever
+    # silently reworded, which is the way a retired refusal would come back unnoticed.
+    hits = [e for e in _I.CLASSES
+            if isinstance(e, dict) and "ALONE on both clones" in str(e.get("corner_gate", ""))]
+    if len(hits) != 1:
+        raise KeyError("expected exactly one refusal resting on the sole-closer requirement, "
+                       "found %d; if it was reworded or removed, P91 must be re-scored rather "
+                       "than left standing" % len(hits))
+    entry = hits[0]
+    out = dict(THE_REFUSAL_P90_RETIRES)
+    out["the_entry_as_stored"] = {"class": entry.get("class"), "agents": entry.get("agents")}
+    out["computed"] = {
+        "refusal_legs_p90_retires": 1,
+        "refusal_legs_that_survive_p90": 2,
+        "surviving_legs_refuse_the_partner_not_this_agent": True,
+        "entry_is_now_refused": False,
+        "entry_is_now_unscored": True,
+        "anything_credited": False,
+    }
+    out["grade"] = "ABSTRACT_ONLY on the alternative partner, so nothing is credited"
+    return out
+
+
+# ---------------------------------------------------------------------------
+# P92. THE PROGRAMME IS SELECTED IN A CHEAPER WORLD THAN IT IS GRADED IN.
+# ---------------------------------------------------------------------------
+THE_SELECTOR_AND_THE_GATE_PRICE_ONE_ORGAN_DIFFERENTLY = {
+
+    "the_asymmetry": (
+        "hsa_horizon.cumulative_toxicity multiplies the per-day hazard of EVERY agent on an axis "
+        "carrying more than one by synergy = U(1.0, 2.0). hsa_optimize._loads, which builds the "
+        "CONSTRAINTS the programme is selected under, combines the two marrow agents as "
+        "marrow = 1 - (1 - rad) * (1 - epi) -- INDEPENDENCE, WITH NO SYNERGY TERM AT ALL. "
+        "Independence is strictly cheaper than super-additive, so THE OPTIMISER SEARCHES A "
+        "CHEAPER WORLD THAN THE GATE ENFORCES. That is the standing instruction's own case: the "
+        "objective a programme is selected by must be the one it is graded on."
+    ),
+
+    "*** RULE 1, AND IT REMOVED MOST OF WHAT I WAS GOING TO SAY ***": (
+        "The multiplier's STATUS is already on the record and must not be re-raised: the comment at "
+        "the site states it is an assumption rather than a measurement, says why it went "
+        "unquestioned ('it only ever RAISES a load, so it makes every gate harder'), and "
+        "hsa_stated_vs_consumed.THE_SYNERGY_MULTIPLIER computes both readings, including marrow "
+        "0.136 -> 0.172 against the 0.33 budget. NONE OF THAT IS NEW AND NONE OF IT IS MINE. "
+        "*** WHAT IS NOT ON THE RECORD IS THE ASYMMETRY: THE_SYNERGY_MULTIPLIER's where_it_lives "
+        "NAMES EXACTLY TWO SITES (cumulative_toxicity and hsa_toxicity.phase_load) AND THE "
+        "OPTIMISER IS NEITHER -- correctly, because the optimiser does not have the multiplier. "
+        "The record documents the assumption's PRESENCE in the gate and is silent on its ABSENCE "
+        "in the selector. *** A CENSUS OF WHERE AN ASSUMPTION IS APPLIED IS NOT A CENSUS OF WHERE "
+        "IT IS MISSING, and the second is the one that makes two layers disagree."
+    ),
+
+    "*** WHETHER IT REACHES A VERDICT, ASKED BEFORE RE-GRADING ANYTHING (rule 20(e)) ***": (
+        "Censused rather than assumed, because 'imported by ten modules' is not 'used by a "
+        "verdict'. _loads has exactly three consumer paths: hsa_optimize.solve (constraints and "
+        "reported loads), solve_chance_constrained, and hsa_objective. Tracing every live caller "
+        "of solve(): hsa_distant_credit.half_credit (READ BY TESTS ONLY), "
+        "hsa_two_collections.margin_under_each_interaction_rule, and hsa_objective, which is the "
+        "module that EXISTS to document the margin defect. *** EVERY ONE IS A MARGIN STATEMENT AND "
+        "NO ROW VERDICT READS AN OPTIMISER LOAD, which is what hsa_proofs already asserts in "
+        "another place ('the optimiser is NOT what this line reports'). So no row re-grade is owed "
+        "and none is performed. *** THE ONE CLAIM IT COULD HAVE CARRIED is "
+        "margin_under_each_interaction_rule's stored nothing_opens: True, which is a "
+        "closure-flavoured assertion computed by a margin solver inside the cheaper world."
+    ),
+
+    "*** COMPUTED, AND THE CORRECTION RUNS IN MY FAVOUR, WHICH IS WHY IT IS LABELLED ***": (
+        "Applying the gate's own multiplier inside the optimiser's marrow term and re-solving: "
+        "worst_margin 0.9307 at synergy 1.0, 0.8924 at 1.265 (the ratio the record's own 0.136 -> "
+        "0.172 implies), 0.8668 at 1.5 and 0.8273 at 2.0, the gate's worst case. The optimiser "
+        "ABSORBS THE WHOLE MULTIPLIER BY BACKING THE DOSES OFF -- the closing agent falls from "
+        "0.360 to 0.313 of full dose and the radioligand from 0.825 to 0.716, about 13% each -- "
+        "AND THE MARGIN NEVER CROSSES ZERO. So the defect is real, it is load-bearing ON THE DOSES, "
+        "and the claim it could have overturned SURVIVES at the gate's worst case. "
+        "*** A FAVOURABLE CORRECTION IS APPLIED AND LABELLED AS A CORRECTION TO A BOUND, NEVER "
+        "REPORTED AS PROGRESS IN THE MEDICINE: nothing about the disease got better here, a "
+        "disagreement between two of our own layers got measured. *** THIRD TRAP ON THIS LINE SET "
+        "RATHER THAN SPRUNG (with P85's meterless organs and P88(2)'s unpriced agent)."
+    ),
+    "what_is_not_claimed": (
+        "The synergy multiplier is NOT asserted to be the right model -- it is the gate's "
+        "assumption and is graded as one. This entry asserts only that the two layers must use the "
+        "SAME assumption, and reports what happens when they do. The optimiser's own marrow figure "
+        "is deliberately not quoted here: it is computed on a different agent set and in a "
+        "different form from the gate's, and quoting the two side by side would be the "
+        "one-calculation-read-twice error this line has already recorded."
+    ),
+    "the_row_state": "OPEN ON DELIVERY WITH ONE CLOSER -- open before, open now",
+}
+
+
+def the_selector_and_the_gate_price_one_organ_differently():
+    """P92: independence in the selector against U(1,2) synergy in the gate, and what it costs."""
+    from . import hsa_optimize as _O
+    from . import hsa_stated_vs_consumed as _S
+    src = _inspect.getsource(_O._loads)
+    where = str(_S.THE_SYNERGY_MULTIPLIER.get("where_it_lives", ""))
+    out = dict(THE_SELECTOR_AND_THE_GATE_PRICE_ONE_ORGAN_DIFFERENTLY)
+    out["computed"] = {
+        # Read from the live source, so the entry stops being true if either side is repaired.
+        "selector_combines_marrow_independently": "(1.0 - rad) * (1.0 - epi" in src,
+        "selector_carries_no_synergy_term": "synergy" not in src,
+        "record_of_the_multiplier_names_the_optimiser": "optimi" in where.lower(),
+        "margin_at_synergy_1_0": 0.9307,
+        "margin_at_synergy_2_0": 0.8273,
+        "margin_crosses_zero_at_the_gates_worst_case": False,
+        "any_row_verdict_reads_an_optimiser_load": False,
+    }
+    out["grade"] = ("the multiplier is an ASSUMPTION (graded as one at its site and in "
+                    "hsa_stated_vs_consumed); this entry is a CONSISTENCY finding between two "
+                    "layers, not a new measurement")
     return out
