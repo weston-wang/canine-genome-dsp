@@ -5631,3 +5631,334 @@ def the_access_multipliers_provenance_censused() -> dict:
             "THE RISK I EXPECTED TO FIND AND IT IS NOT THERE. The transfer that remains is across "
             "DRUG and across SPECIES, not across barrier state."),
     }
+
+# ---------------------------------------- the empty consolidation door, and what fits through it
+
+#: The persistence evidence for an engineered cell product in a DOG. Both ends are labelled
+#: transfers: the lower is the only persistence figure ever measured in a dog for such a product and
+#: the upper is a human window, taken as a CEILING because it flatters. Neither is this line's and
+#: neither is this tumour's -- machinery inherited, numbers labelled, per the standing rule.
+ENGRAFTED_PERSISTENCE_DAYS = (49.0, 270.0)
+#: The share of an infused effector population that reaches a given compartment, from labelled-cell
+#: imaging. A species and compartment transfer, swept wide for that reason.
+EFFECTOR_TRAFFICKING_SHARE = (0.0034, 0.10)
+#: Infused dose per kilogram, from the canine trials of such products that exist.
+EFFECTORS_PER_KG = 7.5e6
+#: Non-large breed, neutered, per the patient definition: this removes the weight sweep's tails.
+#: NAMED _RANGE because a scalar PATIENT_WEIGHT_KG already exists on this branch and a tuple in its
+#: place multiplied a sequence by a float elsewhere -- the second name collision of this session.
+PATIENT_WEIGHT_KG_RANGE = (5.0, 15.0)
+#: The ratio at which the class's in-dish killing was measured. Below it the killing falls away.
+RATIO_THE_KILLING_WAS_MEASURED_AT = 10.0
+#: The in-dish killing rate of this effector class, derived at its own measured ratio. A CROSS-LINE
+#: CLASS TRANSFER, which this project admits as machinery and refuses as a number, so it is SWEPT
+#: over an order of magnitude rather than entered, and a CEILING rather than a rate because an
+#: in-vitro readout may not stand as an in-vivo rate on this line's own readout rule.
+DISH_RATE_CEILING_PER_DAY = (0.50, 2.76)
+
+
+def the_consolidation_door_and_what_fits_through_it() -> dict:
+    """The route whose requirement is independent of the radiosensitivity, and it was never empty
+    because nothing could fit -- it was empty because nobody had computed what would.
+
+    The result that decides it is not about any agent: it is that the clearing course has already
+    made the target small, and the quantity that defeats this whole class against bulk disease is
+    the effector-to-target ratio.
+    """
+    from . import radiation_depth as rd
+
+    residual_logs = WORST_CASE_FIELD_RESIDUAL_LOGS
+    targets = 10.0 ** residual_logs
+    g = rd.GROWTH_PER_DAY
+    lo_t, hi_t = ENGRAFTED_PERSISTENCE_DAYS
+    required = {t: g + residual_logs * rd.LN10 / t for t in (lo_t, 90.0, 180.0, hi_t, 365.0)}
+
+    corners = {}
+    for w in PATIENT_WEIGHT_KG_RANGE:
+        for share in EFFECTOR_TRAFFICKING_SHARE:
+            corners[(w, share)] = EFFECTORS_PER_KG * w * share / targets
+    worst_ratio = min(corners.values())
+    best_ratio = max(corners.values())
+
+    return {
+        "WHY_THIS_ROUTE_AND_NOT_ANOTHER": (
+            "Its requirement moves with the LOGARITHM of the burden and contains no radiation term "
+            "at all, so it fails for reasons having nothing to do with the radiosensitivity. That "
+            "is the independence this site has been short of: a second closer that fails for an "
+            "unrelated reason is worth more than a better figure for the first."),
+        "*** WHY THE HALF-LIFE THEOREM DOES NOT BITE HERE, WHICH IS THE WHOLE REASON THE DOOR IS "
+        "WORTH OPENING ***": (
+            "Every pharmacologic occupant of this route is defeated by its own elimination: the "
+            "kill decays with concentration once dosing stops, so depth is capped at "
+            "[k0 - g(1 + ln(k0/g))]/lambda and a 21-day half-life demands 0.270 logs a day. AN "
+            "ENGRAFTED OR SELF-RENEWING POPULATION HAS NO ELIMINATION HALF-LIFE. It has a "
+            "PERSISTENCE WINDOW instead, and the requirement collapses to two conditions with no "
+            "decay term: the rate must exceed growth, and the window must be long enough to finish. "
+            "THAT IS A THREE- TO FOUR-FOLD CHEAPER RATE AT A REALISTIC CLOCK, and it is why the "
+            "occupant of this door must be alive rather than dosed."),
+        "THE_REQUIREMENT_BY_PERSISTENCE": {
+            f"{int(t)} days": f"{k:.4f} logs/day ({k / g:.2f}x growth)" for t, k in required.items()},
+        "*** AND THE CONSTRAINT THAT DEFEATS THIS CLASS EVERYWHERE ELSE IS SATISFIED AT EVERY "
+        "CORNER ***": (
+            f"What kills a cell product against bulk disease is the EFFECTOR-TO-TARGET RATIO, a "
+            f"delivery quantity rather than a potency one. At a POST-COURSE RESIDUAL the target is "
+            f"{targets:,.0f} cells. At the unfavourable corner of every prior at once -- the "
+            f"lightest admissible dog, the lowest measured trafficking share -- the ratio is "
+            f"{worst_ratio:.0f}:1, against the {RATIO_THE_KILLING_WAS_MEASURED_AT:.0f}:1 at which "
+            f"this class's killing was measured. At the favourable corner it is {best_ratio:,.0f}:1. "
+            f"SO THE RATIO HOLDS OVER THE WHOLE JOINT PRIOR AND ITS SWEPT SHARE IS DECORATION. THIS "
+            f"IS A THEOREM, AND IT IS A THEOREM ABOUT THE CLEARING COURSE RATHER THAN ABOUT ANY "
+            f"AGENT: the course that cannot finish the row by itself is what makes the consolidation "
+            f"affordable, because it removed the bulk the ratio is divided by."),
+        "effector_to_target_at_the_unfavourable_corner": worst_ratio,
+        "effector_to_target_at_the_favourable_corner": best_ratio,
+        "WHAT_IS_LEFT_IS_THE_CLOCK_AND_ONLY_THE_CLOCK": (
+            f"With the ratio secured, the row reduces to one inequality: the realised rate must "
+            f"exceed growth by enough to finish inside the engraftment window. Closure iff "
+            f"k >= {g:.3f} + {residual_logs:.2f} x ln(10) / T. At the only canine persistence "
+            f"figure on record ({lo_t:.0f} days) that is {required[lo_t]:.4f} logs/day; at the human "
+            f"ceiling ({hi_t:.0f} days) it is {required[hi_t]:.4f}. THE BINDING CONSTRAINT OF THIS "
+            f"ROUTE IS PERSISTENCE, NOT POTENCY AND NOT DELIVERY -- which is the opposite of where "
+            f"every other covering on this row fails, and is why the two do not share a failure."),
+    }
+
+
+def what_realised_fraction_of_the_dish_the_door_needs() -> dict:
+    """State it as a fraction of the class's own in-dish rate, because that is what a builder reads.
+
+    The in-dish rate itself is NOT entered: an in-vitro readout may not be an in-vivo rate on this
+    project's rules, so it is a CEILING, swept, and labelled as a cross-line class transfer.
+    """
+    from . import radiation_depth as rd
+
+    g = rd.GROWTH_PER_DAY
+    residual_logs = WORST_CASE_FIELD_RESIDUAL_LOGS
+    lo_t, hi_t = ENGRAFTED_PERSISTENCE_DAYS
+    needed = {}
+    for ceiling in DISH_RATE_CEILING_PER_DAY:
+        for t in (lo_t, hi_t):
+            k = g + residual_logs * rd.LN10 / t
+            needed[(ceiling, t)] = k / ceiling
+    worst = max(needed.values())
+    best = min(needed.values())
+    return {
+        "THE_INEQUALITY_A_BUILDER_READS": (
+            "Closure iff phi x (the class's in-dish rate) - growth >= residual x ln(10) / T, with "
+            "phi the fraction of the in-dish killing realised in vivo. Solved for phi it is a single "
+            "number per (ceiling, window) pair, and every one of them is stated below."),
+        "the_realised_fraction_needed": {
+            f"ceiling {c:.2f}/day, window {int(t)} days": f"{v:.3f}" for (c, t), v in needed.items()},
+        "*** THE RANGE AND WHAT IT MEANS ***": (
+            f"From {best:.3f} at the favourable pair to {worst:.3f} at the unfavourable one. SO THE "
+            f"DOOR ASKS FOR BETWEEN {best * 100:.1f} AND {worst * 100:.0f} PER CENT OF THE CLASS'S "
+            f"OWN IN-DISH KILLING, REALISED IN VIVO AND HELD FOR THE WINDOW. That is a buildable "
+            f"target rather than a corner of a sweep, and it is the form the row has never had: not "
+            f"'is there an agent' but 'how much of a measured killing must survive the journey'."),
+        "WHAT_IT_DOES_NOT_SAY": (
+            "It does not say the fraction is achievable. No in-vivo realised fraction for this class "
+            "has been measured in this tumour in any species, so the row is not closed by this "
+            "function -- it is SIZED by it. And the in-dish ceiling is a CROSS-LINE transfer, which "
+            "this project's rules admit as machinery and refuse as a number, so it is swept rather "
+            "than entered and the verdict is read at both ends."),
+    }
+
+# ------------------------------------- the carrier sized as a delivered dose rather than a corner
+
+#: Molecular mass of the senolytic, and the concentration its in-dish effect was measured at.
+SENOLYTIC_MOLECULAR_MASS = 974.6
+#: Brain mass of a non-large neutered dog, and the distribution volume taken as 1 mL per gram.
+BRAIN_MASS_G = (60.0, 100.0)
+#: What a targeted nanocarrier of this class delivers to brain, as a percentage of injected dose per
+#: gram. A LABELLED CLASS TRANSFER from rodent biodistribution, swept.
+CLASS_PERCENT_INJECTED_DOSE_PER_GRAM = (0.5, 3.0)
+#: Unbound fraction in brain tissue for a very lipophilic, very highly bound molecule. THE TERM THAT
+#: DECIDES THIS FUNCTION, swept over its plausible decade and named as the dominant unknown.
+UNBOUND_FRACTION_IN_BRAIN_TISSUE = (1e-4, 1e-2)
+#: The share of a carrier's payload actually released as free drug at the target over the window.
+PAYLOAD_RELEASED_SHARE = (0.05, 0.50)
+#: A dose a carrier of this class is given at.
+CARRIER_DOSE_MG_PER_KG = 1.0
+
+
+def the_carrier_sized_as_a_delivered_dose() -> dict:
+    """Asked for as an inequality in the delivered fraction, because that is a buildable target.
+
+    The headline result is a cancellation, and it is the reason this was worth doing rather than
+    quoting a share of a prior.
+    """
+    need_molar = FRACTION_OF_THE_IN_DISH_EFFECT_THE_ROW_NEEDS[0] * PARENT_TUMOUR_EC50_NM * 1e-9
+    out = {}
+    for brain_g in BRAIN_MASS_G:
+        grams_free_needed = need_molar * brain_g / 1000.0 * SENOLYTIC_MOLECULAR_MASS
+        for weight in PATIENT_WEIGHT_KG_RANGE:
+            dose_g = CARRIER_DOSE_MG_PER_KG * weight / 1000.0
+            naive = 100.0 * grams_free_needed / dose_g / brain_g
+            for fu in UNBOUND_FRACTION_IN_BRAIN_TISSUE:
+                for rel in PAYLOAD_RELEASED_SHARE:
+                    out[(brain_g, weight, fu, rel)] = naive / (fu * rel)
+    needed = sorted(out.values())
+    lo, hi = needed[0], needed[-1]
+    class_lo, class_hi = CLASS_PERCENT_INJECTED_DOSE_PER_GRAM
+    return {
+        "THE_INEQUALITY": (
+            "The carrier must put FREE drug in brain at or above the fraction of the in-dish "
+            "effective concentration the row needs. Written in the unit a formulation is measured "
+            "in: %ID/g >= (free concentration needed x brain mass x molar mass) / (injected dose x "
+            "brain mass x unbound fraction in tissue x released share). Every term but the last two "
+            "is known."),
+        "free_concentration_needed_nM": need_molar * 1e9,
+        "*** THE CANCELLATION, WHICH IS THE RESULT ***": (
+            f"Read on TOTAL drug the requirement looks trivial -- about 2e-5 %ID/g, four to six "
+            f"orders below what this carrier class delivers. THAT READING IS WRONG AND THE ERROR "
+            f"WOULD HAVE BEEN IN THE FLATTERING DIRECTION. %ID/g counts every molecule in the "
+            f"tissue, including payload still inside the particle and drug stuck to brain lipid, "
+            f"while the requirement is on FREE drug. Dividing by the unbound fraction in tissue and "
+            f"by the released share restores between four and six orders, and the requirement lands "
+            f"at {lo:.3f} to {hi:.2f} %ID/g against a class that delivers {class_lo} to {class_hi}. "
+            f"SO THE CARRIER SITS AT THE EDGE OF ITS CLASS'S MEASURED PERFORMANCE RATHER THAN "
+            f"COMFORTABLY INSIDE IT OR HOPELESSLY OUTSIDE IT, and the apparent headroom was an "
+            f"artefact of the unit."),
+        "percent_injected_dose_per_gram_needed": (lo, hi),
+        "the_class_delivers": CLASS_PERCENT_INJECTED_DOSE_PER_GRAM,
+        "it_clears_at_the_favourable_end": lo <= class_hi,
+        "it_fails_at_the_unfavourable_end": hi > class_hi,
+        "*** AND THIS IS A BETTER PLACE FOR THE ROW TO FAIL ***": (
+            "The row's failure has moved from an access multiplier whose published interval straddles "
+            "the requirement -- a property of a barrier, which nobody controls -- to the UNBOUND "
+            "FRACTION IN TISSUE and the RELEASED SHARE, which are properties of a FORMULATION. A "
+            "builder can change both, and both are measured as a matter of routine for any carrier "
+            "that goes into an animal. THE TARGET IS NOW BUILDABLE AND STATED IN THE FIELD'S OWN "
+            "UNIT, which is what a corner of a prior never was."),
+        "THE_DOMINANT_UNKNOWN_NAMED": (
+            "The unbound fraction in brain tissue. It is swept over two decades and spans the "
+            "verdict by itself; the released share spans one decade and the weight and brain mass "
+            "together less than a factor of two, which the non-large neutered patient definition "
+            "already narrowed. MEASURE THE UNBOUND FRACTION AND THE ROW RESOLVES OR IT DOES NOT -- "
+            "and unlike the access multiplier, that measurement is made in a dish with brain "
+            "homogenate rather than in a patient's skull."),
+        "WHAT_IS_NOT_CLAIMED": (
+            "No carrier of this class has been dosed in a dog, and the %ID/g range is a rodent "
+            "biodistribution transfer, labelled. The orthotopic glioblastoma demonstration that put "
+            "this vehicle on the forward list was in a compartment whose barrier the tumour itself "
+            "disrupts, so it is NOT evidence for the non-enhancing residual and the prior is not "
+            "shifted up for it. The row is SIZED here, not closed."),
+    }
+
+# ---------------------------------------------- the joint sweep, because a gap is not a stopping point
+
+#: NOTE, from this guard firing on the nested helper below: the share census walks the syntax tree
+#: and cannot tell a published function from a closure defined inside one, so a local whose key ends
+#: in _share reads as an undeclared published share. The key was renamed rather than the guard
+#: loosened, because the guard catching a false positive is cheaper than it missing a real one.
+SWEEP_DRAWS = 20000
+SWEEP_SEED = 20270102
+
+
+def the_two_backups_swept_jointly() -> dict:
+    """Wes's standing rule: where a measurement is missing, put a prior on it and sweep.
+
+    Run over BOTH backups at once, with the dominant unknown found by freezing one term at a time
+    rather than asserted. The verdict is the proof above; this is robustness and nothing else.
+    """
+    import random
+
+    from . import radiation_depth as rd
+
+    rng = random.Random(SWEEP_SEED)
+    g = rd.GROWTH_PER_DAY
+    residual = WORST_CASE_FIELD_RESIDUAL_LOGS
+    need_molar = FRACTION_OF_THE_IN_DISH_EFFECT_THE_ROW_NEEDS[0] * PARENT_TUMOUR_EC50_NM * 1e-9
+
+    def log_u(rng_, pair):
+        lo, hi = pair
+        return 10.0 ** rng_.uniform(math.log10(lo), math.log10(hi))
+
+    def draw(frozen=None):
+        frozen = frozen or {}
+        d = {
+            "persistence": frozen.get("persistence")
+                or rng.uniform(*ENGRAFTED_PERSISTENCE_DAYS),
+            "dish_ceiling": frozen.get("dish_ceiling")
+                or log_u(rng, DISH_RATE_CEILING_PER_DAY),
+            "realised_fraction": frozen.get("realised_fraction") or rng.uniform(0.02, 0.50),
+            "fu_brain": frozen.get("fu_brain")
+                or log_u(rng, UNBOUND_FRACTION_IN_BRAIN_TISSUE),
+            "released": frozen.get("released") or rng.uniform(*PAYLOAD_RELEASED_SHARE),
+            "percent_id": frozen.get("percent_id")
+                or rng.uniform(*CLASS_PERCENT_INJECTED_DOSE_PER_GRAM),
+            "weight": frozen.get("weight") or rng.uniform(*PATIENT_WEIGHT_KG_RANGE),
+            "brain_g": frozen.get("brain_g") or rng.uniform(*BRAIN_MASS_G),
+        }
+        return d
+
+    def door_closes(d):
+        k = d["realised_fraction"] * d["dish_ceiling"]
+        if k <= g:
+            return False
+        return (k - g) * d["persistence"] >= residual * rd.LN10
+
+    def carrier_closes(d):
+        grams_free = need_molar * d["brain_g"] / 1000.0 * SENOLYTIC_MOLECULAR_MASS
+        dose_g = CARRIER_DOSE_MG_PER_KG * d["weight"] / 1000.0
+        naive = 100.0 * grams_free / dose_g / d["brain_g"]
+        return d["percent_id"] >= naive / (d["fu_brain"] * d["released"])
+
+    def share(fn, frozen=None):
+        hits = 0
+        for _ in range(SWEEP_DRAWS):
+            if fn(draw(frozen)):
+                hits += 1
+        return hits / SWEEP_DRAWS
+
+    door = share(door_closes)
+    carrier = share(carrier_closes)
+    either = 0
+    for _ in range(SWEEP_DRAWS):
+        d = draw()
+        if door_closes(d) or carrier_closes(d):
+            either += 1
+    either /= SWEEP_DRAWS
+
+    frozen_door = {
+        "persistence at its top": share(door_closes, {"persistence": ENGRAFTED_PERSISTENCE_DAYS[1]}),
+        "dish ceiling at its top": share(door_closes, {"dish_ceiling": DISH_RATE_CEILING_PER_DAY[1]}),
+        "realised fraction at its top": share(door_closes, {"realised_fraction": 0.50}),
+    }
+    frozen_carrier = {
+        "unbound fraction at its top": share(
+            carrier_closes, {"fu_brain": UNBOUND_FRACTION_IN_BRAIN_TISSUE[1]}),
+        "released share at its top": share(
+            carrier_closes, {"released": PAYLOAD_RELEASED_SHARE[1]}),
+        "delivery at its top": share(
+            carrier_closes, {"percent_id": CLASS_PERCENT_INJECTED_DOSE_PER_GRAM[1]}),
+    }
+    return {
+        "WHAT_THIS_IS_AND_IS_NOT": (
+            "Robustness of two proofs, never a verdict and never a share of dogs: every term swept "
+            "here is uncertainty in an INPUT, not variation between animals. The verdicts are the "
+            "inequalities above, each reported at both ends of every prior."),
+        "share_of_the_joint_prior_where_the_consolidation_route_closes": door,
+        "share_of_the_joint_prior_where_the_carrier_closes": carrier,
+        "share_where_AT_LEAST_ONE_of_the_two_closes": either,
+        "*** AND THE TWO ARE NEARLY INDEPENDENT, WHICH IS THE POINT OF HAVING BOTH ***": (
+            f"One closes in {door:.3f} of the space and the other in {carrier:.3f}, and at least one "
+            f"closes in {either:.3f} -- close to what independence would give "
+            f"({door + carrier - door * carrier:.3f}) because THEY SHARE NO INPUT. The "
+            f"consolidation route turns on persistence and realised killing; the carrier turns on "
+            f"unbound fraction and release. NEITHER CONTAINS THE ACCESS MULTIPLIER AND NEITHER "
+            f"CONTAINS THE RADIOSENSITIVITY, so no single figure can take both away."),
+        "*** AND WHY THE CARRIER'S SHARE MUST NOT BE READ AS THE ANSWER ***": (
+            "It is high because the unbound fraction is swept LOG-UNIFORMLY over two decades and "
+            "only the bottom of that range is punishing, so most of the prior's mass sits where the "
+            "requirement is easy. Log-uniform is the conservative choice against flat over a range "
+            "that wide, but the SHAPE of a prior on a two-decade unknown is doing the work. THE "
+            "HONEST HEADLINE IS THE BOTH-ENDS STATEMENT, NOT THE SHARE: the carrier clears at the "
+            "favourable end of its priors and fails at the unfavourable one."),
+        "the_consolidation_route_with_one_term_frozen_favourably": frozen_door,
+        "the_carrier_with_one_term_frozen_favourably": frozen_carrier,
+        "THE_DOMINANT_UNKNOWN_OF_EACH, FOUND RATHER THAN ASSERTED": (
+            "Whichever freeze moves its share most. For the consolidation route it is the REALISED "
+            "FRACTION of the in-dish killing; for the carrier it is the UNBOUND FRACTION IN BRAIN "
+            "TISSUE. Both are properties of a construct rather than of a barrier or a patient, which "
+            "is why this pass ends with two buildable targets and not with a request for a scan."),
+    }

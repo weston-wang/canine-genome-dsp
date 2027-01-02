@@ -10448,3 +10448,76 @@ that is a summary statistic over a cohort, and four of the figures are derived h
 are a review's own words. **The access multiplier is the one that fits the shape** — a ratio of two
 cohort means, and the number two rows turn on — and while its summary does carry its own intervals,
 its per-case concentrations are not reachable from here. Recorded as swept, not cleared.
+
+## 2027-01-02 (later still) — THE BACKUP, AND IT IS TWO
+
+Wes: "you shouldn't be stopping until you find a backup option", and "when you need a measurement you
+should be upgrading the model and running Monte Carlo instead". Both apply. **Brain tissue now has
+two candidate second closers, each sized as a buildable target rather than left as a corner of a
+prior, and they share no input with each other, with the access multiplier, or with the
+radiosensitivity.**
+
+### ONE — THE CONSOLIDATION DOOR, FILLED
+
+The route was empty, not closed. Its requirement moves with the **logarithm** of the burden and
+contains no radiation term, so it fails for reasons having nothing to do with the radiosensitivity —
+the independence this site has been short of.
+
+**Why a living effector fits where every drug fails.** A pharmacologic occupant is defeated by its
+own elimination: depth caps at [k₀ − g(1 + ln(k₀/g))]/λ, and a 21-day half-life demands 0.270
+logs/day. **An engrafted or self-renewing population has no elimination half-life.** It has a
+persistence window, and the requirement collapses to two conditions with no decay term — rate above
+growth, window long enough to finish. That is a three- to four-fold cheaper rate at a realistic
+clock, and it is why the occupant of this door must be alive rather than dosed.
+
+Requirement by persistence: 0.2369 logs/day at 49 days (4.31× growth), 0.1540 at 90, 0.1045 at 180,
+**0.0880 at 270 (1.60×)**, 0.0794 at 365.
+
+**And the constraint that defeats this class everywhere else is satisfied at every corner.** What
+kills a cell product against bulk disease is the effector-to-target ratio — a delivery quantity, not
+a potency one. At a post-course residual the target is **7,413 cells**. At the unfavourable corner of
+every prior at once — lightest admissible dog, lowest measured trafficking share — the ratio is
+**17:1**, against the 10:1 at which this class's killing was measured; at the favourable corner
+1,518:1. **The ratio holds over the whole joint prior and its swept share is decoration.** This is a
+theorem, and it is a theorem **about the clearing course rather than about any agent**: the course
+that cannot finish the row by itself is exactly what makes the consolidation affordable, because it
+removed the bulk the ratio divides by.
+
+What is left is the clock and only the clock. Stated as a builder reads it: the door asks for
+**between 3.2% and 47% of the class's own in-dish killing, realised in vivo and held for the
+window**. The in-dish ceiling is a cross-line transfer, which this project admits as machinery and
+refuses as a number, so it is swept and the verdict read at both ends. The row is **sized** here, not
+closed.
+
+### TWO — THE CARRIER, SIZED AS A DELIVERED DOSE
+
+Asked for as an inequality in the delivered fraction. The result is a **cancellation**, and it is the
+reason this was worth computing rather than quoting 7% of a prior.
+
+Read on **total** drug the requirement looks trivial: about 2×10⁻⁵ %ID/g, four to six orders below
+what this carrier class delivers. **That reading is wrong and the error would have been in the
+flattering direction.** %ID/g counts every molecule in the tissue, including payload still inside the
+particle and drug bound to brain lipid, while the requirement is on **free** drug. Dividing by the
+unbound fraction in tissue and the released share restores four to six orders, and the requirement
+lands at **0.0027 to 7.98 %ID/g against a class that delivers 0.5 to 3.0**. So the carrier sits at
+the edge of its class's measured performance — clearing at the favourable end of its priors, failing
+at the unfavourable one — and the apparent headroom was an artefact of the unit.
+
+**This is a better place for the row to fail.** It has moved from an access multiplier whose
+published interval straddles the requirement — a property of a barrier, which nobody controls — to
+the **unbound fraction in brain tissue** and the **released share**, which are properties of a
+formulation. A builder changes both, and both are measured routinely. The dominant unknown is the
+unbound fraction, swept over two decades; unlike the access multiplier, **it is measured in a dish
+with brain homogenate rather than in a patient's skull.**
+
+### THE JOINT SWEEP, AS ROBUSTNESS AND NEVER AS THE VERDICT
+
+20,000 draws. The consolidation route closes over **0.794** of the joint prior, the carrier over
+**0.971**, at least one over **0.995** — close to what independence would give (0.994) **because they
+share no input**. One turns on persistence and realised killing; the other on unbound fraction and
+release. Neither contains the access multiplier and neither contains the radiosensitivity, so no
+single figure can take both away. A guard asserts that by inspecting the source for those names.
+
+The carrier's share must not be read as an answer: it is high because the unbound fraction is swept
+log-uniformly over two decades and only the bottom is punishing. The honest headline is the both-ends
+statement, not the share.

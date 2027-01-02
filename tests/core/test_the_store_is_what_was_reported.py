@@ -2548,3 +2548,102 @@ def test_the_census_names_the_right_number_and_not_the_radiosensitivity():
     assert "FIELD-CARRIED" in text, (
         "the radiosensitivity is shared by the three field-carried rows; conflating the two sets "
         "sends the next search to the wrong figure")
+
+
+def test_the_consolidation_door_is_opened_by_the_absence_of_a_half_life_not_by_a_better_rate():
+    """The reason a living effector fits where every drug fails. Assert the reason, not the number."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    out = thm.the_consolidation_door_and_what_fits_through_it()
+    key = ("*** WHY THE HALF-LIFE THEOREM DOES NOT BITE HERE, WHICH IS THE WHOLE REASON THE DOOR IS "
+           "WORTH OPENING ***")
+    assert "NO ELIMINATION HALF-LIFE" in out[key]
+    assert "PERSISTENCE WINDOW" in out[key], (
+        "the substitution of a window for a half-life is the whole argument; without it this route "
+        "is the same refusal as the drug route")
+    assert "independence" in out["WHY_THIS_ROUTE_AND_NOT_ANOTHER"], (
+        "a backup earns its keep by failing for an unrelated reason, not by being a second entry")
+
+
+def test_the_effector_to_target_ratio_is_secured_by_the_course_and_not_by_the_agent():
+    """A theorem over the prior, and a theorem about the clearing course rather than any product."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    out = thm.the_consolidation_door_and_what_fits_through_it()
+    worst = out["effector_to_target_at_the_unfavourable_corner"]
+    assert worst >= thm.RATIO_THE_KILLING_WAS_MEASURED_AT, (
+        "the point of this route is that the ratio holds at the unfavourable corner of EVERY prior "
+        "at once; if it stops holding the result becomes a swept share and must be reported as one")
+    assert worst <= out["effector_to_target_at_the_favourable_corner"]
+    key = ("*** AND THE CONSTRAINT THAT DEFEATS THIS CLASS EVERYWHERE ELSE IS SATISFIED AT EVERY "
+           "CORNER ***")
+    assert "ABOUT THE CLEARING COURSE RATHER THAN ABOUT ANY AGENT" in out[key], (
+        "credit for this belongs to the course that removed the bulk, not to the cell product")
+
+
+def test_the_doors_requirement_is_stated_as_a_realised_fraction_and_its_ceiling_is_a_transfer():
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    out = thm.what_realised_fraction_of_the_dish_the_door_needs()
+    assert "CROSS-LINE" in out["WHAT_IT_DOES_NOT_SAY"], (
+        "the in-dish ceiling comes from another line and this project admits machinery, never "
+        "numbers: it must be swept and labelled, not entered")
+    assert "SIZED by it" in out["WHAT_IT_DOES_NOT_SAY"], (
+        "sizing a requirement is not closing a row, and the difference must be on the face of it")
+    needed = out["the_realised_fraction_needed"]
+    assert len(needed) == len(thm.DISH_RATE_CEILING_PER_DAY) * 2, (
+        "every combination of ceiling and window must be reported, not a central value")
+
+
+def test_the_carrier_requirement_is_read_on_free_drug_and_not_on_total():
+    """The cancellation is the result, and the error it prevents was in the flattering direction."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    out = thm.the_carrier_sized_as_a_delivered_dose()
+    key = "*** THE CANCELLATION, WHICH IS THE RESULT ***"
+    assert "FLATTERING DIRECTION" in out[key], (
+        "reading the requirement on total drug makes it look four to six orders easier than it is")
+    lo, hi = out["percent_injected_dose_per_gram_needed"]
+    class_lo, class_hi = thm.CLASS_PERCENT_INJECTED_DOSE_PER_GRAM
+    assert lo < class_hi < hi, (
+        "the requirement must straddle what the class delivers: below it the row would be closed and "
+        "above it refused, and either would be a different verdict than the one recorded")
+    assert out["it_clears_at_the_favourable_end"] and out["it_fails_at_the_unfavourable_end"]
+
+
+def test_the_carriers_failure_moved_to_something_a_builder_controls():
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    out = thm.the_carrier_sized_as_a_delivered_dose()
+    assert "FORMULATION" in out["*** AND THIS IS A BETTER PLACE FOR THE ROW TO FAIL ***"]
+    assert "unbound fraction in brain tissue" in out["THE_DOMINANT_UNKNOWN_NAMED"].lower()
+    assert "brain homogenate" in out["THE_DOMINANT_UNKNOWN_NAMED"], (
+        "what makes this unknown different from the access multiplier is that it is measured in a "
+        "dish rather than in a patient's skull; drop that and the two are the same kind of gap")
+    assert "disrupts" in out["WHAT_IS_NOT_CLAIMED"], (
+        "the orthotopic demonstration is in a disrupted compartment and may not shift the prior up")
+
+
+def test_the_two_backups_share_no_input_with_each_other_or_with_the_stuck_figures():
+    """Independence is the property being claimed, so it is the property asserted."""
+    import inspect
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    src = inspect.getsource(thm.the_two_backups_swept_jointly)
+    for forbidden in ("ULTRASOUND_ACCESS_MULTIPLIER", "CARBOPLATIN_SONICATED_UM",
+                      "NAB_PACLITAXEL_SONICATED_UM", "ADMISSIBLE_ALPHA_PER_GY"):
+        assert forbidden not in src, (
+            f"{forbidden} must not enter either backup: if it does, the figure that stalls the row "
+            "stalls the backup too and the independence claim is false")
+    out = thm.the_two_backups_swept_jointly()
+    key = "*** AND THE TWO ARE NEARLY INDEPENDENT, WHICH IS THE POINT OF HAVING BOTH ***"
+    assert "SHARE NO INPUT" in out[key]
+    a = out["share_of_the_joint_prior_where_the_consolidation_route_closes"]
+    b = out["share_of_the_joint_prior_where_the_carrier_closes"]
+    either = out["share_where_AT_LEAST_ONE_of_the_two_closes"]
+    assert either >= max(a, b), "at least one closing cannot be rarer than either closing alone"
+    assert either <= min(1.0, a + b), "nor commoner than the union bound"
+
+
+def test_the_swept_share_is_not_offered_as_the_verdict():
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    out = thm.the_two_backups_swept_jointly()
+    assert "never a verdict and never a share of dogs" in out["WHAT_THIS_IS_AND_IS_NOT"]
+    assert "LOG-UNIFORMLY" in out[
+        "*** AND WHY THE CARRIER'S SHARE MUST NOT BE READ AS THE ANSWER ***"], (
+        "the carrier's share is driven by the shape of a prior on a two-decade unknown and must say "
+        "so, or a reader takes 0.97 for a probability of success")

@@ -116,6 +116,9 @@ def _the_two_axes_missed_entirely() -> dict:
     openness = thm.open_or_unresolvable_stated_per_row()
     clearance = thm.the_platelet_clearance_route_scored_as_a_transfer()
     acc = thm.the_access_multipliers_provenance_censused()
+    door = thm.the_consolidation_door_and_what_fits_through_it()
+    phi = thm.what_realised_fraction_of_the_dish_the_door_needs()
+    carr = thm.the_carrier_sized_as_a_delivered_dose()
     from . import before_it_is_reported as bir
     gate = bir.the_gate_run_over_everything_standing()
     order = bir.the_order_of_work_checked()
@@ -127,6 +130,26 @@ def _the_two_axes_missed_entirely() -> dict:
         "the_figures_that_fail_the_gate_and_what_follows":
             gate["THE_TWO_THAT_FAIL_AND_WHAT_FOLLOWS"],
         "what_the_reporting_gate_cannot_do": gate["WHAT_THIS_GATE_CANNOT_DO"],
+        "why_the_consolidation_route_is_the_independent_one":
+            door["WHY_THIS_ROUTE_AND_NOT_ANOTHER"],
+        "why_the_half_life_theorem_does_not_bite_on_a_living_effector":
+            door["*** WHY THE HALF-LIFE THEOREM DOES NOT BITE HERE, WHICH IS THE WHOLE REASON THE "
+                 "DOOR IS WORTH OPENING ***"],
+        "the_effector_to_target_ratio_holds_at_every_corner":
+            door["*** AND THE CONSTRAINT THAT DEFEATS THIS CLASS EVERYWHERE ELSE IS SATISFIED AT "
+                 "EVERY CORNER ***"],
+        "what_is_left_of_the_consolidation_route_is_the_clock":
+            door["WHAT_IS_LEFT_IS_THE_CLOCK_AND_ONLY_THE_CLOCK"],
+        "the_realised_fraction_the_door_asks_for":
+            phi["*** THE RANGE AND WHAT IT MEANS ***"],
+        "what_the_realised_fraction_does_not_say": phi["WHAT_IT_DOES_NOT_SAY"],
+        "the_carriers_requirement_as_a_delivered_dose": carr["THE_INEQUALITY"],
+        "the_cancellation_that_sizes_the_carrier":
+            carr["*** THE CANCELLATION, WHICH IS THE RESULT ***"],
+        "why_the_carriers_failure_moved_to_a_formulation_parameter":
+            carr["*** AND THIS IS A BETTER PLACE FOR THE ROW TO FAIL ***"],
+        "the_carriers_dominant_unknown": carr["THE_DOMINANT_UNKNOWN_NAMED"],
+        "what_the_carrier_sizing_does_not_claim": carr["WHAT_IS_NOT_CLAIMED"],
         "which_number_the_two_unresolvable_rows_share":
             acc["WHICH_NUMBER_THIS_IS, BECAUSE IT IS NOT THE ONE I WAS ASKED ABOUT"],
         "the_access_multiplier_does_have_a_published_interval":
