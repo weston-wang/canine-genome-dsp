@@ -10365,3 +10365,58 @@ absent. Cross-line shape worth keeping: both antagonisms found today (this one, 
 macrophages anti-CD47 needs) are **between same-axis agents, and in both the pair was already described in the
 two agents' own notes**. Same-axis agents are typed additive because they act by the same mechanism, which is
 also why they are most likely to compete for it — the additive typing and the antagonism risk have one cause.
+
+## M.237 — the gate prices an IMiD, one model gap recorded as UNRUN, and the resume point
+
+**Row state: B CNS open at M.147, open now. Nothing scored. WRITTEN AS A HANDOFF** — work on this line was
+paused (Wes, 2027-01-02: "pause lymph and spleen, focus on histiocyte") with the next step mid-flight. Everything
+in this section is computed and pushed; everything under *in flight* is **not done**.
+
+**The gate bites.** M.202/M.203 established the axis is this line's cheapest discriminator, so affordability was
+checked before any more work on the kill side — and `budget_ok` has been able to price a non-catalogue candidate
+since M.227 without ever carrying one. Harm entered: MARROW **1.11** (grade 3/4 neutropenia 21% + anaemia 8% +
+thrombocytopenia 8%, summed — the conservative reading), secondary PULMONARY **0.84** (lung infection 12% +
+respiratory failure 8% + dyspnoea 4% + hypoxia 4%), on the one-in-three convention. **Infection is charged to
+marrow and lung, not to the immune axis** — a judgement that decides the verdict, written down: IMMUNE_MEDIATED
+here is CRS/ICANS, which pomalidomide does not cause, and its infections are a *consequence* of the marrow charge,
+so charging them twice would load the one axis that cannot pay.
+
+Phase 2 after engraftment, level 0.90, n=1000:
+
+| | ok | worst axis | value |
+|---|---|---|---|
+| baseline | True | IMMUNE_MEDIATED | 0.9510 |
+| + dose 0.20 | True | IMMUNE_MEDIATED | 0.9682 |
+| + dose 0.50 | True | **MARROW** | 0.9736 |
+| + dose 1.00 | **False** | MARROW | 1.9472 |
+
+**The binding axis changes at the boundary** — spleen's signature for a gate genuinely pricing the new agent.
+**Pomalidomide is affordable up to at least dose 0.50 and refuses at 1.00**, the first time a candidate on this
+row has cleared the budget at a dose that is not vanishing (contrast M.203's engager, which fit only at 0.05 and
+only at a harm rate this row's patient does not have). And at dose 0.20 the worst axis is unchanged but **rose**,
+0.9510 → 0.9682: M.231's non-selective scaling working, a sensitiser making its partners more toxic as well as
+more effective. **Not a closure and not a kill result** — affordability alone; `evaluate_best_schedule` has not
+been run; phase 1 was not separately measured (the three-call form exceeded the time limit); every input is
+ABSTRACT_ONLY and dexamethasone-confounded, so the verdict inherits that depth.
+
+**One model gap, censused and recorded as UNRUN.** The histiocyte line asked whether each cell-mediated agent
+records *which cell does the killing*. Censused: `Agent` has 20 fields and **none names an effector cell type** —
+the same gap as theirs, confirmed rather than assumed. On this row it hides a specific pair: the intraventricular
+anti-CD20 antibody kills by ADCC/ADCP, whose effectors are **FcγR-bearing myeloid and NK cells** (M.236 established
+exactly this), while the programme's thiotepa consolidation carries the dose-limiting event "**obligatory marrow
+aplasia** needing autologous rescue". **So the programme may destroy the cells one of its own agents needs, and no
+field can express it.** The counter-argument — that CNS microglia and macrophages are tissue-resident,
+self-renewing and myeloablation-resistant, so the pair is inert — **is an argument, not a result; no source has
+been read and it is not scored.** It is recorded because it runs *for* the programme, which is the direction
+needing evidence. The field was not added: choosing an effector type for a buildable construct would manufacture a
+fact, the same reason the histiocyte line left theirs blank.
+
+**In flight when paused, none of it done.** (1) The affordability boundary between 0.50 and 1.00 was being
+narrowed at 0.60/0.70/0.80/0.90 — **the run timed out and produced nothing**, so the bracket is only "fits at
+0.50, refuses at 1.00". Use `budget_ok` on the phase-2 subset at n=1000; never `two_phase_budget` beyond two
+cells; never a bisection. (2) The effector-cell pair above. (3) `evaluate_best_schedule` with pomalidomide — the
+actual closure question, never run. (4) Pomalidomide's own measured CSF ratio, to replace M.235's two-step derived
+0.13–0.24, and a readable source for its PCNSL activity. (5) **Rule-20(f) corrections sweep not run on any of the
+six new sources** (30897038, 35732975, 22109830, 30262659, 29061640, 39774793) — every figure on this row is SWEPT
+AT ZERO. (6) The rule-17 problem M.235 showed is the class's: any IMiD here is admissible only inside a clearing
+course, and whether a course can finish inside its window is unasked.

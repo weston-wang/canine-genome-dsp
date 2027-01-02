@@ -182,6 +182,7 @@ _M146_GUARD = (
 )
 
 DECLARED = {
+    "the_gate_prices_an_imid_and_the_effector_gap_is_recorded_as_unrun": _M146_GUARD,
     "the_antibody_strips_the_cart_target_and_the_binding_lineage_is_immune_anyway": _M146_GUARD,
     "the_enhancement_needs_the_drug_present_so_the_member_fails_and_the_class_does_not": _M146_GUARD,
     "antagonism_is_unreachable_by_the_sweep_but_reachable_by_the_agent_model": _M146_GUARD,
