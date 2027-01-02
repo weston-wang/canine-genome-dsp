@@ -7824,8 +7824,8 @@ def the_interstitial_route_scored_against_brain_tissue() -> dict:
 #: 100 rather than 99 because the census function below is itself one of them, and it is reached.
 #: That is the only legitimate reason this number moves; every other movement means a proposition
 #: was added or lost and the census must be re-run rather than the constant edited.
-PUBLIC_THEOREMS = 142
-THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 142
+PUBLIC_THEOREMS = 143
+THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 143
 THEOREMS_STILL_OWED_A_CONSUMER = 0
 
 
@@ -10824,6 +10824,74 @@ def the_duty_cycle_refuses_barrier_opening_and_names_what_would_work_instead() -
             "from the group: 0.0210 to 0.0591. NOTHING WAS REPORTED FROM THE WRONG VALUE, but a "
             "positional index into an unsorted agent list is a defect worth naming -- this line has "
             "been bitten by reading a collection's first element as representative before."),
+    }
+
+
+def what_the_access_figure_behind_the_crossover_actually_is() -> dict:
+    """Run because the crossover is now this row's whole verdict, so the number it is computed
+    against had to be read at source. It begins with a finding of mine that was false."""
+    from canine_dsp.core import catalogue as cat
+
+    comp = cat.COMPARTMENTS[0]
+    sm = cat.SMALL_MOLECULE_ACCESS[comp]
+    ag = cat.agents_in(comp)
+    at_generic = [a.name for a in ag if abs(a.access - sm) < 1e-12]
+
+    return {
+        "*** A FINDING OF MINE THAT WAS FALSE, AND THE RULE THAT CAUGHT IT ***": (
+            "I was about to report that SMALL_MOLECULE_ACCESS is an unsourced constant -- it sits "
+            "under a bare `# small-molecule access by compartment` while GROWTH_PER_DAY two lines "
+            "above carries a twelve-line provenance note with two PMIDs. THAT IS A FACT ABOUT WHERE I "
+            "LOOKED. Grepping the branch first, as this project requires before calling any figure "
+            "unsourced: it is sourced in FIVE places -- catalogue's own header comment, "
+            "emergence.py ('CORRECTED 2026-12-30 ... brain:plasma ratio in normal RAT brain, 0.021 "
+            "parenchyma, CHLORAMBUCIL, PMC6128565', and 'TRANSFERRED, not measured here'), "
+            "standard_audit, availability_tiers and brain_native_regimen. *** A NUMBER'S PROVENANCE "
+            "CAN LIVE AWAY FROM ITS DECLARATION, AND A SPARSE COMMENT BESIDE A DENSE ONE IS NOT "
+            "EVIDENCE OF ANYTHING. ***"),
+
+        f"*** WHAT IT IS, AND IT BELONGS TO ONE MOLECULE RATHER THAN TO A CLASS ***": (
+            f"{sm} is CHLORAMBUCIL's TOTAL brain:plasma ratio in NORMAL RAT brain (PMC6128565), "
+            f"labelled a transfer. It is applied to every small molecule in the catalogue: "
+            f"{len(at_generic)} agents carry exactly that value -- {', '.join(sorted(at_generic))}. "
+            f"*** AND THE BRANCH ALREADY KNEW: brain_native_regimen opens with 'Every access figure "
+            f"this project has fought with -- 0.021, 0.027, 0.001 -- belongs to a molecule that...', "
+            f"and availability_tiers records that using the generic for abemaciclib 'would FLATTER "
+            f"abemaciclib by ~5x, so the agent's own figures are used even though they give the less "
+            f"convenient answer'. SO THIS LINE HAS DONE THE PER-AGENT WORK ONCE, AND WHEN IT DID, THE "
+            f"GENERIC FIGURE WAS TOO GENEROUS BY FIVEFOLD. ***"),
+
+        "*** WHICH RUNS AGAINST MY OWN CROSSOVER, AND IS APPLIED RATHER THAN FILED ***": (
+            "The 2.812-fold crossover is computed against chlorambucil's figure standing in for four "
+            "agents whose own parenchymal penetration is unmeasured here. IF THE ONE PRECEDENT'S "
+            "DIRECTION HOLDS, THE GENERIC IS TOO HIGH AND THE ROW IS FURTHER FROM CLOSING THAN THE "
+            "CROSSOVER SAYS, NOT NEARER. The favourable reading -- that only a threefold gain is "
+            "needed -- may therefore rest on a figure already flattering the non-gated set. Stated "
+            "here rather than left for the next session, because a correction running against the "
+            "programme is applied at once and a favourable one held back is the same defect."),
+
+        "*** AND THE ONE AGENT WITH ITS OWN FIGURES IS ON THE WRONG SIDE OF THE GATE ***": (
+            "availability_tiers carries measured exposure for ABEMACICLIB: unbound plasma 21.8 nM "
+            "from 298 ng/ml at 96.3% protein binding, rodent unbound brain:plasma 0.03 to 0.11, and a "
+            "tissue multiple of 19x the CDK6 IC50 measured in RESECTED HUMAN BRAIN LESIONS -- with "
+            "the caveat recorded that those lesions had a DISRUPTED barrier, so the figure speaks to "
+            "extra-axial bulk and not to cells behind an intact one. *** ABEMACICLIB IS A CDK4/6 "
+            "INHIBITOR AND ITS KILL IS DIVISION-GATED BY MECHANISM. So the only agent whose access "
+            "this line has measured properly is one that cannot touch the population the row turns "
+            "on. *** That is not a criticism of the earlier work -- it was done for a different "
+            "question -- but it is why the gap survived."),
+
+        "*** THE NEXT STEP, AND IT IS FOUR LOOKUPS RATHER THAN A SEARCH ***": (
+            "Parenchymal access for the four non-gated small molecules, done the way abemaciclib's "
+            "was: hydroxychloroquine, sulfasalazine, parthenolide/DMAPT and the lipophilic statin. "
+            "A brain:plasma or unbound-partition figure per agent, against chlorambucil's 0.021 "
+            "standing in for all of them. THE MACHINERY EXISTS AND HAS BEEN USED ONCE. No new "
+            "candidate class is needed and no new mechanism -- this row's verdict now turns on four "
+            "published pharmacokinetic numbers, which is the narrowest it has ever been. Expect the "
+            "answers to differ from each other by more than the threefold the crossover needs: a "
+            "lipophilic weak base that accumulates in acidic compartments and a sulfa-conjugate "
+            "cleaved by gut flora are not alike, and the generic figure has been treating them as "
+            "though they were."),
     }
 
 

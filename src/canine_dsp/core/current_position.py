@@ -196,6 +196,7 @@ def _the_two_axes_missed_entirely() -> dict:
     cycleindiff = thm.whether_the_metabolic_pairing_reaches_a_cell_that_is_not_dividing()
     accesslim = thm.the_non_gated_agents_are_access_limited_and_the_crossover_is_one_number()
     dutycycle = thm.the_duty_cycle_refuses_barrier_opening_and_names_what_would_work_instead()
+    accesssrc = thm.what_the_access_figure_behind_the_crossover_actually_is()
     hidstate = thm.are_the_hidden_rows_closed_in_the_wrong_state()
     fluidcell = thm.can_a_cell_in_the_fluid_reach_a_deposit_in_tissue()
     localbot = thm.can_the_local_route_close_the_bottom_of_the_brain_tissue_range()
@@ -334,6 +335,8 @@ def _the_two_axes_missed_entirely() -> dict:
             {k: v for k, v in accesslim.items() if isinstance(v, str)},
         "the_duty_cycle_refuses_barrier_opening_and_names_what_would_work_instead":
             {k: v for k, v in dutycycle.items() if isinstance(v, str)},
+        "what_the_access_figure_behind_the_crossover_actually_is":
+            {k: v for k, v in accesssrc.items() if isinstance(v, str)},
         "a_logic_gated_construct_was_never_considered_here_and_it_makes_the_evidence_worse":
             {k: v for k, v in gated.items() if isinstance(v, str)},
         "the_metabolic_screen_has_four_filters_and_none_is_the_one_that_decides":

@@ -13055,3 +13055,46 @@ is anti-PD-1 at 0.0010, not the four-agent group at 0.0210. The figure that stan
 the group, 0.0210 to 0.0591. Nothing was reported from the wrong value.
 
 Theorems 142, live claims 478. Brain tissue and the spine both open.
+
+## 2027-01-03 04:40 — WHAT THE NUMBER BEHIND THE CROSSOVER ACTUALLY IS
+
+**A finding of mine that was false, and the rule that caught it.** I was about to report
+`SMALL_MOLECULE_ACCESS` as an unsourced constant: it sits under a bare `# small-molecule access by
+compartment` while `GROWTH_PER_DAY` two lines above carries a twelve-line provenance note with two PMIDs.
+**That is a fact about where I looked.** Grepping the branch first: it is sourced in five places —
+catalogue's own header, `emergence.py` ("CORRECTED 2026-12-30 … brain:plasma ratio in normal RAT brain,
+0.021 parenchyma, chlorambucil, PMC6128565", and "TRANSFERRED, not measured here"), `standard_audit`,
+`availability_tiers` and `brain_native_regimen`. A number's provenance can live away from its declaration,
+and a sparse comment beside a dense one is not evidence of anything.
+
+**What it is, and it belongs to one molecule rather than to a class.** 0.021 is chlorambucil's total
+brain:plasma ratio in normal rat brain, labelled a transfer, applied to all ten small molecules in the
+catalogue — five division-gated and four not, identically. **Which is why the trade-off hypothesis came
+back refuted**: access here is a property of the *modality*, not the agent. The branch already knew:
+`brain_native_regimen` opens with "Every access figure this project has fought with — 0.021, 0.027, 0.001 —
+belongs to a molecule that…", and `availability_tiers` records that the generic "would **flatter
+abemaciclib by ~5x**, so the agent's own figures are used even though they give the less convenient answer."
+**This line has done the per-agent work once, and when it did, the generic was too generous by fivefold.**
+
+**Which runs against my own crossover, and is applied rather than filed.** The 2.812-fold crossover is
+computed against chlorambucil's figure standing in for four agents whose own penetration is unmeasured here.
+If the one precedent's direction holds, the generic is too high and **the row is further from closing than
+the crossover says, not nearer.** The favourable reading — that only a threefold gain is needed — may rest
+on a figure already flattering the non-gated set.
+
+**And the one agent with its own figures is on the wrong side of the gate.** `availability_tiers` carries
+measured exposure for abemaciclib: unbound plasma 21.8 nM, rodent unbound brain:plasma 0.03–0.11, and 19×
+the CDK6 IC50 in resected human brain lesions — with the caveat recorded that those lesions had a disrupted
+barrier. Abemaciclib is a CDK4/6 inhibitor and its kill is division-gated by mechanism, so the only agent
+whose access this line has measured properly cannot touch the population the row turns on. Not a criticism
+of the earlier work, which was done for another question, but it is why the gap survived.
+
+**The next step is four lookups rather than a search.** Parenchymal access for hydroxychloroquine,
+sulfasalazine, parthenolide/DMAPT and the lipophilic statin, done as abemaciclib's was. The machinery
+exists and has been used once. No new candidate class and no new mechanism — this row's verdict now turns
+on four published pharmacokinetic numbers, the narrowest it has ever been. Expect them to differ from each
+other by more than the threefold the crossover needs: a lipophilic weak base that accumulates in acidic
+compartments and a sulfa-conjugate cleaved by gut flora are not alike, and the generic has been treating
+them as though they were.
+
+Theorems 143, live claims 479. Brain tissue and the spine both open.

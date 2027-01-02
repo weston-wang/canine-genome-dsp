@@ -5940,3 +5940,40 @@ def test_the_duty_cycle_refusal_is_priced_in_logs_and_not_asserted():
         "the positional-index slip is recorded so it does not travel, and the record must say "
         "plainly that it reached no report"
     )
+
+
+def test_the_generic_access_is_named_as_one_molecules_figure_and_its_precedent_ran_against_us():
+    """Why: the crossover is now this row's verdict, and it is computed against a figure that belongs
+    to chlorambucil and stands in for every small molecule. The one time this line did the per-agent
+    work the generic proved too generous by fivefold, so the direction of the correction must travel
+    with the crossover or the favourable reading outlives its caveat."""
+    from canine_dsp.core import catalogue as cat
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    comp = cat.COMPARTMENTS[0]
+    sm = cat.SMALL_MOLECULE_ACCESS[comp]
+    shared = [a for a in cat.agents_in(comp) if abs(a.access - sm) < 1e-12]
+    assert len(shared) > 1, (
+        "the finding is that one molecule's figure stands in for many; if agents ever carry their "
+        "own access the crossover must be recomputed per agent rather than against the generic"
+    )
+    # both gated and non-gated agents must be riding it, which is why gating and access do not correlate
+    assert any(a.division_gated for a in shared) and any(not a.division_gated for a in shared), (
+        "access in this model is a property of the MODALITY, not the agent: that is why the "
+        "hypothesis that crossing and cycle-independence trade off came back refuted"
+    )
+
+    said = thm.what_the_access_figure_behind_the_crossover_actually_is()
+    joined = " ".join(v for v in said.values() if isinstance(v, str))
+    assert "THAT IS A FACT ABOUT WHERE I LOOKED" in joined, (
+        "the near-miss must stay on the record: a sparse comment beside a dense one is not evidence "
+        "that a figure is unsourced, and this project requires the branch be grepped first"
+    )
+    assert "TOO GENEROUS BY FIVEFOLD" in joined, (
+        "the single precedent for replacing the generic went against the programme, so the crossover "
+        "may be flattering; holding that back because it is unfavourable is the named defect"
+    )
+    assert "DIVISION-GATED BY MECHANISM" in joined, (
+        "the only agent with measured access is a CDK4/6 inhibitor and cannot touch the population "
+        "this row turns on, which is why the gap survived earlier work"
+    )
