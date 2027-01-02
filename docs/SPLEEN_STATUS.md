@@ -10506,3 +10506,132 @@ the gate*; they were closed under a pre-gate condition the live list does not tr
 3.1–5.1 plus one early eBAT cycle 5.2–7.8", both of which are given. Only the **CNS leg**, which
 neither reaches, loses its closer. The guard fails if the re-score ever overreaches to the whole route,
 and fails if lomustine becomes given.
+
+## P88 (2027-01-02). The two candidates may be one pair, and the exclusion that hid it was scoped to an inherited lesion
+
+**Row verdict: OPEN ON DELIVERY WITH ONE CLOSER. Open before, open now.** Under rule 19(a) that
+sentence is the whole report for the row, and under 19(c) a search that changes a row's numbers
+without changing its verdict is not news. Nothing is claimed as closed and no logs are credited.
+
+**How it was reached.** A sibling line relayed that a catalogue scoring agents ONE AT A TIME cannot
+see a synthetic-lethal pair, and that both members can correctly read as inert. Their probe — ask of
+each inert agent whether anything makes *another* agent lethal — lands here at once: this row's one
+closer IS the canonical synthetic-lethal agent, a PARP inhibitor, and it is scored here only as a
+radiosensitiser, with `R_mech` built from a cycling share measured in **untreated** tumour.
+
+**Rule 1 changed the task rather than cancelling it.** The axis is already on the branch:
+`hsa_routes` carries "SYNTHETIC LETHALITY against this tumour's own lesions", marked SEARCHED AND
+EXCLUDED, refused on PREVALENCE (the corner needs the target in 87% of dogs; PIK3CA 15%, with AKT1
+26%, TP53 commonest at 30%) and on INTRATUMOURAL HETEROGENEITY. Both refusals are correct and
+**both are properties of a lesion the tumour already carries**. An INDUCED repair defect has
+prevalence 1 by construction and no branched evolution, not being in the genome. The standing
+instruction is exact: a non-expression measurement on the parent state does not bound an induced
+state. **A prevalence across dogs is a non-expression measurement on the parent state.** The axis is
+therefore restored from EXCLUDED to IN SCOPE AND UNSCORED; the mutation-defined half stands
+unchanged and nothing is deleted.
+
+**The class principle, read in full.** Tao 2023, *Nat Commun* 14(1):7430, PMID 37973845,
+PMC10654398, doi 10.1038/s41467-023-42850-x. A histone demethylase inhibitor induces HR deficiency
+in HR-*proficient* cells by impairing transcription of BRCA1, BRCA2 and RAD51, demonstrated
+catalytic-dependent by rescue with two inactive mutants. It also carries a measured tumour-versus-
+normal differential in the mechanism itself (no effect on those genes in liver or spleen; histone
+marks unchanged in liver, spleen and kidney, raised only in tumour), and the combination was NOT
+synergistic in two non-tumorigenic lines.
+
+**Computed rather than quoted.** Its in-vivo arm reads 52.3% and 40.6% tumour-growth inhibition
+alone against 77.4% combined. Bliss independence predicts 71.67%, so the excess over plain
+additivity is **5.7 percentage points**. The strong synergy claims are cell-viability Bliss analyses
+at selected concentrations, not the in-vivo endpoint — and additive is what `_deposit_limit` already
+grants any second agent.
+
+**Rule 15 blocks the transfer.** The paper read in full is LSD1/KDM1A: flavin-dependent, acting on
+H3K4me1/2 and H3K9me1/2. This row's second closer is GSK-J4, a KDM6A/B inhibitor: JmjC-domain,
+2-oxoglutarate-dependent, acting on H3K27me3. Different enzyme family, chemistry and mark, so no
+effect size, sensitisation ratio or toxicity figure crosses. Only the class principle does.
+
+**And the grade governs the verdict.** The on-target evidence is Boila 2023, *Leukemia*
+37(4):751-764, PMID 36720973, doi 10.1038/s41375-023-01833-z (KDM6A/KDM6B deficiency impairing DDR
+transcriptional activation; olaparib reducing engraftment of KDM6A-mutant xenografts), with Hong
+2026, *Sci Transl Med* 18(843):eadr6668, PMID 41920966, doi 10.1126/scitranslmed.adr6668 on
+LSD1/PARP1 synthetic lethality in BAP1-deficient tumours. **Neither has a PubMed Central copy —
+checked by identifier conversion, not assumed — so both are ABSTRACT_ONLY here.** By rule 21(b) a
+quantity derived from the on-target link inherits the shallowest reading among its inputs. Graded by
+its better half this would be reported as a closure; graded by the rule it stays unreported.
+
+**What it does NOT do.** It does not overturn P63(3). PARP-inhibitor lethality against an HR defect
+is executed at the replication fork, and HR runs in S and G2, so a non-cycling cell is not killed by
+the pairing either. The parameter `dep` is unchanged at about 1 and the absolute-depth requirement
+against `OCCULT_LOGS = 6.0` is untouched.
+
+**What it does do.** P63(3) bounds `R_mech = [1 + (S-1)(dep·cyc + (1-dep))] / [1 + (S-1)(1-dep)] ≤
+S` on the premise that a neuron does not replicate — so the whole differential is built from one
+difference between the compartments, and **S appears as one number in both numerator and
+denominator**. A partner that removes repair capacity in tumour and measurably not in normal tissue
+makes S compartment-specific, which the algebra does not admit: not a larger S, two different ones.
+This is P73's shape one level across — a product can be arithmetically right and still rest on an
+assumption that appears in no factor. Recorded as a CONDITION, not a closure.
+
+**The relayed sign test, run here, narrows my own favourable half.** The histiocyte line reached the
+general form from the opposite sign the same day: *an induced state can rescue an exclusion or
+deepen it, and the sign is set by whose cells the inducer reaches.* Here the tissue-specificity was
+measured in liver, spleen and kidney and **not in brain**, which is the compartment this row's
+requirement is against, so by rule 14 it is the wrong compartment pair. Worse, this agent is *proven*
+to enter normal brain: P65's own arrival evidence (Li 2018, PMID 30165076) is GSK-J4 altering
+H3K27me3, NR2A and its current in normal medial prefrontal cortex. The one compartment where sparing
+would have to be shown is the one the agent is proven to enter. Not a refusal and not a rescue; both
+halves carried, neither averaged into the other.
+
+**The unfavourable half for P63(4), applied rather than noted.** P63(4) is MET because the two
+candidates' binding organs differ (gut and mouth against marrow). If these two are a synthetic-lethal
+pair they are not *unrelated*, and this line's standing reason for wanting a second closer is that it
+fails for an unrelated reason. Two independence claims were sharing one mark: the toxicity
+independence stands untouched; the mechanistic independence does not. Recorded as a narrowing.
+
+## P88(2). The second closer is priced in one registry and gated in another
+
+Relayed: the lymph node line found its clearing path and its budget gate reading two different harm
+registries, so an injected candidate profile gave `ok=False` with "no harm entry" and value infinity
+**at every load including zero**. Their rule is the mirror of the earlier one and the better half: **a
+check that cannot pass is not a check either, and it is worse than one that cannot fail**, because a
+refusal reads exactly like a real refusal.
+
+Run here rather than read. `cumulative_toxicity` does **not** fall open: it raises `KeyError` for a
+given agent with no ledger row, and again for a ledger agent no schedule field can switch on. That is
+the required behaviour and it is already held, with the module's own comment recording why ("a
+schedule key spelled differently from its LOADS rows was charged NOTHING, silently").
+
+But the two registries are still two. `LOADS` carries nine agents — checkpoint antibody, chlorambucil
+tablets, cyclophosphamide tablets with furosemide, doxorubicin, eBAT, lomustine, macrophage
+activator, temozolomide, vaccine — and **the second closer is not among them and has no Schedule
+field**. Its affordability (P65: refused at MTD, affordable from about 0.6 of it) is computed
+entirely in `hsa_inhibitors`, against the same 0.33 numeral but never through the function that
+charges it. P85 graded this a coupling risk from reading the code; executed, it is sharper: because
+the gate raises, the agent **cannot be priced by the gate at any dose** — the attempt is an
+exception, not a number. What the check would look like if it PASSED: a `LOADS` row keyed exactly as
+a schedule field spells it, events over exposure from a named cohort, and a finite marrow charge that
+moves when the dose moves. None of that exists.
+
+No live verdict turns on it: P65 settled that this agent adds no closer and no logs are credited to
+it anywhere, so under rule 11 it is an inert placeholder with its code path named. **Trap set, not
+sprung** — the same status as P85, now established by executing the gate instead of reading it.
+
+Their third point converges with this line's arithmetic-in-prose finding: they had reported a
+requirement as a number when it is a curve in two quantities (0.0134/day at zero harm, 0.030 at the
+realistic charge, 0.17 at the worst series), correctly computed, correctly labelled a best case, and
+still the flattering end of a trade-off. **Reading a trade-off at its free end is the same defect as
+reading a bound at its flattering end.** Asked here: every requirement figure on this row is computed
+with the second closer charged nothing, because it cannot be charged — harmless only while it is
+credited nothing either. The two zeroes have to move together, and the guard asserts exactly that.
+
+**Their cause was corrected within the hour, and this line's is the other one — checked, not
+assumed.** The lymph node line withdrew the two-registry diagnosis: on their line it is one harm
+registry with two *agent-resolution* paths, the exception being on an agent name absent from the
+catalogue rather than on a missing profile, so the repair is to route the gate through objects and
+not to build a second registry. This line inherited neither diagnosis — the finding above came from
+executing `cumulative_toxicity` and enumerating the `LOADS` keys. Re-checked against their
+correction, it is genuinely the registry case: `hsa_inhibitors` imports nothing from the package and
+carries the budget as the **bare literal `0.33` inside a prose string**, not as a read of
+`H.BUDGET`. The two figures agree today by coincidence of typing, and if `BUDGET` moved the
+candidate's affordability would not move with it. That is P85's coupling risk confirmed in its worst
+available form. Their lesson stands in full: read the function before writing a repair against your
+own description of the defect.

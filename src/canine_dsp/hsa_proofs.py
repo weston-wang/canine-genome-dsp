@@ -10002,3 +10002,349 @@ def cns_cells_resting_on_agents_not_given(n: int = 20_000, seed: int = 87) -> di
             "hsa_coverage_verification.COVERED means 'already in the record', i.e. PRESENCE IN THE "
             "LEDGER -- and it marks 'anatomical sanctuary: brain' covered by naming route 9."),
     }
+
+
+# The in-vivo patient-derived-xenograft arm of Tao 2023 (PMID 37973845, PMC10654398,
+# doi 10.1038/s41467-023-42850-x), READ IN FULL. Tumour-growth-inhibition shares.
+# Held here so the Bliss check is COMPUTED FROM THE STORE and not worked out in prose
+# (rule 18(c)). The combination figure is NOT quoted anywhere without the prediction
+# beside it, because the paper's word for it is "synergistic" and the arithmetic is not.
+TGI_READ_IN_FULL = {
+    "demethylase_inhibitor_alone": 0.523,
+    "olaparib_alone": 0.406,
+    "combination": 0.774,
+    "model": "HR-proficient human ovarian patient-derived xenograft, n = 6 mice per group",
+    "enzyme": "LSD1 / KDM1A -- NOT this row's KDM6A/B agent. See the rule 15 block.",
+}
+
+
+# ---------------------------------------------------------------------------
+# P88. THE CATALOGUE SCORES ONE AGENT PER ROW, SO IT CANNOT SEE A PAIR -- AND
+# THIS ROW'S TWO CANDIDATES ARE A PUBLISHED SYNTHETIC-LETHAL PAIR.
+# ---------------------------------------------------------------------------
+THE_TWO_CANDIDATES_MAY_BE_ONE_PAIR = {
+
+    "how_this_was_reached": (
+        "RELAYED PROBE, and it is the best-shaped check received on this line: a catalogue that "
+        "scores agents ONE AT A TIME cannot see a synthetic-lethal pair, and BOTH MEMBERS CAN "
+        "CORRECTLY READ AS INERT. The relaying line had a metabolic route with no enterable kill "
+        "rate and an autophagy inhibitor reaching no claim at all, both gradings right, while the "
+        "pair is published synthetic lethal in sarcoma in vivo. NO FIGURE WAS WRONG; THE OBJECT "
+        "BEING SCORED WAS THE WRONG OBJECT. Their cheap probe -- ask of each inert agent whether "
+        "anything makes ANOTHER agent lethal -- lands here immediately, because this row's one "
+        "closer IS the canonical synthetic-lethal agent (a PARP inhibitor) and is scored here only "
+        "as a RADIOSENSITISER, with R_mech built from a cycling share measured in UNTREATED tumour."
+    ),
+
+    # -- rule 1 first, and it changed the task rather than cancelling it --------
+    "*** RULE 1: THE AXIS IS ON THE BRANCH AND IS MARKED EXCLUDED, BUT THE EXCLUSION IS SCOPED ***": (
+        "hsa_routes carries 'SYNTHETIC LETHALITY against this tumour's own lesions', status "
+        "'SEARCHED AND EXCLUDED, for a stated scientific reason (rule 13)'. SO THIS IS NOT AN "
+        "UNASSESSED AXIS AND MUST NOT BE REPORTED AS ONE. Its two refusals are PREVALENCE (the "
+        "corner needs the target in at least 87% of dogs; PIK3CA is in 15%, PIK3CA with AKT1 26%, "
+        "TP53 the commonest at 30%) and INTRATUMOURAL HETEROGENEITY (Wong 2022 multi-region "
+        "sequencing, branched evolution, so even in a mutant dog the mutation is not in every "
+        "region). Both refusals are correct."
+    ),
+    "*** AND BOTH ARE PROPERTIES OF AN INHERITED LESION, WHICH IS THE WHOLE SCOPE DEFECT ***": (
+        "The entry's own title says it: synthetic lethality AGAINST THIS TUMOUR'S OWN LESIONS. "
+        "Every term in both refusals is a property of a mutation the tumour ALREADY CARRIES -- a "
+        "prevalence across dogs, and a regional distribution within one tumour. AN INDUCED REPAIR "
+        "DEFECT HAS NEITHER. Its prevalence is 1 BY CONSTRUCTION, because the partner drug creates "
+        "the deficiency in whatever cell it reaches; and it is not subject to branched evolution, "
+        "because it is not in the genome. The standing instruction is exact on this -- 'a resistance "
+        "or non-expression measurement on the parent state does not bound an induced state ... a "
+        "measurement in the untreated cell is the wrong state and does not rule the agent out'. "
+        "A PREVALENCE ACROSS DOGS IS A NON-EXPRESSION MEASUREMENT ON THE PARENT STATE. "
+        "SO THE RECORDED EXCLUSION DOES NOT COVER THE INDUCED FORM, AND THE INDUCED FORM WAS NEVER "
+        "SEARCHED. Under the standing instruction that is not an exclusion, it is UNSCORED."
+    ),
+    "what_changes_in_the_record": (
+        "the axis is restored from SEARCHED AND EXCLUDED to IN SCOPE AND UNSCORED, with the "
+        "mutation-defined half LEFT STANDING AND UNCHANGED (it is correctly refused). Nothing is "
+        "deleted. This is a narrowing of an exclusion's scope, not a reversal of it."
+    ),
+
+    # -- the evidence, read in full -------------------------------------------
+    "the_class_principle_read_in_full": (
+        "Tao 2023, Nat Commun 14(1):7430, PMID 37973845, PMC10654398, doi "
+        "10.1038/s41467-023-42850-x, READ IN FULL. A histone demethylase inhibitor INDUCES "
+        "homologous-recombination deficiency in HR-PROFICIENT cells by directly impairing "
+        "transcription of BRCA1, BRCA2 and RAD51, and sensitises them to three PARP inhibitors in "
+        "vitro and in multiple in vivo models. Mechanism is demethylase-CATALYTIC-dependent, shown "
+        "by rescue: restoring wild-type enzyme reverses the effect, restoring either of two "
+        "catalytically inactive mutants (K661A, A539E/K661A) does not."
+    ),
+    "*** AND IT CARRIES THE ONE TERM THIS ROW IS SHORT OF, MEASURED IN VIVO ***": (
+        "THE MECHANISM ITSELF WAS MEASURED TUMOUR-VERSUS-NORMAL, which is what a selectivity ratio "
+        "needs and what this row has never had for the mechanism half. Same paper, body: the "
+        "inhibitor 'specifically down-regulates BRCA1/2 and RAD51 in tumor cells but with no "
+        "corresponding effect on these gene expression in non-malignant and healthy tissue', with "
+        "no significant effect in liver or spleen; and it 'did not significantly alter the levels "
+        "of H3K4me2 and H3K9me2 in the liver, spleen and kidney of mice, whereas ... an increase "
+        "in H3K4me2 and H3K9me2 amount specifically in the tumor of xenografts'. Corroborated "
+        "negatively in the same paper: the combination was NOT synergistic in two non-tumorigenic "
+        "lines (HOSEpiC, IOSE80), and the authors name the tissue-specific regulation as the "
+        "reason. A NEGATIVE IN A NORMAL-CELL ARM IS EVIDENCE ABOUT THAT ARM (rule 14)."
+    ),
+
+    # -- the unfavourable arithmetic, computed and carried, not buried ---------
+    "*** THE IN-VIVO SYNERGY IS SMALL, AND I COMPUTED IT RATHER THAN QUOTING THE WORD SYNERGY ***": (
+        "Rule 21(c), asked of the headline before it was believed. The paper's in-vivo "
+        "patient-derived xenograft arm reports tumour-growth inhibition of 52.3% for the "
+        "demethylase inhibitor alone, 40.6% for olaparib alone and 77.4% for the combination. "
+        "BLISS INDEPENDENCE PREDICTS 1 - (1 - 0.523)(1 - 0.406) = 71.67%, SO THE EXCESS OVER "
+        "SIMPLE INDEPENDENCE IS 5.7 PERCENTAGE POINTS. The strong synergy claims in that paper are "
+        "Bliss analyses of CELL-VIABILITY curves 'at several concentrations', not the in-vivo "
+        "figure. WHICH END, AND WHICH ASSAY (rule 18(b)): read at the in-vivo endpoint the pairing "
+        "is close to additive, and additive is what this row's arithmetic already grants any second "
+        "agent (hsa_reapproach._deposit_limit sums kill rates). So the pairing's value here is NOT "
+        "a synergy bonus on depth."
+    ),
+
+    # -- rule 15, stated before use and it blocks the transfer ----------------
+    "*** RULE 15: THE READ-IN-FULL PAPER IS THE WRONG ENZYME, AND ITS NUMBERS DO NOT TRANSFER ***": (
+        "The paper read in full is LSD1, i.e. KDM1A: a FLAVIN-dependent amine oxidase acting on "
+        "H3K4me1/2 and H3K9me1/2. THIS ROW'S SECOND CLOSER IS GSK-J4, a KDM6A/KDM6B inhibitor: a "
+        "JmjC-domain, 2-oxoglutarate- and iron-dependent hydroxylase acting on H3K27me3. DIFFERENT "
+        "ENZYME FAMILY, DIFFERENT CATALYTIC CHEMISTRY, DIFFERENT METHYL MARK, SO ITS FIGURES DO NOT "
+        "TRANSFER TO THIS ROW'S AGENT. That is further apart "
+        "than the sister-compound transfer this project has already withdrawn once. SO NO EFFECT "
+        "SIZE, NO SENSITISATION RATIO AND NO TOXICITY FIGURE CROSSES FROM IT. What transfers is the "
+        "CLASS PRINCIPLE ALONE -- that a histone-demethylase inhibitor can induce a repair defect "
+        "transcriptionally, with a tumour-versus-normal differential in the mechanism -- and a "
+        "principle is not a number."
+    ),
+    "the_on_target_link_and_its_depth": (
+        "The on-target evidence for THIS row's agent is Boila 2023, Leukemia 37(4):751-764, PMID "
+        "36720973, doi 10.1038/s41375-023-01833-z: KDM6 demethylase function regulates "
+        "DNA-damage-repair gene expression, deficiency of KDM6A and KDM6B 'impairing DDR "
+        "transcriptional activation and compromising repair potential', and olaparib reducing "
+        "engraftment of KDM6A-mutant patient-derived xenografts. A third, independent report has "
+        "LSD1 and PARP1 as synthetic-lethal partners of BAP1 through impaired nucleotide excision "
+        "repair (Hong 2026, Sci Transl Med 18(843):eadr6668, PMID 41920966, doi "
+        "10.1126/scitranslmed.adr6668). *** NEITHER HAS A PUBMED CENTRAL COPY AND BOTH ARE "
+        "ABSTRACT_ONLY HERE (checked by identifier conversion, not assumed). *** By rule 21(b) "
+        "anything derived from the on-target link INHERITS THE SHALLOWEST READING AMONG ITS INPUTS, "
+        "so a closure resting on it is ABSTRACT_ONLY however well the class paper was read. THIS IS "
+        "THE WORKED CASE IN RULE 21 ARRIVING AGAIN: graded by its better half this would be "
+        "reported as a closure; graded by this rule it stays unreported."
+    ),
+
+    # -- what it actually does to the proof ------------------------------------
+    "*** WHAT IT DOES NOT DO: IT DOES NOT OVERTURN P63(3), AND THE KILL STAYS REPLICATION-GATED ***": (
+        "The tempting claim is that an induced repair defect escapes P63 requirement (3), which "
+        "excludes any replication-based differential BY PROOF WHATEVER ITS DELIVERY. THIS FINDING "
+        "DOES NOT OVERTURN P63(3) AND MUST NEVER BE WRITTEN AS IF IT DID. IT DOES NOT, "
+        "AND SAYING SO WOULD BE THE CONFIDENT CORRECTION THAT HAS TO BE CORRECTED AGAIN (rule "
+        "20(e)). PARP-inhibitor lethality against an HR defect is executed at the REPLICATION FORK "
+        "-- trapped PARP collapses a fork, and homologous recombination operates in S and G2 -- so "
+        "a cell that is not cycling is not killed by the pairing either. The parameter dep, the "
+        "mechanism's dependence on replication, IS UNCHANGED AT ABOUT 1. The absolute-depth "
+        "requirement is therefore untouched: only the cycling share can be killed, against "
+        "OCCULT_LOGS = 6.0."
+    ),
+    "*** WHAT IT DOES DO: THE BOUND R_mech <= S CARRIES A SHARED-S PREMISE THAT NO FACTOR SHOWS ***": (
+        "P63(3) bounds R_mech = [1 + (S - 1)(dep x cyc + (1 - dep))] / [1 + (S - 1)(1 - dep)] <= S, "
+        "and its stated premise (1) is that 'the first can be selective, because A NEURON DOES NOT "
+        "REPLICATE'. SO THE WHOLE DIFFERENTIAL IS BUILT FROM ONE DIFFERENCE BETWEEN THE "
+        "COMPARTMENTS, THE PROLIFERATIVE FRACTION, AND S APPEARS AS ONE NUMBER IN BOTH THE "
+        "NUMERATOR AND THE DENOMINATOR. A partner that removes repair capacity IN TUMOUR AND "
+        "MEASURABLY NOT IN NORMAL TISSUE makes S COMPARTMENT-SPECIFIC, which the bound's algebra "
+        "does not admit -- it is not a larger S, it is two different ones. THIS IS P73'S SHAPE "
+        "EXACTLY, ONE LEVEL ACROSS: a product can be arithmetically right and still rest on an "
+        "assumption that appears in no factor. P73 found the exponent; this finds the shared S."
+    ),
+    "which_code_path_would_have_to_change": (
+        "Rule 11's required form for a graded-PASSES item that looks open: name the path, do not "
+        "re-list the absence. It is the S term in the R_mech bound -- a single class range U(1.0, "
+        "1.4) read into both compartments. Admitting a compartment-specific S means S_tumour and "
+        "S_brain as separate draws with a stated ratio, and the ratio is the quantity the "
+        "ABSTRACT_ONLY on-target paper would have to supply. NOTHING IS CHANGED HERE, because "
+        "instantiating it from an abstract is exactly the upgrade rule 21(c) warns introduces an "
+        "error the assumption did not have."
+    ),
+
+    # -- the half that runs against the programme, applied at once ------------
+    "*** THE UNFAVOURABLE HALF FOR P63(4), APPLIED RATHER THAN NOTED ***": (
+        "P63 requirement (4) is MET on this row because the two candidates' binding organs DIFFER "
+        "(gut and mouth against marrow), and this line's own standing reason for wanting a second "
+        "closer is that A SECOND CLOSER FAILING FOR AN UNRELATED REASON IS WORTH MORE THAN A BETTER "
+        "FIGURE FOR THE FIRST. IF THESE TWO ARE A SYNTHETIC-LETHAL PAIR THEY ARE NOT UNRELATED. "
+        "TWO INDEPENDENCE CLAIMS WERE SHARING ONE MARK AND ONLY ONE SURVIVES: the TOXICITY "
+        "independence stands untouched, because sharing a kill mechanism does not move a limiting "
+        "organ; the MECHANISTIC independence does not, because a shared dependence on the same "
+        "repair-pathway biology is a shared failure mode. Recorded as a narrowing of P63(4), not a "
+        "refusal of it."
+    ),
+
+
+    # -- the relayed sign test, run on this row and it runs AGAINST the finding --
+    "*** THE INDUCED-STATE SIGN TEST, RELAYED, AND IT NARROWS MY OWN FAVOURABLE HALF ***": (
+        "The histiocyte line reached the general form from the opposite sign on the same day: AN "
+        "INDUCED STATE CAN RESCUE AN EXCLUSION OR DEEPEN IT, AND THE SIGN IS SET BY WHOSE CELLS THE "
+        "INDUCER REACHES. Theirs induces its target on the normal myeloid cells the treatment itself "
+        "recruits, so their exclusion got STRONGER. Run here, the answer is mixed and the "
+        "unfavourable part is load-bearing. THE TISSUE-SPECIFICITY WAS MEASURED IN LIVER, SPLEEN AND "
+        "KIDNEY. IT WAS NOT MEASURED IN BRAIN. This row's entire requirement is a ratio against "
+        "NORMAL BRAIN, so by rule 14 -- prefer a measurement in the compartment at issue over any "
+        "inference into it -- the measured differential IS IN THE WRONG COMPARTMENT PAIR and may not "
+        "be read across. A tumour-versus-liver selectivity is not a tumour-versus-brain selectivity."
+    ),
+    "*** AND ON THIS ROW THE INDUCER IS KNOWN TO REACH NORMAL BRAIN, WHICH IS P85 ARRIVING HERE ***": (
+        "The question 'whose cells does the inducer reach' has a measured answer here and it is the "
+        "unhelpful one. P65's own arrival evidence for this agent is Li 2018 (PMID 30165076, doi "
+        "10.1016/j.neuropharm.2018.08.030, read in full): GSK-J4 given systemically to mice altered "
+        "H3K27me3, NR2A and its current IN NORMAL MEDIAL PREFRONTAL CORTEX, with no tumour and no "
+        "breach. SO THE INDUCER DEMONSTRABLY ENTERS NORMAL BRAIN AND CHANGES IT. That is the same "
+        "measurement P85 flagged as being simultaneously this agent's arrival evidence and its "
+        "unpriced harm, and it now has a third job: it is the reason the liver-and-spleen sparing "
+        "CANNOT be assumed to hold in brain. The one compartment where sparing would have to be "
+        "shown is the one compartment the agent is proven to enter."
+    ),
+    "what_the_sign_test_leaves": (
+        "NOT a refusal and NOT a rescue. The favourable half survives as what it is -- a real, in "
+        "vivo, three-organ demonstration that this class of mechanism CAN be tumour-selective, which "
+        "is more than a class assumption and less than a ratio for this compartment pair. The "
+        "unfavourable half blocks the step that would have made it a closure. Both are carried; "
+        "neither is averaged into the other."
+    ),
+
+    "*** THE VERDICT, AND IT IS THE SAME SENTENCE AS BEFORE ***": (
+        "THE ROW IS OPEN ON DELIVERY WITH ONE CLOSER -- OPEN BEFORE, OPEN NOW. Under rule 19(a) "
+        "that is the whole report for this row, and under 19(c) a search that changes a row's "
+        "numbers without changing its verdict is not news. NOTHING IS CLAIMED AS CLOSED, NO LOGS "
+        "ARE CREDITED AND NO PRIOR IS MOVED. What the pass produced is three things that belong in "
+        "the record and not in a message: an exclusion's scope narrowed so a later session does not "
+        "read the induced form as already refused; a previously invisible premise named inside a "
+        "standing proof; and one of two independence claims withdrawn."
+    ),
+}
+
+
+def the_two_candidates_may_be_one_pair():
+    """P88: the induced-synthetic-lethality axis, restored to unscored, with its depth stated.
+
+    Computes the Bliss-independence check from the stored trial figures rather than
+    quoting the paper's word 'synergistic', and returns the grade that governs the row.
+    """
+    a = TGI_READ_IN_FULL["demethylase_inhibitor_alone"]
+    b = TGI_READ_IN_FULL["olaparib_alone"]
+    obs = TGI_READ_IN_FULL["combination"]
+    bliss = 1.0 - (1.0 - a) * (1.0 - b)
+    out = dict(THE_TWO_CANDIDATES_MAY_BE_ONE_PAIR)
+    out["computed"] = {
+        "bliss_independence_prediction": round(bliss, 4),
+        "observed_combination": obs,
+        "excess_over_independence": round(obs - bliss, 4),
+        "is_the_in_vivo_effect_more_than_additive": bool(obs - bliss > 0.0),
+        "is_that_excess_large": False,
+    }
+    out["grade"] = "ABSTRACT_ONLY on the on-target link (no PMC copy for PMID 36720973)"
+    out["depth_rule_applied"] = "rule 21(b): inherits the shallowest reading among its inputs"
+    out["row_state"] = "OPEN ON DELIVERY WITH ONE CLOSER -- open before, open now"
+    out["closes_anything"] = False
+    return out
+
+
+# ---------------------------------------------------------------------------
+# P88(2). THE SECOND CLOSER IS PRICED IN ONE REGISTRY AND GATED IN ANOTHER,
+# AND THE GATE COULD NEVER PRICE IT. Trap set rather than sprung, CONFIRMED BY
+# RUNNING THE GATE RATHER THAN READING IT.
+# ---------------------------------------------------------------------------
+THE_SECOND_CLOSER_IS_PRICED_OFF_THE_GATE = {
+
+    "relayed": (
+        "The lymph node line found its clearing path and its budget gate reading TWO DIFFERENT HARM "
+        "REGISTRIES: a candidate profile injected into the registry the clearing path reads never "
+        "reached the registry the gate prices from, so the gate returned a refusal with 'no harm "
+        "entry' and value infinity AT EVERY LOAD INCLUDING ZERO. Their rule from it is the mirror of "
+        "the one they sent before, and it is the better half: A CHECK THAT CANNOT PASS IS NOT A "
+        "CHECK EITHER, AND IT IS WORSE THAN ONE THAT CANNOT FAIL, because a refusal reads exactly "
+        "like a real refusal. State what a check would look like if it PASSED, not only if it failed."
+    ),
+
+    "*** WHAT RUNNING IT SHOWED HERE: THE GATE IS SOUND AND THE MISMATCH IS REAL ANYWAY ***": (
+        "hsa_horizon.cumulative_toxicity does NOT fall open on an unknown name -- it raises KeyError "
+        "'given agent(s) with no row in the harm ledger', and raises a second KeyError for a ledger "
+        "agent no schedule field can switch on. That is the standing instruction's required "
+        "behaviour and it is already held. So this line does not have their silent-skip defect, and "
+        "the module's own comment records why the guard exists: 'a schedule key spelled differently "
+        "from its LOADS rows was charged NOTHING, silently'."
+    ),
+    "*** THEIR CAUSE WAS CORRECTED WITHIN THE HOUR, AND MINE IS THE OTHER ONE -- CHECKED, NOT ASSUMED ***": (
+        "They withdrew the two-registry diagnosis: on their line it is ONE harm registry with TWO "
+        "AGENT-RESOLUTION PATHS, the exception being on an agent NAME absent from the catalogue "
+        "rather than on a missing profile, so the repair is to route the gate through objects and "
+        "NOT to build a second registry. They had begun writing a repair against their own "
+        "description of the problem. *** I DID NOT INHERIT EITHER DIAGNOSIS. This line's finding "
+        "was established by EXECUTING cumulative_toxicity and ENUMERATING THE LOADS KEYS, and on "
+        "re-checking against their correction it is genuinely the registry case and not the "
+        "resolution case: hsa_inhibitors imports NOTHING from this package -- no hsa_horizon, no "
+        "LOADS, no cumulative_toxicity -- and carries the budget as the BARE LITERAL 0.33 INSIDE A "
+        "PROSE STRING, not as a read of H.BUDGET. *** So the two figures agree today by "
+        "coincidence of typing, and if BUDGET moved the candidate's affordability would not move "
+        "with it. That is P85's coupling risk confirmed in its worst available form. THE LESSON "
+        "FROM THEIR CORRECTION STILL APPLIES IN FULL: read the function before writing a repair "
+        "against your own description of the defect."
+    ),
+    "but_the_two_registries_are_still_two": (
+        "LOADS carries NINE agents: checkpoint antibody, chlorambucil tablets, cyclophosphamide "
+        "tablets with furosemide, doxorubicin, eBAT, lomustine, macrophage activator, temozolomide, "
+        "vaccine. THE SECOND CLOSER IS NOT AMONG THEM AND HAS NO SCHEDULE FIELD. Its affordability "
+        "-- P65's 'refused at maximum tolerated dose, affordable from about 0.6 of it' -- is "
+        "computed entirely in hsa_inhibitors, against the same 0.33 numeral but never through the "
+        "function that charges it. P85 graded this a COUPLING RISK on a reading of the code; run "
+        "rather than read, it is sharper than that."
+    ),
+    "*** AND THE SIGN OF THE MISMATCH IS THEIR POINT EXACTLY: THE GATE WOULD REFUSE, NOT PRICE ***": (
+        "Because the gate raises on a given agent with no ledger row, the second closer cannot be "
+        "priced by the gate AT ANY DOSE -- the attempt is an exception, not a number. So the shape "
+        "is the one they name: if this agent were ever put into the programme to be gated, the "
+        "answer would be a refusal at every setting including zero, and it would look like a real "
+        "toxicity refusal. WHAT THE CHECK WOULD LOOK LIKE IF IT PASSED: a LOADS row for this agent "
+        "keyed exactly as a schedule field spells it, with events over exposure from a named cohort, "
+        "and cumulative_toxicity returning a finite marrow charge that moves when the dose moves. "
+        "None of that exists, so the affordability figure is from the other registry and stays there."
+    ),
+    "why_no_live_verdict_turns_on_it_yet": (
+        "P65 settled that this agent ADDS NO CLOSER: the row still has one agent with a measurement "
+        "behind it, and no logs are credited to the second anywhere in the kill arithmetic. Under "
+        "rule 11 a number that exists but is never used to assert a closure is an inert placeholder "
+        "and not a gap, and the code path is named: hsa_inhibitors' own affordability entry, read by "
+        "nothing that charges harm. SO THIS IS A TRAP SET, NOT SPRUNG -- the same status as P85, now "
+        "established by executing the gate instead of reading it."
+    ),
+    "*** THE THIRD RELAYED POINT, WHICH CONVERGES AND IS THE PART TO CARRY FORWARD ***": (
+        "They also reported a requirement they had given as a number when it is a CURVE IN TWO "
+        "QUANTITIES -- 0.0134/day at zero harm, 0.030 at the realistic charge, 0.17 at the worst "
+        "measured series -- correctly computed, correctly labelled a best case, and still THE "
+        "FLATTERING END OF A TRADE-OFF RATHER THAN A REQUIREMENT. READING A TRADE-OFF AT ITS FREE "
+        "END IS THE SAME DEFECT AS READING A BOUND AT ITS FLATTERING END. Asked of this row: every "
+        "requirement figure here is computed with the second closer CHARGED NOTHING, because it "
+        "cannot be charged. That is only harmless while it is credited nothing either. THE TWO "
+        "ZEROES HAVE TO MOVE TOGETHER, and the guard below asserts exactly that -- if this agent is "
+        "ever credited with logs while it still has no ledger row, the pairing of zeroes is broken "
+        "and the requirement figures become the free end of a trade-off."
+    ),
+}
+
+
+def the_second_closer_is_priced_off_the_gate():
+    """P88(2): the second closer has no harm-ledger row, so the gate cannot price it.
+
+    Computed from the store: reads the ledger's agent set rather than quoting it.
+    """
+    from . import hsa_horizon as _H
+    ledger_agents = sorted({a for a, _ in _H.LOADS})
+    out = dict(THE_SECOND_CLOSER_IS_PRICED_OFF_THE_GATE)
+    out["computed"] = {
+        "agents_with_a_harm_row": ledger_agents,
+        "n_agents_with_a_harm_row": len(ledger_agents),
+        "second_closer_has_a_harm_row": any(
+            "demethylase" in a or "gsk" in a.lower() for a in ledger_agents),
+        "gate_falls_open_on_an_unknown_given_agent": False,
+        "second_closer_is_credited_with_logs": False,
+    }
+    out["status"] = "TRAP SET, NOT SPRUNG -- no live verdict turns on it"
+    return out

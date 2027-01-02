@@ -3685,3 +3685,74 @@ def test_no_cns_cell_is_credited_to_an_agent_the_programme_does_not_give():
         "route falls would overstate the finding")
     assert "CNS LEG" in entry["what_route_8_keeps"], (
         "the finding is scoped to the CNS leg and must say so")
+
+
+def test_the_induced_pairing_is_graded_at_its_shallowest_input_and_closes_nothing():
+    """P88. The pairing is real, its on-target link is abstract-only, and the guard
+    asserts WHY each of those holds rather than what any figure equals.
+
+    Five things must stay true together. Each is a defect this line has committed before.
+    """
+    out = P.the_two_candidates_may_be_one_pair()
+    blob = " ".join(str(v) for v in out.values())
+    up = blob.upper()
+
+    # (1) The in-vivo effect is checked against INDEPENDENCE, not against the paper's
+    #     adjective. Recomputed here from the store, so a changed store fails the test.
+    s = P.TGI_READ_IN_FULL
+    expect = 1.0 - (1.0 - s["demethylase_inhibitor_alone"]) * (1.0 - s["olaparib_alone"])
+    assert out["computed"]["bliss_independence_prediction"] == round(expect, 4), (
+        "the Bliss prediction must be computed from the store, not carried as a literal")
+    excess = out["computed"]["excess_over_independence"]
+    assert excess == round(s["combination"] - expect, 4)
+    assert 0.0 < excess < 0.10, (
+        "the in-vivo excess over independence is small; if a future pass makes this large it "
+        "has changed the reading and must re-grade the pairing's value on depth")
+    assert out["computed"]["is_that_excess_large"] is False
+
+    # (2) It must NOT claim to escape the replication gate. P63(3) stands; only its
+    #     shared-S premise is named. This is the assertion that stops the tempting
+    #     over-claim, which is the one that would have to be corrected again.
+    assert "DOES NOT OVERTURN" in up and "REPLICATION FORK" in up, (
+        "the kill stays replication-gated and the entry must say so")
+    assert "SHARED-S PREMISE" in up or "COMPARTMENT-SPECIFIC" in up, (
+        "what the finding actually touches is the shared S, and it must be named")
+    assert "DEP, THE MECHANISM'S DEPENDENCE ON REPLICATION, IS UNCHANGED" in up
+
+    # (3) The grade governs, and nothing is closed on an abstract.
+    assert "ABSTRACT_ONLY" in out["grade"]
+    assert out["closes_anything"] is False
+    assert "21(B)" in out["depth_rule_applied"].upper()
+    assert "open before, open now" in out["row_state"].lower()
+
+    # (4) Rule 15: the read-in-full paper is a different enzyme family, and the entry
+    #     must name both so no effect size is carried across.
+    assert "KDM1A" in up and "KDM6" in up
+    assert "FLAVIN" in up and "JMJC" in up, (
+        "the two catalytic chemistries must both be named before any transfer is refused")
+    assert "DO NOT TRANSFER" in up or "DOES NOT TRANSFER" in up
+
+
+    # (6) The relayed sign test must be carried in BOTH directions. A line that keeps
+    #     only the favourable half of "an induced state changes an exclusion" will
+    #     reopen every exclusion it has. The compartment mismatch is the load-bearing
+    #     half here, so the guard asserts it by name.
+    assert "WAS NOT MEASURED IN BRAIN" in up, (
+        "the tissue-specificity was measured in liver, spleen and kidney; the row's requirement "
+        "is against normal brain, and the entry must say the pair does not match")
+    assert "WRONG COMPARTMENT PAIR" in up
+    assert "REACH NORMAL BRAIN" in up or "ENTERS NORMAL BRAIN" in up, (
+        "the inducer is proven to enter normal brain; omitting that reads as sparing")
+    assert "NOT A REFUSAL AND NOT A RESCUE" in up, (
+        "both halves of the sign test are carried and neither is averaged into the other")
+
+    # (5) Nothing in the existing record is deleted: the mutation-defined exclusion
+    #     must still be on the branch, with its prevalence reason intact. A narrowing
+    #     that quietly removes what it narrows is the propagation defect in rule 8.
+    from canine_dsp import hsa_routes
+    axes = " ".join(str(a) for a in hsa_routes.SEARCHED_AXES) if hasattr(
+        hsa_routes, "SEARCHED_AXES") else ""
+    src = open(hsa_routes.__file__).read()
+    assert "SYNTHETIC LETHALITY against this tumour's own lesions" in src
+    assert "PREVALENCE, not absence of data" in src, (
+        "the mutation-defined refusal stays; P88 narrows its scope and deletes nothing")

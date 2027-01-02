@@ -832,6 +832,12 @@ def verdict(n: int = 4000, seed: int = 41, robustness: bool = False) -> dict:
     # predates the toxicity gate that refuses them. Surfaced at the top level, not inside "corner",
     # because it re-scores cells rather than recording a bound.
     out["cns_cells_resting_on_agents_not_given"] = P.cns_cells_resting_on_agents_not_given()
+    # P88. Written AFTER the snapshot restore, like every entry since the restore was
+    # found to discard keys silently. Both halves are carried: the axis whose exclusion
+    # was scoped to an inherited lesion, and the second closer priced off the gate.
+    out["the_two_candidates_may_be_one_pair"] = P.the_two_candidates_may_be_one_pair()
+    out["the_second_closer_is_priced_off_the_gate"] = (
+        P.the_second_closer_is_priced_off_the_gate())
     out["what_is_not_short_on_the_brain_row"] = P.WHAT_IS_NOT_SHORT_ON_THE_BRAIN_ROW
     # P81, 2027-01-02. The vaccine is one of the four outcome-calibrated systemic agents, so what
     # its number is and is not reaches every stratum's closure. Surfaced here rather than left in
