@@ -7620,3 +7620,49 @@ direction is the unfavourable one, which is what makes the verdict about the pro
 **WHAT TO SEARCH NEXT, NAMED:** an agent whose dose-limiting harm is GI, hepatic, renal or cardiac -- axes this
 programme barely touches -- and which is marker-free, not division-gated, shape-free, and reaches the CNS. Outside
 the 30-agent pool, which this enumeration exhausts.
+
+## M.182 -- THE METABOLIC-DEPENDENCY AXIS IS ABSENT FROM THIS LINE'S CATALOGUE. A rule-9 gap in my own pool.
+
+ROW STATE: B CNS open at M.147, open now. **Nothing here is scored and nothing is claimed.** Stored as
+`lymphoma_metabolic_axis.py`, 1 guard.
+
+M.181 showed a second closer must be non-myelosuppressive, non-immune-mediated and non-CNS-local. That brief points
+at a METABOLIC DEPENDENCY -- which the histiocyte line holds as `core/metabolic.py`, and which project memory
+records as having been missing from two other lines' catalogues. Checked here: arginine, ASS1, ADI-PEG,
+asparaginase and glutamine return NOTHING across the catalogue and the toxicity profiles. **The axis is absent
+entirely, and L-asparaginase -- a licensed, routinely used canine lymphoma drug -- is absent from a 30-agent canine
+lymphoma pool.** Under rule 9 that is a defect in the candidate universe, so every "exhausted" claim on this row is
+qualified by it.
+
+**WHY IT IS THE RIGHT SHAPE, AND IT IS THE FIRST CANDIDATE THAT IS.** Its harm is pancreatic, hepatic and
+coagulopathic, not marrow. Its kill carries no exponent, being undrived from any IC50 at a tissue concentration.
+**And it never has to arrive:** the enzyme stays in plasma and what reaches the compartment is the ABSENCE of a
+substrate, so neither brain access nor the unpublished curve can bind it.
+
+**THE COMPARTMENT PROPERTY IS MEASURED**, in four human series and a primate: CSF asparagine below 1 uM for a
+median 30.7 days after two induction doses in 482 children, with CNS relapse higher where depletion was shorter
+(PMID 34170389); undetectable in 73.9% during therapy (PMID 10334545); reduced 85% but below 0.5 uM in only 32%
+(PMID 35880973); below 0.25 uM by 48 h in 5 of 6 rhesus monkeys (PMID 8324873). So depletion is real but
+**"depleted" is not "zero"**, the series disagree on completeness, and all are ALL or normal primates.
+
+**THE CANINE EVIDENCE IS THREE ADVERSE SIGNALS AGAINST ONE POSITIVE, AND THEY SHARE A MECHANISM.** Positive:
+asparaginase "favorably influenced the initial response rate, but did not significantly influence overall remission
+or survival" in 121 dogs (PMID 9040837) -- the kill is real, the durability is not. Adverse: extending it was
+ALREADY TRIED in dogs and did not work (48 dogs, ORR 77% and TTP 70 d against a historical 87% and 63 d, with
+"toxicity appears greater" -- though the authors' own words are "based on loose comparison" against a historical
+control, so it is underpowered rather than decisive); prior exposure was a NEGATIVE prognostic factor in 52 dogs;
+and the CSF depletion itself rebounds when therapy stops. All four read as ASNS-mediated acquired resistance --
+real kill on first exposure, lost thereafter. **For this model that is not fatal**, since kill is scored inside a
+window and nothing is credited beyond it; it means a SHORT window (~42 days, the documented canine two-dose
+schedule) and no long clearing course.
+
+**A PUBLISHED CORRECTION EXISTS AND IS UNREAD** on PMID 32064697 (J Vet Intern Med 2020;34(3):1358, PMID 32463988),
+returned by the notices field -- which M.154 established is not vacuous on this line's records. Recorded as UNREAD,
+not as reviewed, and nothing is scored on that paper.
+
+**WHAT IS NOT YET DERIVED, AND WHY NOTHING IS SCORED.** No canine paper isolates asparaginase's own effect size --
+the 1997 study reports the improvement without the separate rates and the rest are combinations, and a search for a
+single-agent canine series returns five papers, none of them one. Also unsettled: whether asparagine starvation is
+division-gated (if it only kills cycling cells it cannot reach the quiescent lineage that is the entire reason
+hydroxychloroquine is this row's closer), and whether the ledger carries a pancreatic or hepatic axis at all -- the
+programme loads only MARROW, IMMUNE_MEDIATED, GI and CNS_LOCAL, so a new axis may need adding with its own budget.

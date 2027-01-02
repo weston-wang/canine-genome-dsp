@@ -182,6 +182,7 @@ _M146_GUARD = (
 )
 
 DECLARED = {
+    "the_metabolic_gap_is_recorded_as_a_gap_and_nothing_is_scored_on_it": _M146_GUARD,
     "the_row_is_out_of_budget_rather_than_short_of_agents": _M146_GUARD,
     "the_shape_free_enumeration_is_complete_and_every_candidate_has_a_reason": _M146_GUARD,
     "the_quotient_is_not_a_residual_blood_artefact": _M146_GUARD,
