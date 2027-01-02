@@ -9373,3 +9373,29 @@ DT2216 is clinical-stage in humans, 753b preclinical, neither a dog product -- *
 13's tiers and to be reported with that tier**. (6) **Rule 20(f): PMID 40163809 carries a published correction,
 Blood 2026;147(23):2848, PMID 42241036, and it is UNREAD.** That is the load-bearing source for the dependence
 claim, so the correction is read **before** anything is scored, not after.
+
+### M.219 -- the correction on M.218's load-bearing source, read before scoring
+
+According to PubMed, the correction is [PMID 42241036](https://doi.org/10.1182/blood.2026034351), Blood
+2026;147(23):2848, typed *Published Erratum*, and it reads in full: "On page 351, in Figure 5B, the positions of
+the labels 'ABT-199 1000 nM' and '0.1 μM' should be swapped; '0.1 μM' should refer to BIM rather than ABT-199. The
+dashed line indicating BCL2 priming should be positioned between the graph bars for 0.1 μM BIM and the graph bars
+for 1000 nM ABT-199."
+
+**Figure 5B is the BH3 profiling panel** -- the exact figure behind "BH3 profiling confirmed a strong dependence on
+BCL-xL", which is M.218's load-bearing claim. That is the case rule 20(f) exists for, and it was read **before**
+anything was scored rather than after.
+
+**It is a label swap and a reference-line position, not a data revision**, and the BCL-xL conclusion is neither
+retracted nor amended, so the claim stands as stated -- **and stands at the depth it already had, ABSTRACT_ONLY**.
+I have read the correction notice and the abstract, not the figure or the body, so I can say the published
+correction does not alter the reading, not that the reading is verified.
+
+One thing worth noting about *which* labels were wrong: both concern BCL-2 priming, and ABT-199 is venetoclax. My
+coherence check -- that a BCL-2-selective agent should fail on this lineage, and venetoclax sits in this catalogue
+doing nothing -- was drawn from **this catalogue's own venetoclax entry**, not from that figure, so it is
+independent of the corrected panel. Said because a check resting on a mislabelled figure would have been worthless.
+
+The sweep on this source is therefore no longer a null: a correction exists, was found, and has been read in full,
+which is stronger than rule 20(f)'s SWEPT-NOT-CLEARED. The body of the original remains unread and is still owed
+before any figure from it is scored.

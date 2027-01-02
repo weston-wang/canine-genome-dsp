@@ -85,6 +85,33 @@ WHAT_IS_NOT_ESTABLISHED = (
 )
 
 
+#: M.219. THE CORRECTION IS READ. It lands on the exact panel the dependence claim rests on, and it is narrow.
+THE_CORRECTION_IS_READ_AND_IT_DOES_NOT_REVERSE_THE_CLAIM = {
+    "what_it_says, in full": "Blood 2026;147(23):2848 (PMID 42241036, doi 10.1182/blood.2026034351): 'On page "
+        "351, in Figure 5B, the positions of the labels \"ABT-199 1000 nM\" and \"0.1 uM\" should be swapped; "
+        "\"0.1 uM\" should refer to BIM rather than ABT-199. The dashed line indicating BCL2 priming should be "
+        "positioned between the graph bars for 0.1 uM BIM and the graph bars for 1000 nM ABT-199.'",
+    "WHY_IT_MATTERED_ENOUGH_TO_READ_FIRST": "**FIGURE 5B IS THE BH3 PROFILING PANEL** -- the exact figure behind "
+        "'BH3 profiling confirmed a strong dependence on BCL-xL', which is this section's load-bearing claim. A "
+        "correction to the panel a claim rests on is the case rule 20(f) exists for, and it was read BEFORE "
+        "anything was scored rather than after.",
+    "WHAT_IT_DOES_AND_DOES_NOT_CHANGE": "It is a LABEL SWAP AND A REFERENCE-LINE POSITION, not a data revision: "
+        "which bar is BIM 0.1 uM and which is ABT-199 1000 nM, and where the BCL-2-priming line sits between "
+        "them. The abstract's BCL-xL dependence conclusion is not retracted or amended. **SO THE CLAIM STANDS AS "
+        "STATED -- AND IT STANDS AT THE SAME DEPTH IT ALREADY HAD, which is ABSTRACT_ONLY.** I have read the "
+        "correction notice and the abstract, not the figure or the body, so I cannot verify from here that the "
+        "BCL-xL reading is untouched; I can only say the published correction does not alter it.",
+    "the_one_thing_worth_noting_about_WHICH_labels_were_wrong": "Both swapped labels concern BCL-2 priming -- "
+        "ABT-199 is venetoclax. My coherence check (a BCL-2-selective agent should fail on this lineage, and "
+        "venetoclax does nothing here) was drawn from THIS CATALOGUE'S OWN venetoclax entry, not from that "
+        "figure, so it is independent of the corrected panel. Said because a check that happened to rest on a "
+        "mislabelled figure would have been worthless, and this one does not.",
+    "GRADE": "The sweep is no longer a null: a correction EXISTS, was FOUND, and has been READ IN FULL. That is "
+        "stronger than rule 20(f)'s SWEPT-NOT-CLEARED for this source. The body of the original remains unread "
+        "and is still owed before any figure from it is scored.",
+}
+
+
 def the_survival_protein_question_is_answered_and_the_candidate_is_unscored() -> bool:
     """Guard. Asserts the dependence is recorded at abstract depth with CD34 named, that the platelet escape is
     attributed to the LIGASE rather than to a schedule, that the candidate is placed in group 5 as an independent
@@ -112,5 +139,14 @@ def the_survival_protein_question_is_answered_and_the_candidate_is_unscored() ->
     if "42241036" not in WHAT_IS_NOT_ESTABLISHED or "UNREAD" not in WHAT_IS_NOT_ESTABLISHED:
         return False
     if "TRANSPORTER STATUS" not in WHAT_IS_NOT_ESTABLISHED:
+        return False
+    c = THE_CORRECTION_IS_READ_AND_IT_DOES_NOT_REVERSE_THE_CLAIM
+    if "BH3 PROFILING PANEL" not in c["WHY_IT_MATTERED_ENOUGH_TO_READ_FIRST"]:
+        return False
+    if "LABEL SWAP" not in c["WHAT_IT_DOES_AND_DOES_NOT_CHANGE"]:
+        return False
+    if "ABSTRACT_ONLY" not in c["WHAT_IT_DOES_AND_DOES_NOT_CHANGE"]:
+        return False
+    if "READ IN FULL" not in c["GRADE"]:
         return False
     return "OPPOSITE SIGN" in THE_QUESTION
