@@ -7808,8 +7808,8 @@ def the_interstitial_route_scored_against_brain_tissue() -> dict:
 #: 100 rather than 99 because the census function below is itself one of them, and it is reached.
 #: That is the only legitimate reason this number moves; every other movement means a proposition
 #: was added or lost and the census must be re-run rather than the constant edited.
-PUBLIC_THEOREMS = 114
-THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 114
+PUBLIC_THEOREMS = 115
+THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 115
 THEOREMS_STILL_OWED_A_CONSUMER = 0
 
 
@@ -8612,6 +8612,48 @@ def which_normal_macrophages_are_a_charge_and_which_are_a_veto() -> dict:
             "argument-from-mechanism form this line looks for first -- it decides an ORDERING between "
             "two harms and would survive a revision of either rate. IT CLOSES NOTHING; it narrows the "
             "search that the target refusal opened, and the row stays open on the same count."),
+    }
+
+
+def why_an_immunohistochemistry_panel_is_the_wrong_place_to_shop_for_a_target() -> dict:
+    """The narrowed specification sent me back to the 23-dog intracranial panel for a marker microglia
+    lack. Two were there -- CD208/DC-LAMP in 9 of 23 and S100 in 5 of 23, both dendritic rather than
+    microglial. BOTH ARE REFUSED WITHOUT A SEARCH, and the reason turns out to be the second structural
+    objection to this whole source of targets.
+    """
+    return {
+        "*** BOTH NON-MACROPHAGE MARKERS IN THAT PANEL ARE INTRACELLULAR, SO NEITHER CAN BE A "
+        "RADIOLIGAND TARGET AT ALL ***": (
+            "CD208 is DC-LAMP -- LAMP3, a LYSOSOME-ASSOCIATED MEMBRANE PROTEIN, which is where the name "
+            "comes from. S100 is a CYTOPLASMIC calcium-binding protein. A radioligand must BIND THE "
+            "OUTSIDE OF A LIVING CELL, and neither antigen is there. No better isotope, carrier or "
+            "construct reaches an antigen that is not on the surface, so this is a refusal from the "
+            "molecules' own identity rather than from any figure or any missing measurement."),
+
+        "*** AND THAT IS THE SECOND STRUCTURAL REASON A DIAGNOSTIC PANEL IS THE WRONG SOURCE OF "
+        "TARGETS, FROM THE SAME PANEL WITHIN THE HOUR ***": (
+            "IMMUNOHISTOCHEMISTRY IS PERFORMED ON FIXED, PERMEABILISED TISSUE, so a panel is selected "
+            "WITHOUT ANY REGARD TO WHETHER THE ANTIGEN IS REACHABLE ON A LIVING CELL. Combined with the "
+            "earlier finding -- that a marker earns its place by LINEAGE FIDELITY, which guarantees the "
+            "normal lineage carries it -- THE PANEL FAILS A TARGETING SEARCH FROM BOTH ENDS AT ONCE: "
+            "its surface markers are lineage markers and therefore carry on-target harm, and its "
+            "tumour-distinguishing markers are intracellular and therefore unreachable. TWO INDEPENDENT "
+            "STRUCTURAL OBJECTIONS TO ONE SOURCE IS A PROPERTY OF THE SOURCE."),
+
+        "SO_THE_SEARCH_MUST_START_SOMEWHERE_ELSE_AND_THAT_IS_THE_USEFUL_OUTPUT": (
+            "A target for this row has to be found in SURFACE PROTEOMICS or in a receptor the tumour "
+            "depends on functionally, NOT in the diagnostic literature -- which is where a search for "
+            "'what marks this tumour' naturally lands, and is why this branch's own forward list "
+            "offered a CD204 construct in the first place. The specification now carries three "
+            "conditions at once: ON THE SURFACE, NOT CARRIED BY MICROGLIA, and present on enough cells "
+            "to meet the coverage requirement at the chosen isotope's range."),
+
+        "WHAT_THIS_DOES_AND_DOES_NOT_SETTLE": (
+            "It SETTLES that neither marker from that panel can serve, and it does so without spending "
+            "a search, which is the value of reading a target's molecular identity before its "
+            "expression data. IT CLOSES NOTHING on the row, and it does not say no such target exists "
+            "-- only that the literature this branch has been reading cannot contain one, which is a "
+            "statement about where to look rather than about whether anything is there."),
     }
 
 

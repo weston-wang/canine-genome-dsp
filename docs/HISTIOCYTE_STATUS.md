@@ -568,6 +568,34 @@ is also why age is not an input to this search at all.
   concentration, with a pan-caspase rescue (PMID 39204194). The permitted-endpoint list was too
   NARROW, not wrong.
 
+## 2027-01-02 13:00 -- THE PANEL FAILS AS A TARGET SOURCE FROM BOTH ENDS
+
+The narrowed specification (a target microglia do not carry) sent me back to the 23-dog intracranial
+panel, which stains more than the macrophage markers: CD208/DC-LAMP in 9 of 23 and S100 in 5 of 23, both
+dendritic rather than microglial, and on the face of it exactly the shape the specification asks for.
+
+**Both are refused without a search, by the molecules' own identity.** CD208 is LAMP3, a *lysosome*-
+associated membrane protein; S100 is cytoplasmic. A radioligand has to bind the outside of a living cell
+and neither antigen is there. No isotope, carrier or construct reaches an antigen that is not on the
+surface.
+
+**And that is the second structural objection to this source within the hour.** Immunohistochemistry is
+performed on fixed, permeabilised tissue, so a panel is assembled with no regard to whether an antigen is
+reachable on a living cell. Together with the earlier finding -- that a marker earns its place on a panel
+by lineage fidelity, which is precisely what guarantees the normal lineage carries it -- the panel fails a
+targeting search from both ends: its surface markers carry on-target harm, and its tumour-distinguishing
+markers are unreachable. Two independent structural objections to one source is a property of the source.
+
+The specification now carries three conditions: on the surface, not carried by microglia, and present on
+enough cells to meet the coverage requirement at the chosen isotope's range. It has to be met from surface
+proteomics or from a receptor the tumour depends on functionally, not from the diagnostic literature --
+which is where a search for "what marks this tumour" naturally lands, and is why this branch's forward list
+offered a CD204 construct in the first place.
+
+Closes nothing. It does not say no such target exists, only that the literature read so far cannot contain
+one. Brain tissue and the spine remain open.
+
+
 ## SUPERSEDED POSITION, as it was generated late on 31 December 2026 (kept as the record; the current block is at the top of this file)
 
 **One unsourced number was wrong by between three and thirty-seven times, in the direction that

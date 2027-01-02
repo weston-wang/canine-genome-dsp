@@ -4485,3 +4485,31 @@ def test_the_two_macrophage_populations_are_not_collapsed_into_one_harm():
     # The peripheral half must not read as cheap just because it is recoverable.
     periph = out["WHAT_THIS_BRANCH_ALREADY_KNOWS_THAT_BEARS_ON_THE_PERIPHERAL_HALF"]
     assert "NO SAFETY ANCHOR" in periph and "does not make it cheap" in periph
+
+
+def test_no_intracellular_antigen_is_carried_as_a_candidate_surface_target():
+    """A radioligand binds the outside of a living cell. LAMP3 is a lysosomal membrane protein and S100
+    is cytoplasmic, so both are refused by their own identity. Asserts the refusal rests on LOCATION and
+    not on an expression share, because an expression argument would reopen on better staining.
+    """
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    out = thm.why_an_immunohistochemistry_panel_is_the_wrong_place_to_shop_for_a_target()
+
+    refusal = next(v for k, v in out.items() if "INTRACELLULAR" in k)
+    assert "LYSOSOME-ASSOCIATED MEMBRANE PROTEIN" in refusal and "CYTOPLASMIC" in refusal, (
+        "each refusal must name where the antigen actually sits; a refusal phrased as low expression "
+        "would reopen the moment somebody stained more cells")
+    assert "9 of 23" not in refusal, (
+        "the prevalence is beside the point and quoting it invites a stratum argument for a target that "
+        "cannot be bound at any prevalence")
+
+    both = next(v for k, v in out.items() if "SECOND STRUCTURAL REASON" in k)
+    assert "PERMEABILISED" in both and "LINEAGE FIDELITY" in both, (
+        "the two objections are independent and must stay together: surface markers carry on-target "
+        "harm, tumour-distinguishing ones are unreachable, and either alone looks survivable")
+
+    limits = out["WHAT_THIS_DOES_AND_DOES_NOT_SETTLE"]
+    assert "CLOSES NOTHING" in limits and "does not say no such target exists" in limits, (
+        "this is a statement about where to look, not about whether anything is there; the stronger "
+        "reading would retire a search that has not been run")
