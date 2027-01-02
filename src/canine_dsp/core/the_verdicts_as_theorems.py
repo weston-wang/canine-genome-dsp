@@ -4886,8 +4886,15 @@ FUNCTIONS_STATING_THE_EXCLUSION = (
     "the_verdicts_as_theorems.which_reach_terms_multiply_and_which_cap",
     "the_verdicts_as_theorems.is_the_shortfall_depth_or_harm",
 )
-#: Of those, the ones the report's own call graph reaches.
+#: Of those, the ones the report's own call graph reaches. THIS BRANCH ALREADY MEASURED THE
+#: REACHABILITY DEFECT HERE AND DID NOT GENERALISE IT: nine of eleven functions stating the withdrawn
+#: exclusion reached no reported figure, and that was STORED AS A FACT rather than treated as an
+#: instance of anything. The relayed census found the same shape across the whole module. A MEASURED
+#: DEFECT RECORDED IN ONE CORNER IS NOT A DEFECT ANYONE WILL LOOK FOR ELSEWHERE.
 FUNCTIONS_STATING_IT_THAT_FEED_A_REPORTED_FIGURE = (
+    # Added when the interstitial exclusion was wired into the reported position; the guard that
+    # walks the call graph caught the staleness immediately, which is the behaviour wanted.
+    "the_verdicts_as_theorems.what_closes_interstitium_without_radiation",
     "the_verdicts_as_theorems.the_fluid_delivered_cell_scored",
     "the_verdicts_as_theorems.what_covers_the_outer_parenchyma",
 )
@@ -7637,4 +7644,195 @@ def which_bounds_can_only_fire_in_the_unflattering_direction() -> dict:
 
         "the_cliffs_over_the_swept_ceiling": table,
         "the_givable_share_with_the_count_of_dead_rows": givable,
+    }
+
+
+# ----------------------------------------- the interstitial route scored against brain tissue, read whole
+
+#: PubMed 32812637, DOI 10.1093/neuonc/noaa196 (Neuro-oncology 2020), READ IN FULL. Phase I, 17 dogs,
+#: 19 infusions, SPONTANEOUS canine glioma. The abstract carries the median coverage; THE TABLE CARRIES
+#: WHAT DECIDES THE ROW, and three of the four findings below are in the full text alone.
+THE_INTERSTITIAL_TRIAL_READ_WHOLE = {
+    "catheters per procedure": (1, 8),          # Table 1, median 2 -- placed in ONE session
+    "target coverage": (0.40, 0.94),            # median 0.70
+    "procedure serious adverse events": (2, 17),  # one fatal thromboembolism, one catheter-track oedema
+    "infusions with an unintended technical event": (13, 19),
+    "infusions where the target could not be reached at all": (3, 19),
+    "body weight of the cohort kg": (13.0, 43.0),   # median 25, against a non-large patient at 10
+}
+
+
+def the_interstitial_route_scored_against_brain_tissue() -> dict:
+    """Brain tissue needs a second closer that fails for a reason unrelated to the radiosensitivity.
+    The one mechanism class not excluded by the interstitial floor argument is a route that puts the
+    agent INTO the interstitium by bulk flow rather than acting in a fluid space. Scored here, and the
+    store's two refusals of it are both replaced -- one because it is wrong in form, one because it is
+    wrong in fact."""
+    cath_lo, cath_hi = THE_INTERSTITIAL_TRIAL_READ_WHOLE["catheters per procedure"]
+    cov_lo, cov_hi = THE_INTERSTITIAL_TRIAL_READ_WHOLE["target coverage"]
+    sae, dogs = THE_INTERSTITIAL_TRIAL_READ_WHOLE["procedure serious adverse events"]
+    fail, infusions = THE_INTERSTITIAL_TRIAL_READ_WHOLE["infusions where the target could not be reached at all"]
+
+    ceiling = {c: -math.log10(1.0 - c) for c in (cov_lo, 0.70, cov_hi)}
+    residual = WORST_CASE_FIELD_RESIDUAL_LOGS
+
+    return {
+        "why_this_class_was_worth_re-opening": (
+            "Every agent that works by SUBTRACTING A DIFFUSIBLE SUBSTRATE is excluded at interstitium by "
+            "the floor argument, whatever its potency and whatever route delivers it, because an agent "
+            "acting in a fluid space cannot lower an interstitial floor. A route that carries the agent "
+            "INTO the interstitium by bulk flow does not act in a fluid space, so it escapes the PREMISE "
+            "of that exclusion rather than arguing with its arithmetic -- which is the only way a "
+            "mechanism-class refusal is ever escaped.",),
+
+        "*** THE STORE'S FIRST REFUSAL IS WRONG IN FORM, AND IT IS THIS BRANCH'S OWN KNOWN DEFECT ***": (
+            "The route is held at a duty of one in three hundred and sixty-five, which divides a ONE-OFF "
+            "DEPTH by a year. That is a 365-fold discount on exactly the property that makes the route "
+            "work, and it is the FIFTH member of this branch's family 'an agent valued on time cannot be "
+            "seen by a model that divides by time': the vaccine at 92.7-fold, radiation filed as a rate, "
+            "an objective blind to an agent that ends rather than persists, the stale division-gated "
+            "flag, and now this. The requirement takes the LOGARITHM of what is left where clearing "
+            "takes what is left, so a one-off depth is the shape this row most wants. CORRECTED."),
+
+        "*** THE STORE'S SECOND REFUSAL IS WRONG IN FACT, AND THE FULL TEXT IS WHAT SAYS SO ***": (
+            f"It is refused as focal, which implies one placement against a disease with no edge. THE "
+            f"TRIAL PLACED {cath_lo} TO {cath_hi} CATHETERS, MEDIAN TWO, THROUGH IMPLANTED PEDESTAL "
+            f"COLLARS IN A SINGLE SESSION. So placements compose WITHIN ONE PROCEDURE and the "
+            f"procedure-count objection I was about to raise -- eight craniotomies exhausting the harm "
+            f"budget at the floor of its charge -- IS WITHDRAWN BEFORE IT WAS EVER REPORTED. The form of "
+            f"the argument was borrowed from another line and the numbers were not; the numbers here "
+            f"refute it."),
+
+        "*** AND THE SAME TABLE REFUTES THE COMPOSITION MODEL THAT WOULD HAVE SAVED IT ***": (
+            f"Coverage DOES NOT RISE WITH CATHETER COUNT in the trial's own data: three catheters gave "
+            f"0.94 and one gave 0.84, while five gave 0.40, seven gave 0.43 and eight gave 0.52. "
+            f"Catheter count tracks TARGET VOLUME, not achieved coverage. So the independent-composition "
+            f"model -- n placements leaving (1-c)^n uncovered, which would need eight at the median to "
+            f"clear {residual} logs -- IS NOT SUPPORTED BY THE ONLY CANINE DATA THERE IS. A model that "
+            f"would have carried the row is refused by the same table that removed the objection to it."),
+
+        "*** THE BINDING DEFECT IS THE DENOMINATOR, AND IT IS WRONG IN DEFINITION RATHER THAN IN VALUE ***":
+            (f"Coverage is defined in the paper as the intersection of the distribution volume with the "
+             f"MRI-DEFINED TARGET VOLUME, divided by that target volume. For a tumour that is diffusely "
+             f"invasive -- and this one is poorly demarcated in every reported case -- THAT DENOMINATOR "
+             f"EXCLUDES THE INFILTRATIVE CELLS THIS ROW IS ENTIRELY ABOUT. The authors say so themselves: "
+             f"the longest progression-free survivals were in the two dogs whose distribution volume "
+             f"extended BEYOND the imaging-defined lesion, and they call targeting the microscopic burden "
+             f"adjacent to it the thing that accounts for local failure. So 0.70 is not 0.70 of the row's "
+             f"burden. THE FIGURE IS NOT UNSUPPORTED; ITS DENOMINATOR OMITS SOMETHING PRESENT IN THE DOG."),
+
+        "what_the_necropsy_settles_and_it_is_the_hard_part": (
+            "Coverage caps the kill and no dose or duration recovers it: the necropsies show geographic "
+            "necrosis mapping to the infusion masks with SHARP TRANSITIONS TO VIABLE UNTREATED TUMOUR. "
+            "There is no bystander reach beyond the distribution volume, which is what makes the "
+            "logarithm form -log10(1-c) the right ceiling rather than a pessimistic one."),
+
+        "the_ceiling_per_procedure_logs": ceiling,
+
+        "*** THE ONE FAVOURABLE BY-PRODUCT, AND IT IS FOR THE OTHER CANDIDATE RATHER THAN THIS ONE ***": (
+            f"NO NECROSIS WAS OBSERVED IN NORMAL BRAIN, VENTRICLES OR EPENDYMA THAT WERE INFUSED, at a "
+            f"cocktail concentration six-fold above anything given to a person, with no dose-limiting "
+            f"toxicity in {dogs} dogs. That is a MEASURED CANINE NORMAL-BRAIN TOLERANCE RESULT for "
+            f"material delivered into parenchyma. IT DOES NOT CLOSE THE OPEN MAGNITUDE on the cell "
+            f"product, because tolerating a cytotoxin is not the same quantity as what normal brain costs "
+            f"an arrived effector, and nothing here measures per-cell killing. What it does is remove one "
+            f"reading of that magnitude: infused canine parenchyma is not so intolerant that nothing can "
+            f"act in it."),
+
+        "the_procedure_charge_now_measured_rather_than_swept": (
+            f"The store charges a placement 0.05 to 0.39 grade-3 as a swept class assumption. The trial "
+            f"gives {sae} procedure-related serious adverse events in {dogs} dogs = {sae/dogs:.3f}, one of "
+            f"them fatal ({1/dogs:.3f} mortality), MEASURED IN THIS SPECIES FOR THIS PROCEDURE. That "
+            f"replaces a swept guess with a measurement and it lands inside the swept range rather than "
+            f"outside it, so no harm verdict moves -- but the range was doing work it should not have "
+            f"been, since its floor is half the measured rate and its top is more than three times it."),
+
+        "*** AND IT WAS EXCLUDED BY TWO FLAGS RATHER THAN BY A COMPUTATION ***": (
+            "Reproducing the stored point before believing a new one -- relayed as a harness lesson -- "
+            "found that THERE IS NO STORED POINT: the delivery module holds this route as a data record "
+            "with no scoring function, so its depth was never computed, only classified. It is filtered "
+            "out twice, by geometry being focal and by an obtainable-for-a-dog flag set False, AND THAT "
+            "FLAG CONTRADICTS THE RECORD'S OWN EVIDENCE STRING, which cites a seventeen-dog canine phase "
+            "I. THE REPAIR IS NOT TO FLIP THE FLAG. The flag conflates two questions -- in hand for an "
+            "ordinary patient, which this is not, against forward-buildable with its parts demonstrated, "
+            "which it plainly is -- and the structure cannot express the second. Same shape as the "
+            "vaccine finding: an option excluded by a structure rather than by a verdict. The route "
+            "belongs on the FORWARD track, where it is now scored and where it fails on its denominator."),
+
+        "the_honest_transfer_label": (
+            f"EVERYTHING ABOVE IS CANINE AND IN VIVO AND NONE OF IT IS THIS TUMOUR. Glioma is better "
+            f"demarcated than this disease, so coverage here is a CEILING and the transfer runs against "
+            f"the route. The cohort weighed {THE_INTERSTITIAL_TRIAL_READ_WHOLE['body weight of the cohort kg'][0]:.0f} "
+            f"to {THE_INTERSTITIAL_TRIAL_READ_WHOLE['body weight of the cohort kg'][1]:.0f} kg against a "
+            f"non-large patient, and brachycephalic breeds dominate it, which is a skull-class difference "
+            f"and not only a size one. And {fail} of {infusions} infusions could not reach the target at "
+            f"all despite catheter revision."),
+
+        "the_verdict": (
+            f"BRAIN TISSUE GAINS A SECOND FORWARD CANDIDATE AND IT DOES NOT CLOSE. It is OPEN, NOT "
+            f"REACHABLE AS MEASURED -- the ceiling is {ceiling[0.70]:.2f} logs at the median coverage "
+            f"against {residual} logs of residual, and the gap cannot be bought with dose, duration or "
+            f"catheters, only with a coverage definition that includes the infiltrative burden. WHAT "
+            f"WOULD MOVE IT IS A DISTRIBUTION VOLUME MEASURED AGAINST THE INFILTRATIVE MARGIN RATHER "
+            f"THAN THE IMAGED LESION, which the trial's own two best responders suggest is achievable and "
+            f"which nobody has quantified. THE ROW NOW HAS TWO FORWARD CANDIDATES FAILING FOR UNRELATED "
+            f"REASONS -- a host-biology magnitude and a coverage denominator -- WHICH IS WHAT IT HAS BEEN "
+            f"SHORT OF ALL NIGHT. Neither is added to the in-hand count."),
+    }
+
+
+#: THE REACHABILITY CENSUS, AS A STORED NUMBER SO IT CANNOT DRIFT. A store has no caller to be missing,
+#: and a test reading a store is not the computation reading it, so the uncalled-function census is blind
+#: to this shape: nothing here is uncalled. What it counts is functions NOT REACHED from the reported
+#: position, transitively, with declare_the_axis excluded because a declaration is not a consumer.
+#: 100 rather than 99 because the census function below is itself one of them, and it is reached.
+#: That is the only legitimate reason this number moves; every other movement means a proposition
+#: was added or lost and the census must be re-run rather than the constant edited.
+PUBLIC_THEOREMS = 100
+THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 80
+THEOREMS_STILL_OWED_A_CONSUMER = 20
+
+
+def which_propositions_reach_no_verdict() -> dict:
+    """Relayed from the spleen line, and it is the sharpest check of the night because it finds things
+    every other check passes. Run here it found twenty-five of ninety-nine, carrying thirty-nine tests between them."""
+    return {
+        "*** WHY NO EXISTING CHECK COULD SEE THIS ***": (
+            "This branch already guards that every module the report cites has a caller in the "
+            "computation path, with declare_the_axis excluded. THAT GUARD PASSES HERE, because these "
+            "functions ARE called -- by their own tests, and by each other. A STORE HAS NO CALLER TO BE "
+            "MISSING. The test that catches the shape is TRANSITIVE REACHABILITY FROM THE REPORTED "
+            "POSITION, not the existence of a caller, and a high test count is an aggravating rather "
+            "than a mitigating fact: thirty-nine tests were defending propositions no verdict read."),
+
+        "*** THE FIVE WIRED IN, AND WHY THESE FIRST ***": (
+            "Not the easiest five, the load-bearing five. WHAT EACH END OF THE RADIOSENSITIVITY RANGE "
+            "BOUNDS -- every threshold on this line divides by that interval and its derivation reached "
+            "no verdict. WHAT CLOSES INTERSTITIUM WITHOUT RADIATION -- the mechanism-class exclusion the "
+            "whole interstitial-route finding rests on. THE CELL PRODUCT AS A PROPOSITION -- the brain "
+            "row's second closer, which had ZERO tests as well as no reader. WHETHER ITS LIMIT IS A "
+            "CEILING OR AN ARRIVAL CHANCE -- the distinction that says what to build. THE TWO BACKUPS "
+            "SWEPT JOINTLY. So the row this line has spent the night on rested on five propositions the "
+            "reported position did not read."),
+
+        "*** WHAT IS STILL OWED, NAMED RATHER THAN BULK-WIRED ***": (
+            f"{THEOREMS_STILL_OWED_A_CONSUMER} remain and AT LEAST SIX OF THEM ARE LOAD-BEARING: the "
+            f"whole-head field derived (five tests), the ported cell for the margin (three), the reach "
+            f"terms that multiply against those that cap (three), the axes enumerated for the outer "
+            f"parenchyma (four), the vehicle scored, and the senolytic's brain reach derived. THE "
+            f"REMAINDER ARE NOT JUDGED HERE, because deciding a proposition is superseded without "
+            f"reading it is the defect this project has hit most often. WIRING TWENTY THINGS TO MAKE A "
+            f"NUMBER GO AWAY WOULD BE THE SAME ERROR AS LEAVING THEM: each needs reading against what "
+            f"the position now says, and that is the next piece of work on this branch."),
+
+        "the_honest_status": (
+            f"{THEOREMS_REACHED_BY_THE_REPORTED_POSITION} of {PUBLIC_THEOREMS} reached, up from "
+            f"{PUBLIC_THEOREMS - THEOREMS_STILL_OWED_A_CONSUMER - 5}. THE DEFECT IS NOT REPAIRED AND IS "
+            f"NOT REPORTED AS REPAIRED. No verdict moved, because none of the five contradicted what the "
+            f"position already said -- which is luck rather than diligence, and is exactly what this "
+            f"check exists to stop relying on."),
+
+        "counts": {"public": PUBLIC_THEOREMS,
+                   "reached": THEOREMS_REACHED_BY_THE_REPORTED_POSITION,
+                   "still_owed": THEOREMS_STILL_OWED_A_CONSUMER},
     }

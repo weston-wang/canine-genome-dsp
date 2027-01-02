@@ -142,6 +142,13 @@ def _the_two_axes_missed_entirely() -> dict:
     oneaxis = thm.which_results_this_branch_holds_have_only_been_applied_on_one_axis()
     fluidpair = thm.the_fluid_rows_pair_priced_as_a_pair()
     firing = thm.which_bounds_can_only_fire_in_the_unflattering_direction()
+    interst = thm.the_interstitial_route_scored_against_brain_tissue()
+    reach = thm.which_propositions_reach_no_verdict()
+    ends = thm.what_each_end_of_the_radiosensitivity_range_actually_bounds()
+    noradn = thm.what_closes_interstitium_without_radiation()
+    cellprop = thm.the_cell_product_as_a_proposition()
+    climit = thm.is_the_cell_products_limit_a_ceiling_or_an_arrival_chance()
+    backups = thm.the_two_backups_swept_jointly()
     sweeps = thm.the_two_relayed_checks_on_sweeps_and_on_body_size()
     gate = bir.the_gate_run_over_everything_standing()
     order = bir.the_order_of_work_checked()
@@ -199,6 +206,31 @@ def _the_two_axes_missed_entirely() -> dict:
         "the_exponent_table_assumes_where_on_the_curve_it_sits":
             expo["*** AND A CORRECTION TO THE TABLE ABOVE, WHICH ASSUMES WHAT IT IS TRYING TO "
                  "SHOW ***"],
+        # WIRED IN AFTER A REACHABILITY CENSUS FOUND THEM UNREAD BY THIS POSITION. A store has no
+        # caller to be missing and a test reading a store is not the computation reading it, so these
+        # five load-bearing propositions passed every existing check while reaching no verdict.
+        "which_propositions_reached_no_verdict_and_what_is_still_owed":
+            {k: v for k, v in reach.items() if isinstance(v, str)},
+        "what_each_end_of_the_radiosensitivity_range_bounds":
+            {k: v for k, v in ends.items() if isinstance(v, str)},
+        "what_closes_interstitium_without_radiation":
+            {k: v for k, v in noradn.items() if isinstance(v, str)},
+        "the_cell_product_as_a_proposition":
+            {k: v for k, v in cellprop.items() if isinstance(v, str)},
+        "whether_the_cell_products_limit_is_a_ceiling_or_an_arrival_chance":
+            {k: v for k, v in climit.items() if isinstance(v, str)},
+        "the_two_backups_swept_jointly":
+            {k: v for k, v in backups.items() if isinstance(v, str)},
+        "brain_tissue_has_a_second_forward_candidate_and_it_does_not_close":
+            interst["the_verdict"],
+        "the_interstitial_routes_binding_defect_is_its_denominator":
+            interst["*** THE BINDING DEFECT IS THE DENOMINATOR, AND IT IS WRONG IN DEFINITION RATHER THAN IN VALUE ***"],
+        "the_interstitial_route_was_excluded_by_flags_not_by_a_computation":
+            interst["*** AND IT WAS EXCLUDED BY TWO FLAGS RATHER THAN BY A COMPUTATION ***"],
+        "the_one_off_depth_discount_found_a_fifth_time":
+            interst["*** THE STORE'S FIRST REFUSAL IS WRONG IN FORM, AND IT IS THIS BRANCH'S OWN KNOWN DEFECT ***"],
+        "what_infused_canine_parenchyma_tolerated":
+            interst["*** THE ONE FAVOURABLE BY-PRODUCT, AND IT IS FOR THE OTHER CANDIDATE RATHER THAN THIS ONE ***"],
         "the_cliff_table_is_guarded_by_an_identity_that_cannot_fire":
             firing["*** THE CLIFF TABLE IS COMPUTED FROM ALPHA_MAX AND EVERY GUARD ON IT IS AN IDENTITY AGAINST THE SAME ALPHA_MAX ***"],
         "the_givable_share_swept_rather_than_read_at_its_flattering_end":

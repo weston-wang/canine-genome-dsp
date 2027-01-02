@@ -11098,3 +11098,64 @@ finding is re-scored over the swept ceiling — the identity was never the thing
 
 COUNTS UNMOVED: 2 unresolvable / 2 by host biology / 1 by harm / 2 not deep enough / 1 by proof / 1 not
 reachable.
+
+## 2 JANUARY 2027, 07:45 — A SECOND FORWARD CANDIDATE FOR BRAIN TISSUE, AND THE PROPOSITIONS NO VERDICT READ
+
+**THE ONE MECHANISM CLASS THE INTERSTITIAL FLOOR ARGUMENT DOES NOT EXCLUDE.** Every agent that works by
+subtracting a diffusible substrate is excluded at interstitium whatever its potency and route, because an
+agent acting in a fluid space cannot lower an interstitial floor. A route that carries the agent *into*
+the interstitium by bulk flow escapes the premise rather than arguing with the arithmetic. Scored.
+
+The canine phase I behind it was read in full (PubMed 32812637, DOI 10.1093/neuonc/noaa196; 17 dogs, 19
+infusions, spontaneous glioma), and **both of the store's refusals of the route are wrong.**
+
+- **Wrong in form:** it is held at a duty of 1/365, which divides a one-off depth by a year — a 365-fold
+  discount on the property that makes it work, and the **fifth** member of this branch's family *an agent
+  valued on time cannot be seen by a model that divides by time.*
+- **Wrong in fact:** it is refused as focal, implying one placement. The trial placed **1 to 8 catheters,
+  median 2, in a single session** through implanted pedestal collars. The procedure-count objection I was
+  about to raise — eight craniotomies exhausting the harm budget at the floor of its charge — **is
+  withdrawn before it was ever reported.**
+
+**And the same table refutes the composition model that would have saved it.** Coverage does not rise with
+catheter count: three catheters gave 0.94 and one gave 0.84, while five gave 0.40, seven gave 0.43 and
+eight gave 0.52. Catheter count tracks target volume, not achieved coverage.
+
+**THE BINDING DEFECT IS THE DENOMINATOR.** Coverage is the distribution volume intersected with the
+**MRI-defined** target volume, over that volume. For a diffusely invasive tumour that denominator excludes
+the infiltrative cells this row is entirely about — the authors say so themselves, noting the longest
+progression-free survivals were in the two dogs whose distribution extended beyond the imaged lesion. The
+figure is not unsupported; **its denominator omits something present in the dog.** The necropsies settle
+that coverage caps the kill: geographic necrosis mapping to the infusion masks with sharp transitions to
+viable untreated tumour, no bystander reach.
+
+**VERDICT: brain tissue gains a second forward candidate and it does not close** — 0.52 logs at the median
+coverage against 3.87 of residual, OPEN, NOT REACHABLE AS MEASURED. **The row now has two forward
+candidates failing for unrelated reasons** — a host-biology magnitude and a coverage denominator — which
+is what it has been short of. Neither is added to the in-hand count. One favourable by-product, for the
+*other* candidate: no necrosis in normal brain, ventricles or ependyma that were infused, at six-fold the
+human dose. It does not close the open magnitude, because tolerating a cytotoxin is not what normal brain
+costs an arrived effector.
+
+**THE REACHABILITY CENSUS, AND IT IS THE SHARPEST CHECK OF THE NIGHT.** A store has no caller to be
+missing, and a test reading a store is not the computation reading it. Walking the call graph from the
+reported position: **25 of 99 public theorems reached no verdict, carrying 39 tests between them.** The
+existing consumer guard passes on all of them, because they *are* called — by their own tests and by each
+other. Five were wired in, chosen by load rather than ease: what each end of the radiosensitivity range
+bounds (every threshold divides by that interval), what closes interstitium without radiation (the
+exclusion the finding above rests on), the cell product as a proposition (the brain row's second closer,
+with zero tests as well as no reader), whether its limit is a ceiling or an arrival chance, and the two
+backups swept jointly. **The row this line has spent the night on rested on five propositions the
+reported position did not read.**
+
+Twenty remain, at least six load-bearing. They are named, not bulk-wired: deciding a proposition is
+superseded without reading it is the defect this project has hit most often. **The defect is not repaired
+and is not reported as repaired.** No verdict moved, which is luck rather than diligence.
+
+**AND THIS BRANCH HAD ALREADY MEASURED THE SAME SHAPE IN ONE CORNER WITHOUT GENERALISING IT:** nine of
+eleven functions stating the withdrawn exclusion reached no reported figure, stored as a fact rather than
+as an instance of anything. A measured defect recorded in one corner is not a defect anyone will look for
+elsewhere.
+
+COUNTS UNMOVED: 2 unresolvable / 2 by host biology / 1 by harm / 2 not deep enough / 1 by proof / 1 not
+reachable.

@@ -3669,3 +3669,157 @@ def test_the_census_says_where_it_found_nothing_and_why_that_matters():
         "the reason the floors are protected is where the protection sits, not that it is absent")
     assert "IDENTITY and not in a bound at all" in text, (
         "the real instance was not of the shape the check was written for, and that must be recorded")
+
+
+def test_the_interstitial_route_fails_on_its_denominator_and_not_on_duty_or_placements():
+    """THE REASON, NOT THE VERDICT. Both of the store's refusals of this route are withdrawn here -- one
+    wrong in form, one wrong in fact -- and the refusal that stands is about what the coverage figure's
+    denominator EXCLUDES. Breaks if a later pass re-refuses it on duty or on procedure count."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    out = thm.the_interstitial_route_scored_against_brain_tissue()
+    form = out["*** THE STORE'S FIRST REFUSAL IS WRONG IN FORM, AND IT IS THIS BRANCH'S OWN KNOWN "
+               "DEFECT ***"]
+    assert "FIFTH member" in form, "the count is the point: four missing dimensions, now a fifth"
+    assert "CORRECTED" in form
+
+    fact = out["*** THE STORE'S SECOND REFUSAL IS WRONG IN FACT, AND THE FULL TEXT IS WHAT SAYS SO ***"]
+    assert "IS WITHDRAWN BEFORE IT WAS EVER REPORTED" in fact, (
+        "the procedure-count objection must be recorded as withdrawn rather than never raised, so a "
+        "later pass does not re-derive it")
+
+    denom = out["*** THE BINDING DEFECT IS THE DENOMINATOR, AND IT IS WRONG IN DEFINITION RATHER THAN "
+                "IN VALUE ***"]
+    assert "DENOMINATOR EXCLUDES" in denom
+    assert "NOT UNSUPPORTED" in denom, (
+        "this project reserves 'unsupported' for a contradicted or impossible figure; a denominator "
+        "that omits something present in the dog is wrong in DEFINITION and must be called that")
+
+
+def test_the_composition_model_that_would_have_carried_the_row_is_refused_by_the_same_table():
+    """A model that flatters must be checked against the data that removed the objection to it. Asserts
+    the catheter-count composition is recorded as REFUTED, with the trial's own numbers."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    out = thm.the_interstitial_route_scored_against_brain_tissue()
+    text = out["*** AND THE SAME TABLE REFUTES THE COMPOSITION MODEL THAT WOULD HAVE SAVED IT ***"]
+    assert "DOES NOT RISE WITH CATHETER COUNT" in text
+    assert "NOT SUPPORTED BY THE ONLY CANINE DATA THERE IS" in text
+    lo, hi = thm.THE_INTERSTITIAL_TRIAL_READ_WHOLE["catheters per procedure"]
+    assert lo == 1 and hi == 8, "the catheter range is read from the trial table, not from the abstract"
+
+
+def test_the_favourable_by_product_is_not_allowed_to_close_the_open_magnitude():
+    """A FAVOURABLE finding, which must be applied and labelled rather than reported as progress -- and
+    which must not be read as settling the brain row's remaining quantity."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    out = thm.the_interstitial_route_scored_against_brain_tissue()
+    text = out["*** THE ONE FAVOURABLE BY-PRODUCT, AND IT IS FOR THE OTHER CANDIDATE RATHER THAN THIS "
+               "ONE ***"]
+    assert "IT DOES NOT CLOSE THE OPEN MAGNITUDE" in text
+    assert "not the same quantity" in text, (
+        "tolerating a cytotoxin and what normal brain costs an arrived effector are different "
+        "quantities, and conflating them would close the row on the wrong measurement")
+
+
+def test_the_route_was_excluded_by_flags_and_the_repair_is_not_to_flip_one():
+    """Same shape as the vaccine finding: an option excluded by a structure rather than by a verdict.
+    Asserts the contradiction is recorded AND that the repair is the forward track, not a flipped flag."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    out = thm.the_interstitial_route_scored_against_brain_tissue()
+    text = out["*** AND IT WAS EXCLUDED BY TWO FLAGS RATHER THAN BY A COMPUTATION ***"]
+    assert "THERE IS NO STORED POINT" in text, (
+        "reproducing the stored point is the relayed habit, and finding none is the result")
+    assert "THE REPAIR IS NOT TO FLIP THE FLAG" in text
+    assert "conflates two questions" in text
+
+
+def test_the_row_now_has_two_forward_candidates_failing_for_unrelated_reasons():
+    """What the row has been short of. Asserts BOTH reasons are named and that neither candidate is
+    added to the in-hand count, which is the rule that cannot be relaxed."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    verdict = thm.the_interstitial_route_scored_against_brain_tissue()["the_verdict"]
+    assert "DOES NOT CLOSE" in verdict
+    assert "NOT REACHABLE AS MEASURED" in verdict, "the open reason decides the next search"
+    assert "host-biology magnitude" in verdict and "coverage denominator" in verdict, (
+        "two candidates failing for the SAME reason would be one candidate; both reasons must be named")
+    assert "Neither is added to the in-hand count" in verdict
+
+
+def test_every_public_theorem_is_reached_by_the_reported_position_or_counted_as_owed():
+    """THE CHECK NO OTHER GUARD ON THIS BRANCH CAN MAKE. A store has no caller to be missing, and these
+    functions all HAVE callers -- their own tests, and each other -- so the existing consumer guard
+    passes on them. This one walks the call graph from the reported position instead.
+
+    IF THIS FIRES THE REPAIR IS TO WIRE THE PROPOSITION INTO THE POSITION OR TO RECORD IT AS SUPERSEDED
+    AFTER READING IT, NEVER TO RAISE THE STORED COUNT."""
+    import ast
+    import pathlib
+
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    base = pathlib.Path(thm.__file__).parent
+    tree = ast.parse((base / "the_verdicts_as_theorems.py").read_text())
+    funcs = {n.name: n for n in tree.body if isinstance(n, ast.FunctionDef)}
+
+    def calls_in(node):
+        out = set()
+        for child in ast.walk(node):
+            if isinstance(child, ast.Call):
+                f = child.func
+                if isinstance(f, ast.Name) and f.id in funcs:
+                    out.add(f.id)
+                elif isinstance(f, ast.Attribute) and f.attr in funcs:
+                    out.add(f.attr)
+        return out
+
+    # declare_the_axis is NOT a consumer: a declaration satisfies the older guard without reaching a
+    # verdict, which is why it is excluded here as it is there.
+    position = (base / "current_position.py").read_text()
+    seen, stack = set(), [n for n in funcs if n in position]
+    while stack:
+        n = stack.pop()
+        if n in seen:
+            continue
+        seen.add(n)
+        stack.extend(calls_in(funcs[n]) - seen)
+
+    public = {n for n in funcs if not n.startswith("_")}
+    unreached = sorted(public - seen)
+
+    assert len(public) == thm.PUBLIC_THEOREMS, (
+        f"the public count moved to {len(public)}; re-run the census rather than editing the constant")
+    assert len(public & seen) == thm.THEOREMS_REACHED_BY_THE_REPORTED_POSITION
+    assert len(unreached) <= thm.THEOREMS_STILL_OWED_A_CONSUMER, (
+        f"a new proposition reaches no verdict: {unreached}. Wire it into the reported position, or "
+        f"read it and record it as superseded. DO NOT RAISE THE STORED COUNT TO MAKE THIS PASS.")
+
+
+def test_the_reachability_defect_is_not_reported_as_repaired():
+    """A partial repair reported as a repair is worse than none, because nobody looks again."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    out = thm.which_propositions_reach_no_verdict()
+    assert "NOT REPAIRED AND IS NOT REPORTED AS REPAIRED" in out["the_honest_status"]
+    assert "luck rather than diligence" in out["the_honest_status"], (
+        "no verdict moved, and the reason it did not move must be stated as luck")
+    owed = out["*** WHAT IS STILL OWED, NAMED RATHER THAN BULK-WIRED ***"]
+    assert "AT LEAST SIX OF THEM ARE LOAD-BEARING" in owed
+    assert "WIRING TWENTY THINGS TO MAKE A NUMBER GO AWAY" in owed, (
+        "the reason for not bulk-wiring must be on the record, or a later pass will bulk-wire them")
+    assert "ARE NOT JUDGED HERE" in owed
+
+
+def test_the_five_wired_in_were_the_load_bearing_ones():
+    """Asserts the selection was by load rather than by ease, and that the brain row's own dependence is
+    named -- it rested on five propositions the reported position did not read."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    text = thm.which_propositions_reach_no_verdict()["*** THE FIVE WIRED IN, AND WHY THESE FIRST ***"]
+    assert "Not the easiest five, the load-bearing five" in text
+    assert "every threshold on this line divides by that interval" in text
+    assert "ZERO tests as well as no reader" in text
+    assert "did not read" in text
