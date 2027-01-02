@@ -182,6 +182,7 @@ _M146_GUARD = (
 )
 
 DECLARED = {
+    "antagonism_is_unreachable_by_the_sweep_but_reachable_by_the_agent_model": _M146_GUARD,
     "the_fold_has_to_be_delivered_and_the_access_is_what_binds": _M146_GUARD,
     "a_real_sensitiser_exists_and_the_fold_is_the_whole_question": _M146_GUARD,
     "nothing_could_multiply_and_now_something_can_with_both_controls_passing": _M146_GUARD,

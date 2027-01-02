@@ -10220,3 +10220,48 @@ enhancement; find pomalidomide's own CSF ratio rather than a bound relative to l
 corrections sweep on all four sources — **not done, so every figure here is SWEPT AT ZERO**; enter nothing in the
 catalogue until then. Languages searched this pass: English; the governing human measurement comes from a
 Japanese cohort and Japanese institutions.
+
+## M.234 — the additivity sweep cannot go below its strongest agent, so it cannot express antagonism at all
+
+**Row state: B CNS open at M.147, open now. Nothing scored.**
+
+Prompted by the histiocyte line: *"if your kill terms are summed, you are assuming independence across every
+pair, and nobody has checked the pairs on any line."* Checked rather than accepted, because this line **does**
+carry an additivity parameter and theirs does not — so the question was which way it points.
+
+**The bound, and it is a proof rather than a sweep.** `_combine(k,q) = (Σᵢkᵢ^q)^(1/q)` is the power mean. For
+q ≥ 1 it decreases monotonically from the full sum at q=1 to `max(k)` as q→∞; for q < 1 it *exceeds* the sum.
+**So `max(k)` is the infimum of the whole family, and no exponent — inside the sweep or outside it — puts a
+combination below its strongest single member.** Measured on (0.10, 0.08, 0.05, 0.02): q=1 → 0.250, q=3 → 0.118,
+q=10 → 0.10103, q=50 and q=∞ → 0.10000 exactly; q=0.5 → 0.929, super-additive.
+
+**What that makes false, and it is a claim in the code.** `additivity_sweep`'s docstring says "if the verdict
+survives at q = infinity, the programme does not depend on the kills adding, *and interaction coefficients cannot
+overturn it*." First half right; **second half false in one direction.** q=∞ is the floor of *this family*, not
+the floor of reality — an antagonism takes a combination below its best member and is outside the family at every
+exponent. Surviving winner-takes-all proves independence from **stacking**, which is not independence from
+**interaction**. M.43's 1.4–1.5× requirement and every conclusion resting on the q=∞ corner stand as statements
+about sub-additivity and say nothing about antagonism.
+
+**But it is already representable here, with no new field.** M.231's `enhancement_factor` multiplies a same-axis
+partner's potency and nothing assumed the factor exceeds 1.0, so the antagonistic sign came free. Measured kill
+reaching E5: baseline 0.0872 → 0.0654 (×0.75) → 0.0436 (×0.50) → 0.0218 (×0.25) → 0.0000 (×0.00). The 0.0654 is
+below the family's floor. **So the representation gap is in the combination rule, not the agent model.** Not
+claimed: that any antagonistic pair here exists — none has been searched. Under rule 13 that is UNSCORED, and the
+direction runs *against* the programme, since an unrepresented antagonism always makes a combination look
+stronger, exactly as an unapplied toxicity interaction always makes one look more affordable.
+
+**And the control turned up something bigger than the question.** At factor 0.00 the kill reaching E5 falls to
+**exactly zero**, not to a residue. The stored B CNS programme has four agents on two axes; E5 is non-dividing and
+both CYTOTOXIC agents are division-gated, so per M.213 they do not reach it at all — pump included, which holds
+the programme's largest kill term. **Everything that reaches the lineage deciding this row is on IMMUNE_EFFECTOR.**
+This refines rather than contradicts M.231: the 30-agent *pool* is distributed (19 agents, top one 22.9% and 0.3×
+the rest), which is why no single correction opens the row; the stored *programme* is concentrated, 100% on one
+axis across two agents. **Distributed across agents, concentrated on an axis** — and only the second bears on
+fragility to an interaction, because interactions are typed by axis here. Consequence, and it inverts M.231's
+reading: a candidate that **diversifies** the axis reaching E5 is worth more than one that multiplies the axis
+already there. The programme-level reading governs.
+
+**Owed:** an additivity family member that can fall below max(k), or every q=∞ verdict restated as "independent of
+stacking"; a search of the six programme pairs, starting with the two IMMUNE_EFFECTOR agents against each other;
+spleen's which-layers-apply-it probe, still owed since M.228.
