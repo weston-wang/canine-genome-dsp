@@ -9169,3 +9169,48 @@ conflicting sources, conservatively) and CNS access 0.0074.
 inhibitor. Two of the four shapes M.213 named are already here and blocked -- proteasome inhibition on the axis
 (M.212), BCL-2 inhibition on efflux plus a 0.0074 access. The live shapes are OXPHOS inhibition and CD47
 blockade, and for each the first question is its transporter status, not its potency.
+
+## M.215 -- A HYPOTHESIS REFUTED BEFORE IT WAS REPORTED, AND THE CANDIDATE IT POINTED AT
+
+Stored as `lymphoma_a_different_marker.py`, one guard. Row open at M.147, open now. The candidate is UNSCORED.
+
+**REFUTED, IN ONE RUN.** E10 (macrophage checkpoint, CD47/SIRPa) sits in the escape ledger with no agent *named*
+as a CD47 blocker, so it looked like a rule-9 candidate-universe gap -- an escape with no closer, which would have
+been the strongest kind of finding. **25 of the 30 pool agents both cover and reach E10, and three are in the
+stored programme.** E10 `defeats` only the tag `macrophage_checkpoint`, which exactly one agent is vulnerable to:
+the anti-CD20 antibody's phagocytosis arm, as its own note says. An escape that disables one arm of one agent is
+not an uncovered escape. The cheap lesson: **an escape with no agent named for it is not an escape with no
+closer**, because coverage here is derived from mechanism position rather than from a matching name. Checking cost
+one run; reporting it would have cost a withdrawal.
+
+**WHAT THE CHECK POINTED AT, AND IT IS THE FIRST CANDIDATE TO SATISFY THE WHOLE NARROWED BRIEF.** An anti-CD47
+agent fails neither of E5's two exclusions, *by construction*: phagocytosis does not require the target to divide,
+and **P-gp pumps small molecules -- an antibody is not a transporter substrate at all**, so the field that
+excluded hydroxychloroquine at M.214 cannot apply. Its axis would be IMMUNE_EFFECTOR, which is
+position-independent, so `covers` passes, and E5 carries no `defeats` tag to catch it.
+
+And it answers M.213 rather than working around it. That finding is that every route to E5 runs through CD19 or
+CD20, which matters because E7 (antigen-low CD19/CD20) is a separate escape on the same row. **CD47 is a different
+marker and E7 does not remove it** -- E7's `removes_antigen` is empty and it defeats only the `antigen_density`
+tag. This is marker-directed at a marker the row's antigen escape does not touch, which is the shape the record
+has wanted since M.190 ("a target the normal lineage does not carry"), reached from the other direction. The
+biology points the same way: CD47 is upregulated on leukaemic stem cells -- E5's population, not an adjacent one
+-- and this line's own E10 evidence already records the **canine** CD47/SIRPa axis as "conserved and functional"
+(PMID 27856424), so the species transfer has a canine anchor before any search begins.
+
+**THE LIKELY KILLER, NAMED BEFORE THE SEARCH SO THE SEARCH CANNOT BE STEERED BY HOPE.** Red cells carry CD47 as
+their own do-not-eat signal, and anaemia is this class's documented dose-limiting toxicity in humans. Harm is
+charged to the organ injured, so it lands on **MARROW -- this row's binding axis, at 0.9801 at the conservative
+quantile**. There is essentially no room, and this is the first thing to compute; it may refuse the agent
+outright. Per the instruction: **the toxicity is the mechanism, not an off-target effect** -- clearing
+CD47-bearing cells is what the agent does and red cells bear CD47 -- so it cannot be engineered away at that
+target, and priming schedules mitigate the depth of the anaemia rather than its existence. Any charge must come
+from a schedule actually given, not from the mechanism's best case (M.203's linear-credit-of-a-saturating-response
+error). Second thing to check: whether the phagocytosis arm needs a macrophage population in the CNS sanctuary at
+all -- an agent whose kill is performed by a resident cell inherits **that cell's** access, not its own, which is
+M.198/M.201 on this line.
+
+**STATUS: UNSCORED.** No catalogue entry, no potency, no access figure, no toxicity profile, no clearing run.
+Nothing here may be read as the row moving. The brief it is being tested against is unchanged from M.213/M.214;
+it meets the first three conditions by construction, and the open ones are the rate, the axis and the window --
+with the axis expected to refuse it.
