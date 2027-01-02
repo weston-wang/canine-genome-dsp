@@ -3087,3 +3087,49 @@ def test_what_stops_the_trade_is_named_as_the_rule_and_not_as_harm_or_another_si
     who = out["*** WHO ACTUALLY PAYS, AND IT IS THE ROW THE TRADE IS MEANT TO HELP ***"]
     assert "INTERNAL TO ONE ROW" in who
     assert "not scored as delivered" in out["not_claimed"]
+
+
+def test_the_two_open_conditions_collapse_to_one_inequality_and_the_headroom_floor_needs_no_sweep():
+    """Persistence and function at arrival were two bars. The requirement is a product."""
+    import math
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    from canine_dsp.core import radiation_depth as rd
+    out = thm.the_two_open_conditions_are_one_inequality_in_two_variables()
+    et = thm.REQUIRED_EFFECTOR_TO_TARGET
+    floor_text = out["*** AND THE REQUIREMENT IS BOUNDED ABOVE BY THE TARGET POPULATION ITSELF ***"]
+    assert f"{1.0 / et:.2f} per day" in floor_text, (
+        "the bound is 1/(E:T) exactly, read from the store: no population kills more than all of its "
+        "targets in a day, and that is what makes the headroom floor independent of persistence")
+    assert "needs no sweep" in floor_text, (
+        "a bound holding at every value of the other unknown is not reported as a swept share")
+    g = rd.GROWTH_PER_DAY / rd.LN10
+    boundary = min(thm.SERIAL_KILLING_TARGETS_PER_EFFECTOR_PER_DAY) * et / (1.0 - 10.0 ** (-g))
+    assert f"{boundary:.0f}-" in out["*** THE EXACT FAILURE REGION, AS ONE INEQUALITY ***"], (
+        "the failure region is the single inequality kill <= growth, recomputed from the stored growth "
+        "rate and killing range rather than quoted")
+    tol = out["suppression_the_stored_persistence_range_tolerates"]
+    for residual, rows in tol.items():
+        shorter = rows[min(thm.ENGRAFTED_PERSISTENCE_DAYS)]
+        longer = rows[max(thm.ENGRAFTED_PERSISTENCE_DAYS)]
+        assert longer["suppression_tolerated_at_the_measured_floor"] > shorter[
+            "suppression_tolerated_at_the_measured_floor"], (
+            "longer persistence must buy tolerance of deeper suppression, which is what makes the two "
+            "conditions one")
+
+
+def test_the_consolidation_row_stays_open_on_a_magnitude_and_the_existence_argument_is_not_overread():
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    out = thm.the_two_open_conditions_are_one_inequality_in_two_variables()
+    limit = out["*** WHY THIS STILL DOES NOT CLOSE THE ROW, AND THE LIMIT IS PRECISE ***"]
+    assert "bound a PRODUCT" in limit, (
+        "aggregate injury can come from many weak cells, so encephalitis bounds numbers times function "
+        "and not function alone; losing that sentence would let the row read as closed")
+    assert "OPEN, BY HOST BIOLOGY" in limit and "MAGNITUDE AND NO LONGER A DIRECTION" in limit
+    mark = thm.WHY_EACH_UNCLOSED_ROW_IS_UNCLOSED[
+        "brain tissue, on a consolidation by a living effector"]
+    assert mark.startswith("OPEN, "), (
+        "the mark itself must still be open after work that only sharpened what is owed")
+    search = out["*** WHAT THE SEARCH FOR THE FOLD RETURNED, AND IT IS A NEGATIVE WORTH STORING ***"]
+    assert "NOT PER-CELL KILLING" in search and "carries nothing here" in search, (
+        "the closest system measures transcription and infiltration and PMC serves no full text for "
+        "it, so it must not be admitted as the fold")

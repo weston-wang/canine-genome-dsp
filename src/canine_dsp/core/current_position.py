@@ -129,6 +129,7 @@ def _the_two_axes_missed_entirely() -> dict:
     regrade = thm.the_programme_re_graded_over_a_reduced_field()
     both = thm.the_two_verdicts_side_by_side_with_the_exchange_priced()
     split = thm.the_field_split_scored_and_what_it_does_to_the_spine()
+    onecond = thm.the_two_open_conditions_are_one_inequality_in_two_variables()
     from . import before_it_is_reported as bir
     gate = bir.the_gate_run_over_everything_standing()
     order = bir.the_order_of_work_checked()
@@ -183,6 +184,18 @@ def _the_two_axes_missed_entirely() -> dict:
                  "REPORT ***"],
         "the_spine_is_what_decides_the_trade":
             both["*** AND THE SPINE IS WHAT DECIDES IT, NOT BRAIN TISSUE ***"],
+        "the_two_open_conditions_are_one_inequality":
+            onecond["*** THE CORRECTION: I REPORTED TWO OPEN CONDITIONS AND THERE IS ONE ***"],
+        "the_headroom_floor_that_needs_no_persistence":
+            onecond["*** AND THE REQUIREMENT IS BOUNDED ABOVE BY THE TARGET POPULATION ITSELF ***"],
+        "the_exact_failure_region_for_the_consolidation":
+            onecond["*** THE EXACT FAILURE REGION, AS ONE INEQUALITY ***"],
+        "the_boundary_against_what_the_compartment_is_known_to_do":
+            onecond["*** AND THE BOUNDARY IS DEEPER THAN ANYTHING THE COMPARTMENT IS KNOWN TO DO ***"],
+        "why_the_consolidation_row_still_does_not_close":
+            onecond["*** WHY THIS STILL DOES NOT CLOSE THE ROW, AND THE LIMIT IS PRECISE ***"],
+        "what_the_search_for_the_suppression_fold_returned":
+            onecond["*** WHAT THE SEARCH FOR THE FOLD RETURNED, AND IT IS A NEGATIVE WORTH STORING ***"],
         "the_spine_argument_corrected_by_the_field_split":
             split["*** THE CORRECTION, AND IT IS TO THE ARGUMENT I REPORTED AS DECISIVE ***"],
         "the_map_is_in_one_layer_and_the_charge_in_the_other":

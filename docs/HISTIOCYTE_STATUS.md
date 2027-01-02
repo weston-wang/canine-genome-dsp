@@ -10825,3 +10825,30 @@ Only the rule and the forward route's own two conditions. Swapping a closer in h
 
 Not claimed: The split is not scored as delivered and no count moves: the per-compartment course is in the dose layer, the late-effect charge is computed at the bed, and nothing here measures what a reduced bed dose does to the whole-brain or cord late risk, which are the two quantities a planner would price next.
 
+## 2027-01-02, LATER STILL: THE ROW'S TWO OPEN CONDITIONS ARE ONE INEQUALITY
+
+Persistence to the window and function at arrival were carried as separate bars on this row. THE REQUIREMENT IS m x T >= R x ln10, A PRODUCT, so they are one condition in two variables and each buys the other. The 41-fold function bar I reported was computed AT A FIXED 49 DAYS -- it was the persistence constraint in disguise, not an independent measurement of anything.
+
+No effector population can kill more than all of the targets in a day, so the required rate per effector can never exceed 1/(E:T) = 0.10 per day WHATEVER THE PERSISTENCE. Against serial killing measured at 1 to 4 targets per effector per day that is a floor on the headroom of 10- to 40-fold THAT DOES NOT DEPEND ON THE PERSISTENCE AT ALL. A bound that holds at every value of the other unknown is worth more than a share of a swept space, and this one needs no sweep.
+
+The route fails for every persistence iff the realised rate leaves the kill at or below growth, which is suppression beyond 187-fold at the bottom of the measured killing rate and 747-fold at its top. BELOW THAT BOUNDARY THE PERSISTENCE NEEDED IS FINITE AND COMPUTED, R x ln10 / (k - g), and above it no persistence of any length closes the row. That is the whole failure region: one inequality in one parameter, not a corner of a sampled space.
+
+
+| residual | persistence | kills per effector per day needed | suppression tolerated, measured floor | at its top |
+| --- | --- | --- | --- | --- |
+| 3.87 logs | 49 d | 0.02109 | 47x | 190x |
+| 3.87 logs | 270 d | 0.00842 | 119x | 475x |
+| 6.788 logs | 49 d | 0.03120 | 32x | 128x |
+| 6.788 logs | 270 d | 0.01067 | 94x | 375x |
+
+A 187-fold suppression means an effector measured at one kill a day manages one kill every six months. The existence argument already on this branch says the normal brain runs its constitutive suppression in every healthy dog AND STILL MOUNTS CYTOTOXIC RESPONSES STRONG ENOUGH TO INJURE ITSELF -- immune-mediated encephalitis, and clearance of neurotropic infection. Neither could occur through a 187-fold shutdown of cytotoxic function in parenchyma. ITS HONEST LIMIT WAS THAT BOTH STATES ARE INFLAMMATORY, AND THAT LIMIT NO LONGER BITES HERE: the coupling recorded on this row says the inflammation that demonstrates function IS this route's own charge, so the state the bound was measured in IS THE STATE THE ROUTE CREATES. The argument and the route now stand in the same compartment state, which is what it lacked before.
+
+
+Encephalitis and the clearance of a neurotropic infection bound a PRODUCT -- how many effectors times how well each one works -- because aggregate injury can be produced by many weak cells as readily as by few strong ones. The route's requirement is a product of the same two terms, which is why the argument is about the right quantity, BUT 'ENOUGH TO INJURE THE BRAIN' IS NOT 'ENOUGH TO CLEAR 3.87 LOGS OF TUMOUR' and nothing here puts the two on one scale. SO WHAT IS OWED IS A MAGNITUDE AND NO LONGER A DIRECTION. The row stays OPEN, BY HOST BIOLOGY, and it is now open on one quantity with a computed boundary rather than on two conditions with none.
+
+
+Searched for a per-cell killing measurement in brain parenchyma or a brain-resident suppression fold: microglial suppression of cytotoxic lymphocytes in coculture, astrocyte conditioned medium against effector killing, and organotypic brain-slice killing assays. NOTHING MEASURES IT. The closest system found is a programmable microfluidic triculture of glioblastoma cells, microglia and natural killer cells in which microglia-first delivery activates immunoregulatory programmes and STAT3 inhibition reduces the suppression (PubMed 42479151, DOI 10.1093/neuonc/noag151, Korean groups, English language) -- AND ITS READOUTS ARE TRANSCRIPTIONAL PROGRAMMES AND INFILTRATION, NOT PER-CELL KILLING, so it is the same phenotype-not-a-function defect as the tumour-resident panel. PMC serves no full text for it, so it carries nothing here in any case. TWO INDEPENDENT GROUPS MEASURING AROUND THIS QUANTITY RATHER THAN AT IT is itself evidence about the state of the field, and the reason this row rests on a bound instead of a figure.
+
+
+Not claimed: The row does not close and no count moves. What changes is the SHAPE of what is owed: one quantity with a computed boundary instead of two bars, and a headroom floor that holds at every persistence. A bound on the fold would close it; a better killing rate would not.
+

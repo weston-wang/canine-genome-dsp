@@ -6710,3 +6710,109 @@ def the_field_split_scored_and_what_it_does_to_the_spine() -> dict:
             "what a reduced bed dose does to the whole-brain or cord late risk, which are the two "
             "quantities a planner would price next."),
     }
+
+def the_two_open_conditions_are_one_inequality_in_two_variables() -> dict:
+    """Persistence and function at arrival were reported as two open conditions. They are one.
+
+    The requirement is a PRODUCT of rate and time, so each buys the other, and the failure region is
+    a single curve rather than two separate bars.
+    """
+    import math
+    from . import radiation_depth as rd
+
+    g = rd.GROWTH_PER_DAY / rd.LN10
+    et = REQUIRED_EFFECTOR_TO_TARGET
+    lo_rate, hi_rate = (min(SERIAL_KILLING_TARGETS_PER_EFFECTOR_PER_DAY),
+                        max(SERIAL_KILLING_TARGETS_PER_EFFECTOR_PER_DAY))
+    residual_with_field = WORST_CASE_FIELD_RESIDUAL_LOGS
+    residual_without = round(WORST_CASE_FIELD_RESIDUAL_LOGS + rd.logs_removed(
+        min(ADMISSIBLE_ALPHA_PER_GY), rd.COURSE_OF_RECORD), 3)
+    fraction_matching_growth = 1.0 - 10.0 ** (-g)
+
+    tolerated = {}
+    for residual in (residual_with_field, residual_without):
+        rows = {}
+        for days in ENGRAFTED_PERSISTENCE_DAYS:
+            needed = (1.0 - 10.0 ** (-(g + residual / days))) / et
+            rows[days] = {
+                "kills_per_effector_per_day_needed": round(needed, 5),
+                "suppression_tolerated_at_the_measured_floor": round(lo_rate / needed, 0),
+                "suppression_tolerated_at_the_measured_top": round(hi_rate / needed, 0),
+            }
+        tolerated[residual] = rows
+    no_persistence_helps = {
+        "at the measured floor": round(lo_rate * et / fraction_matching_growth, 0),
+        "at the measured top": round(hi_rate * et / fraction_matching_growth, 0),
+    }
+    return {
+        "*** THE CORRECTION: I REPORTED TWO OPEN CONDITIONS AND THERE IS ONE ***": (
+            "Persistence to the window and function at arrival were carried as separate bars on this "
+            "row. THE REQUIREMENT IS m x T >= R x ln10, A PRODUCT, so they are one condition in two "
+            "variables and each buys the other. The 41-fold function bar I reported was computed AT A "
+            "FIXED 49 DAYS -- it was the persistence constraint in disguise, not an independent "
+            "measurement of anything."),
+        "*** AND THE REQUIREMENT IS BOUNDED ABOVE BY THE TARGET POPULATION ITSELF ***": (
+            f"No effector population can kill more than all of the targets in a day, so the required "
+            f"rate per effector can never exceed 1/(E:T) = {1.0 / et:.2f} per day WHATEVER THE "
+            f"PERSISTENCE. Against serial killing measured at {lo_rate:.0f} to {hi_rate:.0f} targets "
+            f"per effector per day that is a floor on the headroom of "
+            f"{lo_rate * et:.0f}- to {hi_rate * et:.0f}-fold THAT DOES NOT DEPEND ON THE PERSISTENCE "
+            "AT ALL. A bound that holds at every value of the other unknown is worth more than a share "
+            "of a swept space, and this one needs no sweep."),
+        "*** THE EXACT FAILURE REGION, AS ONE INEQUALITY ***": (
+            "The route fails for every persistence iff the realised rate leaves the kill at or below "
+            f"growth, which is suppression beyond {no_persistence_helps['at the measured floor']:.0f}-"
+            f"fold at the bottom of the measured killing rate and "
+            f"{no_persistence_helps['at the measured top']:.0f}-fold at its top. BELOW THAT BOUNDARY "
+            "THE PERSISTENCE NEEDED IS FINITE AND COMPUTED, R x ln10 / (k - g), and above it no "
+            "persistence of any length closes the row. That is the whole failure region: one "
+            "inequality in one parameter, not a corner of a sampled space."),
+        "suppression_the_stored_persistence_range_tolerates": tolerated,
+        "*** WHAT THIS DOES TO THE ROW ***": (
+            "The row's remaining question is ONE QUANTITY: how many fold the normal-brain compartment "
+            f"costs an arrived effector. At the stored persistence range it tolerates "
+            f"{tolerated[residual_with_field][min(ENGRAFTED_PERSISTENCE_DAYS)]['suppression_tolerated_at_the_measured_floor']:.0f}- "
+            f"to {tolerated[residual_with_field][max(ENGRAFTED_PERSISTENCE_DAYS)]['suppression_tolerated_at_the_measured_top']:.0f}"
+            "-fold with the field kept, and rather less with the field traded away. NOTHING MEASURES "
+            "THAT FOLD IN BRAIN PARENCHYMA IN ANY SPECIES and no figure is invented for it. What "
+            "bounds it is the existence argument already on this branch -- the same compartment mounts "
+            "cytotoxic responses strong enough to injure itself, so it is not a complete shutdown -- "
+            "and the sarcoma control arm, which is a FLOOR on the cost and not a ceiling."),
+        "*** AND THE BOUNDARY IS DEEPER THAN ANYTHING THE COMPARTMENT IS KNOWN TO DO ***": (
+            "A 187-fold suppression means an effector measured at one kill a day manages one kill every "
+            "six months. The existence argument already on this branch says the normal brain runs its "
+            "constitutive suppression in every healthy dog AND STILL MOUNTS CYTOTOXIC RESPONSES STRONG "
+            "ENOUGH TO INJURE ITSELF -- immune-mediated encephalitis, and clearance of neurotropic "
+            "infection. Neither could occur through a 187-fold shutdown of cytotoxic function in "
+            "parenchyma. ITS HONEST LIMIT WAS THAT BOTH STATES ARE INFLAMMATORY, AND THAT LIMIT NO "
+            "LONGER BITES HERE: the coupling recorded on this row says the inflammation that "
+            "demonstrates function IS this route's own charge, so the state the bound was measured in "
+            "IS THE STATE THE ROUTE CREATES. The argument and the route now stand in the same "
+            "compartment state, which is what it lacked before."),
+        "*** WHAT THE SEARCH FOR THE FOLD RETURNED, AND IT IS A NEGATIVE WORTH STORING ***": (
+            "Searched for a per-cell killing measurement in brain parenchyma or a brain-resident "
+            "suppression fold: microglial suppression of cytotoxic lymphocytes in coculture, astrocyte "
+            "conditioned medium against effector killing, and organotypic brain-slice killing assays. "
+            "NOTHING MEASURES IT. The closest system found is a programmable microfluidic triculture of "
+            "glioblastoma cells, microglia and natural killer cells in which microglia-first delivery "
+            "activates immunoregulatory programmes and STAT3 inhibition reduces the suppression "
+            "(PubMed 42479151, DOI 10.1093/neuonc/noag151, Korean groups, English language) -- AND ITS "
+            "READOUTS ARE TRANSCRIPTIONAL PROGRAMMES AND INFILTRATION, NOT PER-CELL KILLING, so it is "
+            "the same phenotype-not-a-function defect as the tumour-resident panel. PMC serves no full "
+            "text for it, so it carries nothing here in any case. TWO INDEPENDENT GROUPS MEASURING "
+            "AROUND THIS QUANTITY RATHER THAN AT IT is itself evidence about the state of the field, "
+            "and the reason this row rests on a bound instead of a figure."),
+        "*** WHY THIS STILL DOES NOT CLOSE THE ROW, AND THE LIMIT IS PRECISE ***": (
+            "Encephalitis and the clearance of a neurotropic infection bound a PRODUCT -- how many "
+            "effectors times how well each one works -- because aggregate injury can be produced by "
+            "many weak cells as readily as by few strong ones. The route's requirement is a product of "
+            "the same two terms, which is why the argument is about the right quantity, BUT 'ENOUGH TO "
+            "INJURE THE BRAIN' IS NOT 'ENOUGH TO CLEAR 3.87 LOGS OF TUMOUR' and nothing here puts the "
+            "two on one scale. SO WHAT IS OWED IS A MAGNITUDE AND NO LONGER A DIRECTION. The row stays "
+            "OPEN, BY HOST BIOLOGY, and it is now open on one quantity with a computed boundary rather "
+            "than on two conditions with none."),
+        "not_claimed": (
+            "The row does not close and no count moves. What changes is the SHAPE of what is owed: one "
+            "quantity with a computed boundary instead of two bars, and a headroom floor that holds at "
+            "every persistence. A bound on the fold would close it; a better killing rate would not."),
+    }
