@@ -8238,3 +8238,71 @@ procedure, so its attribution to the vaccine is doubtful on the authors' own acc
 no load is derived, because nothing is being scored.
 
 **Row state: B CNS open at M.147, open now.**
+
+## M.195 — I withdraw M.193's gap claim and M.194's discovery framing. Both were settled work re-derived.
+
+**This is CLAUDE.md failure 1 and failure 10, committed in the session that cites them**, and I relayed it to the
+histiocyte and spleen threads as a finding. M.193 claimed the vaccine class was a rule-9 candidate-universe gap on
+this line, invisible for a structural reason. It is not, and the record is not obscure — three modules carry
+"vaccine" in the filename.
+
+- **M.129** (`lymphoma_vaccines.py`) opens *"ARE VACCINES WEIGHED PROPERLY ON THIS LINE? Wes asked (2027-01-01)"* —
+  the same question, already put and answered, with the `division_gated=True` bar found and removed.
+- **M.131** (`lymphoma_vaccine_brain_access.py`) **already derived the vaccines' brain access by the same rule-14
+  proxy move I presented as new at M.194**, and did it better: it names the category error (access 0 "charges a
+  vaccine with a small molecule's pharmacokinetics"), uses a *paired* CSF:blood lymphocyte measurement in
+  non-Hodgkin lymphoma patients selected for no leptomeningeal involvement (PMID 34150651), states the direction as
+  a floor pointing upward, and names the ceiling with a primary-CNS-lymphoma CAR-T trafficking paper (PMID 35167655).
+- **`core/lymphoma_universe.py` exists because of this**, quoting Wes in its docstring. Both vaccines are catalogue
+  agents with `division_gated=False`.
+- And the line already held **a sharper refusal of Tel-eVax than the one I reported**: `VACCINE_DTERT_PFS_K = 0.0`,
+  commented "PFS 11.4 vs 11.3 weeks" — the progression-free survival was *flat*. My "94% died of relapse" is a
+  weaker restatement of a figure already stored as a calibration.
+
+**Why it happened, and it is not the search.** I searched PubMed before I searched the branch. The trigger was the
+coordinator relaying Wes's vaccine question, and I treated a relayed question as evidence the question was open
+instead of checking whether it had been answered. **A question being asked again is not evidence that it is
+unanswered.**
+
+**What survives, and it is less than it looked.** M.192 stands entirely. From the vaccine work: the **Marconato
+body**, which the line did not hold — 12 vaccine / 7 placebo at 2:1; vaccination is **eight doses at weeks
+4,5,6,7,12,16,20,24, so it has a defined end**; molecular remission defined at T1, two weeks after the protocol
+ended, as a node negative for the clonal IgH rearrangement; of the six, **three never relapsed** (two alive in CR,
+one died of unrelated causes) and one relapsed at 423 days **with a T-cell phenotype**, i.e. not the same clone.
+And the half that cuts against the vaccine: **the control arm is compromised on the authors' own account** — they
+call its 41-day TTP "dramatically inferior to the published studies", note four of the seven placebo dogs had marrow
+infiltration above 3%, and say the protocol's "long intervals and low dose intensity were likely harmful for
+chemotherapy-only dogs". The 304-vs-41 contrast is inflated by a weak comparator, not by a strong vaccine. No repeat
+IgH PCR after T1 is reported, so the remission's durability rests on clinical outcome alone.
+
+### The one genuinely new result, and it is the shape the proof standard asks for
+
+Requirement bisected to 1e-5 on the stored programme with the closer and APAVAC, sweeping `VACCINE_BRAIN_ACCESS`
+and reloading the catalogue at each point so the figure is read by the function that computes the verdict.
+
+**THE ROW CLOSES IFF VACCINE BRAIN ACCESS ≥ 0.0625** (requirement 0.11899 against the 0.11900 floor).
+
+| value of the quantity | requirement | verdict |
+|---|---|---|
+| M.131 patrol floor, 0.000926 — the stored value | 0.14617 | open, **68× short** |
+| recruited median, same cohort (22× patrol = 0.020372) | 0.13759 | open, **3.1× short** |
+| highest count observed, same cohort (35/µL = 0.032410) | — | open, **1.9× short** |
+| parity ceiling, 1.0 — named by M.131 as unmeasured | — | closes |
+
+**The budget is not the problem**: `two_phase_budget` returns ok=True at every access for APAVAC alone, so this is
+purely a kill question. Tel-eVax added on top returns ok=False, so the dTERT agent is refused on budget as well as
+on its flat PFS — APAVAC is the member that fits.
+
+**The honest statement: OPEN.** The whole *measured* range of this quantity — patrol floor to the highest count
+observed in the same paired cohort — lies below the threshold, so the row does not close for any measured value.
+The gap at the top of that range is 1.9×, the closest this row has come, and the ceiling is genuinely unmeasured
+rather than absent: M.131 records that nobody has measured this ratio with an infused or expanded effector product,
+and that the CAR-T trafficking paper establishes the route is open in primary CNS lymphoma *without reporting a
+ratio*. **A 1.9× gap against an unmeasured ceiling is not a closure and may not be reported as one.**
+
+**Why this is not a re-derivation too:** M.131 derived the access and said the verdict should be reported at both
+ends of a sweep. It did not run the sweep against the clearing objective, so the threshold was never computed and
+the distance to it was never known — the M.148/M.161 shape a third time, the capability in one module and the
+quantity it governs computed in another. The number 0.0625 is new; the access figure and its proxy are M.131's.
+
+**Row state: B CNS open at M.147, open now.**
