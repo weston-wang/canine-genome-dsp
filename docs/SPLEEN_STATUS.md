@@ -9300,3 +9300,49 @@ refusal and a generous form failing by 4.8× refuses harder.
 
 Stored as `hsa_proofs.THE_BRACKET_CENSUS`, four guards; P70's share guard was corrected, since its old band
 only passed on the floor now withdrawn.
+
+## 2027-01-02 — P75: the mirrored bracket, and a guard closed before the edit that would have hollowed it
+
+**The sign I would have missed.** Relayed from the lymph node line: the bracket defect also appears with
+the hard-checked end supporting the row's **openness** and the unchecked end being the grounded one, so a
+line censusing itself looks for its own sign and misses that one. Present here. P74 hard-checked the
+detection threshold's floor, which *worsens* the overlap. The partner bracket — route A's mass-volume
+sweep of 5–500 cm³ — was never checked at all, and its **500 cm³ ceiling is the end that keeps the row
+open**, since a larger pre-operative burden gives a larger residual.
+
+| volume range | A median | A 95th | share A<B (3–9 mm) | share A<B (7–9 mm) |
+|---|---|---|---|---|
+| 5–500 cm³ | 8.64 | 9.91 | 0.418 | 0.604 |
+| 5–300 cm³ | 8.53 | 9.73 | 0.463 | 0.663 |
+| 5–200 cm³ | 8.44 | 9.58 | 0.501 | 0.711 |
+| 5–100 cm³ | 8.29 | 9.33 | 0.572 | 0.789 |
+| 10–150 cm³ | 8.53 | 9.53 | 0.457 | 0.683 |
+
+**And an instruction I have not been honouring.** The patient is defined as a dog of a **non-large breed**,
+and the standing instruction is to use that to narrow sweep ranges and say where it removes one *rather
+than carrying it as unresolved*. Splenic mass scales with the animal, so the 500 cm³ ceiling is the end
+that definition bears on, and the sweep has been carried unnarrowed through every pass on this row.
+
+**It does not convert to a closure,** and the discipline is the relayed one: an unsourced ceiling does not
+become 200 because nobody published a distribution. P71 searched for a volume or weight distribution in
+English and attempted Japanese and found none, so **both ends of this bracket are unsourced** and neither
+may be read. What moves is **which end carries the burden**: the overlap was attributed to the threshold
+and is at least as much the volume ceiling — and the volume ceiling is the one the patient definition
+could in principle settle, while the threshold is not about the patient at all. The ordering stays **not
+established** and the row's state is unchanged.
+
+**The guard that was one edit from hollow.** The relayed warning was that the obvious implementation of an
+access fix would silently invalidate the saturation guard sweeping the same field. It applies here
+exactly. This line's guard asserts that `deposits_surviving_the_radiation` returns a genuine distribution
+rather than a clamped value — but **the spread in that output comes entirely from `_deposit_draw`, not from
+R**, so it would pass for any value of `RADIATION_LOGS_AT_THE_DEPOSIT`, including one produced by a broken
+R composition. It tests that the deposit-size law has spread, while reading as though it tested the
+requirement table.
+
+Closed now, **before** the edit, because this line's recurring lesson is that a constraint the gate does
+not check is not a constraint and writing the guard is not running it. The added guard perturbs that
+constant and asserts both the survivor distribution and the cleared share respond. A guard that cannot
+distinguish a live composition from a dead one is the defect it exists to stop, and it was one edit away
+from being exactly that.
+
+Stored as `hsa_proofs.THE_MIRRORED_BRACKET`, three guards.

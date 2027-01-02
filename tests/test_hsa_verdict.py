@@ -2691,3 +2691,40 @@ def test_p74_the_relayed_concavity_is_recorded_as_not_transferring():
     assert "does not apply" in c and "would flatter mine" in c, (
         "a favourable inequality from another line must be recorded as not transferring, or a later "
         "pass will apply it")
+
+
+# --- P75: the mirrored bracket, and the guard closed before the edit ------------------------------
+
+def test_p75_the_saturation_guard_responds_to_the_radiation_term_and_not_only_to_deposit_spread():
+    """P75. The existing spread check passes for ANY radiation term, because the spread comes from
+    the deposit-size law. Perturb the term and assert the table actually responds, so a future change
+    to how R composes cannot leave a guard passing on a sweep that means nothing."""
+    import numpy as np
+
+    base_logs = P.RADIATION_LOGS_AT_THE_DEPOSIT
+    try:
+        seen = []
+        for logs in (base_logs, base_logs * 0.5):
+            P.RADIATION_LOGS_AT_THE_DEPOSIT = logs
+            surv, cleared = P.deposits_surviving_the_radiation(np.random.default_rng(22), 40_000)
+            seen.append((float(np.median(surv)), cleared))
+        assert seen[0][0] != seen[1][0], (
+            "the survivor distribution does not respond to the radiation term, so the spread test is "
+            "measuring the deposit-size law and nothing about the requirement")
+        assert seen[0][1] != seen[1][1], "the cleared share does not respond to the radiation term"
+    finally:
+        P.RADIATION_LOGS_AT_THE_DEPOSIT = base_logs
+
+
+def test_p75_the_mirrored_bracket_is_recorded_without_converting_to_a_closure():
+    m = P.THE_MIRRORED_BRACKET
+    assert "NOT ESTABLISHED" in m["it_does_not_convert"]
+    assert "BOTH ends of this bracket are unsourced" in m["it_does_not_convert"]
+    # the sensitivity must be monotone in the ceiling, or the account of which end binds is wrong
+    s = m["sensitivity"]
+    assert s["5-500 cm3"][2] < s["5-300 cm3"][2] < s["5-200 cm3"][2] < s["5-100 cm3"][2]
+
+
+def test_p75_the_unnarrowed_patient_range_is_named_as_an_instruction_not_honoured():
+    assert "NON-LARGE BREED" in P.THE_MIRRORED_BRACKET["an_instruction_not_honoured"]
+    assert "carried unnarrowed" in P.THE_MIRRORED_BRACKET["an_instruction_not_honoured"]

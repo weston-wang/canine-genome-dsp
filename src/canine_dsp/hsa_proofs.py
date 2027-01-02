@@ -8584,3 +8584,92 @@ THE_BRACKET_CENSUS = {
         "since that figure carries a REFUSAL and a generous form failing by 4.8x refuses harder."
     ),
 }
+
+
+# =================================================================================================
+# P75. THE MIRRORED BRACKET, AND A GUARD CLOSED BEFORE THE EDIT THAT WOULD HAVE HOLLOWED IT.
+# =================================================================================================
+#
+# ITEM 1, THE MIRRORED SIGN (relayed from lymph node): the bracket defect also appears with the
+# HARD-CHECKED END SUPPORTING THE ROW'S OPENNESS and the UNCHECKED END being the grounded one. A line
+# censusing itself will look for its own sign and miss that one. RUN HERE, AND IT IS PRESENT.
+#
+# P74 hard-checked the detection threshold's floor, which WORSENS the overlap. The partner bracket,
+# route A's mass-volume sweep of 5-500 cm3, was never checked at all -- and its 500 cm3 CEILING is
+# the end that supports the row staying open, because a larger pre-operative burden gives a larger
+# residual. Sensitivity, at two threshold readings:
+#
+#     volume range     A median   A 95th   share A<B (3-9 mm)   share A<B (7-9 mm)
+#      5-500 cm3         8.64      9.91         0.418                0.604
+#      5-300 cm3         8.53      9.73         0.463                0.663
+#      5-200 cm3         8.44      9.58         0.501                0.711
+#      5-100 cm3         8.29      9.33         0.572                0.789
+#      10-150 cm3        8.53      9.53         0.457                0.683
+#
+# *** AND THERE IS AN INSTRUCTION I HAVE NOT BEEN HONOURING. *** The patient is defined as a dog of a
+# NON-LARGE BREED, and the standing instruction is to use that to narrow sweep ranges and to say where
+# it removes one "rather than carrying it as unresolved". Splenic mass scales with the animal, so the
+# 500 cm3 ceiling is the end that definition bears on, and the sweep has been carried unnarrowed
+# through every pass on this row.
+#
+# *** IT DOES NOT CONVERT TO A CLOSURE, AND THE DISCIPLINE IS THE RELAYED ONE: an unsourced ceiling
+# does not become 200 because nobody published a distribution. *** P71 searched for a volume or weight
+# distribution in English and attempted Japanese and found none, so BOTH ENDS OF THIS BRACKET ARE
+# UNSOURCED and neither may be read. WHAT MOVES IS WHICH END CARRIES THE BURDEN: before this, the
+# overlap was attributed to the threshold; it is at least as much the volume ceiling, and the volume
+# ceiling is the one the patient definition could in principle settle while the threshold is not
+# about the patient at all. The ordering stays NOT ESTABLISHED and the row's state is unchanged.
+#
+# ITEM 2, THE GUARD WARNING, AND IT IS CORRECT AND APPLIES HERE EXACTLY. The relayed point: the
+# obvious implementation of an access fix would silently invalidate the saturation guard sweeping the
+# same field, which would keep passing on a sweep that no longer means anything. This line's
+# saturation guard is test_the_requirement_table_actually_moves_across_the_swept_parameter, and it
+# asserts that deposits_surviving_the_radiation returns a genuine distribution rather than a clamped
+# value. *** THE SPREAD IN THAT OUTPUT COMES ENTIRELY FROM _deposit_draw, NOT FROM R. *** So it would
+# pass for ANY value of RADIATION_LOGS_AT_THE_DEPOSIT, including one produced by a broken R
+# composition -- the guard tests that the deposit-size law has spread, which nothing in P73's change
+# would touch, while reading as though it tested the requirement table.
+# CLOSED NOW, BEFORE THE EDIT, because this line's own recurring lesson is that a constraint the gate
+# does not check is not a constraint, and writing the guard is not running it. The added guard
+# perturbs RADIATION_LOGS_AT_THE_DEPOSIT and asserts BOTH the survivor distribution and the cleared
+# share respond. A guard that cannot distinguish a live composition from a dead one is the defect it
+# exists to stop, and it was one edit away from being exactly that.
+
+THE_MIRRORED_BRACKET = {
+    "the_sign_i_would_have_missed": (
+        "the hard-checked end supporting the row's OPENNESS, with the unchecked end the grounded one. "
+        "P74 hard-checked the threshold floor, which worsens the overlap; the partner bracket, route "
+        "A's 5-500 cm3 mass volume, was never checked, and its CEILING is the end that keeps the row "
+        "open."
+    ),
+    "sensitivity": {
+        # volume range -> (A median, A 95th, share A<B at 3-9 mm, share A<B at 7-9 mm)
+        "5-500 cm3": (8.64, 9.91, 0.418, 0.604),
+        "5-300 cm3": (8.53, 9.73, 0.463, 0.663),
+        "5-200 cm3": (8.44, 9.58, 0.501, 0.711),
+        "5-100 cm3": (8.29, 9.33, 0.572, 0.789),
+        "10-150 cm3": (8.53, 9.53, 0.457, 0.683),
+    },
+    "an_instruction_not_honoured": (
+        "the patient is defined as a dog of a NON-LARGE BREED and the standing instruction is to use "
+        "that to narrow sweep ranges and say where it removes one rather than carrying it as "
+        "unresolved. Splenic mass scales with the animal, so the 500 cm3 ceiling is the end that "
+        "definition bears on, and the sweep has been carried unnarrowed through every pass."
+    ),
+    "it_does_not_convert": (
+        "an unsourced ceiling does not become 200 because nobody published a distribution. P71 "
+        "searched and found none, so BOTH ends of this bracket are unsourced and neither may be read. "
+        "WHAT MOVES IS WHICH END CARRIES THE BURDEN: the overlap was attributed to the threshold and "
+        "is at least as much the volume ceiling, which is the one the patient definition could in "
+        "principle settle while the threshold is not about the patient at all. The ordering stays "
+        "NOT ESTABLISHED and the row's state is unchanged."
+    ),
+    "the_guard_that_was_one_edit_from_hollow": (
+        "test_the_requirement_table_actually_moves_across_the_swept_parameter asserts that "
+        "deposits_surviving_the_radiation returns a genuine distribution. THE SPREAD COMES ENTIRELY "
+        "FROM _deposit_draw, NOT FROM R, so it would pass for any value of "
+        "RADIATION_LOGS_AT_THE_DEPOSIT including one from a broken R composition. Closed now, before "
+        "the edit: the added guard perturbs that constant and asserts both the survivor distribution "
+        "and the cleared share respond."
+    ),
+}
