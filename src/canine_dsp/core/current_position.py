@@ -82,6 +82,7 @@ def _the_two_axes_missed_entirely() -> dict:
     boluswrong = thm.the_only_obtainable_route_into_the_compartment_was_refused_against_the_wrong_agents()
     trackmix = thm.the_route_figure_mixed_the_two_tracks_and_the_gate_flag_is_a_dataclass_default()
     lineagesel = thm.the_lineage_axis_selectivity_belongs_to_the_concentration_and_not_to_the_target()
+    statinbe = thm.the_statins_break_even_is_a_pure_potency_ratio_and_both_branches_fail()
 
     mult = thm.the_axis_that_multiplies_rather_than_adds()
     amp = thm.the_axis_that_arrives_once_and_amplifies()
@@ -231,6 +232,7 @@ def _the_two_axes_missed_entirely() -> dict:
         **{k: v for k, v in boluswrong.items() if isinstance(v, str)},
         **{k: v for k, v in trackmix.items() if isinstance(v, str)},
         **{k: v for k, v in lineagesel.items() if isinstance(v, str)},
+        **{k: v for k, v in statinbe.items() if isinstance(v, str)},
         "the_gate_a_figure_passes_before_it_is_reported": gate["THE_GATE"],
         "why_the_gate_is_a_lookup_and_not_a_habit": gate["WHY_IT_IS_A_LOOKUP_AND_NOT_A_HABIT"],
         "figures_that_may_be_reported_as_results": sorted(gate["may_be_reported_as_a_result"]),

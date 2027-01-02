@@ -6599,3 +6599,34 @@ def test_the_lineage_axis_carries_a_ceiling_that_no_better_potency_overturns():
         "the disagreement is the finding and must not be collapsed to whichever source a later "
         "session read first"
     )
+
+
+def test_the_statin_break_even_is_invariant_across_compartment_and_route():
+    """Why this answer is a proof and not a figure: the ratio cancels everything but potency.
+
+    Recomputed three ways from the store. If a session ever gives the two agents different
+    access -- which the per-agent access work would do -- the invariance breaks and the
+    theorem's central claim must be re-derived rather than kept.
+    """
+    from canine_dsp.core import catalogue as cat, delivery as dl
+    ratios = []
+    for comp in cat.COMPARTMENTS:
+        ag = cat.agents_in(comp)
+        st = next(a for a in ag if "statin" in a.name)
+        hq = next(a for a in ag if "hydroxychlor" in a.name)
+        ratios.append((st.potency * st.access * st.duty) / (hq.potency * hq.access * hq.duty))
+    ag = cat.agents_in(cat.COMPARTMENTS[0])
+    st = dl.INTRATHECAL_BOLUS.apply(next(a for a in ag if "statin" in a.name), disease_is_diffuse=True)
+    hq = dl.INTRATHECAL_BOLUS.apply(next(a for a in ag if "hydroxychlor" in a.name), disease_is_diffuse=True)
+    ratios.append((st.potency * st.access * st.duty) / (hq.potency * hq.access * hq.duty))
+    assert max(ratios) - min(ratios) < 1e-12, (
+        "the break-even must be identical in both compartments and on the route, because it "
+        "reduces to the two potencies and everything else cancels; if it differs, the agents "
+        "no longer share an access figure and the invariance claim is false"
+    )
+    sa = next(a for a in cat.agents_in(cat.COMPARTMENTS[0]) if "statin" in a.name)
+    ha = next(a for a in cat.agents_in(cat.COMPARTMENTS[0]) if "hydroxychlor" in a.name)
+    assert abs(ratios[0] - sa.potency / ha.potency) < 1e-12, (
+        "and it must equal the bare potency ratio, which is what makes it a proof over the "
+        "range rather than a value inside it"
+    )

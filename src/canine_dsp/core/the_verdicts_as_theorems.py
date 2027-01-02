@@ -7824,8 +7824,8 @@ def the_interstitial_route_scored_against_brain_tissue() -> dict:
 #: 100 rather than 99 because the census function below is itself one of them, and it is reached.
 #: That is the only legitimate reason this number moves; every other movement means a proposition
 #: was added or lost and the census must be re-run rather than the constant edited.
-PUBLIC_THEOREMS = 155
-THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 155
+PUBLIC_THEOREMS = 156
+THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 156
 THEOREMS_STILL_OWED_A_CONSUMER = 0
 
 
@@ -11796,6 +11796,62 @@ def the_lineage_axis_selectivity_belongs_to_the_concentration_and_not_to_the_tar
         "evidence state": "all three abstract only, so the axis is BOUNDED and not ruled out",
         "the stored potency": "0.20/day, unmeasured in this disease, LEFT UNCHANGED in both directions",
         "verdict": "OPEN -- the forward lineage route keeps its place and gains a ceiling",
+    }
+
+
+def the_statins_break_even_is_a_pure_potency_ratio_and_both_branches_fail():
+    """THE LAST UNPRICED AGENT, AND ITS ANSWER IS AN INVARIANT RATHER THAN A FIGURE.
+
+    The lipophilic statin contributes ferroptosis kill AND is the reported reverser of the
+    autophagy agent beside it. Its NET contribution is its own kill minus the share f of
+    hydroxychloroquine's kill that it removes, which is zero when f = k_statin / k_hcq.
+
+    *** THAT RATIO IS 0.8000 IN EVERY COMPARTMENT AND ON EVERY ROUTE. Systemic parenchyma
+    0.00168 / 0.00210; systemic leptomeningeal 0.00040 / 0.00050; on the intrathecal bolus
+    route 0.00560 / 0.00700. ALL THREE ARE EXACTLY 0.8000, because the ratio reduces to the
+    two stored potencies, 0.08 / 0.10 -- both agents are small molecules carrying the SAME
+    class access constant, and a route multiplies both by the same factor, so access, duty,
+    compartment and route all CANCEL. THE BREAK-EVEN HOLDS AT EVERY VALUE OF EVERY UNKNOWN IN
+    IT. That is a proof over a range rather than a value inside one, which is the form this
+    project asks for first, and it cannot be overturned by a better access figure, a better
+    window or a better route -- only by a change to one of the two potencies. ***
+
+    SO THE QUESTION IS SHARP AND ANSWERABLE: DOES A STATIN REVERSE MORE THAN FOUR FIFTHS OF A
+    LYSOSOMOTROPIC CATION'S EFFECT? Above that the statin is a net SUBTRACTION from the
+    programme while carrying its full harm; below it, a net addition. The source reports
+    "partially reversed" with no number (PMID 27288732, DOI 10.1016/j.taap.2016.06.006,
+    abstract only -- Elsevier serves no full text and a corroborating search returns that one
+    paper). Net contribution is +0.00210/day at f = 0.5, exactly zero at 0.8, and -0.00140/day
+    at full reversal. FOUR FIFTHS IS A HIGH BAR FOR THE WORD "PARTIALLY", SO THE LIKELIER
+    READING IS THAT THE STATIN STAYS A NET ADDITION -- and that reading is recorded as the
+    likelier one rather than as the position, because it is favourable and rests on the
+    connotation of one adverb in one abstract.
+
+    AND IT SETTLES NOTHING ABOUT THE ROW, WHICH IS THE POINT WORTH KEEPING. On the in-hand
+    intrathecal route: statin kept, 0.01960/day = 0.803x the bar with the antagonism live;
+    statin dropped, 0.01400/day = 0.573x, losing 28.6% of the supply. *** BOTH BRANCHES FAIL.
+    The choice is between two failing programmes, so no value of f closes this row and the
+    agent's own figure was never going to settle it. A quantity can be worth computing
+    precisely and still be incapable of deciding the verdict it was chased for -- and knowing
+    that BEFORE searching for the measurement is what the computation buys. ***
+
+    WHAT IS OWED AND IS NOT BEING DONE: nothing. No stored figure changes. The model has no
+    term in which a kill can be negative, and writing a reduced potency by hand would be
+    tuning; the net-negative branch is therefore recorded as arithmetic the model cannot
+    express, exactly as the clodronate / anti-CD47 pair was.
+    """
+    return {
+        "the quantity": "net statin contribution = its own kill minus the share f of the autophagy agent's",
+        "the break-even": "f = 0.8000, identically in both compartments and on the route",
+        "why it is invariant": "it reduces to the stored potencies 0.08/0.10; access, duty and route cancel",
+        "what that makes it": "a proof over the range, not a value inside it; only a potency change moves it",
+        "the sharp question": "does a statin reverse more than four fifths of a lysosomotropic cation's effect",
+        "the evidence": "'partially reversed', no number, one abstract, no corroborating paper",
+        "the likelier reading, labelled as favourable": "four fifths is a high bar for 'partially'",
+        "statin kept": "0.01960/day = 0.803x the bar, antagonism live",
+        "statin dropped": "0.01400/day = 0.573x the bar, 28.6% of supply gone",
+        "why it settles nothing": "BOTH BRANCHES FAIL, so no value of f closes the row",
+        "verdict": "OPEN -- and the statin's measurement was never going to decide it",
     }
 
 

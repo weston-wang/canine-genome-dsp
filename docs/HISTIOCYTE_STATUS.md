@@ -13757,3 +13757,48 @@ is **left unchanged**, because writing a lower one from these abstracts would ru
 abstract and writing a higher one would be tuning.
 
 Theorems 155, live claims 519. Brain tissue and the spine both open.
+
+## 2027-01-03 12:25 — THE STATIN'S BREAK-EVEN IS A PURE POTENCY RATIO, AND BOTH BRANCHES FAIL
+
+The last unpriced agent, and its answer is an invariant rather than a figure.
+
+The lipophilic statin contributes ferroptosis kill **and** is the reported reverser of the autophagy agent
+beside it. Its net contribution is its own kill minus the share *f* of hydroxychloroquine's kill that it
+removes, which is zero when *f* = k_statin / k_hcq.
+
+| | statin | hydroxychloroquine | break-even *f* |
+|---|---|---|---|
+| systemic, parenchyma | 0.00168 | 0.00210 | **0.8000** |
+| systemic, leptomeningeal | 0.00040 | 0.00050 | **0.8000** |
+| on the intrathecal bolus route | 0.00560 | 0.00700 | **0.8000** |
+
+**All three are exactly 0.8000, because the ratio reduces to the two stored potencies, 0.08 / 0.10.** Both
+agents are small molecules carrying the same class access constant, and a route multiplies both by the same
+factor, so access, duty, compartment and route all cancel. **The break-even holds at every value of every
+unknown in it** — a proof over a range rather than a value inside one, which is the form this project asks
+for first. It cannot be overturned by a better access figure, a better window or a better route, only by a
+change to one of the two potencies.
+
+**So the question is sharp: does a statin reverse more than four fifths of a lysosomotropic cation's
+effect?** Above that the statin is a net subtraction while carrying its full harm; below it, a net addition.
+The source says "partially reversed" with no number (PubMed, PMID 27288732,
+[DOI](https://doi.org/10.1016/j.taap.2016.06.006), abstract only — Elsevier serves no full text and a
+corroborating search returns that one paper). Net contribution is **+0.00210/day at f = 0.5, exactly zero
+at 0.8, and −0.00140/day at full reversal**. Four fifths is a high bar for the word "partially", so the
+likelier reading is that the statin stays a net addition — **recorded as the likelier reading rather than
+as the position**, because it is favourable and rests on the connotation of one adverb in one abstract.
+
+**And it settles nothing about the row, which is the point worth keeping.** On the in-hand intrathecal
+route: statin kept, 0.01960/day = **0.803×** with the antagonism live; statin dropped, 0.01400/day =
+**0.573×**, losing 28.6% of the supply. **Both branches fail.** The choice is between two failing
+programmes, so no value of *f* closes this row and the agent's own figure was never going to settle it. A
+quantity can be worth computing precisely and still be incapable of deciding the verdict it was chased
+for — and knowing that *before* searching for the measurement is what the computation buys.
+
+No stored figure changes. The model has no term in which a kill can be negative, so the net-negative branch
+is recorded as arithmetic the model cannot express, exactly as the clodronate / anti-CD47 pair was.
+
+Theorems 156, live claims 529 -- CORRECTED from "530" as first written in this section, which I
+typed by incrementing rather than reading. Second instance of that defect in two days and the guard
+that catches it is the one I wrote after the first, so the mechanism works and the habit does not.
+Brain tissue and the spine both open.
