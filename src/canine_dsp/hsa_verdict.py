@@ -615,10 +615,45 @@ def verdict(n: int = 4000, seed: int = 41, robustness: bool = False) -> dict:
         "the_filtered_set_census": _p76["THE_FILTERED_SET_CENSUS"],
         "the_class_shelf_on_the_inverted_axis":
             _p76["THE_CLASS_SHELF_ON_THE_INVERTED_AXIS"],
+        "the_size_law_parameters_are_named_not_retyped": {
+            "rho": P.DEPOSIT_RHO_RANGE,
+            "count, largest-deposit law": P.DEPOSIT_COUNT_RANGE_FOR_THE_LARGEST_LAW,
+            "count, detection burden": P.DEPOSIT_COUNT_RANGE_FOR_DETECTION,
+            "THEY STILL DISAGREE AND NEITHER WAS CHANGED": (
+                "Naming them makes the disagreement visible instead of buried in three hand-typed "
+                "literals. Which count prior is right is an evidence question this pass did not "
+                "answer; picking the flattering one would be tuning."),
+        },
         "the_size_law_is_written_in_three_places_and_two_disagree":
             _p76["THE_SIZE_LAW_IS_WRITTEN_IN_THREE_PLACES_AND_TWO_DISAGREE"],
         "the_redundancy_test_is_inapplicable_here":
             _p76["THE REDUNDANCY TEST HAS NO INSTANCE ON THIS ROW"],
+    }
+
+    # CLOSURE ROUTE 3, CARRIED BY THE POSITION RATHER THAN EVALUATED OUT OF SIGHT. The project sets
+    # three sufficient routes to the bar, and the third is "a residual small enough that regrowth is
+    # negligible, computed with a stated prior and a sweep". That is hsa_reapproach.too_small_to_regrow,
+    # and the transitive census says it REACHES NO VERDICT -- the verdict mentioned route 3 nowhere at
+    # all, so a reader could not tell whether it had been considered.
+    # THE NUMBER WAS NEVER WRONG. Run from the store: stochastic extinction moves the band share from
+    # 0.730 to 0.776 and leaves slow at 0.000 and fast at 1.000, so NO STRATUM CROSSES and it closes
+    # nothing. And the precise statement matters: it does NOT contribute zero -- it contributes about
+    # four and a half points to a SWEPT SHARE in one stratum, and a swept share is robustness and never
+    # a verdict, so what it contributes to the VERDICT is zero. Calling that "contributes zero" outright
+    # would overstate it in the tidy direction.
+    _r3 = R.too_small_to_regrow()
+    out["closure_route_3_too_small_to_regrow"] = {
+        "share_by_stratum_without_stochastic_extinction": _r3["without"],
+        "share_by_stratum_with_it": _r3["with"],
+        "median_division_rate_per_day": _r3["median_division_rate_per_day"],
+        "no_stratum_crosses": all(
+            (_r3["without"][s] == 1.0) == (_r3["with"][s] == 1.0) for s in _r3["without"]),
+        "WHAT IT CONTRIBUTES TO THE VERDICT": (
+            "ZERO. It moves a swept share in the band and crosses no stratum, and a swept share is "
+            "robustness, never the verdict. Recorded here per the standing requirement that every "
+            "modality appears in the kill calculation or is recorded as contributing zero WITH A "
+            "REASON -- the reason being that what is left in the slow stratum is thousands of cells, "
+            "not a handful."),
     }
 
     # THE SURVIVAL GATE, WIRED. Relayed: a third line found a cap in one module and the quantity it

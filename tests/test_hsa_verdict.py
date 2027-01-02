@@ -2879,16 +2879,19 @@ def test_the_size_law_sites_still_agree_on_rho_and_the_count_disagreement_stays_
     tuning."""
     import re
     src = pathlib.Path(P.__file__).read_text()
-    rho_sites = re.findall(r"uniform\(0\.67, 1\.5", src)
-    assert len(rho_sites) == 3, (
-        f"the rho prior is now at {len(rho_sites)} sites, not 3. If a site was added, the divisor "
-        f"rule is being broken again; if one was removed, say in THE_SIZE_LAW_IS_WRITTEN_IN_THREE_"
-        f"PLACES_AND_TWO_DISAGREE which and why")
-    counts = re.findall(r"np\.log\(3\.0\), np\.log\(100\.0\)", src)
-    assert len(counts) == 2, f"the 3-100 count prior is at {len(counts)} sites, not 2"
-    assert "np.exp(rng.uniform(0, np.log(10), n))" in src, (
-        "_deposit_draw's 1-10 count prior has changed; if the two were reconciled, the reason must "
-        "be stated in the store, because reconciling them moves route B by 0.27 logs")
+    # UPDATED WHEN THE REPAIR LANDED. This guard originally counted the three hand-typed LITERALS,
+    # which is a guard pinned to the defect: once the parameters were named, it failed for the right
+    # reason and had to be rewritten rather than relaxed. It now asserts what it was always for --
+    # that the law is single-sourced and that the two count priors stay distinct.
+    rho_reads = len(re.findall(r"DEPOSIT_RHO_RANGE", src))
+    assert rho_reads >= 3, (
+        f"the rho prior is read by name at only {rho_reads} places; if a site went back to a literal "
+        f"the divisor rule is being broken again")
+    assert len(re.findall(r"DEPOSIT_COUNT_RANGE_FOR_DETECTION", src)) >= 3
+    assert len(re.findall(r"DEPOSIT_COUNT_RANGE_FOR_THE_LARGEST_LAW", src)) >= 2
+    assert P.DEPOSIT_COUNT_RANGE_FOR_THE_LARGEST_LAW != P.DEPOSIT_COUNT_RANGE_FOR_DETECTION, (
+        "the two deposit-count priors have been reconciled; that moves route B by 0.27 logs and "
+        "needs a stated reason, because picking the flattering one is tuning")
     d = P.THE_SIZE_LAW_IS_WRITTEN_IN_THREE_PLACES_AND_TWO_DISAGREE
     key = [k for k in d if "DOES NOT AGREE" in k][0]
     assert "DISAGREEING" in d[key]
@@ -2951,4 +2954,45 @@ def test_the_inverted_axis_shelf_does_not_add_a_closer():
         "the_cleared_share_is_a_cdf_in_closed_form"]["the_class_shelf_on_the_inverted_axis"]
     assert carried["THE CLASS SHELF, WHICH IS WHAT THIS PAPER REALLY ADDS "
                    "(Discussion, in one place)"]["talazoparib brain:plasma"] == 0.02
+
+
+def test_no_site_re_types_the_deposit_size_law_parameters():
+    """The repair for the three-site size law. All three sites are in one file, so unlike the lymph
+    node line's case no import cycle forbids the strong fix; the parameters are named once and every
+    site reads the name. VERIFIED STRUCTURALLY, not by printing a value: a printed route B median is
+    identical whether the figure is a literal or a read, which is how that line's edit looked applied
+    when it was not."""
+    import re
+    src = pathlib.Path(P.__file__).read_text()
+    for pat, what in ((r"uniform\(0\.67, 1\.5", "the rho prior"),
+                      (r"np\.log\(3\.0\), np\.log\(100\.0\)", "the detection count prior"),
+                      (r"uniform\(0, np\.log\(10\)", "the largest-law count prior")):
+        assert not re.search(pat, src), (
+            f"{what} has been re-typed as a literal. Read the named constant instead; three sites "
+            f"with one comment claiming 'one place' is how this started")
+    assert P.DEPOSIT_RHO_RANGE == (0.67, 1.5)
+    # THE TWO COUNT RANGES MUST STAY DIFFERENT. Reconciling them is an evidence question, and
+    # picking the flattering one is tuning; naming them was the repair, not unifying them.
+    assert P.DEPOSIT_COUNT_RANGE_FOR_THE_LARGEST_LAW != P.DEPOSIT_COUNT_RANGE_FOR_DETECTION, (
+        "the two deposit-count priors have been reconciled. That moves route B by 0.27 logs and "
+        "needs a stated reason in THE_SIZE_LAW_IS_WRITTEN_IN_THREE_PLACES_AND_TWO_DISAGREE")
+
+
+def test_closure_route_3_is_carried_by_the_position():
+    """Route 3 of the project's three sufficient routes -- a residual too small to regrow -- reached
+    no verdict, and the verdict mentioned it nowhere, so a reader could not tell it had been
+    considered. The number was never wrong: it crosses no stratum. Asserts the verdict carries it and
+    that the zero is stated precisely, since it moves a swept share and a swept share is robustness."""
+    v = V.verdict()
+    r3 = v["closure_route_3_too_small_to_regrow"]
+    assert r3["no_stratum_crosses"] is True, (
+        "stochastic extinction now crosses a stratum, so route 3 has stopped contributing zero to "
+        "the verdict and must be re-scored rather than left as a recorded zero")
+    w, wi = r3["share_by_stratum_without_stochastic_extinction"], r3["share_by_stratum_with_it"]
+    assert wi["band"] > w["band"], "it should still move the band's swept share"
+    assert w["slow"] == wi["slow"] == 0.0
+    claim = r3["WHAT IT CONTRIBUTES TO THE VERDICT"]
+    assert "swept share is" in claim and "robustness" in claim, (
+        "the zero must stay stated as zero-to-the-verdict, not as zero outright: it does move a "
+        "swept share, and calling that 'contributes zero' overstates it in the tidy direction")
 

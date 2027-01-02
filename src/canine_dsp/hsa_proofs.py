@@ -1196,10 +1196,26 @@ def p18_recognition_kill(windows=(84.0, 168.0, 365.0)) -> dict:
 # The sister line's trap: an assumed kill rate instantly becomes the best answer to every row. So
 # every quantity here is swept, nothing is a point estimate, and hsa_verdict reads only the SHARE.
 
+# THE DEPOSIT SIZE LAW'S PARAMETERS, NAMED RATHER THAN RE-TYPED. Relayed from the lymph node line:
+# when an import would be a cycle, a guard comparing across the forbidden boundary IS the repair and
+# not a weaker substitute. HERE NO CYCLE FORBIDS ANYTHING -- all three sites are in this one file --
+# so the stronger repair is available and is taken: one name per parameter, read by every site.
+# *** THE TWO COUNT RANGES ARE KEPT SEPARATE ON PURPOSE AND NEITHER IS CHANGED. *** They disagree
+# (1-10 against 3-100) and which is right is an evidence question this pass did not answer; picking
+# the one that flatters a figure would be tuning. Naming them makes the disagreement VISIBLE instead
+# of buried in three hand-typed literals, which is the whole defect. See
+# THE_SIZE_LAW_IS_WRITTEN_IN_THREE_PLACES_AND_TWO_DISAGREE, which prices it at 0.27 logs.
+DEPOSIT_RHO_RANGE = (0.67, 1.5)
+DEPOSIT_COUNT_RANGE_FOR_THE_LARGEST_LAW = (1.0, 10.0)
+DEPOSIT_COUNT_RANGE_FOR_DETECTION = (3.0, 100.0)
+
+
 def _deposit_draw(rng, n: int) -> np.ndarray:
     """The P7 deposit-size law: P(largest > x) = 1 - (1 - x^(-1/rho))^k, rho ~ U(0.67, 1.5),
     k log-uniform on 1 to 10. One place, so a correction reaches every proof that uses it."""
-    rho, cnt = rng.uniform(0.67, 1.5, n), np.exp(rng.uniform(0, np.log(10), n))
+    rho = rng.uniform(*DEPOSIT_RHO_RANGE, n)
+    _lo, _hi = DEPOSIT_COUNT_RANGE_FOR_THE_LARGEST_LAW
+    cnt = np.exp(rng.uniform(np.log(_lo), np.log(_hi), n))
     return (1 - rng.uniform(0, 1, n) ** (1 / cnt)) ** (-rho)
 
 
@@ -1703,6 +1719,36 @@ THE_SIZE_LAW_IS_WRITTEN_IN_THREE_PLACES_AND_TWO_DISAGREE = {
         "classified the other 14 from their names and headlines, not by reading each whole, so 'not "
         "load-bearing' is an assessment of a headline. p67 is the one I read, and it was the one that "
         "mattered. Understating how many are load-bearing runs in the FLATTERING direction."
+    ),
+    "THE REPAIR TAKEN, AND WHY IT IS THE STRONGER ONE": (
+        "Relayed from the lymph node line: when an import would be a CYCLE, a guard comparing across "
+        "the forbidden boundary IS the repair and not a weaker substitute. *** HERE NO CYCLE FORBIDS "
+        "ANYTHING -- all three sites are in this one file -- so the stronger repair is available and "
+        "is taken: *** DEPOSIT_RHO_RANGE, DEPOSIT_COUNT_RANGE_FOR_THE_LARGEST_LAW and "
+        "DEPOSIT_COUNT_RANGE_FOR_DETECTION are named once and read by every site, and no numeric "
+        "literal for any of them survives in the file. THE TWO COUNT RANGES ARE STILL SEPARATE AND "
+        "NEITHER VALUE CHANGED: naming them makes the disagreement VISIBLE instead of buried, which "
+        "was the whole defect. Route B's median is 8.85 before and after, as it must be."
+    ),
+    "AND THE EDIT WAS VERIFIED STRUCTURALLY, NOT BY A PRINTED VALUE": (
+        "Relayed verification lesson, and it caught me mid-edit: that line confirmed an edit by "
+        "printing a signature, WHICH SHOWS THE SAME VALUE WHETHER THE FIGURE IS A LITERAL OR A READ, "
+        "and the edit had not applied. I had just done the same thing -- printed route B's 8.85 to "
+        "'confirm' the naming, a number identical either way. The real check is that the LITERALS ARE "
+        "GONE FROM THE SOURCE, which is what is asserted now. A second instance in the same minutes: "
+        "my removal of a duplicate module alias silently did not apply, because the assertion "
+        "guarding it matched the substring in unrelated prose; re-done and verified by parsing for "
+        "an import alias and an attribute access rather than by a substring."
+    ),
+    "DEFAULT ARGUMENTS CENSUSED TOO, WHICH A MODULE-CONSTANT COUNT BURIES": (
+        "Relayed: grep the divisors for DEFAULT ARGUMENTS, not only module constants -- a default is "
+        "a worse copy because it is invisible at every call site. Run here: 48 constants are frozen "
+        "as function defaults and EVERY ONE REFERENCES A NAMED CONSTANT, which is the safe form. "
+        "Parsing for defaults holding a BARE NUMERIC LITERAL under a divisor-like name returns THREE "
+        "-- double_negative_cells(burden=0.3), run_with_schedule(detection_floor_fraction=0.01) and "
+        "run_with_schedule(initial_burden=0.3) -- and all three sit in functions that REACH NO "
+        "VERDICT, so none of them is live. Recorded as CHECKED AND INERT with the code path named, "
+        "not as clean and not as a gap."
     ),
     "WHAT IS NOT DONE HERE, DELIBERATELY": (
         "THE PRIOR IS NOT CHANGED AND p67 IS NOT BULK-WIRED. Which count prior is right is an "
@@ -7769,10 +7815,11 @@ def p67_what_counts_as_detectable_for_scattered_deposits(n_mc: int = 60_000,
     # THE LAW, inherited from _deposit_draw. Sizes are Pareto with tail exponent alpha = 1/rho, and
     # P7's rho in (0.67, 1.5) gives alpha in (0.667, 1.493). Detection is decided by the LARGEST
     # deposit; the burden is the SUM. The ratio between them is what the model is missing.
-    alpha = 1.0 / r.uniform(0.67, 1.5, n_mc)
+    alpha = 1.0 / r.uniform(*DEPOSIT_RHO_RANGE, n_mc)
     # Deposit count. The brain row used 1 to 10 because it is one organ. Disseminated splenic
     # disease seeds liver, lung and omentum, so this is swept wider and log-uniform.
-    k = np.exp(r.uniform(np.log(3.0), np.log(100.0), n_mc)).astype(int)
+    k = np.exp(r.uniform(*[np.log(x) for x in DEPOSIT_COUNT_RANGE_FOR_DETECTION],
+                         n_mc)).astype(int)
     # The imaging threshold, as a LESION not a burden. A 5 mm hepatic nodule is about 0.065 cm3,
     # so about 6.5e7 cells at the conventional 1e9 cells/cm3. Swept 2 mm to 10 mm. THE DIRECTION:
     # this line's own record says 22% of liver lesions are missed, so the effective limit sits at
@@ -8253,8 +8300,9 @@ def p70_the_residual_corner_resolves(n_mc: int = 60_000, seed: int = 181) -> dic
 
     # --- route B, at the modality's measured limit rather than an idealised nodule ----------------
     lo_mm, hi_mm = RADIOGRAPHIC_DETECTION_LIMIT["reliable_detection_diameter_mm"]
-    alpha = 1.0 / r.uniform(0.67, 1.5, n_mc)
-    k = np.exp(r.uniform(np.log(3.0), np.log(100.0), n_mc)).astype(int)
+    alpha = 1.0 / r.uniform(*DEPOSIT_RHO_RANGE, n_mc)
+    k = np.exp(r.uniform(*[np.log(x) for x in DEPOSIT_COUNT_RANGE_FOR_DETECTION],
+                         n_mc)).astype(int)
     diam_cm = r.uniform(lo_mm / 10.0, hi_mm / 10.0, n_mc)
     s_det = (4.0 / 3.0) * np.pi * (diam_cm / 2.0) ** 3 * 1e9
     kmax = int(k.max())

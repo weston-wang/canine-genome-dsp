@@ -9619,3 +9619,60 @@ another direction, in the authors' own words.**
 
 **No row state changes.** The brain row stays open on delivery with one closer. What changed is the
 evidence behind that closer's mechanism, not the count of closers.
+
+## The size law single-sourced, route 3 carried, and two verification lessons (2027-01-02)
+
+### The repair was available here, and it is the stronger one
+
+Relayed from the lymph node line: **when an import would be a cycle, a guard comparing across the forbidden
+boundary *is* the repair, not a weaker substitute.** Here **no cycle forbids anything** — all three sites
+are in one file — so the stronger fix was taken. `DEPOSIT_RHO_RANGE`,
+`DEPOSIT_COUNT_RANGE_FOR_THE_LARGEST_LAW` and `DEPOSIT_COUNT_RANGE_FOR_DETECTION` are named once and read
+by every site, and **no numeric literal for any of them survives in the file**.
+
+**The two count ranges stay separate and neither value changed.** Naming them makes the disagreement
+*visible* instead of buried, which was the whole defect; reconciling them is an evidence question this pass
+did not answer, and picking the flattering one is tuning. Route B's median is 8.85 before and after.
+
+### Two verification lessons, both of which caught me mid-edit
+
+**A printed value cannot confirm a naming edit.** That line confirmed an edit by printing a signature, which
+shows the same value whether the figure is a literal or a read — and the edit had not applied. **I had just
+done the same thing**, printing route B's 8.85 to "confirm" the naming, a number identical either way. The
+real check is that the literals are *gone from the source*, which is what is asserted now.
+
+**And a second instance within the same minutes:** my removal of a duplicate module alias silently did not
+apply, because the assertion guarding it matched its substring in unrelated prose. Re-done and verified by
+parsing for an import alias and an attribute access rather than by a substring. (`hsa_reapproach` was
+already imported as `R`; adding a second alias `RE` for one module was the duplication this whole pass has
+been hunting, committed by me while fixing it.)
+
+**A guard pinned to the defect fails when the defect is repaired.** The earlier guard counted the three
+hand-typed literals; once they were named it failed, for the right reason. **Rewritten rather than relaxed**
+— it now asserts the law is single-sourced and that the two count priors stay distinct.
+
+### Default arguments censused, which a module-constant count buries
+
+Relayed: grep the divisors for **default arguments**, not only module constants — a default is a worse copy
+because it is invisible at every call site. Run here: **48** constants are frozen as function defaults and
+**every one references a named constant**, the safe form. Parsing for defaults holding a **bare numeric
+literal** under a divisor-like name returns **three** — `double_negative_cells(burden=0.3)`,
+`run_with_schedule(detection_floor_fraction=0.01)`, `run_with_schedule(initial_burden=0.3)` — and **all
+three sit in functions that reach no verdict**, so none is live. Recorded as **checked and inert with the
+code path named**, not as clean and not as a gap.
+
+### Closure route 3 was evaluated out of sight
+
+The project sets three sufficient routes to the bar, and the third — a residual too small to regrow — is
+`hsa_reapproach.too_small_to_regrow`. The transitive census says it **reaches no verdict**, and the verdict
+**mentioned route 3 nowhere at all**, so a reader could not tell whether it had been considered.
+
+**The number was never wrong.** Run from the store: stochastic extinction moves the band's swept share
+**0.730 → 0.776** and leaves slow at 0.000 and fast at 1.000, so **no stratum crosses and it closes
+nothing**. And the precise statement matters: it does **not** contribute zero outright — it contributes
+about four and a half points to a *swept share* in one stratum, and a swept share is robustness, never a
+verdict, so what it contributes **to the verdict** is zero. Calling it "contributes zero" flat would
+overstate it in the tidy direction. Now carried by the position with that reason, guarded so that a stratum
+crossing forces a re-score.
+
+**No row state changes.** The brain row stays open on delivery with one closer.
