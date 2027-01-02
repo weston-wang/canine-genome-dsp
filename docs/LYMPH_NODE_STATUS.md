@@ -8433,3 +8433,59 @@ M.186 attributed the antibody-resistance advantage to the construct rather than 
 asks. Hydroxychloroquine's brain Kp: plain drug, oral, in macaques — not exposed.
 
 **Row state: B CNS open at M.147, open now.**
+
+## M.199–M.200 — the reframed search: raising endogenous effector density. FUS read in full and refused on mechanism.
+
+M.198 reframed the question: not a stronger vaccine, but anything that raises **endogenous** effector density in
+the CNS. The delivery axis points at focused ultrasound, which the histiocyte line already uses. Read in full:
+PMID 25784614 / PMC4369363, [doi 10.1186/s12967-015-0451-y](https://doi.org/10.1186/s12967-015-0451-y), Chen et al.,
+Chang-Gung, Taoyuan — C6 glioma in rats, 0.5 MHz, 5 W, Sonovue microbubbles. (Taiwanese group, so the
+non-English-sourcing instruction is met rather than claimed.)
+
+**What FUS alone does.** In brain *tumour* tissue, CD3+CD8+ CTLs rose about **2-fold**, 1.99 ± 0.73% → 4.41 ± 0.58%,
+p=0.004, n=12; CTL/Treg 1.19 → 2.12, p=0.035. **In normal brain — the compartment nearest mine — there were no
+changes in CTL or Treg populations at all** (Th rose 1.07% → 2.14%, p=0.12, not significant), n=7, *with the
+barrier opening confirmed by Evans blue*. The barrier opened and the CTLs did not come.
+
+**The authors give the mechanistic reason, which makes this an exclusion rather than an absence.** FUS "provides
+transient micro-vascular and micro-environmental changes **in the tumor bed**, leading to an increase in **tumor**
+cytokine/chemokine release and triggering TIL infiltration", and "simply changes in the micro-environment did not
+enhance systemic or local immunological response in normal tissue, but did significantly induce the infiltration of
+CTLs into tumors". **The recruitment is driven by chemokine release from a tumour bed, not by the barrier being
+open.** Rule 13 asks for a stated scientific reason, and this is one.
+
+**The harder limit, and it bears on a kill rate.** FUS alone did **not** suppress tumour progression (p=0.114 week
+1, p=0.345 week 2) and did **not** improve survival (median 23 vs 21 days, p=0.116). On this line effector density
+enters as an access multiplier on a kill rate, so a measured 2-fold rise in intratumoural CTLs that produced no
+tumour control and no survival benefit is direct evidence that the added cells did not kill. **An access gain that
+does not convert into kill is not the quantity M.195's threshold is written in.** That is the unfavourable reading
+and it is the one taken.
+
+### The arithmetic that looks available and is forbidden
+
+M.195 found the row short by **1.9×**; this paper measures a **2-fold** CTL increase. 2.0 ≥ 1.9, so it *looks* as
+though FUS closes the gap exactly. **It does not, for four reasons, each sufficient.** (1) **Different quantities** —
+the 1.9× is a CSF-lymphocyte-to-blood-lymphocyte ratio in human NHL patients; the 2-fold is a *percentage of cells
+in dissociated rat glioma tissue*. A share of cells in a tumour digest is not a concentration ratio against blood
+(rule 21(d)'s relative). (2) **Different compartments** — the 2-fold is in bulky tumour with a broken blood-tumour
+barrier; this row is the intact-barrier sanctuary, where the same paper measured no CTL change. (3) **The mechanism
+does not transfer** — the recruitment is attributed to tumour-bed chemokine release, which micrometastatic disease
+behind an intact barrier does not supply at that scale. (4) **It did not convert into kill.** Multiplying a measured
+access floor by a fold-change from a different quantity, compartment and species is not a transfer, it is a
+coincidence of units.
+
+### Where the delivery axis stands
+
+**FUS alone is refused for this row** — on a stated mechanism, plus a measured negative in the nearest compartment
+with the barrier confirmed open, plus a measured failure to convert. The project instruction's own test is failed
+too: a barrier-opening route earns its keep only for an agent that does not already cross, and this paper is the
+cleanest possible demonstration that **the barrier is not what limits lymphocyte entry**. M.131 said the same from
+the other side — "lymphoid migration into this compartment is not leak, it is a mechanism". **A mechanism is not
+opened by making a hole.**
+
+**IL-12 + FUS did work** — median survival 30 vs 21 days, IST 42.9%, p<0.001, intratumoural IL-12 up 2.87-fold,
+CTL/Treg up to 3.0. But IL-12 is a new agent whose dose, on the paper's own premise, "has been limited by potential
+systemic immunotoxicity", and its axis is IMMUNE_MEDIATED — this row's spent axis, 0.044 of headroom, the same one
+that refused asparaginase at M.187. **Not scored**, and named as the next thing to price rather than as a closer.
+
+**Row state: B CNS open at M.147, open now.**

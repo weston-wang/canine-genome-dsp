@@ -182,6 +182,8 @@ _M146_GUARD = (
 )
 
 DECLARED = {
+    "fus_is_refused_on_mechanism_and_the_product_is_forbidden": _M146_GUARD,
+    "the_lead_is_recorded_with_its_negative_and_neither_is_scored": _M146_GUARD,
     "the_ceiling_is_recorded_as_belonging_to_a_different_effector": _M146_GUARD,
     "the_pointer_is_wrong_the_figure_is_conservative_and_the_tail_is_flat": _M146_GUARD,
     "the_uncharged_procedure_makes_the_threshold_an_underestimate": _M146_GUARD,
