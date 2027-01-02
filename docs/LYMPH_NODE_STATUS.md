@@ -8662,3 +8662,39 @@ floor, since that changes something already reported.
 Also reproduced independently: on the open row the requirement at closer dose 0.25 (0.18655) is WORSE than with
 the closer removed (0.18128) -- the M.152/M.153 tail, a present agent occupying budget and de-rating the rest,
 found at M.181 on a different agent.
+
+## M.205 -- THE ONE CATALOGUE AGENT ON A FREE AXIS FAILS ON KILL, AND ITS ASSUMED GRADE IS NOT WHY
+
+Stored as `lymphoma_free_axis_agent.py`, one guard. Row open at M.147, open now. Nothing scored.
+
+**A CORRECTION TO MY OWN ARITHMETIC, CAUGHT BEFORE IT PROPAGATED.** Seeing potency 0.22 and CNS access 0.30 I read
+methotrexate's contribution as 0.066/day and called it "more than double the shortfall". **Duty is 0.200**, so the
+contribution is 0.22 x 0.30 x 0.20 = **0.01320/day, below the 0.02759 shortfall rather than double it.** Wrong in
+the flattering direction, and it would have sent the next pass deriving a potency for an agent that cannot close
+the row. Reading two of the kill term's three factors is the M.189 defect in another field.
+
+**WHY IT IS ABSENT FROM THE POOL**, read from the code: `grounded_agents` returns 41, `available` keeps 41,
+`sound_pool` drops 11 including methotrexate because its potency grade is ASSUMED. Correct as the model stands
+under rule 11 -- but the standing instruction says an option filed out for having no measurement is UNSCORED
+rather than excluded and must be derived. So the derivation is owed unless it cannot matter.
+
+**IT CANNOT MATTER, AND THAT IS THE RESULT.** With `sound_pool` patched to admit it and the catalogue otherwise
+untouched, the requirement goes 0.14658 -> **0.14519** at full stored potency (0.14574 at half) against the
+0.11900 floor. **A gain of 0.00139, about 5% of the shortfall, with the row still open by a wide margin. So the
+ASSUMED grade is not what keeps methotrexate out, and deriving its potency is NOT OWED FOR THIS ROW** -- a later
+pass should not spend the work. The reason it contributes so little is `division_gated=True` against two escapes
+carrying `requires_division=False`: an antifolate is S-phase specific and cannot reach the quiescent progenitor or
+the non-dividing persister, which are the lineages the requirement is written against. This is why M.151's
+division-gated agent was clearing nothing on its row. Duty 0.200 compounds it, and two named escapes
+(`antifolate_uptake`, `adhesion_protection`) sit on it already, with `core/lymphoma_universe.py:76` reading
+"Defeats high-dose methotrexate, the brain arm."
+
+It **does** fit the budget at both doses, which confirms the axis filter works: methotrexate is the only agent
+charged on RENAL and the only one of this stretch's three candidates the budget accepts.
+
+**THE CLEAN STATEMENT OF WHY THIS ROW IS HARD, and it is worth more than any single candidate. Across the whole
+catalogue the two conditions are DISJOINT.** The agents with enough kill (engager 0.08000/day, persistence
+construct 0.05950) all load a spent axis and are refused on budget. The one agent on a free axis contributes
+0.00139 and is refused on kill. **The row is not waiting on a better figure for any of them: it needs an agent
+that is simultaneously non-division-gated and charged on a free axis, and the catalogue contains no such agent.**
+That is a property of the catalogue, stated as one, rather than a probability.
