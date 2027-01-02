@@ -8665,11 +8665,19 @@ THE_MIRRORED_BRACKET = {
         "NOT ESTABLISHED and the row's state is unchanged."
     ),
     "the_guard_that_was_one_edit_from_hollow": (
-        "test_the_requirement_table_actually_moves_across_the_swept_parameter asserts that "
-        "deposits_surviving_the_radiation returns a genuine distribution. THE SPREAD COMES ENTIRELY "
-        "FROM _deposit_draw, NOT FROM R, so it would pass for any value of "
-        "RADIATION_LOGS_AT_THE_DEPOSIT including one from a broken R composition. Closed now, before "
-        "the edit: the added guard perturbs that constant and asserts both the survivor distribution "
-        "and the cleared share respond."
+        "CORRECTED, AND THE CORRECTION IS SHARPER THAN THE CLAIM IT REPLACES. I first wrote that the "
+        "guard 'would pass for any value of RADIATION_LOGS_AT_THE_DEPOSIT'. THAT IS TOO STRONG AND "
+        "WAS A FALSE ACCUSATION OF HALF OF IT, caught by reading the guard's second assertion "
+        "properly -- the lesson the lymph-node line had just relayed, applied to me within the hour. "
+        "Measured, by perturbing the term: the SPREAD assertion is indeed vacuous with respect to it "
+        "(True at x0.1 through x2.0, because the spread comes from _deposit_draw). But the "
+        "CLEARED-SHARE bound 0.9 < cleared < 1.0 DOES respond and fires at x0.5 (0.8250), x0.25 "
+        "(0.4679) and x0.1 (0.1511). SO THE GUARD CATCHES A HALVING OR WORSE. "
+        "*** ITS BLIND SPOT IS ASYMMETRIC AND IT IS BLIND IN THE FLATTERING DIRECTION: *** it misses "
+        "x0.75 (0.9495, inside the band) and CANNOT FIRE UPWARD AT ALL -- x2.0 gives 0.9999, still "
+        "inside, and the band's upper limit is an exclusive 1.0 that a cleared share can approach "
+        "but not reach. An R composition that OVERSTATES selectivity makes the radiation term LARGER, "
+        "which is exactly the direction the old guard could not see. The added guard is still worth "
+        "having, for that reason rather than the one I gave."
     ),
 }

@@ -2696,9 +2696,10 @@ def test_p74_the_relayed_concavity_is_recorded_as_not_transferring():
 # --- P75: the mirrored bracket, and the guard closed before the edit ------------------------------
 
 def test_p75_the_saturation_guard_responds_to_the_radiation_term_and_not_only_to_deposit_spread():
-    """P75. The existing spread check passes for ANY radiation term, because the spread comes from
-    the deposit-size law. Perturb the term and assert the table actually responds, so a future change
-    to how R composes cannot leave a guard passing on a sweep that means nothing."""
+    """P75, CORRECTED. The existing SPREAD check is vacuous with respect to the radiation term
+    (the spread comes from the deposit-size law), but the guard's cleared-share bound does respond
+    and catches a halving or worse. The real blind spot is ASYMMETRIC: it misses a 25% reduction and
+    cannot fire UPWARD at all, which is the direction an over-optimistic R composition produces."""
     import numpy as np
 
     base_logs = P.RADIATION_LOGS_AT_THE_DEPOSIT
@@ -2712,6 +2713,20 @@ def test_p75_the_saturation_guard_responds_to_the_radiation_term_and_not_only_to
             "the survivor distribution does not respond to the radiation term, so the spread test is "
             "measuring the deposit-size law and nothing about the requirement")
         assert seen[0][1] != seen[1][1], "the cleared share does not respond to the radiation term"
+
+        # The asymmetry is the finding, so assert it rather than describing it: DOUBLING the term
+        # must leave the old guard's own band satisfied, i.e. the old guard is blind upward.
+        P.RADIATION_LOGS_AT_THE_DEPOSIT = base_logs * 2.0
+        _, cleared_up = P.deposits_surviving_the_radiation(np.random.default_rng(22), 40_000)
+        assert 0.9 < cleared_up < 1.0, (
+            "if a doubled radiation term now breaks the old band, the blind-spot account in "
+            "THE_MIRRORED_BRACKET is out of date and must be rewritten")
+        # and HALVING it must break that band, which is what stops the accusation being total
+        P.RADIATION_LOGS_AT_THE_DEPOSIT = base_logs * 0.5
+        _, cleared_down = P.deposits_surviving_the_radiation(np.random.default_rng(22), 40_000)
+        assert not (0.9 < cleared_down < 1.0), (
+            "the old guard does catch a halving; claiming it catches nothing was the false half of "
+            "the accusation and must not be reinstated")
     finally:
         P.RADIATION_LOGS_AT_THE_DEPOSIT = base_logs
 
@@ -2719,6 +2734,8 @@ def test_p75_the_saturation_guard_responds_to_the_radiation_term_and_not_only_to
 def test_p75_the_mirrored_bracket_is_recorded_without_converting_to_a_closure():
     m = P.THE_MIRRORED_BRACKET
     assert "NOT ESTABLISHED" in m["it_does_not_convert"]
+    assert "FALSE ACCUSATION" in m["the_guard_that_was_one_edit_from_hollow"], (
+        "the correction to my own over-strong claim about that guard must stay on the record")
     assert "BOTH ends of this bracket are unsourced" in m["it_does_not_convert"]
     # the sensitivity must be monotone in the ceiling, or the account of which end binds is wrong
     s = m["sensitivity"]

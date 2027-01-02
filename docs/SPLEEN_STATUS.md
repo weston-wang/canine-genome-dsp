@@ -9341,8 +9341,21 @@ requirement table.
 
 Closed now, **before** the edit, because this line's recurring lesson is that a constraint the gate does
 not check is not a constraint and writing the guard is not running it. The added guard perturbs that
-constant and asserts both the survivor distribution and the cleared share respond. A guard that cannot
-distinguish a live composition from a dead one is the defect it exists to stop, and it was one edit away
-from being exactly that.
+constant and asserts both the survivor distribution and the cleared share respond.
+
+**Corrected within the hour, against my own claim, and the correction is sharper.** The lymph node line
+relayed "read the guard before naming its defect" — and that applies to me here. I wrote that the guard
+"would pass for any value of `RADIATION_LOGS_AT_THE_DEPOSIT`". **Too strong: that was a false accusation of
+half of it.** Measured by perturbing the term: the *spread* assertion is indeed vacuous with respect to it
+(true from ×0.1 to ×2.0, since the spread comes from the deposit-size law), but the guard's second
+assertion, `0.9 < cleared < 1.0`, **does** respond and fires at ×0.5 (0.8250), ×0.25 (0.4679) and ×0.1
+(0.1511). So the guard catches a halving or worse.
+
+**Its blind spot is asymmetric, and it is blind in the flattering direction.** It misses ×0.75 (0.9495,
+inside the band) and **cannot fire upward at all** — ×2.0 gives 0.9999, still inside, and the band's upper
+limit is an exclusive 1.0 that a cleared share can approach but not reach. An R composition that
+*overstates* selectivity makes the radiation term *larger*, which is exactly what the old guard could not
+see. The added guard is still worth having, for that reason rather than the one I first gave, and it now
+asserts the asymmetry in both directions so neither half of the account can rot.
 
 Stored as `hsa_proofs.THE_MIRRORED_BRACKET`, three guards.
