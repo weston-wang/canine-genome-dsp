@@ -7705,3 +7705,69 @@ maintenance in 138 dogs**, which is the durability test in the right species wit
 is about prognostic factors and says nothing about asparaginase efficacy, so the body must be read. Nothing scored
 until it is. Also recorded, per their warning: **glutamine is not the next candidate** -- the property that makes it
 safe makes it useless, and that is noted so this line does not spend a pass rediscovering it.
+
+## M.184 -- the resupply question answered in the right lineage, and MY OWN MECHANISM REFUTED BY THE PAPER THAT CONFIRMS THE COMBINATION
+
+ROW STATE: B CNS open at M.147, open now. **Nothing scored, and two adverse interactions are why.**
+
+Source read IN FULL: Takahashi et al., Oncogene 2017;36(30):4267-4276, PMID 28346428 / PMC5537607,
+doi 10.1038/onc.2017.59 (Tokyo Medical and Dental University + Hamamatsu -- a Japanese group, so the
+non-English-literature instruction is met in sourcing rather than claimed). Stored as
+`lymphoma_asparaginase_autophagy.py`, 1 guard.
+
+**I PREDICTED THE WRONG MECHANISM AND THE PAPER TESTS IT DIRECTLY.** From the histiocyte relay's framing I
+predicted that autophagy is the asparagine SCAVENGE route and that this row's closer, hydroxychloroquine, closes
+it. The authors measured exactly that: intracellular amino-acid profiles with and without CQ showed **no
+significant difference** in the rate of asparagine or glutamine decrease, "suggesting that autophagy might not
+contribute to supply a detectable amount of these amino acids", and the Discussion says so against the field --
+"while it has been BELIEVED that L-asp-induced autophagy contributes to the supply of amino acids ... our data
+suggest [it] predominantly have a function as ELIMINATION OF DAMAGED MITOCHONDRIA". The real mechanism is
+metabolic shutdown with mitochondrial injury, mitophagy holding ROS down, and blocking it triggering a
+ROS-DNA-damage-p53 loop. **Rule 18(a) earning its keep on a FAVOURABLE finding**: a closure argued on the
+scavenge mechanism would have rested on a premise refuted by direct measurement in the nearest lineage, and the
+measurement is in the body, not the abstract. Relayed to the histiocyte line, whose arginine case may rest on
+the same premise.
+
+**WHAT SURVIVES IS STRONGER THAN MY STORY WAS, because it does not need my mechanism.** Combination index at
+IC50 **0.515 / 0.686**. It is a CLEARING statement, not a holding one: "almost all cells treated with the
+combination died after 6-9 days, whereas cells treated with L-asp or CQ alone remained viable and continued to
+slowly proliferate" -- each agent alone holds, the pair clears, which under rule 17 is the whole distinction.
+**It overcomes ACQUIRED RESISTANCE** (697-R, six months of escalating exposure, IC50 0.74 -> 2.4, still killed;
+and the resistant cells had HIGHER autophagy flux) -- which is exactly the adaptation M.182's three adverse
+canine signals describe. **And the inhibition reached the CNS in vivo**: LC3B-positive puncta accumulated in ALL
+cells remaining in marrow, blood **and central nervous system**, i.e. rule 14's preferred shape, a
+pharmacodynamic readout IN the compartment at issue rather than a ratio inferred into it -- though it says the
+inhibition arrived, not how much it killed there.
+
+**THE DIVISION-GATING QUESTION IS SETTLED, AND FAVOURABLY.** M.182 named it as the item that could kill this
+candidate outright. L-asp alone arrests at **G1** and the combination increases the sub-G1 dead population, so
+the kill is not S-phase-dependent: the pair kills ARRESTED cells. Corroborated in direction by PMID 31870867
+(Burkitt Raji, MOLT-4, "arrest of the G0 cell cycle") -- abstract-only, different enzyme, so corroboration.
+
+**THE GATING STRATUM IS p53**, and it is a property that decides the verdict rather than a share of dogs: TP53
+knockdown by two systems abrogated the synergy, a TP53-mutant primary sample showed none while six wild-type
+ones did, and adenoviral TP53 restored it. Human figure ~6-8% of paediatric ALL; **the canine lymphoma TP53
+mutation rate is not read** -- a derivation owed for the stratum, not a gap.
+
+**THE TWO ADVERSE INTERACTIONS, NEITHER BURIED, AND BOTH LAND INSIDE THIS ROW'S OWN PROGRAMME.**
+(1) **The immune axis, which is the worst possible place for it.** PMID 28358370 (doi 10.1038/cddis.2017.144):
+asparaginase INHIBITS autophagy in macrophages and that is HOW it suppresses immunity -- 3-MA reproduces the
+suppression without asparaginase, trehalose reverses it. So in the immune compartment the direction is
+OPPOSITE, and adding an autophagy inhibitor should compound it. M.181 measured this row's phase-2
+IMMUNE_MEDIATED load at **0.956**, i.e. 4.4% of headroom. The combination that may help the tumour loads the
+axis this row has least room on, so pricing it can only make the row worse on the harm side.
+(2) **It may antagonise a drug this programme already gives.** The authors' own Discussion: "prednisone is
+reported to induce autophagy, which is REQUIRED for cell death ... the modulation of autophagy by CQ needs to
+consider autophagic effect on combined drugs other than L-asp." **This row's programme contains prednisolone.**
+So the autophagy inhibition this candidate depends on may SUBTRACT from a kill term already counted -- the
+M.152/M.153 tail in the pharmacology rather than the budget.
+
+Also kept: CQ "is not a specific autophagy inhibitor", and the retinal caution (already charged here at ocular
+load 0.30, with M.177's finding that the human figure is a FLOOR for this dog at 2.5x the human ceiling). The
+enzyme was LEUNASE, **native E. coli** -- the same construct as the canine negatives, which removes M.183's
+construct explanation for THIS paper while leaving it standing for the canine durability signals.
+
+**STILL NOT DERIVED, AND WHY NOTHING IS SCORED EVEN FAVOURABLY:** a canine kill rate for the pair; the canine
+TP53 rate; **the immune-axis interaction, which may be the thing that refuses this**; the prednisolone
+antagonism; and M.182's open question of whether the ledger carries a pancreatic or hepatic axis at all. Two of
+those five can make the row WORSE, so scoring before they are priced would be the M.150 shape.
