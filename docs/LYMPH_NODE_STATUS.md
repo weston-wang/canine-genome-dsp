@@ -9833,3 +9833,59 @@ because **a gate multiplies unknowns rather than reducing them** — each arm ne
 tumour *and* in the population spared. Recorded here because this row's E7 (antigen-low CD19/CD20) is exactly the
 shape that invites a gated construct. Not a refusal on this line, which has not enumerated it: a reason to expect
 one.
+
+## M.226 -- the M.138 shape checked again and clean this time, and a control that was already on the branch
+
+Stored as `lymphoma_the_record_already_held_the_control.py`, one guard. Row open at M.147, open now. No
+correction is owed; this section exists to close two questions a later pass would otherwise open.
+
+### The panel was already here
+
+According to PubMed, PMID 32493453 ([doi 10.1186/s40478-020-00953-2](https://doi.org/10.1186/s40478-020-00953-2),
+Vienna): ventricular CSF via Ommaya reservoir, HPLC-MS, LOD well under 1 µg/L — panobinostat not detected, while
+in the same assay and cohort **vorinostat 75.4 nM, ribociclib 44.1, imatinib 77.7, regorafenib 6.7 and dasatinib
+1.2 were detected**. It lives in `core/lymphoma_universe.py`, `lymphoma_panobinostat_access.py`,
+`docs/universe/SWEEP_outside_model.md` and this document.
+
+The histiocyte line's rule-14 case, which CLAUDE.md records as failure 9, turns on ribociclib reaching
+gadolinium-non-enhancing tumour. **A second, independent ribociclib CSF measurement has been on this branch since
+M.136, carried as a control for the panobinostat negative and never read as anything else.** A later pass
+"discovering" it would be re-deriving the record.
+
+**And ribociclib is not a candidate here**, stated so it is not chased: CDK4/6 inhibition works by arresting
+cycling cells in G1, E5 is *already* non-dividing, and on this line arrest is how a cell escapes rather than how
+it is killed. The access figure is real and the mechanism is the wrong one. That is not the same as M.223's CDK2
+repair, whose target is a kinase activity shown to operate in cells that never replicate.
+
+### The check that mattered, and it came out confirmatory
+
+Vorinostat's stored brain access is **0.06**, graded as an unbound CNS-tissue-to-plasma partition coefficient
+**in mouse**. Rule 14 says a measurement in the compartment at issue outranks any inference into it, a rodent Kp
+named as the example — and a human ventricular-CSF measurement of the same drug is cited two entries above in the
+same file. M.138's own note reads: "brain access was 0.0 with the reason no figure found. The figure was in the
+paper this entry already cites." The same shape, one entry along.
+
+A CSF concentration is not an access fraction without matched plasma, and the panobinostat entry already states
+that obstacle, so the human figure was read the way that entry reads its own ceiling — absolute concentration
+against this agent's own IC50. **75.4 nM against the stored canine IC50 range of 0.6–4.8 µM gives 0.0157 to
+0.1257, and the stored 0.06 sits inside that bracket, near its middle.**
+
+**The rodent Kp and the human CSF measurement agree. No correction is owed**, and the direction is neither
+favourable nor unfavourable. Worth recording because the M.138 shape has now been checked twice on this file and
+found to be a real defect once and clean once — which is why it has to be checked rather than assumed either way.
+
+What it settles for the candidate: vorinostat's 0.0016/day is **not** understated, so M.217's group 5 — direct
+apoptosis, the only killing step whose members carry no shared failure tag, and the emptiest at 0.0024/day — is
+genuinely as empty as recorded. **The BCL-xL candidate gets no free boost from its only neighbour there.** A
+candidate joining that group carries it alone, which is both what makes it an independent closer and what makes
+it load-bearing.
+
+### What the panel is and is not evidence for
+
+It is a class-level existence proof that small-molecule kinase and HDAC inhibitors reach ventricular CSF at
+single-to-tens of nanomolar in humans. **It is not an access figure for any other compound** — rule 15 forbids
+attaching one compound's exposure to another without a written comparison, and the panel's own spread is 60-fold
+across five drugs of broadly similar size, which is itself why a class figure cannot stand in for a measurement.
+Where it bears on M.220: that worry was whether a ~1500 Da PROTAC crosses at all, and every member of this panel
+is a conventional small molecule. So the panel bounds the small-molecule question and leaves the degrader's own
+access exactly as unmeasured as M.220 recorded it.
