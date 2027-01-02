@@ -6434,3 +6434,75 @@ def test_the_spine_is_not_the_weakest_row_and_the_record_says_which_is():
         f"the two weakest rows are {two_weakest}; both being visible-deposit strata is what makes this "
         f"a burden finding rather than an agent finding, and it decides which search comes next"
     )
+
+
+def test_the_only_obtainable_route_was_refused_without_any_agent_in_the_refusal():
+    """The refusal must stay a statement about the ROUTE, because that is the defect named.
+
+    If a later session rewrites the note to mention which agents it fails for, this theorem's
+    premise is gone and the theorem must be re-read rather than left standing.
+    """
+    from canine_dsp.core import delivery as dl
+    note = " ".join(dl.INTRATHECAL_BOLUS.note.split())
+    assert "Fails on DUTY CYCLE at 0.07" in note
+    assert dl.INTRATHECAL_BOLUS.obtainable_for_a_dog is True, (
+        "the theorem rests on this route being OBTAINABLE; an unobtainable route would be "
+        "refused for a different and sufficient reason"
+    )
+    assert dl.INTRATHECAL_BOLUS.geometry is dl.Geometry.DIFFUSE, (
+        "a FOCAL route returns the agent unimproved against diffuse disease, so the 14x gain "
+        "would never arise and the refusal would be right for a second reason"
+    )
+
+
+def test_the_route_clears_the_bar_only_with_the_member_its_partner_reverses():
+    """Why the 1.090x is not a closure: the margin is smaller than the antagonism it contains.
+
+    Asserts the DEPENDENCE, not the value -- that dropping the statin takes the route below
+    the bar, so the margin cannot be defended while the reversal is unquantified.
+    """
+    import math
+    from canine_dsp.core import catalogue as cat, delivery as dl
+    from canine_dsp.core import radiation_depth as rd, escape_by_escape as ebe
+    bar = (6.5 + cat.GROWTH_PER_DAY * rd.COURSE_DAYS / math.log(10)) / ebe.WINDOW_DAYS
+    rows = {}
+    for a in cat.agents_in(cat.COMPARTMENTS[0]):
+        if "CD204" in a.name or a.division_gated:
+            continue
+        out = dl.INTRATHECAL_BOLUS.apply(a, disease_is_diffuse=True)
+        if out is not None:
+            rows[a.name] = out.potency * out.access * out.duty
+    total = sum(rows.values())
+    statin = next(v for k, v in rows.items() if "statin" in k)
+    hcq = next(v for k, v in rows.items() if "hydroxychloroquine" in k)
+    assert total > bar, "the route clears the bar with the whole non-gated set"
+    assert total - statin < bar, (
+        "and it FAILS without the statin, so the statin is load-bearing -- which is the "
+        "objection, because the statin is the reported reverser of its own partner"
+    )
+    assert (total - bar) / hcq < 0.50, (
+        "a reversal of less than half of one partner's kill defeats the route; the source "
+        "reports 'partially reversed' with no number, so the margin is not defensible"
+    )
+
+
+def test_the_intrathecal_safety_anchor_is_short_term_and_the_overestimate_stays_withdrawn():
+    """The anchor refuses the route on TIME DOMAIN, and my own wrong figure stays visible.
+
+    Both halves matter: the correction that ran in my favour (1 in 112 is per animal, so my
+    cumulative 16.3% was too high) must stay recorded as withdrawn, and the correction that
+    runs against the route (a discharge-window study cannot see a cumulative injury) must stay
+    as the reason. A withdrawal quotes what it withdraws.
+    """
+    from canine_dsp.core import the_verdicts_as_theorems as thm, toxicity as tox
+    doc = " ".join(
+        (thm.the_only_obtainable_route_into_the_compartment_was_refused_against_the_wrong_agents.__doc__ or "").split()
+    )
+    assert "16.3%" in doc and "OVERESTIMATE" in doc, "the favourable correction stays visible"
+    assert "SHORT-TERM safety" in doc and "ARACHNOIDITIS" in doc, (
+        "the refusal is that a recovery-room window cannot see a cumulative injury"
+    )
+    assert tox.PROFILES["intrathecal sustained release"].dose_limiting_event == "arachnoiditis", (
+        "if the dose-limiting event ever stops being a cumulative injury, the time-domain "
+        "argument no longer applies and the theorem must be re-read"
+    )

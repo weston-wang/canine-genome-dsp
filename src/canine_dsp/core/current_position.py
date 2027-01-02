@@ -79,6 +79,7 @@ def _the_two_axes_missed_entirely() -> dict:
     Both axes sit in shapes the coverage theorem does not reach, and the first of them had to be
     reconciled against another line's refusal of the same direction BY PROOF before it could stand."""
     from . import the_verdicts_as_theorems as thm
+    boluswrong = thm.the_only_obtainable_route_into_the_compartment_was_refused_against_the_wrong_agents()
 
     mult = thm.the_axis_that_multiplies_rather_than_adds()
     amp = thm.the_axis_that_arrives_once_and_amplifies()
@@ -225,6 +226,7 @@ def _the_two_axes_missed_entirely() -> dict:
     gate = bir.the_gate_run_over_everything_standing()
     order = bir.the_order_of_work_checked()
     return {
+        **{k: v for k, v in boluswrong.items() if isinstance(v, str)},
         "the_gate_a_figure_passes_before_it_is_reported": gate["THE_GATE"],
         "why_the_gate_is_a_lookup_and_not_a_habit": gate["WHY_IT_IS_A_LOOKUP_AND_NOT_A_HABIT"],
         "figures_that_may_be_reported_as_results": sorted(gate["may_be_reported_as_a_result"]),

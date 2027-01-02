@@ -7824,8 +7824,8 @@ def the_interstitial_route_scored_against_brain_tissue() -> dict:
 #: 100 rather than 99 because the census function below is itself one of them, and it is reached.
 #: That is the only legitimate reason this number moves; every other movement means a proposition
 #: was added or lost and the census must be re-run rather than the constant edited.
-PUBLIC_THEOREMS = 152
-THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 152
+PUBLIC_THEOREMS = 153
+THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 153
 THEOREMS_STILL_OWED_A_CONSUMER = 0
 
 
@@ -11550,6 +11550,97 @@ def the_spine_and_fluid_rows_re_read_against_everything_found_today() -> dict:
             "and should not be read at its floor'. That is the patient definition narrowing a range "
             "against the programme and being named rather than applied, which is the correct handling, "
             "and it is why the spinal field is affordable at all."),
+    }
+
+
+def the_only_obtainable_route_into_the_compartment_was_refused_against_the_wrong_agents():
+    """THE ROUTE THAT REACHES THE COMPARTMENT WAS REFUSED ON A PROPERTY OF THE ROUTE, NOT OF A PAIR.
+
+    delivery.INTRATHECAL_BOLUS is obtainable for a dog, DIFFUSE (which matches this disease),
+    defeats efflux, and its own note says it "is the only obtainable route that reaches the
+    compartment enhancing in 19/19 dogs". Its refusal reads, in full: "Fails on DUTY CYCLE at
+    0.07." *** THAT IS A STATEMENT ABOUT THE ROUTE WITH NO AGENT IN IT. For a DIVISION-GATED
+    agent a duty of 0.07 compounds against a rarely-dividing population and the refusal is
+    right. For a NON-GATED agent the duty is a flat factor and the route's net effect is
+    access x200 (ceiling 1.0) times duty 0.07 = 14x, WHICH THE REFUSAL NEVER SCORED. Rule E,
+    in the delivery layer rather than the candidate layer: a filter stated against one half of
+    a pair carries the authority of having been applied. ***
+
+    RUN AGAINST THE FOUR NON-GATED SMALL MOLECULES (parthenolide, sulfasalazine,
+    hydroxychloroquine, lipophilic statin), each 0.00700 / 0.00700 / 0.00700 / 0.00560 per day
+    on the route: 0.02660 logs/day against a bar of 0.02441, = 1.090x, reaching the 6.7866-log
+    requirement on DAY 255 of a 278-day window.
+
+    AND BOTH COMPARTMENTS LAND ON THE SAME RATE, which is a structural result rather than a
+    coincidence: parenchymal access 0.021 x 200 CLIPS at the ceiling of 1.0, a gain of 3.33x
+    after duty; fluid access 0.005 x 200 is EXACTLY 1.0, a gain of 14.0x. ONCE A ROUTE
+    SATURATES ACCESS THE COMPARTMENT STOPS MATTERING, so the parenchymal and leptomeningeal
+    rows stop being different problems. Every access finding of the preceding day was about a
+    quantity this route removes from the calculation.
+
+    IT STILL DOES NOT CLOSE THE ROW, AND THERE ARE FOUR REASONS, EVERY ONE COMPUTED.
+
+    (1) THE WINDOW. At half the documented window the bar is 0.04882 and the route supplies
+        0.545x: it FAILS. At double it supplies 2.179x. The verdict is bought by the window,
+        and this project reports every verdict at half, at, and double.
+
+    (2) THE MARGIN IS INSIDE THE ONE ANTAGONISM THIS LINE HAS FOUND. The lipophilic statin is
+        21.1% of the route's kill and hydroxychloroquine is 26.3%, TOGETHER 47.4%, and
+        PMID 27288732 (DOI 10.1016/j.taap.2016.06.006) reports a statin PARTIALLY REVERSING
+        the antiproliferative effect of a lysosomotropic cation, which is what
+        hydroxychloroquine is. Drop the statin and the route gives 0.860x; drop both and
+        0.573x. *** SOLVING FOR THE SMALLEST REVERSAL THAT DEFEATS IT: a 31.3% reduction of
+        one partner's kill takes the route below the bar. "PARTIALLY REVERSED" IS THE SOURCE'S
+        OWN WORD AND IT IS NOT QUANTIFIED, so the reversal that defeats this route is smaller
+        than the one its source reports without a number. A 9% margin cannot be defended
+        against an unquantified reversal of 47% of its own supply. ***
+
+    (3) THE SAFETY ANCHOR IS IN THE WRONG TIME DOMAIN, and this is the correction that matters
+        most because the module stores it wrongly in BOTH directions. The route's evidence
+        field says "complication rate 1 in 112". The source is Genoni, Vet Comp Oncol 2016
+        (PMID 25041580, DOI 10.1111/vco.12109): 112 DOGS and 8 cats, 120 animals, one
+        generalised tonic-clonic seizure which responded to diazepam.
+          -- AGAINST ME: the denominator is ANIMALS, not procedures, and the study is
+             retrospective over five years of a disease given cytarabine in SERIES, so the
+             per-procedure rate is LOWER than 1/112. My own cumulative figure of 16.3% over
+             twenty q14d procedures is an OVERESTIMATE and is withdrawn as computed.
+          -- AGAINST THE ROUTE, AND DECISIVELY: the paper's stated objective is SHORT-TERM
+             safety, evaluating events "during administration while recovering from anaesthesia
+             and during hospitalization period". *** THE DOSE-LIMITING EVENT THIS MODEL NAMES
+             FOR INTRATHECAL DELIVERY IS ARACHNOIDITIS, WHICH IS CUMULATIVE AND CHRONIC, AND A
+             RECOVERY-ROOM WINDOW CANNOT SEE IT. The anchor measures the wrong quantity for a
+             schedule of twenty administrations over nine months, and no better reading of its
+             number repairs that. *** Twenty cisterna magna injections are also twenty general
+             anaesthetics, and this line has no mortality term at all.
+
+    (4) THE AGENTS ARE NOT THE AGENTS MEASURED. Genoni gave cytarabine and methotrexate, both
+        formulated for intrathecal use. No intrathecal formulation or safety datum exists for
+        hydroxychloroquine, sulfasalazine, a statin or parthenolide in any species, and the
+        route's harm belongs to the agents given through it rather than to the conduit. Same
+        category error as pricing a local kill against systemic toxicity profiles, which this
+        session committed and caught before reporting: NOT ONE of the four charges anything on
+        CNS_LOCAL, because none of their evidence involves the CSF.
+
+    WHAT THE ROUTE DOES SETTLE, AND IT CHANGES THE NEXT SEARCH. The forward list carries
+    INTRATHECAL_SUSTAINED solely to raise duty from 0.07 to 1.0, noting that the formulation
+    DOES NOT EXIST (DepoCyt discontinued 29 June 2017). *** THAT REQUIREMENT WAS GENERATED BY
+    THE GATED AGENTS. A non-gated set clears the bar at duty 0.07, so the formulation that
+    does not exist is not what this row needs. What it needs is an intrathecal formulation of
+    ONE non-gated small molecule and a cumulative-toxicity anchor in the right time domain --
+    a far smaller object than a sustained-release depot, and a different search. ***
+    """
+    return {
+        "the refusal as stored": "Fails on DUTY CYCLE at 0.07 -- a property of the route, no agent in it",
+        "net route effect on a non-gated agent": "access x200 capped at 1.0, duty x0.07 = up to 14x",
+        "supplied": "0.02660 logs/day, 1.090x the 0.02441 bar, requirement on day 255 of 278",
+        "both compartments meet": "access saturates at 1.0 in each, so the compartment stops mattering",
+        "window sweep": "0.545x at 139 d (FAILS), 1.090x at 278 d, 2.179x at 556 d",
+        "the reversal that defeats it": "31.3% of one partner; the pair is 47.4% of the supply",
+        "the anchor withdrawn in my favour": "1 in 112 is per ANIMAL not per procedure; my 16.3% is an overestimate",
+        "the anchor that refuses it": "short-term safety to discharge; arachnoiditis is cumulative",
+        "the agents measured": "cytarabine and methotrexate, neither of them one of the four",
+        "what it changes": "the row does not need a sustained depot; it needs one intrathecal non-gated formulation",
+        "verdict": "OPEN -- the route is better than the record said and still does not close it",
     }
 
 
