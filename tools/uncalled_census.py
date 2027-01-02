@@ -182,6 +182,7 @@ _M146_GUARD = (
 )
 
 DECLARED = {
+    "the_ceiling_is_not_read_as_the_naive_rate_and_the_threshold_is_inside_the_interval": _M146_GUARD,
     "the_bound_is_not_read_as_a_level_and_the_unfavourable_fork_is_carried": _M146_GUARD,
     "the_withdrawal_and_the_missing_axis_both_stand": _M146_GUARD,
     "the_refuted_mechanism_is_recorded_as_refuted_and_the_adverse_half_is_present": _M146_GUARD,

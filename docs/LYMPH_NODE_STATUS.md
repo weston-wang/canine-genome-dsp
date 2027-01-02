@@ -7864,3 +7864,46 @@ and it is affordable **only because it is a fresh axis**: axes combine freely an
 loads the pancreas. That is the whole reason this candidate survived M.181's finding that every normal lymphoma
 axis is spent. Still not derived: the secondary IMMUNE_MEDIATED fraction, which lands on 0.044 of headroom and
 is the thing most likely to refuse this; a canine kill rate for **the pair**; and the canine TP53 rate.
+
+## M.187 -- the row reduces to one inequality again, and this time two cohorts bracket it without resolving it
+
+ROW STATE: B CNS open at M.147, open now. Stored as `lymphoma_immune_headroom.py`, 1 guard.
+
+**THE INEQUALITY, COMPUTED.** The row admits asparaginase **only if its clinical immune-mediated event rate is
+below 1.47%**. M.181 measured phase-2 IMMUNE_MEDIATED at 0.956 at the conservative quantile, leaving 0.044 of
+headroom; a load is rate over the one-in-three budget, so the admissible rate is 0.044 × 0.3333 = 0.0147.
+**Dose reduction does not rescue it, and the same trial is what proves that:** at a 10% rate the largest dose
+that fits is 0.147 of full, while GRASPA measured depletion in 85% at 100 IU/kg, 71% at 150, and **not at all
+at 50 IU/kg**. Half dose is already measured as insufficient, and 0.147 is far below half — so **the dose that
+fits the budget is below the dose at which the mechanism works at all.** A refusal by inequality, not an
+absence of data.
+**Which reading this is, and it is not a choice:** 0.956 is the conservative quantile; at the central estimate
+the axis sits at 0.346 and the row admits the drug easily. M.157 settled that a closure claim must read every
+input at its unfavourable end, and M.148 settled the evidential direction by reading the row at each agent's
+own posterior and finding the carrier undercharged 3.333×, so the corner *widens*.
+
+**THE RATE IS BRACKETED AND THE THRESHOLD SITS INSIDE THE BRACKET.**
+*Upper, and it is a ceiling by construction:* NOR-GRASPALL 2016, 55 patients aged 1–45 with non-high-risk ALL
+(PMID 35344210) — "five patients (9.1%) developed clinical allergy associated with enzyme inactivation."
+**Every patient was enrolled because they had already reacted to PEG-asparaginase**, so the cohort is selected
+for the very event being measured, which makes 9.1% a ceiling on the naive rate. Load 0.273, which refuses.
+The construct itself delivered: 96.1% reached enzyme activity ≥100 iu/l at day 14, 90.9% completed replacement,
+terminal half-life 15.3 days confirming a two-week schedule.
+*Lower, and it is a bound:* 0 of 30 unselected elderly patients, rule of three 10%, load 0.300 — an absence in
+too small a cohort (M.186).
+**So the naive rate lies between 0 and 9.1% and the deciding threshold, 1.47%, is inside that interval.**
+Neither cohort resolves it: one is an absence in 30, the other a presence in a population enriched for it.
+This is M.155's shape — the row turns on one number whose two readings straddle the line. The mechanism gives a
+direction and not a number: the 9.1% arose in patients with prior sensitisation to PEG-asparaginase, so it is
+cross-reactivity against an antigen already seen, and a naive dog has no such exposure.
+
+**WHAT WOULD MOVE THE ROW, AND IT IS NOT AN ASSAY.** (1) A prior over the naive clinical-allergy rate on
+[0, 0.091] with its mass low for the reason above, swept against the 0.0147 threshold — the computation owed.
+(2) **Whether a clinical allergy belongs on a whole-course budget at all**, which may matter more than the
+rate: the ledger carries a `reversible` field, and an acute premedicable infusion reaction is a different
+object from the cumulative on-target B-cell aplasia that makes up most of the 0.956. That is a question about
+the ledger's convention, and it decides whether the 9.1% loads this axis in the first place.
+
+Recorded per rule 20(f): PMID 31760314 (eryaspase phase IIb, pancreatic cancer) carries a published erratum
+(PMID 32151460, Eur J Cancer 2020;130:275-276) whose abstract is not available — **recorded unread**. It is on
+the pancreatic-cancer paper, not the ALL paper supplying the 9.1%, so no figure used here depends on it.
