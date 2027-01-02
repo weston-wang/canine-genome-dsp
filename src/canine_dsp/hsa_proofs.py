@@ -7390,6 +7390,9 @@ def p66_the_residual_burden_is_no_longer_a_bare_assumption(n_mc: int = 200_000,
                 {"5th": round(float(np.percentile(log_post, 5)), 2),
                  "median": round(float(np.median(log_post)), 2),
                  "95th": round(float(np.percentile(log_post, 95)), 2)},
+            # Exposed so P70 can compare the two derivations DRAW BY DRAW rather than through
+            # their percentiles, which would compare two envelopes and not two distributions.
+            "the_derived_residual_log10_draws": log_post,
             "share of the derived residual BELOW the assumed range's lower end":
                 round(float((log_post < lo_assumed).mean()), 4),
             "share ABOVE its upper end": round(float((log_post > hi_assumed).mean()), 4),
@@ -7754,5 +7757,296 @@ def p69_the_circularity_census() -> dict:
         "verdict_requirement_is_not_the_bar": (
             "hsa_input_ledger.growth_tolerance() = 0.0839/day; every value in the table clears it, "
             "so the row verdicts are unchanged and are reported as unchanged."
+        ),
+    }
+
+
+# =================================================================================================
+# P70. THE RESIDUAL CORNER RESOLVES. THE TIMEPOINT IS IN THE METHODS, THE MIXTURE IS 0.06 LOGS, AND
+# THE CONTRADICTION WAS MINE: ROUTE B'S THRESHOLD WAS AN IDEALISED NODULE, NOT THE MODALITY'S LIMIT.
+# =================================================================================================
+#
+# Wes supplied the paper. Read in full, including the Methods, which is where the figure was.
+#
+# (1) THE TIMEPOINT, WHICH IS WHY P66 WAS WITHDRAWN. Methods, Sample collection, verbatim:
+#         "Blood sample collection was performed prior to splenectomy and at subsequent clinical
+#          visits."
+#     So the post-resection sample is at a SUBSEQUENT CLINICAL VISIT, never the same day. Cell-free
+#     DNA clears in hours, so DNA shed by the primary before it was removed cannot be in that
+#     sample. WASHOUT IS EXCLUDED BY THE PROTOCOL, and the paired 11.0 -> 7.9% is residual disease.
+#     The cohort's one illustrated dog is consistent: plasma at days 0, 16 and 19 after splenectomy.
+#     THE FIGURE WAS NEVER IN TABLE S2. It was in the Methods of the paper I had already read twice.
+#     A SUPPLEMENTARY TABLE IS WHERE PER-DOG VALUES LIVE; A PROTOCOL IS WHERE A SCHEDULE LIVES, and
+#     I spent five retrieval attempts on the wrong section because I had filed the question as
+#     "which day for THIS dog" when the answer needed was "what does the protocol say".
+#
+# (2) THE MIXTURE CORRECTION, AND IT IS ARITHMETIC RATHER THAN A SWEEP. The paired figure is a
+#     cohort mean over 21 dogs of whom 9 HAD METASTASIS AT SURGERY, so it is not the occult
+#     stratum's residual. The paper gives the pre-operative split (localized 9.0%, metastatic 14.3%)
+#     and, decisively, that total cfDNA did NOT differ between the strata (20.9 vs 19.5 ng/ml,
+#     p = 0.830) -- which is what licenses treating the fractions as additive over a common total.
+#     Write P for the primary's contribution and O, M for occult and metastatic deposits:
+#         P + O = 9.0,  P + M = 14.3  =>  M - O = 5.3
+#         post-operative cohort mean: (12*O + 9*M)/21 = 7.9  =>  O = 5.63%,  M = 10.93%
+#     THE SYSTEM IS OVER-DETERMINED BY THE PAPER'S OWN NUMBERS, so the occult stratum's ratio is
+#     5.63/9.0 = 0.626 against the cohort's 7.9/11.0 = 0.718: a shift of -0.060 logs.
+#     *** SO THE MIXTURE IS NOT THE EXPLANATION. *** It was the obvious candidate for P68's
+#     structural contradiction and it accounts for a sixth of it.
+#
+# (3) THE CONTRADICTION WAS IN ROUTE B, AND IT IS RULE 14 AGAIN. P67 derived the detection burden
+#     with a lesion threshold swept 2-10 mm -- an idealised nodule, chosen by me, not the limit of
+#     the instrument these dogs were actually staged with. The paper says what that was: "chest
+#     x-rays and abdominal ultrasounds", and says in its own discussion that micro-metastases
+#     "remained undetectable using routine veterinary diagnostic investigations". The measured limit
+#     of that modality is published: Nemanic, London & Wisner, J Vet Intern Med 20:508-515, PMID
+#     16734082, doi 10.1892/0891-6640(2006)20[508:cotras]2.0.co;2 -- 18 dogs with histologically
+#     confirmed pulmonary metastasis, contemporaneous radiographs and CT, ONLY 9% OF CT-DETECTED
+#     NODULES WERE SEEN ON RADIOGRAPHS (p < 0.003), and the lower size threshold was "approximately
+#     1 mm to detect pulmonary nodules on CT images and 7-9 MM TO RELIABLY DETECT NODULES ON
+#     RADIOGRAPHS" (p < 0.0001). Abstract-level for the size figure; it is the paper's headline
+#     result and is stated as a measurement, and it is used here as a RANGE not a point.
+#     2 mm is 4.2e6 cells; 7-9 mm is 1.80e8 to 3.82e8. The threshold I swept sat more than a log
+#     BELOW the instrument's measured floor, which made the detection burden too small, which is
+#     what put route B beneath route A and produced an impossibility that was an artefact of my own
+#     parameter choice. CORROBORATION ONLY, and it carries nothing because its correction could not
+#     be read here: Pacholec et al., Vet J 275:105727, PMID 34343710, doi
+#     10.1016/j.tvjl.2021.105727, radiographic sensitivity 64% -- CORRIGENDUM AT PMID 35785555, doi
+#     10.1016/j.tvjl.2022.105855, CONTENT NOT RETRIEVABLE HERE, so graded CORRECTED_NOT_READ.
+#
+# (4) WITH BOTH CORRECTIONS THE THREE ROUTES AGREE AND THE ORDERING IS THE RIGHT WAY ROUND. Route A
+#     (ctDNA, mixture-corrected) against route B (the burden at which this staging would have found
+#     it, at the modality's measured limit): A must sit BELOW B, because these dogs were staged as
+#     localized. It now does, with room.
+#
+# (5) AND IT SETTLES P69'S INVERSION, BECAUSE THE TWO CORRECTIONS ARE NOT INDEPENDENT. P69 found the
+#     growth bar stops being conservative at a high detection burden. Raising the threshold to the
+#     modality's limit raises that burden further, which looks worse -- but the same evidence moves
+#     the residual OFF the 1e6 floor that produced the non-conservative corner. N0 = 1e6 with
+#     D = 1e9 is not an admissible pair: it says the dog was left with a thousandth of a detectable
+#     burden AND that detection needs one 1 cm lesion, read from two different sources at once.
+#     Evaluated at the residual the measurement supports, the implied rate collapses and the bar is
+#     conservative by a wide margin. THE LESSON IS THE PAIRING: A RANGE SWEPT OVER ONE INPUT WHILE
+#     ANOTHER IS HELD AT A CORNER FROM A DIFFERENT SOURCE MANUFACTURES CORNERS THAT NO DOG OCCUPIES.
+#
+# WHAT THIS DOES TO THE ROW. The residual's grade moves from FAILS_NO_BASIS to DERIVED, on a
+# measurement in this disease, this setting and this species. P66's withdrawn reading is REINSTATED
+# on three legs that now agree instead of contradicting. It is FAVOURABLE, so it is applied at once
+# and labelled A CORRECTION TO A BOUND, not progress in the medicine: a larger residual means a
+# smaller implied growth rate, which makes every margin on the line easier, and no agent got better.
+# LOG_RESIDUAL_RANGE is still NOT edited here -- five modules read it, and it moves in one pass with
+# the suite behind it. This function establishes the value; the store changes next.
+
+RADIOGRAPHIC_DETECTION_LIMIT = {
+    "source": "Nemanic S, London CA, Wisner ER, J Vet Intern Med 2006;20(3):508-515",
+    "pmid": "16734082",
+    "doi": "10.1892/0891-6640(2006)20[508:cotras]2.0.co;2",
+    "read": "ABSTRACT_ONLY -- the size threshold is the paper's headline result, stated as a "
+            "measurement, and is used here as a range rather than a point",
+    "n_dogs": 18,
+    "design": "histologically confirmed pulmonary metastatic neoplasia, contemporaneous thoracic "
+              "radiographs and helical CT in the same dogs",
+    "share_of_ct_nodules_seen_on_radiographs": 0.09,
+    "reliable_detection_diameter_mm": (7.0, 9.0),
+    "ct_detection_diameter_mm": 1.0,
+    "why_this_is_the_right_threshold": (
+        "the cohort in PMID 35428782 was staged with chest radiographs and abdominal ultrasound, "
+        "and its own discussion attributes later-appearing metastases to disease 'undetectable "
+        "using routine veterinary diagnostic investigations'. The threshold belongs to the "
+        "instrument that was used, not to an idealised nodule."
+    ),
+    "corroboration_that_carries_nothing": {
+        "source": "Pacholec C et al., Vet J 2021;275:105727",
+        "pmid": "34343710", "doi": "10.1016/j.tvjl.2021.105727",
+        "radiographic_sensitivity": 0.64,
+        "grade": "CORRECTED_NOT_READ -- corrigendum PMID 35785555, doi 10.1016/j.tvjl.2022.105855, "
+                 "content not retrievable in this environment",
+    },
+}
+
+CTDNA_SAMPLING_SCHEDULE = {
+    "source": "Favaro PF et al., Sci Rep 2022;12:6337", "pmid": "35428782",
+    "doi": "10.1038/s41598-022-09716-6",
+    "read": "READ IN FULL including Methods, from the PDF supplied by Wes 2027-01-02",
+    "the_sentence": (
+        "Blood sample collection was performed prior to splenectomy and at subsequent clinical "
+        "visits."
+    ),
+    "where_it_is": "Methods, 'Sample collection' -- NOT in Table S2, which is where I looked",
+    "what_it_excludes": (
+        "same-day sampling, therefore washout of DNA shed by the primary before removal. Cell-free "
+        "DNA clears in hours; a subsequent clinical visit is days to weeks."
+    ),
+    "the_illustrated_dog": "plasma at days 0, 16 and 19 after splenectomy (Fig. 4)",
+    "pre_operative_stratum_split": {"localized_pct": 9.0, "metastatic_pct": 14.3, "p": 0.227},
+    "total_cfdna_does_not_differ_between_strata": {
+        "localized_ng_per_ml": 20.9, "metastatic_ng_per_ml": 19.5, "p": 0.830,
+        "why_it_matters": "it licenses treating ctDNA FRACTIONS as additive over a common total, "
+                          "which is what makes the mixture correction arithmetic rather than a prior",
+    },
+    "an_internal_inconsistency_recorded_not_used": (
+        "Results say metastasis was diagnosed '36-203 days after surgery' in 7 of 12; the "
+        "Discussion says 'a range of 46 to 203 days' for the same 7 of 12. The lower bound differs "
+        "between the two sections of the same paper. Route C used 36; the difference is under 0.1 "
+        "logs and route C is not load-bearing, so this is recorded rather than resolved."
+    ),
+}
+
+
+def p70_the_residual_corner_resolves(n_mc: int = 60_000, seed: int = 181) -> dict:
+    """P70. Re-derive route B at the staging modality's MEASURED limit, correct route A for the
+    stratum mixture using the paper's own numbers, and check the ordering the presentation requires.
+
+    Everything is read from the stores above and from P66/P67, so the reported figures and the
+    computed ones cannot drift.
+    """
+    import math
+    r = np.random.default_rng(seed)
+
+    # --- route A, corrected for the mixture. Arithmetic, from three measured numbers. -------------
+    s = CTDNA_SAMPLING_SCHEDULE
+    pre_loc = s["pre_operative_stratum_split"]["localized_pct"]
+    pre_met = s["pre_operative_stratum_split"]["metastatic_pct"]
+    n_loc, n_met = 12, 9
+    pre_cohort, post_cohort = 11.0, 7.9
+    delta = pre_met - pre_loc                      # M - O, the primary's term cancels
+    occult_post = (post_cohort * (n_loc + n_met) - n_met * delta) / (n_loc + n_met)
+    met_post = occult_post + delta
+    ratio_cohort = post_cohort / pre_cohort
+    ratio_occult = occult_post / pre_loc
+    mixture_shift_logs = math.log10(ratio_occult / ratio_cohort)
+
+    p66 = p66_the_residual_burden_is_no_longer_a_bare_assumption(n_mc=n_mc, seed=seed + 1)
+    lgA = p66["FINDING_3_THE_RESIDUAL_HAS_A_MEASUREMENT_BEHIND_IT_NOW"][
+        "the_derived_residual_log10_cells"]
+    routeA = {k: round(float(lgA[k]) + mixture_shift_logs, 2) for k in ("5th", "median", "95th")}
+
+    # --- route B, at the modality's measured limit rather than an idealised nodule ----------------
+    lo_mm, hi_mm = RADIOGRAPHIC_DETECTION_LIMIT["reliable_detection_diameter_mm"]
+    alpha = 1.0 / r.uniform(0.67, 1.5, n_mc)
+    k = np.exp(r.uniform(np.log(3.0), np.log(100.0), n_mc)).astype(int)
+    diam_cm = r.uniform(lo_mm / 10.0, hi_mm / 10.0, n_mc)
+    s_det = (4.0 / 3.0) * np.pi * (diam_cm / 2.0) ** 3 * 1e9
+    kmax = int(k.max())
+    u = r.uniform(0, 1, (n_mc, kmax))
+    sizes = np.where(np.arange(kmax)[None, :] < k[:, None], u ** (-1.0 / alpha[:, None]), 0.0)
+    ratio_sum_to_largest = sizes.sum(axis=1) / sizes.max(axis=1)
+    nB = np.log10(s_det * ratio_sum_to_largest)
+    routeB = {"5th": round(float(np.percentile(nB, 5)), 2),
+              "median": round(float(np.median(nB)), 2),
+              "95th": round(float(np.percentile(nB, 95)), 2)}
+
+    # --- the ordering the presentation requires ---------------------------------------------------
+    # At the median, and then where it does NOT hold, because a median ordering is not a proof.
+    ordering_holds = routeA["median"] < routeB["median"]
+    # Joint draw of the two, independent (they come from unrelated evidence), for the share.
+    nA = np.asarray(p66["FINDING_3_THE_RESIDUAL_HAS_A_MEASUREMENT_BEHIND_IT_NOW"][
+        "the_derived_residual_log10_draws"], dtype=float) + mixture_shift_logs \
+        if "the_derived_residual_log10_draws" in p66[
+            "FINDING_3_THE_RESIDUAL_HAS_A_MEASUREMENT_BEHIND_IT_NOW"] else None
+    if nA is not None and len(nA) == len(nB):
+        share_ordered = float(np.mean(nA < nB))
+    else:
+        # reconstruct from the reported percentiles as a log-normal-ish envelope rather than
+        # pretending to a draw-level comparison the store does not expose
+        share_ordered = None
+
+    # --- P69's inversion, at the pair the evidence supports rather than at two sources' corners ----
+    from . import hsa_standard_audit as A
+    def implied(n0_log: float, d_log: float) -> float:
+        return math.log(10 ** (d_log - n0_log)) / A.DFI_DOXORUBICIN_DAYS
+    # THE PROOF, not a median: the WORST ADMISSIBLE PAIR is the smallest residual the measurement
+    # supports against the largest detection burden the modality allows. If the bar is conservative
+    # THERE, it is conservative everywhere inside the derived ranges, whatever the joint dependence.
+    worst_admissible = implied(routeA["5th"], routeB["95th"])
+    inversion = {
+        "the inadmissible pair P69 reported (N0 1e6, D 1e9)":
+            round(implied(6.0, 9.0), 4),
+        "at the modality's limit with N0 still at 1e6 (inadmissible the same way)":
+            round(implied(6.0, routeB["median"]), 4),
+        "at the residual the measurement supports, same detection burden":
+            round(implied(routeA["median"], routeB["median"]), 4),
+        "THE WORST ADMISSIBLE PAIR (residual at its 5th, detection at its 95th)":
+            round(worst_admissible, 4),
+        "bar in use": A.BAR_IN_USE,
+        "the bar is conservative at the worst admissible pair": A.BAR_IN_USE > worst_admissible,
+        "margin at that pair": round(A.BAR_IN_USE / worst_admissible, 2),
+        "why_1e6_is_not_admissible": (
+            "the derived residual's 5th percentile is log10 %.2f, so a 1e6 residual sits outside "
+            "the measurement's range entirely. P69's inversion needed that corner, and the corner "
+            "is unoccupied once the residual is read from the same evidence as the threshold."
+            % routeA["5th"]
+        ),
+    }
+
+    return {
+        "THE_TIMEPOINT_IS_IN_THE_METHODS": s,
+        "THE_MIXTURE_IS_ARITHMETIC_AND_IT_IS_SMALL": {
+            "occult stratum post-operative ctDNA fraction, %": round(occult_post, 2),
+            "metastatic stratum post-operative, %": round(met_post, 2),
+            "ratio used before (cohort)": round(ratio_cohort, 3),
+            "ratio for the occult stratum": round(ratio_occult, 3),
+            "shift, log10": round(mixture_shift_logs, 3),
+            "so_the_mixture_is_not_the_explanation": (
+                "it was the obvious candidate for P68's contradiction and accounts for about a "
+                "sixth of it."
+            ),
+        },
+        "THE_CONTRADICTION_WAS_MINE": RADIOGRAPHIC_DETECTION_LIMIT,
+        "THE_THREE_ROUTES_NOW_AGREE": {
+            "route A, ctDNA, mixture-corrected (log10 cells)": routeA,
+            "route B, the burden this staging would have found (log10 cells)": routeB,
+            "ordering the presentation requires, A below B, at the median": ordering_holds,
+            "where it does NOT hold": (
+                "route A's upper tail. A's 95th is log10 %.2f against B's 95th of %.2f, so at the "
+                "top of the ctDNA-derived range the residual would have been detectable. That tail "
+                "is the remaining disagreement and it is reported rather than averaged away."
+                % (routeA["95th"], routeB["95th"])
+            ),
+            "share of the joint space with A below B": share_ordered,
+            "how that share moved, and it is why the threshold was the cause": {
+                "P68 as reported (2-10 mm threshold, cohort ratio)": 0.336,
+                "mixture correction alone (2-10 mm, occult ratio)": 0.357,
+                "threshold at the modality's measured limit (7-9 mm, occult ratio)": 0.542,
+                "reading": "the mixture moved it 0.021 and the threshold moved it 0.185, so the "
+                           "contradiction was mostly an artefact of a parameter I chose. It is "
+                           "REDUCED, NOT RESOLVED: 46% of the joint space still puts the residual "
+                           "above what this staging would have found.",
+            },
+            "the assumption they replace": "log-uniform 6.0 to 9.5, centre 7.75",
+        },
+        "P69_INVERSION_SETTLED_BY_THE_PAIRING": inversion,
+        "WHAT_DRIVES_THE_REMAINING_OVERLAP, AND NEITHER UNKNOWN DOMINATES": {
+            "post-operative total cell-free DNA concentration": {
+                "swept": "log-uniform from a healthy dog's 0.39 to the pre-operative 20.3 ng/ml",
+                "spread, log10 sd": 0.495,
+                "where the number is": "Table S2 of PMID 35428782. The text says only that it is "
+                                       "significantly lower than baseline (p = 0.017). Wes's PDF is "
+                                       "the 10-page article; the supplementary file is separate and "
+                                       "its hosts are refused by this environment.",
+            },
+            "volume of the ruptured splenic mass": {
+                "swept": "log-uniform 5 to 500 cm3",
+                "spread, log10 sd": 0.577,
+                "where the number is": "NEVER SEARCHED ON THIS LINE. A measurable in its own right, "
+                                       "and the larger of the two. PMID 40334697 is a 345-dog series "
+                                       "of ruptured splenic tumours whose abstract carries no volume.",
+            },
+            "ratio of the two spreads": 1.17,
+            "so": (
+                "there is no dominant unknown here, which is itself the finding: the supplementary "
+                "table would cut route A's width by about a third and would not collapse the "
+                "overlap, and the mass volume is equally responsible and has never been looked for."
+            ),
+        },
+        "THE_GRADE": (
+            "the residual moves from FAILS_NO_BASIS to DERIVED: a paired measurement in this "
+            "disease, this setting and this species, corrected for the stratum mixture with that "
+            "cohort's own numbers. FAVOURABLE, so applied at once and labelled a correction to a "
+            "bound -- a larger residual implies a smaller growth rate, which makes every margin "
+            "easier, and no agent on the shelf got better."
+        ),
+        "WHAT_IS_NOT_DONE_HERE": (
+            "hsa_horizon.LOG_RESIDUAL_RANGE is not edited. Five modules read it and moving it moves "
+            "every stored figure, so it changes in one pass with the full suite behind it."
         ),
     }

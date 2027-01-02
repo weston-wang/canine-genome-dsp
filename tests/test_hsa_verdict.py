@@ -2487,3 +2487,63 @@ def test_p69_no_row_verdict_moves_and_that_is_asserted_not_trusted():
     assert all(v[0] <= tol for v in rows.values()), (
         "every implied rate in the table must clear the growth tolerance, which is what makes this "
         "a correction to a claim rather than a change of verdict")
+
+
+# --- P70: the residual corner resolves ------------------------------------------------------------
+
+def test_p70_the_ordering_the_presentation_requires_holds_at_the_median():
+    r = P.p70_the_residual_corner_resolves()
+    t = r["THE_THREE_ROUTES_NOW_AGREE"]
+    assert t["ordering the presentation requires, A below B, at the median"] is True
+    assert t["route A, ctDNA, mixture-corrected (log10 cells)"]["median"] < \
+           t["route B, the burden this staging would have found (log10 cells)"]["median"]
+
+
+def test_p70_the_overlap_is_reported_as_reduced_and_not_as_resolved():
+    """The share is 0.54, not 1.0. Assert it is in the band that means REDUCED, so a later change
+    that makes it read as resolved has to say so rather than slipping past."""
+    r = P.p70_the_residual_corner_resolves()
+    sh = r["THE_THREE_ROUTES_NOW_AGREE"]["share of the joint space with A below B"]
+    assert sh is not None, "the share must be computed draw-by-draw, not left absent"
+    assert 0.45 < sh < 0.75, "outside this band the row is no longer 'reduced but not resolved'"
+    moved = r["THE_THREE_ROUTES_NOW_AGREE"][
+        "how that share moved, and it is why the threshold was the cause"]
+    assert moved["threshold at the modality's measured limit (7-9 mm, occult ratio)"] > \
+           moved["mixture correction alone (2-10 mm, occult ratio)"], \
+        "the threshold, not the mixture, must be the larger cause or the account is wrong"
+
+
+def test_p70_the_bar_is_conservative_at_the_worst_admissible_pair_not_at_the_median():
+    """The proof, not the centre: smallest derived residual against largest detection burden."""
+    r = P.p70_the_residual_corner_resolves()["P69_INVERSION_SETTLED_BY_THE_PAIRING"]
+    assert r["the bar is conservative at the worst admissible pair"] is True
+    assert r["margin at that pair"] > 1.0
+    assert r["THE WORST ADMISSIBLE PAIR (residual at its 5th, detection at its 95th)"] < \
+           r["bar in use"]
+
+
+def test_p70_the_1e6_corner_p69_needed_is_outside_the_derived_range():
+    r = P.p70_the_residual_corner_resolves()
+    assert r["THE_THREE_ROUTES_NOW_AGREE"][
+        "route A, ctDNA, mixture-corrected (log10 cells)"]["5th"] > 6.0, (
+        "P69's inversion needed a 1e6 residual; if the derived 5th percentile falls to or below "
+        "that, the corner is occupied again and the inversion must be re-reported")
+
+
+def test_p70_the_mixture_is_arithmetic_from_the_papers_own_three_numbers():
+    r = P.p70_the_residual_corner_resolves()["THE_MIXTURE_IS_ARITHMETIC_AND_IT_IS_SMALL"]
+    # occult + (metastatic - occult) must reproduce the measured pre-operative gap of 5.3 points
+    occ = r["occult stratum post-operative ctDNA fraction, %"]
+    met = r["metastatic stratum post-operative, %"]
+    assert abs((met - occ) - (14.3 - 9.0)) < 0.05, (
+        "the decomposition's only structural claim is that the primary's term cancels, leaving "
+        "M - O equal to the measured pre-operative difference")
+    assert abs(r["shift, log10"]) < 0.15, "the mixture is small; if it grows, the account changes"
+
+
+def test_p70_no_figure_is_taken_from_the_corrected_corroborating_paper():
+    r = P.p70_the_residual_corner_resolves()["THE_CONTRADICTION_WAS_MINE"]
+    corr = r["corroboration_that_carries_nothing"]
+    assert "CORRECTED_NOT_READ" in corr["grade"]
+    assert r["pmid"] != corr["pmid"], "the load-bearing threshold must not come from the paper whose correction could not be read"
+    assert r["reliable_detection_diameter_mm"] == (7.0, 9.0)

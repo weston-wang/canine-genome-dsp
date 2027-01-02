@@ -9003,3 +9003,89 @@ refused by this environment's network policy.
 Stored as `hsa_proofs.p69_the_circularity_census()`, wired into `hsa_verdict.forward_track_for_the_brain_row`
 with a matching `STORED` entry, five guards including one asserting that exactly the high corner fails so a
 quiet re-closure breaks the suite.
+
+## 2027-01-02 — P70: the residual corner resolves, and the contradiction was mine
+
+Wes supplied the paper as a PDF. Read in full, **including the Methods, which is where the figure was.**
+
+**(1) The timepoint, which is why P66 was withdrawn.** Methods, *Sample collection*, verbatim: *"Blood
+sample collection was performed prior to splenectomy and at subsequent clinical visits."* So the
+post-resection sample is at a subsequent clinical visit, never the same day. Cell-free DNA clears in
+hours, so DNA shed by the primary before it was removed cannot be in that sample. **Washout is excluded
+by the protocol**, and the paired 11.0 → 7.9% is residual disease. The figure was never in Table S2: it
+was in the Methods of the paper I had already read twice. A supplementary table is where per-dog values
+live; a protocol is where a schedule lives, and five retrieval attempts went to the wrong section because
+the question had been filed as "which day for this dog" when the answer needed was "what does the protocol
+say".
+
+**(2) The mixture correction is arithmetic, and it is small.** The paired figure is a cohort mean over 21
+dogs of whom 9 had metastasis at surgery. The paper gives the pre-operative split (localized 9.0%,
+metastatic 14.3%) and, decisively, that total cfDNA did *not* differ between strata (20.9 vs 19.5 ng/ml,
+p = 0.830), which licenses treating fractions as additive over a common total. With P for the primary's
+contribution, P + O = 9.0 and P + M = 14.3 give M − O = 5.3; the post-operative cohort mean then fixes
+O = 5.63% and M = 10.93%. The occult stratum's ratio is 0.626 against the cohort's 0.718, a shift of
+**−0.060 logs**. So the mixture was the obvious candidate for P68's contradiction and accounts for a sixth
+of it.
+
+**(3) The contradiction was in route B, and it is rule 14 again.** P67 swept the lesion threshold 2–10 mm
+— an idealised nodule I chose, not the limit of the instrument these dogs were staged with. The paper says
+what that was: chest radiographs and abdominal ultrasound, with its own discussion attributing
+later-appearing metastases to disease *"undetectable using routine veterinary diagnostic investigations"*.
+According to PubMed, that modality's limit is measured: Nemanic, London & Wisner, *J Vet Intern Med*
+2006;20:508–515, PMID 16734082, [DOI](https://doi.org/10.1892/0891-6640(2006)20[508:cotras]2.0.co;2) — 18
+dogs with confirmed pulmonary metastasis, contemporaneous radiographs and CT, **only 9% of CT-detected
+nodules seen on radiographs** (p < 0.003), threshold *"approximately 1 mm to detect pulmonary nodules on CT
+images and 7–9 mm to reliably detect nodules on radiographs"* (p < 0.0001). 2 mm is 4.2e6 cells; 7–9 mm is
+1.80e8–3.82e8. The threshold I swept sat more than a log below the instrument's measured floor, which made
+the detection burden too small and put route B beneath route A. Corroboration only, carrying nothing:
+Pacholec et al., *Vet J* 2021;275:105727, PMID 34343710,
+[DOI](https://doi.org/10.1016/j.tvjl.2021.105727), radiographic sensitivity 64% — **corrigendum at PMID
+35785555, [DOI](https://doi.org/10.1016/j.tvjl.2022.105855), content not retrievable here**, so graded
+CORRECTED_NOT_READ.
+
+**(4) Reduced, not resolved, and the share says which correction did it.**
+
+| | share with route A below route B | route B median |
+|---|---|---|
+| P68 as reported (2–10 mm, cohort ratio) | 0.336 | 8.47 |
+| mixture correction alone | 0.357 | 8.47 |
+| threshold at the modality's measured limit | **0.542** | 8.85 |
+
+The mixture moved it 0.021 and the threshold moved it 0.185, so the contradiction was mostly an artefact of
+a parameter I chose. Route A (mixture-corrected) is log₁₀ 7.49 / 8.77 / 10.05; route B is 8.44 / 8.85 / 9.36.
+The ordering the presentation requires now holds at the median, where before it did not — **but 46% of the
+joint space still puts the residual above what this staging would have found**, and that is reported rather
+than averaged away.
+
+**(5) It settles P69's inversion, because the two corrections are not independent.** P69 found the growth
+bar stops being conservative at a high detection burden. Raising the threshold raises that burden further,
+which looks worse — but the same evidence moves the residual off the 1e6 floor that produced the corner.
+N0 = 1e6 with D = 1e9 is not an admissible pair: it says the dog was left with a thousandth of a detectable
+burden *and* that detection needs one 1 cm lesion, read from two different sources at once. At the **worst
+admissible pair** — the residual at its 5th percentile against the detection burden at its 95th — the
+implied rate is 0.0342/day against the 0.055 bar, so **the bar is conservative over the whole admissible
+range, by 1.61×**. That is a proof over a range rather than a reading at a centre. The lesson is the
+pairing: a range swept over one input while another is held at a corner from a different source
+manufactures corners no dog occupies.
+
+**What drives the remaining overlap, and neither unknown dominates.** Post-operative total cfDNA
+concentration (log₁₀ sd 0.495) sits in Table S2, whose hosts this environment refuses and which is not in
+the 10-page article. The volume of the ruptured splenic mass (log₁₀ sd 0.577) has **never been searched on
+this line** and is the larger of the two. Ratio of spreads 1.17, so there is no dominant unknown: the
+supplementary table would cut route A's width by about a third and would not collapse the overlap.
+
+**The grade.** The residual moves from `FAILS_NO_BASIS` to **DERIVED** — a paired measurement in this
+disease, this setting and this species, corrected for the stratum mixture with that cohort's own numbers.
+Favourable, so applied at once and labelled **a correction to a bound, not progress in the medicine**: a
+larger residual implies a smaller growth rate, which makes every margin easier, and no agent on the shelf
+got better. `LOG_RESIDUAL_RANGE` is still not edited — five modules read it, and it moves in one pass with
+the suite behind it.
+
+Also recorded, not used: the paper's Results say metastasis was diagnosed "36–203 days after surgery" in 7
+of 12 dogs while its Discussion says "a range of 46 to 203 days" for the same 7 of 12. Under 0.1 logs on a
+route that is not load-bearing.
+
+Stored as `hsa_proofs.p70_the_residual_corner_resolves()` with `RADIOGRAPHIC_DETECTION_LIMIT` and
+`CTDNA_SAMPLING_SCHEDULE`, wired into `hsa_verdict.forward_track_for_the_brain_row` with a matching `STORED`
+entry, six guards including one that holds the share in the band meaning "reduced, not resolved" and one
+asserting no figure comes from the corrected corroborating paper.

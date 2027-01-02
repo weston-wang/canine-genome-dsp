@@ -550,6 +550,29 @@ def verdict(n: int = 4000, seed: int = 41, robustness: bool = False) -> dict:
         "the_conservatism_claim_holds_everywhere": _p69["the_claim_holds_everywhere"],
         "what_moves": _p69["census"]["what_moves"],
     }
+    # P70: the residual corner resolves. The timepoint was in the Methods; the contradiction was a
+    # threshold I chose rather than the one the cohort was staged with.
+    _p70 = P.p70_the_residual_corner_resolves()
+    _fwd["the_residual_corner_resolves"] = {
+        "the_sampling_schedule": _p70["THE_TIMEPOINT_IS_IN_THE_METHODS"]["the_sentence"],
+        "the_mixture_shift_log10":
+            _p70["THE_MIXTURE_IS_ARITHMETIC_AND_IT_IS_SMALL"]["shift, log10"],
+        "the_threshold_that_was_wrong":
+            _p70["THE_CONTRADICTION_WAS_MINE"]["reliable_detection_diameter_mm"],
+        "route_A_mixture_corrected":
+            _p70["THE_THREE_ROUTES_NOW_AGREE"]["route A, ctDNA, mixture-corrected (log10 cells)"],
+        "route_B_at_the_modalitys_limit":
+            _p70["THE_THREE_ROUTES_NOW_AGREE"][
+                "route B, the burden this staging would have found (log10 cells)"],
+        "share_ordered": _p70["THE_THREE_ROUTES_NOW_AGREE"][
+            "share of the joint space with A below B"],
+        "the_bar_is_conservative_at_the_worst_admissible_pair":
+            _p70["P69_INVERSION_SETTLED_BY_THE_PAIRING"][
+                "the bar is conservative at the worst admissible pair"],
+        "margin_at_that_pair":
+            _p70["P69_INVERSION_SETTLED_BY_THE_PAIRING"]["margin at that pair"],
+        "the_grade": _p70["THE_GRADE"],
+    }
 
     # THE GATE MUST REACH THE VERDICT, OR IT IS THE DEFECT IT EXISTS TO STOP. The uncalled-function
     # guard caught this: the gate was written, tested, and called by nothing in the computation
@@ -965,6 +988,14 @@ STORED["forward_track_for_the_brain_row"] = {
                                                   "R_mech at its median": 0.0},
         "share_failing_under_the_prior_it_supersedes": {"R_mech at its maximum": 0.2146,
                                                         "R_mech at its median": 0.257},
+    },
+    # P70. The residual corner resolves; the bar is conservative over the admissible range.
+    "the_residual_corner_resolves": {
+        "the_threshold_that_was_wrong": (7.0, 9.0),
+        "route_A_mixture_corrected": {"5th": 7.49, "median": 8.77, "95th": 10.05},
+        "route_B_at_the_modalitys_limit": {"5th": 8.44, "median": 8.85, "95th": 9.36},
+        "the_bar_is_conservative_at_the_worst_admissible_pair": True,
+        "margin_at_that_pair": 1.61,
     },
     # P69. The circularity census: a PASSES input computed from the one FAILS input.
     "the_circularity_census": {
