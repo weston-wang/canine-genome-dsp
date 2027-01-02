@@ -10754,3 +10754,52 @@ whole-programme re-grading owes a run before the bed dose is touched. **Not run 
 
 Guards that could contradict this were run: 200 passed, including the three re-pointed off the withdrawn
 sub-kind and off my withdrawn "ceiling" label.
+
+## 2027-01-02, LATE: ONE AXIS WHERE THE TREATMENT HAS A MAP, AND THE TRADE PRICED BOTH WAYS
+
+**The point on the constraint is a finding about the ledger, not about the brain.** The course of record delivers 120 Gy-2 against a bed ceiling of 120: occupancy 1.000. The whole brain outside the bed stands at 0.667 of the whole-brain ceiling, a third spare. The toxicity ledger carries ONE number for normal brain where the physics carries a dose distribution. That is the fourth dimension this line has found missing from the same ledger, after no duration term, no half-life field and no multiplicative term, and it is why my own room figure moved three times in one night: a fifth, then none, then a third, each right for a different compartment and none re-measured.
+
+It has a direction: one axis OVER-charges a diffuse harm and UNDER-charges a bed-concentrated one, so it is punitive to exactly the class of agent that acts everywhere at once. It does not licence reading the spare third as headroom -- nothing measures an effector population's normal-brain charge in any species, so that third is room of unknown occupancy.
+
+
+### The whole programme re-graded over a reduced field
+
+Run before the trade is scored, because three of the night's reversals came from grading a row against part of the programme. Radiation is linear in the radiosensitivity, so each row's cliff -- the share of the course below which NO admissible value closes it -- is exactly its threshold over the top of the admissible range.
+
+
+| row | cliff (share of the course) | range closed at full course | at 0.8 | at 0.6 |
+| --- | --- | --- | --- | --- |
+| periarticular / synovial | 0.044 | 1.00 | 1.00 | 1.00 |
+| uveal / choroidal | 0.277 | 0.96 | 0.87 | 0.72 |
+| bone | 0.331 | 0.89 | 0.78 | 0.60 |
+| clear fluid, bottom of its burden range | 0.567 | 0.58 | 0.39 | 0.07 |
+| brain tissue | 0.581 | 0.56 | 0.36 | 0.04 |
+| spine | 0.581 | 0.56 | 0.36 | 0.04 |
+| clear fluid, top of its burden range | 1.252 | 0.00 | 0.00 | 0.00 |
+| fluid with deposits visible | 1.423 | 0.00 | 0.00 | 0.00 |
+
+**No row is lost down to 0.567 of the course, and what is spent above that is robustness rather than a verdict.** The eye and bone survive much further down than the brain. THE SPINE PAYS FIRST in the sense that matters: it shares brain tissue's threshold exactly, and unlike brain tissue it has no second closer of any kind -- not in hand, not forward, and an intracranial effector product is not a spinal one.
+
+
+### The two verdicts, side by side, with the exchange priced in both currencies
+
+IN HAND, unchanged: Brain tissue closes on the field over the upper 56 per cent of the admissible radiosensitivity and is open over the bottom 44. That is the verdict of record, it rests on an agent the programme already gives, and nothing below moves it.
+
+
+FORWARD, on its own track: A consolidation by a living effector carries brain tissue over the WHOLE admissible range on capacity -- it does not depend on the radiosensitivity at all, which is why it is the second covering this site wanted. OPEN, BY HOST BIOLOGY: persistence must reach the window, and an arrived effector must retain more than a fortieth of its measured per-cell killing. Neither is measured in brain tissue in any species. IT IS A FORWARD ROUTE WITH TWO OPEN CONDITIONS, NOT A CLOSURE, and it is not added to the in-hand count.
+
+
+| course kept | late axis freed | extra rate the consolidation needs | points of range the field loses on brain tissue |
+| --- | --- | --- | --- |
+| 0.8 | 0.20 | +6% | 19 |
+| 0.6 | 0.40 | +11% | 52 |
+| 0.4 | 0.60 | +17% | 56 |
+
+**A correction to my own report.** I said the exchange rate runs the favourable way. It runs favourably FOR THE CONSOLIDATION and I did not price what the field loses. A fifth off the course costs the forward route 6 per cent of rate and costs the in-hand closer 19 points of the range it closes brain tissue over, with the same loss on the spine.
+
+
+**And the spine decides it.** Every gray traded away at the brain costs the spine range it cannot buy back from anywhere. A block that closes one site while opening another has closed nothing, and that argument is stronger than the axis arithmetic for the trade. The adopted field stands; the trade is computed and not recommended. What would make it worth taking is a field split that cuts dose at the BED while holding the spinal and whole-brain dose -- a planning question with a computable answer, not scored here.
+
+
+No count moves. The marks stand at 2 unresolvable / 2 by host biology / 1 by harm / 2 not deep enough / 1 by proof / 1 not reachable.
+

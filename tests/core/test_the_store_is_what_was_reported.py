@@ -2972,3 +2972,77 @@ def test_the_trade_is_not_reported_as_an_upgrade_and_names_what_it_owes():
         "a block that closes one site while opening another has closed nothing, and the re-grading "
         "this owes must be named as unrun rather than implied to have been done")
     assert "no row closes" in out["not_claimed"]
+
+
+def test_the_normal_brain_axis_is_shown_to_have_no_spatial_dimension():
+    """Three different room figures in one night came from one axis and a dose map."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    from canine_dsp.core import the_late_cost_priced as lc
+    out = thm.the_axis_has_no_spatial_dimension_and_that_is_why_my_number_moved()
+    occ = out["occupancy_of_each_compartments_own_ceiling"]
+    assert abs(occ["the resection bed"] - 1.0) < 1e-9, (
+        "the bed sits exactly on its own late ceiling; that is the finding, and if the stored course "
+        "or ceiling moves it must be re-derived rather than re-quoted")
+    assert occ["the whole brain outside the bed"] < occ["the resection bed"], (
+        "the two compartments must be shown to differ, which is the whole point of the defect")
+    assert "PER-ORGAN AXIS CANNOT REPRESENT A DOSE DISTRIBUTION" in out[
+        "*** THE DEFECT, AND IT IS THE FOURTH OF ONE FAMILY ON THIS LINE ***"]
+    assert "FOURTH" in out["*** THE DEFECT, AND IT IS THE FOURTH OF ONE FAMILY ON THIS LINE ***"], (
+        "duration, half-life, multiplicative, now spatial: losing the count loses the pattern")
+    assert "ROOM OF UNKNOWN OCCUPANCY" in out["WHAT_IT_DOES_NOT_LICENCE"], (
+        "the spare third is not headroom for a route whose charge nothing measures")
+    assert lc.BED_LATE_CEILING_AS_DELIVERED_GY2 > 0
+
+
+def test_the_re_grading_is_exact_and_names_the_cliff_for_every_field_carried_row():
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    from canine_dsp.core import radiation_depth as rd
+    out = thm.the_programme_re_graded_over_a_reduced_field()
+    cliffs = out["*** THE CLIFF PER ROW: THE SHARE OF THE COURSE BELOW WHICH NO ADMISSIBLE "
+                 "RADIOSENSITIVITY CLOSES IT ***"]
+    hi = max(thm.ADMISSIBLE_ALPHA_PER_GY)
+    for site, theta in thm.THRESHOLDS_AT_THE_COURSE_OF_RECORD.items():
+        assert abs(cliffs[site] - theta / hi) < 1e-12, (
+            "the cliff is theta over the top of the admissible range, exactly, because radiation is "
+            "linear in the radiosensitivity; a sweep here would be decoration")
+    bt = rd.brain_tissue()
+    recomputed = (bt["logs_to_remove_after_the_operation"]
+                  + bt["logs_regrown_during_the_course"]) * rd.LN10 / bt["bed_gy"]
+    assert abs(recomputed - thm.THRESHOLDS_AT_THE_COURSE_OF_RECORD["brain tissue"]) < 0.001, (
+        "brain tissue's threshold anchors the carried table to the store; if it drifts the other "
+        "rows are stale too")
+    shares = out["share_of_the_admissible_range_each_row_closes_over"]
+    assert shares[1.0]["brain tissue"] > shares[0.8]["brain tissue"] > shares[0.6]["brain tissue"], (
+        "cutting the course must cost range monotonically, or the arithmetic is wrong")
+
+
+def test_the_exchange_is_priced_in_both_currencies_and_the_spine_decides_it():
+    """My own emphasis, corrected: the trade is cheap for the forward route and dear in hand."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    out = thm.the_two_verdicts_side_by_side_with_the_exchange_priced()
+    priced = out["the_exchange_by_share_of_the_course_kept"]
+    for keep, row in priced.items():
+        assert row["points_of_range_the_field_loses_on_brain_tissue"] > 0.0
+        assert row["per_cent_more_rate_the_consolidation_needs"] > 0.0, (
+            "both sides of the exchange must be priced; pricing one is how 'the exchange rate runs "
+            "the favourable way' got reported without saying favourable to whom")
+    correction = out["*** THE EXCHANGE, PRICED IN BOTH CURRENCIES, WHICH IS THE CORRECTION TO MY OWN "
+                     "REPORT ***"]
+    assert "I DID NOT PRICE WHAT THE FIELD LOSES" in correction
+    spine = out["*** AND THE SPINE IS WHAT DECIDES IT, NOT BRAIN TISSUE ***"]
+    assert "THE SPINE HAS NONE" in spine and "has closed nothing" in spine, (
+        "the row that would pay for this trade is not the row it is meant to help, and that argument "
+        "must outrank the axis arithmetic wherever both are rendered")
+    assert "not scored here" in out["WHAT_WOULD_MAKE_THE_TRADE_WORTH_TAKING"].lower()
+
+
+def test_the_two_tracks_are_reported_side_by_side_and_never_summed():
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    out = thm.the_two_verdicts_side_by_side_with_the_exchange_priced()
+    in_hand = out["THE_VERDICT_IN_HAND, UNCHANGED AND NOT TRADED AGAINST ANYTHING"]
+    forward = out["THE_FORWARD_ROUTES_OWN_VERDICT, BESIDE IT AND ON ITS OWN TRACK"]
+    assert "nothing below moves it" in in_hand
+    assert "NOT A CLOSURE" in forward and "not added to the in-hand count" in forward, (
+        "stating a forward route's own verdict is required; adding it to the in-hand count is "
+        "forbidden, and both halves have to be visible where the verdict is rendered")
+    assert "never summed" in out["not_claimed"]

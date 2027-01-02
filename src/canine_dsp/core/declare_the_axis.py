@@ -125,6 +125,12 @@ DECLARED: dict[str, str] = {    "the_verdicts_as_theorems.the_sensitiser_reconci
         "TOXICITY",
     "the_verdicts_as_theorems.the_field_traded_against_the_consolidation_on_one_axis":
         "TOXICITY",
+    "the_verdicts_as_theorems.the_axis_has_no_spatial_dimension_and_that_is_why_my_number_moved":
+        "TOXICITY",
+    "the_verdicts_as_theorems.the_programme_re_graded_over_a_reduced_field":
+        "RADIOSENSITIVITY",
+    "the_verdicts_as_theorems.the_two_verdicts_side_by_side_with_the_exchange_priced":
+        "RADIOSENSITIVITY",
     "the_verdicts_as_theorems.the_platelet_clearance_route_scored_as_a_transfer": "TOXICITY",
     "before_it_is_reported.the_order_of_work_checked": "RESIDUAL_BURDEN",
     "the_verdicts_as_theorems.where_the_withdrawn_exclusion_is_stated_in_prose": "RESIDUAL_BURDEN",

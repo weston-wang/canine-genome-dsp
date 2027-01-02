@@ -6451,3 +6451,203 @@ def the_field_traded_against_the_consolidation_on_one_axis() -> dict:
             "only end where the trade is interesting; at the favourable end the field clears the "
             "burden alone and there is nothing to trade."),
     }
+
+#: The alpha threshold each field-carried row needs AT THE COURSE OF RECORD, carried from this line's
+#: own theorem layer. Brain tissue's is RECOMPUTED below from the store as a check on the rest: any
+#: drift there means these are stale and must be re-derived before the trade is read.
+THRESHOLDS_AT_THE_COURSE_OF_RECORD = {
+    "periarticular / synovial": 0.021,
+    "uveal / choroidal": 0.133,
+    "bone": 0.159,
+    "clear fluid, bottom of its burden range": 0.272,
+    "brain tissue": 0.279,
+    "spine": 0.279,
+    "clear fluid, top of its burden range": 0.601,
+    "fluid with deposits visible": 0.683,
+}
+
+
+def the_axis_has_no_spatial_dimension_and_that_is_why_my_number_moved() -> dict:
+    """The finding behind three different 'room' figures in one night, and it is not the medicine.
+
+    Reported as a finding in its own right because it bears on the five sites the field carries and
+    not only on the row that exposed it.
+    """
+    from . import radiation_depth as rd
+    from . import the_late_cost_priced as lc
+    from . import toxicity as tox
+
+    ceiling = lc.the_ceiling_in_late_units()
+    whole_brain_gy = 20.0          # the adopted field gives the whole brain its first five fractions
+    bed_gy = 40.0                  # the bed receives all ten
+    per_fraction = rd.COURSE_OF_RECORD[0][1]
+    late = lambda gy: gy * (1.0 + per_fraction / lc.LATE_ALPHA_OVER_BETA_CENTRAL)
+    occupancy = {
+        "the resection bed": late(bed_gy) / lc.BED_LATE_CEILING_AS_DELIVERED_GY2,
+        "the whole brain outside the bed": late(whole_brain_gy) / ceiling,
+    }
+    table_share = tox.PROFILES["radiation"].load()[tox.Organ.CNS_LOCAL]
+    return {
+        "*** THE DEFECT, AND IT IS THE FOURTH OF ONE FAMILY ON THIS LINE ***": (
+            f"The ledger carries ONE number for normal brain, {table_share:.2f}, and the physics "
+            f"carries a DOSE MAP. Under the adopted field the resection bed stands at "
+            f"{occupancy['the resection bed']:.2f} of its own late ceiling -- EXACTLY ON IT -- while "
+            f"the whole brain outside the bed stands at "
+            f"{occupancy['the whole brain outside the bed']:.2f} of the whole-brain ceiling, with a "
+            f"third to spare. A PER-ORGAN AXIS CANNOT REPRESENT A DOSE DISTRIBUTION. After no "
+            f"duration term, no half-life field and no multiplicative term, THIS IS NO SPATIAL "
+            f"TERM, and a cost the model has no dimension for is a cost of zero or of one depending "
+            f"only on which compartment you had in mind. FOURTH MEMBER OF THE FAMILY, AND THE COUNT IS THE "
+            f"POINT: four separate dimensions the ledger lacks is a property of the ledger rather "
+            f"than four coincidences."),
+        "occupancy_of_each_compartments_own_ceiling": occupancy,
+        "*** AND IT IS WHY MY OWN FIGURE MOVED THREE TIMES TONIGHT, WHICH WAS NOT THE MEDICINE ***": (
+            "I reported a fifth of the axis left, then none, then a third. Each was right for a "
+            "different compartment and the ledger gave me no way to say which. THE NUMBER MOVED "
+            "BECAUSE THE MODEL HAS ONE AXIS WHERE THE TREATMENT HAS A MAP, not because anything was "
+            "re-measured. Saying that plainly is worth more than any of the three figures."),
+        "WHICH_COMPARTMENT_EACH_HARM_ACTUALLY_LANDS_IN": (
+            "A consolidation by a living effector kills wherever the residual is, which is diffuse: "
+            "its cytokine injury is a WHOLE-BRAIN harm and belongs against the third that is spare, "
+            "not against the bed that is full. The field's own late risk is concentrated in the BED, "
+            "which is the compartment at its ceiling. THE TWO HARMS ARE NOT IN THE SAME PLACE, and "
+            "the single axis had them competing for one budget."),
+        "THE_DIRECTION, BECAUSE A MISSING DIMENSION IS NEVER NEUTRAL": (
+            "One axis over-charges a diffuse low-dose harm and under-charges a bed-concentrated one. "
+            "So it is punitive to exactly the class that acts everywhere at once -- a living "
+            "effector, a vaccine, a systemic agent -- and generous to a focal field. THE SAME SHAPE "
+            "AS THE OTHER THREE: the ledger is kind to a focal continuous cytotoxic and hard on "
+            "anything whose value is spread over time or space."),
+        "WHAT_IT_DOES_NOT_LICENCE": (
+            f"It does not licence reading the spare third as room for this route. Nothing on this "
+            f"branch measures an effector population's normal-brain charge in any species, so the "
+            f"third is ROOM OF UNKNOWN OCCUPANCY and not headroom. What changes is that the refusal "
+            f"can no longer be computed from {table_share:.2f} against a single organ, and the "
+            f"bed-at-its-ceiling finding now stands on its own, against FIVE SITES rather than one."),
+        "not_claimed": (
+            "No verdict is restated here and no charge is entered. The occupancies are recomputed "
+            "from the stored course, the stored ceiling and the stored late alpha/beta, and the "
+            "whole-brain and bed doses are the adopted field's own split."),
+    }
+
+
+def the_programme_re_graded_over_a_reduced_field() -> dict:
+    """The prerequisite the trade was missing: every field-carried row at every reduced field, before
+    any dose is traded. Run because three reversals tonight came from grading a row against part of
+    the programme."""
+    from . import radiation_depth as rd
+
+    lo, hi = ADMISSIBLE_ALPHA_PER_GY
+    bt = rd.brain_tissue()
+    recomputed = (bt["logs_to_remove_after_the_operation"]
+                  + bt["logs_regrown_during_the_course"]) * rd.LN10 / bt["bed_gy"]
+    assert abs(recomputed - THRESHOLDS_AT_THE_COURSE_OF_RECORD["brain tissue"]) < 0.001, (
+        "brain tissue's threshold must agree with the store, or the carried table is stale")
+    shares, cliffs = {}, {}
+    for keep in (1.0, 0.9, 0.8, 0.7, 0.6, 0.5, 0.4):
+        row = {}
+        for site, theta in THRESHOLDS_AT_THE_COURSE_OF_RECORD.items():
+            needed = theta / keep
+            row[site] = max(0.0, min(1.0, (hi - needed) / (hi - lo)))
+        shares[round(keep, 2)] = row
+    for site, theta in THRESHOLDS_AT_THE_COURSE_OF_RECORD.items():
+        cliffs[site] = theta / hi          # below this share of the course, NO admissible alpha closes it
+    return {
+        "THE_ARITHMETIC_IS_ONE_LINE_AND_NEEDS_NO_SWEEP": (
+            "Radiation is linear in the radiosensitivity and logs are linear in dose, so a field cut "
+            "to a share f of its course moves EVERY row's threshold to theta/f. One division per "
+            "row, exact, and no Monte Carlo has anything to add to it."),
+        "share_of_the_admissible_range_each_row_closes_over": shares,
+        "*** THE CLIFF PER ROW: THE SHARE OF THE COURSE BELOW WHICH NO ADMISSIBLE RADIOSENSITIVITY "
+        "CLOSES IT ***": cliffs,
+        "*** WHAT THE RE-GRADING CHANGES ABOUT THE TRADE, AND IT IS A REAL LIMIT ***": (
+            f"Brain tissue and the spine go from closing over "
+            f"{100 * shares[1.0]['brain tissue']:.0f} per cent of the admissible range to nothing at "
+            f"all once the course falls below {cliffs['brain tissue']:.2f} of itself. The eye and "
+            f"bone survive much further down ({cliffs['uveal / choroidal']:.2f} and "
+            f"{cliffs['bone']:.2f}), and the periarticular row survives almost any cut "
+            f"({cliffs['periarticular / synovial']:.2f}). SO THE TRADE IS NOT FREE AT THE SITES THE "
+            f"FIELD CARRIES, AND IT IS THE SPINE THAT PAYS FIRST -- the spine has no second closer "
+            f"of any kind, in hand or forward, and nothing in the consolidation's arithmetic reaches "
+            f"it, because an intracranial effector product is not a spinal one."),
+        "*** THE HONEST SHAPE OF IT: A FIFTH OFF THE COURSE COSTS REAL ROBUSTNESS AND NO ROW ***": (
+            f"At nine tenths of the course brain tissue still closes over "
+            f"{100 * shares[0.9]['brain tissue']:.0f} per cent of the range and at four fifths over "
+            f"{100 * shares[0.8]['brain tissue']:.0f} per cent, against "
+            f"{100 * shares[1.0]['brain tissue']:.0f} now. NO ROW IS LOST DOWN TO "
+            f"{cliffs['clear fluid, bottom of its burden range']:.2f} OF THE COURSE, and what is "
+            f"spent is robustness rather than a verdict. Reported as thin and not as comfortable: "
+            f"these are shares of an input's range and never shares of dogs."),
+        "not_claimed": (
+            "The two fluid rows at the top of their burden range already fail over the whole "
+            "admissible range at the FULL course, so the trade neither helps nor harms them, and "
+            "they are shown here only so the table is not read as a list of rows in play. No verdict "
+            "of record moves and the adopted field is unchanged."),
+    }
+
+def the_two_verdicts_side_by_side_with_the_exchange_priced() -> dict:
+    """The in-hand verdict as it stands and the forward route's own verdict beside it.
+
+    The tracks rule forbids one moving the other's total. It does not forbid computing the exchange,
+    and declining to compute it was my own reading of the rule rather than the rule.
+    """
+    regrade = the_programme_re_graded_over_a_reduced_field()
+    trade = the_field_traded_against_the_consolidation_on_one_axis()
+    shares = regrade["share_of_the_admissible_range_each_row_closes_over"]
+    rows = trade["the_trade_by_share_of_the_course_kept"]
+    long_window = max(ENGRAFTED_PERSISTENCE_DAYS)
+    full_rate = rows[1.0]["rate_needed_per_day"][long_window]
+    priced = {}
+    for keep in (0.8, 0.6, 0.4):
+        priced[keep] = {
+            "points_of_range_the_field_loses_on_brain_tissue": round(
+                100 * (shares[1.0]["brain tissue"] - shares[keep]["brain tissue"]), 1),
+            "per_cent_more_rate_the_consolidation_needs": round(
+                100 * (rows[keep]["rate_needed_per_day"][long_window] / full_rate - 1), 1),
+            "share_of_the_late_axis_freed": round(
+                rows[keep]["freed_share_of_the_late_axis"], 2),
+        }
+    return {
+        "THE_VERDICT_IN_HAND, UNCHANGED AND NOT TRADED AGAINST ANYTHING": (
+            f"Brain tissue closes on the field over the upper "
+            f"{100 * shares[1.0]['brain tissue']:.0f} per cent of the admissible radiosensitivity and "
+            f"is open over the bottom {100 * (1 - shares[1.0]['brain tissue']):.0f}. That is the "
+            f"verdict of record, it rests on an agent the programme already gives, and nothing below "
+            f"moves it."),
+        "THE_FORWARD_ROUTES_OWN_VERDICT, BESIDE IT AND ON ITS OWN TRACK": (
+            "A consolidation by a living effector carries brain tissue over the WHOLE admissible "
+            "range on capacity -- it does not depend on the radiosensitivity at all, which is why it "
+            "is the second covering this site wanted. OPEN, BY HOST BIOLOGY: persistence must reach "
+            "the window, and an arrived effector must retain more than a fortieth of its measured "
+            "per-cell killing. Neither is measured in brain tissue in any species. IT IS A FORWARD "
+            "ROUTE WITH TWO OPEN CONDITIONS, NOT A CLOSURE, and it is not added to the in-hand count."),
+        "*** THE EXCHANGE, PRICED IN BOTH CURRENCIES, WHICH IS THE CORRECTION TO MY OWN REPORT ***": (
+            "I said the exchange rate 'runs the favourable way'. IT RUNS FAVOURABLY FOR THE "
+            "CONSOLIDATION AND I DID NOT PRICE WHAT THE FIELD LOSES. Both sides, now: cutting a fifth "
+            f"off the course frees {priced[0.8]['share_of_the_late_axis_freed']:.2f} of the late axis "
+            f"and costs the consolidation "
+            f"{priced[0.8]['per_cent_more_rate_the_consolidation_needs']:.0f} per cent more rate -- "
+            f"AND COSTS THE FIELD "
+            f"{priced[0.8]['points_of_range_the_field_loses_on_brain_tissue']:.0f} POINTS OF THE "
+            f"RANGE IT CLOSES BRAIN TISSUE OVER, and the same again on the spine. The trade is cheap "
+            "for the forward route and dear for the one in hand, which is the opposite emphasis from "
+            "the one I gave it."),
+        "the_exchange_by_share_of_the_course_kept": priced,
+        "*** AND THE SPINE IS WHAT DECIDES IT, NOT BRAIN TISSUE ***": (
+            "Brain tissue has a forward covering to fall back on. THE SPINE HAS NONE -- not in hand "
+            "beyond the field, not forward, and an intracranial effector product does not reach it. "
+            "So every gray traded away at the brain costs the spine range it cannot buy back from "
+            "anywhere, and the row that would pay for this trade is not the row it is meant to help. "
+            "THAT IS THE ARGUMENT AGAINST THE TRADE AND IT IS STRONGER THAN THE AXIS ARITHMETIC FOR "
+            "IT. A block that closes one site while opening another has closed nothing."),
+        "WHAT_WOULD_MAKE_THE_TRADE_WORTH_TAKING": (
+            "A field split that cuts dose at the BED while holding the spinal and whole-brain dose, "
+            "since the bed is the compartment at its ceiling and the spine's threshold is carried by "
+            "a different part of the same course. That is a planning question with a computable "
+            "answer and it is NOT SCORED HERE. Until it is, the trade is computed and not "
+            "recommended, and the adopted field stands."),
+        "not_claimed": (
+            "No count moves and no agent changes track. The in-hand verdict is quoted from the "
+            "re-grading at the full course and the forward verdict from the route's own conditions; "
+            "the two are never summed."),
+    }

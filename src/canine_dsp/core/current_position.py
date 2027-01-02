@@ -125,6 +125,9 @@ def _the_two_axes_missed_entirely() -> dict:
     fn = thm.what_loss_of_function_at_arrival_would_break_the_door()
     pair = thm.the_pair_charged_and_what_the_field_leaves_on_that_axis()
     trade = thm.the_field_traded_against_the_consolidation_on_one_axis()
+    spatial = thm.the_axis_has_no_spatial_dimension_and_that_is_why_my_number_moved()
+    regrade = thm.the_programme_re_graded_over_a_reduced_field()
+    both = thm.the_two_verdicts_side_by_side_with_the_exchange_priced()
     from . import before_it_is_reported as bir
     gate = bir.the_gate_run_over_everything_standing()
     order = bir.the_order_of_work_checked()
@@ -153,6 +156,34 @@ def _the_two_axes_missed_entirely() -> dict:
             derived["WHAT_THE_ROUTE_THEREFORE_TURNS_ON, AND IT IS NOT POTENCY OR DELIVERY"],
         "the_consolidation_routes_verdict_and_its_sub_kind":
             derived["*** THE VERDICT, AND ITS SUB-KIND IS THE POINT ***"],
+        "the_normal_brain_axis_has_no_spatial_dimension":
+            spatial["*** THE DEFECT, AND IT IS THE FOURTH OF ONE FAMILY ON THIS LINE ***"],
+        "why_the_room_figure_moved_three_times":
+            spatial["*** AND IT IS WHY MY OWN FIGURE MOVED THREE TIMES TONIGHT, WHICH WAS NOT THE "
+                    "MEDICINE ***"],
+        "which_compartment_each_harm_lands_in":
+            spatial["WHICH_COMPARTMENT_EACH_HARM_ACTUALLY_LANDS_IN"],
+        "what_the_spatial_gap_does_not_licence":
+            spatial["WHAT_IT_DOES_NOT_LICENCE"],
+        "the_cliff_per_field_carried_row":
+            regrade["*** THE CLIFF PER ROW: THE SHARE OF THE COURSE BELOW WHICH NO ADMISSIBLE "
+                    "RADIOSENSITIVITY CLOSES IT ***"],
+        "what_the_re_grading_changes_about_the_trade":
+            regrade["*** WHAT THE RE-GRADING CHANGES ABOUT THE TRADE, AND IT IS A REAL LIMIT ***"],
+        "a_fifth_off_the_course_costs_robustness_and_no_row":
+            regrade["*** THE HONEST SHAPE OF IT: A FIFTH OFF THE COURSE COSTS REAL ROBUSTNESS AND "
+                    "NO ROW ***"],
+        "the_in_hand_verdict_for_brain_tissue":
+            both["THE_VERDICT_IN_HAND, UNCHANGED AND NOT TRADED AGAINST ANYTHING"],
+        "the_forward_routes_own_verdict_beside_it":
+            both["THE_FORWARD_ROUTES_OWN_VERDICT, BESIDE IT AND ON ITS OWN TRACK"],
+        "the_exchange_priced_in_both_currencies":
+            both["*** THE EXCHANGE, PRICED IN BOTH CURRENCIES, WHICH IS THE CORRECTION TO MY OWN "
+                 "REPORT ***"],
+        "the_spine_is_what_decides_the_trade":
+            both["*** AND THE SPINE IS WHAT DECIDES IT, NOT BRAIN TISSUE ***"],
+        "what_would_make_the_trade_worth_taking":
+            both["WHAT_WOULD_MAKE_THE_TRADE_WORTH_TAKING"],
         "the_question_the_harm_refusal_skipped":
             trade["*** THE QUESTION MY OWN REFUSAL SKIPPED ***"],
         "the_adopted_plan_sits_exactly_on_its_late_brain_ceiling":
