@@ -13626,3 +13626,72 @@ formulation of **one** non-gated small molecule, plus a cumulative-toxicity anch
 domain — a far smaller object, and a different search.
 
 Theorems 153, live claims 499. Brain tissue and the spine both open.
+
+## 2027-01-03 11:05 — THE 1.090x IS WITHDRAWN: IT MIXED THE TWO TRACKS
+
+**The figure in the section above is wrong and this is the correction.** Parthenolide / DMAPT carries
+`obtainable=False`, and it was **26.3%** of the 0.02660. This project counts agents in hand and
+forward-buildable constructs on tracks that cannot move each other's totals, so that was never an in-hand
+figure.
+
+| | logs/day | vs bar |
+|---|---|---|
+| **in hand** — sulfasalazine, hydroxychloroquine, lipophilic statin | **0.01960** | **0.803× — FAILS** |
+| forward — parthenolide / DMAPT, on its own track | 0.00700 | 0.287× alone |
+| *the two summed, as I reported them* | *0.02660* | *1.090×* |
+
+**Third self-caught error of this stretch and all three ran the same way** — the LOCAL access tier priced
+against systemic harm profiles, a spurious `ln10`, and now a mixed track. A figure that improves a row is
+the one to re-derive, because nothing in the arithmetic objects.
+
+**And the in-hand remainder is worse placed than the mixed figure was.** The statin is 28.6% of it and
+hydroxychloroquine 35.7%, **together 64.3%**, and those two are the antagonistic pair. Take the pair out
+and sulfasalazine stands alone at 0.287×. **So the route is not short by a margin a better figure closes.
+It is short by a factor of 1.25 with two thirds of its supply inside a reported reversal.**
+
+### The gate flag is a field default, not a judgement
+
+`regimen.Agent` declares `division_gated: bool = True`, so **every agent reads gated unless a session wrote
+otherwise**. Censusing the flag against each agent's own axis and note finds exactly one contradiction: the
+**CSF1R inhibitor** sits on axis `LINEAGE_SURVIVAL`, and its own note says it "removes a survival input" and
+is "not a serial block that can be bypassed downstream", **while its flag says division-gated**. Withdrawal
+of a survival signal kills a cell that is not dividing — that is what a survival dependency means, and it
+is the opposite of a division gate.
+
+**Correcting it closes nothing, which is why it is recorded as a correction to a bound rather than as
+progress.** The agent carries `obtainable=False` ("Brain-penetrant class member exists (BLZ945) with no
+ratio ever published. NOT OBTAINABLE"). At local access its stored potency would be 0.20000/day, **8.2× the
+bar on its own, and it stays on the forward track where it cannot be added to the in-hand 0.01960.** The
+favourable reading here is precisely the track mix this section opens by withdrawing. **The flag is left as
+stored**: flipping it would move a forward agent's arithmetic on the strength of a mechanism argument, and
+this row already holds that a favourable mechanism argument is the shape to distrust.
+
+### The delivery object the redirect asked for exists, in dogs, and carries no kill
+
+The section above said this row needs an intrathecal formulation of one non-gated agent rather than a
+sustained-release depot. An antisense oligonucleotide is non-gated by mechanism — transcript knockdown does
+not wait for mitosis — and the route is measured in the right species. According to PubMed, PMID 41216427
+([DOI](https://doi.org/10.1016/j.omtn.2025.102742)), read in full: canine direct-to-CSF MALAT1 ASO,
+**93–96% knockdown across cortical regions at 15 mg**, deep regions 76.5–93.5% at 25 mg, **unilateral
+dosing giving bilateral distribution and knockdown** — which answers the geometry objection that refuses
+every focal route on this line — tissue 41.3 µg/g in hippocampus against 13.6 in thoracic and lumbar cord,
+well tolerated with transient hindlimb weakness the only agent-related sign and **absent over a 6-hour or
+40-hour infusion**, and ASOs carry "a long terminal half-life in CNS tissues", **which is the duty-cycle
+answer with no depot at all**.
+
+**What it does not supply, and the list is decisive.**
+
+1. **No kill of any kind.** MALAT1 is a ubiquitously expressed long non-coding RNA chosen **as a surrogate**
+   to measure delivery. The paper measures knockdown of a transcript and no cell death anywhere. Under this
+   line's first rule, a 95% knockdown enters no kill rate.
+2. Single dose, one time point at 14 days. The authors' expectation about repeat dosing is drawn from a
+   di-siRNA paper and is an argument, not a measurement.
+3. The thalamus stays at **45%** at the top dose.
+4. **A new charge nobody has priced:** the implanted lumbar catheter was **misplaced into the epidural space
+   in 3 of 4 animals**, forcing that arm to be re-run at another facility by lumbar puncture, and two
+   further animals were removed as intraventricular mis-doses. A route whose placement failed in three of
+   four attempts in its own validating study cannot be priced at its nominal access here.
+5. n = 2–4 per group, and the authors name their own most significant limitation as a dose too high to
+   resolve regional differences.
+
+Theorems 154, live claims 508. Brain tissue and the spine both open.

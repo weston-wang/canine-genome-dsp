@@ -6506,3 +6506,65 @@ def test_the_intrathecal_safety_anchor_is_short_term_and_the_overestimate_stays_
         "if the dose-limiting event ever stops being a cumulative injury, the time-domain "
         "argument no longer applies and the theorem must be re-read"
     )
+
+
+def test_the_routes_supply_is_split_by_track_and_the_in_hand_half_fails():
+    """Why 1.090x is withdrawn: it summed tracks this project keeps apart.
+
+    Asserts the SPLIT and the FAILURE, not the values -- if a session ever makes the forward
+    member obtainable, that is a real change and this guard should be re-read rather than
+    silently satisfied by a larger total.
+    """
+    import math
+    from canine_dsp.core import catalogue as cat, delivery as dl
+    from canine_dsp.core import radiation_depth as rd, escape_by_escape as ebe
+    bar = (6.5 + cat.GROWTH_PER_DAY * rd.COURSE_DAYS / math.log(10)) / ebe.WINDOW_DAYS
+    in_hand = forward = 0.0
+    for a in cat.agents_in(cat.COMPARTMENTS[0]):
+        if "CD204" in a.name or a.division_gated:
+            continue
+        out = dl.INTRATHECAL_BOLUS.apply(a, disease_is_diffuse=True)
+        if out is None:
+            continue
+        k = out.potency * out.access * out.duty
+        if out.obtainable:
+            in_hand += k
+        else:
+            forward += k
+    assert forward > 0.0, (
+        "the forward track is non-empty on this route; if it empties, the withdrawal this "
+        "theorem records no longer has a subject and must be re-read"
+    )
+    assert in_hand < bar, (
+        "THE IN-HAND SET FAILS. The reported 1.090x was in_hand + forward, which this project "
+        "forbids: the two tracks cannot move each other's totals"
+    )
+    assert in_hand + forward > bar, (
+        "and the mixed sum did clear, which is exactly why the mix was not visible as an error"
+    )
+
+
+def test_the_division_gate_is_a_field_default_so_gated_is_the_unwritten_state():
+    """The gate flag cannot be read as a recorded judgement, which is the defect named.
+
+    Also pins the one contradiction and the reason correcting it closes nothing, so a later
+    session cannot flip the flag and collect the kill.
+    """
+    import dataclasses
+    from canine_dsp.core import catalogue as cat, regimen
+    field = next(f for f in dataclasses.fields(regimen.Agent) if f.name == "division_gated")
+    assert field.default is True, (
+        "gated is the DEFAULT, so an agent reads gated whether or not anybody decided it"
+    )
+    csf = next(a for a in cat.agents_in(cat.LOCAL) if "CSF1R" in a.name)
+    assert csf.axis.name == "LINEAGE_SURVIVAL" and csf.division_gated, (
+        "the one agent whose axis names survival while its flag names division"
+    )
+    assert "survival input" in csf.note.lower(), (
+        "the contradiction is with the agent's OWN note, not with an outside argument"
+    )
+    assert csf.obtainable is False, (
+        "and this is why the correction closes nothing: it is a FORWARD agent, so flipping "
+        "the flag would credit an in-hand row with forward arithmetic -- the same track mix "
+        "the companion guard withdraws"
+    )

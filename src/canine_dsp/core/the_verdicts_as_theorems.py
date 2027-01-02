@@ -7824,8 +7824,8 @@ def the_interstitial_route_scored_against_brain_tissue() -> dict:
 #: 100 rather than 99 because the census function below is itself one of them, and it is reached.
 #: That is the only legitimate reason this number moves; every other movement means a proposition
 #: was added or lost and the census must be re-run rather than the constant edited.
-PUBLIC_THEOREMS = 153
-THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 153
+PUBLIC_THEOREMS = 154
+THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 154
 THEOREMS_STILL_OWED_A_CONSUMER = 0
 
 
@@ -11641,6 +11641,85 @@ def the_only_obtainable_route_into_the_compartment_was_refused_against_the_wrong
         "the agents measured": "cytarabine and methotrexate, neither of them one of the four",
         "what it changes": "the row does not need a sustained depot; it needs one intrathecal non-gated formulation",
         "verdict": "OPEN -- the route is better than the record said and still does not close it",
+    }
+
+
+def the_route_figure_mixed_the_two_tracks_and_the_gate_flag_is_a_dataclass_default():
+    """THE 1.090x IS WITHDRAWN. IT SUMMED AN IN-HAND AGENT SET WITH A FORWARD ONE.
+
+    *** parthenolide / DMAPT carries obtainable=False, and it was 26.3% of the 0.02660. This
+    project counts agents in hand and forward-buildable constructs on tracks that cannot move
+    each other's totals, so that figure was never an in-hand figure. CORRECTED: on the
+    obtainable intrathecal bolus route the IN-HAND non-gated set gives 0.01960 logs/day =
+    0.803x the bar, AND IT FAILS. The forward member contributes 0.287x on its own track. ***
+    Third self-caught error of this stretch and all three ran the same way -- the LOCAL access
+    tier priced against systemic harm, a spurious ln10, and now a mixed track. A figure that
+    improves a row is the one to re-derive, because nothing in the arithmetic objects.
+
+    AND THE IN-HAND REMAINDER IS WORSE PLACED THAN THE MIXED ONE WAS. The statin is 28.6% of
+    it and hydroxychloroquine 35.7%, TOGETHER 64.3%, and those two are the antagonistic pair.
+    Take the pair out and sulfasalazine stands alone at 0.287x. So the in-hand route is not
+    short by a margin that a better figure closes; it is short by a factor of 1.25 with two
+    thirds of its supply inside a reported reversal.
+
+    THE SECOND FINDING, AND IT IS A FIELD DEFAULT READING AS A JUDGEMENT. regimen.Agent
+    declares `division_gated: bool = True`, SO EVERY AGENT IS GATED UNLESS A SESSION WROTE
+    OTHERWISE. Censusing the flag against each agent's own axis and note finds exactly one
+    contradiction: the CSF1R inhibitor sits on axis LINEAGE_SURVIVAL, its note says in its own
+    words that it "removes a survival input" and is "not a serial block that can be bypassed
+    downstream", AND ITS FLAG SAYS DIVISION-GATED. Withdrawal of a survival signal kills a
+    cell that is not dividing -- that is what a survival dependency means, and it is the
+    opposite of a division gate. The flag is the dataclass default, not a decision anybody
+    recorded. Same family as a boolean standing where the model computes a price, and as a
+    count typed from habit: THE DEFECT IS A DEFAULT THAT CANNOT BE DISTINGUISHED FROM A
+    FINDING.
+
+    *** AND CORRECTING IT CLOSES NOTHING, WHICH IS WHY IT IS RECORDED AS A CORRECTION TO A
+    BOUND AND NOT AS PROGRESS. The agent carries obtainable=False -- "Brain-penetrant class
+    member exists (BLZ945) with no ratio ever published. NOT OBTAINABLE." At LOCAL access its
+    stored potency would be 0.20000/day, 8.2x the bar on its own, AND IT STAYS ON THE FORWARD
+    TRACK WHERE IT CANNOT BE ADDED TO THE IN-HAND 0.01960. The favourable reading is exactly
+    the track mix this theorem opens by withdrawing. *** The flag is left as stored: flipping
+    it would move a forward agent's arithmetic on the strength of a mechanism argument, and
+    this row already holds that a favourable mechanism argument is the shape to distrust.
+
+    THE THIRD FINDING: THE DELIVERY OBJECT THE REDIRECT ASKED FOR EXISTS, IN DOGS, AND CARRIES
+    NO KILL. The preceding theorem said this row needs an intrathecal formulation of one
+    non-gated agent rather than a sustained-release depot. An antisense oligonucleotide is
+    non-gated by mechanism -- transcript knockdown does not wait for mitosis -- and the route
+    is measured in the right species: PMID 41216427, DOI 10.1016/j.omtn.2025.102742, read in
+    full. Canine, direct-to-CSF MALAT1 ASO. 93-96% knockdown across cortical regions at 15 mg;
+    at 25 mg the deep regions reach 76.5-93.5%; UNILATERAL dosing gives BILATERAL distribution
+    and knockdown, which answers the geometry objection that refuses every focal route here;
+    tissue 41.3 ug/g in hippocampus against 13.6 in thoracic and lumbar cord; well tolerated
+    with transient hindlimb weakness the only agent-related sign, ABSENT over a 6-h or 40-h
+    infusion; and ASOs have "a long terminal half-life in CNS tissues", which is the duty-cycle
+    answer without any depot.
+
+    WHAT IT DOES NOT SUPPLY, AND THE LIST IS DECISIVE. (1) NO KILL OF ANY KIND. MALAT1 is a
+    ubiquitously expressed long non-coding RNA chosen AS A SURROGATE to measure delivery; the
+    paper measures knockdown of a transcript and no cell death anywhere. Under this line's
+    first rule a 95% knockdown enters no kill rate. (2) Single dose, one time point at 14 days;
+    the authors' expectation of repeat-dose behaviour is drawn from a di-siRNA paper and is an
+    argument, not a measurement. (3) The thalamus stays at 45% at the top dose. (4) A NEW
+    CHARGE NOBODY HAS PRICED: the implanted lumbar catheter was MISPLACED INTO THE EPIDURAL
+    SPACE IN 3 OF 4 ANIMALS, forcing that arm to be re-run at another facility by lumbar
+    puncture, and two more animals were removed as intraventricular mis-doses. A route whose
+    placement failed in three of four attempts in its own validating study is not a route this
+    line may price at its nominal access. (5) n = 2-4 per group, and the authors name their
+    own most significant limitation as a dose too high to resolve regional differences.
+    """
+    return {
+        "withdrawn": "1.090x summed an in-hand set with a forward agent and is not an in-hand figure",
+        "corrected in hand": "0.01960 logs/day = 0.803x the bar, FAILS; forward member 0.287x on its own track",
+        "what carries the remainder": "statin 28.6% + hydroxychloroquine 35.7% = 64.3%, the antagonistic pair",
+        "the flag": "regimen.Agent.division_gated defaults True, so gated is the unwritten state",
+        "the one contradiction": "CSF1R inhibitor, axis LINEAGE_SURVIVAL, note says it removes a survival input",
+        "why correcting it closes nothing": "obtainable=False, so it stays on the forward track",
+        "the delivery object": "canine direct-to-CSF ASO, 93-96% cortical knockdown, unilateral dose bilateral effect",
+        "what the ASO paper does not supply": "any kill; MALAT1 is a surrogate chosen for being everywhere",
+        "the charge it adds": "lumbar catheter misplaced into the epidural space in 3 of 4 animals",
+        "verdict": "OPEN -- and short by a factor, not by a margin",
     }
 
 
