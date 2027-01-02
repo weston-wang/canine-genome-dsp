@@ -443,6 +443,19 @@ def verdict(n: int = 4000, seed: int = 41, robustness: bool = False) -> dict:
         _p60["THE_DEMETHYLASE_INHIBITOR"]["the_inequality"]
     _fwd["the_governed_half_of_the_shelf_has_one_candidate_with_a_measurement"] = \
         _p60["WHAT_THIS_DOES_TO_THE_SHELF"]
+    # THE GATE MUST REACH THE VERDICT, OR IT IS THE DEFECT IT EXISTS TO STOP. The uncalled-function
+    # guard caught this: the gate was written, tested, and called by nothing in the computation
+    # path -- a function that grades what may be reported, which no report read. Wired here rather
+    # than declared uncalled, because declaring it would have been the same omission with a label.
+    from canine_dsp import hsa_report_gate as _RG
+    _gate = _RG.the_report_gate()
+    out["what_may_be_reported_as_a_result"] = _gate["may_be_reported_as_a_result"]
+    out["what_must_be_labelled_provisional"] = {
+        k: v["fails"] for k, v in _gate["must_be_labelled_provisional"].items()}
+    out["the_corrections_sweep_is_run_but_not_cleared"] = \
+        _gate["THE_CORRECTIONS_CONDITION_IS_RUN_BUT_NOT_CLEARED"]
+    out["what_the_withdrawal_census_says_the_cause_is"] = \
+        _gate["WHAT_THE_CENSUS_SAYS_THE_CAUSE_IS"]
     out["forward_track_for_the_brain_row"] = _fwd
     _p52 = P.p52_the_body_window()
     out["body_rows"]["the_body_window"] = _p52
