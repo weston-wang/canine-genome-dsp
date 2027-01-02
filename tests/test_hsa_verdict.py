@@ -3215,3 +3215,70 @@ def test_the_licensed_canine_radiosensitiser_is_refused_for_reasons_that_survive
 
     # And the verdict must not have been moved by any of it.
     assert "NO ROW VERDICT MOVES" in entry["verdict"]
+
+
+def test_the_radioligand_target_is_graded_on_a_cell_denominator_and_both_ends_are_reported():
+    """P80. The alpha radioligand is the one class that inherits nothing from this row's repair or
+    replication ceilings, so the verdict must carry what actually bounds it rather than its median.
+
+    Five assertions, each a reason rather than a value:
+
+    (a) BOTH ENDS REACH THE VERDICT. The entry used to carry the median and the two closing shares
+        and not the 5th percentile. The median is above the selectivity lever and the 5th
+        percentile is below it, so omitting one end decides the answer. The guard fails if the
+        unfavourable end ever stops being reported.
+    (b) THE MEDIAN IS NOT READ AS THE VERDICT. The p5 must stay below the easiest lever
+        requirement, because that is what keeps this a forward-track class rather than a closer. If
+        an edit ever lifts it above, the row must be re-scored rather than left as it stands.
+    (c) THE TARGET IS GRADED ON A CELL DENOMINATOR. "n of n tumours positive" is a tumour
+        denominator and the coverage theorem needs cells; the correction must keep the scoring
+        protocol's own cell thresholds, because that is where the cell fraction actually lives.
+    (d) ONLY SCORE 3 GUARANTEES MORE THAN HALF THE CELLS. The arithmetic is asserted from the
+        stored counts rather than quoted, so a later edit of the counts cannot leave a stale claim.
+    (e) THE CANINE LUNG CHARGE IS CARRIED AND IS MARKED ON-TARGET. A human harm rate cannot see a
+        canine pulmonary capillary bed that human lung does not have, so the guard fails if the
+        entry stops saying that it is the agent's own mechanism.
+    """
+    from canine_dsp import hsa_reapproach as R
+    from canine_dsp import hsa_verdict as V
+
+    entry = V.verdict()["forward_track_for_the_brain_row"]["barrier_crossing_radioligand"]
+
+    # (a) and (b)
+    p5, p95 = entry["p5_p95_logs_over_four_cycles__THE_END_THIS_ENTRY_USED_TO_OMIT"]
+    assert p5 < entry["median_logs_over_four_cycles"] < p95, "both ends must bracket the median"
+    easiest_lever = 1.93   # logs from elsewhere at R_mech max, slow stratum (see P78)
+    assert p5 < easiest_lever, (
+        "the 5th percentile must stay below the lever, or this class stops being forward-track and "
+        "the brain row has to be re-scored rather than reported unchanged")
+
+    # (c) the scoring protocol's cell thresholds must survive
+    corrected = entry["target_bearing_fraction_corrected"]
+    protocol = corrected["the_cell_fraction_was_in_the_paper_all_along__INSIDE_THE_SCORING_PROTOCOL"]
+    assert "OF CELLS" in protocol, "the cell denominator must be carried, not a tumour count"
+    assert "50%" in protocol
+
+    # (d) recompute the share rather than trusting the prose
+    totals = corrected["the_scores__34_samples_from_27_dogs"]["totals"]
+    per_site = {k: v for k, v in corrected["the_scores__34_samples_from_27_dogs"].items()
+                if k != "totals"}
+    for score in ("score_1", "score_2", "score_3"):
+        assert sum(site[score] for site in per_site.values()) == totals[score], (
+            f"{score} totals must equal the per-site counts; a hand-typed total is the defect the "
+            f"divisor census exists to catch")
+    assert totals["score_1"] + totals["score_2"] + totals["score_3"] == totals["n_samples"]
+    demonstrably_over_half = totals["score_3"] / totals["n_samples"]
+    assert demonstrably_over_half < 0.20, (
+        "only score 3 guarantees strong staining in over half the cells; if that share ever rises "
+        "above a fifth the coverage argument changes and must be re-derived")
+
+    # (e) the canine lung charge, and that it is on-target
+    lung = entry["the_canine_normal_tissue_pattern_differs_in_the_organ_that_binds"]
+    assert lung is R.THE_CANINE_NORMAL_TISSUE_PATTERN_DIFFERS_IN_THE_ORGAN_THAT_BINDS
+    assert "ABSENT" in lung["the_finding"], "the species difference must stay in the entry"
+    assert "cannot be engineered away" in lung[
+        "IT_IS_ON_TARGET__SO_IT_CANNOT_BE_ENGINEERED_AWAY_AT_THIS_TARGET"].lower() or \
+        "A better anti-PSMA" in lung["IT_IS_ON_TARGET__SO_IT_CANNOT_BE_ENGINEERED_AWAY_AT_THIS_TARGET"]
+
+    # and the row must not have moved
+    assert "OPEN ON DELIVERY WITH ONE CLOSER NOW" in entry["the_row_is_unmoved"]["verdict"]

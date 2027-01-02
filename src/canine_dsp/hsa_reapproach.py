@@ -246,9 +246,135 @@ ALPHA_RADIOLIGAND = {
                               "so a cell far from any target-bearing cell is missed. That is the "
                               "DOMINANT UNKNOWN, and a deposit of a few cells is where it is "
                               "smallest.",
-    "target": "detected in every canine sample of this tumour examined (PMID 30601866).",
+    "target": "PSMA. CORRECTED 2027-01-02 -- the previous entry read 'detected in every canine "
+              "sample of this tumour examined (PMID 30601866)', which is TRUE AND IS A TUMOUR "
+              "DENOMINATOR. See TARGET_BEARING_FRACTION_CORRECTED below: the requirement is a "
+              "fraction of CELLS and the paper measures one.",
     "harm": "7 of 106 haematologic in people (PMID 35384462), already on the record; salivary "
-            "glands are the dose-limiting organ in mice (PMID 42038301).",
+            "glands are the dose-limiting organ in mice (PMID 42038301). *** INCOMPLETE FOR THE "
+            "DOG: see THE_CANINE_NORMAL_TISSUE_PATTERN_DIFFERS_IN_THE_ORGAN_THAT_BINDS. ***",
+}
+
+
+# ---------------------------------------------------------------------------------------------
+# P80. THE RADIOLIGAND'S TARGET, READ IN FULL. THREE CORRECTIONS, ALL UNFAVOURABLE, ALL APPLIED.
+# ---------------------------------------------------------------------------------------------
+# Relayed from two lines on 2027-01-02: an alpha emitter is the one candidate that inherits nothing
+# from a replication or repair ceiling, which is what P63(3) used to exclude every other class on
+# this row by proof; its own limit is a 50-100 um range, so the binding unknown becomes the
+# TARGET-BEARING FRACTION; and the caution was that a canine staining result reading "n of n
+# tumours positive" says how many TUMOURS are positive where the requirement needs CELLS.
+#
+# RULE 1 FIRST, AND IT CHANGED THE TASK: this class is NOT unassessed here. hsa_agent_tiers.
+# ASSESSED_SINCE already points at alpha_radioligand(), it is already an ALPHA and not a beta (so
+# the relay's pruning argument is already honoured), and the dose is already swept 3-12 Gy because
+# the decay energies were never looked up. ITS OWN ENTRY ALREADY NAMES THE GEOMETRY INVERSION:
+# "a cell far from any target-bearing cell is missed. That is the DOMINANT UNKNOWN, and a deposit
+# of a few cells is where it is smallest." So the work owed was not to find the class; it was to
+# read the one paper its dominant unknown rests on. THE CAUTION WAS EXACTLY RIGHT.
+#
+# According to PubMed, Dowling, Samuelson, Fadl-Alla, Pondenis, Byrum, Barger & Fan, PLoS One
+# 14(1):e0210297, PMID 30601866, PMC6314605, doi 10.1371/journal.pone.0210297, READ IN FULL.
+TARGET_BEARING_FRACTION_CORRECTED = {
+    "the_cell_fraction_was_in_the_paper_all_along__INSIDE_THE_SCORING_PROTOCOL": (
+        "the IHC score is DEFINED in cell terms: 0 = no staining; 1 = WEAK staining in <= 50% OF "
+        "CELLS; 2 = STRONG staining in <= 50% OF CELLS *OR* weak staining in > 50%; 3 = STRONG "
+        "staining in > 50% OF CELLS. So the quantity the coverage theorem needs is not absent and "
+        "never was -- it is the score's own definition, and reading the paper for 'what fraction of "
+        "cells' instead of 'is it positive' finds it immediately. THIS IS RULE 14 ONE LEVEL IN: "
+        "the proxy was not a different assay, it was the SAME assay read at its own definition."),
+    "the_scores__34_samples_from_27_dogs": {
+        "spleen": {"score_1": 4, "score_2": 9, "score_3": 2},
+        "liver": {"score_1": 5, "score_2": 5, "score_3": 1},
+        "lung": {"score_1": 2, "score_2": 5, "score_3": 1},
+        "totals": {"score_1": 11, "score_2": 19, "score_3": 4, "n_samples": 34, "n_dogs": 27},
+    },
+    "what_that_means_for_coverage__AND_IT_IS_THE_WHOLE_FINDING": (
+        "ONLY SCORE 3 GUARANTEES STRONG STAINING IN MORE THAN HALF THE CELLS, AND THAT IS 4 OF 34 "
+        "SAMPLES (11.8%). Score 1, 11 of 34 (32.4%), is WEAK staining in HALF THE CELLS OR FEWER. "
+        "Score 2 is ambiguous BY CONSTRUCTION between strong-in-<=50% and weak-in->50%, so it "
+        "cannot be read as either without choosing. Against the relayed requirement -- about 10% of "
+        "cells at a 100 um range and about 94% at 50 um -- THE LONG-RANGE END IS PLAUSIBLY MET IN "
+        "MOST SAMPLES AND THE SHORT-RANGE END IS MET IN NONE. So the isotope's range is not a "
+        "detail of the construct, it decides whether the class has a target at all."),
+    "and_the_paper_says_the_heterogeneity_is_WITHIN_samples_too": (
+        "its words: PSMA staining was 'variable and heterogeneous across AND WITHIN tumor samples'. "
+        "A between-sample spread could be handled by selecting dogs; WITHIN-sample heterogeneity is "
+        "precisely what a 50-100 um range cannot tolerate, because the missed cells sit beside the "
+        "hit ones. This is the unfavourable half of the same geometry that makes a SMALL deposit "
+        "favourable, and both halves are now carried."),
+    "the_selectivity_RATIO_is_three_different_numbers_and_the_per_cell_one_is_the_lowest": (
+        "gene expression 2.4-5.3x over normal endothelium; western blot 2.8-5.7x, average 4.2x; "
+        "CONFOCAL FLUORESCENT MICROSCOPY 1.4-1.9x, the paper noting the magnitude was 'less than "
+        "identified by western blot analysis'. *** THE CONFOCAL FIGURE IS THE PER-CELL ONE (stain "
+        "intensity per surface area over 25-50 individual cell counts per well), AND PER-CELL IS "
+        "WHAT AN ALPHA EMITTER NEEDS. *** The entry's 'up to 6-fold' is the abstract's number and "
+        "the 6.64 belongs to CPA, the prostatic-carcinoma POSITIVE CONTROL, not to this tumour. "
+        "1.4-1.9 sits just above this row's impossibility floor of 1.2654 and straddles the easiest "
+        "requirement, 1.3659. SCOPE, STATED: it is an EXPRESSION ratio against normal AORTIC "
+        "endothelium, not a kill ratio and not against BRAIN capillary endothelium, which is "
+        "unmeasured -- so it bounds the class and does not price it."),
+    "the_authors_own_summary": (
+        "'because PSMA is relatively weakly expressed even by cHSA cells'. Their words, in the "
+        "Discussion, about the target this class depends on."),
+}
+
+THE_CANINE_NORMAL_TISSUE_PATTERN_DIFFERS_IN_THE_ORGAN_THAT_BINDS = {
+    "the_finding": (
+        "normal canine tissue microarray, 28 cores: PSMA is expressed in KIDNEY, LIVER, INTESTINAL "
+        "GLANDULAR EPITHELIUM and prostate, which tracks the Human Protein Atlas. ONE DIFFERENCE, "
+        "AND IT IS THE DECISIVE ONE: 'robust PSMA immunoreactivity in THIN WALLED CAPILLARY VESSELS "
+        "making up the PULMONARY ALVEOLAR SPACES in canine lung specimens, a positive staining "
+        "pattern ABSENT in the Human Protein Atlas project', corroborated by RT-PCR on fresh tissue "
+        "and called out again in the Discussion as 'nearly completely absent in human beings'."),
+    "why_this_is_worse_than_a_list_of_normal_organs": (
+        "P62 established that the dose-limiting organ is the organ in the field, and that LUNG is "
+        "what bound the thoracic trial. A systemically injected alpha emitter has no field, so the "
+        "organ it irradiates is the organ that BINDS THE LIGAND -- and in the dog, unlike in people, "
+        "that includes the entire pulmonary capillary bed. For a high-LET emitter the damage is "
+        "nearly irreparable by either pathway, which is exactly what makes the class attractive "
+        "against the tumour and exactly what removes the repair reserve of a normal endothelium."),
+    "IT_IS_ON_TARGET__SO_IT_CANNOT_BE_ENGINEERED_AWAY_AT_THIS_TARGET": (
+        "this is not an off-target effect of a particular construct. The ligand is doing the thing "
+        "it is built to do, on a cell that genuinely carries the antigen. A better anti-PSMA "
+        "construct cannot help; only a different target can. This line's standing rule is to say so "
+        "when a toxicity is the agent's own mechanism, and this is such a case."),
+    "RULE_15__THE_HARM_FIGURE_ON_THE_RECORD_IS_A_HUMAN_ONE_FOR_A_PATTERN_THAT_DIFFERS": (
+        "the entry's harm is '7 of 106 haematologic in people'. A human rate cannot see a canine "
+        "lung capillary bed that human lung does not have. So that figure is not a ceiling for the "
+        "dog and is not transferable on this axis -- it bounds the HAEMATOLOGIC axis only. The "
+        "canine lung charge has NO rate at all and is recorded as such, not swept flat."),
+    "the_counterweight__CARRIED_AND_BOUNDED": (
+        "the same paper reports that a cHSA xenograft given doxorubicin nanoparticles decorated with "
+        "PSMA-targeting aptamers showed 'no histologic evidence of organ toxicity' despite normal-"
+        "tissue expression. IT DOES NOT BOUND THIS: it is a chemotherapeutic payload rather than a "
+        "high-LET emitter, the readout is histology rather than function, and it is a MOUSE -- "
+        "whose lung, on this paper's own comparison, follows the human pattern and is PSMA-"
+        "negative. So the one species in which this was tested is the one that cannot show the "
+        "effect. Recorded so a later pass does not read it as reassurance."),
+}
+
+THE_ROW_IS_UNMOVED_AND_THAT_SENTENCE_IS_THE_WHOLE_REPORT = {
+    "verdict": (
+        "THE BRAIN ROW WAS OPEN ON DELIVERY WITH ONE CLOSER BEFORE THIS AND IS OPEN ON DELIVERY "
+        "WITH ONE CLOSER NOW. The alpha radioligand stays on the FORWARD track, where it already "
+        "was, and cannot move the in-hand verdict."),
+    "what_changed_is_the_reading_not_the_state": (
+        "its median of about 2.97 logs over four cycles exceeds the 1.93-2.37 logs the selectivity "
+        "lever needs, which is why it was worth chasing. But the 5th percentile is 0.69 LOGS, below "
+        "the lever at every stratum, and a median is not a closure -- rule 18(b). The share of the "
+        "prior reaching 3 logs is 0.496 and 6 logs 0.250, and those are robustness, never dogs."),
+    "and_the_prior_should_now_be_WIDER_not_narrower": (
+        "the corrections above bear on the unfavourable end: a per-cell selectivity of 1.4-1.9 "
+        "rather than 'up to 6', a cell-coverage fraction demonstrably above half in 4 of 34 samples, "
+        "and within-sample heterogeneity at the scale of the particle range. NOT RE-PARAMETERISED "
+        "HERE: moving the sweep on the strength of an expression ratio that is not a kill ratio "
+        "would be tuning. What is recorded is the DIRECTION and the reason."),
+    "what_would_actually_decide_it": (
+        "not a new agent and not a better construct: the fraction of CELLS in an occult deposit "
+        "carrying the antigen, at the resolution of the particle range, and a canine lung dose. The "
+        "first has a proxy that has now been read; the second has no rate in any species that "
+        "carries the canine pattern."),
 }
 
 

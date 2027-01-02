@@ -10079,3 +10079,74 @@ this branch**. A local name that shares a proof's name is not that proof's outpu
 planted violation of the new guard silently failed to match**, so the guard passed and would have
 been recorded as validated on a vacuous plant; caught by checking the plant had landed before
 trusting the result. The guard now demonstrably fails on a violation and passes without it.
+
+### P80. The radioligand's target, read in full: three corrections, all unfavourable, all applied
+
+Two lines relayed the same point on 2027-01-02: an **alpha emitter** is the one candidate that
+inherits nothing from a replication or repair ceiling, which is exactly what P63(3) used to exclude
+every other class on this row by proof. Its own limit is a 50–100 µm range, so the binding unknown
+becomes the **target-bearing fraction** — and the caution was that a canine staining result reading
+"n of n tumours positive" says how many *tumours* are positive where the requirement needs *cells*.
+
+**Rule 1 first, and it changed the task.** This class is not unassessed here. `hsa_agent_tiers`
+already points at `alpha_radioligand()`, it is already an **alpha** and not a beta (so the pruning
+argument is already honoured), and the dose is already swept 3–12 Gy because the decay energies were
+never looked up. Its own entry already names the geometry inversion: *"a cell far from any
+target-bearing cell is missed. That is the dominant unknown, and a deposit of a few cells is where it
+is smallest."* So the work owed was not to find the class but to read the one paper its dominant
+unknown rests on. **The caution was exactly right.**
+
+According to PubMed, Dowling et al., *PLoS One* 14(1):e0210297, PMID 30601866, PMC6314605,
+[DOI](https://doi.org/10.1371/journal.pone.0210297), read in full. The target is **PSMA**.
+
+**1. The cell fraction was in the paper all along, inside the scoring protocol.** The IHC score is
+*defined* in cell terms: 0 = no staining; 1 = weak staining in **≤50% of cells**; 2 = strong staining
+in ≤50% of cells *or* weak in >50%; 3 = strong staining in **>50% of cells**. Rule 14 one level in —
+the proxy was not a different assay, it was the same assay read at its own definition. Scores over 34
+samples from 27 dogs: spleen 4/9/2, liver 5/5/1, lung 2/5/1, so **score 1 in 11, score 2 in 19, score
+3 in 4**. Only score 3 guarantees strong staining in more than half the cells, and that is **4 of 34
+(11.8%)**; score 2 is ambiguous by construction. Against the relayed requirement — about 10% of cells
+at a 100 µm range and about 94% at 50 µm — the long-range end is plausibly met in most samples and
+**the short-range end is met in none**, so the isotope's range decides whether the class has a target
+at all. And the paper says the staining is *"variable and heterogeneous across **and within** tumor
+samples"*: between-sample spread could be handled by selecting dogs, but within-sample heterogeneity
+is precisely what a 50–100 µm range cannot tolerate.
+
+**2. The canine normal-tissue pattern differs in the organ that binds.** PSMA is expressed in kidney,
+liver, intestinal glandular epithelium and prostate, tracking the Human Protein Atlas — with one
+difference, and it is decisive: *"robust PSMA immunoreactivity in thin walled capillary vessels making
+up the pulmonary alveolar spaces in canine lung specimens, a positive staining pattern **absent** in
+the Human Protein Atlas project"*, corroborated by RT-PCR. P62 established that the dose-limiting
+organ is the organ in the field and that **lung** bound the thoracic trial; a systemically injected
+alpha emitter has no field, so the organ it irradiates is the organ that binds the ligand — and in the
+dog that includes the whole pulmonary capillary bed. **It is on-target**, so a better anti-PSMA
+construct cannot help; only a different target can. And by rule 15 the record's harm figure, *7 of 106
+haematologic in people*, cannot see a canine capillary bed that human lung does not have: it bounds
+the haematologic axis only, and the canine lung charge has **no rate in any species that carries the
+canine pattern**. The counterweight is carried and bounded: the same paper reports a cHSA xenograft
+given PSMA-aptamer doxorubicin nanoparticles with no histologic organ toxicity, but that is a
+chemotherapeutic payload, a histologic readout, and a **mouse** — whose lung follows the human,
+PSMA-negative pattern, so the one species tested is the one that cannot show the effect.
+
+**3. Our own entry was quoting the flattering half of three different measurements.** Gene expression
+2.4–5.3×, western blot 2.8–5.7× (average 4.2×), **confocal fluorescent microscopy 1.4–1.9×** — the
+paper noting the magnitude was "less than identified by western blot analysis". The confocal figure is
+the **per-cell** one, and per-cell is what an alpha emitter needs. The entry's "up to 6-fold" is the
+abstract's number and the 6.64 belongs to CPA, the prostatic-carcinoma *positive control*. 1.4–1.9
+sits just above this row's impossibility floor of 1.2654 and straddles the easiest requirement,
+1.3659. Scope stated: it is an expression ratio against normal *aortic* endothelium, not a kill ratio
+and not against brain capillary endothelium, so it bounds the class and does not price it. The
+authors' own Discussion: *"because PSMA is relatively weakly expressed even by cHSA cells"*.
+
+**The row is unmoved, and that sentence is the whole report.** Open on delivery with one closer
+before, open on delivery with one closer now. What changed is the reading: the median of ~2.97 logs
+over four cycles exceeds the 1.93–2.37 logs the selectivity lever needs, which is why it was worth
+chasing, but **the 5th percentile is 0.69 logs**, below the lever at every stratum. A median is not a
+closure. The prior should now be wider at its unfavourable end, not narrower — not re-parameterised
+here, because moving a sweep on an expression ratio that is not a kill ratio would be tuning; the
+direction and the reason are recorded instead.
+
+**A defect in the reporting path, not in any figure.** The verdict entry carried the median and the
+two closing shares and **not** the 5th percentile — rule 18(b) built into the report rather than into a
+number. Since the median is above the lever and the p5 below it, which end is read decided whether this
+class looked like the row's answer. Both ends now reach the verdict.

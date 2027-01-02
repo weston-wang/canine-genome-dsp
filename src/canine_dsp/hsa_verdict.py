@@ -352,10 +352,20 @@ def verdict(n: int = 4000, seed: int = 41, robustness: bool = False) -> dict:
     _fwd = dict(out["forward_track_for_the_brain_row"])
     _fwd["the_classes_this_row_carries"] = tuple(_R.BRAIN_VERDICT["forward_track"])
     _rl = _R.alpha_radioligand()
+    # P80, 2027-01-02. TWO CHANGES HERE AND THE FIRST IS A DEFECT IN THE REPORT ITSELF: this entry
+    # carried the MEDIAN and the two closing shares and NOT the unfavourable end, which is rule
+    # 18(b) built into the reporting path rather than into any figure. The 5th percentile is 0.69
+    # logs, below the selectivity lever at every stratum, while the median of ~2.97 is above it --
+    # so which end is read decides whether this class looks like the row's answer. Both ends now.
     _fwd["barrier_crossing_radioligand"] = {
         "median_logs_over_four_cycles": _rl["median_logs_over_four_cycles"],
+        "p5_p95_logs_over_four_cycles__THE_END_THIS_ENTRY_USED_TO_OMIT": _rl["p5_p95"],
         "share_of_prior_closing_the_band": _rl["share_of_prior_closing_the_band"],
-        "share_of_prior_closing_the_slow_stratum": _rl["share_of_prior_closing_the_slow_stratum"]}
+        "share_of_prior_closing_the_slow_stratum": _rl["share_of_prior_closing_the_slow_stratum"],
+        "target_bearing_fraction_corrected": _R.TARGET_BEARING_FRACTION_CORRECTED,
+        "the_canine_normal_tissue_pattern_differs_in_the_organ_that_binds":
+            _R.THE_CANINE_NORMAL_TISSUE_PATTERN_DIFFERS_IN_THE_ORGAN_THAT_BINDS,
+        "the_row_is_unmoved": _R.THE_ROW_IS_UNMOVED_AND_THAT_SENTENCE_IS_THE_WHOLE_REPORT}
     _fwd["radiosensitiser_with_the_whole_brain_course"] = _R.sensitiser_from_the_papers()
     _fwd["depleting_enzyme"] = _R.arginine_for_the_brain()["reading"]
     _fwd["neither_track_moves_the_other"] = \
