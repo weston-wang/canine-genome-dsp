@@ -106,11 +106,33 @@ CLASSES = (
         "mechanistic_note": "it is nonetheless the closest class in mechanism to the agent that "
                             "does close the corner, which kills through a DNA-repair block, so "
                             "it belongs in the record as a partner rather than a replacement.",
-        "two_warnings": "the evidence is the ULTRAVIOLET subtype of the human tumour, not the "
-                        "visceral one this case is (rule 10, indirect). And the partner drug is "
-                        "exactly the one the flagged Chinese-language report of MGMT-driven "
-                        "temozolomide resistance in canine lines from this tumour would "
-                        "undercut. Those two interact and both point the same way.",
+        # CORRECTED 2027-01-02 after the paper was READ IN FULL (PMC8310857 existed all along).
+        # The first warning was wrong for HALF of what it covered, and a third leg was missing.
+        # See hsa_proofs.the_paper_moves_the_entry_both_ways (P93), which is where the figures
+        # are computed; this field must not be read as the derivation.
+        "three_warnings": "FIRST, AND IT IS NOW ONLY HALF TRUE: the CELL-LINE work is the "
+                          "ULTRAVIOLET subtype, not the visceral one this case is (rule 10, "
+                          "indirect) -- but TABLE 1 OF THE SAME PAPER CARRIES A VISCERAL ARM, "
+                          "PARP1 positive in 24 of 27 evaluable samples and SLFN11 in 19 of 28, "
+                          "on a >50%-of-cells scoring definition the authors call a likely "
+                          "underestimate. So TARGET PRESENCE is measured in the right subtype as "
+                          "a FLOOR; only the KILL is confined to the wrong one, and the authors "
+                          "state why ('a lack of models'). SECOND: the partner drug is exactly "
+                          "the one the flagged Chinese-language report of MGMT-driven "
+                          "temozolomide resistance in canine lines from this tumour would "
+                          "undercut -- which refuses THE PARTNER, not this agent. THIRD, AND IT "
+                          "IS NEW AND UNFAVOURABLE: the combination's own clinical record is "
+                          "mostly negative (modest responses in three phase II settings, median "
+                          "PFS 3.6 months in melanoma and no different from temozolomide alone, "
+                          "NO antitumour activity in 15 Ewing sarcoma patients, effective in 5 "
+                          "of 10 Ewing models), and 'there was no clear correlation between PARP "
+                          "levels and responsiveness to treatment' -- which undercuts the "
+                          "prevalence argument this class rests on here.",
+        "corner_gate_note_2027_01_02": "the gate above refuses this entry for NOT SHRINKING THE "
+                          "TUMOUR ALONE, which P90 made representable and P91 therefore retired "
+                          "as a reason. The entry is UNSCORED rather than refused; it is the "
+                          "second and third warnings, not the sole-closer requirement, that keep "
+                          "it from being credited. NOTHING IS CREDITED TO IT.",
     },
     {
         "class": "HMG-CoA reductase inhibitors (lipophilic statins)",

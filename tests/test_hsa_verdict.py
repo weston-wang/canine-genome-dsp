@@ -3947,3 +3947,43 @@ def test_the_selector_is_not_graded_in_a_cheaper_world_than_the_gate():
 
     # (5) The one-calculation-read-twice error is declined explicitly, not just avoided.
     assert "deliberately not quoted" in out["what_is_not_claimed"]
+
+
+def test_the_paper_read_in_full_moves_the_entry_both_ways_and_credits_nothing():
+    """P93. Weidema 2021 read in full: the visceral column, and the clinical record against it.
+
+    The guard recomputes every percentage from the paper's counts, so a hand-typed figure
+    fails; asserts the two halves keep their SEPARATE scopes (presence transfers, kill does
+    not); and asserts the unfavourable third leg is carried rather than summarised away.
+    """
+    out = P.the_paper_moves_the_entry_both_ways()
+    c = out["computed"]
+    up = " ".join(str(v) for v in out.values()).upper()
+
+    # (1) Recomputed from counts and must match the paper's own rounded percentages.
+    assert c["visceral_parp1_pct"] == 88.9 and c["visceral_slfn11_pct"] == 67.9
+    assert c["uv_parp1_pct"] == 97.9
+    assert c["ci_median"] == 0.232 and c["combinations"] == 16
+    assert c["ci_not_synergy"] == 1, "the one non-synergistic combination must not be dropped"
+
+    # (2) THE TWO HALVES KEEP SEPARATE SCOPES. This is the rule 15 discipline and the place a
+    #     later pass would most plausibly collapse them into one favourable sentence.
+    assert c["target_presence_measured_in_the_case_subtype"] is True
+    assert c["kill_measured_in_the_case_subtype"] is False
+    assert "LACK OF MODELS" in up, "the authors' stated reason must be carried, not paraphrased"
+
+    # (3) THE UNFAVOURABLE THIRD LEG. The case for this class rests on PARP1 prevalence, and the
+    #     paper reports PARP level did not predict response; that must stay on the record.
+    assert c["parp_level_predicted_response"] is False
+    assert "NO CLEAR "in up and "3.6 MONTHS" in up and "NO ANTITUMOUR ACTIVITY" in up
+    assert c["has_an_in_vivo_arm"] is False
+
+    # (4) Nothing is credited and the row has not moved. An entry that improved on one axis is
+    #     exactly where a closure gets asserted by accident.
+    assert c["anything_credited"] is False
+    assert "NOTHING IS CREDITED" in out["the_entry_state"].upper()
+    assert "open before, open now" in out["the_row_state"].lower()
+
+    # (5) The entry must say plainly that it retires the favourable half of P91, since a record
+    #     that quietly supersedes its own finding is how a withdrawal becomes invisible.
+    assert "P91" in up and "RETIRES" in up

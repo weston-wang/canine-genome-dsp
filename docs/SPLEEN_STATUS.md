@@ -10804,3 +10804,49 @@ The optimiser's own marrow figure is deliberately not quoted beside the gate's: 
 different agent sets and in different forms, and quoting the two together would be the
 one-calculation-read-twice error this line has already recorded. **Row state: open on delivery with
 one closer, open before and open now.**
+
+## P93 (2027-01-02). The paper read in full. It moves the entry both ways and net against
+
+`hsa_inhibitors`' PARP entry rested on Weidema 2021 (PMID 34085099). **It has a PubMed Central copy
+(PMC8310857), which was never checked**, so the entry rested on an abstract while the body was
+available the whole time. Read in full, it changes the entry in both directions.
+
+**The right subtype was measured and we read only the UV column.** The entry's first warning said
+the evidence is the ultraviolet subtype, not the visceral one this case is. **Table 1 of that same
+paper carries a visceral arm**: 29 visceral angiosarcoma samples, PARP1 positive in 24 of 27
+evaluable (88.9%) and SLFN11 in 19 of 28 (67.9%). Splenic haemangiosarcoma is the canine counterpart
+of visceral angiosarcoma, so that is the right subtype, in the same assay, in the paper we already
+cited. **Rule 14 in its purest form: the quantity was not missing and was not in another paper under
+another name — it was in the next column of the table.** And the denominator is cells (P80's lesson,
+second instance): a positive core is defined as ">50% tumor cells with positive nuclear staining",
+and the authors call their own 50% cut-off a likely underestimate, so **both figures are floors**.
+
+**But the kill does not come with it, and the authors say why.** Both cell lines are cutaneous scalp
+lines, and the paper states that "further preclinical experiments in non-UV AS were not possible due
+to a lack of models". Target presence transfers to the visceral subtype; effect size does not. Two
+halves of one paper with two different scopes, and our entry had assigned the narrower scope to both.
+
+**The new leg, which neither the entry nor P91 carried, and it is unfavourable.** The Discussion
+holds the clinical record for this exact combination: modest responses across three phase II
+settings; median progression-free survival 3.6 months in melanoma, no different from temozolomide
+alone; **no antitumour activity** in 15 Ewing sarcoma patients; effective in only 5 of 10 Ewing
+models. And the sentence that bears hardest on the case being built here: **"There was no clear
+correlation between PARP levels and responsiveness to treatment."** The whole argument for this class
+rests on PARP1 prevalence, and the paper reports that PARP level did not predict response. That is
+the half an abstract could never have shown.
+
+**Where the synergy lives, computed rather than quoted.** Sixteen combinations, combination index
+0.072 to 0.918, median 0.232, ten in the strong-synergy band and one not synergy at all;
+dose-reduction index above 1 throughout. Sound on its own terms — **but measured in cell viability
+at selected concentrations, with no in-vivo arm at all** ("no such model is yet available"). P88
+deflated a sister claim by computing Bliss against that paper's in-vivo growth inhibition; here
+there is nothing to deflate it against, which is worse rather than better.
+
+**Net: this retires the favourable half of P91 within the hour.** The target is better established
+than our entry said and the kill is worse established than our entry said, and the second outweighs
+the first. The standing instruction predicted it exactly — re-read the papers behind the line's own
+negative findings, because that defect has changed an answer every time it was checked. It changed
+one again, against the programme, so it was applied at once. **The stored entry itself was corrected**
+rather than the correction being recorded only here, which is the computing-is-not-storing defect this
+line has hit four times. **Entry state: UNSCORED with a third refusal leg, nothing credited. Row
+state: open on delivery with one closer, open before and open now.**

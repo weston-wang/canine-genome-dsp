@@ -10537,3 +10537,138 @@ def the_selector_and_the_gate_price_one_organ_differently():
                     "hsa_stated_vs_consumed); this entry is a CONSISTENCY finding between two "
                     "layers, not a new measurement")
     return out
+
+
+# ---------------------------------------------------------------------------
+# P93. THE PAPER READ IN FULL. IT MOVES THE ENTRY BOTH WAYS AND NET AGAINST.
+# ---------------------------------------------------------------------------
+WEIDEMA_READ_IN_FULL = {
+    "citation": ("Weidema 2021, 'PARP inhibition in UV-associated angiosarcoma preclinical "
+                 "models', PMID 34085099, PMC8310857, doi 10.1007/s00432-021-03678-4. "
+                 "READ IN FULL. It has a PubMed Central copy, which was not checked when the "
+                 "entry was written -- so the entry rested on an abstract while the body was "
+                 "available the whole time."),
+    # Table 1, per subtype. The PERCENTAGES ARE RECOMPUTED FROM THE COUNTS below and must match
+    # the paper's own, which is the check that the column was read rather than remembered.
+    "table_1_visceral": {"parp1_pos": 24, "parp1_evaluable": 27,
+                         "slfn11_pos": 19, "slfn11_evaluable": 28, "n": 29},
+    "table_1_uv": {"parp1_pos": 46, "parp1_evaluable": 47,
+                   "slfn11_pos": 37, "slfn11_evaluable": 46, "n": 47},
+    # Table 3: (olaparib uM, TMZ uM, FA, CI) -- Chou-Talalay combination index.
+    "table_3": ((1, 10, 0.396, 0.918), (1, 25, 0.752, 0.494), (1, 50, 0.647, 0.470),
+                (1, 100, 0.896, 0.230), (2, 10, 0.869, 0.194), (2, 25, 0.957, 0.117),
+                (2, 50, 0.966, 0.072), (2, 100, 0.972, 0.094), (3.5, 10, 0.682, 0.291),
+                (3.5, 25, 0.766, 0.359), (3.5, 50, 0.780, 0.235), (3.5, 100, 0.828, 0.290),
+                (7, 10, 0.847, 0.211), (7, 25, 0.878, 0.244), (7, 50, 0.899, 0.206),
+                (7, 100, 0.916, 0.224)),
+    "ic50_um": {"olaparib_mo_las": 1.99, "olaparib_as_m": 6.62,
+                "tmz_mo_las": 110.3, "tmz_as_m": 66.8},
+}
+
+THE_PAPER_MOVES_THE_ENTRY_BOTH_WAYS = {
+
+    "*** THE RIGHT SUBTYPE WAS MEASURED AND OUR ENTRY READ ONLY THE UV COLUMN ***": (
+        "The entry's first warning says 'the evidence is the ULTRAVIOLET subtype of the human "
+        "tumour, not the visceral one this case is (rule 10, indirect)'. *** TABLE 1 CARRIES A "
+        "VISCERAL ARM: 29 visceral angiosarcoma samples, PARP1 positive in 24 of 27 evaluable "
+        "(88.9%) and SLFN11 in 19 of 28 (67.9%). *** Splenic haemangiosarcoma is the canine "
+        "counterpart of visceral angiosarcoma, so that is the right subtype, measured in the same "
+        "assay in the same paper. RULE 14 IN ITS PUREST FORM: the quantity was not missing and was "
+        "not in another paper under another name -- IT WAS IN THE NEXT COLUMN OF THE TABLE WE "
+        "ALREADY CITED. The indirectness was a property of which column was read."
+    ),
+    "*** AND THE DENOMINATOR IS CELLS, WHICH IS THE QUESTION P80 TAUGHT TO ASK ***": (
+        "Second instance of P80's lesson. The scoring protocol DEFINES a positive core as '> 50% "
+        "tumor cells with positive nuclear staining', so 88.9% of visceral samples have MORE THAN "
+        "HALF THEIR CELLS PARP1-positive -- a cell denominator, not a tumour-only one. And the "
+        "authors call their own cut-off conservative: a 50% threshold 'might have resulted in an "
+        "underestimation of SLFN11 positivity'. SO BOTH FIGURES ARE FLOORS, not point estimates, "
+        "and they are floors in the favourable direction for once. GRADED MEASURED, IN THE RIGHT "
+        "SUBTYPE, ON A CELL DENOMINATOR."
+    ),
+
+    "*** BUT THE KILL DOES NOT COME WITH IT, AND THE AUTHORS SAY WHY IN TERMS ***": (
+        "Rule 15, kept strictly: what transfers to the visceral subtype is TARGET PRESENCE, not "
+        "EFFECT SIZE. Both cell lines (MO-LAS, AS-M) are cutaneous scalp lines, and the paper "
+        "states the reason no others were used: 'further preclinical experiments in non-UV AS were "
+        "not possible DUE TO A LACK OF MODELS'. So the expression figure is measured in the right "
+        "subtype and the synergy is measured only in the wrong one. TWO HALVES OF ONE PAPER WITH "
+        "TWO DIFFERENT SCOPES, and our entry had assigned the narrower scope to both."
+    ),
+    "*** THE NEW LEG, WHICH NEITHER THE ENTRY NOR P91 CARRIED, AND IT IS UNFAVOURABLE ***": (
+        "The Discussion holds the clinical record for THIS EXACT COMBINATION and it is mostly "
+        "negative: phase II in small-cell lung cancer, melanoma and glioblastoma 'well tolerated "
+        "but yielded mostly only modest responses'; in melanoma the maximum reported median "
+        "progression-free survival was 3.6 months and 'did not differ from response to TMZ "
+        "monotherapy'; a phase I/II of talazoparib with TMZ in 15 Ewing sarcoma patients found NO "
+        "antitumour activity; and in vivo the combination worked in only 5 of 10 Ewing models. "
+        "*** AND THE SENTENCE THAT BEARS HARDEST ON THE CASE WE WERE BUILDING: 'There was no clear "
+        "correlation between PARP levels and responsiveness to treatment.' THE WHOLE ARGUMENT FOR "
+        "THIS CLASS HERE RESTS ON PARP1 PREVALENCE, AND THE PAPER REPORTS THAT PARP LEVEL DID NOT "
+        "PREDICT RESPONSE. *** That is evidence about the effect size, it was in the body, and it "
+        "is the half an abstract could never have shown."
+    ),
+    "*** WHERE THE SYNERGY ACTUALLY LIVES, COMPUTED RATHER THAN QUOTED ***": (
+        "Sixteen combinations, combination index 0.072 to 0.918, median 0.232; ten in the "
+        "strong-synergy band, three merely synergistic, two below it and one not synergy at all. "
+        "Dose-reduction index above 1 for both drugs in every combination. SO THE SYNERGY CLAIM IS "
+        "SOUND ON ITS OWN TERMS. *** BUT IT IS MEASURED IN CELL VIABILITY AT SELECTED "
+        "CONCENTRATIONS AND THERE IS NO IN-VIVO ARM AT ALL: 'no such model is yet available'. P88 "
+        "deflated a sister claim by computing Bliss against that paper's in-vivo growth "
+        "inhibition; HERE THERE IS NOTHING TO DEFLATE IT AGAINST, which is worse rather than "
+        "better, because the one measurement that corrected the other paper does not exist here. ***"
+    ),
+    "what_the_concentrations_ask_for": (
+        "Olaparib IC50 1.99 uM (MO-LAS) and 6.62 uM (AS-M); TMZ 110.3 and 66.8 uM. The synergy "
+        "combinations use 1 to 7 uM olaparib with 50 to 100 uM TMZ. Single-agent olaparib "
+        "'yielded only modest effects'. THOSE ARE PLASMA-PLAUSIBLE NUMBERS AND THEY ARE NOT THE "
+        "BINDING QUESTION ON THIS ROW, WHICH IS BRAIN. Recorded as the requirement a delivery "
+        "argument would have to meet, NOT as a closure and NOT as an access claim: no brain figure "
+        "for either agent is asserted here, and olaparib's transporter status is a separate "
+        "question that this paper does not address."
+    ),
+    "*** NET, AND IT RETIRES THE FAVOURABLE HALF OF MY OWN P91 WITHIN THE HOUR ***": (
+        "P91 held that leg (a) was a grade rather than an exclusion and leg (b) refused the "
+        "partner. Read in full: leg (a) is ANSWERED FOR TARGET PRESENCE and UNCHANGED FOR KILL, "
+        "and a THIRD leg appears that nothing in our record carried -- the combination's own "
+        "clinical results, which are mostly negative, with PARP level failing to predict response. "
+        "*** SO THE TARGET IS BETTER ESTABLISHED THAN OUR ENTRY SAID AND THE KILL IS WORSE "
+        "ESTABLISHED THAN OUR ENTRY SAID, AND THE SECOND OUTWEIGHS THE FIRST. *** The standing "
+        "instruction predicted this exactly: re-read the papers behind the line's own negative "
+        "findings, because that defect has changed an answer every time it was checked. It changed "
+        "one again, and against the programme, so it is applied at once rather than filed. "
+        "*** THIS RETIRES THE FAVOURABLE HALF OF P91 WITHIN THE HOUR, AND THE WITHDRAWAL IS "
+        "WRITTEN IN THE VALUE RATHER THAN THE HEADING BECAUSE A RECORD THAT SUPERSEDES ITS OWN "
+        "FINDING IN A KEY NOBODY READS HAS NOT WITHDRAWN ANYTHING. ***"
+    ),
+    "the_entry_state": "UNSCORED, with a third refusal leg now recorded. NOTHING IS CREDITED.",
+    "the_row_state": "OPEN ON DELIVERY WITH ONE CLOSER -- open before, open now",
+}
+
+
+def the_paper_moves_the_entry_both_ways():
+    """P93: Weidema 2021 read in full; the visceral column, and the clinical record against it."""
+    w = WEIDEMA_READ_IN_FULL
+    v, u = w["table_1_visceral"], w["table_1_uv"]
+    ci = [r[3] for r in w["table_3"]]
+    ci_sorted = sorted(ci)
+    median = 0.5 * (ci_sorted[7] + ci_sorted[8])
+    out = dict(THE_PAPER_MOVES_THE_ENTRY_BOTH_WAYS)
+    out["computed"] = {
+        # Recomputed from the counts, so a hand-typed percentage fails against the paper's own.
+        "visceral_parp1_pct": round(100.0 * v["parp1_pos"] / v["parp1_evaluable"], 1),
+        "visceral_slfn11_pct": round(100.0 * v["slfn11_pos"] / v["slfn11_evaluable"], 1),
+        "uv_parp1_pct": round(100.0 * u["parp1_pos"] / u["parp1_evaluable"], 1),
+        "combinations": len(ci),
+        "ci_median": round(median, 3),
+        "ci_not_synergy": sum(1 for c in ci if c > 0.7),
+        "has_an_in_vivo_arm": False,
+        "parp_level_predicted_response": False,
+        "target_presence_measured_in_the_case_subtype": True,
+        "kill_measured_in_the_case_subtype": False,
+        "anything_credited": False,
+    }
+    out["grade"] = ("target presence MEASURED in the visceral subtype on a cell denominator and as "
+                    "a FLOOR; kill NOT measured in that subtype and bounded DOWNWARD by the "
+                    "combination's own clinical record")
+    return out
