@@ -182,6 +182,7 @@ _M146_GUARD = (
 )
 
 DECLARED = {
+    "the_relay_was_confirmed_its_strong_form_refuted_and_a_third_repair_found": _M146_GUARD,
     "the_body_gave_the_number_and_an_escape_the_abstract_did_not": _M146_GUARD,
     "the_requirement_is_a_curve_and_the_budget_gate_did_not_run": _M146_GUARD,
     "the_row_reduces_to_a_boolean_and_an_access_figure_and_two_numbers_were_withdrawn": _M146_GUARD,

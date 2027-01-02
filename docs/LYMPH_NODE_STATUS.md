@@ -9648,3 +9648,67 @@ SET2 AML cells progression", prolonged survival (P=.01), over 60% BCL-xL degrade
 that is holding and earns nothing toward the bar** — burden reduced while dosing, no statement that it reached
 zero, no off-treatment observation. Recorded at that strength deliberately, as the arm a reader would most easily
 over-read. What it does supply is a duty-cycle input: dosing every fourth day sufficed to maintain degradation.
+
+## M.223 -- the relay checked out, its strong form did not, and a third repair fell out
+
+Stored as `lymphoma_the_relay_checked_out_and_its_strong_form_did_not.py`, one guard. Row open at M.147, open
+now. Nothing scored. **The escape stays open.**
+
+M.222 noticed that if a cell-cycle pause drops CDK2 and CDK2 drops MCL-1, then E5 — which is defined as
+non-dividing — might be unable to mount the MCL-1 escape, dissolving this row's last open escape. That claim
+reached me as a relay from the histiocyte line, and M.195 is the section where a relayed question cost this line
+three modules of re-derivation. So it was checked before use.
+
+### Confirmed, by two independent sources, and the first is in the right lineage
+
+According to PubMed, Choudhary, Almasan and Mazumder, Cleveland Clinic, Oncotarget 2015;6(19):16912-25
+([PMID 26219338](https://doi.org/10.18632/oncotarget.4857)): cyclin E/Cdk2 phosphorylates and **stabilises**
+Mcl-1; cyclin E depletion gave decreased Mcl-1 protein with **no change in Mcl-1 mRNA**, and in its absence
+"Mcl-1 ubiquitination was enhanced, leading to decreased protein stability". The unchanged mRNA is the
+load-bearing detail: MCL-1 tracks CDK2 **activity** rather than transcription, which is what makes cell-cycle
+state relevant at all. And the synergy was shown in "leukemic cells and **primary chronic lymphocytic leukemia
+patient samples**", MeSH-indexed *Leukemia, Lymphocytic, Chronic, B-Cell* — B-lymphoid primary cells, not the
+myeloid transfer M.222's kill figure rests on.
+
+Independently, Phoomvuthisarn and Edwards, Clin Exp Immunol 2018
+([PMID 29377076](https://doi.org/10.1111/cei.13107)): a CDK2 inhibitor cut Mcl-1's half-life from about 2 h to
+just over 1 h, by stability rather than transcription.
+
+**Rule 20(f): the primary source carries a published correction** — Oncotarget 2024 Jul 12;15:468-469,
+[PMID 39007277](https://doi.org/10.18632/oncotarget.28593), **unread**. To be read before anything derived from
+it is scored. That sweep has now returned a real hit twice on this line.
+
+### And the strong form is refuted — by the same search that confirmed the mechanism
+
+The second source's opening sentence: "Human neutrophils are terminally differentiated cells that **do not
+replicate and yet express** a number of enzymes, notably cell cycle-dependent kinases", and the inhibitor "only
+induces apoptosis in neutrophils **which are dependent upon expression on this protein for survival**". So a cell
+that does not divide at all still carries CDK2 activity and is MCL-1-dependent. **"Non-dividing therefore no
+MCL-1" is false, with a direct human counter-example.**
+
+So M.222's escape is **not dissolved**. What survives is weaker and still useful: CDK2 activity sets MCL-1
+stability, and a quiescent cell plausibly has less of it — a direction, not an exemption. Quantifying it needs
+MCL-1 measured in quiescent versus cycling lymphoid progenitors, not searched.
+
+The lesson, and it is the second time this session: the search that confirms a mechanism is the same search that
+bounds it, and the bound was in the abstract of a paper I fetched to *support* the claim. M.214 had the identical
+shape. **Read the supporting source for what it refutes, not only for what it supports.**
+
+### The payoff: a third repair for M.222's escape
+
+M.222 found both obvious repairs blocked — the MCL-1 inhibitor class is halted for on-target cardiac toxicity,
+and azacitidine is division-gated and so cannot reach E5. The third is a **CDK inhibitor**: cyclin E knockdown
+"restored ABT-737 sensitivity to acquired and inherently resistant Mcl-1-dependent tumor cells", and dinaciclib
+with ABT-737 or ABT-199 gave "robust synergistic cell death in leukemic cells and primary chronic lymphocytic
+leukemia patient samples". That is the exact escape, repaired, in B-lymphoid primary cells.
+
+It is not obviously division-gated, which is the property that matters: a cytotoxic must be incorporated during
+synthesis, while a CDK inhibitor acts on a kinase's activity — and the neutrophil paper is the evidence that this
+activity is present and load-bearing in cells that do not replicate. **The counter-example that refuted the strong
+form is the same fact that makes this repair viable**, so the two findings are not independent.
+
+**What is probably fatal, named before searching:** dinaciclib is a pan-CDK inhibitor and is myelosuppressive,
+and this row's MARROW axis is at 0.9801 at the conservative quantile. The likely outcome is an axis refusal of
+exactly the kind M.215 predicted for CD47 and M.207 delivered for marizomib. That is the first thing to compute.
+A **CDK2-selective** agent rather than a pan-CDK one is the shape that could survive it, and has not been
+searched. Graded UNSCORED, not excluded.
