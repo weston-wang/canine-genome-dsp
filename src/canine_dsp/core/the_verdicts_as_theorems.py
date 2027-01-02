@@ -7808,8 +7808,8 @@ def the_interstitial_route_scored_against_brain_tissue() -> dict:
 #: 100 rather than 99 because the census function below is itself one of them, and it is reached.
 #: That is the only legitimate reason this number moves; every other movement means a proposition
 #: was added or lost and the census must be re-run rather than the constant edited.
-PUBLIC_THEOREMS = 109
-THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 109
+PUBLIC_THEOREMS = 110
+THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 110
 THEOREMS_STILL_OWED_A_CONSUMER = 0
 
 
@@ -8326,6 +8326,73 @@ def which_agents_the_reported_position_can_actually_feel() -> dict:
             "satisfied in part by entries nothing iterates. No verdict moves either way, so under this "
             "branch's own inert-placeholder category it is named and left, and NOT reported as a defect "
             "in the verdicts."),
+    }
+
+
+def the_radionuclide_class_split_by_linear_energy_transfer() -> dict:
+    """The brain row needs a covering that fails for something OTHER than the radiosensitivity. The
+    targeted radionuclide was REJECTED on this branch for "antibody delivery again" and for marrow --
+    both statements about the CARRIER, neither about the mechanism, and the rejection never asked
+    about LET. Asked, the class SPLITS, and only one half inherits this row's binding unknown.
+    """
+    import math
+
+    R = WORST_CASE_FIELD_RESIDUAL_LOGS
+    coverage_to_clear_alone = 1.0 - 10.0 ** (-R)
+    ceilings = {c: round(-math.log10(1.0 - c), 2) for c in (0.90, 0.99, 0.999, 0.9999)}
+
+    return {
+        "*** A BETA EMITTER INHERITS THIS ROW'S BINDING UNKNOWN AND AN ALPHA EMITTER LARGELY DOES NOT "
+        "-- A MECHANISM CEILING, WHATEVER THE DOSE ***": (
+            "This row fails over the bottom 44% of the radiosensitivity because the field's kill is "
+            "LINEAR IN ALPHA, a repair-capacity-dependent parameter. A low-LET beta emitter (~0.2 keV/um) "
+            "kills by the same sparse double-strand breaks and therefore carries the SAME alpha: it "
+            "fails in exactly the region the field fails, so NO BETA-EMITTING CONSTRUCT CAN EVER BE A "
+            "SECOND CLOSER FOR THIS ROW, at any activity, with any carrier. That prunes half the class "
+            "permanently and is an ordering argument rather than a figure, so no later revision of "
+            "delivery or of marrow tolerance can overturn it."),
+
+        "WHY_THE_ALPHA_HALF_IS_DIFFERENT_IN_KIND_AND_NOT_MERELY_STRONGER": (
+            "High-LET alpha particles (50-230 keV/um) deposit 100-1000 times more energy per unit path "
+            "and produce 5-10 double-strand breaks per traversal against 0.5-1 for beta, which renders "
+            "the damage NEARLY IRREPARABLE BY HOMOLOGOUS RECOMBINATION OR NON-HOMOLOGOUS END JOINING, "
+            "with RBE 3-7x and cytotoxicity reported independent of cell-cycle phase, oxygen status and "
+            "dose rate (PubMed 42936734, DOI 10.1039/d6ra06959b, read in full). THE DISTINCTION THAT "
+            "MATTERS HERE: greater potency would scale alpha up uniformly and the row would still fail "
+            "at the bottom of its range; irreparability COMPRESSES THE SPREAD THAT COMES FROM REPAIR "
+            "CAPACITY, which is the spread this row turns on. AND IT IS DEMONSTRATED OPERATIONALLY, not "
+            "only mechanistically: 225Ac-PSMA after progression on 177Lu-PSMA gives over 50% PSA "
+            "reduction in 60-70% of patients -- it works in tumours that have ALREADY FAILED the beta "
+            "therapy, which is the decoupling shown rather than argued."),
+
+        "*** SO THIS ROW HAS ITS FIRST CANDIDATE FAILING FOR AN UNRELATED REASON, AND THE REASON IS "
+        "COVERAGE ***": (
+            f"The alpha range is 50-100 um, ONE TO THREE CELL LENGTHS. That makes it a FOCAL ROUTE AT "
+            f"CELLULAR SCALE, so this project's coverage theorem governs it: the ceiling is -log10(1-c) "
+            f"whatever the activity. Against the field's worst-case residual of {R} logs it must cover "
+            f"{coverage_to_clear_alone:.5f} TO CLEAR ALONE; at 0.999 it is still short by "
+            f"{R - ceilings[0.999]:.2f} logs. Ceilings by coverage: {ceilings}. The review names this "
+            "limit itself -- limited crossfire means target heterogeneity can leave non-targeted cells "
+            "underdosed. SO THE BINDING UNKNOWN MOVES FROM RADIOSENSITIVITY TO TARGET COVERAGE, which "
+            "is precisely what a second closer is required to do, and it is a real constraint rather "
+            "than a free win."),
+
+        "WHAT_MAKES_THE_COVERAGE_QUANTITY_PLAUSIBLE_AND_WHY_IT_IS_STILL_NOT_CLAIMED": (
+            "Coverage here is NOT the share of cells expressing the target -- it is the share within "
+            "one to three cell lengths OF a bound cell, which in a solid micro-deposit is much higher "
+            "than the expression fraction. And CD204 is this tumour's LINEAGE marker rather than a "
+            "neo-antigen, so a high share is mechanistically reasonable. NOTHING IS CREDITED: no "
+            "canine figure, no histiocytic-sarcoma figure, and no measurement of the within-deposit "
+            "geometry exists on this record, so the requirement is STATED and the quantity is NOT "
+            "invented."),
+
+        "WHAT_THE_OLD_REJECTION_GOT_RIGHT_AND_WHAT_STILL_STANDS": (
+            "Delivery into parenchyma is UNCHANGED -- a 150 kDa antibody does not cross an intact "
+            "barrier, and that objection survives this whole analysis. Marrow is the dose-limiting "
+            "organ of a systemic radioconjugate and myelosuppression is a dose-limiting class effect. "
+            "There is no canine evidence of any kind. SO THE ROW DOES NOT CLOSE; it gains a second "
+            "forward candidate whose failure mode is unrelated to the first's, which this project "
+            "prices above a better figure for the first."),
     }
 
 

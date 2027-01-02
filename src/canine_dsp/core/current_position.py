@@ -163,6 +163,7 @@ def _the_two_axes_missed_entirely() -> dict:
     limits = thm.which_open_rows_are_agent_limited_and_which_are_budget_limited()
     functional = thm.the_word_functional_audited_where_a_protein_synthesis_rate_stands_behind_it()
     feelable = thm.which_agents_the_reported_position_can_actually_feel()
+    letsplit = thm.the_radionuclide_class_split_by_linear_energy_transfer()
     hidstate = thm.are_the_hidden_rows_closed_in_the_wrong_state()
     fluidcell = thm.can_a_cell_in_the_fluid_reach_a_deposit_in_tissue()
     localbot = thm.can_the_local_route_close_the_bottom_of_the_brain_tissue_range()
@@ -281,6 +282,8 @@ def _the_two_axes_missed_entirely() -> dict:
             {k: v for k, v in trioargmax.items() if isinstance(v, str)},
         "the_wrong_state_finding_retracted":
             {k: v for k, v in wrongstate.items() if isinstance(v, str)},
+        "the_radionuclide_class_split_by_linear_energy_transfer":
+            {k: v for k, v in letsplit.items() if isinstance(v, str)},
         "which_agents_the_reported_position_can_actually_feel":
             {k: v for k, v in feelable.items() if isinstance(v, str)},
         "the_word_functional_audited_where_a_protein_synthesis_rate_stands_behind_it":

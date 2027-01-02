@@ -89,7 +89,17 @@ SCREEN = {
         "parts_demonstrated": "Partly: radiolabelling and chelation are routine, the caninised "
                               "antibody and the isotope supply chain are not in place.",
         "verdict": "REJECTED. Antibody delivery again, and the dose-limiting organ of a systemic "
-                   "radioconjugate is marrow.",
+                   "radioconjugate is marrow. *** BOTH HALVES OF THAT REJECTION ARE ABOUT THE "
+                   "CARRIER AND NEITHER IS ABOUT THE MECHANISM, AND IT NEVER ASKED ABOUT LET. "
+                   "Corrected 2027-01-02: the class SPLITS. A BETA emitter carries the same "
+                   "repair-dependent alpha as the field and so can NEVER be a second closer for "
+                   "a row that fails on the radiosensitivity, whatever the carrier -- a stronger "
+                   "and more general refusal than the one recorded here. An ALPHA emitter does "
+                   "NOT inherit it, and is this row's first candidate failing for an unrelated "
+                   "reason, its own binding constraint being COVERAGE at one to three cell "
+                   "lengths. The delivery and marrow objections above STAND and are why the row "
+                   "still does not close. See the_verdicts_as_theorems."
+                   "the_radionuclide_class_split_by_linear_energy_transfer. ***",
     },
     "re-engineered agent that failed on delivery or persistence": {
         "exists_today": "Two real cases. The approved proteasome inhibitors fail on brain entry "

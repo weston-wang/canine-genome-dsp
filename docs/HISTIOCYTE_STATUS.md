@@ -175,6 +175,52 @@ autophagy with reaching persisters, not with supplying amino acids, so it is not
 
 Counts unmoved.
 
+## 2027-01-02 11:20 — THE RADIONUCLIDE CLASS SPLITS BY LET, AND THE ROW GETS ITS FIRST UNRELATED FAILURE
+
+The brain row needs a covering that fails for something *other* than the radiosensitivity. The targeted
+radionuclide was rejected on this branch for "antibody delivery again" and for marrow — both statements
+about the **carrier**, neither about the mechanism, and the rejection never asked about linear energy
+transfer. Asked, the class splits, and only one half inherits this row's binding unknown.
+
+**A beta emitter inherits it and an alpha emitter largely does not — a mechanism ceiling, whatever the
+dose.** This row fails over the bottom 44% of the radiosensitivity because the field's kill is linear in
+α, a repair-capacity-dependent parameter. A low-LET beta emitter (~0.2 keV/µm) kills by the same sparse
+double-strand breaks and carries the same α, so it fails in exactly the region the field fails: **no
+beta-emitting construct can ever be a second closer for this row**, at any activity, with any carrier.
+That prunes half the class permanently, and being an ordering argument rather than a figure, no later
+revision of delivery or marrow tolerance overturns it.
+
+**Why the alpha half differs in kind and not merely in strength.** High-LET alpha particles (50–230
+keV/µm) deposit 100–1000× more energy per unit path and produce 5–10 double-strand breaks per traversal
+against 0.5–1 for beta, rendering the damage nearly irreparable by homologous recombination or
+non-homologous end joining, with RBE 3–7× and cytotoxicity reported independent of cell-cycle phase,
+oxygen status and dose rate (PubMed 42936734, [DOI](https://doi.org/10.1039/d6ra06959b), read in full).
+Greater potency alone would scale α up uniformly and the row would still fail at the bottom of its
+range; irreparability **compresses the spread that comes from repair capacity**, which is the spread
+this row turns on. And it is demonstrated operationally rather than only mechanistically: ²²⁵Ac-PSMA
+after progression on ¹⁷⁷Lu-PSMA gives over 50% PSA reduction in 60–70% of patients — it works in
+tumours that have already failed the beta therapy.
+
+**So the row has its first candidate failing for an unrelated reason, and the reason is coverage.** The
+alpha range is 50–100 µm, one to three cell lengths, which makes it a focal route at cellular scale, so
+this project's coverage theorem governs it: the ceiling is −log10(1−c) whatever the activity. Against
+the 3.87-log residual it must cover **0.99987 to clear alone**; at 0.999 it is still short by 0.87 logs.
+The review names the limit itself — limited crossfire means target heterogeneity can leave non-targeted
+cells underdosed. The binding unknown therefore moves from radiosensitivity to target coverage, which is
+exactly what a second closer must do, and is a real constraint rather than a free win.
+
+Coverage here is not the share of cells expressing the target but the share within one to three cell
+lengths **of** a bound cell, which in a solid micro-deposit exceeds the expression fraction, and CD204 is
+this tumour's lineage marker rather than a neo-antigen. Nothing is credited: no canine figure, no
+histiocytic-sarcoma figure, and no measurement of within-deposit geometry exists here, so the
+requirement is stated and the quantity is not invented.
+
+**What still stands.** Delivery into parenchyma is unchanged — a 150 kDa antibody does not cross an
+intact barrier, and that objection survives all of this. Marrow is the dose-limiting organ of a systemic
+radioconjugate. There is no canine evidence of any kind. **The row does not close.** It gains a second
+forward candidate whose failure mode is unrelated to the first's, which this project prices above a
+better figure for the first. Counts unmoved.
+
 ## CURRENT POSITION, 1 January 2027 (read this first; it supersedes every block below)
 
 **THE PROGRAMME AS ADOPTED, AND IT IS READ FROM HERE RATHER THAN ASSERTED.** The tablets are

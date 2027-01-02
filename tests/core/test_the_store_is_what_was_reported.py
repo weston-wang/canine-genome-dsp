@@ -4329,3 +4329,45 @@ def test_the_agent_reachability_census_has_a_positive_control_and_is_not_a_check
     assert "IN CONSEQUENCE" in resolved, (
         "an inert invented number and a load-bearing one differ in consequence; collapsing them would "
         "either condemn a sound exclusion or excuse an unsound inclusion")
+
+
+def test_the_radionuclide_halves_are_never_collapsed_and_the_alpha_half_carries_its_own_constraint():
+    """The class was rejected on its carrier and never on its mechanism. The repair asserts the SPLIT
+    survives: a beta emitter inherits this row's binding unknown and an alpha emitter does not, and the
+    alpha half is not allowed to read as a closure, because its own ceiling is coverage.
+    """
+    import math
+
+    from canine_dsp.core import buildable
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    out = thm.the_radionuclide_class_split_by_linear_energy_transfer()
+
+    beta = next(v for k, v in out.items() if "BETA EMITTER INHERITS" in k)
+    assert "NO BETA-EMITTING CONSTRUCT CAN EVER BE A SECOND CLOSER" in beta, (
+        "the beta half is pruned by a mechanism ceiling, not by a figure; softening it to a dose or "
+        "carrier claim would let a later revision reopen a class that cannot help this row")
+
+    alpha = next(v for k, v in out.items() if "UNRELATED REASON" in k)
+    assert "COVERAGE" in alpha and "does not" not in alpha.lower()[:40]
+
+    # The coverage ceiling must be the theorem, recomputed, not a quoted number.
+    R = thm.WORST_CASE_FIELD_RESIDUAL_LOGS
+    needed = 1.0 - 10.0 ** (-R)
+    assert f"{needed:.5f}" in alpha, (
+        "the coverage requirement must be derived from the residual by -log10(1-c); a typed figure "
+        "would drift if the residual ever moved")
+    assert -math.log10(1 - 0.999) < R, (
+        "0.999 coverage must still fall short, or the row's new constraint would be trivially met and "
+        "the candidate would read as a closure")
+
+    stands = out["WHAT_THE_OLD_REJECTION_GOT_RIGHT_AND_WHAT_STILL_STANDS"]
+    assert "DOES NOT CLOSE" in stands.upper() and "UNCHANGED" in stands, (
+        "delivery into parenchyma is untouched by any of this; a correction to the refusal's REASON "
+        "must not be recorded as progress on the row")
+
+    # The correction must live where the rejection lives, not only in the theorem layer.
+    verdict = buildable.SCREEN["targeted radionuclide against CD204"]["verdict"]
+    assert "REJECTED" in verdict and "SPLITS" in verdict and "STAND" in verdict, (
+        "this branch has twice fixed a defect in one module and left it live in others; the rejection "
+        "itself must carry the split")
