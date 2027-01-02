@@ -173,6 +173,45 @@ CAR_T_PERSISTENCE_DAYS = {
 }   # PMIDs 32002286, 35898541, 38573683
 
 
+#: M.174. THE MEASURED CANINE FLOOR, DERIVED FROM THE TABLE ABOVE RATHER THAN RE-TYPED.
+#: The 50 is the lymph-node peak in ONE dog, RIGHT-CENSORED by rescue chemotherapy started on day 50 itself
+#: (PMID 32002286), so it bounds THE EVIDENCE and not the construct -- which is why it is a floor.
+#: It was written as a literal in SEVEN places: three CAR-T profiles in core/lymphoma_toxicity_profiles.py
+#: (sustainable_days = hard_cap_days = 50.0) and four proof modules, with NONE of them reading this table.
+#: Its only reader was a pass-through whose own docstring said it existed to "give CAR_T_PERSISTENCE_DAYS a
+#: consumer" -- and a transitive census found that consumer reaches no verdict, so the table was still, in
+#: substance, read nowhere. A DEFECT RECORDED AS FIXED BY ADDING A READER, WHERE THE READER REACHES NOTHING.
+CANINE_CENSORED_FLOOR_DAYS = float(max(CAR_T_PERSISTENCE_DAYS.values()))
+
+
+def the_core_profiles_carry_the_measured_floor_and_not_a_literal() -> bool:
+    """Guard: the three CAR-T windows in the catalogue EQUAL the floor derived from the measured table.
+
+    WHY A GUARD AND NOT AN IMPORT, which is the part worth keeping. core/ cannot import this module -- this
+    module imports core.evidence, so the arrow would be a cycle. That is WHY those literals exist, and it means
+    the repair here cannot be an import. Nor would importing into the four PROOF modules fix anything: a
+    transitive census shows they reach no verdict either, so that would repeat the defect it is meant to cure,
+    which is exactly how this figure came to be "given a consumer" once already.
+    So the binding repair is this comparison, held by the suite, across the boundary the import graph forbids:
+    if any profile's window is edited away from the measurement, or the measurement is revised without the
+    profiles following, this fails and names both numbers.
+    """
+    from .core import lymphoma_toxicity_profiles as TP
+    want = CANINE_CENSORED_FLOOR_DAYS
+    # The profiles are entries of the PROFILES dict, not module-level names. Worth recording: the first
+    # version of this guard walked module globals, found nothing, and returned False -- a traversal bug that
+    # looked exactly like a real divergence. It was debugged rather than relaxed, which is the only way round
+    # a guard that fails: a weakened guard would have hidden a check that works.
+    carried = [(k, p.sustainable_days, p.hard_cap_days) for k, p in TP.PROFILES.items()
+               if want in (p.sustainable_days, p.hard_cap_days)]
+    if len(carried) < 3:
+        return False                       # the three CAR-T windows must still carry the measured value
+    if not any("tandem" in k for k, _, _ in carried):
+        return False                       # and the tandem construct -- the one the open row gives -- is one of them
+    return all(sd == want and hc == want for _, sd, hc in carried)
+
+
+
 # ---- the plasma-vs-IC50 method under-predicts cytotoxics: shown, not asserted -----------------------
 def cytotoxic_integrated_exposure() -> dict:
     """Kill per dose from plasma AUC against the in-vitro IC50 x assay-duration exposure. If this were

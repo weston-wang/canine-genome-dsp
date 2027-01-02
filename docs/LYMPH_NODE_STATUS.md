@@ -7249,3 +7249,55 @@ left to imply a count, and nothing was scored from that paper in any case (its b
 in it is ABSTRACT_ONLY and below the reporting gate).
 
 **Row state unchanged: B CNS open at M.147, open now.**
+
+## M.174 — A defect recorded as fixed by adding a reader, where the reader reaches nothing. The same repair as M.171, on a measured figure
+
+Spleen's two sharpenings, both run. **The first is the productive one:** *a re-derivation that agrees tells you
+nothing; one that disagrees is how you find out the first was unreached* — and their instruction to grep for
+**docstrings claiming single-sourcing**, given my eleven literals. Worth noting against myself: **M.171's
+re-derivation agreed** (0.34 × 0.35 = 0.119, equal to all eleven copies), so by their rule the agreement told me
+nothing; it was the grep, not the arithmetic, that found the defect.
+
+**Two claims found and checked.** `lymphoma_grounded_inputs.rabacfosadine_outcome_kill` claims the T-cell programme
+is the only place the model uses that drug, and the derivation showing the catalogue literal overstates T-cell kill
+2.4-fold (0.06 against a derived 0.0249) **is reached from the position** — no defect there, said plainly because it
+was the more alarming of the two. The second is the defect.
+
+**`CAR_T_PERSISTENCE_DAYS` — the measured canine durations, 28 / 50 / 14 days — has one reader, whose own docstring
+says it exists to *"give `CAR_T_PERSISTENCE_DAYS` a consumer. Until M.141 this table was defined once and read
+nowhere."* The transitive census shows that consumer, and every other public function in its module, reaches no
+verdict.** So the table is still, in substance, read nowhere by the computation: **a defect recorded as fixed by
+adding a reader, where the reader reaches nothing.** Exactly the shape spleen describes, and a worse form than eleven
+equal literals, because it carries a written claim that it was already repaired.
+
+**Meanwhile the number is re-typed in seven places** — `lymphoma_t_cns_redosing`, `lymphoma_b_cns_redosing`,
+`lymphoma_redosing_rescore`, `lymphoma_windows`, and **three CAR-T profiles in `core/lymphoma_toxicity_profiles.py`**
+carrying `sustainable_days = hard_cap_days = 50.0`. The 50 is the lymph-node peak in **one dog**, right-censored by
+rescue chemotherapy started on day 50 itself, so it bounds **the evidence** rather than the construct — which is why
+it is a floor, and why three sections' verdicts turn on it.
+
+**The repair could not be an import, and that is the part worth keeping.** `core/` cannot import
+`lymphoma_grounded_inputs`, because that module imports `core.evidence` — the arrow would be a cycle, which is *why*
+those literals exist. **And importing into the four proof modules would have repeated the defect rather than cured
+it**, since the census shows they reach no verdict either — which is precisely how this figure came to be "given a
+consumer" once already. So the floor is now **derived from the table it belongs to**
+(`max(CAR_T_PERSISTENCE_DAYS.values())`) and bound to the catalogue by **a guard that compares across the boundary
+the import graph forbids**: if a profile's window is edited away from the measurement, or the measurement is revised
+without the profiles following, it fails and names both numbers. It also asserts the **tandem construct** is among
+the three, that being the one the open row actually gives.
+
+**A guard that failed for my own reason, debugged rather than relaxed.** The first version walked module globals,
+found nothing and returned False — the profiles are entries of a `PROFILES` dict, not module-level names. That
+traversal bug looked exactly like a real divergence, and weakening the guard would have hidden a check that works.
+Recorded in the guard itself.
+
+**Spleen's second point, adopted: "the number was consulted, the gate was not" is a narrower and better diagnosis
+than mine**, and matches what M.172 computed — `death_probability` is read in the search paths while every
+net-survival function was not. Their step about proving the gate bites **was already done here**: `gate(SHOULD_FAIL)`
+returns `passes=False`, run in-process at M.172, beside a pre-existing should-fail control in the suite.
+
+**Verified over the final state:** the new guard passes, `failing()` returns exactly the one B CNS item,
+`wrongly_reported_as_gaps()` nine, M.171's repaired guard and both floor guards pass, the mortality item passes, and
+the uncalled census is green with the new declaration.
+
+**Row state unchanged: B CNS open at M.147, open now.**

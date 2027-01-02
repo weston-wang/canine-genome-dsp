@@ -182,6 +182,8 @@ _M146_GUARD = (
 )
 
 DECLARED = {
+    # M.174: the measured canine floor, compared across the import boundary core/ forbids.
+    'the_core_profiles_carry_the_measured_floor_and_not_a_literal': _M146_GUARD,
     # M.171: the floor's single definition and its two guards.
     'the_floor_is_derived_from_the_prior_and_not_restated': _M146_GUARD,
     'no_module_keeps_its_own_copy_of_the_floor': _M146_GUARD,
