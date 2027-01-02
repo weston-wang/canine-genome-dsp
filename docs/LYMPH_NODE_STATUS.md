@@ -9962,3 +9962,47 @@ Wired into the verdict rather than left beside it: `covers_conjunction` takes `p
 when building the cover matrix the clearing objective reads. All four stored rows re-scored after each step, clear
 days identical to 1e-6. Still owed before any agent is scored: the inducer's toxicity profile, the four bodies read
 in full with the CLL negative first, and a written cross-species transfer.
+
+## M.229 -- the harm bar measured properly, and M.225's bar withdrawn
+
+Row open at M.147, open now. Possible only because M.227 made the gate able to price a candidate.
+
+**M.225 said a myelosuppressive repair fits iff its serious marrow-event rate is below ~18.3–23.3%. That is
+withdrawn**, on two compounding defects. The dose it was charged at was not named, and a load is charged as
+load × dose — the M.211 defect one stretch after recording it. And the axis was wrong: the figure came off the
+single-phase charge, where the thiotepa consolidation's marrow is on the books at 0.9801. This programme contains a
+compartment-replacing agent, so the two-phase charge governs, and **phase 2 after engraftment gives three agents, not
+four, with nominal MARROW of 0.0000.**
+
+**A method defect caught in myself before reporting.** The first table showed the verdict identical at marrow loads
+0.10 through 2.00 — invariance across twenty-fold, which M.220 records as the tell for a swept quantity not reaching
+the computation, and which M.224 then "explained" without measuring. Reading the per-axis totals instead: MARROW was
+rising exactly linearly, 0.0200 / 0.1100 / 0.2000 / 0.4000 at dose 0.20, i.e. load × 0.20 to four decimals. The gate
+was working perfectly. **The gate reports only its worst axis, so a charge that never overtakes the binding axis is
+invisible in its output and looks exactly like a charge that is not applied.** An invariant verdict is not sufficient
+evidence of a broken sweep — it is equally the signature of a sweep on a non-binding axis. Read the axis vector,
+never the argmax.
+
+Measured bars, candidate at dose 0.20, level 0.90 (load = rate × 3):
+
+| axis | passes | fails | bar as an event rate |
+|---|---|---|---|
+| IMMUNE_MEDIATED | load 0.12, value 0.9980 | load 0.15, value 1.0080 | **4.0–5.0%** — binding |
+| MARROW (phase 2) | load 1.00, nominal 0.2000 | worst only above ~1.73 | **~58%** |
+| HEPATIC / any free axis | load 2.00, worst unchanged at 0.9560 | — | effectively unconstrained |
+
+**Affordability on this row is decided by which organ an agent injures and almost not at all by how badly.** A 4%
+immune harm refuses; a 58% marrow harm passes. That confirms M.203's axis-first filter by measurement rather than by
+the nominal sums M.203 used, and it inverts the brief M.225 left.
+
+It redirects two candidates. **The CDK inhibitor** — M.223's third repair for the MCL-1 escape — is myelosuppressive,
+which M.225 made the disqualifying property and which is now the cheap axis. *Is its grade 3/4 marrow rate under
+18–23%* was the wrong question; the right one is its immune-mediated event rate against a 4–5% bar, and a kinase
+inhibitor is not characteristically immune-toxic. Still unread, now worth reading for a different reason. **The HDAC
+inducer** (M.228) is hepatic and sedating, so it is affordable — affordability was never its problem.
+
+Not claimed: that the row closes or moves; it is open on clearing, and this is the harm gate only. Nor that phase 2's
+fresh marrow allowance is a finding about biology — it is this model's stated rule for a compartment-replacing agent,
+and whether a newly engrafted marrow really tolerates a full fresh allowance of suppression is a question the rule
+assumes rather than answers. Recorded as the assumption it is. The mortality gate is a separate computation and was
+not exercised here.
