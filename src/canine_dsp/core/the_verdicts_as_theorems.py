@@ -7824,8 +7824,8 @@ def the_interstitial_route_scored_against_brain_tissue() -> dict:
 #: 100 rather than 99 because the census function below is itself one of them, and it is reached.
 #: That is the only legitimate reason this number moves; every other movement means a proposition
 #: was added or lost and the census must be re-run rather than the constant edited.
-PUBLIC_THEOREMS = 147
-THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 147
+PUBLIC_THEOREMS = 148
+THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 148
 THEOREMS_STILL_OWED_A_CONSUMER = 0
 
 
@@ -11191,6 +11191,76 @@ def no_stacking_exponent_can_express_antagonism_and_concentration_decides_which_
             "which is exactly the kind of right-answer-wrong-reason that travels unchecked. A CENSUS "
             "OF A POOL IS NOT A CENSUS OF A PROGRAMME, and I read one as the other on somebody else's "
             "numbers after warning them about reading a verdict rather than the vector underneath.*"),
+    }
+
+
+def a_formulation_route_for_the_ferroptosis_agent_changes_access_and_nothing_else() -> dict:
+    """The forward route for the non-gated set, read in FULL, and the full text inverts the abstract.
+    Opposite diagnosis to the autophagy agent: here delivery really is the problem."""
+    return {
+        "*** THE ROUTE, AND IT KILLS RATHER THAN ARRESTS, WHICH IS THE FIRST THING THAT MATTERED ***": (
+            "iRGD-functionalised polydopamine-coated amorphous iron phosphate nanoclusters carrying "
+            "SULFASALAZINE -- an agent ALREADY IN THIS CATALOGUE at access 0.021. According to PubMed "
+            "(PMID 43127599, DOI 10.1186/s12951-026-05063-0, READ IN FULL): the construct kills "
+            "patient-derived GLIOMA STEM CELLS by ferroptosis, evidenced by Fe2+, ROS and MDA "
+            "accumulation, GSH depletion, ACSL4 up, SLC7A11/GPX4 down, mitochondrial collapse, AND "
+            "PARTIAL RESCUE BY FERROSTATIN-1 -- a pharmacological rescue of the named death pathway, "
+            "which is a death and not an arrest. *** THAT IS THE OPPOSITE DIAGNOSIS TO THE AUTOPHAGY "
+            "AGENT IN THE SAME NON-GATED SET: one reaches the cell and then arrests it, the other "
+            "kills the cell and cannot reach it. TWO AGENTS, ONE ACCESS CONSTANT, OPPOSITE PROBLEMS -- "
+            "which is the clearest possible demonstration that a class access constant conceals rather "
+            "than approximates. ***"),
+
+        "*** AND THE AUTHORS' OWN EXPERIMENT SEPARATES ACCESS FROM POTENCY, WHICH NO MODEL GETS ***": (
+            "With the endothelial barrier REMOVED, free drug and targeted nanoparticle delivered the "
+            "SAME intracellular payload -- 'free SAS, PDA-AFP-SAS, and iRGD-PDA-AFP-SAS produced "
+            "comparable intracellular SAS levels of approximately 220-240 ng SAS/mg protein under "
+            "direct-exposure conditions. Thus, iRGD modification DID NOT SUBSTANTIALLY INCREASE "
+            "PAYLOAD EXPOSURE WHEN THE ENDOTHELIAL BARRIER WAS ABSENT.' *** SO THE FORMULATION CHANGES "
+            "THE ACCESS TERM AND NOTHING ELSE, MEASURED RATHER THAN ARGUED. That is an empirical "
+            "validation of this model's potency x access factorisation, which is a better thing to "
+            "take from the paper than any number in it. *** Confirmed from the other side by the IC50s: "
+            "free SAS 4.279 ug/ml, PDA-AFP-SAS 5.361, iRGD-PDA-AFP-SAS 5.516, bare carrier 9.162. "
+            "FREE SULFASALAZINE IS THE MOST POTENT OF THE FOUR PER UNIT MASS -- the packaging costs "
+            "about 29% of the drug's intrinsic potency and buys only delivery. The abstract's 'free "
+            "SAS showed limited therapeutic efficacy' is an IN VIVO DELIVERY statement that reads as a "
+            "potency statement, and reading it as one would have put a potency gain into this model "
+            "that the paper's own in vitro data contradicts."),
+
+        "*** WHY NO FIGURE ENTERS, AND THE PAPER SAYS IT ITSELF ***": (
+            "'The present study DID NOT QUANTITATIVELY ASSESS THE BIODISTRIBUTION OR PHARMACOKINETICS "
+            "of PDA-AFP-SAS and iRGD-PDA-AFP-SAS in brain tumors, non-tumorous brain tissue, and major "
+            "organs.' *** THE EXACT QUANTITY THIS ROW NEEDS IS THE ONE THE PAPER DECLINES TO MEASURE. "
+            "*** And the access gain that is shown was measured across an hCMEC/D3 monolayer whose "
+            "absolute TEER plateaued at 60-66 ohm.cm2. Real brain endothelium is of the order of 1,500 "
+            "to 8,000 ohm.cm2, so THE BARRIER THE GAIN WAS MEASURED ACROSS IS ONE TO TWO ORDERS OF "
+            "MAGNITUDE LEAKIER THAN THE ONE IN THE DOG -- an in vitro barrier model is a barrier model, "
+            "and a transport advantage across a leaky monolayer is an upper bound on the advantage "
+            "across a tight one. The authors also state EG00229 'does not exclude other transport "
+            "mechanisms', so even the ROUTE of the gain is only partly attributed."),
+
+        "*** AND THE IN VIVO RESULT IS A REFUSED READOUT AND A DELAY ***": (
+            "Median survival in orthotopic glioma: Control 32 d, free SAS 31 d, PDA-AFP-SAS 38 d, "
+            "iRGD-PDA-AFP-SAS 43 d, n = 5 per group, 20 animals total. *** THAT IS SURVIVAL -- one of "
+            "the two readouts this line refuses -- AND IT IS AN ELEVEN-DAY EXTENSION, A DELAY AND NOT "
+            "A CLOSURE, ON FIVE ANIMALS PER ARM. *** The authors further state that 'the contribution "
+            "of treatment-induced cytotoxicity and proliferation inhibition cannot be completely "
+            "separated from changes in self-renewal', and the in vivo tumour-burden readout is Ki67, "
+            "which is ANTIPROLIFERATIVE. So the arrest-versus-kill question recurs in the in vivo half "
+            "even though the in vitro half settled it with Ferrostatin-1. NO RATE ENTERS, NO ACCESS "
+            "FIGURE ENTERS, and the entry goes on the FORWARD list with its parts demonstrated and its "
+            "quantity absent -- which is the category this project allows and the one it insists be "
+            "labelled."),
+
+        "*** WHAT IT CHANGES FOR THE SEARCH ***": (
+            "It does not close the row. It does establish that for THIS agent the diagnosis is access "
+            "rather than effect, that the fix is a FORMULATION rather than a different drug, and that "
+            "the construct's parts -- iRGD peptide, polydopamine coating, amorphous iron phosphate, a "
+            "licensed oral drug -- are each demonstrated. It also makes the per-agent access work "
+            "unavoidable rather than optional: two agents sharing one constant have been shown to have "
+            "opposite problems, so the constant is not a conservative simplification in either "
+            "direction. Still owed: the same read for parthenolide and the statin, and no canine or "
+            "histiocytic subject appears anywhere in this paper -- searched, zero hits for both."),
     }
 
 

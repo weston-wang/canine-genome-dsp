@@ -201,6 +201,7 @@ def _the_two_axes_missed_entirely() -> dict:
     arrestnot = thm.the_measured_effect_in_the_nearest_cell_type_is_arrest_and_a_partner_antagonises_it()
     pairopp = thm.the_programme_pairs_an_agent_that_depletes_the_effector_another_one_requires()
     pnormfam = thm.no_stacking_exponent_can_express_antagonism_and_concentration_decides_which_probe_bites()
+    formroute = thm.a_formulation_route_for_the_ferroptosis_agent_changes_access_and_nothing_else()
     hidstate = thm.are_the_hidden_rows_closed_in_the_wrong_state()
     fluidcell = thm.can_a_cell_in_the_fluid_reach_a_deposit_in_tissue()
     localbot = thm.can_the_local_route_close_the_bottom_of_the_brain_tissue_range()
@@ -349,6 +350,8 @@ def _the_two_axes_missed_entirely() -> dict:
             {k: v for k, v in pairopp.items() if isinstance(v, str)},
         "no_stacking_exponent_can_express_antagonism_and_concentration_decides_which_probe_bites":
             {k: v for k, v in pnormfam.items() if isinstance(v, str)},
+        "a_formulation_route_for_the_ferroptosis_agent_changes_access_and_nothing_else":
+            {k: v for k, v in formroute.items() if isinstance(v, str)},
         "a_logic_gated_construct_was_never_considered_here_and_it_makes_the_evidence_worse":
             {k: v for k, v in gated.items() if isinstance(v, str)},
         "the_metabolic_screen_has_four_filters_and_none_is_the_one_that_decides":
