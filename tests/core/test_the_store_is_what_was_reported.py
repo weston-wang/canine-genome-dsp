@@ -3976,3 +3976,43 @@ def test_no_charge_is_announced_as_wired_while_the_ledger_carries_no_entry_for_i
         # If a later pass adds the entry, this guard must force the heading to be corrected back.
         assert "NOT IN THE LEDGER" not in key, (
             "the ledger now carries the entry, so the heading must stop saying it does not")
+
+
+def test_the_cliff_table_is_never_reported_at_one_cells_lost_reading_alone():
+    """I reported that no row is lost down to 0.581 of the course, so what is spent above that is
+    robustness. That holds at the FAVOURABLE cells-lost reading only: at the other one the clear-fluid
+    bottom row's threshold is 0.353, its cliff is 0.735, and THE BINDING ROW CHANGES IDENTITY.
+
+    Asserts the pair and the identity change, not the numbers alone, because the finding is not that a
+    margin narrows -- a sensitivity analysis would show that -- but that a different row is in charge.
+    """
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    out = thm.the_cliff_table_at_both_cells_lost_readings()
+    fav = out["the_cliffs"]["favourable"]
+    unf = out["the_cliffs"]["unfavourable"]
+
+    worst_fav = max(fav, key=fav.get)
+    worst_unf = max(unf, key=unf.get)
+    assert worst_fav != worst_unf, (
+        "the whole finding is that the row deciding how much field can be given up is not the same row "
+        "at the two readings; if they coincide the proposition must be re-derived, not re-worded")
+    assert "brain tissue" in worst_fav and "clear fluid" in worst_unf
+    assert unf[worst_unf] > fav[worst_fav], "the unfavourable reading must bind harder, or it is misnamed"
+
+    # The correction to my own reported figure must stay stated as a CONDITION rather than a withdrawal.
+    corrected = out["*** AND IT CORRECTS A FIGURE I REPORTED, IN THE UNFLATTERING DIRECTION ***"]
+    assert "CONDITIONAL" in corrected and "not withdrawn" in corrected, (
+        "the earlier statement was true at one reading and was reported without its condition; saying "
+        "that is different from withdrawing it, and collapsing the two loses which half was wrong")
+
+    # And the stored table keeps its value: swapping one unconditional number for another is the defect.
+    assert thm.THRESHOLDS_AT_THE_COURSE_OF_RECORD[
+        "clear fluid, bottom of its burden range"] == 0.272, (
+        "the stored threshold is correct at the reading it was computed at; the repair is to carry the "
+        "pair, not to replace one bare number with another")
+
+    # The brain row itself must not move: it carries no drug term, which is why the independence
+    # argument exists at all.
+    assert thm.THRESHOLDS_AT_THE_COURSE_OF_RECORD["brain tissue"] == 0.279
+    assert "brain row's in-hand verdict is untouched" in out["WHAT_DOES_NOT_MOVE"]

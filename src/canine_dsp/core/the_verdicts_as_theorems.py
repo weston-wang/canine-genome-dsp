@@ -6610,8 +6610,14 @@ def the_programme_re_graded_over_a_reduced_field() -> dict:
             f"{100 * shares[0.8]['brain tissue']:.0f} per cent, against "
             f"{100 * shares[1.0]['brain tissue']:.0f} now. NO ROW IS LOST DOWN TO "
             f"{cliffs['clear fluid, bottom of its burden range']:.2f} OF THE COURSE, and what is "
-            f"spent is robustness rather than a verdict. Reported as thin and not as comfortable: "
-            f"these are shares of an input's range and never shares of dogs."),
+            f"spent is robustness rather than a verdict -- *** AT THE FAVOURABLE CELLS-LOST READING, "
+            f"WHICH THIS SENTENCE USED TO OMIT. *** The cliff in it belongs to the clear-fluid bottom "
+            f"row, and that row's threshold is 0.272 at the favourable reading and 0.353 at the other, "
+            f"where its cliff is 0.735 and IT, NOT BRAIN TISSUE, BECOMES THE BINDING ROW. So about a "
+            f"fifth of the course called robustness here is carrying a row at that reading. Both "
+            f"readings are in the_cliff_table_at_both_cells_lost_readings; the statement is not "
+            f"withdrawn, it was reported without its condition. Reported as thin and not as "
+            f"comfortable: these are shares of an input's range and never shares of dogs."),
         "not_claimed": (
             "The two fluid rows at the top of their burden range already fail over the whole "
             "admissible range at the FULL course, so the trade neither helps nor harms them, and "
@@ -7802,8 +7808,8 @@ def the_interstitial_route_scored_against_brain_tissue() -> dict:
 #: 100 rather than 99 because the census function below is itself one of them, and it is reached.
 #: That is the only legitimate reason this number moves; every other movement means a proposition
 #: was added or lost and the census must be re-run rather than the constant edited.
-PUBLIC_THEOREMS = 101
-THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 101
+PUBLIC_THEOREMS = 102
+THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 102
 THEOREMS_STILL_OWED_A_CONSUMER = 0
 
 
@@ -7851,6 +7857,67 @@ def the_mortality_gate_checked_for_the_shape_that_hid_it_elsewhere() -> dict:
             "with_the_mortality_term_removed": bites["with_the_mortality_term_removed"],
             "with_the_mortality_term_present": bites["with_the_mortality_term_present"],
         },
+    }
+
+
+def the_cliff_table_at_both_cells_lost_readings() -> dict:
+    """CORRECTS A FIGURE I REPORTED. The stored threshold for the clear-fluid bottom row is 0.272, which
+    is the FAVOURABLE cells-lost reading; at the unfavourable one the same row's threshold is 0.353, and
+    the trio proposition has said so all along while the position reported the single number.
+
+    Run both ways, THE ROW THAT BINDS THE FIELD'S DOSE CHANGES IDENTITY, which no sensitivity analysis on
+    a single table could show: it is not that a margin narrows, it is that a different row is in charge.
+    """
+    lo, hi = ADMISSIBLE_ALPHA_PER_GY
+    stored = dict(THRESHOLDS_AT_THE_COURSE_OF_RECORD)
+    unfavourable = dict(stored)
+    unfavourable["clear fluid, bottom of its burden range"] = 0.353
+
+    def live_cliffs(table):
+        return {name: theta / hi for name, theta in table.items() if theta / hi <= 1.0}
+
+    fav, unf = live_cliffs(stored), live_cliffs(unfavourable)
+    worst_fav = max(fav, key=fav.get)
+    worst_unf = max(unf, key=unf.get)
+
+    return {
+        "*** THE BINDING ROW IS NOT THE SAME ROW AT THE TWO READINGS ***": (
+            f"At the favourable cells-lost reading the worst live cliff is {fav[worst_fav]:.3f} and it "
+            f"belongs to {worst_fav} (shared with the spine at the same threshold). At the unfavourable "
+            f"reading it is {unf[worst_unf]:.3f} and it belongs to {worst_unf}. SO THE ROW THAT DECIDES "
+            "HOW MUCH FIELD CAN BE GIVEN UP CHANGES IDENTITY WITH A QUANTITY THAT IS NOT ABOUT THE "
+            "FIELD AT ALL -- it is about how many cells the tablets are credited with removing. A "
+            "sensitivity analysis on one table cannot show this, because the finding is not that a "
+            "margin narrows but that a different row is in charge."),
+
+        "*** AND IT CORRECTS A FIGURE I REPORTED, IN THE UNFLATTERING DIRECTION ***": (
+            f"I reported that NO ROW IS LOST DOWN TO {fav[worst_fav]:.3f} OF THE COURSE, so what is "
+            f"spent above that is robustness rather than a verdict. THAT IS TRUE AT ONE READING ONLY. "
+            f"At the unfavourable reading no row is lost only down to {unf[worst_unf]:.3f}, so about a "
+            "fifth of the course I called robustness is carrying a row. The earlier statement is not "
+            "withdrawn -- it is CONDITIONAL, and was reported without its condition, which is this "
+            "night's defect applied to my own output rather than to the branch's."),
+
+        "the_share_of_the_admissible_radiosensitivity_that_closes_that_row": {
+            "at_the_favourable_reading": round((hi - max(0.272, lo)) / (hi - lo), 3),
+            "at_the_unfavourable_reading": round((hi - max(0.353, lo)) / (hi - lo), 3),
+        },
+
+        "WHY_THE_STORED_TABLE_IS_NOT_EDITED": (
+            "0.272 is correct for the row AT THE READING IT WAS COMPUTED AT, and replacing it with 0.353 "
+            "would swap one unconditional number for another. What was wrong is reporting either alone. "
+            "The table keeps its value and this function carries the pair, which is also why the guard "
+            "asserts the PAIR is reachable rather than asserting a new constant."),
+
+        "WHAT_DOES_NOT_MOVE": (
+            "No verdict and no count. Brain tissue's own threshold is 0.279 at both readings -- it "
+            "carries no drug term, which is the whole point of the independence argument -- so the "
+            "brain row's in-hand verdict is untouched and this is a statement about HOW MUCH FIELD CAN "
+            "BE TRADED, not about whether the row closes. The adopted field already stands on the "
+            "tracks rule alone, and this makes the case for keeping it stronger rather than weaker."),
+
+        "the_cliffs": {"favourable": {k: round(v, 3) for k, v in fav.items()},
+                       "unfavourable": {k: round(v, 3) for k, v in unf.items()}},
     }
 
 

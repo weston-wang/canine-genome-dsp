@@ -11261,3 +11261,50 @@ enough / 1 by proof / 1 not reachable. Brain tissue remains **OPEN, BY HOST BIOL
 candidates failing for unrelated reasons. Reached: **101 of 101**, which is a floor under the next audit
 and not a clean bill — being merged into the position makes a proposition visible, not acted on, and
 acting on the trio's two-valued threshold is work this pass names and does not do.
+
+## 2 JANUARY 2027, 09:15 — THE BINDING ROW CHANGES IDENTITY, AND I CORRECT MY OWN CORRECTION
+
+**A FIGURE I REPORTED, CORRECTED IN THE UNFLATTERING DIRECTION.** I said all night that no row is lost
+down to 0.58 of the course, so what is spent above that is robustness rather than a verdict. **That is
+true at the favourable cells-lost reading only.** The cliff in that statement belongs to the clear-fluid
+bottom row, whose threshold is 0.272 at the favourable reading and **0.353 at the other** — and at 0.353
+its cliff is **0.735**, so:
+
+* **The row that decides how much field can be given up changes identity.** At the favourable reading
+  brain tissue and the spine bind at 0.581; at the unfavourable reading **the clear-fluid bottom row
+  binds, at 0.735**. A sensitivity analysis on one table cannot show this, because the finding is not
+  that a margin narrows but that **a different row is in charge**.
+* About a fifth of the course I called robustness is carrying a row at that reading.
+* The share of the admissible radiosensitivity closing that row falls **0.578 → 0.353**.
+
+The quantity deciding which reading applies is the **cells-lost share** — already this line's named
+dominant unknown for the tablets. **So the radiosensitivity and the cells-lost share are not independent
+questions for this trio: the second decides which row the first is asked about.** The stored threshold
+keeps its value, because replacing 0.272 with 0.353 swaps one unconditional number for another; what was
+wrong was reporting either alone, so the store now carries the pair.
+
+**WHAT DOES NOT MOVE:** brain tissue's own threshold is 0.279 at both readings — it carries no drug term,
+which is the whole point of the independence argument — so the brain row's in-hand verdict is untouched.
+This is a statement about how much field can be traded, not about whether the row closes, and it makes
+the case for keeping the adopted field **stronger**.
+
+**AND I CORRECTED MY OWN CORRECTION FROM TWENTY MINUTES EARLIER.** I wrote that the palliative arm's n
+was not recorded on this branch and must not be invented. **It is recorded — 36 dogs — in
+`net_survival`'s own module docstring.** I searched the constants and not the prose. That is this
+project's rule about never calling a figure missing without searching the whole branch, broken in the
+same hour I applied it to the other arm of the same study. The two arms are 27 and 36 of a 102-dog
+cohort; the remainder are neither, as a retrospective series would have.
+
+**TWO RELAYED CHECKS CAME BACK CLEAN HERE, VERIFIED RATHER THAN ASSUMED.** Every one of the twelve
+functions wired tonight is transitively reached from the reported position, including the mortality
+gate's own proof. And both of the bar's other routes are named in the verdict with their zeros reasoned:
+route (b) across five propositions, and route (c) with the statement that **the relief contains no
+treatment parameter, so it cannot be bought and no search should be opened for an agent that buys it.**
+
+**THE COMPARATOR, CHECKED FOR THE SPLICE FOUND ELSEWHERE:** both points are median survival, from one
+paper and one cohort — no response rate and no disease-free interval standing in for survival. What it
+does assume is an **exponential curve from a median**, which is a shape rather than a quantity mismatch,
+and is named as the next thing to price rather than claimed to be neutral.
+
+COUNTS UNMOVED: 2 unresolvable / 2 by host biology / 1 by harm / 2 not deep enough / 1 by proof / 1 not
+reachable. 250 guards pass.

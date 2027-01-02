@@ -155,6 +155,7 @@ def _the_two_axes_missed_entirely() -> dict:
     outeraxes = thm.the_axes_enumerated_for_the_outer_parenchyma()
     senoreach = thm.the_senolytics_brain_reach_derived()
     mortgate = thm.the_mortality_gate_checked_for_the_shape_that_hid_it_elsewhere()
+    bothread = thm.the_cliff_table_at_both_cells_lost_readings()
     hidstate = thm.are_the_hidden_rows_closed_in_the_wrong_state()
     fluidcell = thm.can_a_cell_in_the_fluid_reach_a_deposit_in_tissue()
     localbot = thm.can_the_local_route_close_the_bottom_of_the_brain_tissue_range()
@@ -273,6 +274,8 @@ def _the_two_axes_missed_entirely() -> dict:
             {k: v for k, v in trioargmax.items() if isinstance(v, str)},
         "the_wrong_state_finding_retracted":
             {k: v for k, v in wrongstate.items() if isinstance(v, str)},
+        "the_cliff_table_at_both_cells_lost_readings":
+            {k: v for k, v in bothread.items() if isinstance(v, str)},
         "the_mortality_gate_checked_for_the_shape_that_hid_it_elsewhere":
             {k: v for k, v in mortgate.items() if isinstance(v, str)},
         "which_propositions_reached_no_verdict_and_what_is_still_owed":

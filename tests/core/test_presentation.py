@@ -93,9 +93,10 @@ def test_the_measured_survival_benchmarks_are_short_and_sourced():
         "the definitive arm's median carries the definitive arm's n; the cohort's 102 belongs to the "
         "study, and this project audits denominators rather than rates alone")
     assert "NOT THE COHORT'S 102" in p.MEDIAN_SURVIVAL_DEFINITIVE.source
-    assert "NOT SEPARATELY RECORDED" in p.MEDIAN_SURVIVAL_PALLIATIVE.source, (
-        "the palliative arm's own n is not on this branch and is not invented; saying so is what stops "
-        "the cohort's n being read as a per-arm figure a second time")
+    assert p.MEDIAN_SURVIVAL_PALLIATIVE.n == 36, (
+        "the palliative arm's own n is 36, recorded in net_survival's module docstring; I first wrote "
+        "that it was not on the branch, which is the never-call-a-figure-missing rule broken in the "
+        "same hour I applied it to the other arm")
     assert p.MEDIAN_SURVIVAL_PALLIATIVE.value == 5
     # RE-POINTED. This asserted `m.n == 102` for BOTH arms, which is the defect itself held by a
     # guard: 102 is the study's whole HS cohort and the definitive arm's median belongs to 27 dogs.
@@ -105,9 +106,9 @@ def test_the_measured_survival_benchmarks_are_short_and_sourced():
         assert m.quantity is Quantity.MEDIAN_SURVIVAL_DAYS
         assert "Toyoda" in m.source
         assert "95% CI" in m.source, "the interval travels with the median or they can drift apart"
-    assert p.MEDIAN_SURVIVAL_PALLIATIVE.n == 102, (
-        "carried as the COHORT's n and said to be, because the palliative arm's own n is not on this "
-        "branch; it must not be quietly changed to a per-arm number nobody read")
+    assert p.MEDIAN_SURVIVAL_DEFINITIVE.n + p.MEDIAN_SURVIVAL_PALLIATIVE.n == 63, (
+        "the two arms are 27 and 36 of a 102-dog cohort; neither may silently take the cohort's n, and "
+        "the shortfall is what a retrospective series leaves untreated or mixed")
 
 
 def test_survival_reads_for_the_breed_population_because_it_is_agent_independent():

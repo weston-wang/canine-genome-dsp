@@ -247,6 +247,7 @@ DECLARED: dict[str, str] = {    "the_verdicts_as_theorems.the_sensitiser_reconci
     "metabolic.the_dose_limit_raised": "TOXICITY",
     "the_death_charge_itemised.itemised": "TOXICITY",
     "the_verdicts_as_theorems.the_mortality_gate_checked_for_the_shape_that_hid_it_elsewhere": "TOXICITY",
+    "the_verdicts_as_theorems.the_cliff_table_at_both_cells_lost_readings": "RADIOSENSITIVITY",
     "the_late_cost_priced.the_fractionation_solved": "RADIOSENSITIVITY",
     "the_late_cost_priced.the_operation_scored_in_and_out": "RESIDUAL_BURDEN",
     "the_late_cost_priced.both_readings_of_the_ceiling": "RADIOSENSITIVITY",

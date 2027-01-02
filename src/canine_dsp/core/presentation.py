@@ -160,11 +160,15 @@ MEDIAN_SURVIVAL_PALLIATIVE = Measurement(
     quantity=Quantity.MEDIAN_SURVIVAL_DAYS,
     population=Population(Species.DOG, Disease.HISTIOCYTIC_SARCOMA_CNS),
     source=("Toyoda 2020, PMC7096655 / PMID 31919895 -- PALLIATIVE arm, median 5 days, 95% CI 3-22. "
-            "THE ARM'S OWN n IS NOT SEPARATELY RECORDED ON THIS BRANCH and is not invented here: 102 "
-            "is the whole HS cohort, and the residual after the 27-dog definitive arm is not stated "
-            "to be the palliative arm. Carried as the cohort's n WITH THAT SAID, rather than as a "
-            "per-arm figure, so nothing reads it as one."),
-    n=102,
+            "THE ARM'S OWN n IS 36. I FIRST WROTE THAT IT WAS NOT RECORDED ON THIS BRANCH AND THAT "
+            "WAS WRONG: it is in net_survival's own module docstring -- 36 dogs from the same cohort "
+            "given palliative treatment only, which that paper defines as anti-inflammatories, "
+            "corticosteroids, antiepileptics or analgesia alone. I searched the constants and not the "
+            "prose, which is this project's rule about never calling a figure missing without "
+            "searching the whole branch, broken in the same hour I corrected the same defect in the "
+            "definitive arm. 27 + 36 = 63 of the 102-dog cohort; the rest are neither arm, as a "
+            "retrospective series would have. Concordant: median 3 days in 19 dogs (PMID 25711602)."),
+    n=36,
 )
 
 # The one access figure that exists for a canine intracranial tumour, and it is the wrong tumour,
