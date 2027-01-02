@@ -9066,3 +9066,52 @@ window is not short (365 d)" was read off the programme's longest-lived agent, n
 lineage that binds. NOT claimed: that E5 is unclosable, that the row is window-limited in general (this is one
 configuration, with a stand-in that cannot cover E5 at all), or that the four coverers are at their best
 schedule. Day 115 is one run at burden 1e8 and has not been swept.
+
+## M.213 -- EVERY ROUTE TO THE BINDING LINEAGE RUNS THROUGH CD19 OR CD20
+
+Stored as `lymphoma_every_route_to_e5.py`, one guard. Row open at M.147, open now. Nothing scored.
+
+**`covers` IS NOT `reaches`, AND I HAD BEEN READING THE WRONG ONE.** M.212 listed four coverers of E5 in the
+stored programme from `covers` alone. `reaches` adds delivery and division-gating, and read through it **the
+intrathecal cytarabine pump does not reach E5 at all** -- it is division-gated and E5 carries
+`requires_division=False`. **The pump holds by far the largest kill term in the programme,
+`effective_kill` 1.0962.** So the row's biggest single contribution is worth nothing against the lineage that
+decides the row. Every cytotoxic in the pool fails the same way, correctly: an S-phase agent cannot reach a
+non-dividing cell.
+
+**THE CENSUS.** Of the 30-agent B CNS pool, 15 both cover and reach E5. Six are antigen-directed and total
+**0.5985/day** at full dose (tandem CAR-T 0.1750, persistence construct 0.1750, intraventricular tandem CAR-T
+0.1400, engager 0.0800, intraventricular anti-CD20 0.0283, systemic anti-CD20 0.0002). Nine are **not**
+antigen-directed and total **0.0409/day**: allogeneic HCT 0.0241, TBI+transplant 0.0056, craniospinal RT 0.0047,
+half-body irradiation 0.0040, vorinostat 0.0016, prednisolone 0.0008, T-cell add-back 0.0001, APAVAC 0.0001,
+Tel-eVax 0.0000.
+
+**THE INEQUALITY.** Giving **every** non-antigen-directed agent that reaches E5, all nine at full dose at once,
+totals **0.0409/day against a growth rate of 0.0903/day -- less than half**. So E5 cannot be cleared, or even
+held, by any antigen-independent combination this catalogue contains. And the sum is unreachable anyway: three of
+the nine are radiation, refused on CNS_LOCAL at M.157; one is an allogeneic graft carrying a mortality charge and
+it supplies 59% of the total; two are vaccines contributing 0.0001 and 0.0000. **It is a ceiling no affordable
+programme reaches, not an available rate**, and a ceiling can only be pushed the way it points.
+
+**WHAT FOLLOWS: every route to this row's binding lineage runs through CD19 or CD20.** The row closes only if the
+antigen-directed agents hold against E5, and the catalogue offers no antigen-independent fallback of useful size.
+That is a conjunction, which is the form rule 12 asks for, and it is decidable. It matters more than the
+shortfall because **E7 (antigen-low, sub-threshold CD20/CD19, not null) is a separate escape on this same row**,
+with human evidence behind it -- CD19-low 1-year PFS 16% vs 64%, n=301, and the CD19-low share rising from 17% to
+35% at CAR-T relapse. The binding lineage is reachable only by the exact modality another of its own escapes is
+written against. No amount of extra kill on a free axis addresses that.
+
+**THE BRIEF, CORRECTED FOR THE THIRD TIME AND NOW DECIDABLE.** A **non-antigen-directed** agent that both covers
+and reaches E5 -- position-independent axis or cell-cycle, **not division-gated**, **not an efflux substrate** --
+with effective kill above about 0.06/day to bring the antigen-independent total past growth, on an affordable
+axis, persisting past day 115. M.202's ">=0.02759/day on a free axis" was the requirement *at the margin* and is
+superseded: an agent satisfying it that does not reach E5 changes nothing, which is precisely what the proteasome
+control demonstrated at M.212. The division-gating bar is the hard one -- it removes every cytotoxic in the pool,
+the programme's largest kill term included.
+
+**NOT CLAIMED.** That E5 is unclosable: the antigen-directed agents do reach it and total 0.5985 at full dose, so
+the row's failure is not that nothing touches the lineage. That 0.0409 is a measurement -- it is a sum of stored
+effective kills at full dose, several of them transfers, inheriting the worst grade among them. That E5 is
+antigen-low: its evidence says the progenitors are **clonally identical to bulk**, so CD20 status on this lineage
+is not established either way, and the conjunction with E7 is a structural concern rather than a measured overlap.
+That the day-115 relapse has been swept; it has not.
