@@ -6158,3 +6158,46 @@ def test_no_kill_term_can_be_negative_and_the_programme_assumes_pairwise_indepen
         "the structural half is the transferable one: the missing representation has two signs and "
         "the unfavourable sign flatters every combination programme"
     )
+
+
+def test_the_two_immune_effector_agents_that_oppose_each_other_are_still_summed():
+    """Why: liposomal clodronate depletes phagocytes and anti-CD47 requires phagocytes as its effector.
+    Both are in the programme, on the same axis, and the kill arithmetic adds them. The antagonism is
+    written in the agents' own notes and rests on no figure, so no better figure overturns it. This
+    guard pins the structure, so a later session cannot read the summed total as independent kill."""
+    import math
+    from canine_dsp.core import catalogue as cat
+    from canine_dsp.core import radiation_depth as rd
+    from canine_dsp.core import escape_by_escape as ebe
+
+    bar = (6.5 + cat.GROWTH_PER_DAY * rd.COURSE_DAYS / math.log(10)) / ebe.WINDOW_DAYS
+    lepto = cat.COMPARTMENTS[1]
+    ag = cat.agents_in(lepto)
+    clo = next(a for a in ag if "clodronate" in a.name)
+    cd47 = next(a for a in ag if "CD47" in a.name)
+
+    assert "PHAGOCYTOSIS" in (clo.note or "").upper(), (
+        "the depleting agent's uptake route is what makes it deplete phagocytes; if the note changes, "
+        "the antagonism must be re-derived rather than assumed to persist"
+    )
+    assert "ENGULFMENT" in (cd47.note or "").upper(), (
+        "the other agent's effector step is engulfment by the very cells the first one depletes"
+    )
+    assert clo.axis == cd47.axis, (
+        "they share an axis, so they share a toxicity budget while their kills are added -- the "
+        "budget sees them as related and the kill arithmetic does not"
+    )
+
+    pair = clo.potency * clo.access * clo.duty + cd47.potency * cd47.access * cd47.duty
+    share = pair / bar
+    assert share > 0.5, (
+        f"the pair is {share * 100:.1f}% of the leptomeningeal bar. The finding is that a large share "
+        f"of an open row's kill rests on two agents that oppose each other. If this falls below half, "
+        f"either an access figure moved or an agent left, and the row must be re-scored."
+    )
+    # the liposome's leptomeningeal access must still exceed its parenchymal one, which is WHY it bites here
+    clo_paren = next(a for a in cat.agents_in(cat.COMPARTMENTS[0]) if "clodronate" in a.name)
+    assert clo.access > clo_paren.access, (
+        "the antagonism is largest where the agent is strongest: the same blood-side asymmetry that "
+        "gives the liposome its meningeal access is what the catalogue says makes it work there"
+    )

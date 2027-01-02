@@ -7824,8 +7824,8 @@ def the_interstitial_route_scored_against_brain_tissue() -> dict:
 #: 100 rather than 99 because the census function below is itself one of them, and it is reached.
 #: That is the only legitimate reason this number moves; every other movement means a proposition
 #: was added or lost and the census must be re-run rather than the constant edited.
-PUBLIC_THEOREMS = 145
-THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 145
+PUBLIC_THEOREMS = 146
+THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 146
 THEOREMS_STILL_OWED_A_CONSUMER = 0
 
 
@@ -11048,6 +11048,82 @@ def the_measured_effect_in_the_nearest_cell_type_is_arrest_and_a_partner_antagon
             "one, and this project bars both. What is established is the ORDER OF THE QUESTIONS: "
             "delivery is settled for this agent, the kind of effect is not, and the pair interactions "
             "have never been looked at on any line."),
+    }
+
+
+def the_programme_pairs_an_agent_that_depletes_the_effector_another_one_requires() -> dict:
+    """Run the pairwise-independence probe on this line's own programme, having just sent it to the
+    other two. It needed no new literature: the antagonism is written in the agents' own notes."""
+    import math
+    from canine_dsp.core import catalogue as cat
+    from canine_dsp.core import radiation_depth as rd
+    from canine_dsp.core import escape_by_escape as ebe
+
+    bar = (6.5 + cat.GROWTH_PER_DAY * rd.COURSE_DAYS / math.log(10)) / ebe.WINDOW_DAYS
+    out = {}
+    for comp in cat.COMPARTMENTS:
+        ag = cat.agents_in(comp)
+        clo = next(a for a in ag if "clodronate" in a.name)
+        cd47 = next(a for a in ag if "CD47" in a.name)
+        ck = clo.potency * clo.access * clo.duty
+        dk = cd47.potency * cd47.access * cd47.duty
+        out[comp] = (clo.access, ck, dk, (ck + dk) / bar * 100)
+
+    lepto = out[cat.COMPARTMENTS[1]]
+    paren = out[cat.COMPARTMENTS[0]]
+
+    return {
+        "*** THE ANTAGONISM IS IN THE CATALOGUE'S OWN NOTES AND NEEDED NO SEARCH AT ALL ***": (
+            "liposomal clodronate: 'Uptake by PHAGOCYTOSIS, so NOT division-gated ... ACCESS IS "
+            "ASYMMETRIC: meningeal macrophages are blood-side and ARE DEPLETED'. anti-CD47: 'Restores "
+            "phagocytosis of the tumour cell by macrophages -- THE EFFECTOR STEP IS ENGULFMENT'. *** "
+            "ONE AGENT DEPLETES THE EFFECTOR CELL THE OTHER REQUIRES. Both sit on IMMUNE_EFFECTOR, "
+            "both are in the programme, and the kill arithmetic ADDS THEM. *** This is the strongest "
+            "form a finding can take on this line: it rests on no figure, so no better figure "
+            "overturns it, and it was VISIBLE IN THE RECORD THE WHOLE TIME. The anti-CD47 note even "
+            "carries 'the tumour IS a macrophage, so this asks macrophages to eat macrophages' -- the "
+            "programme is simultaneously asking macrophages to do the killing and killing macrophages, "
+            "and nobody had put the two notes side by side."),
+
+        "*** AND THE SAME MECHANISM GIVES A SECOND PAIR, ALSO WITHOUT A NEW SOURCE ***": (
+            "Liposomal clodronate kills a macrophage by being phagocytosed and then RELEASED IN THE "
+            "LYSOSOME -- that is how the formulation works. Hydroxychloroquine RAISES LYSOSOMAL pH AND "
+            "BLOCKS LYSOSOMAL FUNCTION; that is its entire mechanism and the reason it is in the "
+            "programme. *** SO THE AUTOPHAGY AGENT BLOCKS THE RELEASE STEP THE LIPOSOME DEPENDS ON, "
+            "AND BLOCKS THE PHAGOSOME MATURATION ANTI-CD47'S ENGULFMENT EFFECTOR MUST COMPLETE. Three "
+            "agents, one lysosomal step, two of them needing it to work and one of them abolishing "
+            "it. *** Mechanistic and unscored, as the standing rule requires of a mechanism argument, "
+            "but it runs AGAINST the programme, which is the direction that gets applied at once."),
+
+        f"*** WHERE IT BITES, AND IT IS NOT THE ROW I HAD BEEN WORKING ***": (
+            f"In invaded parenchyma the pair is {paren[1]:.5f} + {paren[2]:.5f} = {paren[3]:.2f}% of "
+            f"the bar -- small, because access crushes all three. LEPTOMENINGEALLY THE LIPOSOME'S "
+            f"ACCESS IS {lepto[0]:.2f} RATHER THAN {paren[0]:.2f}, THIRTY-FOLD, and the pair becomes "
+            f"{lepto[1]:.5f} + {lepto[2]:.5f} = {lepto[3]:.2f}% OF THE BAR. *** THE ANTAGONISM IS "
+            f"LARGEST EXACTLY WHERE THE AGENT IS STRONGEST, because the same asymmetry that gives "
+            f"clodronate its meningeal access is what the catalogue says makes it work there. So "
+            f"roughly three quarters of that row's bar rests on a pair whose members oppose each "
+            f"other, summed as though independent. ***"),
+
+        "*** WHAT IT DOES AND DOES NOT CHANGE ***": (
+            "The spinal fluid row ALREADY READS OPEN -- the stored position says in terms that 'the "
+            "spinal fluid is where the brain is still open' -- so this OPENS NOTHING. What it changes "
+            "is the SIZE of that gap: the row was short, and the part it was not short by includes a "
+            "pair that cannot deliver both halves at once. A row whose shortfall is understated sends "
+            "the next search after too small a quantity. NO FIGURE IS ALTERED: the model cannot "
+            "express a negative cross-agent term at all, so there is nowhere to put the correction "
+            "without building the machinery, and writing a reduced potency into one agent by hand "
+            "would be the tuning this project bars."),
+
+        "*** THE PROBE, WHICH COST NOTHING AND SHOULD HAVE BEEN RUN MONTHS AGO ***": (
+            "105 pairs exist in this compartment and searching them exhaustively is not the method. "
+            "THE FILTER IS MECHANISTIC: look for a pair where one agent REMOVES THE MECHANISM THE "
+            "OTHER DEPENDS ON -- its effector cell, its uptake route, its release step, its target's "
+            "expression -- rather than for a drug-drug interaction in the pharmacological sense. That "
+            "filter found three candidate pairs in this programme by reading fifteen notes, and two of "
+            "them hold on the notes alone. IT IS THE SAME SHAPE AS THE SHARED-KILLING-STEP PROBE WITH "
+            "THE SIGN REVERSED: that one asked whether two routes secretly share a member, this one "
+            "asks whether two members secretly cancel."),
     }
 
 

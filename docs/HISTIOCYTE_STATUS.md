@@ -13234,3 +13234,53 @@ meaningful closer, the CD204 cell product, now at **93.8%** of what remains rath
 single-closer shape is more concentrated, not less.
 
 Theorems 145, live claims 481. Brain tissue and the spine both open.
+
+## 2027-01-03 06:55 — THE PROGRAMME PAIRS AN AGENT THAT DEPLETES THE EFFECTOR ANOTHER ONE REQUIRES
+
+Ran the pairwise-independence probe on this line's own programme, having just sent it to the other two.
+**It needed no new literature.** The antagonism is written in the agents' own notes.
+
+- **liposomal clodronate**: "Uptake by PHAGOCYTOSIS … ACCESS IS ASYMMETRIC: meningeal macrophages are
+  blood-side and **ARE DEPLETED**."
+- **anti-CD47**: "Restores phagocytosis of the tumour cell by macrophages — **the effector step is
+  ENGULFMENT**."
+
+**One agent depletes the effector cell the other requires.** Both sit on IMMUNE_EFFECTOR, both are in the
+programme, and the kill arithmetic adds them. This is the strongest form a finding can take here: it rests
+on no figure, so no better figure overturns it, and **it was visible in the record the whole time**. The
+anti-CD47 note even carries "the tumour IS a macrophage, so this asks macrophages to eat macrophages" —
+the programme is simultaneously asking macrophages to do the killing and killing macrophages, and nobody
+had put the two notes side by side.
+
+**The same mechanism gives a second pair, also without a new source.** Liposomal clodronate kills a
+macrophage by being phagocytosed and then released in the lysosome — that is how the formulation works.
+Hydroxychloroquine raises lysosomal pH and blocks lysosomal function; that is its entire mechanism and the
+reason it is in the programme. **So the autophagy agent blocks the release step the liposome depends on,
+and blocks the phagosome maturation anti-CD47's engulfment effector must complete.** Three agents, one
+lysosomal step, two needing it and one abolishing it.
+
+**Where it bites, and it is not the row I had been working.** In invaded parenchyma the pair is 0.00060 +
+0.00008 = **2.79%** of the bar, small because access crushes all three. Leptomeningeally the liposome's
+access is **0.30 rather than 0.01, thirtyfold**, and the pair becomes 0.01800 + 0.00080 = **77.01% of the
+bar**. The antagonism is largest exactly where the agent is strongest, because the same blood-side
+asymmetry that gives clodronate its meningeal access is what the catalogue says makes it work there. **So
+about three quarters of that row's bar rests on a pair whose members oppose each other, summed as though
+independent.**
+
+**What it does and does not change.** The spinal fluid row already reads open — the stored position says
+"the spinal fluid is where the brain is still open" — so this **opens nothing**. What it changes is the
+**size** of that gap: the part the row was not short by includes a pair that cannot deliver both halves at
+once, and a row whose shortfall is understated sends the next search after too small a quantity. **No
+figure is altered**: the model cannot express a negative cross-agent term at all, so there is nowhere to
+put the correction without building the machinery, and writing a reduced potency into one agent by hand
+would be tuning.
+
+**The probe, which cost nothing.** 105 pairs exist in this compartment and searching them exhaustively is
+not the method. The filter is mechanistic: look for a pair where one agent **removes the mechanism the
+other depends on** — its effector cell, its uptake route, its release step, its target's expression —
+rather than for a drug-drug interaction in the pharmacological sense. That filter found three candidate
+pairs by reading fifteen notes, and two hold on the notes alone. It is the shared-killing-step probe with
+the sign reversed: that one asked whether two routes secretly share a member, this one asks whether two
+members secretly cancel.
+
+Theorems 146, live claims 482. Brain tissue and the spine both open.
