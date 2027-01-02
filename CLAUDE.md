@@ -332,6 +332,19 @@ Concrete failures (so the rules have a reason):
        ASSUMPTION TO A SOURCED FIGURE CAN INTRODUCE AN ERROR THAT THE ASSUMPTION DID NOT HAVE: before substituting a
        measured value, divide by the assay's own proliferative fraction, and check every figure queued for
        upgrading for the same shape. The defect hides behind the phrase "this bound needs no measurement".
+   (d) **AND WHAT AN EXTRAPOLATION ASSUMES, WHICH IS THE SAME DEFECT IN A THIRD PLACE.** A figure rescaled from the
+       units it was measured in to the units a requirement is written in carries an assumption about the variable it
+       was rescaled across, and that assumption is usually linearity. Ask what the relationship actually is in that
+       variable before multiplying by the ratio of units. The Histiocyte line's repaired figure died here a second
+       time: the single-source rate it had just been rebuilt from was a share of targets killed in FOUR HOURS, and
+       multiplying by six to get a daily rate assumes contact killing is linear in time, which it is not -- targets
+       deplete, effectors need time between engagements, and the endpoint sits where the signal is read rather than
+       where killing stops. THE HONEST FORM IS A BRACKET AND NOT A POINT: no killing after the assay's end at one
+       end, linear continuation at the other, truth between, reported as the bracket because picking an end is how
+       the figure had already gone wrong twice. Its bracket contains one, which is the result -- the route clears by
+       1.04-fold at the short persistence with the field kept and 0.71-fold with no field, so a claim that held on
+       the linear reading alone was withdrawn as unconditional. THE SAME SHAPE REACHES ANY POTENCY RESCALED BY AN
+       ACCESS RATIO, since kill is not linear in concentration where the relationship is an IC50.
    (d) **A FRACTION OF DNA IS NOT A FRACTION OF CELLS**, found by the Spleen line against its own favourable
        reading. An aneuploid tumour with gains carries more DNA per cell than a stromal or blood cell, so a
        DNA-derived fraction OVERSTATES the cell fraction by order 10-25%. Check every burden, residual or fraction
