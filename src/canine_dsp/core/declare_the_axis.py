@@ -107,6 +107,7 @@ DECLARED: dict[str, str] = {    "the_verdicts_as_theorems.the_sensitiser_reconci
     "the_verdicts_as_theorems.the_missing_dimensions_censused_with_their_direction": "TOXICITY",
     "the_verdicts_as_theorems.open_or_unresolvable_stated_per_row": "RESIDUAL_BURDEN",
     "before_it_is_reported.the_gate_run_over_everything_standing": "RESIDUAL_BURDEN",
+    "the_verdicts_as_theorems.the_platelet_clearance_route_scored_as_a_transfer": "TOXICITY",
     "before_it_is_reported.the_order_of_work_checked": "RESIDUAL_BURDEN",
     "the_verdicts_as_theorems.where_the_withdrawn_exclusion_is_stated_in_prose": "RESIDUAL_BURDEN",
     "the_verdicts_as_theorems.was_the_brain_refusal_derived_in_the_state_this_tumour_presents_in": "RESIDUAL_BURDEN",

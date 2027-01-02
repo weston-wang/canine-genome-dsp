@@ -5004,7 +5004,25 @@ def which_depleting_enzyme_and_the_row_scored_for_each() -> dict:
             "CUTS THE RIGHT WAY HERE: a response share bounds a kill from below and is refused as "
             "credit, but an ABSENCE of response bounds it from above and is admissible as a "
             "refusal -- the same asymmetry that let the vaccine axis be refused on this line."),
-        "*** THE ARGINASE IS THE AGENT CHOICE, AND IT IS A REAL ONE ***": (
+        "*** THE ARGINASE IS THE AGENT CHOICE, AND THIS BRANCH HAD ALREADY MADE IT FOR ANOTHER "
+        "REASON ***": (
+            "*** CORRECTED IN PLACE, AND THIS IS THE DEFECT WES OBJECTED TO, FOUND IN MY OWN WORK BY "
+            "MY OWN ORDER-OF-WORK RULE. I reported the arginase as tonight's agent choice. IT WAS "
+            "ALREADY ON THIS BRANCH: core/metabolic.A_LESS_FOREIGN_ENZYME names pegylated "
+            "recombinant human arginase with its trials, its longest course and its harm, and names "
+            "the species-matched canine enzyme as the buildable construct. The branch chose it for a "
+            "DIFFERENT reason -- the bacterial enzyme raises antibodies from week 4 in 10 of 15 "
+            "patients -- and that reason is an immunogenicity ceiling, not a product split. AND THE "
+            "CITRULLINE ESCAPE WAS ALSO ALREADY HERE: the branch cites a trial whose rebiopsies "
+            "showed the recycling enzyme re-expressed at progression, with a reciprocal plasma "
+            "citrulline rise, and its own comment calls that escape 'a named route already on the "
+            "ledger, not a new hole'. SO TWO OF TONIGHT'S THREE ENZYME FINDINGS WERE ALREADY ON THIS "
+            "BRANCH AND I REPORTED THEM AS NEW. *** WHAT TONIGHT ACTUALLY ADDS, AND IT IS WORTH "
+            "HAVING: A SECOND AND INDEPENDENT REASON FOR THE SAME AGENT CHOICE. Immunogenicity and "
+            "the product split are unrelated arguments that favour the same molecule, so the choice "
+            "is now doubly supported and survives either argument being wrong -- which is this line\'s "
+            "own standing test for when a second reason beats a better figure for the first. The "
+            "product split is also the only one of the two that bears on BRAIN specifically. *** "
             "Ornithine returns to arginine only through ornithine transcarbamylase, and the review "
             "records arginase sensitivity correlating with low levels of the recycling enzyme "
             "AND/OR ORNITHINE TRANSCARBAMYLASE -- naming that enzyme as the gate on the salvage of "
@@ -5391,6 +5409,8 @@ WHY_EACH_UNCLOSED_ROW_IS_UNCLOSED = {
         "UNRESOLVABLE ON THE EVIDENCE",
     "brain tissue, on any platelet-sparing construct":
         "OPEN, BY PROOF",
+    "brain tissue, on the senolytic with the clearing cell removed":
+        "UNRESOLVABLE ON THE EVIDENCE",
     "brain tissue, on the transporter stack":
         "OPEN, BY HARM",
     "brain tissue and the spine, on the field at the bottom of the admissible range":
@@ -5420,7 +5440,13 @@ def open_or_unresolvable_stated_per_row() -> dict:
             "there."),
         "why_each_row_is_uncloseed": dict(WHY_EACH_UNCLOSED_ROW_IS_UNCLOSED),
         "counts": counts,
-        "THE_ONE_ROW_IN_THE_SECOND_CATEGORY_AND_WHAT_IT_ASKS_FOR": (
+        "THE_ROWS_IN_THE_SECOND_CATEGORY_AND_WHAT_THEY_ASK_FOR, AND THEY SHARE ONE NUMBER": (
+            "*** WAS 'THE ONE ROW'. There are now two, and they are not independent: both turn on "
+            "THE SAME SINGLE TRANSFERRED ACCESS MULTIPLIER WITH NO DISPERSION. That is the test for "
+            "this category -- a row belongs here when its verdict flips inside the provenance of its "
+            "own inputs, and these two flip inside the provenance of the SAME input. So the category "
+            "does not grow by one row's worth; it grows by nothing, because one better figure "
+            "settles both. *** "
             "Brain tissue on the ultrasound alone is the only UNRESOLVABLE row this line has. It "
             "asks for a DISPERSION on one access multiplier -- not a new device, not a new drug, "
             "not another axis. That is the cheapest outstanding item on this site and it has been "
@@ -5433,4 +5459,78 @@ def open_or_unresolvable_stated_per_row() -> dict:
             "arrives and the course ends first. OPEN, NOT REACHABLE says no agent in the catalogue "
             "touches those cells. FIVE REASONS, FIVE DIFFERENT NEXT STEPS, AND ONLY THE LAST TWO "
             "WERE EVER DISTINGUISHED ON THIS LINE."),
+    }
+
+# ------------------------------------------------- the route the order-of-work check turned up
+
+#: Measured IN THE DOG with labelled platelets: the parent compound's platelet loss is not intrinsic
+#: destruction but an apoptosis-like change that is "DISTINCT FROM PLATELET ACTIVATION and results in
+#: ENHANCED CLEARANCE IN VIVO BY THE RETICULOENDOTHELIAL SYSTEM", clearance "primarily mediated by
+#: the liver" (PubMed 17205078, DOI 10.1038/sj.cdd.4402081). Already on this branch, in metabolic.py.
+SHARE_OF_PLATELET_LOSS_THAT_IS_RETICULOENDOTHELIAL = (0.50, 1.00)
+#: How much of that cell an engulfment agent removes. A CLASS TRANSFER from liposomal macrophage
+#: depletion, labelled as a transfer and swept rather than entered: no measurement of this
+#: combination exists in any species, which metabolic.py already records.
+SHARE_OF_THE_CLEARING_CELL_AN_ENGULFMENT_AGENT_REMOVES = (0.30, 0.90)
+
+
+def the_platelet_clearance_route_scored_as_a_transfer() -> dict:
+    """Unscored is not excluded. Derived by class transfer, labelled, and swept at both ends.
+
+    And the result is a theorem over the prior rather than a share of it -- which is why it is worth
+    having even though it does not close the row.
+    """
+    lo_res, hi_res = SHARE_OF_PLATELET_LOSS_THAT_IS_RETICULOENDOTHELIAL
+    lo_dep, hi_dep = SHARE_OF_THE_CLEARING_CELL_AN_ENGULFMENT_AGENT_REMOVES
+    worst = 1.0 / (1.0 - lo_res * lo_dep)
+    best = 1.0 / (1.0 - hi_res * hi_dep)
+    needed = FACTOR_THE_ROW_NEEDS_FROM_THE_DEGRADER
+    return {
+        "WHY_IT_IS_SCORED_AT_ALL": (
+            "Because an absent measurement is not a reason to leave a row's only remaining route "
+            "unscored -- this line's own rule. It was recorded on this branch as a DIRECTION ONLY, "
+            "which is the state the rules call unscored rather than excluded."),
+        "THE_MECHANISM_AND_IT_IS_MEASURED_IN_THE_DOG": (
+            "The platelet loss is not the platelet being destroyed where it sits. Labelled-platelet "
+            "imaging in dogs shows the parent compound drives an apoptosis-like change that is "
+            "explicitly DISTINCT FROM ACTIVATION and causes ENHANCED CLEARANCE BY THE "
+            "RETICULOENDOTHELIAL SYSTEM, primarily the liver. SO THE HARM HAS TWO STEPS AND ONLY THE "
+            "FIRST IS THE DRUG'S MECHANISM. The second step is a normal cell doing its job, and that "
+            "cell is removable."),
+        "THE_INEQUALITY": (
+            f"Relief = 1/(1 - s*d), s the share of platelet loss that is reticuloendothelial "
+            f"[{lo_res:g}, {hi_res:g}] and d the share of that cell an engulfment agent removes "
+            f"[{lo_dep:g}, {hi_dep:g}]. The row needs {needed:.3f}."),
+        "relief_at_the_unfavourable_corner": worst,
+        "relief_at_the_favourable_corner": best,
+        "*** AND IT IS A THEOREM OVER THE PRIOR, NOT A SHARE OF IT ***": (
+            f"At the UNFAVOURABLE corner of both ranges at once the relief is {worst:.3f}, already "
+            f"above the {needed:.3f} the row needs. So the factor is supplied AT EVERY ADMISSIBLE "
+            "VALUE OF BOTH UNKNOWNS, and the swept share is decoration. THIS IS THE FIRST THING ON "
+            "THIS ROW THAT SUPPLIES THE FACTOR WITHOUT TOUCHING PERMEABILITY, which is exactly what "
+            "the construct-class proof says no construct can do -- and it is not a construct, it is "
+            "a second agent removing the cell that executes the harm."),
+        "*** AND IT STILL DOES NOT CLOSE THE ROW, WHICH IS THE POINT ***": (
+            "Closure needs reach TIMES multiplier times dose. This route supplies the dose factor and "
+            "leaves the reach question exactly where it was: at the top of a prior that is not a "
+            "measurement, against a single transferred access multiplier with no dispersion. SO THE "
+            "ROW MOVES FROM *OPEN BY HARM* TO *UNRESOLVABLE ON THE EVIDENCE* -- the same category as "
+            "brain tissue on the ultrasound alone, and for the same reason, the same one number. IT "
+            "DOES NOT ADD A NEW OPEN ROW AND IT DOES NOT CLOSE ONE; IT MOVES A ROW BETWEEN TWO "
+            "CATEGORIES THAT CALL FOR DIFFERENT WORK, which is the whole value of having told them "
+            "apart."),
+        "WHAT_IT_COSTS_AND_IT_IS_CHARGED_NOT_NOTED": (
+            "The engulfment agent depletes the macrophage, which is what this tumour IS and what the "
+            "normal scavenger cell is, and this branch already records that its ten injections fit "
+            "one organ's budget only at the measured end of the irritation rate. So the relief is "
+            "bought on the scavenger organs, not free -- and the same agent removes the cell a CD47 "
+            "blockade would set to work, which this line also already records. THREE CHARGES, ALL "
+            "ALREADY ON THE BRANCH, NONE OF THEM NEW TONIGHT."),
+        "HONEST_NARROWING": (
+            "The transfer is from liposomal macrophage depletion, not from this combination, which "
+            "has no measurement in any species. And the relief formula assumes the cleared platelet "
+            "survives once the clearing cell is gone; a platelet flagged for clearance may be "
+            "functionally spent whether or not anything eats it, in which case the count recovers and "
+            "the function does not. THAT IS NOT MEASURED EITHER WAY and it is the dominant unknown "
+            "here, named rather than swept, because no range for it is defensible."),
     }

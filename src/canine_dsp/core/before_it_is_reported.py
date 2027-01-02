@@ -173,7 +173,12 @@ THE_FIGURES_REPORTED_TONIGHT = {
         how_far_it_was_read=HowFarItWasRead.ABSTRACT_ONLY,
         which_end_of_its_range=(
             "I first reported the zero-response end alone. Corrected: the recorded best overall "
-            "response is stable disease in 8 of 10, which is the figure to quote."),
+            "response is stable disease in 8 of 10, which is the figure to quote. AND IT CANNOT BE "
+            "CLEARED FROM HERE: the record carries no PMC identifier, so no full text is reachable "
+            "by this session's tools. That is a verdict on the figure rather than a task left over "
+            "-- it stays PROVISIONAL unless the text is obtained another way, and no proof on this "
+            "line may rest on it. It rests on nothing: the enzyme choice is carried by the product "
+            "split and by the immunogenicity reason the branch already had."),
         which_state_it_was_measured_in=(
             "HUMAN recurrent high-grade glioma, selected for lacking the recycling enzyme, and "
             "GIVEN WITH PEMETREXED AND CISPLATIN -- so it bounds the combination, not the enzyme."),
@@ -183,11 +188,17 @@ THE_FIGURES_REPORTED_TONIGHT = {
     ),
     "the degrader's potency cost": Provenance(
         figure="parent 6.2 nM against degrader 51 nM in the tumour cell, 22-fold platelet selectivity",
-        source="quoted in PubMed 35263486, DOI 10.1002/cbic.202100689, from its reference 40",
-        how_far_it_was_read=HowFarItWasRead.SECOND_HAND,
+        source="primary found: PubMed 31754664, DOI 10.1039/c9cc07217a, PMC7057339, which the "
+               "review PubMed 35263486, DOI 10.1002/cbic.202100689 cited as its reference 40",
+        how_far_it_was_read=HowFarItWasRead.ABSTRACT_ONLY,
         which_end_of_its_range=(
             "point values at stated assay times, 72 hours for both arms of the comparison that the "
-            "figure is used for"),
+            "figure is used for. The grade improved by exactly one step and the figure still fails "
+            "the gate: second-hand to abstract-only. The primary's abstract states the QUALITATIVE "
+            "claim -- increased selectivity for the dependent line over human platelets compared "
+            "with conventional inhibitors -- and does not carry the two potency values or the "
+            "22-fold, so those remain unread at their source. Saying the grade moved one step when "
+            "it moved one step is the whole point of having the grades."),
         which_state_it_was_measured_in=(
             "IN A DISH, human leukaemia line and human platelets, no barrier of any kind. That is "
             "what makes it usable as a lower bound on the permeability penalty."),
@@ -212,16 +223,30 @@ THE_FIGURES_REPORTED_TONIGHT = {
         guards_have_been_run=True,
     ),
     "the degrader's own safety result": Provenance(
-        figure="clears senescent cells in naturally aged mice without severe thrombocytopenia",
-        source="PubMed 32332723, DOI 10.1038/s41467-020-15838-0",
+        figure="phase I in 20 patients: one dose-limiting toxicity in twenty, a grade 4 platelet "
+               "fall resolving within 48 hours, recovery above 50,000 within four days, no "
+               "bleeding, and confined to the first cycle",
+        source="PubMed 41225624, DOI 10.1186/s13045-025-01753-8. A published correction to this "
+               "paper exists (PubMed 42576238, DOI 10.1186/s13045-026-01837-z) and its own text is "
+               "not retrievable by this session's tools, so what it changes is unknown here and no "
+               "figure from the trial may be reported as settled until it is read.",
         how_far_it_was_read=HowFarItWasRead.ABSTRACT_ONLY,
         which_end_of_its_range=(
-            "no range quoted; the claim used is qualitative and is the paper's own conclusion"),
+            "REPLACED IN PLACE, and the replacement is the defect rather than the fix: an "
+            "abstract-only MOUSE result was registered here while this branch already held the "
+            "first-in-human trial of the same molecule, in core/metabolic.py, with its dose range, "
+            "its schedule, its single dose-limiting toxicity and its recovery times. The branch was "
+            "not searched before the figure was registered, which is the order-of-work rule failing "
+            "on the very file that states it. The figures are counts and recovery times, so no "
+            "range; the platelet nadir spans 24,000 to 297,000 and the low end is the one quoted."),
         which_state_it_was_measured_in=(
-            "MOUSE, naturally aged, systemic dosing. Nothing canine, and nothing in brain."),
+            "HUMAN, relapsed or refractory solid tumours, intravenous twice weekly. Nothing canine "
+            "and nothing in brain, which is why moving from mouse to human changes the harm side of "
+            "this row and changes nothing on the reach side."),
         read_from_the_store_by="the_platelet_sparing_agent_scored_rather_than_listed",
         guards=("test_the_candidate_leaves_the_forward_list_for_a_scientific_reason_not_a_missing_"
-                "number",),
+                "number",
+                "test_the_degrader_safety_entry_is_the_human_trial_the_branch_already_held"),
         guards_have_been_run=True,
     ),
     "the substrate recycling review": Provenance(
@@ -237,6 +262,42 @@ THE_FIGURES_REPORTED_TONIGHT = {
         read_from_the_store_by="the_resupply_rate_derived_and_swept",
         guards=("test_the_resupply_derivation_runs_against_the_barrier_finding",
                 "test_the_weighted_prior_is_not_reported_as_a_measurement"),
+        guards_have_been_run=True,
+    ),
+    "the platelet clearance mechanism": Provenance(
+        figure="platelet loss is an apoptosis-like change distinct from activation, causing "
+               "clearance by the reticuloendothelial system, primarily the liver",
+        source="PubMed 17205078, DOI 10.1038/sj.cdd.4402081 -- already on this branch, in "
+               "core/metabolic.py, before tonight",
+        how_far_it_was_read=HowFarItWasRead.FULL_TEXT_WHOLE,
+        which_end_of_its_range=(
+            "the share it feeds is SWEPT 0.50 to 1.00, because the paper says 'primarily' the liver "
+            "and gives no partition; the verdict is computed at both ends at once and holds at both"),
+        which_state_it_was_measured_in=(
+            "CANINE, in vivo, with indium-labelled platelets and whole-body imaging -- the "
+            "best-provenanced figure anywhere in this construct class and it is in the right "
+            "species. The agent is the PARENT compound, not the degrader, so it bounds the mechanism "
+            "of the harm and not the degrader's magnitude."),
+        read_from_the_store_by="the_platelet_clearance_route_scored_as_a_transfer",
+        guards=("test_the_platelet_harm_has_two_steps_and_only_the_first_is_the_drugs_mechanism",
+                "test_the_clearance_relief_holds_at_the_unfavourable_corner_of_both_ranges"),
+        guards_have_been_run=True,
+    ),
+    "the engulfment agent's depletion share": Provenance(
+        figure="0.30 to 0.90 of the clearing cell removed",
+        source="CLASS TRANSFER from liposomal macrophage depletion, labelled as a transfer; no "
+               "measurement of this combination exists in any species, which core/metabolic.py "
+               "already recorded before tonight",
+        how_far_it_was_read=HowFarItWasRead.DERIVED_IN_THIS_REPOSITORY,
+        which_end_of_its_range=(
+            "swept end to end, and the conclusion is read at the unfavourable corner of this range "
+            "and of the clearance share at once, where it still holds"),
+        which_state_it_was_measured_in=(
+            "not measured in any state for this combination. That is why it is a labelled transfer "
+            "and why the row it serves moves to UNRESOLVABLE rather than to CLOSED."),
+        read_from_the_store_by="the_platelet_clearance_route_scored_as_a_transfer",
+        guards=("test_the_clearance_route_is_labelled_a_transfer_and_not_a_measurement",
+                "test_the_clearance_route_does_not_close_the_row_it_serves"),
         guards_have_been_run=True,
     ),
     "the twelve per cent factor": Provenance(
@@ -368,6 +429,16 @@ CORRECTIONS_SWEEP = {
     "36091646": None,
     "35263486": None,
     "32332723": None,
+    "17205078": None,
+    "31754664": None,
+    "35466524": None,
+    "41225624": (
+        "CORRECTION PUBLISHED, J Hematol Oncol 2026;19(1):54, PMID 42576238, DOI "
+        "10.1186/s13045-026-01837-z, its own text not retrievable here. THIS IS THE SWEEP'S FIRST "
+        "HIT ON A PAPER THE BRANCH ACTUALLY USES: the figure resting on it is the degrader's safety "
+        "result, and it is the reason that figure stays provisional even though it was upgraded "
+        "from a mouse abstract to a human trial tonight. A better paper is not the same as a "
+        "cleared figure."),
     "29422017": "correction published, BMC Cancer 2018;18(1):268, PMID 29519248",
     "the macrophage-resistance paper, never looked up here":
         "PUBLISHED ERRATUM, Pharmacol Rep 2023;75(3):753, PMID 37195562, text not retrievable",

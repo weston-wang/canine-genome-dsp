@@ -114,6 +114,7 @@ def _the_two_axes_missed_entirely() -> dict:
     spare = thm.the_platelet_sparing_agent_scored_rather_than_listed()
     dims = thm.the_missing_dimensions_censused_with_their_direction()
     openness = thm.open_or_unresolvable_stated_per_row()
+    clearance = thm.the_platelet_clearance_route_scored_as_a_transfer()
     from . import before_it_is_reported as bir
     gate = bir.the_gate_run_over_everything_standing()
     order = bir.the_order_of_work_checked()
@@ -125,6 +126,15 @@ def _the_two_axes_missed_entirely() -> dict:
         "the_figures_that_fail_the_gate_and_what_follows":
             gate["THE_TWO_THAT_FAIL_AND_WHAT_FOLLOWS"],
         "what_the_reporting_gate_cannot_do": gate["WHAT_THIS_GATE_CANNOT_DO"],
+        "the_platelet_clearance_mechanism_measured_in_the_dog":
+            clearance["THE_MECHANISM_AND_IT_IS_MEASURED_IN_THE_DOG"],
+        "the_platelet_clearance_relief_inequality": clearance["THE_INEQUALITY"],
+        "the_relief_holds_at_every_admissible_value":
+            clearance["*** AND IT IS A THEOREM OVER THE PRIOR, NOT A SHARE OF IT ***"],
+        "and_it_moves_the_row_between_categories_rather_than_closing_it":
+            clearance["*** AND IT STILL DOES NOT CLOSE THE ROW, WHICH IS THE POINT ***"],
+        "what_the_clearance_route_costs": clearance["WHAT_IT_COSTS_AND_IT_IS_CHARGED_NOT_NOTED"],
+        "the_clearance_routes_dominant_unknown": clearance["HONEST_NARROWING"],
         "the_order_of_work_rule": order["THE_RULE"],
         "why_a_per_figure_gate_cannot_catch_it": order["WHY_THE_PER_FIGURE_GATE_CANNOT_CATCH_IT"],
         "conclusions_re_graded_tonight": order["conclusions_re_graded_tonight"],
@@ -157,7 +167,8 @@ def _the_two_axes_missed_entirely() -> dict:
         "open_versus_unresolvable": openness["THE_DISTINCTION"],
         "why_each_unclosed_row_is_unclosed": openness["why_each_row_is_uncloseed"],
         "the_one_unresolvable_row_and_what_it_asks_for":
-            openness["THE_ONE_ROW_IN_THE_SECOND_CATEGORY_AND_WHAT_IT_ASKS_FOR"],
+            openness["THE_ROWS_IN_THE_SECOND_CATEGORY_AND_WHAT_THEY_ASK_FOR, AND THEY SHARE "
+                 "ONE NUMBER"],
         "which_depleting_enzyme_the_row_turns_on":
             enz["THE_CLASS_IS_TWO_REACTIONS_AND_BOTH_HAVE_MOLECULES_IN_PEOPLE"],
         "the_deiminase_feeds_its_own_defeat_and_it_is_measured":
@@ -166,7 +177,8 @@ def _the_two_axes_missed_entirely() -> dict:
             enz["*** AND THE ONLY BRAIN TRIAL OF THIS CLASS MEASURED THE PRODUCT RISING AND REMOVED "
                 "NOTHING ***"],
         "the_arginase_is_the_agent_choice":
-            enz["*** THE ARGINASE IS THE AGENT CHOICE, AND IT IS A REAL ONE ***"],
+            enz["*** THE ARGINASE IS THE AGENT CHOICE, AND THIS BRANCH HAD ALREADY MADE IT FOR "
+                "ANOTHER REASON ***"],
         "what_the_enzyme_switch_does_not_buy": enz["what_the_switch_does_and_does_not_buy"],
         "the_refuelling_cell_is_this_tumours_own_lineage":
             enz["AND_THE_REFUELLING_CELL_IS_THIS_TUMOUR'S_OWN_LINEAGE"],

@@ -2059,7 +2059,13 @@ def test_the_permeability_cost_corroborates_the_proof_and_does_not_carry_it():
     cost = thm.DEGRADER_TUMOUR_EC50_NM / thm.PARENT_TUMOUR_EC50_NM
     assert cost > 1.0, "the degrader must be the less potent of the pair for the direction to hold"
     prov = bir.provenance_of("the degrader's potency cost")
-    assert prov.how_far_it_was_read is bir.HowFarItWasRead.SECOND_HAND
+    # RE-POINTED AGAIN, and the reason is the point: this asserted the GRADE was SECOND_HAND, so it
+    # broke the moment the grade IMPROVED to abstract-only. A guard pinned to a grade defends the
+    # grade. What must hold is that the figure does not pass the gate and the proof does not rest
+    # on it -- true at every grade below the passing set, and it breaks on a silent promotion too.
+    assert prov.how_far_it_was_read not in bir.DEPTHS_THAT_PASS, (
+        "if this figure ever passes the gate, the proof that currently rests on the review's stated "
+        "mechanism may rest on the numbers instead -- and that must be a deliberate change")
     assert not prov.may_be_reported_as_a_result()
     text = thm.the_platelet_sparing_agent_scored_rather_than_listed()[
         "THE_MAGNITUDE_IS_CORROBORATION_AND_NOT_THE_PROOF, AND IT IS SECOND-HAND"].lower()
@@ -2139,8 +2145,17 @@ def test_open_and_unresolvable_never_share_a_mark():
 
     rows = thm.WHY_EACH_UNCLOSED_ROW_IS_UNCLOSED
     unresolvable = [k for k, v in rows.items() if v == "UNRESOLVABLE ON THE EVIDENCE"]
-    assert len(unresolvable) == 1, unresolvable
-    assert "ultrasound alone" in unresolvable[0]
+    # RE-POINTED: this asserted there was exactly ONE such row, which defended the count rather
+    # than the reason and broke the moment a second row earned the category honestly. What must
+    # hold is the TEST FOR THE CATEGORY: a row is here only where its verdict flips inside the
+    # provenance of its own inputs, and on this line every such row flips on the same one number.
+    assert unresolvable, "the category must not empty silently either"
+    out = thm.open_or_unresolvable_stated_per_row()
+    key = [k for k in out if k.startswith("THE_ROWS_IN_THE_SECOND_CATEGORY")]
+    assert len(key) == 1
+    assert "THE SAME SINGLE TRANSFERRED ACCESS MULTIPLIER" in out[key[0]], (
+        "every row in this category on this line turns on one transferred figure; if that stops "
+        "being true the category has genuinely grown and the text must say so")
     for name, verdict in rows.items():
         if name not in unresolvable:
             assert verdict.startswith("OPEN"), name
@@ -2330,3 +2345,99 @@ def test_the_macrophage_source_is_recorded_as_unread_rather_than_reviewed():
     text = bir.the_order_of_work_checked()[key].lower()
     assert "unread rather than reviewed" in text
     assert "nothing numerical moves" in text
+
+
+def test_the_platelet_harm_has_two_steps_and_only_the_first_is_the_drugs_mechanism():
+    """Why the route exists at all: the executing cell is not the drug's target."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    out = thm.the_platelet_clearance_route_scored_as_a_transfer()
+    mech = out["THE_MECHANISM_AND_IT_IS_MEASURED_IN_THE_DOG"]
+    assert "DISTINCT FROM ACTIVATION" in mech, (
+        "the finding is that the platelet change is not activation; without that the harm and the "
+        "drug's mechanism are one step and nothing is removable")
+    assert "RETICULOENDOTHELIAL" in mech
+
+
+def test_the_clearance_relief_holds_at_the_unfavourable_corner_of_both_ranges():
+    """A theorem over the prior, not a share of it -- assert the reason, not the number."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    out = thm.the_platelet_clearance_route_scored_as_a_transfer()
+    lo_res = thm.SHARE_OF_PLATELET_LOSS_THAT_IS_RETICULOENDOTHELIAL[0]
+    lo_dep = thm.SHARE_OF_THE_CLEARING_CELL_AN_ENGULFMENT_AGENT_REMOVES[0]
+    worst = 1.0 / (1.0 - lo_res * lo_dep)
+    assert out["relief_at_the_unfavourable_corner"] == worst
+    assert worst >= thm.FACTOR_THE_ROW_NEEDS_FROM_THE_DEGRADER, (
+        "the whole value of this route is that it supplies the factor at EVERY admissible value of "
+        "both unknowns; if that stops holding the route becomes a swept share and must be reported "
+        "as one")
+    assert out["relief_at_the_unfavourable_corner"] <= out["relief_at_the_favourable_corner"]
+
+
+def test_the_clearance_route_is_labelled_a_transfer_and_not_a_measurement():
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    out = thm.the_platelet_clearance_route_scored_as_a_transfer()
+    assert "CLASS TRANSFER" in out["WHY_IT_IS_SCORED_AT_ALL"] or "transfer" in out[
+        "HONEST_NARROWING"], "a derived route must say on its face that it is a transfer"
+    assert "has no measurement in any species" in out["HONEST_NARROWING"]
+
+
+def test_the_clearance_route_does_not_close_the_row_it_serves():
+    """It moves a row between categories. A guard must break if that becomes a closure."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    out = thm.the_platelet_clearance_route_scored_as_a_transfer()
+    key = "*** AND IT STILL DOES NOT CLOSE THE ROW, WHICH IS THE POINT ***"
+    assert "UNRESOLVABLE ON THE EVIDENCE" in out[key]
+    assert "DOES NOT ADD A NEW OPEN ROW AND IT DOES NOT CLOSE ONE" in out[key]
+    marks = thm.WHY_EACH_UNCLOSED_ROW_IS_UNCLOSED
+    assert marks["brain tissue, on the senolytic with the clearing cell removed"].startswith(
+        "UNRESOLVABLE"), "the row this route serves must carry the category the route moved it to"
+
+
+def test_the_clearance_relief_is_charged_to_the_organs_it_is_bought_on():
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    out = thm.the_platelet_clearance_route_scored_as_a_transfer()
+    cost = out["WHAT_IT_COSTS_AND_IT_IS_CHARGED_NOT_NOTED"]
+    assert "ALREADY ON THE BRANCH, NONE OF THEM NEW TONIGHT" in cost, (
+        "the three charges were on this branch before tonight and must not be reported as found")
+
+
+def test_the_enzyme_choice_is_recorded_as_a_second_reason_and_not_as_a_new_decision():
+    """Wes's complaint in one assertion: a thing already on the branch reported as new."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    enz = thm.which_depleting_enzyme_and_the_row_scored_for_each()
+    key = [k for k in enz if k.startswith("*** THE ARGINASE IS THE AGENT CHOICE")]
+    assert len(key) == 1
+    text = enz[key[0]]
+    assert "IT WAS ALREADY ON THIS BRANCH" in text
+    assert "A SECOND AND INDEPENDENT REASON FOR THE SAME AGENT CHOICE" in text
+    assert "immunogenicity" in text, (
+        "the reason the branch already had must be named, or 'already on the branch' is unfalsifiable")
+
+
+def test_the_degrader_safety_entry_is_the_human_trial_the_branch_already_held():
+    """The order-of-work rule failing on the file that states it. Assert the reason, not the PMID."""
+    from canine_dsp.core import before_it_is_reported as bir
+    prov = bir.provenance_of("the degrader's own safety result")
+    assert "phase I" in prov.figure and "20 patients" in prov.figure, (
+        "the registry must hold the human trial this branch already had, not the mouse abstract")
+    assert "HUMAN" in prov.which_state_it_was_measured_in
+    assert "changes nothing on the reach side" in prov.which_state_it_was_measured_in, (
+        "upgrading the evidence on the harm side must not be reported as progress on the row, whose "
+        "binding term is reach")
+    assert not prov.may_be_reported_as_a_result(), (
+        "a better paper is not a cleared figure: this one carries a published correction that has "
+        "not been read, and the abstract is as far as it was read")
+
+
+def test_a_correction_on_a_paper_the_branch_uses_keeps_its_figure_provisional():
+    """The sweep's first hit on a load-bearing paper, which is the case it exists for."""
+    from canine_dsp.core import before_it_is_reported as bir
+    note = bir.CORRECTIONS_SWEEP["41225624"]
+    assert note is not None and "CORRECTION PUBLISHED" in note
+    assert "not retrievable" in note, (
+        "the sweep must record that the correction's own text was not read, because a correction "
+        "assumed harmless is exactly the defect the sweep is for")
+    gate = bir.the_gate_run_over_everything_standing()
+    provisional = [k for k, v in gate.items() if isinstance(v, dict) and "PROVISIONAL" in k]
+    assert provisional, "the gate must still have a provisional bucket"
+    assert "the degrader's own safety result" in gate[provisional[0]]

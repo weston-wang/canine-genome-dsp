@@ -10308,3 +10308,83 @@ ALSO SWEPT THIS PASS: every claim on this branch of the form "no measurement exi
 bears on tonight's row and is the find above; the rest are narrow and correctly scoped. And no share in this
 line's store is reported above 100 per cent, so the spleen line's count-read-as-a-percentage defect does not
 occur here.
+
+## 2027-01-02 — THE GATE RUN OVER ITS OWN PAPERS, AND THE LAST ROUTE SCORED
+
+Three things were asked of this pass: score the two candidates that deplete the platelet-clearing
+cell rather than leave them unscored, clear the three figures the reporting gate named by reading
+them in full, and say which of the reported items still fail the gate. All three are done, and the
+second one is the part worth reading, because **two of the three figures turned out to be answered
+on this branch already, and a third could not be cleared at all.**
+
+### THE ROUTE (`the_platelet_clearance_route_scored_as_a_transfer`)
+
+The platelet harm has **two steps, and only the first is the drug's mechanism.** Labelled-platelet
+imaging in dogs (PubMed 17205078, DOI 10.1038/sj.cdd.4402081, already on this branch) shows the
+parent compound drives an apoptosis-like change in the platelet that is explicitly *distinct from
+activation*, and the platelet is then **cleared by the reticuloendothelial system, primarily the
+liver**. The second step is a normal cell doing its job, and that cell is removable.
+
+Relief = 1/(1 − s·d), with s the share of platelet loss that is reticuloendothelial (swept 0.50–1.00,
+because the paper says "primarily" and gives no partition) and d the share of that cell an engulfment
+agent removes (swept 0.30–0.90, a labelled class transfer from liposomal macrophage depletion). The
+row needs 1.119. **At the unfavourable corner of both ranges at once the relief is 1.176 — so the
+factor is supplied at every admissible value of both unknowns, and the swept share is decoration.**
+This is the first thing on this row that supplies the factor **without touching permeability**, which
+is exactly what the construct-class proof says no construct can do; it is not a construct, it is a
+second agent removing the cell that executes the harm.
+
+**It still does not close the row, and that is the point.** Closure needs reach × multiplier × dose.
+This supplies the dose factor and leaves reach where it was: at the top of a prior that is not a
+measurement, against a single transferred access multiplier with no dispersion. So brain tissue on
+this route moves from **OPEN BY HARM to UNRESOLVABLE ON THE EVIDENCE** — the same category as brain
+tissue on the ultrasound alone, **and on the same one number**, so the category grows by a row and by
+no new work: one better figure settles both. Charged, not noted: the engulfment agent depletes the
+macrophage, which is what this tumour is and what the normal scavenger cell is; its ten injections
+fit one organ's budget only at the measured end of the irritation rate; and it removes the cell a
+CD47 blockade would set to work. **All three charges were on this branch before tonight.** Dominant
+unknown, named rather than swept because no range for it is defensible: whether a platelet flagged
+for clearance is still functional once nothing eats it.
+
+### WHAT THE THREE PAPERS ACTUALLY SHOWED
+
+1. **The glioma trial cannot be cleared from here.** PubMed 30796035 carries no PMC identifier, so no
+   full text is reachable. That is a verdict on the figure, not a task left over: it stays
+   provisional. Nothing rests on it.
+2. **The degrader's safety entry was the wrong paper, and the branch held the right one.** An
+   abstract-only mouse result was registered while `core/metabolic.py` already held the
+   first-in-human trial of the same molecule (PubMed 41225624, DOI 10.1186/s13045-025-01753-8; 20
+   patients, one dose-limiting toxicity, grade 4 platelet fall resolving in 48 h, recovery above
+   50,000 within four days, no bleeding, first cycle only). **The order-of-work rule failed on the
+   very file that states it.** Replaced — and it still fails the gate, for a new reason: *that paper
+   carries a published correction* (PubMed 42576238, DOI 10.1186/s13045-026-01837-z) whose own text
+   is not retrievable here. **A better paper is not a cleared figure.** This is the corrections
+   sweep's first hit on a paper the branch actually uses.
+3. **The second-hand potency pair now has its primary, and the grade moved by exactly one step.**
+   PubMed 31754664, DOI 10.1039/c9cc07217a, the review's reference 40. Its abstract carries the
+   qualitative claim and **not** the two potency values or the 22-fold, so those remain unread at
+   their source: second-hand → abstract-only, still failing. Saying the grade moved one step when it
+   moved one step is the whole point of having the grades.
+
+### AND THE CORRECTION WES ASKED FOR
+
+He objected to reporting something and then withdrawing it. The sharpest instance of that defect in
+this session was mine and is now corrected in place: **I reported the arginase as tonight's agent
+choice, and it was already on this branch** — `core/metabolic.A_LESS_FOREIGN_ENZYME`, chosen for an
+*immunogenicity* reason (antibodies from day 28 in 10 of 15, PubMed 34841717, read in full). **And
+the citrulline escape was already here too**: the branch cites PubMed 35466524, DOI
+10.1111/pcmr.13042, whose rebiopsies at progression showed the recycling enzyme re-expressed with a
+reciprocal plasma citrulline rise, and the branch's own comment already called it "a named route
+already on the ledger, not a new hole". **Two of the three enzyme findings were already on this
+branch and were reported as new.** What tonight genuinely adds is a **second and independent reason
+for the same agent choice** — immunogenicity and the product split are unrelated arguments favouring
+the same molecule, so the choice is doubly supported and survives either argument being wrong, which
+is this line's own test for when a second reason beats a better figure for the first. It is not a new
+decision.
+
+### THE GATE, RUN OVER EVERYTHING STANDING
+
+Twelve figures registered: **nine may be reported as results, three stay provisional** — the glioma
+trial (no full text reachable), the degrader's potency pair (primary found, abstract only), and the
+degrader's safety result (human trial, abstract only, and under an unread correction). No proof on
+this line rests on any of the three.
