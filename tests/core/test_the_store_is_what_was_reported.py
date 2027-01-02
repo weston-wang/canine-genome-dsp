@@ -5843,3 +5843,52 @@ def test_the_cycle_indifference_answer_keeps_arrest_and_quiescence_apart():
         "arginine depletion having no catalogue entry is correct, not an omission -- it has no "
         "enterable rate in this tumour class. An entry appearing here means a rate was assumed."
     )
+
+
+def test_the_access_crossover_is_recomputed_and_no_enhanced_access_is_stored():
+    """Why: this is the most favourable finding on this row in days, which is exactly when this line
+    requires suspicion. The guard recomputes the crossover from the catalogue and asserts that no
+    enhanced access has been written into the store, because the available enhancement figure is an
+    imaging proxy on a per-session duty and entering it would be the gain-counted-too-long defect."""
+    from canine_dsp.core import catalogue as cat, radiation_depth as rd, delivery as dl
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    comp = cat.COMPARTMENTS[0]
+    free = [a for a in cat.agents_in(comp)
+            if not a.division_gated and "cell therapy" not in a.name]
+    base = sum(a.effective_kill for a in free)
+    req = 6.5 + cat.GROWTH_PER_DAY * rd.COURSE_DAYS / rd.LN10
+    crossover = (req / 278.0) / base
+
+    assert crossover > 1.0, (
+        "if the non-gated agents already met the bar at stored access this row would not be open, "
+        "and the whole finding would have to be re-derived"
+    )
+    assert crossover < 10.0, (
+        "the claim reported is that a threefold access gain is a smaller ask than any potency this "
+        "row has searched for; if the crossover drifts above an order of magnitude that stops being "
+        "true and the framing must change"
+    )
+
+    # nothing may have quietly raised stored access to reach it
+    for a in free:
+        assert a.access <= 0.10, (
+            f"{a.name} carries access {a.access} into parenchyma behind an intact barrier. An "
+            f"enhanced figure must not enter the store: the available enhancement is measured as "
+            f"CONTRAST and applies per session, while these agents carry duty 1.0, so entering it "
+            f"counts a gain for more hours than it lasts"
+        )
+
+    said = thm.the_non_gated_agents_are_access_limited_and_the_crossover_is_one_number()
+    joined = " ".join(v for v in said.values() if isinstance(v, str))
+    assert "NO ENHANCED ACCESS IS ENTERED INTO THE STORE" in joined, (
+        "the favourable arithmetic and the reason it cannot be banked have to travel together"
+    )
+    assert "COUNTS A GAIN FOR MORE HOURS THAN IT LASTS" in joined, (
+        "the duty-cycle objection is the larger of the two and this project names it as a defect "
+        "rather than a transfer, so it must be stated and not merely implied"
+    )
+    assert "MEASURED AS CONTRAST" in joined, (
+        "the enhancement is an imaging proxy rather than a drug concentration; reading one as the "
+        "other is the error this line has made before"
+    )

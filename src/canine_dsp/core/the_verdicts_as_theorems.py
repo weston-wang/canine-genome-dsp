@@ -7824,8 +7824,8 @@ def the_interstitial_route_scored_against_brain_tissue() -> dict:
 #: 100 rather than 99 because the census function below is itself one of them, and it is reached.
 #: That is the only legitimate reason this number moves; every other movement means a proposition
 #: was added or lost and the census must be re-run rather than the constant edited.
-PUBLIC_THEOREMS = 140
-THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 140
+PUBLIC_THEOREMS = 141
+THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 141
 THEOREMS_STILL_OWED_A_CONSUMER = 0
 
 
@@ -10685,6 +10685,74 @@ def whether_the_metabolic_pairing_reaches_a_cell_that_is_not_dividing() -> dict:
             "(no) AND NOT 'DOES IT REACH A PRE-EXISTING QUIESCENT CELL' (unestablished). The second "
             "is the harder question and nothing here settles it. Recorded in the same breath as the "
             "favourable half rather than left to a later session to find."),
+    }
+
+
+def the_non_gated_agents_are_access_limited_and_the_crossover_is_one_number() -> dict:
+    """The decomposition the gate census made worth running, and it moves this row further than any
+    candidate search did. Every figure recomputed from the catalogue."""
+    from canine_dsp.core import catalogue as cat, radiation_depth as rd
+
+    comp = cat.COMPARTMENTS[0]
+    free = [a for a in cat.agents_in(comp)
+            if not a.division_gated and "cell therapy" not in a.name]
+    base = sum(a.effective_kill for a in free)
+    ceiling = sum(a.potency * a.duty for a in free)
+    req = 6.5 + cat.GROWTH_PER_DAY * rd.COURSE_DAYS / rd.LN10
+    need = req / 278.0
+    crossover = need / base
+    access_now = free[0].access
+
+    return {
+        "*** NOT ONE OF THEM IS POTENCY-LIMITED, AND THAT CHANGES WHAT THE ROW NEEDS ***": (
+            f"Decomposing every non-gated agent into potency x access x duty: the small molecules "
+            f"carry potencies of 0.08 to 0.10 logs/day, which is the same order as the effector "
+            f"product's 0.20, AND EVERY ONE OF THEM IS BOUND BY ACCESS AT {access_now:.4f} -- "
+            f"{access_now*100:.1f}% of systemic concentration reaching invaded parenchyma behind an "
+            f"intact barrier. Four of them sit at that identical value. *** SO THE QUIESCENT "
+            f"POPULATION'S PROBLEM IS NOT THAT THIS LINE LACKS AGENTS THAT KILL A RESTING CELL. IT IS "
+            f"THAT THE ONES IT HAS CANNOT GET THERE. At full access hydroxychloroquine alone would "
+            f"match the effector product. *** This is what the project owner said at the outset and "
+            f"repeated twice: this line originally closed by working DELIVERY rather than by swapping "
+            f"drugs, and delivery is the lever whenever something other than potency binds."),
+
+        f"*** AND THE CROSSOVER IS A SINGLE NUMBER ***": (
+            f"Carried by the non-gated agents alone the requirement is {req:.4f} logs over 278 days, "
+            f"which is {need:.5f} logs/day. They currently deliver {base:.5f}. *** THE ROW CLOSES ON "
+            f"THE NON-GATED SIDE IF THEIR ACCESS RISES BY A FACTOR OF {crossover:.3f} -- from "
+            f"{access_now:.4f} to {access_now*crossover:.4f}. *** At full access they would deliver "
+            f"{ceiling:.5f} logs/day, {ceiling/need:.0f} times the bar, so the headroom above the "
+            f"crossover is very large and the question is entirely whether the first threefold is "
+            f"reachable. A THREEFOLD ACCESS GAIN IS A FAR SMALLER ASK THAN ANY POTENCY THIS ROW HAS "
+            f"EVER SEARCHED FOR."),
+
+        "*** THE ROUTE THIS BRANCH ALREADY HOLDS IS NOMINALLY ABOVE IT, AND THAT IS NOT ENOUGH ***": (
+            "delivery.FOCUSED_ULTRASOUND is typed carries=SMALL_MOLECULE_AXES and carries a recorded "
+            "enhancement of 4.95, above the crossover. IT WAS REFUSED HERE EARLIER FOR THE EFFECTOR "
+            "PRODUCT, AND THAT REFUSAL WAS CORRECT AND DOES NOT APPLY: the route opens tight "
+            "junctions and a lymphocyte crosses by diapedesis instead, which is why the module "
+            "excludes immune effectors by design. THESE ARE SMALL MOLECULES, THE CLASS THE ROUTE IS "
+            "TYPED FOR. *** So the route that is the wrong door for the agent the row currently "
+            "depends on is the right door for the class the gate census says the row needs. ***"),
+
+        "*** AND THE TWO REASONS THE 4.95 MAY NOT BE ENTERED, BOTH OF WHICH ARE MINE TO ANSWER ***": (
+            "(1) WRONG OBJECT: this branch's own note already says the 4.95 is 'a small-molecule "
+            "enhancement MEASURED AS CONTRAST'. A contrast agent's enhancement is an imaging proxy, "
+            "not a drug concentration, and reading one as the other is the defect that has caught "
+            "this line repeatedly. (2) WRONG DUTY, AND THIS IS THE LARGER ONE: barrier opening is "
+            "TRANSIENT AND PER SESSION, while these agents carry duty = 1.00, meaning continuous "
+            "exposure. MULTIPLYING A CONTINUOUS-DUTY ACCESS BY A PER-SESSION ENHANCEMENT COUNTS A "
+            "GAIN FOR MORE HOURS THAN IT LASTS, which this project names explicitly as a defect "
+            "rather than a transfer. *** NO ENHANCED ACCESS IS ENTERED INTO THE STORE. The crossover "
+            "is computed from the store; the route's ability to reach it is not established. ***"),
+
+        "*** WHAT IS NOW OWED, WHICH IS NARROWER THAN ANYTHING THIS ROW HAS BEEN OWED BEFORE ***": (
+            "Not an agent and not a potency. A PARENCHYMAL CONCENTRATION MEASUREMENT for a non-gated "
+            "small molecule under barrier opening, with the DUTY CYCLE accounted for -- how many "
+            "hours of raised access each session buys, times how many sessions the harm budget "
+            "allows, against a continuous requirement. That is a bounded, measurable quantity with an "
+            "existing literature, and it replaces 'find something that kills a resting cell' as this "
+            "row's open question."),
     }
 
 

@@ -12965,3 +12965,46 @@ is a metabolic demand. So this answers "does the kill need mitosis" (no) and not
 pre-existing quiescent cell" (unestablished). The second is the harder question and nothing here settles it.
 
 Theorems 140, live claims 476. Brain tissue and the spine both open.
+
+## 2027-01-03 03:35 — NOT ONE NON-GATED AGENT IS POTENCY-LIMITED, AND THE CROSSOVER IS ONE NUMBER
+
+Decomposing every non-gated agent into potency × access × duty: the small molecules carry potencies of
+0.08 to 0.10 logs/day, the same order as the effector product's 0.20, and **every one of them is bound by
+access at 0.0210** — 2.1% of systemic concentration reaching invaded parenchyma behind an intact barrier.
+Four sit at that identical value.
+
+**So the quiescent population's problem is not that this line lacks agents that kill a resting cell. It is
+that the ones it has cannot get there.** At full access, hydroxychloroquine alone would match the effector
+product. This is what Wes said at the outset and repeated twice: this line originally closed by working
+delivery rather than by swapping drugs, and delivery is the lever whenever something other than potency
+binds.
+
+**And the crossover is a single number.** Carried by the non-gated agents alone the requirement is 6.7866
+logs over 278 days, which is 0.02441 logs/day. They currently deliver 0.00868. **The row closes on the
+non-gated side if their access rises by a factor of 2.812** — from 0.0210 to 0.0591. At full access they
+would deliver 0.54000 logs/day, 22 times the bar, so the headroom above the crossover is very large and the
+question is entirely whether the first threefold is reachable. A threefold access gain is a far smaller ask
+than any potency this row has ever searched for.
+
+**The route this branch already holds is nominally above it, and that is not enough.**
+`delivery.FOCUSED_ULTRASOUND` is typed `carries=SMALL_MOLECULE_AXES` with a recorded enhancement of 4.95.
+It was refused here earlier for the effector product, and that refusal was correct and does not apply: the
+route opens tight junctions and a lymphocyte crosses by diapedesis instead, which is why the module excludes
+immune effectors by design. **These are small molecules, the class the route is typed for.** So the route
+that is the wrong door for the agent this row currently depends on is the right door for the class the gate
+census says it needs.
+
+**Two reasons the 4.95 may not be entered, both mine to answer.** First, wrong object: this branch's own
+note already says the 4.95 is "a small-molecule enhancement measured as contrast", and a contrast agent's
+enhancement is an imaging proxy rather than a drug concentration. Second, and larger: wrong duty. Barrier
+opening is transient and per session, while these agents carry duty = 1.00, meaning continuous exposure.
+Multiplying a continuous-duty access by a per-session enhancement counts a gain for more hours than it
+lasts, which this project names explicitly as a defect rather than a transfer. **No enhanced access is
+entered into the store.** The crossover is computed from the store; the route's ability to reach it is not.
+
+**What is now owed is narrower than anything this row has been owed before.** Not an agent and not a
+potency: a parenchymal concentration measurement for a non-gated small molecule under barrier opening, with
+the duty cycle accounted for — hours of raised access per session, times sessions the harm budget allows,
+against a continuous requirement.
+
+Theorems 141, live claims 477. Brain tissue and the spine both open.
