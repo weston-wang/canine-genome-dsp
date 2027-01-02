@@ -182,6 +182,7 @@ _M146_GUARD = (
 )
 
 DECLARED = {
+    "the_class_is_open_and_the_first_agent_is_refused_on_its_own_authors": _M146_GUARD,
     "the_lever_is_refuted_and_my_framing_correction_stands": _M146_GUARD,
     "the_candidate_is_not_reported_as_closing_and_the_prior_is_named_as_dominant": _M146_GUARD,
     "the_forward_targets_are_recorded_as_unscored_rather_than_excluded_or_claimed": _M146_GUARD,

@@ -8089,3 +8089,69 @@ toxicity and persistence in vivo NOT FOUND". An in vitro figure cannot see any i
 direction is already on the record and is unfavourable.
 
 **Row state: B CNS open at M.147, open now.**
+
+## M.193 — the vaccine class, which Wes flagged twice, and it is a rule-9 gap of the same kind as M.182.
+
+**Why the class was invisible, and it is structural rather than an oversight of mine alone.** M.176 recorded that
+this line scores every row on **route 1 only** — burden to zero inside every agent's own window — and gave routes 2
+and 3 an explicit zero because nothing had ever been scored on them. That zero was *reasoned, not refuted*. A
+therapeutic vaccine's whole value is on **route 2**, a mechanism that keeps killing after dosing stops, so a line
+scoring only route 1 cannot see the class at all. And the class has the one property M.181 says this row needs: a
+vaccine is natively non-myelosuppressive, non-immune-mediated and non-CNS-local.
+
+Languages searched: English and **Italian** — the canine lymphoma vaccine literature is substantially Italian
+(Pisa, Bologna, Milan, Padova, Turin), which is why an English-only search under-returns it.
+
+### Tel-eVax (dTERT genetic vaccine) — read in full, and REFUSED ON ROUTE 2 by its own authors
+
+PMID 30537967 / PMC6290499, [doi 10.1186/s12967-018-1738-6](https://doi.org/10.1186/s12967-018-1738-6), 17 dogs
+with CHOP; predecessor PMID 23902422, [doi 10.1089/hum.2013.112](https://doi.org/10.1089/hum.2013.112), double-arm
+with COP and 3.5-year follow-up. **Four things in the body the abstract does not carry:**
+
+1. **No control arm in the 2018 study**, stated outright — "we cannot determine whether the nature of the
+   combination is synergistic and additive". The 452 days is an *indirect* comparison to a historical cohort at 244.
+2. **The spectacular comparison uses the weaker comparator.** The 2013 p<0.0001 is vaccine/COP against COP-only,
+   and the same body says COP "can be considered less effective, as CHOP has shown superior efficacy" and gives
+   CHOP median survival as 275–397 days = 39–57 weeks. Against the right comparator the 76.1 weeks is a far
+   smaller margin than against 29.3.
+3. **The vaccine alone does not work, and this is decisive for route 2** — "we know that the vaccine without
+   chemotherapy does not work", attributed to the response needing a minimal-residual-disease setting. Route 2
+   requires a mechanism that keeps killing *after dosing stops*. An agent its own authors report as ineffective
+   without concurrent cytoreduction is not that mechanism.
+4. **Every dog relapsed.** Over 277 weeks, "94% deaths in the group, mostly attributable to DLBCL relapse" — in the
+   longest-followed canine lymphoma vaccine cohort that exists. Under rule 17 that is holding, and holding earns
+   nothing.
+
+**The toxicity is not zero, and the reason is a procedure.** Haematologically it is as clean as the abstract says.
+But the DNA boost is delivered by electroporation **under general anaesthesia** (propofol, isoflurane or
+sevoflurane, ~10 min) at every administration, three-or-more per cycle — a PROCEDURAL load, charged as the standing
+rule requires. Immunogenicity read at its own numbers is weak: 8 of 12 seroconverted, low signal against one of
+four peptide pools, nothing against LTB.
+
+One direction favours this patient and is **recorded, not credited**: the cohort is median 36 kg and mostly large
+breeds, and the same body names high body weight a negative prognostic factor, so it is enriched for a negative
+factor relative to a non-large-breed dog. A favourable direction on a class whose route is refuted is worth nothing.
+
+### The candidate still to read — and it is a different, stronger object
+
+Marconato et al., PMID 24300788, [doi 10.1158/1078-0432.CCR-13-2283](https://doi.org/10.1158/1078-0432.CCR-13-2283):
+autologous tumour-derived heat-shock-protein–peptide complexes on hydroxyapatite (APAVAC), intradermal,
+**randomized, placebo-controlled, double-blinded in canine DLBCL** — the strongest design anywhere on this line.
+Its abstract reports median first TTP 304 days against 41 (p=0.0004) and, the figure that matters, **six dogs in
+molecular remission by clonal IgH rearrangement** — a *burden* statement, which is what the bar is written in,
+where every other figure in this class is a time-to-event endpoint.
+
+**Nothing of it is used, and four things must be read first.** The control arm's 41-day median TTP is a sixth of
+the 234–244 days the Tel-eVax body gives for B-cell lymphoma on CHOP, and a control arm running that far below the
+literature needs its protocol and denominator read before the 304-day arm means anything; n is 19 across both arms;
+whether the six molecular remissions persisted *after dosing stopped*; and whether any dog in any arm had CNS
+involvement, since every trial in this class is multicentric systemic disease. Not in PMC; full text not yet
+obtained.
+
+**And the transfer is a separate question that is not yet written.** Even a clearing result in multicentric disease
+does not reach the CNS row without it (rule 15). The mechanism is endogenous activated T cells rather than a
+delivered construct, and this line's own position (M.157) is that a cell product needs intraventricular delivery
+for the CNS. Whether vaccine-primed endogenous T cells cross where an infused construct does not is a different
+question from whether the vaccine clears. **Do not collapse the two.**
+
+**Row state: B CNS open at M.147, open now.**
