@@ -182,6 +182,7 @@ _M146_GUARD = (
 )
 
 DECLARED = {
+    "the_wrong_door_reason_is_recorded_and_the_forward_item_is_not_scored": _M146_GUARD,
     "fus_is_refused_on_mechanism_and_the_product_is_forbidden": _M146_GUARD,
     "the_lead_is_recorded_with_its_negative_and_neither_is_scored": _M146_GUARD,
     "the_ceiling_is_recorded_as_belonging_to_a_different_effector": _M146_GUARD,

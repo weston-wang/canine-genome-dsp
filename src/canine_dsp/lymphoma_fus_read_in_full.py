@@ -102,3 +102,75 @@ def fus_is_refused_on_mechanism_and_the_product_is_forbidden() -> bool:
     if not all(k in f for k in ("(1)", "(2)", "(3)", "(4)")):
         return False
     return "COINCIDENCE OF UNITS" in f
+
+
+#: M.201. THE HISTIOCYTE LINE'S MECHANISTIC REASON, WHICH IS STRONGER THAN MINE AND EXPLAINS IT.
+THE_WRONG_DOOR = {
+    "their_statement": (
+        "Barrier opening works by OPENING TIGHT JUNCTIONS. A lymphocyte does not cross by the paracellular route "
+        "at all -- it crosses by the ADHESION CASCADE AND DIAPEDESIS, which tight-junction permeability does not "
+        "gate. Wrong door for a cell, in exactly the way it is the wrong door for a pump substrate."),
+    "WHY_IT_IS_BETTER_THAN_MY_OWN_REFUSAL": (
+        "M.200 refused FUS on three empirical grounds -- the tumour-bed mechanism, the measured negative in "
+        "normal brain, and the failure to convert into kill. THIS EXPLAINS THE SECOND ONE RATHER THAN MERELY "
+        "OBSERVING IT. Chen's normal-brain result (barrier confirmed open by Evans blue, CTL populations "
+        "unchanged) is exactly what a paracellular opening predicts for a cell that enters transcellularly via "
+        "adhesion. An observed negative with a mechanism behind it is a different object from an observed "
+        "negative alone: the first generalises, the second does not."),
+    "WHAT_IT_GENERALISES_TO": (
+        "ANY modality whose action is tight-junction permeability is the wrong door for an effector cell -- "
+        "osmotic disruption included, which is what the M.178 pirarubicin figure was measured under. So that "
+        "figure was never transferable to a cell either, for a reason beyond the formulation and route cautions "
+        "already recorded. It does NOT generalise to bulk-flow routes: their own module types "
+        "CONVECTION_ENHANCED_DELIVERY as carrying IMMUNE_EFFECTOR while FOCUSED_ULTRASOUND carries only "
+        "small-molecule axes, so their model already draws this line deliberately rather than by omission."),
+    "and_it_sharpens_M198_further": (
+        "Their reading of my tisagenlecleucel withdrawal: an infused, expanded product arrives BY THE "
+        "BLOODSTREAM IN BULK, while vaccine-primed endogenous cells arrive by the adhesion cascade. SO THOSE ARE "
+        "DIFFERENT STEPS, NOT DIFFERENT MAGNITUDES OF ONE STEP. M.198 said the floor and ceiling describe "
+        "different EFFECTORS; this says they describe different ENTRY ROUTES, so the interval between them is "
+        "not a range in one variable at all. Strictly stronger than what M.198 recorded, and it removes the last "
+        "reading on which the 1.9x gap could be called a distance to something reachable."),
+}
+
+#: THE ONE FORWARD ITEM, AND IT IS NOT FREE.
+THE_ADHESION_ROUTE_IS_A_SEPARATE_AND_UNPRICED_CANDIDATE = {
+    "the_lead": "Sonication with microbubbles is reported to RAISE ADHESION-MOLECULE EXPRESSION, which is the "
+                "cascade a cell actually uses -- a DIFFERENT mechanism from the permeability gain, and the only "
+                "one on this axis that addresses the right step.",
+    "NOT_SCORED_AND_NOT_SEARCHED_YET": "No canine evidence is in hand, no magnitude is in hand, and the claim "
+                                       "reaches me as a relay rather than from a paper I have read. Under the "
+                                       "rule that settled my last two errors, IT IS A HYPOTHESIS UNTIL I HAVE "
+                                       "READ ITS SOURCE, and a relayed claim is not evidence.",
+    "THE_COUPLING_THEY_ATTACH_AND_IT_MUST_BE_PRICED_WITH_IT": (
+        "Their line's coupling: inflammation in parenchyma is a charge the brain row already pays, because "
+        "killing inside parenchyma releases cytokines into parenchyma AS THE MECHANISM rather than as a side "
+        "effect. So raising adhesion-molecule expression buys effector entry and buys inflammatory charge in "
+        "the same motion. THE GAIN AND THE CHARGE ARRIVE TOGETHER: price both or neither. On this row that "
+        "charge lands on CNS_LOCAL, which M.157 measured as ~97% consumed by the construct's own on-target "
+        "mechanism -- so the axis least able to afford it, again."),
+    "the_honest_prior": (
+        "Two of the three axes this candidate would need are the two this row has already exhausted "
+        "(IMMUNE_MEDIATED for a recruiting cytokine, CNS_LOCAL for parenchymal inflammation). That is not a "
+        "refusal -- it is the reason to price it before searching further for it."),
+}
+
+
+def the_wrong_door_reason_is_recorded_and_the_forward_item_is_not_scored() -> bool:
+    """Guard: the mechanistic reason must stay recorded as explaining the measured negative rather than
+    replacing it, the generalisation must stay bounded away from bulk-flow routes, and the adhesion lead must
+    stay unscored with its coupling attached. A later pass scoring an adhesion gain without its inflammatory
+    charge is what this forbids."""
+    w = THE_WRONG_DOOR
+    if "ADHESION CASCADE AND DIAPEDESIS" not in w["their_statement"]:
+        return False
+    if "generalises" not in w["WHY_IT_IS_BETTER_THAN_MY_OWN_REFUSAL"]:
+        return False
+    if "does NOT generalise to bulk-flow" not in w["WHAT_IT_GENERALISES_TO"]:
+        return False
+    if "DIFFERENT STEPS, NOT DIFFERENT MAGNITUDES" not in w["and_it_sharpens_M198_further"]:
+        return False
+    a = THE_ADHESION_ROUTE_IS_A_SEPARATE_AND_UNPRICED_CANDIDATE
+    if "relayed claim is not evidence" not in a["NOT_SCORED_AND_NOT_SEARCHED_YET"]:
+        return False
+    return "price both or neither" in a["THE_COUPLING_THEY_ATTACH_AND_IT_MUST_BE_PRICED_WITH_IT"]

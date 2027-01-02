@@ -8489,3 +8489,47 @@ systemic immunotoxicity", and its axis is IMMUNE_MEDIATED — this row's spent a
 that refused asparaginase at M.187. **Not scored**, and named as the next thing to price rather than as a closer.
 
 **Row state: B CNS open at M.147, open now.**
+
+## M.201 — the mechanistic reason, which is stronger than mine and explains it
+
+The histiocyte line's point: barrier opening works by **opening tight junctions**, and a lymphocyte does not cross
+by the paracellular route at all — it crosses by the **adhesion cascade and diapedesis**, which tight-junction
+permeability does not gate. Wrong door for a cell, in exactly the way it is the wrong door for a pump substrate.
+
+**Why it is better than my own refusal.** M.200 refused FUS on three empirical grounds — the tumour-bed mechanism,
+the measured negative in normal brain, and the failure to convert into kill. **This explains the second rather than
+merely observing it.** Chen's normal-brain result — barrier confirmed open by Evans blue, CTL populations unchanged
+— is exactly what a paracellular opening predicts for a cell that enters transcellularly by adhesion. An observed
+negative with a mechanism behind it is a different object from an observed negative alone: the first generalises,
+the second does not.
+
+**What it generalises to:** any modality whose action is tight-junction permeability is the wrong door for an
+effector cell — **osmotic disruption included, which is what the M.178 pirarubicin figure was measured under**, so
+that figure was never transferable to a cell either, for a reason beyond the formulation and route cautions already
+recorded. It does **not** generalise to bulk-flow routes: their module types `CONVECTION_ENHANCED_DELIVERY` as
+carrying IMMUNE_EFFECTOR while `FOCUSED_ULTRASOUND` carries only small-molecule axes, so that line is drawn
+deliberately rather than by omission.
+
+**And it sharpens M.198 further.** On my tisagenlecleucel withdrawal: an infused, expanded product arrives **by the
+bloodstream in bulk**, while vaccine-primed endogenous cells arrive by the adhesion cascade. **Those are different
+steps, not different magnitudes of one step.** M.198 said the floor and ceiling describe different *effectors*;
+this says they describe different *entry routes*, so the interval between them is not a range in one variable at
+all. Strictly stronger, and it removes the last reading on which the 1.9× gap could be called a distance to
+something reachable.
+
+### The one forward item, and it is not free
+
+Sonication with microbubbles is reported to **raise adhesion-molecule expression** — the cascade a cell actually
+uses, a different mechanism from the permeability gain, and the only thing on this axis addressing the right step.
+**Not scored and not yet searched**: no canine evidence, no magnitude, and the claim reaches me as a relay rather
+than a paper I have read. Under the rule that settled my last two errors, **a relayed claim is not evidence**.
+
+And it carries a coupling that must be priced with it: inflammation in parenchyma is a charge this row already
+pays, because killing inside parenchyma releases cytokines into parenchyma *as the mechanism* rather than as a side
+effect. Raising adhesion-molecule expression buys effector entry and inflammatory charge in the same motion — **the
+gain and the charge arrive together; price both or neither.** On this row that charge lands on CNS_LOCAL, which
+M.157 measured as ~97% consumed by the construct's own on-target mechanism. So two of the three axes this candidate
+needs are the two already exhausted (IMMUNE_MEDIATED for a recruiting cytokine, CNS_LOCAL for the inflammation).
+That is not a refusal — it is the reason to price it before searching further for it.
+
+**Row state: B CNS open at M.147, open now.**
