@@ -182,6 +182,7 @@ _M146_GUARD = (
 )
 
 DECLARED = {
+    "the_resected_tissue_reading_is_used_for_geometry_and_not_as_an_access_ratio": _M146_GUARD,
     "the_fourth_access_figure_is_bounded_and_not_replaced": _M146_GUARD,
     "the_non_detection_is_never_transferred_to_another_compound": _M146_GUARD,
     "every_bound_is_pushed_the_way_it_points": _M146_GUARD,

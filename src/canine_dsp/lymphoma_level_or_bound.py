@@ -154,3 +154,60 @@ def the_fourth_access_figure_is_bounded_and_not_replaced() -> bool:
     if "CLASS ASSUMPTION" not in r["verdict"].upper():
         return False
     return "ABSTRACT_ONLY" in r["depth"]
+
+
+# M.179. THE RESECTED-TISSUE MEASUREMENT, READ IN FULL. The body carries a figure the abstract does not.
+THE_RESECTED_TISSUE_READING = {
+    "source": "GBM-LIPO, NCT03603379, PMID 34998092 / PMC8741448, doi 10.1016/j.esmoop.2021.100365. "
+              "9 patients, relapsed EGFR-amplified glioblastoma, anti-EGFR immunoliposomal doxorubicin "
+              "50 mg/m2 IV, sampled 24 h after dosing, LC-MS/MS. READ IN FULL, not from the abstract.",
+    "csf": "0.14, 0.94, 0.16, 0.13 ng/mL and <0.1 in four, against a mean plasma 15,805 ng/mL -- a "
+           "CSF:plasma ratio of 8e-6 to 7e-5. Effectively zero, and it CORROBORATES the class assumption's "
+           "premise that this drug does not reach the compartment by crossing.",
+    "tumour_tissue": "180, 310 and 3730 ng/g in the three resected patients -> tissue:plasma 0.0136, "
+                     "0.0225, 0.3589.",
+    "THE_FIGURE_THE_ABSTRACT_DOES_NOT_CARRY": (
+        "Two patients also had tissue from the TUMOUR PERIPHERY: central 3730 vs periphery 360, and central "
+        "310 vs periphery 110. So the periphery:plasma ratio is 0.0346 and 0.0080, and THE CENTRE-TO-"
+        "PERIPHERY GRADIENT IS 10.4x AND 2.8x. Measured, in humans, in the compartment at issue. This is "
+        "rule 14's 'a site where the barrier is already broken' with numbers on it: the drug concentrates "
+        "where neovascularisation has destroyed the barrier and falls three-to-tenfold toward the margin."),
+    "why_it_still_does_not_replace_the_0.05": (
+        "THE DENOMINATOR BELONGS TO A DIFFERENT FORMULATION, which is rule 15's denominator check rather "
+        "than a quibble. Pegylated liposomal doxorubicin holds drug in circulating liposomes, which is why "
+        "plasma is still ~15,800 ng/mL at 24 h where free doxorubicin would have largely cleared. A "
+        "tissue:plasma ratio computed against that inflated denominator UNDERSTATES the free-drug ratio, so "
+        "the periphery figures sitting below the stored 0.05 are NOT evidence that 0.05 is too generous."),
+    "what_cuts_AGAINST_that_caution_and_is_stated_because_it_does": (
+        "The authors' own limitation: 'we cannot exclude that the concentration of doxorubicin in tumor "
+        "tissue was attained by the systemic level of doxorubicin and thus without the administration of "
+        "liposomes' -- there was no control group. If the tissue numerator is free drug, the NUMERATOR "
+        "transfers better than I have just argued, though the denominator still does not. And the authors "
+        "note the tissue levels resemble those seen in LIVER after intravenous free doxorubicin, which "
+        "points the same way. So the caution holds on the denominator alone, not on both halves."),
+    "verdict": "THE CLASS ASSUMPTION STILL STANDS. The CSF arm corroborates its premise; the tissue arm "
+               "cannot be turned into an access ratio because its denominator is a liposomal plasma level. "
+               "What this adds to the record is the GRADIENT, which is a statement about geometry and is "
+               "formulation-independent in sign.",
+    "where_the_gradient_bears_on_this_line": (
+        "It is the M.154 geometry lesson measured rather than argued: a figure read from a tumour's CENTRE "
+        "overstates its MARGIN by 3-10x. This line models CNS involvement as a COMPARTMENT, so the margin "
+        "is the nearer analogue. Checked against the closer: hydroxychloroquine's numerator is a WHOLE-BRAIN "
+        "HOMOGENATE in a primate (M.155), which averages over the gradient rather than reading its "
+        "favourable end, so the open row's deciding quotient is NOT inflated by this defect. Recorded "
+        "because it would have been, had that numerator been a tumour-centre measurement.",),
+}
+
+
+def the_resected_tissue_reading_is_used_for_geometry_and_not_as_an_access_ratio() -> bool:
+    """Guard. The tissue figures must NOT become an access ratio (the denominator is a liposomal plasma
+    level), the gradient must stay recorded, and the argument against my own caution must stay present --
+    a caution kept without the evidence against it is a one-sided reading."""
+    r = THE_RESECTED_TISSUE_READING
+    if "STILL STANDS" not in r["verdict"]:
+        return False
+    if "10.4x" not in r["THE_FIGURE_THE_ABSTRACT_DOES_NOT_CARRY"]:
+        return False
+    if "cannot exclude" not in r["what_cuts_AGAINST_that_caution_and_is_stated_because_it_does"]:
+        return False
+    return "WHOLE-BRAIN" in r["where_the_gradient_bears_on_this_line"][0]

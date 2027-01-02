@@ -7485,3 +7485,37 @@ anti-EGFR immunoliposomal doxorubicin in relapsed glioblastoma -- negligible dox
 levels in RESECTED TUMOUR TISSUE at 24 h, which is rule 14's preferred proxy for "reaches the cell". Two cautions
 to settle IN the full text before anything is scored: it is a LIPOSOMAL formulation, and the authors attribute the
 tissue levels to BBB integrity already DISRUPTED in high-grade glioma, which rule 14 deprecates. PMC serves it.
+
+## M.179 -- the resected-tissue measurement read IN FULL, and the figure its abstract does not carry
+
+ROW STATE: B CNS open at M.147, open now.
+
+M.178 named GBM-LIPO (PMID 34998092 / PMC8741448, doi 10.1016/j.esmoop.2021.100365) as the next thing to read,
+because a resected-tissue concentration is rule 14's preferred proxy for "reaches the cell". Read in full.
+
+**THE CSF ARM CORROBORATES THE CLASS ASSUMPTION'S PREMISE.** 0.14, 0.94, 0.16 and 0.13 ng/mL with four below
+0.1, against a mean plasma of 15,805 ng/mL -- a CSF:plasma ratio of 8e-6 to 7e-5. Effectively zero.
+
+**THE FIGURE THE ABSTRACT DOES NOT CARRY, AND IT IS WHY THE RULE SAYS READ THE BODY.** Tissue was 180, 310 and
+3730 ng/g in the three resected patients, and two of them ALSO had tissue from the TUMOUR PERIPHERY: central 3730
+vs periphery 360, and central 310 vs periphery 110. **THE CENTRE-TO-PERIPHERY GRADIENT IS 10.4x AND 2.8x**,
+measured in humans in the compartment at issue. That is rule 14's "a site where the barrier is already broken"
+with numbers on it, and it is the M.154 geometry lesson measured rather than argued.
+
+**IT STILL DOES NOT REPLACE THE 0.05, AND THE REASON IS A DENOMINATOR.** Pegylated liposomal doxorubicin holds
+drug in circulating liposomes, which is why plasma is still ~15,800 ng/mL at 24 h where free doxorubicin would
+have largely cleared. A tissue:plasma ratio against that inflated denominator UNDERSTATES the free-drug ratio, so
+the periphery values (0.0346 and 0.0080) sitting below the stored 0.05 are NOT evidence that 0.05 is generous.
+
+**WHAT CUTS AGAINST MY OWN CAUTION, STATED BECAUSE IT DOES.** The authors' own limitation is that they "cannot
+exclude that the concentration of doxorubicin in tumor tissue was attained by the systemic level of doxorubicin
+and thus without the administration of liposomes" -- there was no control group -- and they note the tissue levels
+resemble those seen in LIVER after intravenous free doxorubicin. If the numerator is free drug then it transfers
+better than I argued; the denominator still does not. So the caution holds on one half, not both.
+
+**WHERE THE GRADIENT BEARS ON THIS LINE, CHECKED RATHER THAN ASSERTED.** A figure read from a tumour's centre
+overstates its margin by 3-10x, and this line models CNS involvement as a COMPARTMENT, so the margin is the nearer
+analogue. The open row's deciding quotient is NOT inflated by that defect: hydroxychloroquine's numerator is a
+WHOLE-BRAIN HOMOGENATE in a primate (M.155), which averages over the gradient rather than reading its favourable
+end. Recorded because it would have been inflated had that numerator been a tumour-centre measurement -- which is
+exactly what a later pass reaching for "a measured tumour concentration" would be tempted to substitute.
