@@ -438,6 +438,16 @@ CLEARING_PROGRAMME_WITH_CLOSER = {
     key: ({**doses, "hydroxychloroquine (autophagy)": 1.0} if key[1] == SYSTEMIC else dict(doses))
     for key, doses in CLEARING_PROGRAMME.items()
 }
+# M.140. THE T CNS ROW NOW HAS AN ENTRY, because it now closes and a computed closure that is not stored is a
+# computation rather than a verdict. Identical to the stored T CNS doses but for the intraventricular construct,
+# which goes from a token 0.0166 to a full 1.00; the closer is added as it already is on both body rows. What
+# made the full dose affordable is the M.140 budget repair, NOT any change to an agent -- see
+# lymphoma_t_cns_closure.THE_REPAIR_NOT_THE_MEDICINE.
+CLEARING_PROGRAMME_WITH_CLOSER[("T", CNS)] = {
+    **CLEARING_PROGRAMME[("T", CNS)],
+    "CD5 + CD7 dual-target CAR-T, intraventricular/intrathecal [buildable]": 1.00,
+    "hydroxychloroquine (autophagy)": 1.0,
+}
 
 #: What that programme is recorded as achieving, per (lineage, compartment). Recomputed, not typed.
 CLEARING_PROGRAMME_WITH_CLOSER_RESULT = {

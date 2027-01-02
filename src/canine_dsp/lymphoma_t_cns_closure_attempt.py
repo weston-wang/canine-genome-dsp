@@ -196,3 +196,16 @@ def the_third_antigen_route_is_closed_on_canine_sequence_and_not_re_raised() -> 
 def the_access_fix_is_reported_as_worth_nothing() -> bool:
     return ("CHANGES NO VERDICT" in VORINOSTAT_ACCESS_FIXED_AND_WHAT_IT_WAS_WORTH
             and "0.00156" in VORINOSTAT_ACCESS_FIXED_AND_WHAT_IT_WAS_WORTH)
+
+# --- SUPERSEDED AT M.140 -------------------------------------------------------------------------------
+SUPERSEDED_AT_M140 = (
+    "M.138's verdict on the T CNS row is SUPERSEDED, and the arithmetic in this module is NOT withdrawn: it was "
+    "correct for the budget it was computed against. What changed is the budget, not the medicine. "
+    "lymphoma_clearing_objective.budget_ok floored the Jeffreys posterior at 1.0 on every axis, so each agent's "
+    "stored rule-of-three bound was an ABSOLUTE FLOOR on its charge and the posterior could only ever raise a "
+    "charge, never lower one. With that repaired -- and with an axis ORGAN_OF_INJURY copied from the anchored "
+    "axis counting as anchored, since it is the same observation -- the row closes at 0.09/day, below the "
+    "transfer prior's 0.119 floor, with the budget passing at both the 90th percentile and the central "
+    "estimate. See lymphoma_t_cns_closure. The intervals this module reports as DISJOINT now OVERLAP, which is "
+    "exactly what M.138's own guard was written to catch, and it caught it."
+)

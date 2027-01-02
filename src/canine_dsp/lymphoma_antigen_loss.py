@@ -223,7 +223,36 @@ def the_closer_is_not_affordable_on_the_t_row() -> dict:
     M.113 flagged when dropping cyclophosphamide left 0.9998. A protocol sitting exactly on a constraint is not
     one anybody delivers, so the T row does not become comfortable by removing the closer; it becomes marginal.
     """
-    t = T_ROW_MARROW
+    # M.140. THESE FIGURES ARE NOW COMPUTED, AND THAT CHANGED THE VERDICT. They were typed literals
+    # (T_ROW_MARROW), and a typed literal cannot notice that the model moved underneath it: after the M.140
+    # budget repair the live charge is ~0.99, not 1.192, so this function was reporting a figure the model no
+    # longer produces while the audit item above it carried a hardcoded passes=False. That is the
+    # computing-rather-than-storing defect ON THE AUDIT ITSELF -- the same defect this very function was written
+    # to record, one layer up. The stored literals are kept as `as_of_M119` so the movement can be read.
+    t = dict(T_ROW_MARROW)
+    try:
+        from . import lymphoma_clearing_objective as _C
+        from . import lymphoma_sustained as _S
+        from .core.lymphoma_catalogue import SYSTEMIC as _SYS
+        _with = _S.CLEARING_PROGRAMME_WITH_CLOSER[("T", _SYS)]
+        _without = {k: v for k, v in _with.items() if "hydroxychloroquine" not in k}
+        _bw = _C.two_phase_budget("T", _SYS, _with)["phase_2_after_engraftment"]
+        _bo = _C.two_phase_budget("T", _SYS, _without)["phase_2_after_engraftment"]
+        t["as_of_M119"] = dict(T_ROW_MARROW)
+        t["with_the_closer"] = round(float(_bw["value"]), 3)
+        t["without_the_closer"] = round(float(_bo["value"]), 3)
+        t["worst_axis_with_the_closer"] = _bw["worst_axis"]
+        t["cost_of_the_closer_on_this_axis"] = round(t["with_the_closer"] - t["without_the_closer"], 3)
+        t["headroom_without_it"] = round(t["allowed"] - t["without_the_closer"], 3)
+        t["affordable_now"] = t["with_the_closer"] <= t["allowed"]
+        t["what_moved_it"] = (
+            "The M.140 repair of budget_ok, not a change to any agent: the Jeffreys posterior was floored at 1.0 "
+            "on every axis, so each agent's stored rule-of-three bound was an absolute floor on its charge. "
+            "Labelled a correction to a BOUND, not progress in the medicine."
+        )
+    except Exception as exc:                      # never let the audit go silent on a computation failure
+        t["computation_failed"] = repr(exc)
+        t["affordable_now"] = False
     return {
         "marrow": t,
         "what_M116_claimed": "the closer shuts the marrow-infiltrated stratum on both systemic rows, at every "

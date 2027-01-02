@@ -76,12 +76,30 @@ VERDICT_AT_BOTH_ENDS = {
 }
 
 THE_MONOTONICITY_DEFECT = (
-    "FOUND WHILE VERIFYING THE FAVOURABLE END, NOT FIXED, AND IT MUST NOT BE READ AS A SECOND CONSTRAINT. At the "
-    "90th-percentile chance constraint the MARROW charge RISES AS THIS HARM RATE FALLS: 0.721 at r=0.10, 1.242 at "
-    "r=0.05, 2.327 at r=0.0243. LOWERING A HARM RATE CANNOT RAISE A CHARGE, so this is impossible and is a bug. It "
-    "is deterministic, not sampling noise (unchanged across seeds), and it does NOT touch the region the verdict "
-    "lives in: between r=0.136 and r=0.2422 the worst axis is CNS_LOCAL and it behaves monotonically. So the "
-    "threshold above stands, but the claim 'it closes across the whole lower range' DOES NOT, and is not made."
+    "WITHDRAWN AT M.140 -- THIS WAS MY OWN PERTURBATION ARTEFACT, NOT A BUG IN THE BUDGET, AND THE ORIGINAL "
+    "WORDING IS KEPT BELOW SO THE WITHDRAWAL CAN BE CHECKED RATHER THAN TAKEN ON TRUST. What I observed was real: "
+    "sweeping this agent's stored rate DOWN made the MARROW charge RISE (0.721 at r=0.10, 1.242 at r=0.05, 2.327 "
+    "at r=0.0243), deterministic across four seeds. What I concluded from it was wrong. The mechanism is "
+    "lymphoma_unknowns_mc.py: the multiplier is `drawn_load / stored`, ONE PER AGENT, applied to that agent's "
+    "WHOLE profile. The numerator is drawn from Beta(0.5, 9.5), which is fixed by the trial's counts (0 of 9) and "
+    "does NOT move when I edit the stored rate. So lowering `stored` shrank the DENOMINATOR of a ratio whose "
+    "numerator was pinned, inflating the multiplier and raising the charge on the agent's OTHER axes. A sweep that "
+    "moves a stored figure WITHOUT moving the counts behind it is not a test of monotonicity in the budget; it is "
+    "a test of a ratio I had broken by hand. LOWERING A HARM RATE CANNOT RAISE A CHARGE remains true, and the "
+    "budget does not violate it -- my sweep did. "
+    "WHAT THE FALSE LEAD ACTUALLY FOUND, and it was worth more than the bug I thought I had: chasing the "
+    "multiplier exposed that it was FLOORED AT 1.0 on every axis, so the stored rule-of-three bound was an "
+    "absolute floor on every charge and this ledger's own Jeffreys posterior could only ever RAISE a charge, "
+    "never lower one. That defect is real, is fixed at M.140, and is what closed the T CNS row. See "
+    "lymphoma_t_cns_closure.THE_DEFECT. "
+    "THE LESSON IS GENERAL AND BELONGS ON EVERY LINE: to test whether a harm term is live, perturb THE COUNTS IT "
+    "IS DERIVED FROM, not the derived figure, because a derived figure sits in a ratio with its own evidence and "
+    "editing one side of that ratio produces motion that looks like a bug in whatever reads it."
+)
+
+THE_SWEEP_ARTEFACT_WITHDRAWN = (
+    "The claim 'the marrow charge moves the wrong way, so the budget has a monotonicity bug' is withdrawn. The "
+    "observation stands, the diagnosis does not. Full reasoning in THE_MONOTONICITY_DEFECT above."
 )
 
 # --- the denominator, and what it excludes that a dog's brain does not -------------------------------
@@ -131,8 +149,10 @@ def the_row_closes_at_the_conservative_quantile_and_the_failure_region_is_an_ine
 
 def the_favourable_end_is_reported_as_unverified_not_as_closing() -> bool:
     return ("NOT CLEANLY VERIFIED" in VERDICT_AT_BOTH_ENDS["bottom end, r -> 0"]
-            and "is not made" in THE_MONOTONICITY_DEFECT
-            and "LOWERING A HARM RATE CANNOT RAISE A CHARGE" in THE_MONOTONICITY_DEFECT)
+            and "WITHDRAWN AT M.140" in THE_MONOTONICITY_DEFECT
+            and "not a test of monotonicity in the budget" in THE_MONOTONICITY_DEFECT
+            and "perturb THE COUNTS IT" in THE_MONOTONICITY_DEFECT
+            and "withdrawn" in THE_SWEEP_ARTEFACT_WITHDRAWN)
 
 
 def the_denominator_asymmetry_runs_against_the_dog_and_is_stated() -> bool:

@@ -5481,3 +5481,131 @@ that the low end is verified; that any other agent's load was re-derived.
 Guard `test_the_it_cart_neurotoxicity_figure_is_derived_and_the_cache_key_covers_the_table_it_reads` drives a real
 change through the real cache and asserts the answer moves and reverts. **Guard state: 16 of 134 executed across
 M.129–M.139, all passing; the other 118 are not claimed.**
+
+## M.140 — the T CNS row closes, on a repaired bound and not on better medicine
+
+Wes: *"Close that last row"*. It closes. The honest headline is that **nothing about the treatment got better**:
+no agent was added, no potency was revised, no figure was perturbed, and the stored neurotoxicity rate is still
+0.333, the correct rule of three on 0 events in 9 (PMID 38145560). What changed is a defect in how the toxicity
+budget read its own derivation. Per the standing instruction, a favourable correction is applied at once and
+**labelled as a correction to a bound rather than reported as progress in the medicine**.
+
+### The defect
+
+`lymphoma_clearing_objective.budget_ok` floored the Jeffreys posterior multiplier at 1.0 **on every axis**. That
+made each agent's stored rule-of-three bound an *absolute floor* on its charge, so the posterior — this ledger's
+own stated method for turning k of n into a rate — could only ever **raise** a charge and never lower one. It was
+a one-sided stress test, not the replacement its own docstring claimed.
+
+The repair is deliberately narrow, because the floor was not pointless: `_tox_draws` returns **one multiplier per
+agent** and applies it to that agent's whole profile, so removing the floor outright would let an axis with no
+evidence be scaled down by another axis's posterior.
+
+1. The posterior may go below 1.0 **only on the axis whose counts produced it**.
+2. An axis that `ORGAN_OF_INJURY` **copied** from the anchored axis counts as anchored, because it is the *same
+   observation*: the bound reads "no grade ≥3 CRS **or neurotoxicity** in 9 treated", so those nine patients and
+   those zero events are the evidence for the brain axis as much as for the immune one. Without this the repair
+   does not reach this row at all — `counts_for(CNS_LOCAL)` is `None` by construction, since the counts live on
+   the axis the charge was copied *from*.
+
+A silent type mismatch cost one wrong run in between: `axis_names` holds strings and `ORGAN_OF_INJURY` holds
+`Organ` enums, so `_filed == _ax` was always False. Same family as M.120's mechanic scoped by object identity.
+
+### What the repair was worth
+
+| | before | after |
+|---|---|---|
+| T CNS brain axis, stored row, 90th pct | 0.991 | **0.585** |
+| T systemic **without** the closer | 0.999 | 0.988 (still a near-miss, not slack) |
+| T systemic **with** the closer | 1.192 | **1.079 — still over 1.0** |
+| clearing rate or share, any stored row | — | **unchanged on all four** |
+
+The repair buys **headroom, not kill**. And it does **not** rescue the closer on the T systemic row: M.119's
+narrowing of M.116 to the B lineage **stands**.
+
+### The proof
+
+- **Premises.** (1) The requirement is the kill rate at which all 22 escape lineages fall below one cell inside
+  every agent's documented window, at an induced burden of 1e8. (2) The CAR-T transfer prior's floor is
+  0.119/day. (3) The gate is the two-phase organ budget at the chance-constrained 90th percentile.
+- **The inequality.** requirement ≤ floor → **0.09 ≤ 0.119**. The row clears **for every admissible value** of the
+  prior. That is a verdict, not a share. The swept share is 1.0000 and is reported third, as robustness.
+- **Sharp.** At 0.08/day the row *fails*, on exactly one lineage — E5, the quiescent efflux-high progenitor, the
+  lineage that has decided this row throughout.
+- **Stored programme.** Identical to the stored T CNS doses but for the intraventricular construct, which goes
+  from a token 0.0166 to **1.00**, plus hydroxychloroquine as on both body rows. Clear day 153.2, 22 of 22.
+  Budget OK at the 90th percentile (CNS_LOCAL 0.852) **and** at the central estimate (MARROW 0.411).
+
+### The stored bound cancels, which strengthens it
+
+Measured, not argued. On an anchored axis the charge is `load × q × dose` where `load = 2 × rate` and
+`q = drawn_load / rate`, so **the stored rate cancels exactly**. Driving it 0.333 → 1.0 → 4.0 moves the load
+0.666 → 2.000 → 8.000 and leaves the charge at **0.852 throughout**. So this closure does not turn on the
+rule-of-three bound at all — only on the trial's **counts** and the Jeffreys prior on them. This is the first time
+the docstring's claim has actually been true. The converse is stated too: on an anchored axis the stored rate is
+now **inert**, which is why the cache guard had to be re-pointed at an entry that still bites.
+
+### What this does NOT close
+
+`failing()` still returns **exactly two** items, and neither is this row.
+
+- **CAR-T persistence in the dog (M.69)** — open on all four programmes. Note the currency: `route_conjunction_item`
+  computes against a **margin-selected** programme, which M.81 showed cannot choose an agent whose value is in
+  time; here it picks just two agents. Its open route is not the same object as a clearing row.
+- **The closer's affordability on the T systemic row** — still fails at MARROW 1.079 against 1.0.
+
+### Two corrections to my own previous sections
+
+- **M.139's "monotonicity defect" is WITHDRAWN.** The observation was real (sweeping the rate down raised the
+  marrow charge, deterministic across four seeds); the diagnosis was wrong. The multiplier is
+  `drawn_load / stored`, and the numerator is pinned by the counts, so lowering `stored` shrank a denominator
+  whose numerator could not follow. **A sweep that moves a derived figure without moving the counts behind it is
+  not a test of the budget; it is a test of a ratio broken by hand.** The general lesson: to test whether a harm
+  term is live, perturb **the counts it is derived from**, not the derived figure.
+- **Two audit items were reporting typed literals.** `the_closer_is_not_affordable_on_the_t_row()` returned
+  hand-written figures (1.192, 0.193, 0.001) while `t_row_closer_affordability_item` carried a **hardcoded
+  `passes=False`** — a guard defending its own conclusion, which is the defect this audit exists to catch, one
+  layer up. Both now compute; the item still fails, but it now *earns* its failure.
+
+### Guards
+
+M.118's corner guard asserted `min(closing) > max(affordable)` so that an overlap would break the suite and force
+a re-score. **It fired.** The assertion is inverted rather than relaxed, and both superseded corner modules
+(M.118, M.138) keep their arithmetic with a `SUPERSEDED_AT_M140` note — they were correct for the budget they were
+computed against. M.138's proposition (1), the kill-side proof that non-marker-directed agents sum to 0.0409/day
+against a 0.0903 growth bar, is untouched by any of this and stands.
+
+### Four guards fired, and all four were right
+
+This is the part worth keeping. The repair was only allowed to stand because the suite objected to it in four
+places, and in each case the objection was sound and the assertion had to be **replaced, not relaxed**.
+
+1. **`test_the_t_cns_row_is_a_named_corner...`** asserted `min(closing) > max(affordable)` precisely so that an
+   overlap would force a re-score. It fired. Inverted, and both corner modules now carry `SUPERSEDED_AT_M140`.
+2. **`test_the_it_cart_neurotoxicity_figure_is_derived...`** asserted this point is unaffordable at the stored
+   0.333. That was a *verdict*, and the repair withdrew it. Re-pointed at hydroxychloroquine's GI axis — which
+   still has the floor, because it has no counts — so it tests the cache key without asserting a verdict.
+3. **`test_nothing_in_the_audit_fails...`** asserted the literal string `"1.192"`. The figure is now computed and
+   reads 1.079. A guard demanding a literal is asserting *what a figure equals instead of why it holds*, which the
+   standing rule forbids. Now asserts the narrowing is still recorded, that the quoted figure **equals the
+   computed one**, and that the closer still does not fit — so a silent re-closure breaks it.
+4. **`test_the_objective_selects_on_reaching_zero...`** asserted the margin-selected programme does *not* clear.
+   The looser budget means it now does. **The M.81 defect is untouched** — the margin objective still gives the
+   clock agent a dose of exactly **zero** — so the separation was re-expressed in the currency a clock agent
+   actually trades in: pinning clears on **day 86.2** against **101.6**. Arguably a sharper demonstration than the
+   one it replaces.
+
+A fifth thing was found on the way and is not a guard: `axis_names` holds strings while `ORGAN_OF_INJURY` holds
+`Organ` enums, so the comparison between them was silently always false and cost one wrong run. Compare by name
+across table boundaries.
+
+### Which tests have actually run
+
+Twelve distinct tests executed at M.140, **all passing**, four of them after repair: the new M.140 guard, the
+IT-CAR-T/cache guard, the M.118 corner guard, the M.136 gated-inhibitor guard, the M.137 radiation guard, the M.138
+closure-attempt guard, `nothing_in_the_audit_fails`, `verdict_is_discrete_routes`, `audit_lists_the_routes`,
+`route_a_is_refuted`, `stored_clearing_programme_agrees_with_the_model`, and
+`objective_selects_on_reaching_zero`.
+
+Across M.129–M.140 that is **22 of 135** distinct tests executed. **The full suite has not run since the M.127
+tip** — it takes about 1h 25m, which exceeds the foreground limit here — so the other 113 are **not** claimed green.

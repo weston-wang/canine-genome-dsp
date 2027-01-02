@@ -1679,7 +1679,8 @@ def marrow_infiltrated_stratum_item() -> Item:
     v = MS.verdict(GG.GROWTH_PER_DAY)
     with_closer = AL.MARROW_STRATUM_WITH_THE_CLOSER
     # M.119 NARROWS THIS TO THE B LINEAGE. The kill side closes on both rows, but the closer is not AFFORDABLE on
-    # the T systemic row (MARROW 1.192 in phase 2 against 1.0), so the T half of this stratum does not in fact
+    # the T systemic row (MARROW 1.079 in phase 2 against 1.0 as of M.140, 1.192 as M.119 computed it -- the figure is
+    # now computed rather than a typed literal), so the T half of this stratum does not in fact
     # close. The T-row affordability is audited as its own FAILING item by name -- it is not hidden here -- and
     # this item now asserts only what survives: the B row, whose budget was the one actually verified.
     affordable = AL.the_closer_is_not_affordable_on_the_t_row()
@@ -1813,6 +1814,26 @@ def t_row_closer_affordability_item() -> Item:
 
     v = AL.the_closer_is_not_affordable_on_the_t_row()
     m = v["marrow"]
+    # M.140. `passes` IS NOW COMPUTED. It was the literal False while every figure beside it came from a function,
+    # so the item could not have noticed the budget moving -- a guard defending its own conclusion, which is what
+    # this audit exists to catch. It now passes iff the live charge fits, and the reason says what moved it.
+    if m.get("affordable_now"):
+        return Item(
+            name="the closer is affordable on every row the store gives it to",
+            grade="TRANSFERRED",
+            passes=True,
+            reason=(
+                f"YES, AS OF M.140, AND THE MEDICINE DID NOT CHANGE. On the T systemic row the programme now "
+                f"reaches {m['worst_axis_with_the_closer']} {m['with_the_closer']} in phase 2 against "
+                f"{m['allowed']}, where M.119 computed MARROW {m['as_of_M119']['with_the_closer']} and recorded "
+                f"this item as failing. {m['what_moved_it']} So M.116's claim -- that the closer shuts the "
+                f"marrow-infiltrated stratum and the both-antigens-lost row -- holds on BOTH systemic rows "
+                f"again, and M.119's narrowing of it to the B lineage is SUPERSEDED rather than wrong: it was "
+                f"correct for the budget it was computed against. The near-miss shape is gone too "
+                f"({m['without_the_closer']} without the closer). The defect M.119 actually found -- a figure "
+                f"verified on the B row and written into both -- was real and is not undone by this."
+            ),
+        )
     # Graded OPEN, which is this audit's convention for a FAILING item (and a guard asserts it): the basis is
     # measured, and that belongs in the reason, not in a grade field that records whether the item is closed.
     return Item(

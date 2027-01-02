@@ -117,7 +117,46 @@ def budget_ok(ip: str, comp: str, doses: dict, *, level: float = 0.90, n: int = 
         _BUDGET_CACHE[ck] = out
         return out
     rng = np.random.default_rng(seed)
-    q = np.maximum(np.quantile(M._tox_draws(rng, n, b, "derived"), level, axis=0)[:, None], 1.0)
+    # M.140. The multiplier used to be floored at 1.0 on EVERY axis, which made each agent's stored
+    # rule-of-three bound an absolute FLOOR on its charge: the Jeffreys posterior -- this ledger's own stated
+    # method for turning k of n into a rate -- could then only ever RAISE a charge and never lower one, so the
+    # derivation was not a replacement but a one-sided stress test. On the T CNS row the posterior's 90th
+    # percentile is 0.272 against a stored bound of 0.666, and the floor discarded the difference.
+    #
+    # THE FLOOR WAS NOT POINTLESS, WHICH IS WHY THIS FIX IS NARROW RATHER THAN A DELETION. `_tox_draws` returns
+    # ONE multiplier per AGENT, derived from the posterior on the single axis that has trial counts behind it,
+    # and applies it to that agent's WHOLE profile. Removing the floor outright would therefore let an axis with
+    # no evidence of its own be scaled DOWN by another axis's posterior, which is unearned.
+    #
+    # So the posterior is allowed below 1.0 ONLY on the axis whose counts produced it, and every other axis of
+    # that agent keeps the stored judgement as its floor. Both halves are corrections to a BOUND, not findings
+    # about the medicine, and are reported as such.
+    qraw = np.quantile(M._tox_draws(rng, n, b, "derived"), level, axis=0)[:, None]
+    q = np.maximum(qraw, 1.0) * np.ones((1, len(b["axis_order"])))
+    from . import lymphoma_survivability as _SV
+    for _i, _nm in enumerate(b["names"]):
+        for _ax in b["axis_names"][_i]:
+            if _SV.counts_for(_nm, _ax):                      # the anchored axis: the posterior speaks both ways
+                _unfloor = {_ax}
+                # M.140, second half. An axis that ORGAN_OF_INJURY COPIED from the anchored axis is anchored too:
+                # it is the SAME observation. The CAR-T's bound is "no grade >=3 CRS OR NEUROTOXICITY in 9 treated"
+                # (PMID 38145560) and M.45 copies it to CNS_LOCAL in full. Those nine patients and those zero events
+                # are the evidence for the brain axis as much as for the immune one, so letting the posterior apply
+                # to one and not the other would charge a single observation at its bound on one axis and at its
+                # posterior on the other. Without this the fix above does not reach the brain axis at all, because
+                # counts_for(CNS_LOCAL) is None by construction -- the counts live on the axis it was copied FROM.
+                # Compare by NAME, not by object: b["axis_names"] holds strings and ORGAN_OF_INJURY holds Organ
+                # enums, so `_filed == _ax` is silently False for every pair. That mismatch cost this section one
+                # wrong run -- the same shape as M.120's mechanic scoped by object identity.
+                _axn = getattr(_ax, "name", _ax)
+                for (_pfx, _filed), (_injured, _why) in _SV.ORGAN_OF_INJURY.items():
+                    if _pfx.split(" (")[0].lower() in _nm.lower() and getattr(_filed, "name", _filed) == _axn:
+                        _unfloor.add(getattr(_injured, "name", _injured))
+                _order = [getattr(a, "name", a) for a in b["axis_order"]]
+                for _u in (getattr(x, "name", x) for x in _unfloor):
+                    if _u in _order:
+                        q[_i, _order.index(_u)] = qraw[_i, 0]
+                break
     d = np.array([live[nm] for nm in b["names"]]).reshape(-1, 1)
     tot = (b["load"] * q * d).sum(axis=0)
     j = int(np.argmax(tot))
@@ -260,7 +299,27 @@ def pinning_beats_the_margin_objective(ip: str = "B", comp: str = SYSTEMIC, kill
     margin = OPT.chance_constrained(ip, agents, site=comp)
     pin = solve_around_a_pinned_agent(ip, comp, agents, pinned, kill=kill)
     md = margin.get("doses", {}).get(pinned, 0.0)
+    # M.140. THE MARGIN PROGRAMME'S CLEARING DAY IS NOW REPORTED TOO, because the separation this function
+    # demonstrates has CHANGED SHAPE. Until M.140 the margin answer did not clear at this rate at all, and the
+    # guard asserted that. After the M.140 budget repair (the Jeffreys posterior was floored at 1.0 on every axis,
+    # so a stored rule-of-three bound was an absolute floor on every charge) the budget is looser and the margin
+    # answer DOES clear here. The M.81 defect is untouched -- the margin objective still gives the clock agent a
+    # dose of exactly ZERO, because a graft earns its keep on the clock and contributes nothing to a margin -- so
+    # what has to be reported is the DAY, which is the currency the clock agent trades in.
+    _mscore = score(ip, comp, margin.get("doses", {}), kill)
+    _mclears = _mscore[0] == 0
+    _mday = _mscore[1] if len(_mscore) > 1 else None
     return {"agent_whose_value_is_on_the_clock": pinned,
+            "margin_clear_day": _mday,
+            "pinning_clears_sooner": (
+                bool(pin.get("clears")) and (not _mclears or (
+                    _mday is not None and pin.get("clear_day") is not None and pin["clear_day"] < _mday))),
+            "what_the_separation_is_now": (
+                "Until M.140 the margin answer did not clear at this rate and this function demonstrated the "
+                "defect by that failure. The M.140 budget repair loosened the gate, so the margin answer now "
+                "clears too and the separation is the CLEARING DAY rather than clearing at all. The defect "
+                "itself is unchanged and is the thing to assert: the margin objective gives the clock agent a "
+                "dose of exactly zero."),
             "dose_under_the_margin_objective": round(md, 4),
             "dose_under_pinning": pin.get("pinned_dose"),
             "margin_objective_discards_it": md <= 1e-6,

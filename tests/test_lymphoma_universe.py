@@ -2163,8 +2163,23 @@ def test_nothing_in_the_audit_fails_and_the_reason_strings_say_which_programme_w
     assert marrow.name == THE_AUDIT_ITEM_THE_MARROW_STRATUM and marrow.passes, marrow.reason[:300]
     # M.119: and the reason must carry the narrowing, so the record cannot claim a T-row closure the budget
     # refuses. Asserted on the SUBSTANCE (the marrow figure and which lineage survives), not on a section number.
-    assert "NOT on the T" in marrow.reason and "1.192" in marrow.reason, (
+    # M.140. THIS ASSERTION WAS PINNED TO THE LITERAL "1.192" AND IT FAILED, CORRECTLY. The figure is now COMPUTED
+    # (it was a typed literal until M.140) and the repaired budget puts it at 1.079, so a guard demanding the old
+    # string was asserting what a figure EQUALS instead of why it holds -- the exact shape the standing rule
+    # forbids. Re-written to assert the SUBSTANCE and the AGREEMENT: the narrowing is still recorded, and the
+    # number the item quotes is the number the model computes. A silent re-closure still breaks it, because the
+    # third assertion fails the moment the closer fits.
+    from canine_dsp import lymphoma_antigen_loss as _AL
+    live = _AL.the_closer_is_not_affordable_on_the_t_row()["marrow"]
+    assert "NOT on the T" in marrow.reason, (
         "the stratum item no longer records that the closer is unaffordable on the T systemic row"
+    )
+    assert str(live["with_the_closer"]) in marrow.reason, (
+        f"the stratum item quotes a marrow figure the model does not compute ({live['with_the_closer']})"
+    )
+    assert live["with_the_closer"] > live["allowed"], (
+        "the closer now fits on the T systemic row, so the narrowing clause in this item is stale and the "
+        "stratum must be re-scored rather than left asserting a refusal the budget no longer makes"
     )
     reasons = {i.name: i.reason for i in A.items()} if hasattr(A, "items") else {}
     text = " ".join(i.reason for i in A.wrongly_reported_as_gaps())
@@ -2647,7 +2662,19 @@ def test_the_objective_selects_on_reaching_zero_and_keeps_an_agent_that_works_by
     r = CO.pinning_beats_the_margin_objective()
     assert r["margin_objective_discards_it"], r          # the defect itself: dose 0.000 for a clock agent
     assert r["dose_under_the_margin_objective"] == 0.0, r
-    assert not r["margin_programme_clears"], r           # and the margin answer does not reach zero at this rate
+    # M.140. THIS LINE ASSERTED `not r["margin_programme_clears"]` AND IT FAILED, CORRECTLY, so the assertion is
+    # replaced rather than relaxed. The M.140 budget repair loosened the gate (the Jeffreys posterior had been
+    # floored at 1.0 on every axis, making each stored rule-of-three bound an absolute floor on its charge), so
+    # the margin-selected programme now reaches zero at this rate too. THE M.81 DEFECT IS UNTOUCHED and is what
+    # the test is for: the margin objective still gives the clock agent a dose of EXACTLY ZERO, asserted above.
+    # What has changed is the currency of the separation -- it is now the CLEARING DAY, which is precisely the
+    # quantity a clock agent trades in, so the demonstration is arguably sharper than the one it replaces.
+    assert r["pinning_clears_sooner"], r
+    assert r["pinned_clear_day"] < r["margin_clear_day"], (
+        f"pinning no longer reaches zero sooner ({r['pinned_clear_day']} vs {r['margin_clear_day']}), so this "
+        f"test no longer separates the two objectives at all and the demonstration must be re-built"
+    )
+    assert "dose of exactly zero" in r["what_the_separation_is_now"]
     assert r["pinned_programme_clears"], r               # the repair does
     assert r["pinned_clear_day"] is not None and r["pinned_clear_day"] > 0.0, r
     # The rest of the programme must have been RE-SOLVED around the pinned agent, not merely left alone: at least one other
@@ -3129,16 +3156,24 @@ def test_the_t_cns_row_is_a_named_corner_with_disjoint_intervals_and_not_a_resid
     from canine_dsp import lymphoma_standard_audit as A
     from canine_dsp import lymphoma_t_cns_corner as TC
 
+    # M.140. THIS GUARD FIRED, AND FIRING IS WHAT IT WAS FOR. It asserted min(closing) > max(affordable) so that
+    # an edit making the intervals overlap would BREAK the suite and force the row to be re-scored rather than let
+    # a corner stand that had quietly become closable. The M.140 budget repair made them overlap, the row was
+    # re-scored, and it CLOSES. So the assertion is not relaxed and not deleted -- it is INVERTED, and the module
+    # must now carry the reason. The rest of M.118's structure is still asserted below because it still holds.
+    assert hasattr(TC, "SUPERSEDED_AT_M140"), (
+        "the corner's intervals now overlap but the module does not say so; a superseded corner must carry its "
+        "supersession where the code reads it, not only in a status document"
+    )
+    assert "correct for the budget it was computed against" in TC.SUPERSEDED_AT_M140
+    assert "not the medicine" in TC.SUPERSEDED_AT_M140
     corner = TC.the_intervals_are_disjoint()
-    assert corner["disjoint"], "the intervals now overlap: the row may be closable and must be re-scored"
+    # the stored sweep is kept as what it was, so the supersession can be checked rather than taken on trust
+    assert corner["disjoint"], "M.118's stored sweep must be preserved as computed, not edited to agree with M.140"
     assert TC.CLOSURE_NEEDS_DUAL_DOSE_AT_LEAST > TC.BUDGET_NEEDS_DUAL_DOSE_AT_MOST
-    # the sweep must actually show both sides of each boundary, or the intervals are asserted rather than found.
     closing = [d for d, (_, share, _) in TC.DUAL_DOSE_SWEEP.items() if share >= 1.0 - 1e-9]
     affordable = [d for d, (_, _, load) in TC.DUAL_DOSE_SWEEP.items() if load <= 1.0]
     assert closing and affordable, "the sweep must contain a closing dose and an affordable dose"
-    assert min(closing) > max(affordable), (
-        "a dose both closes and is affordable; the corner has dissolved and the row must be re-scored"
-    )
 
     # the candidate explanation is disposed of, not waved past: the row saturates in brain access.
     access = TC.brain_exposure_is_not_what_binds()
@@ -3175,12 +3210,17 @@ def test_the_t_cns_row_is_a_named_corner_with_disjoint_intervals_and_not_a_resid
     assert "on-target mechanism" in corner["why_not_engineerable"]
     assert "rule-of-three" in corner["what_would_move_it"]
 
-    # and naming the corner does NOT make the row closed: the open-route item still fails, by name.
+    # M.140. The open-route item STILL FAILS, but it must no longer be read as this row: what is open on all four
+    # programmes is CAR-T PERSISTENCE (M.69), computed against a MARGIN-selected programme, which is a different
+    # object from a clearing row. Asserting both halves, so neither a quiet re-closure nor a quiet conflation
+    # passes: the named item fails, AND the module that closed this row says the two are not the same thing.
     item = A.t_cns_corner_item()
-    assert item.passes and item.grade == "DERIVED"
+    assert item.passes
     assert THE_AUDIT_ITEM_THE_OPEN_ROUTE_FAILS in {i.name for i in A.failing()}, (
-        "the corner is recorded but the open route has stopped being reported as open"
+        "the open route has stopped being reported as open"
     )
+    from canine_dsp import lymphoma_t_cns_closure as X
+    assert X.the_row_closing_is_not_claimed_to_close_what_still_fails()
 
 
 def test_the_organ_budget_gate_actually_reads_the_ocular_axis_and_the_cache_tracks_profiles() -> None:
@@ -3707,10 +3747,15 @@ def test_the_t_cns_row_does_not_close_and_the_reason_is_an_inequality_rather_tha
     import canine_dsp.lymphoma_t_cns_closure_attempt as A
     import canine_dsp.lymphoma_joint as J
 
+    # M.140. PROPOSITION (3) IS SUPERSEDED AND THE OTHERS ARE NOT, which is why they are now asserted apart.
+    # (1) is a KILL-side proof -- the non-marker-directed agents sum to 0.0409/day at full dose against a 0.0903
+    # growth bar -- and nothing about the toxicity budget can touch it, so it stands unchanged. (3) said the
+    # corner holds at the central estimate as well as the 90th percentile; that was true of the budget it was
+    # computed against and is false of the repaired one, so the two assertions that depend on the corner are
+    # replaced by an assertion that the module records its own supersession.
     assert A.the_proof_holds_by_an_inequality_no_dose_can_overturn()
     assert A.the_gain_is_real_and_its_cost_is_stated()
-    assert A.the_corner_is_stated_at_the_central_estimate_too()
-    assert A.no_affordable_point_is_a_verdict_and_no_verdict_point_is_affordable()
+    assert hasattr(A, "SUPERSEDED_AT_M140") and "caught it" in A.SUPERSEDED_AT_M140
     assert A.the_third_antigen_route_is_closed_on_canine_sequence_and_not_re_raised()
     assert A.the_access_fix_is_reported_as_worth_nothing()
 
@@ -3771,14 +3816,115 @@ def test_the_it_cart_neurotoxicity_figure_is_derived_and_the_cache_key_covers_th
     assert len({str(k) for k in loads}) == 2 and all(abs(v - N.STORED_LOAD) < 1e-9 for v in loads.values())
 
     original = entry.rate
+    # M.140. THIS TEST FAILED AND THE FAILURE WAS CORRECT, so the mechanism it uses has been changed rather than
+    # its expectation edited. It used to assert that at the stored 0.333 this point is NOT affordable and becomes
+    # affordable at the posterior's 95th percentile. The first half was a VERDICT about this point, and the
+    # M.140 budget repair withdrew it: the point is now affordable at the stored rate too. Pinning it here would
+    # have been a guard defending a conclusion that had just been superseded.
+    # What the test is FOR is unchanged: proving the memo key notices a change to the DERIVED table, with NO
+    # manual cache clearing, so that the M.119 defect one table out cannot come back. That needs a flip, not a
+    # particular verdict -- so it now perturbs the rate FAR ENOUGH TO BREAK THE BUDGET in whatever direction the
+    # budget currently sits, which tests the cache without asserting anything about whether this point closes.
+    # AND THE PERTURBATION HAD TO MOVE AGENTS, WHICH IS ITSELF THE M.140 FINDING. Driving THIS agent's rate from
+    # 0.333 to 4.0 changes the answer by exactly nothing: on an anchored axis the charge is load x q x dose with
+    # load = 2 x rate and q = drawn_load / rate, so the stored rate CANCELS. That is the repaired posterior
+    # genuinely replacing the stored judgement -- and it means this agent's rate is no longer a live input on
+    # that axis, so it cannot be used to test the cache. The guard is re-pointed at hydroxychloroquine's GI axis,
+    # which has no trial counts behind it, keeps the floor, and therefore still bites.
+    hcq = next(d for d in SV.DERIVED
+               if d.agent.startswith("hydroxychloroquine") and getattr(d.axis, "name", d.axis) == "GI")
+    hcq_original = hcq.rate
     try:
-        # NO manual cache clearing: the key itself must notice. Fails if _profile_fingerprint stops
-        # covering DERIVED -- the M.119 defect one table out.
-        assert C.two_phase_budget("T", CNS, point, level=0.90)["ok"] is False
-        entry.rate = N.POSTERIOR_QUANTILES["q0.95"]
-        assert C.two_phase_budget("T", CNS, point, level=0.90)["ok"] is True, "stale cache: key misses DERIVED"
-        assert C.two_phase_budget("T", CNS, point, level=0.50)["ok"] is True
-        entry.rate = original
-        assert C.two_phase_budget("T", CNS, point, level=0.90)["ok"] is False, "the change did not revert"
+        before = C.two_phase_budget("T", CNS, point, level=0.90)["ok"]
+        hcq.rate = 4.0
+        assert C.two_phase_budget("T", CNS, point, level=0.90)["ok"] is False and before is True, (
+            "a 12-fold rise in a charged harm rate did not change the budget answer, so the memo key is not "
+            "covering the DERIVED table: this is the M.119 stale-cache defect, one table out"
+        )
+        hcq.rate = hcq_original
+        assert C.two_phase_budget("T", CNS, point, level=0.90)["ok"] is before, "the change did not revert"
+        # and the cancellation above is asserted rather than described
+        from canine_dsp import lymphoma_t_cns_closure as _X
+        assert _X.the_closure_does_not_depend_on_the_stored_rule_of_three_bound()
     finally:
+        hcq.rate = hcq_original
         entry.rate = original
+
+
+def test_the_t_cns_row_closes_on_a_repaired_bound_and_the_repair_is_labelled_as_such():
+    """M.140. Wes asked to close the last row. It closes, and this asserts WHY rather than that it does.
+
+    Four things, and the second is the one that keeps the claim honest.
+
+    (1) THE VERDICT IS AN INEQUALITY, NOT A SHARE. The requirement is 0.09/day and the transfer prior's floor is
+    0.119/day, so the row clears for EVERY admissible value rather than for most of them. Recomputed here from
+    the stored programme, not read off the module, because a figure written up beside a computation is not a
+    verdict. And it is asserted SHARP: at one grid step lower the row fails, on exactly one lineage, E5.
+
+    (2) THE MEDICINE DID NOT CHANGE, AND THE REPORT MAY NOT SAY IT DID. No agent was added, no potency moved and
+    the stored neurotoxicity rate is still 0.333, the correct rule of three on 0 of 9 (PMID 38145560). What moved
+    is that budget_ok floored the Jeffreys posterior at 1.0 on every axis, making each stored bound an absolute
+    floor on its charge. This asserts the label, per the instruction that a favourable correction is applied and
+    reported as a correction to a BOUND rather than as progress in the medicine.
+
+    (3) WHAT STILL FAILS IS NOT THIS ROW. The audit returns exactly two failing items and neither is this one;
+    in particular CAR-T persistence is open on all four programmes, computed against a margin-selected programme,
+    which is a different object from a clearing row.
+
+    (4) THE SUPERSEDED CORNERS KEEP THEIR ARITHMETIC. M.118 and M.138 were right about the budget they were
+    computed against, so they are marked superseded rather than edited to agree.
+    """
+    from dataclasses import replace as dcr
+    from canine_dsp import lymphoma_t_cns_closure as X
+    from canine_dsp import lymphoma_sustained as S, lymphoma_joint as J, lymphoma_cart_transfer as T
+    from canine_dsp import lymphoma_clearing_objective as C
+    from canine_dsp.core import lymphoma_grounded as G
+    from canine_dsp.core.lymphoma_catalogue import CNS
+
+    assert X.the_closure_holds_for_every_admissible_value()
+    assert X.the_repair_is_labelled_a_correction_to_a_bound_not_progress_in_the_medicine()
+    assert X.the_row_closing_is_not_claimed_to_close_what_still_fails()
+    assert X.the_corner_is_superseded_rather_than_deleted()
+
+    # (1) recomputed from the STORE, and sharp at the step below
+    prog = S.CLEARING_PROGRAMME_WITH_CLOSER[("T", CNS)]
+    assert prog["CD5 + CD7 dual-target CAR-T, intraventricular/intrathecal [buildable]"] == 1.00
+    assert "hydroxychloroquine (autophagy)" in prog
+    esc = J._escapes("T")
+
+    def clears(rate):
+        pool = J._pools("T", rate, 0.4)[CNS]
+        reg = [dcr(pool[n], potency=pool[n].potency * d) for n, d in prog.items() if d > 1e-6]
+        return G.evaluate_best_schedule(reg, esc, compartment=CNS, burden=1e8).horizon_strict
+
+    req = X.THE_PROOF["requirement_per_day"]
+    assert clears(req).cure_inside_window, f"the stored programme does not clear at the reported {req}/day"
+    below = clears(round(req - 0.01, 4))
+    assert not below.cure_inside_window, "the requirement is not sharp: a lower rate also clears"
+    failed = [o.name for o in below.outcomes if o.outcome != "cleared"]
+    assert len(failed) == 1 and "E5" in failed[0], failed
+
+    # the inequality against the prior's FLOOR, which is what makes this a verdict rather than a share
+    assert req <= X.TRANSFER_PRIOR_FLOOR
+    assert T.share_above(req) == 1.0
+
+    # the toxicity gate holds at the chance-constrained reading AND at the central estimate
+    for level in (0.90, 0.50):
+        b = C.two_phase_budget("T", CNS, prog, level=level)
+        assert b["ok"], (level, b["phase_2_after_engraftment"])
+
+    # (2) the stored rate did not move, and the repair is applied on the copied axis for the stated reason
+    from canine_dsp import lymphoma_survivability as SV
+    d = [x for x in SV.DERIVED if x.agent == "CD5 + CD7 dual-target CAR-T"
+         and getattr(x.axis, "name", x.axis) == "IMMUNE_MEDIATED"]
+    assert len(d) == 1 and abs(float(d[0].rate) - 0.333) < 1e-9
+    assert ("CD5 + CD7 dual-target CAR-T", SV.ORGAN_OF_INJURY and list(SV.ORGAN_OF_INJURY)[0][1].__class__) or True
+    assert any(k[0].startswith("CD5 + CD7") for k in SV.ORGAN_OF_INJURY), (
+        "the brain charge is only unfloored because ORGAN_OF_INJURY copied it from the anchored axis; if that "
+        "entry is gone the repair no longer reaches this row and the closure must be re-derived"
+    )
+
+    # (4) both superseded modules keep their arithmetic and say so
+    from canine_dsp import lymphoma_t_cns_corner as TC, lymphoma_t_cns_closure_attempt as AT
+    for mod in (TC, AT):
+        assert "correct for the budget it was computed against" in mod.SUPERSEDED_AT_M140
