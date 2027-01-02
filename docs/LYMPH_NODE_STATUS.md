@@ -9214,3 +9214,54 @@ M.198/M.201 on this line.
 Nothing here may be read as the row moving. The brief it is being tested against is unchanged from M.213/M.214;
 it meets the first three conditions by construction, and the open ones are the rate, the axis and the window --
 with the axis expected to refuse it.
+
+## M.216 -- THE REFUSAL M.215 PREDICTED DOES NOT APPEAR AT ABSTRACT DEPTH
+
+Stored as `lymphoma_cd47_first_gate.py`, one guard. Row open at M.147, open now. **Nothing scored** -- no
+catalogue entry, no toxicity profile, no clearing run. Every figure below is ABSTRACT_ONLY.
+
+**WHAT WAS PREDICTED, WRITTEN DOWN FIRST SO THIS STEP COULD NOT BE STEERED BY HOPE.** M.215: "anaemia is this
+class's documented dose-limiting toxicity ... it lands on MARROW -- this row's binding axis, at 0.9801 ... **it
+may refuse the agent outright**." That is not what the record says.
+
+According to PubMed, three sources. **Advani, NEJM 2018** ([PMID 30380386](https://doi.org/10.1056/NEJMoa1807315)),
+22 patients with relapsed/refractory NHL, 95% rituximab-refractory, magrolimab with rituximab: "Adverse events
+were **predominantly of grade 1 or 2**. The most common adverse events were anemia and infusion-related
+reactions. **Anemia (an expected on-target effect) was mitigated by the strategy of prime and maintenance dosing.
+Dose-limiting side effects were rare.**" ORR 50%, CR 36%, 91% of responses ongoing. **Blood Advances 2024**
+([PMID 39293083](https://doi.org/10.1182/bloodadvances.2024013338)), 3-year follow-up, 132 patients: on the
+magrolimab+rituximab arm the commonest events are fatigue 40% and infusion reactions 39% -- **anaemia is not in
+that arm's list at all** -- and treatment-related events led to magrolimab discontinuation in **7%**. A 2025
+systematic review ([PMID 41217554](https://doi.org/10.1007/s10238-025-01915-5)), 9 trials and >800 patients:
+"manageable anemia and no unexpected toxicity", with magrolimab+rituximab giving ORR 74% and CR 39% in indolent
+NHL. That review is SECOND_HAND for any figure quoted through it, so it is used here for breadth only.
+
+**THE CONFOUND, CAUGHT BEFORE USE FOR THE SECOND TIME THIS SESSION.** The 2024 paper's 70% anaemia is the
+magrolimab + rituximab + **gemcitabine-oxaliplatin** arm. Both partners are myelosuppressive, so that rate is an
+outcome already containing their harm -- rule 21(c), and precisely the error caught at M.206 when marizomib's 29%
+neutropenia came from a pomalidomide-containing arm. The M+R arm prices this agent, and it is the larger arm, 99
+against 33.
+
+**WHY THE MILD ANAEMIA IS CREDIBLE RATHER THAN SURPRISING.** The NEJM paper reports that 30 mg/kg gave
+"approximate **100% CD47-receptor occupancy on circulating white and red cells**" -- and the anaemia was still
+predominantly grade 1-2. **Saturating the target on red cells does not clear them**: phagocytosis needs a
+pro-phagocytic signal as well as loss of the inhibitory one, and a healthy erythrocyte does not display one. That
+is a mechanism rather than a dose trick, which sharpens M.215's note that priming "mitigates the depth, not the
+existence" -- correct, but the depth is bounded by biology, not by schedule. Favourable, and therefore held at
+abstract depth rather than banked.
+
+**STATUS: FIRST GATE PROVISIONALLY SURVIVED, AND THE MISSING CONDITION IS NAMED IN THE SAME BREATH.** The axis
+M.215 expected to refuse the agent does not refuse it at abstract depth. But rule 18(a) forbids a load-bearing
+figure from an abstract and rule 21(b) propagates the shallowest reading, so **no MARROW load may be derived**
+until the per-grade rates and denominators are read in the bodies. "Predominantly grade 1 or 2" is not a rate.
+Not established: any kill rate; any CNS access -- and for an antibody whose kill is performed by a **resident
+macrophage**, the access that matters is the effector's, not the antibody's (M.198/M.201); whether the sanctuary
+holds a macrophage population at all; the window; obtainability in the dog. **The efficacy warning that travels:**
+the review records that recent phase III trials in newly diagnosed AML did not confirm the benefit and that CD47
+blockade "remains investigational" -- evidence about efficacy in AML, indirect here, untouched by the harm
+question this section answers, but it is the marizomib shape and any kill figure must be read against it.
+
+**READS OWED BEFORE ANYTHING IS SCORED:** the two trial bodies for per-grade anaemia and the composition of the 7%
+discontinuation; PMID 27856424 in full, which this line cites for the canine CD47/SIRPa axis and has never read;
+and whether any anti-CD47 reagent cross-reacts with canine CD47 -- an antibody is the one modality where species
+specificity is the binding constraint rather than a transfer.
