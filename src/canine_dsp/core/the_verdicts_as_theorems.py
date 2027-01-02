@@ -7824,8 +7824,8 @@ def the_interstitial_route_scored_against_brain_tissue() -> dict:
 #: 100 rather than 99 because the census function below is itself one of them, and it is reached.
 #: That is the only legitimate reason this number moves; every other movement means a proposition
 #: was added or lost and the census must be re-run rather than the constant edited.
-PUBLIC_THEOREMS = 136
-THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 136
+PUBLIC_THEOREMS = 137
+THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 137
 THEOREMS_STILL_OWED_A_CONSUMER = 0
 
 
@@ -10404,6 +10404,78 @@ def the_sensitiser_axis_scored_against_the_bar_it_has_to_clear() -> dict:
             "class property, and treating the published range as a prior over THIS tumour assumes the "
             "localisation distribution transfers, which nothing here establishes. NO FIGURE IS "
             "ENTERED INTO THE STORE FROM THIS PASS."),
+    }
+
+
+def neutron_capture_is_the_axis_in_its_purest_form_and_it_fails_on_one_quantity() -> dict:
+    """The strongest version of 'make the disease more susceptible': a compound that makes only the
+    cells holding it vulnerable to a beam that is otherwise nearly harmless. Searched in English and
+    in Japanese, Chinese and Korean sources. It has CANINE data in both directions."""
+    return {
+        "*** WHY THIS IS THE AXIS AT ITS LIMIT RATHER THAN ONE MORE SENSITISER ***": (
+            "Every other candidate multiplies a dose the normal tissue also receives, so its value is "
+            "a MARGIN. In neutron capture the beam alone deposits little and the therapy exists only "
+            "where the capture agent is, so SELECTIVITY IS STRUCTURAL RATHER THAN A RATIO. That is "
+            "the exact shape the question asked for, and it is why it was worth scoring even though "
+            "it needs a facility rather than a drug: accelerator sources are installed clinically "
+            "(NeuCure, Sumitomo Heavy Industries, Japan), and Japan approved accelerator BNCT with "
+            "Borofalan for head and neck cancer in 2020 WITH NATIONAL INSURANCE COVERAGE. Japanese "
+            "groups report efficacy in malignant BRAIN tumours specifically (Yamamoto, Miyatake)."),
+
+        "*** THE CANINE EVIDENCE FOR IT, AND CONVENTIONAL RADIATION IS THE COMPARATOR ***": (
+            "In dogs aged 9-15 with oral mucosal melanoma: BNCT gave COMPLETE REGRESSION IN 95% with "
+            "recurrence in 20% at three to four months and life expectancy about eight months; GdNCT "
+            "gave 70% complete regression in 30-45 days; AND THE GAMMA THERAPY ARM HAD 90% RECURRENCE "
+            "AT ONE MONTH with life expectancy about three. A 10-pet accelerator BNCT series with "
+            "sodium borocaptate at 100 mg/kg reports regression and mild reversible toxicity "
+            "(PMID 35053138, DOI 10.3390/biology11010138). *** BUT BOTH ARE RESPONSE SHARE AND "
+            "SURVIVAL, THE TWO READOUTS THIS LINE REFUSES AS POTENCY EVIDENCE, and the dog melanoma "
+            "comparison reaches me as a SECOND-HAND CITATION inside another paper rather than read at "
+            "source. NO RATE ENTERS FROM EITHER. ***"),
+
+        "*** AND THE MEASURED RESULT AGAINST IT, IN THE RIGHT SPECIES, READ IN FULL ***": (
+            "Seven pets, two dogs and five cats, spontaneous tumours, accelerator GdNCT with "
+            "Gd-DTPA at the maximum recommended human dose given in two fractions across the session: "
+            "NO SIGNIFICANT REGRESSION IN ANY CASE, continued growth in most, clinical improvement "
+            "only temporary, and typically a return to deterioration within 14 days "
+            "(PMID 37104429, DOI 10.3390/vetsci10040274, READ IN FULL). *** THE AUTHORS' OWN CAUSE IS "
+            "THE DECISIVE PART: 'Despite meeting all the conditions for maximum accumulation of the "
+            "drug in the tumor tissue' they attribute the failure to rapid washout, THE EXTRACELLULAR "
+            "LOCALISATION of Gd-DTPA and its presence MAINLY IN THE TUMOUR PERIPHERY, so that 'large "
+            "tumors received insufficient radiation doses in the central and deeper parts'. THEY HIT "
+            "THE CONCENTRATION TARGET AND STILL FAILED: CONCENTRATION WAS NOT THE BINDING TERM, "
+            "LOCALISATION WAS. ***"),
+
+        "*** WHICH IS THE SAME CAUSE THE NANOPARTICLE LITERATURE NAMES, AND THAT IS WHY IT MATTERS ***": (
+            "The metal-nanoparticle review states that subcellular localisation 'can exert an "
+            "order-of-magnitude impact on their radiation SER' (PMID 42569506). TWO INDEPENDENT "
+            "LITERATURES, TWO DIFFERENT PHYSICS, ONE BINDING QUANTITY: where the agent sits relative "
+            "to the DNA, not how much of it is in the tumour. A CONVERGENT CAUSE FOUND FROM TWO "
+            "DIRECTIONS IS A PROPERTY OF THE AXIS RATHER THAN OF ONE AGENT, and it tells the next "
+            "search what to require -- an INTRACELLULAR, ideally perinuclear, agent, which is exactly "
+            "what both literatures say their failures lacked and what AGuIX was designed to be."),
+
+        "*** THE REFUSAL ON THIS ROW, AND IT IS NOT ABOUT POTENCY ***": (
+            "Prompt gamma-ray spectroscopy in ten pets during accelerator BNCT measured the delivered "
+            "capture reaction directly and found INTER-SUBJECT VARIABILITY OF A FACTOR OF TEN in "
+            "capture intensity, clearance times varying SIXFOLD (tumour 3-17 h against blood 1-3 h), "
+            "and -- the part that decides it -- THE MEASURED INTENSITY DID NOT CORRELATE WITH TUMOUR "
+            "VOLUME OR WITH BLOOD CONCENTRATION, so the authors conclude that relying on blood "
+            "analysis for planning is insufficient (PMID 42054749, DOI 10.1016/j.apradiso.2026.112648, "
+            "ABSTRACT ONLY, no PMC full text). *** A TENFOLD PER-ANIMAL SWING IN THE DELIVERED "
+            "QUANTITY, NOT PREDICTABLE FROM ANYTHING MEASURABLE BEFOREHAND, CANNOT SUPPORT A VERDICT "
+            "OF CLOSED FOR EVERY DOG IN A STRATUM. It is not a share of dogs expressing input "
+            "uncertainty -- it is measured variation BETWEEN ANIMALS with no observable property to "
+            "stratify on, which is this line's definition of a row that does not close. ***"),
+
+        "*** WHAT IS PROVISIONAL HERE, STATED BECAUSE THE RULE IS EXPLICIT ***": (
+            "The decisive variability figure is ABSTRACT-ONLY and no agent is ruled out on an "
+            "abstract alone here, so THIS REFUSAL IS PROVISIONAL AND THE ENTRY STAYS ON THE FORWARD "
+            "LIST rather than being retired. What would overturn it is not a better potency but a "
+            "PREDICTOR: any pre-treatment measurement that correlates with delivered capture. The "
+            "spectroscopy itself is that measurement taken DURING treatment, which is why the authors "
+            "recommend it -- real-time dosimetry converts an unpredictable dose into a measured one, "
+            "and that is a different kind of answer from a better compound."),
     }
 
 

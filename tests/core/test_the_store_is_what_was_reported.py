@@ -5681,3 +5681,35 @@ def test_the_sensitiser_class_is_scored_as_an_addition_and_no_class_figure_is_en
         "a Sensitiser must not carry a potency field at all: giving it one invites the next session "
         "to put it in the additive sum, which is the representation error this module corrects"
     )
+
+
+def test_the_neutron_capture_refusal_rests_on_variability_and_is_marked_provisional():
+    """Why: this row has been closed and reopened before on agents refused for the wrong reason. The
+    refusal here is NOT potency and NOT toxicity -- it is a tenfold per-animal swing in the delivered
+    quantity with no pre-treatment predictor, which is this line's definition of a row that does not
+    close. And because the figure is abstract-only, the entry must stay on the forward list."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    said = thm.neutron_capture_is_the_axis_in_its_purest_form_and_it_fails_on_one_quantity()
+    joined = " ".join(v for v in said.values() if isinstance(v, str))
+
+    assert "DID NOT CORRELATE WITH TUMOUR" in joined, (
+        "the refusal turns on there being no pre-treatment predictor of delivered dose; a tenfold "
+        "spread that WERE predictable would be a stratum, not an open row"
+    )
+    assert "THIS REFUSAL IS PROVISIONAL AND THE ENTRY STAYS ON THE FORWARD" in joined, (
+        "the decisive figure is abstract-only and this line rules nothing out on an abstract alone, "
+        "so the entry must not be retired -- the forward list is never allowed to empty silently"
+    )
+    assert "RESPONSE SHARE AND SURVIVAL, THE TWO READOUTS THIS LINE REFUSES" in joined, (
+        "the canine evidence FOR it is 95% complete regression and a survival figure, and those are "
+        "refused as potency here; without this the favourable half reads as an enterable rate"
+    )
+    assert "CONCENTRATION WAS NOT THE BINDING TERM" in joined, (
+        "the authors hit their concentration target and still failed, which is what makes this a "
+        "finding about the axis rather than about a dose"
+    )
+    assert "TWO INDEPENDENT" in joined and "ONE BINDING QUANTITY" in joined, (
+        "the localisation cause was found from two unrelated literatures with different physics, "
+        "which is what makes it a property of the axis and tells the next search what to require"
+    )

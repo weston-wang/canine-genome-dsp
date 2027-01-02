@@ -12791,3 +12791,51 @@ quantity rather than on an absent one. **No figure is entered into the store fro
 quantity that swings an order of magnitude on localisation is not a class property.
 
 Theorems 136, live claims 472. Brain tissue and the spine both open.
+
+## 2027-01-03 01:30 — NEUTRON CAPTURE, THE AXIS AT ITS LIMIT, AND THE ONE QUANTITY IT FAILS ON
+
+Searched in English, Japanese, Chinese and Korean sources. Every other sensitiser multiplies a dose the
+normal tissue also receives, so its value is a margin. In neutron capture the beam alone deposits little
+and the therapy exists only where the capture agent is, so **selectivity is structural rather than a
+ratio**. Japan approved accelerator BNCT with Borofalan for head and neck cancer in 2020 with national
+insurance coverage, and Japanese groups report efficacy in malignant brain tumours specifically.
+
+**The canine evidence for it, with conventional radiation as the comparator.** In dogs aged 9–15 with oral
+mucosal melanoma: BNCT complete regression in 95%, recurrence in 20% at three to four months, life
+expectancy about eight months; GdNCT 70% complete regression in 30–45 days; and the gamma therapy arm 90%
+recurrence at one month with life expectancy about three. A 10-pet accelerator BNCT series with sodium
+borocaptate reports regression and mild reversible toxicity (PubMed PMID 35053138,
+DOI 10.3390/biology11010138). Both are response share and survival, the two readouts this line refuses as
+potency evidence, and the dog melanoma comparison reaches me as a second-hand citation inside another
+paper. **No rate enters from either.**
+
+**The measured result against it, in the right species, read in full.** Seven pets, two dogs and five cats,
+accelerator GdNCT at the maximum recommended human dose in two fractions: no significant regression in any
+case, continued growth in most, improvement only temporary, typically deteriorating again within 14 days
+(PMID 37104429, DOI 10.3390/vetsci10040274). The authors' own cause is the decisive part — "despite meeting
+all the conditions for maximum accumulation of the drug in the tumor tissue" they attribute the failure to
+rapid washout, the **extracellular localisation** of Gd-DTPA and its presence **mainly in the tumour
+periphery**, so "large tumors received insufficient radiation doses in the central and deeper parts".
+**They hit the concentration target and still failed: concentration was not the binding term, localisation
+was.**
+
+**Which is the same cause the nanoparticle literature names.** That review states subcellular localisation
+"can exert an order-of-magnitude impact on their radiation SER". Two independent literatures, two different
+physics, one binding quantity: where the agent sits relative to the DNA, not how much is in the tumour. A
+convergent cause found from two directions is a property of the axis rather than of one agent, and it tells
+the next search what to require — an intracellular, ideally perinuclear, agent.
+
+**The refusal on this row, and it is not about potency.** Prompt gamma-ray spectroscopy in ten pets
+measured the delivered capture reaction directly: **tenfold inter-subject variability** in capture
+intensity, sixfold variability in clearance, and the measured intensity **did not correlate with tumour
+volume or blood concentration** (PMID 42054749, DOI 10.1016/j.apradiso.2026.112648, abstract only). A
+tenfold per-animal swing in the delivered quantity, not predictable from anything measurable beforehand,
+cannot support a verdict of closed for every dog in a stratum — and it is measured variation between
+animals, not input uncertainty.
+
+**Provisional, and the entry stays on the forward list.** The decisive figure is abstract-only and nothing
+is ruled out here on an abstract alone. What would overturn it is not a better potency but a **predictor**:
+any pre-treatment measurement correlating with delivered capture. Real-time spectroscopy is itself that
+measurement taken during treatment, which is a different kind of answer from a better compound.
+
+Theorems 137, live claims 473. Brain tissue and the spine both open.

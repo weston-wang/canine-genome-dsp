@@ -190,6 +190,7 @@ def _the_two_axes_missed_entirely() -> dict:
     rangeprobe = thm.every_stored_range_checked_for_the_layer_that_does_not_apply_it()
     sensax = thm.the_sensitiser_axis_wired_and_proved_to_bite_in_both_directions()
     sensbar = thm.the_sensitiser_axis_scored_against_the_bar_it_has_to_clear()
+    nct = thm.neutron_capture_is_the_axis_in_its_purest_form_and_it_fails_on_one_quantity()
     hidstate = thm.are_the_hidden_rows_closed_in_the_wrong_state()
     fluidcell = thm.can_a_cell_in_the_fluid_reach_a_deposit_in_tissue()
     localbot = thm.can_the_local_route_close_the_bottom_of_the_brain_tissue_range()
@@ -316,6 +317,8 @@ def _the_two_axes_missed_entirely() -> dict:
             {k: v for k, v in sensax.items() if isinstance(v, str)},
         "the_sensitiser_axis_scored_against_the_bar_it_has_to_clear":
             {k: v for k, v in sensbar.items() if isinstance(v, str)},
+        "neutron_capture_is_the_axis_in_its_purest_form_and_it_fails_on_one_quantity":
+            {k: v for k, v in nct.items() if isinstance(v, str)},
         "a_logic_gated_construct_was_never_considered_here_and_it_makes_the_evidence_worse":
             {k: v for k, v in gated.items() if isinstance(v, str)},
         "the_metabolic_screen_has_four_filters_and_none_is_the_one_that_decides":
