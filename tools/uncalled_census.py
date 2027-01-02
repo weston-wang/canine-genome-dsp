@@ -182,6 +182,13 @@ _M146_GUARD = (
 )
 
 DECLARED = {
+    # M.159: autophagy class successors.
+    'the_class_was_searched_not_assumed_exhausted': _M146_GUARD,
+    'it_is_excluded_on_two_stated_reasons_not_on_absent_canine_data': _M146_GUARD,
+    'the_contrary_finding_is_recorded': _M146_GUARD,
+    'a_brain_trial_measuring_no_brain_concentration_is_evidence_about_the_measurement': _M146_GUARD,
+    'the_human_threshold_is_not_transferred_to_the_dog': _M146_GUARD,
+    'the_missing_condition_is_narrowed_but_not_cleared': _M146_GUARD,
     # M.158: outcome-factor census guards.
     'the_largest_term_is_clean_for_a_stated_reason': _M146_GUARD,
     'the_linearity_assumption_is_named_rather_than_called_clean': _M146_GUARD,

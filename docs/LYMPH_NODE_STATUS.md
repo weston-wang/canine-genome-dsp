@@ -6609,3 +6609,61 @@ not null)* as well as outright CD19 and CD20 loss, and the both-antigens-lost st
 this may be load-bearing elsewhere and **has not been checked there**.
 
 Stored as `lymphoma_outcome_factor_census.py`, 5 guards. **Row state unchanged: B CNS open at M.147, open now.**
+
+## M.159 — The closer's own class searched for a more potent member; it has one, in patients, and it fails for two stated reasons
+
+M.157 proved this row cannot buy CNS kill from any CNS-local modality, because the intraventricular construct
+consumes ~97% of that budget as its own on-target mechanism. The search therefore has to go to agents whose harm
+lands on a **different axis** — and hydroxychloroquine is the only addition that has ever helped this row, landing
+on IMMUNE_MEDIATED and GI. So the next question is whether its class has a more potent member. Rule 13 forbids
+setting a class aside without a stated scientific reason, so it was searched rather than assumed exhausted at the
+one licensed member.
+
+**It does, and it is further along than "buildable".** GNS561 / ezurpimtrostat has **completed a phase I in
+patients** (PMID 35949290, read in full; NCT03316222): 26 evaluable for safety, 20 for efficacy, **no
+dose-limiting toxicity at any dose**, RP2D 200 mg BID, adverse events grade 1–2 gastrointestinal (nausea 13/26,
+vomiting 14/26, diarrhoea 11/26) with seven grade 3 events. That harm profile is *better* than the closer's — the
+human glioblastoma trial of HCQ hit grade 4 thrombocytopenia in 3/3 and grade 4 neutropenia in 2/3 at 800 mg/d,
+one with sepsis (PMID 24991840). A class successor with no DLT is a real candidate, not a formality.
+
+**Reason one is M.154's geometry lesson in pharmacokinetic form: the defining measured property points at the wrong
+organ.** Its own phase I reports a mean **liver-to-plasma ratio of 9,559** (min 149, max 25,759) at a median 28
+days, reproducing rat data, and the trial enrolled hepatocellular carcinoma, cholangiocarcinoma and liver-metastatic
+disease *because that is where the drug goes*. No brain or CSF concentration is reported for it in any species.
+
+**Reason two is decisive and lands on the one axis this row has no room on.** These compounds act on PPT1, and
+**loss-of-function mutations in PPT1 cause infantile neuronal ceroid lipofuscinosis**, a neurodegenerative disease.
+The 2026 review states the consequence itself: *"the risk of normal-tissue toxicity, particularly in the central
+nervous system"* (PMID 43140972). Under the project's own rule that is harm which **is the agent's mechanism**, so
+it cannot be engineered away at that target — the M.118/M.147 shape with PPT1 where CD5/CD7 and CD19/CD20 stood.
+M.157 measured ~0.03 of CNS_LOCAL left. An agent whose CNS toxicity is its mechanism cannot be afforded on a budget
+97% spent, which is rule 13's "toxicity cannot be afforded", stated rather than assumed.
+
+**A third finding recorded because it cuts the other way.** The same review separates the non-selective lysosomal
+agents (chloroquine, HCQ, Lys05) from compounds with *PPT1-dependent phenotypes but unproven selectivity* (DC661,
+DQ661, ezurpimtrostat), states that **no selective PPT1 inhibitor has yet been described**, and that most clinical
+data derive from HCQ and therefore do not specifically test the PPT1 hypothesis. So the CNS risk is a property of
+the **target** rather than of any one molecule — which weakens reason two as an argument about a molecule while
+leaving it intact as an argument about the target. The closer keeps its place: HCQ is where the clinical data are.
+
+**What the companion brain trial adds, and what it pointedly does not** (PMID 24991840, read in full). It is the
+companion to the canine trial the closer rests on, same 2014 issue, same journal, and it is a **brain-tumour
+trial** — read expressly for a concentration in the compartment at issue. **It has none**, and says why: *"serial
+biopsies of tumor tissue are not feasible in the GB population"*, so autophagy was scored in PBMC, which the authors
+name as the study's major limitation. A brain trial of the right drug measuring no brain concentration is evidence
+about the measurement, not about the brain. It does give a whole-blood pharmacodynamic threshold: C_max below
+1785 ng/mL (n=22) gave a median autophagic-vacuole change of −0.02, above it (n=18) +1.01, and at the 600 mg/d MTD
+many patients did not reach it. **Not transferred to the dog:** a human surrogate-tissue threshold is outranked for
+this purpose by the canine trial's ~100-fold tumour-over-plasma accumulation and 93.3% ORR in the right species and
+disease, which is an outcome calibration.
+
+**One thing the canine abstract settles, narrowing M.155's missing condition.** The body is still not served — PMC
+returned empty full text for PMC4203518 a **third** time — but the abstract names the matrix, timing and
+denominator: biopsies *"collected before and 3 d after HCQ treatment"*, assessed for *"autophagy inhibition and HCQ
+concentration"*, ratio stated against **plasma**. That **confirms the primate numerator is like-for-like on plasma**
+(PMID 33519466 is tissue/plasma) and removes the worry that one half was whole blood — HCQ partitions heavily into
+blood cells, which would have biased the quotient. Still missing is the **n** and the figure's precision; a bare
+round "100-fold" with no n and no range is a summary of data rather than the datum, so it stays ABSTRACT_ONLY under
+the M.145 reading of rule 18(a).
+
+Stored as `lymphoma_autophagy_class_successors.py`, 6 guards. **Row state unchanged: B CNS open at M.147, open now.**
