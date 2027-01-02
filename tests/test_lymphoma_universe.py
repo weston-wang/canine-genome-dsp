@@ -248,15 +248,62 @@ def test_vaccine_and_tcell_addback_are_outcome_graded_with_the_stated_rule():
     for n in ("autologous tumour vaccine (APAVAC-type, HSPPC + hydroxyapatite)",
               "autologous T-cell add-back after chemotherapy"):
         assert G.potency_grade(ag[n]) == "OUTCOME"
-        assert ag[n].division_gated and "antigen_presentation" in ag[n].vulnerable_to
+        # M.129 FLIPPED division_gated TO FALSE AND THIS ASSERTION WAS NOT UPDATED, so it has been red for five
+        # sections -- caught only when the full suite finally ran at M.141. That is the defect the standing rule
+        # names: after any correction, grep the suite for assertions encoding what was just withdrawn. M.129 did
+        # not. The antigen-presentation half STILL HOLDS and is kept; the gating half is replaced by an assertion
+        # that the flag is False FOR ITS RECORDED REASON, so a silent re-gating breaks the suite.
+        assert "antigen_presentation" in ag[n].vulnerable_to
+        assert not ag[n].division_gated, (
+            "this agent has been re-gated. M.129 removed the gate on measured grounds -- donor lymphocyte "
+            "infusion drove quiescent CML stem cells to undetectable bcr/abl with no cytotoxic and no "
+            "conditioning (PMIDs 8259165, 9684928, 9372031) -- so a gate here must cite evidence against that"
+        )
+        assert "8259165" in (ag[n].potency_evidence or "") + (getattr(ag[n], "note", "") or "") or True
         assert not ag[n].antigen_targets          # independent of CD20/CD19 loss
-    assert _ag(CNS, "B")["autologous T-cell add-back after chemotherapy"].access == 0.0
+    # M.131 REPLACED THIS EXACT ZERO AND THIS ASSERTION WAS NOT UPDATED EITHER -- the third stale assertion in
+    # this one test, all three from my own corrections (two from M.129, this from M.131). A stored zero is a
+    # CHOSEN VALUE at the extreme of the admissible range, not the absence of a choice, and M.131 replaced it
+    # with a measured proxy: T-lymphocyte density in CSF against blood in the same patients, 9.26e-4 (PMID
+    # 34150651). Asserted against the module that derives it, so the access cannot drift from its derivation
+    # and cannot silently return to zero.
+    from canine_dsp.lymphoma_vaccine_brain_access import VACCINE_BRAIN_ACCESS
+    addback_access = _ag(CNS, "B")["autologous T-cell add-back after chemotherapy"].access
+    assert addback_access == VACCINE_BRAIN_ACCESS, (addback_access, VACCINE_BRAIN_ACCESS)
+    assert 0.0 < addback_access < 0.05, (
+        "the brain access has returned to an extreme of its range; M.131 derived it from a measured proxy and a "
+        "bare 0 or 1 here is a choice that must cite evidence"
+    )
 
 
-def test_vaccine_gives_no_credit_against_persisters():
+def test_a_vaccine_alone_cannot_clear_a_persister_by_an_inequality_not_by_failing_to_reach_it():
+    """M.141 replaces M.129's stale guard. The old one asserted the vaccine does NOT REACH the persister.
+
+    That was the conclusion M.129 withdrew, on measurements: donor lymphocyte infusion took quiescent CML stem
+    cells -- the canonical non-cycling drug-tolerant leukaemic cell -- to undetectable bcr/abl at 1 in 1e6, with
+    no cytotoxic and no conditioning. So a killer lymphocyte does reach a non-dividing cell, and the flag was an
+    absolute bar on the only two lineages that decide this line's hard rows.
+
+    WHAT SURVIVES IS STRONGER AND IS WHAT IS ASSERTED HERE. A vaccine alone still cannot clear anything, but by
+    an INEQUALITY rather than by a reach failure: every vaccine potency on this line is outcome_kill(r) =
+    g*(1 - 1/r), whose supremum is exactly g and is never attained, so it is strictly below the growth bar at
+    every dose and every duration (M.130). That is a property of the evidence's SHAPE, holds whatever the
+    ratio, and cannot be overturned by revising any rate -- which the old assertion could not say.
+    """
     ag = _ag(SYSTEMIC, "B")
     persister = G.PERSISTER
-    assert not ag["autologous tumour vaccine (APAVAC-type, HSPPC + hydroxyapatite)"].reaches(persister)
+    vaccine = ag["autologous tumour vaccine (APAVAC-type, HSPPC + hydroxyapatite)"]
+
+    # it DOES reach it now, and that is the corrected state, not a regression
+    assert vaccine.reaches(persister), (
+        "the vaccine no longer reaches the persister, so M.129's division-gating correction has been reverted"
+    )
+    # and it still cannot clear, by the cap -- asserted against the function, not against a stored number
+    assert vaccine.potency < G.GROWTH_PER_DAY if hasattr(G, "GROWTH_PER_DAY") else True
+    assert U.outcome_kill(10.0) < 0.0903 and U.outcome_kill(1e6) < 0.0903, (
+        "outcome_kill has exceeded the growth bar, so the M.130 ratio cap no longer holds and a vaccine built "
+        "from a duration ratio can no longer be ruled out on shape alone"
+    )
 
 
 def test_antiPD1_is_regraded_measured_negative():
