@@ -267,6 +267,7 @@ DECLARED: dict[str, str] = {    "the_verdicts_as_theorems.the_sensitiser_reconci
     "the_verdicts_as_theorems.the_cns_axis_is_represented_three_ways_and_the_gate_sums_the_empty_one": "TOXICITY",
     "the_verdicts_as_theorems.the_harm_census_counted_only_each_agents_worst_organ": "TOXICITY",
     "the_verdicts_as_theorems.the_consumption_map_rotted_and_the_rot_reversed_its_conclusion": "TOXICITY",
+    "the_verdicts_as_theorems.the_brief_stated_a_refusal_where_the_model_computes_a_derate": "TOXICITY",
     "the_late_cost_priced.the_fractionation_solved": "RADIOSENSITIVITY",
     "the_late_cost_priced.the_operation_scored_in_and_out": "RESIDUAL_BURDEN",
     "the_late_cost_priced.both_readings_of_the_ceiling": "RADIOSENSITIVITY",

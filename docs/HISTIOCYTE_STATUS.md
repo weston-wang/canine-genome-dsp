@@ -568,6 +568,60 @@ is also why age is not an input to this search at all.
   concentration, with a pan-caspase rescue (PMID 39204194). The permitted-endpoint list was too
   NARROW, not wrong.
 
+## 2027-01-02 16:50 -- THE BRIEF STATED A REFUSAL WHERE THE MODEL COMPUTES A DERATE
+
+The lymph node line relayed that a nominal sum of stored budget fractions is not what the budget charges,
+and that it had to withdraw a refusal because of it -- the best-shaped candidate that row has had, turned
+down on arithmetic done in prose where every individual figure was sourced and correct. Run here it finds
+the same shape with a different cause, and it reopens four candidates this line's own brief had closed.
+
+**The model does not refuse an over-subscribed axis. It derates.** `toxicity.derating_required` returns
+`1.0/load` for any axis above 1.0 -- "the per-axis factor every agent on that axis must be cut by to fit" --
+and nothing in it refuses. My brief took radiation's 0.80, subtracted it from 1.0, compared the remainder
+against each candidate's stored fraction and reported that none fits. That is a nominal sum at full dose
+reported as a verdict. Theirs differed from the charge by the dose the programme gives; mine by the derate
+the model applies in answer.
+
+**And the derate is paid by the field too, which is what makes it a price rather than a free win.** The
+factor cuts every agent on the axis, so adding a candidate to the local-CNS axis cuts the radiation course
+by the same factor. This line already has the exchange: the field's kill is linear in α, so a course cut to
+share *f* moves every threshold to θ/*f*, and the share of the admissible radiosensitivity the row still
+closes is (0.48 − 0.2792/*f*)/0.36. The cost of an addition is paid in range **on the row the addition is
+for** -- the same internal-to-one-row trade the field split found, not a transfer between sites.
+
+| added agent | derate forced | share of admissible α still closed | points of range lost |
+|---|---|---|---|
+| none (programme as adopted) | 1.000 | 0.558 | — |
+| arginine depletion | 0.952 | 0.519 | **0.039** |
+| intra-arterial + osmotic disruption | 0.870 | 0.441 | 0.116 |
+| intrathecal sustained release | 0.833 | 0.403 | 0.155 |
+| lisavanbulin | 0.667 | 0.170 | 0.388 |
+
+**Not one falls below the cliff.** No admissible α closes the row below 0.582 of the course, and the harshest
+derate any of these forces is 0.667. So the axis refuses none of them. **The brief's "NONE FITS" is
+withdrawn**: all four are addable at a priced cost, and the question each faces is whether what it adds
+exceeds what the field gives up -- a price, which is answerable, rather than a refusal, which is not.
+
+**And it puts one candidate in the wrong category, which is the part that misdirected a search.** Arginine
+depletion forces a derate of 0.952 -- a five per cent cut, costing 0.039 of 0.558, under a twelfth of the
+range. The axis is not what stops it. What stops it is that the route supplies no admissible kill rate,
+which this branch already records, with the note that an assumed 0.10/day once made it the best single agent
+for ten of eleven escapes. **So it is agent-limited and my brief filed it as budget-limited.** This line's
+own rule is that naming the category is what stops the wrong search, and the brief sent two other lines
+looking for room on an axis where a 5% cut would have bought the room.
+
+The brief's axis clause is corrected at source, with the original kept beside it, because it had already
+gone to both other lines and the coordinator as a filter. It was corrected twice today: first for reading
+one axis of two, then for stating a threshold where the model has an exchange rate.
+
+**What the two lines' findings share:** arithmetic in prose is not a verdict even when every figure in it is
+sourced, because prose does not know what the function multiplies -- or, here, what the function does
+instead of refusing. Both cases passed every per-figure check. The defect is not in any number but in
+treating a sum as the model's answer when the model has a function for that question.
+
+269 guards pass. No row moved and no count moved.
+
+
 ## 2027-01-02 16:15 -- THE HARM CENSUS COUNTED ONLY EACH AGENT'S WORST ORGAN
 
 The spleen line relayed that an organ with no meter trivially has room: its ledger has nine chargeable

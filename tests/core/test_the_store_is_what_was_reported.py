@@ -4874,3 +4874,46 @@ def test_the_consumption_map_is_derived_from_the_source_and_not_stored_by_hand()
     assert "COUNT ONE INJURY TWICE" in spleen, (
         "a harm spent as a dose constraint is not an uncharged harm; without that the next pass adds a "
         "radiation load on top of the ceiling that already sets the dose")
+
+
+def test_the_axis_condition_is_an_exchange_rate_and_not_a_refusal():
+    """The brief reported that no candidate fits in the 0.20 left on CNS_LOCAL. The model does not refuse
+    an over-subscribed axis; derating_required returns 1/load and nothing refuses. Asserts the derate is
+    read from that function rather than retyped, that each candidate is priced rather than refused, and
+    that the one whose derate is nearly free is recorded as agent-limited rather than budget-limited.
+    """
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    from canine_dsp.core import toxicity as tox
+
+    # the derate must come from the model, not from the theorem's prose
+    pair = [tox.PROFILES["radiation"], tox.PROFILES["arginine depletion (pegylated arginine deiminase)"]]
+    assert tox.oversubscribed(pair), "the pair must be over on an axis or there is nothing to derate"
+    assert not any(v == 0.0 for v in tox.derating_required(pair).values()), (
+        "derating_required must never return zero; an over-subscribed axis is cut, not refused, and a "
+        "zero here would be the refusal my brief assumed")
+
+    out = thm.the_brief_stated_a_refusal_where_the_model_computes_a_derate()
+    block = out["each_candidate_priced_rather_than_refused"]
+    rows = block["rows"]
+    assert len(rows) == 4, "all four candidates are priced, including the one the one-axis filter passed"
+
+    for name, (factor, kept, lost) in rows.items():
+        computed = min(tox.derating_required(
+            [tox.PROFILES["radiation"], tox.PROFILES[name]]).values())
+        assert abs(computed - factor) < 1e-3, (
+            f"{name}'s derate is retyped rather than read from derating_required")
+        assert 0.0 < kept < 1.0 and lost > 0.0, (
+            f"{name} must cost range and still close some of the admissible interval; a zero cost would "
+            "mean the derate is not being paid by the field, which it is")
+
+    nocliff = next(v for k, v in block.items() if "NOT ONE OF THEM FALLS BELOW THE CLIFF" in k)
+    assert "WITHDRAWN" in nocliff, (
+        "the brief's NONE FITS is the claim being withdrawn; without that word the next session reads "
+        "the pricing as confirming the refusal")
+
+    misfiled = next(v for k, v in out.items() if "WRONG CATEGORY" in k)
+    assert "AGENT-LIMITED AND MY BRIEF FILED IT AS BUDGET-LIMITED" in misfiled, (
+        "the re-sort is the part that misdirected a search; naming the category is this line's own rule")
+    assert rows["arginine depletion (pegylated arginine deiminase)"][0] > 0.9, (
+        "the re-sort rests on that derate being nearly free; if it ever tightens the category question "
+        "must be asked again rather than re-asserted")

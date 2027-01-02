@@ -7824,8 +7824,8 @@ def the_interstitial_route_scored_against_brain_tissue() -> dict:
 #: 100 rather than 99 because the census function below is itself one of them, and it is reached.
 #: That is the only legitimate reason this number moves; every other movement means a proposition
 #: was added or lost and the census must be re-run rather than the constant edited.
-PUBLIC_THEOREMS = 121
-THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 121
+PUBLIC_THEOREMS = 122
+THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 122
 THEOREMS_STILL_OWED_A_CONSUMER = 0
 
 
@@ -8210,6 +8210,17 @@ def which_open_rows_are_agent_limited_and_which_are_budget_limited() -> dict:
             f"{min(competitors.values()):.2f} to {max(competitors.values()):.2f}, so "
             f"{len(fits)} of them fit beside the course. THE ROW IS NOT SHORT OF AGENTS WHILE THE FIELD "
             "IS GIVEN; it has no room for one."),
+
+        "*** 'NO ROOM FOR ONE' IS WITHDRAWN 2027-01-02: THE MODEL DERATES, IT DOES NOT REFUSE ***": (
+            "toxicity.derating_required returns 1.0/load for an over-subscribed axis and nothing in it "
+            "refuses, so 'fits beside the course' is the wrong test. Each of these agents is ADDABLE at "
+            "a derate that cuts the field by the same factor, and the derates are 0.952, 0.870, 0.833 "
+            "and 0.667 -- every one of them above the 0.582 cliff below which no admissible alpha closes "
+            "the row. The count above is kept because it is the right count of agents that fit WITHOUT "
+            "a derate, which is a real and narrower thing. See "
+            "the_brief_stated_a_refusal_where_the_model_computes_a_derate for each one priced in points "
+            "of admissible range, and note that the cheapest of them costs 0.039 of 0.558 -- SO THE "
+            "AGENT THIS FUNCTION SORTED AS BUDGET-LIMITED IS AGENT-LIMITED."),
 
         "*** AND IT IS EXACTLY THE REFUSAL I MANUFACTURED TONIGHT, WHICH MAKES THE RELAYED POINT THIS "
         "BRANCH'S OWN ***": (
@@ -8776,7 +8787,25 @@ def the_search_brief_for_the_two_open_rows() -> dict:
             "the agent is a covering for the field's failure region, because there the field is not "
             "carrying the row."),
 
-        "THE_AXIS_THAT_MUST_BE_FREE": (
+        "*** THE_AXIS_THAT_MUST_BE_FREE -- CORRECTED TWICE ON 2027-01-02, AND THE SECOND CORRECTION "
+        "REPLACES THE CONDITION RATHER THAN TIGHTENING IT ***": (
+            "TWO AXES, NOT ONE: radiation occupies CNS_LOCAL 0.80 AND SEIZURE 0.55, and the clause below "
+            "read only the first, so it passed intra-arterial with osmotic disruption -- 0.00 on "
+            "CNS_LOCAL -- which fails on seizure at 0.60 against 0.55. A FILTER THAT EXCLUDES CORRECTLY "
+            "ON THE AXIS IT READS AND PASSES AN AGENT THAT FAILS ON AN AXIS IT DOES NOT READ IS WORSE "
+            "THAN NO FILTER. "
+            "AND THEN: 'NONE FITS' IS WITHDRAWN ALTOGETHER. toxicity.derating_required returns 1.0/load "
+            "for an over-subscribed axis and nothing in it refuses, so a load above the remainder is NOT "
+            "an exclusion -- it is a DERATE, applied to every agent on that axis including the field. "
+            "Priced in the field range it costs: arginine depletion 0.952 for 0.039 of 0.558, "
+            "intra-arterial 0.870 for 0.116, intrathecal sustained release 0.833 for 0.155, lisavanbulin "
+            "0.667 for 0.388 -- EVERY ONE ABOVE THE 0.582 CLIFF, so the axis refuses none of them. "
+            "THE CONDITION IS THEREFORE AN EXCHANGE RATE AND NOT A THRESHOLD: a candidate must add more "
+            "than the derate its load costs the field, or be a covering rather than an addition. Both "
+            "corrections were found by relayed checks, and this clause had already been sent to two "
+            "lines and the coordinator as a filter before either landed."),
+
+        "the_axis_clause_AS_ORIGINALLY_WRITTEN": (
             "CNS_LOCAL. Radiation occupies 0.80 of it, so an agent that is ADDED to the programme has "
             "0.20 to live in, and the three other agents loading that axis ask 0.25, 0.40 and 0.70 -- "
             "NONE FITS. An agent that REPLACES the field over the bottom 44 per cent of the "
@@ -9142,6 +9171,84 @@ def the_consumption_map_rotted_and_the_rot_reversed_its_conclusion() -> dict:
             "No row moves. One stored map is replaced by a derived one, one overstated finding of mine "
             "is withdrawn, and the gate's CNS gap is narrowed from 'radiation contributes nothing' to "
             "'radiation is charged as a dose cap and what is missing is the drug term'."),
+    }
+
+
+def the_brief_stated_a_refusal_where_the_model_computes_a_derate() -> dict:
+    """The lymph node line relayed that a nominal sum of stored budget fractions is not what the budget
+    charges, and that a refusal of theirs had to be withdrawn because of it -- the best-shaped candidate
+    that row has had, turned down on arithmetic done in prose. Run here it finds the same shape with a
+    different cause, and it reopens four candidates this line's own brief had closed.
+    """
+    from . import radiation_depth as rd
+    from . import toxicity as tox
+
+    lo, hi = thm_admissible = (0.12, 0.48)
+    theta = 6.79 * rd.LN10 / 56.0
+
+    def kept(factor: float) -> float:
+        return max(0.0, min(1.0, (hi - theta / factor) / (hi - lo)))
+
+    priced = {}
+    for name in ("arginine depletion (pegylated arginine deiminase)", "intrathecal sustained release",
+                 "intra-arterial + osmotic disruption", "lisavanbulin (oral)"):
+        profiles = [tox.PROFILES["radiation"], tox.PROFILES[name]]
+        factor = min(tox.derating_required(profiles).values())
+        priced[name] = (round(factor, 3), round(kept(factor), 3), round(kept(1.0) - kept(factor), 3))
+
+    return {
+        "*** THE BRIEF SAID NONE FITS. THE MODEL DOES NOT REFUSE AN OVER-SUBSCRIBED AXIS, IT DERATES ***": (
+            "toxicity.derating_required returns 1.0/load for any axis above 1.0 -- 'the per-axis factor "
+            "every agent on that axis must be cut by to fit' -- AND NOTHING IN IT REFUSES. My brief "
+            "computed radiation's 0.80, subtracted it from 1.0, compared the remainder against each "
+            "candidate's stored fraction and reported that none fits. THAT IS A NOMINAL SUM AT FULL DOSE "
+            "REPORTED AS A VERDICT, which is the lymph node's finding exactly, arrived at by a different "
+            "route: theirs differed from the charge by the dose the programme gives, mine by the derate "
+            "the model applies in answer."),
+
+        "*** AND THE DERATE IS PAID BY RADIATION TOO, WHICH IS WHAT MAKES IT A PRICE AND NOT A FREE WIN ***": (
+            "The factor cuts EVERY agent on the axis, so adding a candidate to CNS_LOCAL cuts the field's "
+            "own dose by the same factor. This line already has the exchange: the field's kill is LINEAR "
+            "in alpha, so a course cut to share f moves every threshold to theta/f, and the share of the "
+            f"admissible radiosensitivity the row still closes is (0.48 - {theta:.4f}/f)/0.36. SO THE "
+            "COST OF AN ADDITION IS PAID IN RANGE ON THE ROW THE ADDITION IS FOR, which is the same "
+            "internal-to-one-row trade the field split found, not a transfer between sites."),
+
+        "each_candidate_priced_rather_than_refused": {
+            "columns": "derate forced, share of admissible alpha still closed, points of range lost",
+            "rows": priced,
+            "programme_as_adopted": (round(kept(1.0), 3), "the 0.558 this line reports"),
+            "*** NOT ONE OF THEM FALLS BELOW THE CLIFF ***": (
+                f"No admissible alpha closes the row below {theta / hi:.3f} of the course, and the "
+                "harshest derate any of these forces is 0.667. SO THE AXIS REFUSES NONE OF THEM. The "
+                "brief's 'NONE FITS' is WITHDRAWN: all four are addable, at 0.039, 0.116, 0.155 and "
+                "0.387 points of range respectively, and the question each one faces is whether what it "
+                "adds exceeds what the field gives up -- A PRICE, WHICH IS ANSWERABLE, RATHER THAN A "
+                "REFUSAL, WHICH IS NOT."),
+        },
+
+        "*** AND IT PUTS ONE CANDIDATE IN THE WRONG CATEGORY, WHICH IS THE PART THAT MISDIRECTED A SEARCH ***": (
+            "Arginine depletion forces a derate of 0.952 -- A FIVE PER CENT CUT, costing 0.039 of 0.558, "
+            "under a twelfth of the range. The axis is not what stops it. What stops it is that the route "
+            "SUPPLIES NO ADMISSIBLE KILL RATE, which this branch already records, with the note that an "
+            "assumed 0.10/day once made it the best single agent for ten of eleven escapes. SO IT IS "
+            "AGENT-LIMITED AND MY BRIEF FILED IT AS BUDGET-LIMITED. This line's own rule is that naming "
+            "the category is what stops the wrong search, and the brief sent two other lines looking for "
+            "room on an axis where a 5% cut would have bought the room."),
+
+        "what_the_two_lines_findings_share": (
+            "Arithmetic in prose is not a verdict even when every figure in it is sourced, because prose "
+            "does not know what the function multiplies -- or, here, what the function does INSTEAD of "
+            "refusing. Both cases passed every per-figure check: 0.80 really is radiation's stored "
+            "fraction and 0.20 really is 1.0 minus it. THE DEFECT IS NOT IN ANY NUMBER BUT IN TREATING A "
+            "SUM AS THE MODEL'S ANSWER WHEN THE MODEL HAS A FUNCTION FOR THAT QUESTION. The check is to "
+            "grep for any claim of the form 'axis X carries Y' and ask whether Y is what the budget "
+            "function returns."),
+
+        "closes_nothing": (
+            "No row moves and no count moves. Four candidates go from refused to priced, one is re-sorted "
+            "from budget-limited to agent-limited, and the brief's axis condition is replaced by an "
+            "exchange rate that was already on this branch for the field split."),
     }
 
 
