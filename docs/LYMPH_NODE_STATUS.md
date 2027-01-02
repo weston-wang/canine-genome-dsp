@@ -8909,3 +8909,53 @@ file, so commit first, then plant, then restore.
 **THIS REPLACES THE IDIOTYPE AS THE NEXT THING TO WORK.** Deriving the chronic intrathecal cytarabine charge
 decides whether the axis that refused marizomib, the engager, the persistence construct, IL-12 and asparaginase
 was ever a real constraint.
+
+## M.210 -- I WITHDRAW M.209's CLAIM THAT THE 0.60 CHARGE HAS AN ANCHOR
+
+Written within the hour of the claim it corrects. Stored as `lymphoma_cns_local_anchor.py`, one guard. Row open at
+M.147, open now. No verdict moves.
+
+**THE WITHDRAWAL.** M.209 said of the ASSUMED 0.60 CNS_LOCAL charge that "the derivation is owed rather than the
+data missing -- the record already holds the anchor, PMID 25041580, 112 dogs given bolus intrathecal cytarabine
+with methotrexate, one seizure." **That is wrong.** Read at source (doi 10.1111/vco.12109, Genoni, Vet Comp Oncol
+2016): the stated objective is to evaluate the **short-term** safety, and what was recorded is *"possible adverse
+events during administration while recovering from anaesthesia and during hospitalization period"*, with the one
+seizure occurring during anaesthetic recovery. **Its observation window ends at discharge, so chronic arachnoiditis
+is outside it by construction.**
+
+**THE SHAPE OF MY ERROR IS RULE 20(f)'s: a check that cannot fail is not a check.** Reading 1/112 from that series
+as a floor on chronic neurotoxicity takes a number from a study *designed not to see it*, and its near-zero result
+is structurally guaranteed rather than measured. I made exactly the mistake I have twice this session credited
+other lines for catching. Direction **flattering** -- it turned an unsourced literal into a tractable derivation,
+making the most load-bearing unknown on this line look nearly solved.
+
+**WHAT SURVIVES FROM M.209: everything else.** The 0.60 is 86% of the refusing axis, its source field does read
+"ASSUMED budget; canine chronic intrathecal cytarabine toxicity NOT FOUND", and that entry's own words were
+accurate where my gloss on them was not. **The finding stands; my proposed route to closing it does not.** One
+further thing the source carries: every administration required **general anaesthesia**, a per-session procedural
+charge on an axis carrying zero -- the M.193 and M.196 shape a third time, recorded, not scored.
+
+**THE CANDIDATE ANCHOR THAT DOES EXIST, AND WHY IT IS QUARANTINED.** PMID 16548098 (Prescrire International 2006)
+reports a 33-patient unblinded trial of **liposomal** cytarabine against standard intrathecal cytarabine in
+lymphomatous meningitis: **arachnoiditis 4% versus 0%**, reversible with steroids (headache 27% vs 2%, confusion
+7% vs 0%). **Prescrire is a drug bulletin summarising a trial, not the trial** -- rule 20(f) grades a figure
+quoted through a review as SECOND_HAND, below abstract-only, and rule 21(b) propagates the shallowest reading to
+anything derived from it.
+
+**The arithmetic it would imply, stated only so it is quarantined rather than rediscovered:** 4% on the stored
+one-in-three convention is a load of 0.12 against the stored 0.60, a fifth. If that held, CNS_LOCAL would fall
+from 0.700 to about 0.22 **and marizomib's 0.40 load would fit, reopening the best-shaped candidate this row has
+had.** That is exactly why it is quarantined: a SECOND_HAND figure that would reopen a refusal is the most
+dangerous kind to act on, and an intermediate state of this row may not be reported at all. Three further reasons
+it would not transfer as it stands: the modality is wrong (a liposomal depot is not a continuous pump, and the
+stored entry is for a pump); n=33, with the arachnoiditis arm about one patient; and "arachnoiditis" is narrower
+than the stored entry's "chemical arachnoiditis / **neurotoxicity**", so 4% against 0.60 may be comparing a
+syndrome to a broader one.
+
+**What must be read:** the primary trial behind that bulletin, in full, with the arachnoiditis definition, the
+grading scale and the per-arm denominators. Until then the stored 0.60 stands as ASSUMED and the axis is unchanged.
+
+**WHERE THIS LEAVES THE LINE.** The most load-bearing unknown is now better characterised and **no closer to
+resolved** than an hour ago: an unsourced literal carrying 86% of the axis that refused every candidate this
+session, which the canine series cannot bound, and whose one human figure is second-hand, from the wrong modality,
+at n=33, and possibly of a narrower syndrome. No direction is claimed.
