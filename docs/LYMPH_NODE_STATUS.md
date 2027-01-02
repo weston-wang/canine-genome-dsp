@@ -8533,3 +8533,45 @@ needs are the two already exhausted (IMMUNE_MEDIATED for a recruiting cytokine, 
 That is not a refusal — it is the reason to price it before searching further for it.
 
 **Row state: B CNS open at M.147, open now.**
+
+## M.202 -- THE OPEN ROW RESTATED AS A FILTERABLE SPECIFICATION, AND A CORRECTION TO M.189
+
+Form borrowed from the spleen line via the coordinator: turn the gap from "find a better agent" into a BRIEF A
+CATALOGUE CAN BE FILTERED AGAINST. Stored as `lymphoma_the_specification.py`, one guard. Nothing scored. Row open
+at M.147, open now.
+
+**FIRST, A CORRECTION TO MY OWN M.189 AXIS CENSUS.** M.189 reported four loaded axes and eleven free. It is FIVE
+and TEN: hydroxychloroquine carries `extra_loads = ((Organ.OCULAR, 0.3),)`, so OCULAR 0.300 is loaded. M.189 read
+`axis` and `secondary_axis` and never read `extra_loads`. Direction UNFAVOURABLE -- one fewer free axis than I
+reported. My first run building this specification repeated the same omission and was caught before the brief
+rested on it. GENERAL: a toxicity profile here carries harm in THREE fields, and `extra_loads` is a tuple of pairs
+rather than a mapping, so code written for a dict fails loudly while code written for one field fails silently.
+
+**THE BRIEF.** Shortfall **0.02759/day** (requirement 0.14659 against the 0.11900 floor), behind an intact
+barrier, and it must CLEAR rather than hold. Filter on the axis first, because it is the cheapest discriminator:
+barred are MARROW 1.200, CNS_LOCAL 0.700, GI 0.550, IMMUNE_MEDIATED 0.350, OCULAR 0.300; free are HEPATIC,
+CARDIAC, RENAL, PULMONARY, BLADDER, PERIPHERAL_NERVE, STEROID_CLASS, SKIN, ENDOCRINE, PROCEDURAL. Then five
+properties: not division-gated; not marker-directed at a lineage antigen; reaches the intact compartment by a
+route that is not tight-junction opening; kill carries no exponent or its shape is measured; harm derived at the
+dose given.
+
+**A SCOPE CORRECTION TO A RELAYED REFUSAL, AND IT MATTERS HERE MORE THAN ANYTHING ELSE IN THE BRIEF.** The
+coordinator relayed, from the spleen line, that a rate below the tumour's growth rate "is not a slow kill, it is
+growth, so it removes nothing at any value". **TRUE OF AN AGENT EXPECTED TO CLEAR ALONE, FALSE OF A MEMBER OF A
+COMBINATION HERE.** This line scores the programme as a sum of potency x access x duty against growth
+0.09030/day, so a 0.0276/day agent -- exactly the size this row needs -- is below growth and still closes the gap.
+**IMPORTING THAT REFUSAL WOULD EXCLUDE PRECISELY THE AGENT THE ROW REQUIRES.** The honest qualification is M.43's:
+closure here DEPENDS on partial additivity (the programme must be worth ~1.4-1.5x its strongest member), so the
+addition is real but not free and is credited through the evaluator rather than by arithmetic on the agent's own
+rate. M.165's lesson a second time -- a result quoted one line over without its scope becomes an unsound
+reassurance, and this time the unsoundness would have run against the row rather than for it.
+
+Their other relayed refusal has nothing here to act on, said rather than assumed: radiation is already refused in
+all three forms on CNS_LOCAL (M.157) and this line holds no oxygen-dependent agent, so there is no oxygen to
+count twice.
+
+**WHAT THE BRIEF DISQUALIFIES IN ONE STEP**, which is the point of writing it: asparaginase (IMMUNE_MEDIATED, plus
+a PANCREATIC axis that does not exist) -- M.191 computed the same answer the long way; both catalogue vaccines
+(IMMUNE_MEDIATED, and unreachable access per M.198/M.201); **IL-12 or another recruiting cytokine, which M.200
+named as the next thing to price and which does not survive the first filter**; focused ultrasound and osmotic
+disruption (wrong door, M.201); alpha emitters on CD19/CD20 (lineage antigen, M.189); radiation (M.157).
