@@ -3807,10 +3807,22 @@ def test_the_reachability_defect_is_not_reported_as_repaired():
     assert "luck rather than diligence" in out["the_honest_status"], (
         "no verdict moved, and the reason it did not move must be stated as luck")
     owed = out["*** WHAT IS STILL OWED, NAMED RATHER THAN BULK-WIRED ***"]
-    assert "AT LEAST SIX OF THEM ARE LOAD-BEARING" in owed
-    assert "WIRING TWENTY THINGS TO MAKE A NUMBER GO AWAY" in owed, (
-        "the reason for not bulk-wiring must be on the record, or a later pass will bulk-wire them")
-    assert "ARE NOT JUDGED HERE" in owed
+    # RE-POINTED AT THE REASON. The first version of this guard was pinned to the words "at least six",
+    # so it broke the moment that count was CORRECTED UPWARD -- a guard defending the conclusion it was
+    # written beside, which is the failure this suite is supposed to catch rather than commit.
+    assert "UNDERSTATED IT" in owed, (
+        "the count of load-bearing unread propositions was understated, and understating it runs in the "
+        "flattering direction; the correction must stay on the record rather than be overwritten")
+    assert "flattering direction" in owed
+    provisional = out["the_ten_that_remain_and_why_they_are_not_wired_tonight"]
+    assert "provisional" in provisional and "NOT FROM READING THEM WHOLE" in provisional, (
+        "a judgement made from headlines must say so; deciding a proposition is superseded without "
+        "reading it is this project's most frequent defect")
+    worst = out["*** AND THE WORST ONE SAYS SO IN ITS OWN TEXT ***"]
+    assert "CHANGES A VERDICT" in worst and "NO PART OF IT" in worst, (
+        "a proposition that announces it changes a verdict, and is read by no verdict, is the worst "
+        "case of this shape and must not be softened into one instance among twenty")
+    assert "the work was done twice" in worst
 
 
 def test_the_five_wired_in_were_the_load_bearing_ones():

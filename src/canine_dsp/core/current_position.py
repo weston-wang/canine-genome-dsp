@@ -144,6 +144,16 @@ def _the_two_axes_missed_entirely() -> dict:
     firing = thm.which_bounds_can_only_fire_in_the_unflattering_direction()
     interst = thm.the_interstitial_route_scored_against_brain_tissue()
     reach = thm.which_propositions_reach_no_verdict()
+    multcap = thm.which_reach_terms_multiply_and_which_cap()
+    marrowq = thm.does_the_marrow_reach_the_fluid_rows_inequality()
+    onlybound = thm.which_rows_need_only_a_bound()
+    headfield = thm.the_whole_head_field_derived()
+    threeways = thm.the_three_ways_to_satisfy_the_inequality()
+    fwdrows = thm.the_forward_rows_as_theorems()
+    vehicle = thm.the_vehicle_scored()
+    portedcell = thm.the_ported_cell_for_the_margin()
+    outeraxes = thm.the_axes_enumerated_for_the_outer_parenchyma()
+    senoreach = thm.the_senolytics_brain_reach_derived()
     ends = thm.what_each_end_of_the_radiosensitivity_range_actually_bounds()
     noradn = thm.what_closes_interstitium_without_radiation()
     cellprop = thm.the_cell_product_as_a_proposition()
@@ -209,6 +219,29 @@ def _the_two_axes_missed_entirely() -> dict:
         # WIRED IN AFTER A REACHABILITY CENSUS FOUND THEM UNREAD BY THIS POSITION. A store has no
         # caller to be missing and a test reading a store is not the computation reading it, so these
         # five load-bearing propositions passed every existing check while reaching no verdict.
+        # THE TEN THE CENSUS SHOWED TO BE LOAD-BEARING, READ BEFORE WIRING. The first of these says
+        # in its own text that it CHANGES A VERDICT on this line, and the reported position carried
+        # no part of it -- not the access-against-coverage distinction, not the marrow row's named
+        # failure condition. A VERDICT CHANGE THAT REACHES NO VERDICT IS THE WORST CASE OF THIS SHAPE.
+        "which_reach_terms_multiply_and_which_cap":
+            {k: v for k, v in multcap.items() if isinstance(v, str)},
+        "does_the_marrow_reach_the_fluid_rows_inequality":
+            {k: v for k, v in marrowq.items() if isinstance(v, str)},
+        "which_rows_need_only_a_bound":
+            {k: v for k, v in onlybound.items() if isinstance(v, str)},
+        "the_whole_head_field_derived":
+            {k: v for k, v in headfield.items() if isinstance(v, str)},
+        "the_three_ways_to_satisfy_the_inequality":
+            {k: v for k, v in threeways.items() if isinstance(v, str)},
+        "the_forward_rows_as_theorems":
+            {k: v for k, v in fwdrows.items() if isinstance(v, str)},
+        "the_vehicle_scored": {k: v for k, v in vehicle.items() if isinstance(v, str)},
+        "the_ported_cell_for_the_margin":
+            {k: v for k, v in portedcell.items() if isinstance(v, str)},
+        "the_axes_enumerated_for_the_outer_parenchyma":
+            {k: v for k, v in outeraxes.items() if isinstance(v, str)},
+        "the_senolytics_brain_reach_derived":
+            {k: v for k, v in senoreach.items() if isinstance(v, str)},
         "which_propositions_reached_no_verdict_and_what_is_still_owed":
             {k: v for k, v in reach.items() if isinstance(v, str)},
         "what_each_end_of_the_radiosensitivity_range_bounds":

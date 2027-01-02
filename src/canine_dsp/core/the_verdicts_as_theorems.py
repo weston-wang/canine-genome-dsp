@@ -4892,9 +4892,13 @@ FUNCTIONS_STATING_THE_EXCLUSION = (
 #: instance of anything. The relayed census found the same shape across the whole module. A MEASURED
 #: DEFECT RECORDED IN ONE CORNER IS NOT A DEFECT ANYONE WILL LOOK FOR ELSEWHERE.
 FUNCTIONS_STATING_IT_THAT_FEED_A_REPORTED_FIGURE = (
-    # Added when the interstitial exclusion was wired into the reported position; the guard that
-    # walks the call graph caught the staleness immediately, which is the behaviour wanted.
+    # Added as the reachability repair proceeded; this guard caught the staleness within a minute
+    # each time, which is the behaviour wanted. THE FAMILY WENT FROM 2 OF 11 TO 6 OF 11 REACHED, and
+    # that movement is the measure of the repair rather than the count of functions wired.
     "the_verdicts_as_theorems.what_closes_interstitium_without_radiation",
+    "the_verdicts_as_theorems.which_reach_terms_multiply_and_which_cap",
+    "the_verdicts_as_theorems.the_axes_enumerated_for_the_outer_parenchyma",
+    "the_verdicts_as_theorems.the_senolytics_brain_reach_derived",
     "the_verdicts_as_theorems.the_fluid_delivered_cell_scored",
     "the_verdicts_as_theorems.what_covers_the_outer_parenchyma",
 )
@@ -7789,8 +7793,8 @@ def the_interstitial_route_scored_against_brain_tissue() -> dict:
 #: That is the only legitimate reason this number moves; every other movement means a proposition
 #: was added or lost and the census must be re-run rather than the constant edited.
 PUBLIC_THEOREMS = 100
-THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 80
-THEOREMS_STILL_OWED_A_CONSUMER = 20
+THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 90
+THEOREMS_STILL_OWED_A_CONSUMER = 10
 
 
 def which_propositions_reach_no_verdict() -> dict:
@@ -7816,14 +7820,28 @@ def which_propositions_reach_no_verdict() -> dict:
             "reported position did not read."),
 
         "*** WHAT IS STILL OWED, NAMED RATHER THAN BULK-WIRED ***": (
-            f"{THEOREMS_STILL_OWED_A_CONSUMER} remain and AT LEAST SIX OF THEM ARE LOAD-BEARING: the "
-            f"whole-head field derived (five tests), the ported cell for the margin (three), the reach "
-            f"terms that multiply against those that cap (three), the axes enumerated for the outer "
-            f"parenchyma (four), the vehicle scored, and the senolytic's brain reach derived. THE "
-            f"REMAINDER ARE NOT JUDGED HERE, because deciding a proposition is superseded without "
-            f"reading it is the defect this project has hit most often. WIRING TWENTY THINGS TO MAKE A "
-            f"NUMBER GO AWAY WOULD BE THE SAME ERROR AS LEAVING THEM: each needs reading against what "
-            f"the position now says, and that is the next piece of work on this branch."),
+            f"{THEOREMS_STILL_OWED_A_CONSUMER} remain after a second pass. I FIRST SAID AT LEAST SIX OF "
+            f"THE TWENTY WERE LOAD-BEARING AND THAT UNDERSTATED IT: reading them, TEN were, and "
+            f"understating a count of unread propositions runs in the flattering direction, which is "
+            f"this night's recurring defect in its smallest form. CORRECTED AND WIRED."),
+
+        "*** AND THE WORST ONE SAYS SO IN ITS OWN TEXT ***": (
+            "which_reach_terms_multiply_and_which_cap opens by stating that it CHANGES A VERDICT on this "
+            "line, and THE REPORTED POSITION CARRIED NO PART OF IT -- not the distinction that access "
+            "multiplies a rate while coverage caps the total, and not the marrow row's named failure "
+            "condition, that a canine crawling speed below the inherited ceiling returns that row to "
+            "needing a homing receptor. A VERDICT CHANGE THAT REACHES NO VERDICT IS THE WORST CASE OF "
+            "THIS SHAPE, and it sat behind three passing tests. Worse for being the very distinction "
+            "this session RE-DERIVED independently for the interstitial route hours later: the branch "
+            "held it, the position did not carry it, and the work was done twice."),
+
+        "the_ten_that_remain_and_why_they_are_not_wired_tonight": (
+            "Each is either a retraction, a relayed check that came back clean, or a re-scoring whose "
+            "result is already stated elsewhere in the position -- but THAT IS A JUDGEMENT FROM THEIR "
+            "HEADLINES AND NOT FROM READING THEM WHOLE, so it is recorded as provisional. The next pass "
+            "reads them in full. Deciding a proposition is superseded without reading it is the defect "
+            "this project has hit most often, and saying which judgement is provisional is the only "
+            "honest way to stop short."),
 
         "the_honest_status": (
             f"{THEOREMS_REACHED_BY_THE_REPORTED_POSITION} of {PUBLIC_THEOREMS} reached, up from "

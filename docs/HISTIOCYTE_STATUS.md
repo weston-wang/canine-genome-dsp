@@ -11159,3 +11159,43 @@ elsewhere.
 
 COUNTS UNMOVED: 2 unresolvable / 2 by host biology / 1 by harm / 2 not deep enough / 1 by proof / 1 not
 reachable.
+
+## 2 JANUARY 2027, 08:05 — READING THE TWENTY, AND A VERDICT CHANGE THAT REACHED NO VERDICT
+
+**I SAID AT LEAST SIX OF THE TWENTY WERE LOAD-BEARING. READING THEM, TEN WERE.** Understating a count of
+unread propositions runs in the flattering direction, which is this night's recurring defect in its
+smallest form. Corrected, and all ten are now wired. Reached goes from 80 of 100 to **90 of 100**.
+
+**AND THE WORST ONE SAYS SO IN ITS OWN TEXT.** `which_reach_terms_multiply_and_which_cap` opens by
+stating that it changes a verdict on this line — and the reported position carried **no part of it.** Not
+the distinction that access multiplies a rate while coverage caps the total, and not the marrow row's
+named failure condition, that a canine crawling speed below the inherited ceiling returns that row to
+needing a homing receptor. **A verdict change that reaches no verdict is the worst case of this shape**,
+and it sat behind three passing tests.
+
+It is worse than that. **That is the very distinction this session re-derived independently, hours later,
+for the interstitial route** — coverage caps and no dose or duration recovers it. The branch held it, the
+position did not carry it, and the work was done twice. That is the cost of this defect stated plainly:
+not a wrong number, but the same derivation paid for twice and the second time by luck.
+
+The other nine wired: the proposition that decides the fluid row; the rows whose conclusions need only a
+bound; the whole-head field axis; the three ways to satisfy the inequality; the forward rows in proof
+form; the vehicle; the ported cell for the margin; the axes for the outer parenchyma; the senolytic's
+brain reach. The fluid row is the sharpest of those by timing — **this session re-priced that row earlier
+tonight while the position did not read the proposition that decides it.**
+
+**Ten remain and the judgement on them is provisional, which is stated rather than hidden.** Each looks
+from its headline like a retraction, a relayed check that came back clean, or a re-scoring already stated
+elsewhere — but that is a judgement from headlines, not from reading them whole. The next pass reads them.
+
+**THE MEASURE OF THE REPAIR IS NOT THE COUNT OF FUNCTIONS WIRED.** The family this branch had already
+measured — functions stating the withdrawn exclusion — went from **2 of 11 reached to 6 of 11.** That
+existing guard caught each wiring as staleness within a minute, which is the behaviour wanted; its census
+was re-run, never loosened.
+
+One guard of my own had to be re-pointed: it was pinned to the words "at least six" and broke the moment
+that count was corrected **upward**. A guard defending the conclusion written beside it is the failure
+this suite exists to catch rather than commit.
+
+COUNTS UNMOVED: 2 unresolvable / 2 by host biology / 1 by harm / 2 not deep enough / 1 by proof / 1 not
+reachable.
