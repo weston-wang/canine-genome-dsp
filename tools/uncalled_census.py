@@ -182,6 +182,7 @@ _M146_GUARD = (
 )
 
 DECLARED = {
+    "the_growth_freeze_is_conservative_and_the_spent_axis_is_mostly_assumed": _M146_GUARD,
     "the_duty_is_inert_here_and_the_T_CNS_robustness_is_recorded_not_reported": _M146_GUARD,
     "marizomib_is_refused_on_the_spent_axis_and_the_marrow_sparing_stands": _M146_GUARD,
     "the_candidate_is_recorded_with_its_negative_and_neither_is_scored": _M146_GUARD,

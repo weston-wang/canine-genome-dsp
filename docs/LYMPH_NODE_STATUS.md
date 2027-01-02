@@ -8850,3 +8850,62 @@ CAR-T's dose, not cytarabine, and found it monotonically worse; no section this 
 belong to another line. The underlying rule is accepted and already this line's: nothing may be credited to an
 agent the programme no longer gives, and its mirror, nothing may be freed by a removal without re-scoring what the
 removal uncovered.
+
+## M.209 -- FOUR BORROWED CHECKS. THE AXIS THAT REFUSES EVERY CANDIDATE IS 86% ASSUMED
+
+Four checks from the spleen line via the coordinator. Stored as `lymphoma_four_borrowed_checks.py`, one guard.
+Row open at M.147, open now.
+
+**(1) A RATE DERIVED AS A FRACTION OF GROWTH, THEN COMPARED TO GROWTH. REAL DEFECT, CONSERVATIVE EVERYWHERE.**
+`outcome_kill(ttp_ratio, growth=GROWTH_PER_DAY)` returns `growth * (1 - 1/ratio)`, so all three vaccine rates are
+fractions of growth -- `outcome_kill(2.55) = 0.054888 = growth x 0.6078`, and that is the stored APAVAC potency.
+**It is not their identity**: a 2.55-fold prolongation of time to progression genuinely implies `g(1 - 1/2.55)` if
+the agent acts only on regrowing cells, which is a derivation with content. But the transferable half bites
+elsewhere. `growth_sensitivity` mutates `G.GROWTH_PER_DAY` while `outcome_kill`'s `growth` is a **default argument
+bound at import time to the catalogue's constant**, and the potencies are built at import. Measured: setting
+`G.GROWTH_PER_DAY = 0.15` and re-reading leaves APAVAC at **0.054888, unchanged**. **The growth sweep does not
+re-derive growth-derived potencies.** Direction: the sweep runs 0.0903/0.12/0.15/0.204, every point at or above
+base, so a frozen-low vaccine understates it at raised growth -- **conservative across the entire range**, a proof
+over the range, and it cannot have flattered M.29's closure of the failing end. The residue that survives: **the
+ratio of a growth-derived rate to growth is invariant to growth by construction, so no growth sweep can ever test
+those agents' relative contribution.**
+
+**(2) THE 0.600 COINCIDENCE, LOCATED.** `outcome_kill(2.55) = growth x 0.6078` against M.177's selinexor
+brain:plasma 0.60-0.72. **Unrelated quantities** -- a TTP-derived fraction of a growth rate, and a tissue:plasma
+partition ratio. Neither corroborates the other, and they are **not** the same-denominator artefact their line
+found, because only one is growth-derived. Recorded so a later pass does not read the agreement as convergence.
+
+**(3) THE CHECK THAT MATTERS MOST, AND IT IS THE MOST LOAD-BEARING FINDING ON THIS LINE.** What charges CNS_LOCAL
+0.700 on the open row: **continuous intrathecal cytarabine (pump) 0.60**, and the intraventricular anti-CD20
+antibody 0.10. The 0.60's own source field reads ***"ASSUMED budget; canine chronic intrathecal cytarabine
+toxicity NOT FOUND"***, `measured_in_dogs = False`; the 0.10 reads *"HUMAN ... Dogs: NOT FOUND."*
+
+**0.60 of 0.70 is 86% of the axis. That axis -- 97% spent at the conservative quantile per M.157 -- is what
+refused every candidate this session:** marizomib (M.207, load 0.40 on top of it), radiation in all three forms
+(M.157), and it is half the reason the catalogue's two conditions are disjoint (M.205). **So the constraint that
+closes off the search is itself an unsourced literal**, and under rule 11 a number with no basis at all is one of
+only two things genuinely open.
+
+**No direction is claimed.** If the true charge is lower the axis has room and every refusal this stretch must be
+re-scored; if higher it refuses harder. Their line's instantiation cuts the **unfavourable** way (flat 0-0.5
+prior, mean 0.25, against a measured Beta(16,7), mean 0.696 -- above the prior's whole support), so the
+expectation is not that this is generous to the drug. **And the derivation is owed rather than the data missing:**
+the record already holds the anchor, PMID 25041580, 112 dogs given **bolus** intrathecal cytarabine with
+methotrexate, one seizure. The entry's gap is **chronic** exposure, so what is owed is a bolus-to-continuous
+derivation, which is exactly what the instruction prescribes. A census of the rest: 24 profiles carry absent or
+assumed harm provenance; the two above are the load-bearing ones and the others are **not** claimed repaired.
+
+**(4) AN ORGAN WITH NO METER TRIVIALLY HAS ROOM -- LARGELY REFUTED HERE.** Both intraventricular CAR-T entries
+name cytokine release in their dose-limiting text **and** carry `secondary_axis = IMMUNE_MEDIATED` at 0.30, so the
+named injury is metered (consistent with M.202's census, which reads secondary axes). One uncharged hazard found
+and it is negligible: the intraventricular antibody's *"reservoir infection ~0.2% per device-year"* lands on
+PROCEDURAL, which carries zero, for a load of about 0.006 -- M.196's shape again, unfavourable, immaterial,
+recorded rather than banked as clean. Confirmed in passing: `profile_for` **raised** on an ambiguous antibody name
+rather than falling through to a default, re-confirming M.188's no-fall-open rule on a different name.
+
+Their practical note is adopted: `git checkout --` after planting a fault deletes uncommitted work in the same
+file, so commit first, then plant, then restore.
+
+**THIS REPLACES THE IDIOTYPE AS THE NEXT THING TO WORK.** Deriving the chronic intrathecal cytarabine charge
+decides whether the axis that refused marizomib, the engager, the persistence construct, IL-12 and asparaginase
+was ever a real constraint.
