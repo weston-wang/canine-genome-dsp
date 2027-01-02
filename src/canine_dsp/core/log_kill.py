@@ -720,3 +720,13 @@ def classify_the_metabolic_candidate() -> dict:
             "effect an IC50 describes badly, so the rate is SWEPT and the agent is absent from the "
             "catalogue. Classifying the evidence does not supply the number."),
     }
+
+ZPLANTED_FROZEN_CONSTANT = 3.0
+
+
+def zplanted_analysis_only_a_guard_calls():
+    return 1.0
+
+
+def zplanted_reads_a_frozen_default(x: float = ZPLANTED_FROZEN_CONSTANT):
+    return x

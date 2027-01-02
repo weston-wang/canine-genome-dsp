@@ -4429,3 +4429,30 @@ def test_the_carrier_objection_is_split_into_three_and_size_alone_is_not_called_
     where = out["WHERE_THAT_LEAVES_THE_CANDIDATE_STATED_PRECISELY"]
     assert "nothing has closed" in where, (
         "three named blockers is a narrower position than one vague one and is not a closure")
+
+
+def test_a_lineage_marker_is_never_presented_as_a_target_strength_without_its_normal_counterpart():
+    """The 10%-at-the-long-end coverage share looked met BECAUSE a lineage marker sits on most cells of
+    its lineage -- which is the same sentence as "normal macrophages carry it". The favourable and fatal
+    halves are one fact read twice, and this asserts both readings stay attached to each other.
+    """
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    refused = thm.the_target_refused_on_normal_canine_tissue_and_why_it_was_predictable()
+
+    one_fact = next(v for k, v in refused.items() if "COVERAGE REQUIREMENT EASY" in k)
+    assert "ONE FACT READ TWICE" in one_fact, (
+        "the coverage result and the harm refusal come from the same property; separating them is how a "
+        "target gets scored favourably on exactly what disqualifies it")
+
+    survives = refused["WHAT_SURVIVES_AND_WHAT_THE_ROW_NEEDS_NOW"]
+    assert "PARTICLE ARGUMENT SURVIVES INTACT" in survives and "NO VERDICT MOVES" in survives, (
+        "the particle half must not be withdrawn with the target half, and the row was open before and "
+        "after, so this may not be recorded as a verdict change")
+
+    # The earlier function that called the evidence a strength must now carry the correction.
+    earlier = thm.the_alpha_halfs_requirement_turned_into_an_expression_fraction()
+    measured = next(v for k, v in earlier.items() if "THE TARGET IS MEASURED IN THIS DISEASE" in k)
+    assert "THAT IS THE HALF THAT KILLS IT" in measured, (
+        "this branch has repeatedly fixed a claim in one place and left it standing in another; the "
+        "function that presented the target as a strength must carry the refusal too")

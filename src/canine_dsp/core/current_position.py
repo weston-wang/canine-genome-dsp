@@ -166,6 +166,7 @@ def _the_two_axes_missed_entirely() -> dict:
     letsplit = thm.the_radionuclide_class_split_by_linear_energy_transfer()
     exprfrac = thm.the_alpha_halfs_requirement_turned_into_an_expression_fraction()
     carrier = thm.what_carrier_the_alpha_candidate_needs_and_the_search_that_came_back_empty()
+    tgtrefused = thm.the_target_refused_on_normal_canine_tissue_and_why_it_was_predictable()
     hidstate = thm.are_the_hidden_rows_closed_in_the_wrong_state()
     fluidcell = thm.can_a_cell_in_the_fluid_reach_a_deposit_in_tissue()
     localbot = thm.can_the_local_route_close_the_bottom_of_the_brain_tissue_range()
@@ -284,6 +285,8 @@ def _the_two_axes_missed_entirely() -> dict:
             {k: v for k, v in trioargmax.items() if isinstance(v, str)},
         "the_wrong_state_finding_retracted":
             {k: v for k, v in wrongstate.items() if isinstance(v, str)},
+        "the_target_refused_on_normal_canine_tissue_and_why_it_was_predictable":
+            {k: v for k, v in tgtrefused.items() if isinstance(v, str)},
         "what_carrier_the_alpha_candidate_needs_and_the_search_that_came_back_empty":
             {k: v for k, v in carrier.items() if isinstance(v, str)},
         "the_alpha_halfs_requirement_turned_into_an_expression_fraction":

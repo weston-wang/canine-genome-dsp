@@ -7808,8 +7808,8 @@ def the_interstitial_route_scored_against_brain_tissue() -> dict:
 #: 100 rather than 99 because the census function below is itself one of them, and it is reached.
 #: That is the only legitimate reason this number moves; every other movement means a proposition
 #: was added or lost and the census must be re-run rather than the constant edited.
-PUBLIC_THEOREMS = 112
-THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 112
+PUBLIC_THEOREMS = 113
+THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 113
 THEOREMS_STILL_OWED_A_CONSUMER = 0
 
 
@@ -8439,7 +8439,12 @@ def the_alpha_halfs_requirement_turned_into_an_expression_fraction() -> dict:
             "in the compartment this row is about: tumour cells were STRONGLY POSITIVE FOR CD204 IN ALL "
             "23 DOGS WITH PRIMARY INTRACRANIAL disease (PubMed 26668164, DOI 10.1292/jvms.15-0627, "
             "University of Tokyo -- the Japanese veterinary literature paying on this line again). Right "
-            "species, right disease, right compartment."),
+            "species, right disease, right compartment. *** AND THAT IS THE HALF THAT KILLS IT, CORRECTED "
+            "THE SAME DAY: CD204 is a LINEAGE marker and normal canine tissue macrophages carry it "
+            "abundantly, so the target is REFUSED on on-target harm -- see "
+            "the_target_refused_on_normal_canine_tissue_and_why_it_was_predictable. The comparators "
+            "in the 50-tumour study were OTHER TUMOURS, never normal tissue, which is why this "
+            "evidence looked like a strength. The PARTICLE argument is untouched. ***"),
 
         "*** THE DISTINCTION THAT STOPS THIS BEING A CLOSURE: A CASE POSITIVITY IS NOT A CELL FRACTION "
         "***": (
@@ -8512,6 +8517,63 @@ def what_carrier_the_alpha_candidate_needs_and_the_search_that_came_back_empty()
             "unsolved. A row blocked on one of three named things is in better shape than a row "
             "blocked on 'delivery', and it is the same shape of progress as the suppression gate: the "
             "remaining quantity is narrower, and nothing has closed."),
+    }
+
+
+def the_target_refused_on_normal_canine_tissue_and_why_it_was_predictable() -> dict:
+    """Relayed from the spleen line: check the target's CANINE NORMAL-TISSUE pattern, not only its
+    tumour expression, because a systemic emitter has no field and irradiates whatever binds. Checked,
+    and it refuses the target. The same hour, the lymph node line reached the identical conclusion
+    about a different target -- so this is a property of HOW these targets were chosen.
+    """
+    return {
+        "*** THE CANDIDATE FAILS ON ITS TARGET AND NOT ON ITS PARTICLE, AND IT IS MEASURED IN HEALTHY "
+        "DOGS ***": (
+            "CD204 is the CLASS A MACROPHAGE SCAVENGER RECEPTOR -- a lineage marker, not a tumour "
+            "antigen. In the oral mucosa of healthy dogs, stained for CD3, CD20, CD79a, CD204 and Iba1, "
+            "CD204 IMMUNOREACTIVITY PREDOMINATED AMONGST ALL NICHES and CD204-positive cells "
+            "OUTNUMBERED Iba1-positive ones in subepithelial tissue (PubMed 39441534, "
+            "DOI 10.1111/ahe.13113, UC Davis). So normal canine tissue macrophages carry it abundantly, "
+            "demonstrated in this species in healthy animals. A systemic alpha emitter has no field to "
+            "shape it and delivers nearly irreparable damage to whatever binds the ligand. ON-TARGET, so "
+            "by this project's own rule it cannot be engineered away AT THIS TARGET."),
+
+        "*** AND IT IS WORST IN THE COMPARTMENT THIS ROW IS ABOUT: MICROGLIA ARE THE CNS'S OWN "
+        "MACROPHAGES ***": (
+            "The brain's resident macrophage population would bind a CD204-directed construct "
+            "throughout the parenchyma -- and this branch already holds that the suppression in normal "
+            "brain is CONSTITUTIVE and MICROGLIAL, so the cells in question are known to be there and "
+            "known to carry this lineage's programme. The 23-dog intracranial paper's own panel (HLA-DR, "
+            "Iba-1, CD204) is a MACROPHAGE-LINEAGE PANEL, and its comparators in the 50-tumour study "
+            "were OTHER TUMOURS rather than normal tissue, which is why tumour positivity said nothing "
+            "about this."),
+
+        "*** THE GENERAL FINDING, AND TWO LINES REACHED IT IN THE SAME HOUR ABOUT DIFFERENT TARGETS: A "
+        "DIAGNOSTIC MARKER IS SELECTED FOR LINEAGE FIDELITY, WHICH IS EXACTLY THE PROPERTY THAT "
+        "GUARANTEES THE NORMAL LINEAGE EXPRESSES IT ***": (
+            "A marker earns its place in a diagnostic panel by telling one LINEAGE from another, never "
+            "by telling tumour from normal. So a marker chosen to make a DIAGNOSIS is close to the worst "
+            "possible choice of target for an UNSHAPED SYSTEMIC KILL. The lymph node line found the same "
+            "thing at CD20 -- residual non-neoplastic B cells label too, so the load belongs to the "
+            "target -- in the same hour, from its own staining. Two lines, two targets, one cause."),
+
+        "*** AND ON THIS ROW IT IS SHARPER STILL: THE PROPERTY THAT MADE THE COVERAGE REQUIREMENT EASY "
+        "IS THE PROPERTY THAT MAKES THE HARM UNFIXABLE ***": (
+            "The 10%-at-the-long-end share looked comfortably met BECAUSE a lineage marker sits on most "
+            "cells of its lineage. That is the same sentence as 'normal macrophages carry it'. So the "
+            "favourable half and the fatal half of this candidate are ONE FACT READ TWICE -- the third "
+            "instance of this shape on this branch after glutamine, where the property that made it safe "
+            "made it useless. WHEN A TARGET MAKES A COVERAGE REQUIREMENT EASY, ASK IMMEDIATELY WHAT ELSE "
+            "CARRIES IT, because the two answers come from the same property."),
+
+        "WHAT_SURVIVES_AND_WHAT_THE_ROW_NEEDS_NOW": (
+            "THE PARTICLE ARGUMENT SURVIVES INTACT and is the transferable part: a beta emitter can "
+            "never be a second closer for a row failing on radiosensitivity, an alpha emitter is not "
+            "bound by that parameter, and both halves hold whatever target is chosen. WHAT IS REFUSED IS "
+            "CD204 AS THE TARGET. The forward item is therefore A TARGET NOT CARRIED BY NORMAL "
+            "MACROPHAGES -- a different search from a better isotope or a smaller carrier, and the same "
+            "forward item the lymph node line was left with. NO VERDICT MOVES: the row was open and is "
+            "open, and this replaces one named blocker with a better-specified one."),
     }
 
 

@@ -301,6 +301,48 @@ the suppression gate: the remaining quantity is narrower, and nothing has closed
 
 Counts unmoved.
 
+## 2027-01-02 12:20 — THE TARGET IS REFUSED ON NORMAL CANINE TISSUE, AND IT WAS PREDICTABLE
+
+Relayed from the spleen line: check the target's **canine normal-tissue pattern**, not only its tumour
+expression, because a systemic emitter has no field and irradiates whatever binds. Checked, and it
+refuses the target.
+
+**The candidate fails on its target and not on its particle, and it is measured in healthy dogs.** CD204
+is the class A macrophage scavenger receptor — a lineage marker, not a tumour antigen. In the oral mucosa
+of healthy dogs, stained for CD3, CD20, CD79α, CD204 and Iba1, **CD204 immunoreactivity predominated
+amongst all niches**, and CD204-positive cells outnumbered Iba1-positive ones in subepithelial tissue
+(PubMed 39441534, [DOI](https://doi.org/10.1111/ahe.13113), UC Davis). Normal canine tissue macrophages
+carry it abundantly, in this species, in healthy animals. A systemic alpha emitter has no field to shape
+it and delivers nearly irreparable damage to whatever binds. On-target, so by this project's own rule it
+cannot be engineered away at this target.
+
+**And it is worst in the compartment this row is about: microglia are the CNS's own macrophages.** This
+branch already holds that the suppression in normal brain is constitutive and microglial, so those cells
+are known to be there carrying this lineage's programme. The 23-dog intracranial paper's own panel
+(HLA-DR, Iba-1, CD204) is a macrophage-lineage panel, and the 50-tumour study's comparators were **other
+tumours**, never normal tissue — which is why tumour positivity said nothing about this.
+
+**The general finding, and two lines reached it in the same hour about different targets: a diagnostic
+marker is selected for lineage fidelity, which is exactly the property that guarantees the normal lineage
+expresses it.** A marker earns its place in a panel by telling one lineage from another, never by telling
+tumour from normal. So a marker chosen to make a *diagnosis* is close to the worst possible choice of
+target for an *unshaped systemic kill*. The lymph node line found the same at CD20 — residual
+non-neoplastic B cells label too — in the same hour, from its own staining.
+
+**And on this row it is sharper still: the property that made the coverage requirement easy is the
+property that makes the harm unfixable.** The 10%-at-the-long-end share looked comfortably met *because* a
+lineage marker sits on most cells of its lineage, which is the same sentence as "normal macrophages carry
+it". The favourable half and the fatal half are **one fact read twice** — the third instance of this shape
+here after glutamine. When a target makes a coverage requirement easy, ask immediately what else carries
+it, because both answers come from the same property.
+
+**What survives.** The particle argument is intact and is the transferable part: a beta emitter can never
+be a second closer for a row failing on radiosensitivity, an alpha emitter is not bound by that parameter,
+and both hold whatever target is chosen. What is refused is **CD204 as the target**. The forward item is a
+target not carried by normal macrophages — a different search from a better isotope or a smaller carrier,
+and the same forward item the lymph node line was left with. No verdict moves: the row was open and is
+open, and this replaces one named blocker with a better-specified one. Counts unmoved.
+
 ## CURRENT POSITION, 1 January 2027 (read this first; it supersedes every block below)
 
 **THE PROGRAMME AS ADOPTED, AND IT IS READ FROM HERE RATHER THAN ASSERTED.** The tablets are
