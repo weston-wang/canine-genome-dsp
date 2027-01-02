@@ -182,6 +182,7 @@ _M146_GUARD = (
 )
 
 DECLARED = {
+    "the_survival_protein_question_is_answered_and_the_candidate_is_unscored": _M146_GUARD,
     "the_routes_collapse_into_five_and_the_CD47_candidate_is_not_a_sixth": _M146_GUARD,
     "the_predicted_refusal_did_not_appear_and_the_candidate_is_provisional": _M146_GUARD,
     "the_E10_gap_was_refuted_and_the_CD47_candidate_is_unscored_with_its_likely_refusal_named": _M146_GUARD,

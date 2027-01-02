@@ -9317,3 +9317,59 @@ syngeneic.** M.185 here rests on the same pairing shape, and M.184's in vivo rea
 blood and CNS. **Which host that was measured in is not recorded on this branch, and it must be.** Their
 references, neither read here: PMID 39898973 ([DOI](https://doi.org/10.1158/1078-0432.CCR-24-2548)) and
 PMID 37339179 ([DOI](https://doi.org/10.1158/1078-0432.CCR-22-2642)).
+
+## M.218 -- WHICH SURVIVAL PROTEIN THE ARREST LEAVES THE CELL HOLDING
+
+Stored as `lymphoma_which_survival_protein.py`, one guard. Row open at M.147, open now. **Nothing scored** -- no
+catalogue entry, no potency, no access, no profile, no clearing run. All figures ABSTRACT_ONLY.
+
+**THE QUESTION, BORROWED WITH ITS SIGN REVERSED.** The histiocyte line's framing: ask not whether an agent arrests
+a cell but **which survival protein the arrest leaves the cell holding**. On their line the arrest is what makes
+the cell killable -- the pause drops CDK2, CDK2 drops MCL-1, the cell is left on BCL-xL alone. On this line arrest
+is how a cell *escapes*, because E5 is modelled as non-dividing **and** pump-high. Same variable, opposite sign, so
+the question transfers even though their conclusion does not -- and it had never been asked here.
+
+**THE ANSWER, IN THE POPULATION THAT MATTERS.** According to PubMed, Wang and Konopleva, Blood 2025
+([PMID 40163809](https://doi.org/10.1182/blood.2024027117)): single-cell multiomics showed leukaemia cells
+carrying driver and TP53 mutations had higher BCL2L1 expression and **elevated leukaemia-stem-cell, megakaryocyte
+and erythroid-progenitor scores**; "**BH3 profiling confirmed a strong dependence on BCL-xL**"; and DT2216
+"effectively inhibited the clonogenic potential of **CD34+ leukemia cells** from patients". **E5 is defined on this
+line as a CD34+/CD117+/CD133+ lymphoid progenitor** -- the marker in the source is E5's own marker, and the readout
+is clonogenic potential, which is the property E5 contributes rather than bulk viability.
+
+**A COHERENCE CHECK THAT COULD HAVE FAILED AND DID NOT.** If quiescence drops MCL-1 and leaves the cell on BCL-xL,
+a BCL-2-*selective* agent should fail on this lineage. **Venetoclax is already in this catalogue and does nothing
+here** (M.214). Its failure is now predicted by the mechanism rather than only by its access figures.
+
+**THE TOXICITY IS ENGINEERED AROUND AT THE LIGASE, NOT AT THE TARGET.** Navitoclax has dose-limiting
+thrombocytopenia and it is **on-target** -- platelets depend on BCL-xL
+([PMID 38534371](https://doi.org/10.3390/cells13060528)) -- which on this row lands on MARROW at 0.9801 and would
+refuse it exactly as M.215 predicted for CD47. But DT2216 is a PROTAC recruiting the VHL E3 ligase, **which
+platelets do not express at useful levels**, so it degrades BCL-xL in tumour cells while sparing them. The dual
+degrader 753b gave **tumour regressions** at 5 mg/kg every four days "without observable induction of severe
+thrombocytopenia as seen with navitoclax", and DT2216 with an mTOR inhibitor was synergistic "without causing
+appreciable thrombocytopenia or other normal tissue injuries"
+([PMID 36588105](https://doi.org/10.1038/s41420-022-01296-8)). M.215 recorded that for CD47 "the toxicity is the
+mechanism, so it cannot be engineered away at that target". **Here it can -- and not at the target, at the
+ligase.** The protein is the same in platelet and tumour; what differs is the machinery recruited to destroy it.
+That is a category difference from a priming schedule, which only bounds depth.
+
+**WHY IT FITS THE BRIEF BETTER THAN ANYTHING BEFORE IT.** Axis APOPTOSIS, which is position-independent, so
+`covers` passes on E5. A BH3-pathway agent kills cells that are not cycling -- the class's hallmark, and the
+property methotrexate lacks (M.205) and the proteasome class could not deliver on the wrong axis (M.212). Not
+antigen-directed, so it sits outside M.213's CD19/CD20 bottleneck and E7 has nothing to act on. **And it answers
+M.217: its killing step is direct apoptosis induction -- group 5, the only group whose members carry no shared
+failure tag, and the emptiest at 0.0024/day.** Unlike the CD47 candidate, which M.217 showed is a repair to group
+2, this would be a genuinely **independent** second closer, failing if it fails for reasons unrelated to every
+other route on the row -- which is the standing rule's stated preference. It does not work around E5's quiescence;
+it works *because* of it, if the CDK2/MCL-1 reasoning transfers.
+
+**WHAT IS NOT ESTABLISHED, deliberately longer than what is.** (1) **Transporter status -- the M.214 bar and the
+first question per that section -- is not known here.** A PROTAC is a large bifunctional molecule, which cuts both
+ways: poor passive permeability, but not the classic efflux pharmacophore. Untested. (2) CNS access: unknown, and
+for a molecule this size the likely blocker; to be searched by rule 14's proxy, not by a rodent Kp. (3) Any
+potency: none sought. (4) Canine BCL-xL dependence in lymphoid progenitors: not searched. (5) Obtainability:
+DT2216 is clinical-stage in humans, 753b preclinical, neither a dog product -- **NEAR-FUTURE at best under rule
+13's tiers and to be reported with that tier**. (6) **Rule 20(f): PMID 40163809 carries a published correction,
+Blood 2026;147(23):2848, PMID 42241036, and it is UNREAD.** That is the load-bearing source for the dependence
+claim, so the correction is read **before** anything is scored, not after.
