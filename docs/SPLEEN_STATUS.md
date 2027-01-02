@@ -9926,3 +9926,68 @@ impossibility floor of 1.2654**, so mechanism alone cannot close at any dose. It
 which is the point against it: P63(4) wants a second closer whose failing term differs. **It does not
 add a closer**; it stops being unscored, without a canine measurement. Searched in English; Asian-
 language searching for this class is owed, not clean.
+
+### Resolved in the same session: the zero is required, and the real defect is elsewhere
+
+The reason for crediting the systemic agents zero at the brain deposit **does** exist, one level up,
+and it is a proof. `hsa_horizon`'s immunosenescence correction already states it: *"an agent credited
+with a MEASURED CLINICAL OUTCOME pays no patient-model penalty, because the dogs in that trial had
+whatever competence they had and it is already inside the number."* Censused against the four agents:
+the activator's `m0` is computed from a **hazard ratio** (Vail 1995, 32 dogs, this disease, after
+splenectomy), the vaccine's 0.42–0.58 is **1 − 136/235** from a canine trial in this disease, and the
+brake's 0.52–0.66 is a measured arrest fraction. **Three of four are outcome-calibrated.** Only the
+checkpoint lever is derived, and its own comment says so.
+
+That makes the zero **required rather than merely defensible**, by rule 21(c): a whole-dog survival
+endpoint already contains whatever the agent did at every site, the brain included, and those dogs
+still died. Crediting a separate brain-deposit log-kill to an outcome-calibrated agent double-counts
+the outcome rather than uncovering a hidden contribution.
+
+**So the lever is real but cannot be filled from inside this programme.** None of the three
+outcome-calibrated agents may supply it; the one derived agent is worth 0.012/day — under a point of
+the verdict on its own module's sensitivity — and is an antibody, the hardest delivery case at a
+deposit. The search it defines is therefore narrower and better specified than "find a better
+sensitiser": **an agent outside this programme, whose rate is derived rather than outcome-calibrated,
+delivering ≥1.93 logs at a disrupted deposit.**
+
+**Half of the previous entry is withdrawn, in the same session and before it reached Wes.** Right:
+no reason is recorded *at the zero*, so a reader cannot tell it was reasoned rather than forgotten —
+this is the fix. Wrong: that the substance was unresolved, and that the premise was in tension with
+the disrupted-barrier stratum. It is not in tension, because the sensitiser track declines the
+growth *suppression* as well as the kill, and credit and suppression are a pair.
+
+**But checking that turned up the real defect, and it is a disagreement between two tracks of one
+row.** `hsa_reapproach.arginine_for_the_brain` — which the verdict *does* read — scores the depleting
+enzyme **with the vaccine and 30 Gy in 5 at the deposit**, giving clearance shares of 0.778 / 0.692 /
+0.529 by 120 weeks across the strata. So one track assumes no systemic agent reaches the deposit and
+another credits the vaccine there, nothing reconciles them, and **the direction is not symmetric**:
+the sensitiser track's assumption is the conservative one, and the crediting track is the one needing
+a justification it does not carry, since the vaccine's figure is a whole-dog outcome.
+
+### The metabolic axis, checked rather than assumed
+
+A metabolic dependency **never has to arrive**, so it is the one mechanism neither an access figure
+nor a curve shape can bind, and on this row its value does not depend on the partition ratio just
+corrected: the enzyme destroys the substrate *in plasma*, the brain draws its supply from plasma, and
+the barrier does not protect a deposit from starvation. Checked, because this session keeps finding
+stored-but-unread work: the axis **is** in the catalogue and **is** read by the verdict
+(`hsa_verdict:354` reads `arginine_for_the_brain()["reading"]`, written into the snapshot variable so
+it survives the restore). Not a gap.
+
+**And it fails on depth for a stated mechanism, not for access.** On a T-cell-unreadable deposit it is
+*"ZERO depth in every draw and every stratum — a slowing below growth removes no cells, and nothing
+else is there to add to."* That is **arrest, not kill**, and under this bar arrest earns nothing. Its
+own reading calls it *"a partner for the vaccine on a readable deposit and nothing else"*, so it
+depends on antigen presentation, a named escape. Assessed and bounded — not unscored, and not excluded
+for access.
+
+### This row is agent-limited, not budget-limited
+
+The distinction matters because the two call for opposite searches, and a sibling row is
+budget-limited (0.990 marrow, 0.956 immune, local 97% spent) where an added agent at low dose makes
+the row *worse*, since a present agent occupies budget and de-rates the rest. **This row is
+agent-limited**, and P62 is why: the dose-limiting organ is the organ in the beam, and a whole-brain
+field holds no lung, oesophagus, gut or oral mucosa, so the thoracic trial's harm is charged to lung
+and does not bind here. P62's own summary is *"buys budget, not depth"*. So here a candidate clearing
+the mechanism bar **is** worth something, and the search is for depth at the deposit rather than for
+an unused harm axis.

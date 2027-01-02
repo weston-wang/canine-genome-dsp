@@ -2192,6 +2192,88 @@ THE_SELECTIVITY_REQUIREMENT_IS_COMPUTED_AGAINST_A_TARGET_RADIATION_NEED_NOT_MEET
         "line's own two-figures-one-experiment lesson, caught here before the coincidence was "
         "reported as a confirmation. It is a consistency check on the arithmetic and nothing more."),
 
+    "IT_IS_SETTLED__AND_MY_OWN_FLAG_ABOVE_IS_HALF_WITHDRAWN_IN_THE_SAME_SESSION": (
+        "The reason for the zero DOES exist, one level up, and it is a proof rather than a note. "
+        "This branch already states the principle at hsa_horizon's immunosenescence correction: 'an "
+        "agent credited with a MEASURED CLINICAL OUTCOME pays no patient-model penalty, because the "
+        "dogs in that trial had whatever competence they had and IT IS ALREADY INSIDE THE NUMBER.' "
+        "Censusing the four agents against that: the ACTIVATOR's m0 is computed from a HAZARD RATIO "
+        "(Vail 1995, 32 dogs, this disease, after splenectomy), the VACCINE's 0.42-0.58 is "
+        "1 - 136/235 from a canine trial in this disease, and the BRAKE's 0.52-0.66 is a measured "
+        "arrest fraction -- THREE OF FOUR ARE OUTCOME-CALIBRATED. Only the checkpoint LEVER is "
+        "derived, and its own comment says so ('its 0.012/day increment is a DERIVED figure rather "
+        "than a canine outcome')."),
+
+    "WHY_THAT_MAKES_THE_ZERO_REQUIRED_RATHER_THAN_MERELY_DEFENSIBLE": (
+        "RULE 21(c), exactly: before crediting a figure, ask whether it is an OUTCOME rather than a "
+        "free parameter, because an outcome already embeds the other factor. A whole-dog survival "
+        "endpoint ALREADY CONTAINS whatever the agent did at every site, the brain included -- and "
+        "the dogs in those cohorts still died. So crediting a separate brain-deposit log-kill to an "
+        "outcome-calibrated agent would DOUBLE-COUNT the outcome, not uncover a hidden contribution. "
+        "The zero is the arithmetic being right, not a modality going missing."),
+
+    "THE_SENSITISER_TRACK_IS_INTERNALLY_CONSISTENT__BUT_IT_IS_NOT_THE_ONLY_TRACK": (
+        "differential_needed is called on the UNTREATED stratum rates (0.102 / 0.0505 / 0.0287), so "
+        "the SENSITISER track gives the deposit NO systemic growth suppression EITHER. Credit and "
+        "suppression are a pair, and that track takes neither half, which is consistent: crediting "
+        "the kill while keeping the untreated growth would be taking the favourable half of a pair. "
+        "SO target_logs = 6.0 IS CORRECT FOR THAT TRACK. "
+        "*** BUT CHECKING IT AGAINST THE REST OF THE ROW FOUND THE REAL DEFECT, AND IT IS A "
+        "DISAGREEMENT BETWEEN TWO TRACKS OF THE SAME ROW. *** hsa_reapproach.arginine_for_the_brain "
+        "-- which the verdict DOES read -- scores the depleting enzyme WITH THE VACCINE AND 30 Gy IN "
+        "5 AT THE DEPOSIT, giving clearance shares of 0.778 / 0.692 / 0.529 by 120 weeks across the "
+        "strata. So one track on this row assumes NO systemic agent reaches the deposit and another "
+        "CREDITS THE VACCINE THERE. Both cannot be right, and nothing on the branch reconciles them. "
+        "THE DIRECTION IS NOT SYMMETRIC: the sensitiser track's assumption is the conservative one, "
+        "and the crediting track is the one that needs the justification it does not carry -- the "
+        "vaccine's 0.42-0.58 is 1 - 136/235 from a whole-dog canine trial, so crediting it at the "
+        "deposit is the outcome double-count named above, committed in the other track."),
+
+    "WHAT_THE_METABOLIC_AXIS_ACTUALLY_DELIVERS__CHECKED_RATHER_THAN_ASSUMED": (
+        "Relayed, and it is the right class to ask about: a metabolic dependency NEVER HAS TO "
+        "ARRIVE, so it is the one mechanism that neither an access figure nor a curve shape can "
+        "bind, and on this row its value does not depend on the partition ratio P78 had to correct. "
+        "The enzyme destroys the substrate IN PLASMA and the brain draws its supply from plasma, so "
+        "the barrier does not protect the deposit from starvation. CHECKED, BECAUSE TONIGHT KEEPS "
+        "FINDING STORED-BUT-UNREAD WORK: the axis IS in the catalogue AND IS read by the verdict "
+        "(hsa_verdict line 354 reads arginine_for_the_brain()['reading'], written into the snapshot "
+        "variable so it survives the restore). NOT a gap. "
+        "AND IT FAILS ON DEPTH FOR A STATED MECHANISM, NOT FOR ACCESS: on a T-cell-UNREADABLE "
+        "deposit it is 'ZERO depth in every draw and every stratum -- a slowing below growth removes "
+        "no cells, and nothing else is there to add to'. THAT IS ARREST, NOT KILL, and under this "
+        "bar arrest earns nothing. Its own reading says it is 'a partner for the vaccine on a "
+        "readable deposit and nothing else', so it depends on antigen presentation, which is a named "
+        "escape. The class is assessed and bounded, not unscored and not excluded for access."),
+
+    "IS_THIS_ROW_AGENT_LIMITED_OR_BUDGET_LIMITED__BECAUSE_THE_TWO_CALL_FOR_OPPOSITE_SEARCHES": (
+        "Relayed from a row that is BUDGET-limited (0.990 on marrow, 0.956 on the immune axis, local "
+        "97% spent), where an added agent at low dose makes the row WORSE because a present agent "
+        "occupies budget and de-rates the rest. THIS ROW IS AGENT-LIMITED, and P62 is why: the "
+        "dose-limiting organ is the organ in the beam, and a WHOLE-BRAIN field holds no lung, "
+        "oesophagus, gut or oral mucosa, so the thoracic trial's harm is charged to LUNG and does "
+        "not bind here. P62's own summary is 'BUYS BUDGET, NOT DEPTH'. So on this row a candidate "
+        "that clears the mechanism bar IS worth something, which is the opposite of that row -- and "
+        "it is why the search here is for depth at the deposit and not for an unused harm axis."),
+
+    "WHERE_THAT_LEAVES_THE_LEVER__REAL_BUT_NOT_SUPPLIABLE_FROM_INSIDE_THIS_PROGRAMME": (
+        "The arithmetic stands: 1.93 to 2.37 logs from elsewhere would remove R_deliv from the "
+        "inequality. But NONE of the three outcome-calibrated agents may supply it, by the "
+        "double-counting proof above, and the one derived agent is worth 0.012/day -- under a point "
+        "of the verdict on its own module's sensitivity -- and is an antibody, the hardest delivery "
+        "case at a brain deposit. So the lever cannot be filled from the agents already being "
+        "given, and the search it defines is for an agent OUTSIDE this programme whose rate is "
+        "DERIVED rather than outcome-calibrated and which delivers 1.93 logs at a disrupted "
+        "deposit. That is a narrower and better-specified search than 'find a better sensitiser'."),
+
+    "WHAT_MY_EARLIER_ENTRY_GOT_RIGHT_AND_WHAT_IT_GOT_WRONG": (
+        "RIGHT: no reason is recorded AT THE ZERO, and a reader of the brain row cannot tell the "
+        "zero was reasoned rather than forgotten. That is worth fixing and this entry is the fix. "
+        "WRONG: that the substance was unresolved and that the premise was in tension with the "
+        "disrupted-barrier stratum. It is not in tension, because the row declines the suppression "
+        "as well as the kill. Withdrawn in the same session it was written, before it reached the "
+        "user, which is the whole point of the reporting gate -- a correct intermediate state is "
+        "still noise, and this one was not even correct."),
+
     "WHAT_WOULD_SETTLE_IT__AS_A_DERIVATION_AND_NOT_AN_ASSAY": (
         "For each of the four agents, a kill rate at a barrier-disrupted deposit, derived or "
         "transferred with the transfer written down, then swept -- and a reason recorded for every "
