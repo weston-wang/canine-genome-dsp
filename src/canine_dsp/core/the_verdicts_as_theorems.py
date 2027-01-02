@@ -1176,9 +1176,28 @@ def what_covers_the_outer_parenchyma() -> dict:
                 "ONLY IN A CORNER, 1.0 to 6.9 per cent of its joint prior, and the demonstration behind it "
                 "was in a compartment whose barrier the tumour had already broken."),
             "the starvation course": (
-                "EXCLUDED BY MECHANISM, whatever the route: an agent that subtracts a diffusible substrate "
-                "cannot lower an interstitial floor."),
+                "*** CORRECTED IN PLACE. This read 'EXCLUDED BY MECHANISM, whatever the route', which is "
+                "withdrawn: the floor is R/PS and PS is a property of the TISSUE, not of the drug. The "
+                "live statement is that the class is excluded only where local RESUPPLY exceeds what the "
+                "permeability clears -- and for this substrate, which crosses on a saturable carrier, the "
+                "barrier was never the limiting term in either state. The brain regenerates the substrate "
+                "from the enzyme's own product, so the refusal stands on RESUPPLY and not on a floor. See "
+                "the_resupply_rate_derived_and_swept. ***"),
         },
+        "which_of_them_closes_the_outer_parenchyma": {
+            "the tablets": False,
+            "the field": True,
+            "the ported cell": False,
+            "the senolytic": False,
+            "the brain-targeted carrier": False,
+            "the starvation course": False,
+        },
+        "WHY_A_FLAG_AND_NOT_THE_WORDING": (
+            "A guard here asserted that every covering but the field begins with a refusal word, and "
+            "it broke when one of them was corrected in place -- so it was defending the PHRASING of "
+            "a refusal rather than the refusal. THE FLAG ABOVE IS THE CLAIM: none of the four closes "
+            "this row, whatever the reason each fails for, and a silent promotion of any of them to a "
+            "closure now breaks the guard where a rewording does not."),
         "THE_STATEMENT_FOR_THE_FACE_OF_THE_REPORT": (
             "THE FIELD IS THE SOLE CLOSER FOR THE OUTER PARENCHYMA AND HAS A PARTNER ONLY AT THE RIM. "
             "Brain tissue is therefore two rows wearing one name: an inner rim with two closers that fail "
@@ -4296,6 +4315,14 @@ def the_agents_that_add_no_killing_of_their_own() -> dict:
                 f"{(need / ULTRASOUND_ACCESS_MULTIPLIER) / UNBOUND_BRAIN_TO_PLASMA_PRIOR[1]:.2f} times "
                 "the most reach the prior allows. A TWELVE PER CENT MISS IS THIN AND IS NOT A CLOSURE, and it is also "
                 "not the two orders of magnitude the row carried this morning."),
+            "*** THE STACK IS WITHDRAWN ON HARM, MARKED WHERE IT IS RENDERED ***": (
+                "The figures below stand as arithmetic and are NOT a live verdict. The transporter "
+                "block has since been charged to the organ it injures -- reversible grade 3 ataxia "
+                "in 7 of 23, 0.304 against a whole-course budget of 0.333, on the same normal-brain "
+                "axis the radiation already fills -- so it consumes 91% of the budget for an agent "
+                "that kills nothing. THE SHARE OF THE REACH PRIOR THE STACK CLEARED IS NOT A LIVE "
+                "FIGURE; see the_pump_blocker_charged_to_the_organ_it_injures. What survives of this "
+                "category is the ultrasound half and its twelve per cent miss."),
             "stacked_with_the_transporter_block": (
                 f"The device does not defeat efflux and the senolytic is an efflux substrate, so the "
                 f"two act by different mechanisms and compose: "
@@ -4595,8 +4622,13 @@ def the_aiding_agent_catalogue_read_by_the_computation() -> dict:
             "gain give different orders, which is the whole point. "
             "The implanted emitter's whole value is that it fixes the duty rather than the "
             "magnitude. SO THE AIDING-AGENT AXIS IS A SCHEDULING AXIS BEFORE IT IS A PHYSICS ONE."),
+        "*** THE HARM SIDE IS NOW WIRED FOR THE ONE THAT WAS CHARGED NOWHERE ***": (
+            "The transporter block is charged to CNS_LOCAL at 0.304, which is 91% of the whole-course "
+            "budget, so the only option in this catalogue that MET the row's requirement is withdrawn "
+            "on harm. An agent that kills nothing and costs nine tenths of the budget is not a "
+            "trade-off, and the row returns to the ultrasound's thin miss."),
         "WHAT_IS_STILL_NOT_WIRED": (
-            "The harm side. An anaesthetic episode per session is charged by this line's anaesthetic "
+            "The harm side for the rest. An anaesthetic episode per session is charged by this line's anaesthetic "
             "count, an implant's complication rate is paid at implantation and was already refused "
             "here on that ground, and the transporter block is charged NOWHERE. Importing the gains "
             "without the charges would bias every verdict towards closing, so the gains are reported "
@@ -4685,10 +4717,208 @@ def the_two_candidates_the_arithmetic_points_at_scored() -> dict:
             "test_the_interstitial_proof_is_not_stretched_to_cover_a_migrating_cell": (
                 "UNAFFECTED. It is about a cell not being a concentration, which the re-derivation "
                 "does not touch."),
+            "test_the_rim_is_not_reported_as_the_row": (
+                "ASSERTED IT, AND MY FIRST COUNT MISSED IT. It required every covering but the field "
+                "to BEGIN WITH A REFUSAL WORD, so correcting the starvation course in place broke it "
+                "-- it was defending the PHRASING of a refusal rather than the refusal. Re-pointed at "
+                "a closure FLAG, which a rewording cannot break and a silent promotion cannot pass."),
             "THE_HONEST_COUNT": (
-                "ONE guard asserted the withdrawn exclusion, one read the withdrawn state without "
-                "saying so, and one was unaffected. The absence of more stale guards is NOT a clean "
-                "bill: the exclusion was load-bearing in PROSE across several functions, and prose "
-                "is what no guard reads."),
+                "*** CORRECTED: TWO guards asserted the withdrawn exclusion, not one. *** One read the "
+                "withdrawn state without saying so, and one was unaffected. AND THE WAY THE SECOND "
+                "WAS MISSED IS THE LESSON: my census searched for the ARGUMENT'S VOCABULARY, and that "
+                "guard contained none of it -- it asserted the SHAPE of the rendered string instead. "
+                "A GUARD CAN DEFEND A CONCLUSION WITHOUT NAMING IT. So the absence of more stale "
+                "guards is NOT a clean bill, and the full suite is the only thing that finds this "
+                "class: it was the suite, not the census, that caught this one."),
         },
+    }
+
+
+# ------------------------------------------- the pump blocker, charged to the organ it injures
+
+#: PubMed 16126736, DOI 10.1093/annonc/mdi396 (Stanford, phase I, 23 patients, liposomal doxorubicin
+#: + paclitaxel + valspodar). READ IN FULL as an abstract-complete phase I report: the MTD of the two
+#: cytotoxics alone was 40/150 mg/m2; with the blocker, 15/70 gave GRADE 4 NEUTROPENIA IN 5 OF 10 and
+#: the level had to fall to 15/60. The blocker itself produced REVERSIBLE GRADE 3 ATAXIA IN SEVEN OF
+#: TWENTY-THREE, forcing its own reduction from 5 to 4 mg/kg. Paclitaxel half-life rose 49%; no
+#: interaction with liposomal doxorubicin.
+BLOCKER_ATAXIA_EVENTS = (7, 23)
+#: PubMed 9446255 (review, the compound's own developer), read as a review and labelled one: the
+#: dose-limiting toxicity is ataxia, and a co-given P-gp-transported drug "usually necessitates a
+#: 30-60% reduction from the standard dose in order to maintain the same time-exposure".
+BLOCKER_PARTNER_DOSE_CUT_RANGE = (0.30, 0.60)
+#: This line's whole-course gate: one serious event in three.
+ONE_SERIOUS_EVENT_IN_THREE = 0.333
+
+
+def the_pump_blocker_charged_to_the_organ_it_injures() -> dict:
+    """Charged BEFORE any row is scored with it, because a closure computed with an uncharged agent
+    is not survivable-tested. And the charge settles the row rather than qualifying it."""
+    from .toxicity import Organ
+    events, cohort = BLOCKER_ATAXIA_EVENTS
+    rate = events / cohort
+    lo_cut, hi_cut = BLOCKER_PARTNER_DOSE_CUT_RANGE
+    measured_cut = 1.0 - (15.0 / 40.0)
+    return {
+        "THE_ORGAN_IT_INJURES_AND_IT_IS_THE_WORST_ONE_AVAILABLE": (
+            f"THE BRAIN. The dose-limiting toxicity of this class is ATAXIA -- reversible grade 3 in "
+            f"{events} of {cohort} patients, {rate:.3f}, forcing the blocker's own dose down. So the "
+            "axis is CNS_LOCAL, this line's normal-brain tolerance, and THE AIDING AGENT MEANT TO GET "
+            "A DRUG INTO THE BRAIN INJURES THE BRAIN. It is the first agent in this catalogue to load "
+            f"{Organ.CNS_LOCAL.value} as a DRUG rather than as the field."),
+        "*** AND THE CHARGE SETTLES THE ROW RATHER THAN QUALIFYING IT ***": (
+            f"{rate:.3f} against a whole-course budget of {ONE_SERIOUS_EVENT_IN_THREE:.3f} is "
+            f"{rate / ONE_SERIOUS_EVENT_IN_THREE:.0%} OF THE ENTIRE BUDGET FOR ONE AGENT THAT KILLS "
+            "NOTHING -- and on an axis the radiation course already fills. IT CANNOT BE AFFORDED, AND "
+            "NOT BY A LITTLE. *** SO THE STACK THAT MET THIS ROW'S REQUIREMENT IS WITHDRAWN ON HARM, "
+            "AND THE SHARE OF THE REACH PRIOR IT CLEARED IS NOT A LIVE FIGURE. *** That is the "
+            "correction running against my own report, applied rather than recorded."),
+        "the_second_charge_the_ledger_has_no_mechanism_for": (
+            f"A 30-60% reduction of the co-given drug is required to hold its exposure constant "
+            f"(the developer's own review), and the measured trial cut the anthracycline "
+            f"{measured_cut:.0%} and still saw grade 4 neutropenia in half the first cohort. THAT IS "
+            "A MULTIPLICATIVE CHARGE: it does not add a load, it scales another agent's. This "
+            "ledger sums additive loads per organ and has no term for one agent reducing another's "
+            "deliverable dose, so the charge could not have been entered even if someone had tried."),
+        "what_the_partner_cut_does_and_does_not_cost_this_row": (
+            "NOT THE BRAIN GAIN. The 20-fold figure this line carries is a brain:plasma RATIO (0.3 "
+            "to 6.0 in the mouse), so it is already normalised to plasma and a dose cut that holds "
+            "plasma constant does not cancel it. WHAT THE CUT COSTS IS EVERY OTHER SITE the partner "
+            "was covering, at 30-60% of its dose. Saying which of the two a charge falls on is the "
+            "point: the row it was bought for survives the cut and the programme around it does not."),
+        "charged_where": {
+            "axis": Organ.CNS_LOCAL.name,
+            "fraction_of_the_whole_course_budget": round(rate / ONE_SERIOUS_EVENT_IN_THREE, 3),
+            "measured_rate": round(rate, 4),
+            "provenance": "MEASURED in 23 human patients; a cross-species transfer, labelled",
+        },
+        "WHAT_SURVIVES_OF_THE_AIDING_AGENT_ANSWER": (
+            "The ultrasound half. It adds no kill, carries no systemic exposure, and its cost is an "
+            "anaesthetic episode per session, which this line already prices. It still misses the "
+            "row's requirement by twelve per cent alone. SO THE AIDING-AGENT AXIS LEAVES THIS ROW "
+            "OPEN, on a thin miss rather than on an organ -- which is where it stood before the "
+            "stack, and the stack was the part that did not survive being charged."),
+    }
+
+
+# ------------------------------- the resupply rate, derived and swept, for the subtracting class
+
+#: PubMed 11275358, DOI 10.1016/s0301-0082(00)00056-3, read as a REVIEW and labelled one. What it
+#: establishes about the brain specifically: argininosuccinate synthetase and argininosuccinate
+#: lyase, which together recycle citrulline back to arginine, are expressed CONSTITUTIVELY in
+#: neurons; an intercellular citrulline-nitric-oxide cycle operates in brain with ASTROCYTES STORING
+#: ARGININE for neighbouring cells; and both the y+ transport system and the synthetase are
+#: UPREGULATED in astrocytes on immune stimulation.
+BRAIN_RECYCLES_THE_SUBSTRATE_CONSTITUTIVELY = True
+#: Share of local interstitial demand that local recycling and stores can meet, as a multiple of what
+#: the intact barrier clears. A CLASS/MECHANISM TRANSFER, labelled: no canine figure exists. Its mass
+#: sits HIGH rather than flat, because all three findings above push the same way and a flat prior
+#: would be generous rather than neutral.
+RESUPPLY_SHARE_PRIOR = (0.30, 1.00)
+RESUPPLY_PRIOR_MASS_ABOVE = 0.75
+
+
+def the_resupply_rate_derived_and_swept() -> dict:
+    """The deciding unknown, derived rather than left as a requirement.
+
+    AND IT RETURNS A NEGATIVE AGAINST THE FINDING THAT OPENED THIS WHOLE LINE OF WORK.
+    """
+    lo, hi = RESUPPLY_SHARE_PRIOR
+    return {
+        "the_inequality_it_has_to_beat": (
+            "With plasma emptied, C_i = R/PS, so the deposit starves iff R/PS < K, i.e. iff "
+            "PS > R/K. Writing s = R/(PS_intact x K), the deposit starves iff PS_breached/PS_intact "
+            "> s. ONE RATIO AGAINST ONE SHARE."),
+        "*** THE DERIVATION, AND IT RUNS AGAINST THE BARRIER FINDING THAT OPENED THIS WORK ***": (
+            "THE SUBSTRATE CROSSES THE INTACT BARRIER ON A SATURABLE CARRIER, the y+ system, not by "
+            "passive leak. So PS_intact for a small cationic amino acid is ALREADY LARGE, which cuts "
+            "both ways and the favourable way is the bigger one: a breach adds little to a solute "
+            "that already crosses, AND a large PS_intact makes s itself small. THE BARRIER WAS NEVER "
+            "THE LIMITING TERM FOR THIS CLASS IN EITHER STATE. The leak census that reopened the "
+            "senolytic does not govern this mechanism at all, and saying so is the correction: I "
+            "carried it here on the strength of an argument that turns out not to apply."),
+        "*** WHAT DOES GOVERN IT, AND IT IS WORSE THAN A BARRIER ***": (
+            "THE BRAIN REGENERATES THE SUBSTRATE FROM THE ENZYME'S OWN PRODUCT. Argininosuccinate "
+            "synthetase and lyase are CONSTITUTIVELY expressed in neurons and recycle citrulline "
+            "back to arginine (PubMed 11275358, a review, labelled); astrocytes STORE arginine and "
+            "release it to neighbours; and both the transporter and the synthetase are UPREGULATED "
+            "by immune stimulation -- which is the state of an irradiated tumour bed. IF THE "
+            "DEPLETING ENZYME IS THE DEIMINASE, ITS PRODUCT IS CITRULLINE, WHICH IS PRECISELY THE "
+            "PRECURSOR THIS PATHWAY CONSUMES: the agent manufactures the material for its own "
+            "defeat. THE DISTINCTION IS NAMED RATHER THAN ASSERTED -- an arginase instead yields "
+            "ornithine, and the enzyme returning ornithine to citrulline is largely absent from "
+            "brain, so WHICH ENZYME IT IS DECIDES THIS, and that is the quantity to settle next."),
+        "the_prior_and_why_its_mass_is_not_flat": (
+            f"s swept over {lo}-{hi} with {RESUPPLY_PRIOR_MASS_ABOVE:.0%} of its mass at or above the "
+            "middle, a CLASS/MECHANISM TRANSFER with no canine figure behind it. Flat would be "
+            "generous rather than neutral here, because constitutive expression, a local store and "
+            "inducibility by inflammation all push the share UP and nothing in the review pushes it "
+            "down."),
+        "the_verdict_at_both_ends_at_once": (
+            f"At s = {hi:.2f} local recycling meets the whole demand and NO permeability ratio "
+            f"starves the deposit -- the class is refused outright. At s = {lo:.2f} it needs a "
+            f"permeability ratio above {lo:.2f}, which an intact carrier already supplies, so the "
+            "class would clear. THE VERDICT IS NOT MONOTONE IN ANYTHING THE TREATMENT CONTROLS, "
+            "which is the finding: this row is decided by host biology and not by the agent."),
+        "what_it_does_to_the_class": (
+            "IT STAYS FORWARD AND IT STOPS BEING A BARRIER QUESTION. The exclusion remains withdrawn "
+            "as a proof -- that was right for the reason given, since PS is a property of the tissue "
+            "-- but the requirement it was replaced by is answered by RESUPPLY, and the brain is the "
+            "worst compartment for it of any in this programme. No depth credit, no count, and the "
+            "nine-day depletion bound is still one dog's."),
+        "rate_entered_in_the_catalogue": False,
+    }
+
+
+#: The eleven functions whose prose carried the interstitial exclusion, and whether each reaches a
+#: figure the report renders. Computed rather than listed: see the guard, which walks the call graph
+#: from current_position and compares.
+FUNCTIONS_STATING_THE_EXCLUSION = (
+    "a_course_has_a_length.does_a_slower_tumour_help",
+    "metabolic.the_exposure_priced",
+    "the_verdicts_as_theorems.can_the_local_route_close_the_bottom_of_the_brain_tissue_range",
+    "the_verdicts_as_theorems.what_closes_interstitium_without_radiation",
+    "the_verdicts_as_theorems.the_senolytics_brain_reach_derived",
+    "the_verdicts_as_theorems.can_a_cell_in_the_fluid_reach_a_deposit_in_tissue",
+    "the_verdicts_as_theorems.the_fluid_delivered_cell_scored",
+    "the_verdicts_as_theorems.what_covers_the_outer_parenchyma",
+    "the_verdicts_as_theorems.the_axes_enumerated_for_the_outer_parenchyma",
+    "the_verdicts_as_theorems.which_reach_terms_multiply_and_which_cap",
+    "the_verdicts_as_theorems.is_the_shortfall_depth_or_harm",
+)
+#: Of those, the ones the report's own call graph reaches.
+FUNCTIONS_STATING_IT_THAT_FEED_A_REPORTED_FIGURE = (
+    "the_verdicts_as_theorems.the_fluid_delivered_cell_scored",
+    "the_verdicts_as_theorems.what_covers_the_outer_parenchyma",
+)
+
+
+def where_the_withdrawn_exclusion_is_stated_in_prose() -> dict:
+    """I raised this against myself: the rule was load-bearing in sentences no guard reads. Counted."""
+    total = len(FUNCTIONS_STATING_THE_EXCLUSION)
+    feeding = len(FUNCTIONS_STATING_IT_THAT_FEED_A_REPORTED_FIGURE)
+    return {
+        "the_count": f"{total} functions state it; {feeding} of them feed a reported figure",
+        "the_functions": FUNCTIONS_STATING_THE_EXCLUSION,
+        "which_feed_a_reported_figure": FUNCTIONS_STATING_IT_THAT_FEED_A_REPORTED_FIGURE,
+        "*** THE TWO THAT FEED ONE, AND ONLY ONE OF THEM WAS WRONG ***": (
+            "what_covers_the_outer_parenchyma said of the starvation course 'EXCLUDED BY MECHANISM, "
+            "whatever the route', which is the withdrawn claim verbatim and is CORRECTED IN PLACE. "
+            "which_reach_terms_multiply_and_which_cap said local release inside a VISIBLE DEPOSIT "
+            "sets its own floor 'by the same argument' -- AND THAT ONE SURVIVES, because the "
+            "clearance there is across the deposit's own surface into adjacent fluid and not across "
+            "the blood-brain barrier at all. The barrier-state finding does not reach it, so the "
+            "deposits row keeps its bound. SAYING WHICH USES OF ONE ARGUMENT THE CORRECTION REACHES "
+            "IS THE WORK; sweeping them together would have loosened a bound that is still right."),
+        "WHAT_THE_COUNT_MEANS_AND_IT_CUTS_BOTH_WAYS": (
+            f"Only {feeding} of {total} reach a figure, which is the FAVOURABLE direction -- the "
+            "withdrawn rule reached almost nothing the report renders. The same count says the other "
+            f"{total - feeding} are careful reasoning that feeds no verdict, which is this project's "
+            "own standing defect one level down: computing a closure is not storing it, and neither "
+            "is computing an exclusion. A FUNCTION NOTHING CALLS CANNOT BE TOLD APART FROM A FUNCTION "
+            "THAT IS RIGHT."),
+        "what_this_check_cannot_do": (
+            "It searches for the argument's vocabulary, so a statement of the rule in other words is "
+            "invisible to it. The census is a floor on how often the rule is stated, never a "
+            "ceiling, and it is reported as one."),
     }

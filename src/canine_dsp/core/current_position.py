@@ -104,8 +104,34 @@ def _the_two_axes_missed_entirely() -> dict:
     rescore = thm.the_brain_rows_re_scored_against_the_barrier_state()
     cat = thm.the_aiding_agent_catalogue_read_by_the_computation()
     two = thm.the_two_candidates_the_arithmetic_points_at_scored()
+    blocker = thm.the_pump_blocker_charged_to_the_organ_it_injures()
+    resupply = thm.the_resupply_rate_derived_and_swept()
+    prose = thm.where_the_withdrawn_exclusion_is_stated_in_prose()
     state = thm.was_the_brain_refusal_derived_in_the_state_this_tumour_presents_in()
     return {
+        "the_pump_blocker_is_charged_to_the_brain":
+            blocker["THE_ORGAN_IT_INJURES_AND_IT_IS_THE_WORST_ONE_AVAILABLE"],
+        "and_the_charge_withdraws_the_stack_rather_than_qualifying_it":
+            blocker["*** AND THE CHARGE SETTLES THE ROW RATHER THAN QUALIFYING IT ***"],
+        "the_multiplicative_charge_the_ledger_has_no_term_for":
+            blocker["the_second_charge_the_ledger_has_no_mechanism_for"],
+        "where_the_pump_blocker_is_charged": blocker["charged_where"],
+        "what_survives_of_the_aiding_agent_answer":
+            blocker["WHAT_SURVIVES_OF_THE_AIDING_AGENT_ANSWER"],
+        "the_resupply_inequality": resupply["the_inequality_it_has_to_beat"],
+        "the_barrier_was_never_the_limiting_term_for_the_subtracting_class":
+            resupply["*** THE DERIVATION, AND IT RUNS AGAINST THE BARRIER FINDING THAT OPENED THIS WORK ***"],
+        "what_governs_the_subtracting_class_instead":
+            resupply["*** WHAT DOES GOVERN IT, AND IT IS WORSE THAN A BARRIER ***"],
+        "the_resupply_prior_and_why_its_mass_is_not_flat":
+            resupply["the_prior_and_why_its_mass_is_not_flat"],
+        "the_resupply_verdict_at_both_ends": resupply["the_verdict_at_both_ends_at_once"],
+        "where_the_withdrawn_exclusion_is_stated_in_prose": prose["the_count"],
+        "which_prose_statements_feed_a_reported_figure": prose["which_feed_a_reported_figure"],
+        "which_use_of_the_argument_the_correction_does_not_reach":
+            prose["*** THE TWO THAT FEED ONE, AND ONLY ONE OF THEM WAS WRONG ***"],
+        "what_the_prose_census_means_both_ways":
+            prose["WHAT_THE_COUNT_MEANS_AND_IT_CUTS_BOTH_WAYS"],
         "the_barrier_state_repair_moves_no_reported_verdict":
             rescore["*** THE RESULT THAT HAS TO LEAD, AND IT IS NEGATIVE ***"],
         "which_brain_rows_the_barrier_state_decides": rescore["the_rows_the_state_decides"],

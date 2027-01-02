@@ -5867,6 +5867,15 @@ dogs with CNS disease on definitive treatment at a median of 44 days (PMID 31919
 all-cause figure anywhere in the repository sits in prose in a legacy module that no verdict reads.
 Recorded so a later session does not reach for a lifespan table as a ceiling.
 
+**AND THE CENSUS MISSED A THIRD GUARD, WHICH THE SUITE CAUGHT.** `test_the_rim_is_not_reported_as_the_row`
+also asserted the withdrawn exclusion: it required every covering but the field to *begin with a refusal
+word*, so correcting the starvation course in place broke it — it was defending the phrasing of a refusal
+rather than the refusal. Re-pointed at a closure flag, which a rewording cannot break and a silent
+promotion cannot pass. **So the count is two guards that asserted it, not one**, and the way the second was
+missed is the lesson: my census searched for the argument's vocabulary and that guard contained none of it.
+**A guard can defend a conclusion without naming it**, so the full suite is the only thing that finds this
+class — it was the suite, not the census, that caught this one.
+
 THREE. CASTRATION. The testis row stays NOT APPLICABLE on the patient model, because the compartment is
 genuinely absent in a neutered dog and that is a fact about the patient. What his ruling forbids is
 proposing castration as a TREATMENT to close a row in a dog that is not already neutered. The two read
@@ -10008,3 +10017,65 @@ decides it). One read the withdrawn state without saying so
 asserts the *sealed* verdict). One was unaffected (`test_the_interstitial_proof_is_not_stretched_to_cover_a_migrating_cell`).
 **The absence of more stale guards is not a clean bill:** the exclusion was load-bearing in prose across
 several functions, and prose is what no guard reads.
+
+### THE PUMP BLOCKER CHARGED, AND THE RESUPPLY RATE DERIVED (2027-01-01)
+
+**THE CHARGE SETTLES THE ROW RATHER THAN QUALIFYING IT, AND IT WITHDRAWS MY OWN FIGURE.** The transporter
+block's own dose-limiting toxicity is **ataxia** — reversible grade 3 in **7 of 23** patients, forcing its
+own dose down (PubMed 16126736, [DOI](https://doi.org/10.1093/annonc/mdi396), Stanford phase I; the
+developer's own review, PubMed 9446255, names ataxia as the DLT). That is 0.304 against a whole-course
+budget of 0.333 — **91% of the entire budget for an agent that kills nothing**, on `CNS_LOCAL`, the same
+normal-brain axis the radiation course already fills. It is the first agent in this catalogue to load that
+axis as a *drug* rather than as the field. **The aiding agent meant to get a drug into the brain injures
+the brain.** So the stack that met this row's requirement is **withdrawn on harm**, marked in the function
+that renders it, and the 0.737 share of the reach prior it cleared is not a live figure.
+
+**A second charge the ledger has no term for.** A 30–60% reduction of the co-given drug is required to
+hold its exposure constant; the measured trial cut the anthracycline 62% and still saw grade 4 neutropenia
+in half the first cohort. That is a **multiplicative** charge — it scales another agent's deliverable
+dose rather than adding a load — and this ledger sums additive loads per organ, so it could not have been
+entered even if someone had tried. What the cut costs is *not* the brain gain (the 20-fold figure is a
+brain:plasma ratio, already normalised to plasma) but **every other site the partner was covering**.
+
+**What survives:** the ultrasound half, which adds no kill, carries no systemic exposure, and costs an
+anaesthetic episode per session that this line already prices. It still misses by twelve per cent. The row
+returns to a thin miss, which is where it stood before the stack.
+
+**THE RESUPPLY RATE, AND IT RUNS AGAINST THE FINDING THAT OPENED THIS WHOLE LINE OF WORK.** With plasma
+emptied, C_i = R/PS, so the deposit starves iff PS_breached/PS_intact > s, where s = R/(PS_intact·K).
+**The substrate crosses the intact barrier on a saturable carrier (the y+ system), not by passive leak.**
+So PS_intact for a small cationic amino acid is already large — which cuts both ways, and the favourable
+way is the bigger one: a breach adds little to a solute that already crosses, *and* a large PS_intact
+makes s itself small. **The barrier was never the limiting term for this class in either state.** The leak
+census that reopened the senolytic does not govern this mechanism at all. I carried it here on an argument
+that turns out not to apply, and that is the correction.
+
+**What does govern it is worse than a barrier: the brain regenerates the substrate from the enzyme's own
+product.** Argininosuccinate synthetase and lyase are *constitutively* expressed in neurons and recycle
+citrulline back to arginine; astrocytes store arginine and release it to neighbours; and both the
+transporter and the synthetase are *upregulated by immune stimulation*, which is the state of an
+irradiated tumour bed (PubMed 11275358, [DOI](https://doi.org/10.1016/s0301-0082(00)00056-3), read and
+labelled as a review). If the depleting enzyme is the **deiminase**, its product is citrulline — precisely
+the precursor this pathway consumes, so the agent manufactures the material for its own defeat. An
+**arginase** instead yields ornithine, and the enzyme returning ornithine to citrulline is largely absent
+from brain. **Which enzyme it is decides this**, named rather than asserted, and that is the quantity to
+settle next.
+
+s is swept over 0.30–1.00 with 75% of its mass at or above the middle — a labelled class/mechanism
+transfer, weighted rather than flat because constitutive expression, a local store and inducibility all
+push it up and nothing pushes it down. At s = 1.00 no permeability ratio starves the deposit and the class
+is refused outright; at s = 0.30 an intact carrier already suffices. **The verdict is not monotone in
+anything the treatment controls** — this row is decided by host biology, not by the agent.
+
+**WHERE THE WITHDRAWN RULE IS STATED IN PROSE.** Eleven functions state it; **two feed a reported figure**,
+and only one of those was wrong. `what_covers_the_outer_parenchyma` said of the starvation course
+"EXCLUDED BY MECHANISM, whatever the route" — the withdrawn claim verbatim, **corrected in place**.
+`which_reach_terms_multiply_and_which_cap` said local release inside a *visible deposit* sets its own floor
+"by the same argument", and **that one survives**: the clearance there is across the deposit's own surface
+into adjacent fluid, not across the blood-brain barrier, so the deposits row keeps its bound. Saying which
+uses of one argument a correction reaches is the work; sweeping them together would have loosened a bound
+that is still right. The count cuts both ways — two of eleven reaching a figure is the favourable
+direction, and the other nine are careful reasoning that feeds no verdict, which is this project's standing
+defect one level down. **A function nothing calls cannot be told apart from a function that is right.** And
+the census searches the argument's vocabulary, so it is a floor on how often the rule is stated, never a
+ceiling.

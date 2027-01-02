@@ -367,10 +367,17 @@ def test_the_rim_is_not_reported_as_the_row():
     assert "SOLE CLOSER FOR THE OUTER PARENCHYMA" in o["THE_STATEMENT_FOR_THE_FACE_OF_THE_REPORT"]
     covers = o["what_covers_it"]
     assert all(k in covers for k in ("the field", "the ported cell", "the senolytic"))
-    for name, text in covers.items():
+    # RE-POINTED. This asserted that every covering but the field BEGINS WITH A REFUSAL WORD, and it
+    # broke when one of them was corrected in place -- so it was defending the PHRASING of a refusal
+    # rather than the refusal. The claim is now a flag: none of them closes this row, whatever the
+    # reason each fails for, so a rewording cannot break it and a silent promotion cannot pass.
+    closes = o["which_of_them_closes_the_outer_parenchyma"]
+    assert set(closes) == set(covers), "every covering must carry a closure flag"
+    assert closes["the field"] is True
+    for name, flag in closes.items():
         if name == "the field":
             continue
-        assert text.startswith(("NOTHING", "DOES NOT", "ONLY IN A CORNER", "EXCLUDED")), name
+        assert flag is False, f"{name} must not be promoted to a closure of this row"
 
 
 def test_the_marrow_is_scored_by_swept_volume_with_its_flattering_assumptions_stated():
@@ -1742,10 +1749,147 @@ def test_the_guards_that_asserted_the_withdrawn_exclusion_are_named_with_their_v
         "WHICH_GUARDS_ASSERTED_THE_WITHDRAWN_EXCLUSION"]
     assert any("ASSERTED IT" in v for k, v in named.items() if k != "THE_HONEST_COUNT")
     assert any("UNAFFECTED" in v for v in named.values())
-    assert "NOT a clean bill" in named["THE_HONEST_COUNT"]
+    count = named["THE_HONEST_COUNT"]
+    assert "NOT a clean bill" in count
+    assert "TWO guards" in count, "the corrected count must be the one on record"
+    assert "without naming it" in count.lower(), (
+        "and the reason the second was missed must stay attached: a guard can defend a conclusion "
+        "without containing the argument's vocabulary")
     # Every guard it names must exist in this file.
     import pathlib
     text = pathlib.Path(__file__).read_text()
     for key in named:
         if key.startswith("test_"):
             assert f"def {key}(" in text, f"{key} is named as re-pointed but is not in this file"
+
+
+def test_the_pump_blocker_is_charged_to_the_brain_and_the_charge_settles_the_row():
+    """Charged BEFORE any row is scored with it. The guard asserts the reason -- its own
+    dose-limiting toxicity is a brain one, on the axis the field already fills -- and that the
+    charge consumes almost the whole budget for an agent that kills nothing."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    from canine_dsp.core.toxicity import Organ
+
+    out = thm.the_pump_blocker_charged_to_the_organ_it_injures()
+    events, cohort = thm.BLOCKER_ATAXIA_EVENTS
+    rate = events / cohort
+    assert out["charged_where"]["axis"] == Organ.CNS_LOCAL.name, (
+        "an agent whose dose-limiting toxicity is ataxia is charged to the brain, not to a note")
+    assert rate < thm.ONE_SERIOUS_EVENT_IN_THREE, "it must be inside the budget to be scorable at all"
+    assert rate / thm.ONE_SERIOUS_EVENT_IN_THREE > 0.8, (
+        "and must consume most of it, which is why it cannot be afforded")
+    settles = out["*** AND THE CHARGE SETTLES THE ROW RATHER THAN QUALIFYING IT ***"].lower()
+    assert "kills nothing" in settles
+    assert "cannot be afforded" in settles
+
+
+def test_the_withdrawn_stack_is_marked_in_the_function_that_renders_it():
+    """This line's own rule: a withdrawn conclusion is withdrawn where it is RENDERED, not only where
+    it was made. The share the stack cleared must still compute and must no longer read as live."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    barrier = thm.the_agents_that_add_no_killing_of_their_own()[
+        "barrier_permeability_as_an_intervention_rather_than_an_accident"]
+    marker = barrier["*** THE STACK IS WITHDRAWN ON HARM, MARKED WHERE IT IS RENDERED ***"]
+    assert "NOT A LIVE" in marker and "ataxia" in marker
+    assert "stacked_with_the_transporter_block" in barrier, (
+        "the arithmetic stays on record beneath the withdrawal rather than being deleted")
+    cat = thm.the_aiding_agent_catalogue_read_by_the_computation()
+    assert "withdrawn" in cat[
+        "*** THE HARM SIDE IS NOW WIRED FOR THE ONE THAT WAS CHARGED NOWHERE ***"]
+
+
+def test_the_resupply_derivation_runs_against_the_barrier_finding_rather_than_with_it():
+    """The correction that matters most here: the barrier-state finding reopened the senolytic and
+    does NOT govern the subtracting class, because its substrate crosses on a carrier. A guard that
+    let the barrier argument spread to every row would be defending my enthusiasm, not the result."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    out = thm.the_resupply_rate_derived_and_swept()
+    derivation = out["*** THE DERIVATION, AND IT RUNS AGAINST THE BARRIER FINDING THAT OPENED THIS WORK ***"]
+    assert "NEVER THE LIMITING TERM FOR THIS CLASS IN EITHER STATE" in derivation
+    assert "saturable carrier" in derivation.lower()
+    assert thm.BRAIN_RECYCLES_THE_SUBSTRATE_CONSTITUTIVELY is True
+    governs = out["*** WHAT DOES GOVERN IT, AND IT IS WORSE THAN A BARRIER ***"]
+    assert "own product" in governs.lower()
+    assert "NAMED RATHER THAN ASSERTED" in governs, (
+        "which enzyme it is decides this, and the distinction must not be asserted away")
+    assert out["rate_entered_in_the_catalogue"] is False
+
+
+def test_the_resupply_prior_is_weighted_rather_than_flat_and_read_at_both_ends():
+    """A flat prior is generous, not neutral, when every finding behind it pushes one way."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    lo, hi = thm.RESUPPLY_SHARE_PRIOR
+    assert lo < hi
+    assert thm.RESUPPLY_PRIOR_MASS_ABOVE > 0.5, (
+        "the mass must sit on the side the evidence points to")
+    out = thm.the_resupply_rate_derived_and_swept()
+    assert "generous rather than neutral" in out["the_prior_and_why_its_mass_is_not_flat"]
+    both = out["the_verdict_at_both_ends_at_once"]
+    assert f"{hi:.2f}" in both and f"{lo:.2f}" in both
+    assert "NOT MONOTONE" in both
+
+
+def test_the_prose_census_is_computed_from_the_call_graph_and_not_typed():
+    """The census must match what the report's own call graph reaches, so a function wired in later
+    cannot leave the count stale. And it must be reported as a floor, since it searches vocabulary."""
+    import ast
+    import pathlib
+
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    core = pathlib.Path(thm.__file__).resolve().parent
+    calls = {}
+    for path in core.glob("*.py"):
+        src = path.read_text()
+        for node in ast.walk(ast.parse(src)):
+            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                seg = ast.get_source_segment(src, node) or ""
+                names = set()
+                for sub in ast.walk(ast.parse(seg) if seg else ast.Module(body=[], type_ignores=[])):
+                    if isinstance(sub, ast.Call):
+                        fn = sub.func
+                        if isinstance(fn, ast.Attribute):
+                            names.add(fn.attr)
+                        elif isinstance(fn, ast.Name):
+                            names.add(fn.id)
+                calls[f"{path.stem}.{node.name}"] = names
+    frontier = set()
+    for key, names in calls.items():
+        if key.startswith("current_position."):
+            frontier |= names
+    seen = set()
+    while frontier:
+        name = frontier.pop()
+        if name in seen:
+            continue
+        seen.add(name)
+        for key, names in calls.items():
+            if key.endswith("." + name):
+                frontier |= names
+    computed = {f for f in thm.FUNCTIONS_STATING_THE_EXCLUSION
+                if f.rsplit(".", 1)[1] in seen}
+    assert computed == set(thm.FUNCTIONS_STATING_IT_THAT_FEED_A_REPORTED_FIGURE), (
+        f"the stored census is stale: the call graph reaches {sorted(computed)}")
+    out = thm.where_the_withdrawn_exclusion_is_stated_in_prose()
+    assert "never a\nceiling" in out["what_this_check_cannot_do"] or \
+        "never a ceiling" in out["what_this_check_cannot_do"]
+
+
+def test_the_correction_does_not_reach_the_use_that_is_still_right():
+    """Sweeping every use of one argument together would loosen a bound that still holds. The
+    deposits row's floor is across the deposit's own surface, not across the blood-brain barrier."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    out = thm.where_the_withdrawn_exclusion_is_stated_in_prose()
+    both = out["*** THE TWO THAT FEED ONE, AND ONLY ONE OF THEM WAS WRONG ***"]
+    assert "CORRECTED IN PLACE" in both
+    assert "SURVIVES" in both
+    assert "not across the blood-brain barrier" in both or "own surface" in both
+    # And the correction must actually be in the function that carried the wrong claim.
+    covers = thm.what_covers_the_outer_parenchyma()
+    starvation = str(covers).lower()
+    assert "corrected in place" in starvation
+    assert "resupply" in starvation
