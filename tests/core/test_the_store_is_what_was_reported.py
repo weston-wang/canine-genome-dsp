@@ -3605,3 +3605,67 @@ def test_the_ranges_body_size_does_not_bound_are_named():
     for expected in ("PER KILOGRAM", "Gray", "intensive"):
         assert expected in text, f"the census must say why {expected!r} carries no body-size range"
     assert "ONE RANGE IN THE STORE WAS BOUNDED BY BODY SIZE" in text
+
+
+def test_the_givable_share_is_never_reported_without_the_count_of_dead_rows():
+    """THE NASTIEST THING FOUND TONIGHT: a maximum taken over the SURVIVING rows improves as the
+    survivors get fewer, so the givable share rises when brain tissue and the spine drop off the table.
+    IF THIS FIRES, RE-SCORE THE FINDING OVER THE SWEPT CEILING -- DO NOT LOOSEN THIS GUARD, because the
+    statistic, not the check, is what is defined over a filtered set."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    out = thm.which_bounds_can_only_fire_in_the_unflattering_direction()
+    rows = out["the_givable_share_with_the_count_of_dead_rows"]
+    for bed, row in rows.items():
+        assert "rows_already_failing_at_the_full_course" in row, (
+            f"the givable share at {bed} Gy is a maximum over surviving rows and is meaningless "
+            f"without the size of that set; re-score it, do not drop this assertion")
+    # the non-monotonicity itself, asserted so it cannot be quietly smoothed away
+    at74 = rows[74.0]["share_of_the_course_givable_with_no_row_lost"]
+    at80 = rows[80.0]["share_of_the_course_givable_with_no_row_lost"]
+    assert at80 > at74, (
+        "the artefact must stay visible: if this stops holding, either the sweep or the statistic has "
+        "changed and the finding needs re-deriving rather than re-asserting")
+    assert rows[80.0]["rows_already_failing_at_the_full_course"] > \
+        rows[74.0]["rows_already_failing_at_the_full_course"], (
+        "and the improvement must be accompanied by MORE dead rows, which is what makes it an artefact "
+        "rather than good news")
+
+
+def test_the_cliff_guards_identity_is_named_as_unable_to_fire_on_a_wrong_ceiling():
+    """The relayed check, landed. The cliff identity is correct arithmetic and cannot catch a ceiling
+    that is too high, and the ceiling's own provenance pushes it up. Asserts the blindness is stated
+    and that the repair was a sweep rather than a weaker identity."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    out = thm.which_bounds_can_only_fire_in_the_unflattering_direction()
+    blind = out["*** THE CLIFF TABLE IS COMPUTED FROM ALPHA_MAX AND EVERY GUARD ON IT IS AN IDENTITY "
+                "AGAINST THE SAME ALPHA_MAX ***"]
+    assert "CANNOT FIRE" in blind
+    assert "POINT THE SAME WAY" in blind, (
+        "the finding is that the input's uncertainty and the guard's blindness agree in direction")
+    repair = out["the_repair_that_is_not_loosening_the_guard"]
+    assert "THE GUARD IS NOT RELAXED" in repair
+    assert "identity was never the thing that was wrong" in repair
+
+    # the quoted headline must now be an interval, and its flattering end must be the one quoted before
+    swept = out["the_givable_share_with_the_count_of_dead_rows"]
+    spans = [r["share_of_the_course_givable_with_no_row_lost"]
+             for b, r in swept.items() if b <= 58.4]
+    assert max(spans) > min(spans) * 1.5, (
+        "across the canine palliative span alone the givable share must be shown to move materially, "
+        "or the sweep is decoration")
+
+
+def test_the_census_says_where_it_found_nothing_and_why_that_matters():
+    """A census that reports only its hits cannot be distinguished from one that was not run. Also
+    records WHY the three apparent instances were not instances, because that is the transferable part."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    text = thm.which_bounds_can_only_fire_in_the_unflattering_direction()[
+        "what_the_census_of_the_suite_found_and_did_not_find"]
+    assert "NOT A CLEAN INSTANCE" in text
+    assert "NEIGHBOURING ASSERTION" in text, (
+        "the reason the floors are protected is where the protection sits, not that it is absent")
+    assert "IDENTITY and not in a bound at all" in text, (
+        "the real instance was not of the shape the check was written for, and that must be recorded")

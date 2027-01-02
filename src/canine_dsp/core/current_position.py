@@ -141,6 +141,7 @@ def _the_two_axes_missed_entirely() -> dict:
     expo = thm.the_implied_exponent_censused_in_this_lines_own_products()
     oneaxis = thm.which_results_this_branch_holds_have_only_been_applied_on_one_axis()
     fluidpair = thm.the_fluid_rows_pair_priced_as_a_pair()
+    firing = thm.which_bounds_can_only_fire_in_the_unflattering_direction()
     sweeps = thm.the_two_relayed_checks_on_sweeps_and_on_body_size()
     gate = bir.the_gate_run_over_everything_standing()
     order = bir.the_order_of_work_checked()
@@ -198,6 +199,14 @@ def _the_two_axes_missed_entirely() -> dict:
         "the_exponent_table_assumes_where_on_the_curve_it_sits":
             expo["*** AND A CORRECTION TO THE TABLE ABOVE, WHICH ASSUMES WHAT IT IS TRYING TO "
                  "SHOW ***"],
+        "the_cliff_table_is_guarded_by_an_identity_that_cannot_fire":
+            firing["*** THE CLIFF TABLE IS COMPUTED FROM ALPHA_MAX AND EVERY GUARD ON IT IS AN IDENTITY AGAINST THE SAME ALPHA_MAX ***"],
+        "the_givable_share_swept_rather_than_read_at_its_flattering_end":
+            firing["*** WHAT THE HEADLINE BECOMES WHEN THE CEILING IS SWEPT RATHER THAN READ ***"],
+        "a_summary_statistic_that_improves_when_a_row_dies":
+            firing["*** AND A SUMMARY STATISTIC THAT IMPROVES WHEN A ROW DIES, WHICH IS WORSE THAN BEING WRONG ***"],
+        "what_the_firing_direction_census_found_and_did_not_find":
+            firing["what_the_census_of_the_suite_found_and_did_not_find"],
         "the_fluid_rows_pair_does_not_survive_as_a_pair":
             fluidpair["*** THE ANSWER: ON THE DEPOSITS-VISIBLE STRATUM THE FIELD IS NOT A COVERING AT ALL ***"],
         "and_the_second_covering_is_the_one_that_misses_the_window":

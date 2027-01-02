@@ -11057,3 +11057,44 @@ body size does *not* bound are named so the check is not re-run on them.
 
 COUNTS UNMOVED: 2 unresolvable / 2 by host biology / 1 by harm / 2 not deep enough / 1 by proof / 1 not
 reachable. Brain tissue remains OPEN, BY HOST BIOLOGY.
+
+## 2 JANUARY 2027, 07:25 — WHICH DIRECTION EACH BOUND CAN FIRE IN
+
+**THE RELAYED CHECK:** a one-sided bound can only fail one way, and it is usually blind in the flattering
+direction. Seventy-five one-sided numeric assertions in the suite were enumerated and read.
+
+**THE FLOORS ON FAVOURABLE SHARES ARE NOT THE INSTANCE, AND WHY IS THE TRANSFERABLE PART.** Each sits
+beside an assertion naming the unfavourable corner — the rim's closing share beside the share of the
+prior allowing no infusion at all, the marrow's beside the three ways that arithmetic flatters itself.
+**The upward protection was in a neighbouring assertion rather than in the bound**, so reading bounds one
+at a time would have returned three false instances and missed the real one.
+
+**THE REAL INSTANCE IS IN AN IDENTITY, NOT A BOUND.** A cliff is θ divided by the top of the admissible
+range, and every guard on the cliff table asserts `cliff == θ/0.48` to within 1e-12. **That cannot fire
+when 0.48 itself is too high.** The ceiling's own provenance pushes it up: it comes from a median time to
+progression against a delivered dose that was never reported, and under-delivery implies a *higher* alpha
+for the same result. A higher ceiling makes every cliff smaller, which says more of the course can be
+given up. **The input's uncertainty and the guard's blindness point the same way, and it is the
+flattering way.**
+
+**WHAT THE HEADLINE BECOMES WHEN THE CEILING IS SWEPT RATHER THAN READ.** Reported all night as "no row
+is lost down to 0.567 of the course". Swept over the delivered dose the anchoring course may have carried,
+the share that can be given up with no row lost runs **0.419 at 43.2 Gy, 0.214 at 58.4 — the top of the
+canine palliative span — and 0.004 at 74 Gy.** The quoted figure is the one at the flattering end of its
+own interval. The robustness of this table is not a property of the programme; it is a reading of an
+unreported dose.
+
+**AND A SUMMARY STATISTIC THAT IMPROVES WHEN A ROW DIES, WHICH IS WORSE THAN BEING WRONG.** At 80 Gy the
+givable share jumps back up to 0.386 from 0.004, because brain tissue and the spine have left the table
+entirely and the worst *surviving* cliff is now a row that was never in danger. Rows already failing at
+the full course go from 2 to 5. **A maximum taken over the survivors gets better as the survivors get
+fewer.** This number may never be reported without the count of dead rows beside it, and the repair is not
+a footnote: any statistic defined over a filtered set must carry the size of the set. Guarded, including
+an assertion that the non-monotonicity stays visible rather than being smoothed away.
+
+**THE REPAIR IS NOT A LOOSER GUARD.** The cliff identity stays, because it is the right check for the
+arithmetic; what is added is the sweep, so the reported share is an interval. If the new guards fire, the
+finding is re-scored over the swept ceiling — the identity was never the thing that was wrong.
+
+COUNTS UNMOVED: 2 unresolvable / 2 by host biology / 1 by harm / 2 not deep enough / 1 by proof / 1 not
+reachable.

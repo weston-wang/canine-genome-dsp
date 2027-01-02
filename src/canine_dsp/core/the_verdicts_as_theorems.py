@@ -7561,3 +7561,80 @@ def the_two_relayed_checks_on_sweeps_and_on_body_size() -> dict:
         },
         "the_logs_of_ceiling_deleted": logs_deleted,
     }
+
+
+# ------------------------------------------ which direction each bound can fire in, and the cliff table
+
+def which_bounds_can_only_fire_in_the_unflattering_direction() -> dict:
+    """Relayed from the spleen line correcting itself: A ONE-SIDED BOUND CAN ONLY FAIL ONE WAY AND IT IS
+    USUALLY BLIND IN THE FLATTERING DIRECTION. Run over this line's cliff table, which is where the
+    relay said to look, and it was right."""
+    lo, hi = ADMISSIBLE_ALPHA_PER_GY
+    swept = the_ceiling_swept_to_where_the_claim_dies_and_both_branches_checked()[
+        "the_ceiling_swept_over_the_delivered_dose"]
+
+    table, givable = {}, {}
+    for bed, row in swept.items():
+        a = row["ceiling_per_gy"]
+        cliffs = {site: theta / a for site, theta in THRESHOLDS_AT_THE_COURSE_OF_RECORD.items()}
+        live = [c for c in cliffs.values() if c <= 1.0]
+        dead = sum(1 for c in cliffs.values() if c > 1.0)
+        table[bed] = cliffs
+        givable[bed] = {"alpha_max": a,
+                        "share_of_the_course_givable_with_no_row_lost":
+                            (1.0 - max(live)) if live else None,
+                        "rows_already_failing_at_the_full_course": dead}
+
+    return {
+        "*** THE CLIFF TABLE IS COMPUTED FROM ALPHA_MAX AND EVERY GUARD ON IT IS AN IDENTITY AGAINST "
+        "THE SAME ALPHA_MAX ***": (
+            f"A cliff is theta divided by the top of the admissible range, so the guards assert "
+            f"cliff == theta / {hi} to within 1e-12. THAT CANNOT FIRE WHEN {hi} ITSELF IS TOO HIGH. "
+            f"And the ceiling's own provenance pushes it UP: it comes from a median time to "
+            f"progression against a delivered dose that was never reported, and UNDER-delivery implies "
+            f"a HIGHER alpha for the same result. A higher alpha_max makes every cliff SMALLER, which "
+            f"says more of the course can be given up. SO THE UNCERTAINTY IN THE CEILING AND THE "
+            f"BLINDNESS OF THE GUARD POINT THE SAME WAY, WHICH IS THE WAY THAT FLATTERS."),
+
+        "*** WHAT THE HEADLINE BECOMES WHEN THE CEILING IS SWEPT RATHER THAN READ ***": (
+            f"Reported all night as 'no row is lost down to 0.567 of the course'. Swept over the "
+            f"delivered dose the anchoring course may have carried, the share that can be given up "
+            f"with no row lost runs "
+            f"{givable[43.2]['share_of_the_course_givable_with_no_row_lost']:.3f} at 43.2 Gy, "
+            f"{givable[58.4]['share_of_the_course_givable_with_no_row_lost']:.3f} at 58.4 -- the top "
+            f"of the canine palliative span -- and "
+            f"{givable[74.0]['share_of_the_course_givable_with_no_row_lost']:.3f} at 74 Gy. The figure "
+            f"quoted is the one at the FLATTERING END of its own interval. THE ROBUSTNESS OF THIS "
+            f"TABLE IS NOT A PROPERTY OF THE PROGRAMME; IT IS A READING OF AN UNREPORTED DOSE."),
+
+        "*** AND A SUMMARY STATISTIC THAT IMPROVES WHEN A ROW DIES, WHICH IS WORSE THAN BEING WRONG ***":
+            (f"At 80 Gy the givable share JUMPS BACK UP to "
+             f"{givable[80.0]['share_of_the_course_givable_with_no_row_lost']:.3f} from "
+             f"{givable[74.0]['share_of_the_course_givable_with_no_row_lost']:.3f}, and it does so "
+             f"because brain tissue and the spine have left the table entirely: the worst SURVIVING "
+             f"cliff is now a row that was never in danger. The count of rows already failing goes "
+             f"from {givable[74.0]['rows_already_failing_at_the_full_course']} to "
+             f"{givable[80.0]['rows_already_failing_at_the_full_course']}. A MAXIMUM TAKEN OVER THE "
+             f"SURVIVORS GETS BETTER AS THE SURVIVORS GET FEWER. This number may never be reported "
+             f"without the count of dead rows beside it, and the repair is not a footnote: any "
+             f"statistic defined over a filtered set has to carry the size of the set."),
+
+        "the_repair_that_is_not_loosening_the_guard": (
+            "The cliff identity stays, because it is the right check for the arithmetic. What is added "
+            "is the SWEEP over the ceiling's provenance, so the reported share is an interval rather "
+            "than a reading at the flattering end. IF A GUARD BELOW FIRES, THE FINDING IS RE-SCORED "
+            "OVER THE SWEPT CEILING -- THE GUARD IS NOT RELAXED, because the identity was never the "
+            "thing that was wrong."),
+
+        "what_the_census_of_the_suite_found_and_did_not_find": (
+            "Seventy-five one-sided numeric assertions were enumerated and read. THE FLOORS ON "
+            "FAVOURABLE SHARES ARE NOT A CLEAN INSTANCE here, and the reason is worth keeping: each "
+            "sits beside an assertion naming the unfavourable corner -- the rim's share beside the "
+            "share of the prior allowing no infusion at all, the marrow's beside the three ways that "
+            "arithmetic flatters itself. THE UPWARD PROTECTION WAS IN A NEIGHBOURING ASSERTION RATHER "
+            "THAN IN THE BOUND, so reading bounds one at a time would have found three false "
+            "instances and missed the real one, which was in an IDENTITY and not in a bound at all."),
+
+        "the_cliffs_over_the_swept_ceiling": table,
+        "the_givable_share_with_the_count_of_dead_rows": givable,
+    }
