@@ -8800,3 +8800,53 @@ asserting a phrase that lives in the **constant's name** rather than in its valu
 The names here are deliberately long and declarative, which is what makes the phrase feel present when reading the
 module. The fix is always the same and is never to relax the guard. **A guard that reads its own variable name is
 checking the code it is written in, not the record it is meant to protect.**
+
+## M.208 -- THE DIVISOR QUESTION: THE DUTY IS A HARD-CODED LITERAL, INERT ON THE OPEN ROW, LIVE ON A CLOSED ONE
+
+The coordinator, relaying histiocyte's finding that their requirement is per-effector and so divides by a dose
+they had fixed: *"worth checking whether any of your requirements divide by a dose you are holding constant."*
+Stored as `lymphoma_duty_divisor.py`, one guard. Row open at M.147, open now. The audit is unchanged.
+
+**WHAT THE CODE DOES, READ RATHER THAN ASSUMED.** `score(ip, comp, doses, kill, *, burden)` has **no duty
+parameter** -- my runs passing `duty=1.0` were passing it to nothing. The real value is a literal inside the
+objective: `pool = J._pools(ip, kill, 0.4)`, at `lymphoma_clearing_objective.py` lines 47, 171, 244, 397 and 510
+plus `lymphoma_standard_audit.py:1944` -- **six call sites, none of which reads `J.CENTRAL["duty"]`**. That is the
+divisor defect the project instruction names outright: revising `CENTRAL["duty"]` today would change nothing the
+verdict path reads. There is also an asymmetry in the bracket itself -- `CENTRAL` and `LOW` are code (0.4, 0.15)
+while **0.7 exists only in the docstring**, so the high end cannot be swept by code reading the constants, which
+is why it had never been run.
+
+**THE POSITIVE CONTROL, AND IT IS WHY THIS SECTION CLAIMS NO LEVER.** The first sweep was flat -- 0.14658 at duty
+0.15, 0.40, 0.70 and 1.00. **A flat sweep is exactly the shape of a patch that did not take**, and spleen's rule
+is that a guard whose spread comes from a different input than the one it claims to sweep cannot fail, so the
+agents' duty fields were printed at each setting before concluding anything. `_pools` applies duty only where
+`"CAR-T" in name` **and** `IT in name`; the B CNS programme's CAR-T is the *systemic-named* tandem construct, so
+the branch never fires and its duty stays 1.0000 throughout -- the programme's intraventricular member is an
+**antibody**. **The flatness is real.** Across all four stored programmes the duty argument reaches exactly one
+agent: the CD5+CD7 dual-target intraventricular CAR-T, on the T CNS row. **So for the open row the answer is no**
+-- the requirement divides by a held-constant duty that is inert here, rule 11's inert-placeholder category with
+the code path named.
+
+**WHERE IT IS NOT INERT, AND IT WAS NEVER REPORTED. The T CNS closure is not robust across the line's own duty
+bracket:** req **0.12311 OPEN at 0.15**, 0.08457 CLOSES at 0.40, 0.06147 CLOSES at 0.70, against the 0.11900
+floor. Provenance read at source (`docs/universe/SWEEP_cart_human.md`, the docstring's named source): *"CSF-
+delivered single dose | ~14 d (7-28 d) | TRANSFER (solid tumours only) | CSF peak d1-7, cytokines baseline
+<2 wk"*. So 0.15 is a legitimate bracket end reflecting variation in a small solid-tumour series, **not** an
+evidence-censoring bound -- which matters, because the instruction forbids a reading at a censoring bound and
+*requires* a reading at the ends of a real window.
+
+**WHY THIS IS ROBUSTNESS AND NOT A VERDICT CHANGE:** `failing()` returns exactly one item after this work, the
+B CNS row, and `wrongly_reported_as_gaps()` nine -- unchanged. The computed verdict for T CNS is closed, at the
+central reading it has always used. **Why it does not go to the user now:** rule 19(a), where a row's state has
+not changed, say that and nothing more. T CNS was closed when reported and is closed now. This is the **second**
+thin spot found on that row today (M.204: it clears by 0.00024 with the closer removed), and two robustness notes
+on a standing closure are exactly the back-and-forth the rule exists to prevent. **They go together, once, when
+that row is next reported.** What would go up immediately is any correction taking T CNS below the floor *at the
+central reading*.
+
+**A PREMISE I COULD NOT LOCATE, recorded rather than acted on or dropped.** The coordinator also wrote that "your
+half-dose cytarabine gain is the same shape". **I cannot find that gain on this line** -- M.192 swept the tandem
+CAR-T's dose, not cytarabine, and found it monotonically worse; no section this stretch banked such a gain. It may
+belong to another line. The underlying rule is accepted and already this line's: nothing may be credited to an
+agent the programme no longer gives, and its mirror, nothing may be freed by a removal without re-scoring what the
+removal uncovered.
