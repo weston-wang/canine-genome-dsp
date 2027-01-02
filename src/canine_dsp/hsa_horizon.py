@@ -731,8 +731,24 @@ CORNER_REQUIREMENT = {
                  "the growth rate for 18 months, or 1.6 times for 12 months (90% of the corner; "
                  "1.9 and 2.6 times for 99%). Kill above growth means the tumour shrinks on that "
                  "agent alone, so the test in a trial is durable regression of measurable disease.",
+    # P85, 2027-01-02. WAS "... Heart, liver, kidney, gut, skin and nerve have room." FOUR OF THOSE
+    # SIX ARE CHARGEABLE AND TWO HAVE NO METER: LOADS carries nine organs (bladder, circulation,
+    # gut, heart, immune, inflammation, kidney, liver, marrow) and NEITHER SKIN NOR NERVE IS AMONG
+    # THEM. An organ that cannot be charged trivially "has room", so naming it as headroom states a
+    # property of the ledger as though it were a property of the dog. A TRAP SET RATHER THAN SPRUNG:
+    # the only CORNER_SCREEN entry invoking it (pegylated liposomal doxorubicin, "limiting organ is
+    # skin, not heart, so the organ fits") is refused on RATE, so no live verdict turns on it. It is
+    # recorded because it matters PROSPECTIVELY and on the row that is open: an agent whose evidence
+    # of reaching normal brain IS A FUNCTIONAL NEURONAL CHANGE -- which is exactly the arrival
+    # evidence behind this row's second closer (GSK-J4 altering NR2A and its current in normal mPFC,
+    # Li 2018, PMID 30165076) -- would be charged to "nerve" and would pass the organ test VACUOUSLY.
+    # Relayed from a line whose best-shaped candidate was refused by its own access evidence, the
+    # trialists having stated that the CNS events WERE their proof of barrier penetration.
     "limiting_organ": "not circulation (0.20 used) and not inflammation (0.23 used). Heart, liver, "
-                      "kidney, gut, skin and nerve have room.",
+                      "kidney and gut have room AND ARE CHARGEABLE. Skin and nerve HAVE NO METER IN "
+                      "THIS LEDGER, so nothing may be concluded about their headroom either way; an "
+                      "agent limited by either passes the organ test vacuously.",
+    "organs_with_no_meter": ("skin", "nerve"),
     "consequence": "every agent that only slows growth is excluded by definition, whatever its "
                    "organ: a brake never brings the kill above growth.",
 }

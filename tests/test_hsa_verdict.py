@@ -3514,3 +3514,43 @@ def test_the_alkylator_kill_is_unscored_because_its_figure_is_an_identity():
     assert "350" in entry["the_schedule_axis__ALREADY_IN_THE_RECORD_NOT_NEWLY_SEARCHED"][
         "the_real_window_is_a_cumulative_cap"]
     assert pharmacology.CCNU_DURATION_LIMIT["cumulative_dose_cap_mg_per_m2"] == 350.0
+
+
+def test_no_organ_is_credited_with_headroom_unless_the_ledger_can_charge_it():
+    """P85. An organ that cannot be charged trivially 'has room', so naming it as headroom states a
+    property of the LEDGER as though it were a property of the dog.
+
+    This asserts the why: every organ that CORNER_REQUIREMENT credits with room must be an organ
+    LOADS can actually charge, and any organ without a meter must be declared as such rather than
+    listed alongside the real ones. It is this line's recurring defect -- a constraint the gate does
+    not check is not a constraint -- in the organ axis.
+
+    Latent rather than sprung when written: the one CORNER_SCREEN entry invoking the organ clause is
+    refused on rate. It is guarded because it matters prospectively, on the row that is open, for any
+    agent whose evidence of reaching normal brain is itself a functional neuronal change.
+    """
+    from canine_dsp import hsa_horizon as H
+
+    chargeable = {organ for _agent, organ in H.LOADS}
+    claim = H.CORNER_REQUIREMENT["limiting_organ"]
+    no_meter = set(H.CORNER_REQUIREMENT["organs_with_no_meter"])
+
+    # the declared meterless organs must really have no meter -- otherwise the disclaimer is stale.
+    for organ in no_meter:
+        assert organ not in chargeable, (
+            f"{organ!r} is declared to have no meter but LOADS can charge it; the disclaimer is "
+            "stale and would now understate the available headroom")
+
+    # every organ the claim credits with room must be chargeable.
+    for organ in sorted(chargeable | no_meter):
+        if f"{organ} have room" in claim or f"{organ} has room" in claim:
+            assert organ in chargeable, (
+                f"{organ!r} is credited with headroom but the ledger cannot charge it, so the claim "
+                "is vacuous")
+
+    # and the meterless ones must be named as meterless wherever they appear in the claim.
+    for organ in sorted(no_meter):
+        if organ in claim:
+            assert "NO METER" in claim.upper(), (
+                f"{organ!r} appears in the limiting-organ claim without the ledger's inability to "
+                "charge it being stated in the same breath")

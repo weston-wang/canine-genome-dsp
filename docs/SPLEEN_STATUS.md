@@ -10390,3 +10390,35 @@ block along with the plant. The guard and the wiring survived only because they 
 The correct rule is narrower and has an order in it: **commit first, then plant, then restore** — at
 which point `git checkout --` is exactly right, because the committed state now contains the work.
 Propagated as a correction, because P83's version was relayed.
+
+### P85. Two organs are credited with headroom that the ledger cannot charge
+
+Relayed from a line whose best-shaped candidate — a marrow-sparing, non-division-gated proteasome
+inhibitor — was refused **by its own access evidence**: the trialists stated that the CNS adverse
+events *were* their proof of barrier penetration, so the measurement that qualified the agent is the
+one that refused it. Their transferable point is that on a row where the CNS axis is near-spent,
+searching for a drug that crosses is searching for the thing that refuses it.
+
+Checked here, and this line has the mirror problem rather than that one. `hsa_horizon.LOADS` carries
+nine chargeable organs — bladder, circulation, gut, heart, immune, inflammation, kidney, liver, marrow
+— and **there is no nervous-system axis at all**. Yet `CORNER_REQUIREMENT["limiting_organ"]` read
+"Heart, liver, kidney, gut, skin and nerve have room": four of those six are chargeable and two have no
+meter. An organ that cannot be charged trivially "has room", so naming it as headroom states a
+property of the ledger as though it were a property of the dog.
+
+**A trap set rather than sprung.** The only `CORNER_SCREEN` entry that invokes the organ clause —
+pegylated liposomal doxorubicin, "limiting organ is skin, not heart, so the organ fits" — is refused on
+**rate**, so no live verdict turns on it. It is recorded and guarded because it matters prospectively
+and on the row that is open: an agent whose evidence of reaching normal brain *is a functional neuronal
+change* would be charged to "nerve" and would pass the organ test vacuously. That is precisely the
+arrival evidence behind this row's second closer — according to PubMed, Li et al. 2018,
+*Neuropharmacology* 141:113-125, PMID 30165076, [DOI](https://doi.org/10.1016/j.neuropharm.2018.08.030),
+read in full, where GSK-J4 given systemically altered NR2A and its current in normal mPFC with no
+tumour and no breach. The same measurement is the row's arrival evidence and the row's unpriced harm.
+
+Repaired by naming what has no meter instead of listing it beside the real organs, and guarded: every
+organ credited with room must be one `LOADS` can charge, and a meterless organ must be declared
+meterless wherever it appears in the claim. This line's recurring defect — a constraint the gate does
+not check is not a constraint — in the organ axis.
+
+**The row does not move: open on delivery with one closer, before and now.**
