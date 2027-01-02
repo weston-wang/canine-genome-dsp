@@ -269,6 +269,7 @@ DECLARED: dict[str, str] = {    "the_verdicts_as_theorems.the_sensitiser_reconci
     "the_verdicts_as_theorems.the_consumption_map_rotted_and_the_rot_reversed_its_conclusion": "TOXICITY",
     "the_verdicts_as_theorems.the_brief_stated_a_refusal_where_the_model_computes_a_derate": "TOXICITY",
     "the_verdicts_as_theorems.a_stratum_read_off_imaging_is_not_a_test_gated_entry": "RESIDUAL_BURDEN",
+    "the_verdicts_as_theorems.the_arginine_routes_missing_rate_is_not_missing_it_is_measured_at_zero": "POTENCY_AND_EXPOSURE",
     "the_late_cost_priced.the_fractionation_solved": "RADIOSENSITIVITY",
     "the_late_cost_priced.the_operation_scored_in_and_out": "RESIDUAL_BURDEN",
     "the_late_cost_priced.both_readings_of_the_ceiling": "RADIOSENSITIVITY",

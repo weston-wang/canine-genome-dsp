@@ -4952,3 +4952,46 @@ def test_a_burden_stratum_off_imaging_is_distinguished_from_a_treatment_gate():
     assert "0.005351" in slip, (
         "the requirement is a fraction of targets per day, not the log rate; that number is the thing "
         "three wrong reconstructions today all got wrong")
+
+
+def test_the_arginine_monotherapy_rate_is_zero_by_mechanism_and_the_pair_carries_its_charge_upward():
+    """The swept potency of 0.05-0.20/day was borrowed from the tumour classes where arginine deprivation
+    kills alone. In sarcoma it is cytostasis. Asserts the contradiction reached the forward register
+    rather than only the theorem layer, that the pair is a separate entry with no rate entered, and that
+    its charge is recorded as raised rather than lowered.
+    """
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    from canine_dsp.core import the_evidence_register as reg
+
+    solo = reg.FORWARD["arginine depletion"]
+    assert "CYTOSTASIS, NOT KILL" in solo["rate"], (
+        "the contradiction must sit on the entry whose rate it contradicts, not only in a theorem; an "
+        "optimiser reads the register")
+    assert "0.05-0.20/day IS CONTRADICTED" in solo["rate"], (
+        "name the figure being withdrawn, or the next pass re-enters it")
+    assert "access 0.30-1.00 unchanged" in solo["rate"], (
+        "only the potency is contradicted; the dependency still never has to arrive, and collapsing both "
+        "would overstate the correction")
+
+    pair = next(k for k in reg.FORWARD if "autophagy block" in k)
+    entry = reg.FORWARD[pair]
+    assert "NO RATE IS ENTERED AND NONE IS AVAILABLE" in entry["rate"], (
+        "day-3 death fraction and 24-day tumour volume are not logs per day in parenchyma; an entered "
+        "rate here would be the assumed figure this line has withdrawn twice")
+    assert "CHARGED HIGHER, NOT LOWER" in entry["rate"], (
+        "necroptosis is lytic and this row's coupling makes parenchymal inflammation the mechanism, so "
+        "the charge rises; a forward entry that only improves is the shape to distrust")
+    assert "only 4 of 12" in entry["rate"], (
+        "the canine panel disagrees with the human prevalence and that runs against the transfer; it "
+        "must travel with the entry")
+    assert "5-aza" in entry["rate"], "the barred co-medication belongs on the entry, not in prose"
+
+    out = thm.the_arginine_routes_missing_rate_is_not_missing_it_is_measured_at_zero()
+    settled = next(v for k, v in out.items() if "IT IS CYTOSTASIS" in k)
+    assert "NO EVIDENCE OF CELL DEATH IN ANY OF THE CELL LINES TESTED" in settled, (
+        "the finding is an absence of the quantity, not a small value of it, which is why no better "
+        "figure overturns it")
+    enabler = out["why_it_is_the_autophagy_block_and_not_a_chloroquine_oddity"]
+    assert "ATG5" in enabler and "ATG7" in enabler, (
+        "the genetic substitutions are what make the second member a function rather than a molecule; "
+        "without them the pair rests on chloroquine's own brain access")

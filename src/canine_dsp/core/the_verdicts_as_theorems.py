@@ -7824,8 +7824,8 @@ def the_interstitial_route_scored_against_brain_tissue() -> dict:
 #: 100 rather than 99 because the census function below is itself one of them, and it is reached.
 #: That is the only legitimate reason this number moves; every other movement means a proposition
 #: was added or lost and the census must be re-run rather than the constant edited.
-PUBLIC_THEOREMS = 123
-THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 123
+PUBLIC_THEOREMS = 124
+THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 124
 THEOREMS_STILL_OWED_A_CONSUMER = 0
 
 
@@ -9309,6 +9309,99 @@ def a_stratum_read_off_imaging_is_not_a_test_gated_entry() -> dict:
         "closes_nothing": (
             "No row moves. One rule question answered with a distinction, one column verified live, one "
             "arithmetic slip of mine caught by the control rather than published."),
+    }
+
+
+def the_arginine_routes_missing_rate_is_not_missing_it_is_measured_at_zero() -> dict:
+    """The derate result left arginine depletion agent-limited with a nearly free axis, so the one
+    quantity in the way was its kill rate. Searched for it and found it -- measured, in sarcoma
+    specifically, and approximately zero for the agent alone. Which turned out to be the better half of
+    the finding, because the same papers name what makes it lethal, and both members are already here.
+
+    According to PubMed: PMID 27735949, DOI 10.1038/cddis.2016.232 (Bean et al., Cell Death Dis 2016,
+    PMC5133958, READ IN FULL); corroborated by PMID 39898973, DOI 10.1158/1078-0432.CCR-24-2548 and
+    PMID 37339179, DOI 10.1158/1078-0432.CCR-22-2642 (both Van Tine group); PMID 28122247, DOI
+    10.1016/j.celrep.2016.12.077; and PMID 27683125, DOI 10.18632/oncotarget.12225 (National Cancer
+    Center Hospital and Juntendo, Tokyo) and PMID 23549872, DOI 10.1158/1078-0432.CCR-12-2641
+    (Kaohsiung Chang Gung, Taiwan). English, Japanese and Chinese groups searched.
+    """
+    return {
+        "*** THE RATE IS NOT MISSING. IT IS MEASURED, IN SARCOMA, AND IT IS CYTOSTASIS ***": (
+            "Fifteen sarcoma cell lines, ADI-PEG20 across 0.01 to 1 ug/ml over three days: 'Propidium "
+            "iodide staining and FACS analysis revealed NO EVIDENCE OF CELL DEATH IN ANY OF THE CELL "
+            "LINES TESTED'. Reduced BrdU incorporation, reduced S-phase entry, static cell counts that "
+            "DID NOT DECREASE. The authors' own word is cytostasis. In vivo the xenografts still GREW: "
+            "'a slow and small increase in tumor size was observed over time'. AND THE ARREST IS ITSELF "
+            "TEMPORARY -- ASS1 was re-expressed in FIVE OF FIVE resistant tumours after two months. "
+            "THIS LINE'S RECORD THAT THE ROUTE SUPPLIES NO ADMISSIBLE KILL RATE IS CORRECT, AND IT NOW "
+            "HAS A MECHANISM REASON RATHER THAN AN ABSENCE OF DATA. Under this project's first rule -- "
+            "arrest is not kill, and holding earns nothing -- the route closes nothing ALONE at any dose, "
+            "and no better figure overturns that, because the measurement is of the wrong quantity being "
+            "absent rather than of a small one."),
+
+        "*** AND IT IS SPECIFIC TO THIS TUMOUR CLASS, WHICH IS WHY A CLASS TRANSFER WOULD HAVE LIED ***": (
+            "The same paper contrasts sarcoma with the auxotrophic tumours where the single agent IS "
+            "lethal -- T-lymphoblastic leukaemia, melanoma, small-cell lung, prostate, breast, "
+            "mesothelioma -- and prostate dies by chromatophagy. SO A KILL RATE BORROWED FROM THE "
+            "ARGININE-DEPRIVATION CLASS AT LARGE WOULD HAVE BEEN BORROWED FROM THE TUMOURS WHERE IT "
+            "WORKS. The thing that differs is not potency but FATE: sarcoma sustains autophagy until it "
+            "reprograms. A transfer across species would have been labelled here; a transfer across "
+            "TUMOUR CLASS inside one species would not have been, and it was the one that mattered."),
+
+        "*** THE PAIR THAT DOES KILL, AND BOTH MEMBERS ARE ALREADY IN THIS CATALOGUE ***": (
+            "Arginine starvation makes the cell DEPEND on autophagy; chloroquine blocks completion of the "
+            "autophagolysosome; neither alone kills and together they do. SK-LMS-1: either agent alone "
+            "retarded growth with NO significant cell death, the combination reduced cell count by day 3 "
+            "(P=0.001) and caused extensive death (P<0.001). In vivo, MNNG/HOS xenografts, chloroquine "
+            "60 mg/kg daily and ADI-PEG20 320 IU/m2 biweekly for 24 days: SINGLE-AGENT CHLOROQUINE HAD "
+            "NO EFFECT AT DOSES EFFECTIVE IN OTHER TUMOURS, ADI-PEG20 alone delayed growth, THE "
+            "COMBINATION REDUCED TUMOUR VOLUME (P<0.001). "
+            "*** AND THIS BRANCH ALREADY HOLDS BOTH, EACH SCORED ALONE AND EACH FOUND INERT: arginine "
+            "depletion with no enterable rate, and hydroxychloroquine reaching no reported claim at all. "
+            "BOTH JUDGEMENTS ARE CORRECT AND THE PAIR IS PUBLISHED SYNTHETIC LETHAL. A CATALOGUE THAT "
+            "SCORES AGENTS ONE AT A TIME CANNOT SEE THIS, NOT BECAUSE A FIGURE IS WRONG BUT BECAUSE THE "
+            "OBJECT IT SCORES IS THE WRONG OBJECT. ***"),
+
+        "why_it_is_the_autophagy_block_and_not_a_chloroquine_oddity": (
+            "Three independent substitutions reproduce it: pepstatin A with E64D (different inhibitors, "
+            "same step), and shRNA knockdown of ATG5 and of ATG7 -- genetic, no drug at all. Each gives "
+            "significant death with ADI-PEG20 and none alone. SO THE SECOND MEMBER IS A FUNCTION, NOT A "
+            "MOLECULE, which matters because it means the pair does not stand on chloroquine's own "
+            "brain access. The death is NECROPTOSIS: necrostatin protects better than ZVAD, shRIP1 and "
+            "shRIP3 protect, and RIP1 co-immunoprecipitates RIP3 with caspase 8 reduced. Starvation "
+            "itself depletes cIAP1, caspase 3 and caspase 8, which is WHY the primed death is necroptotic "
+            "-- the first member does not merely supply stress, it selects the death pathway."),
+
+        "*** WHAT RUNS AGAINST IT, STATED RATHER THAN DISCOUNTED ***": (
+            "(1) NECROPTOSIS IS LYTIC AND INFLAMMATORY. This row's own coupling is that killing inside "
+            "parenchyma releases cytokines into parenchyma AS THE MECHANISM, so a necroptotic killer is "
+            "WORSE on that axis than an apoptotic one, not neutral. THE CHARGE GOES UP. "
+            "(2) THE CANINE PANEL DISAGREES WITH THE HUMAN PREVALENCE AND IT RUNS AGAINST THE TRANSFER: "
+            "606 of 701 human sarcomas (86.4%) across 45 histologies carry no ASS1 signal and 13 of 15 "
+            "lines are ASS1-low, while THIS LINE'S OWN 12-LINE CANINE PANEL HAD ONLY 4 OF 12 FAIL IN "
+            "ARGININE-FREE MEDIUM. Stated as a discrepancy rather than smoothed. The recorded reason "
+            "there was trace nutrient below detection, which would mean the panel UNDERSTATES auxotrophy "
+            "-- but that is an explanation this line wrote, not a measurement, and the unfavourable "
+            "reading is that canine histiocytic sarcoma is simply less auxotrophic. "
+            "(3) NO RATE IS ENTERED AND NONE IS AVAILABLE: the readout is death fraction at day 3 by "
+            "propidium iodide and tumour volume at 24 days, neither of which is logs per day in brain "
+            "parenchyma. The xenografts are SUBCUTANEOUS FLANK, not intracranial. "
+            "(4) A NEGATIVE INTERACTION TO RECORD: 5-aza-2'-deoxycytidine ACCELERATES ASS1 re-expression "
+            "and abrogated the effect, so a demethylating agent must never be co-given on this route. "
+            "Two lines in the same paper died on that combination, which is the opposite of protection."),
+
+        "what_it_changes_and_what_it_does_not": (
+            "THE ROW DOES NOT CLOSE. What it gains is a forward pair whose failure mode is UNRELATED to "
+            "the suppression fold both open rows currently rest on -- this project prices that above a "
+            "better figure for the first closer -- with in vivo evidence, both members already in hand, "
+            "and a nearly free axis for the first member (derate 0.952, costing 0.039 of 0.558). WHAT IT "
+            "ALSO DOES IS STOP A SEARCH: the arginine route's kill rate will not be found, because the "
+            "agent alone does not kill this class of tumour, and that is settled rather than open."),
+
+        "closes_nothing": (
+            "No row moves and no count moves. One open quantity is settled at zero with a mechanism, one "
+            "forward pair is added with its charge raised rather than lowered, and one co-medication is "
+            "barred."),
     }
 
 

@@ -135,9 +135,49 @@ FORWARD: dict[str, dict] = {
                                "soft tissue from 79% to 86% of the arrest prior and the uvea 73% to "
                                "82%, WITH NO CHANGE TO THE CENTRAL MARGIN -- the gain is in the share "
                                "of the prior, which a margin-maximising optimiser cannot see.",
-        "rate": "DERIVED and swept, never credited; potency 0.05-0.20/day, access 0.30-1.00.",
+        "rate": "*** THE SWEPT POTENCY OF 0.05-0.20/day IS CONTRADICTED FOR THE AGENT ALONE, 2027-01-02. "
+                "MEASURED IN SARCOMA: CYTOSTASIS, NOT KILL. Fifteen sarcoma lines, ADI-PEG20 to 1 ug/ml "
+                "over three days -- 'no evidence of cell death in any of the cell lines tested', static "
+                "counts, reduced S-phase entry, and xenografts that still grew, with ASS1 re-expressed in "
+                "5 of 5 resistant tumours at two months (PMID 27735949, DOI 10.1038/cddis.2016.232, read "
+                "in full; corroborated PMID 39898973, PMID 27683125, PMID 23549872). The class IS lethal "
+                "alone in leukaemia, melanoma, small-cell lung, prostate and mesothelioma, so the sweep "
+                "was borrowing from the tumours where it works. THE MONOTHERAPY RATE IS ZERO BY "
+                "MECHANISM, not small and unmeasured, and arrest is not kill. DERIVED and swept for the "
+                "PAIRED route only; access 0.30-1.00 unchanged, since the dependency still never has to "
+                "arrive. ***",
         "kept_by": "core/metabolic.py",
     },
+    "arginine depletion paired with an autophagy block (starve, then forbid the survival route)": {
+        "why_it_can_be_built": "Both members exist and BOTH ARE ALREADY IN THIS LINE'S CATALOGUE, each "
+                               "scored alone and each correctly found inert -- arginine depletion with no "
+                               "enterable rate, hydroxychloroquine reaching no claim at all. ADI-PEG20 is "
+                               "in phase 3; chloroquine and hydroxychloroquine are licensed. And the "
+                               "second member is A FUNCTION RATHER THAN A MOLECULE: pepstatin A with "
+                               "E64D, and genetic knockdown of ATG5 or of ATG7, each reproduce the death "
+                               "with no chloroquine present, so the pair does not stand on one drug's "
+                               "brain access (PMID 27735949, DOI 10.1038/cddis.2016.232, read in full).",
+        "what_it_would_close": "NOTHING YET, AND IT IS HERE BECAUSE ITS FAILURE MODE IS UNRELATED TO THE "
+                               "SUPPRESSION FOLD BOTH OPEN ROWS REST ON. What is demonstrated: neither "
+                               "agent alone kills, the pair kills (cell count P=0.001, death P<0.001 at "
+                               "day 3), and in vivo the combination reduced tumour volume (P<0.001) where "
+                               "chloroquine alone did nothing and ADI-PEG20 alone only delayed growth. "
+                               "Death is NECROPTOTIC -- necrostatin and shRIP1/shRIP3 protect, RIP1 "
+                               "co-precipitates RIP3 -- because starvation itself depletes cIAP1, caspase "
+                               "3 and caspase 8, so the first member SELECTS the death pathway rather "
+                               "than merely supplying stress.",
+        "rate": "NO RATE IS ENTERED AND NONE IS AVAILABLE: the readouts are death fraction at day 3 by "
+                "propidium iodide and tumour volume at 24 days, neither of which is logs per day in brain "
+                "parenchyma, and the xenografts are SUBCUTANEOUS FLANK rather than intracranial. "
+                "CHARGED HIGHER, NOT LOWER: necroptosis is lytic and inflammatory, and this row's own "
+                "coupling is that killing inside parenchyma releases cytokines into parenchyma AS the "
+                "mechanism, so a necroptotic killer is worse on that axis than an apoptotic one. "
+                "AGAINST THE TRANSFER: 606 of 701 human sarcomas across 45 histologies carry no ASS1 "
+                "signal and 13 of 15 lines are ASS1-low, while this line's own 12-line CANINE panel had "
+                "only 4 of 12 fail in arginine-free medium -- stated as a discrepancy rather than "
+                "smoothed. BARRED CO-MEDICATION: 5-aza-2'-deoxycytidine accelerates ASS1 re-expression "
+                "and abrogates the effect.",
+        "kept_by": "core/metabolic.py"},
     "CSF1R inhibition": {
         "why_it_can_be_built": "Licensed today, and CSF1R is the lineage receptor of the macrophage "
                                "and histiocyte lineage, which is the lineage this tumour IS.",

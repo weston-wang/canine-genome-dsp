@@ -568,6 +568,76 @@ is also why age is not an input to this search at all.
   concentration, with a pan-caspase rescue (PMID 39204194). The permitted-endpoint list was too
   NARROW, not wrong.
 
+## 2027-01-02 17:40 -- THE METABOLIC ROUTE'S MISSING RATE IS NOT MISSING. IT IS MEASURED, AND IT IS ZERO.
+
+The derate result left arginine depletion agent-limited with a nearly free axis, so the one quantity in the
+way was its kill rate. Searched for it and found it -- measured, in sarcoma specifically, and approximately
+zero for the agent alone. Which turned out to be the better half, because the same papers name what makes it
+lethal, and both members are already here.
+
+According to PubMed: PMID 27735949, [DOI](https://doi.org/10.1038/cddis.2016.232) (Bean et al., *Cell Death
+Dis* 2016, PMC5133958, **read in full**), corroborated by PMID 39898973,
+[DOI](https://doi.org/10.1158/1078-0432.CCR-24-2548); PMID 37339179,
+[DOI](https://doi.org/10.1158/1078-0432.CCR-22-2642); PMID 28122247,
+[DOI](https://doi.org/10.1016/j.celrep.2016.12.077); PMID 27683125,
+[DOI](https://doi.org/10.18632/oncotarget.12225) (National Cancer Center Hospital and Juntendo, Tokyo); and
+PMID 23549872, [DOI](https://doi.org/10.1158/1078-0432.CCR-12-2641) (Kaohsiung Chang Gung, Taiwan). English,
+Japanese and Chinese groups searched.
+
+**The rate is cytostasis.** Fifteen sarcoma cell lines, ADI-PEG20 across 0.01 to 1 µg/ml over three days:
+"Propidium iodide staining and FACS analysis revealed **no evidence of cell death in any of the cell lines
+tested**". Reduced BrdU incorporation, reduced S-phase entry, static counts that did not decrease. In vivo
+the xenografts still grew -- "a slow and small increase in tumor size was observed over time" -- and the
+arrest is itself temporary, with ASS1 re-expressed in **five of five** resistant tumours at two months. This
+line's record that the route supplies no admissible kill rate is correct, and now has a mechanism reason
+rather than an absence of data. Arrest is not kill, so the route closes nothing alone at any dose, and no
+better figure overturns it, because what is measured is the **absence of the quantity** rather than a small
+value of it.
+
+**And a class transfer would have lied.** The same paper contrasts sarcoma with the auxotrophic tumours where
+the single agent *is* lethal -- T-lymphoblastic leukaemia, melanoma, small-cell lung, prostate, breast,
+mesothelioma. The swept 0.05–0.20/day on this line's forward entry was borrowing from the tumours where it
+works. A transfer across species would have been labelled here; a transfer across **tumour class within one
+species** would not have been, and it was the one that mattered.
+
+**The pair that does kill, and both members are already in this catalogue.** Arginine starvation makes the
+cell depend on autophagy; blocking completion of the autophagolysosome removes the survival route. Neither
+alone kills and together they do: cell count down by day 3 (P=0.001), extensive death (P<0.001), and in vivo
+at chloroquine 60 mg/kg daily with ADI-PEG20 320 IU/m² biweekly for 24 days the combination reduced tumour
+volume (P<0.001) where **chloroquine alone did nothing at doses effective in other tumours** and ADI-PEG20
+alone only delayed growth. This branch already holds both, each scored alone and each correctly found inert
+-- arginine depletion with no enterable rate, hydroxychloroquine reaching no reported claim at all. **Both
+judgements are right and the pair is published synthetic lethal.** A catalogue that scores agents one at a
+time cannot see this, not because a figure is wrong but because the object it scores is the wrong object.
+
+**The second member is a function, not a molecule.** Pepstatin A with E64D, and genetic knockdown of ATG5 or
+of ATG7, each reproduce the death with no chloroquine present -- so the pair does not stand on one drug's
+brain access. The death is necroptotic: necrostatin protects better than ZVAD, shRIP1 and shRIP3 protect, and
+RIP1 co-precipitates RIP3 with caspase 8 reduced. Starvation itself depletes cIAP1, caspase 3 and caspase 8,
+which is *why* the primed death is necroptotic -- the first member selects the death pathway rather than
+merely supplying stress.
+
+**What runs against it, stated rather than discounted.** Necroptosis is lytic and inflammatory, and this
+row's own coupling is that killing inside parenchyma releases cytokines into parenchyma *as* the mechanism,
+so a necroptotic killer is **worse** on that axis, not neutral -- the charge goes up. The canine panel
+disagrees with the human prevalence and it runs against the transfer: 606 of 701 human sarcomas across 45
+histologies carry no ASS1 signal and 13 of 15 lines are ASS1-low, while this line's own 12-line **canine**
+panel had only 4 of 12 fail in arginine-free medium. No rate is entered and none is available -- the readouts
+are a day-3 death fraction and a 24-day tumour volume in a **subcutaneous flank** xenograft. And one
+co-medication is now barred: 5-aza-2'-deoxycytidine accelerates ASS1 re-expression and abrogates the effect.
+
+**The row does not close.** What it gains is a forward pair whose failure mode is unrelated to the
+suppression fold both open rows rest on, with in vivo evidence and both members in hand. What it also does is
+stop a search: the arginine route's kill rate will not be found, because the agent alone does not kill this
+class of tumour.
+
+Two guards of this line's own failed on the new entry and were re-pointed at their reasons rather than their
+shapes -- one required a forward rate to be labelled "derived" or "swept" and so **rejected an entry that
+enters no rate at all**, which is stricter.
+
+295 guards pass. No row moved and no count moved.
+
+
 ## 2027-01-02 17:05 -- THREE RELAYED CHECKS: A DISTINCTION, A CLEAN COLUMN, AND A SLIP CAUGHT
 
 **Nothing here waits on a scan, and the reason is structural.** The spleen line found and withdrew an agent
