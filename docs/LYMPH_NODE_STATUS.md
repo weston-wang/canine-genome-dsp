@@ -8155,3 +8155,35 @@ for the CNS. Whether vaccine-primed endogenous T cells cross where an infused co
 question from whether the vaccine clears. **Do not collapse the two.**
 
 **Row state: B CNS open at M.147, open now.**
+
+### M.193 (continued) — what a molecular remission is worth is itself a question
+
+Retrieval of the randomized trial **failed**: doi.org redirects to aacrjournals.org, which returned a client error
+with nothing retrieved. Recorded so it is not repeated. Chasing it surfaced the same group's MRD work, which has to
+be settled before any vaccine figure can lean on a molecular remission. **Both read at abstract depth only**, and
+rule 21(b) propagates that.
+
+PMID 24698669, [doi 10.1016/j.tvjl.2014.03.006](https://doi.org/10.1016/j.tvjl.2014.03.006) — Aresu 2014, with
+Frayssinet and Rouquet (who make the vaccine) as co-authors, so plausibly the MRD arm of the same programme, though
+the abstract does not say so. 14 DLBCL dogs: 10 relapsed, **four with undetectable MRD still in remission at study
+end**. "At least one of the follow-up samples from dogs experiencing relapse was PARR(+)"; flow cytometry missed MRD
+in seven dogs that relapsed. **Why this matters to the vaccine figure:** PARR amplifies the antigen-receptor gene,
+so the vaccine paper's "clonal IgH rearrangement" *is* a PARR readout — and this says every relapsing dog was
+PARR-positive at least once, which makes sustained PARR-negativity the thing associated with not relapsing. It also
+shows the two assays disagree badly after treatment (35.7% agreement in node), so they are not interchangeable and
+the vaccine paper used the more sensitive one.
+
+PMID 30578621, [doi 10.1111/vco.12453](https://doi.org/10.1111/vco.12453) — 31 dogs, flow MRD on node aspirates
+after clinical CR. 22 (71%) relapsed, **nine (29%) did not during the study period**; median time to relapse **not
+reached** for nodes with ≤0.5% infiltration against 118 days for >0.5% (p=0.042); overall range 31–1974 days.
+
+**The part that is a bound and not a level.** "Still in remission at the end of the study" and "median not reached"
+are **right-censored**, which M.177 established is a bound on the evidence rather than on the biology, and the
+standing rule forbids a reading at the bound. The 1974 days is also the *acellular* group's range, not a vaccine
+group's. So this does **not** say 29% of dogs are cured; it says the study stopped. What it does establish is the
+useful half: **measured residual burden in the node discriminates, at a stated cut-off of 0.5% large CD21+ cells** —
+a burden-based property observable in the patient, which is what the no-verdict-is-a-share rule asks a stratum to
+be. Whether this line should carry it as a stratum is a separate question and is not answered here.
+
+None of this is about the CNS, none is about a vaccine arm specifically, and none is read past its abstract. **The
+class stays open with its strongest member unread.**

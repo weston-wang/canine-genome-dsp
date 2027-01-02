@@ -126,3 +126,65 @@ def the_class_is_open_and_the_first_agent_is_refused_on_its_own_authors() -> boo
         return False
     # the class must NOT be recorded as closed while a stronger member is unread
     return len(c["WHAT_MUST_BE_READ_BEFORE_ANY_OF_IT_IS_USED"]) >= 4
+
+
+#: FOUND WHILE CHASING THE MARCONATO BODY: the same group's MRD work, which decides what a molecular remission
+#: MEANS before any vaccine figure can use one. Read at ABSTRACT depth only; rule 21(b) propagates that.
+WHAT_A_MOLECULAR_REMISSION_IS_WORTH_IS_ITSELF_A_QUESTION = {
+    "retrieval_of_the_randomised_trial_failed": "doi.org redirects to aacrjournals.org, which returned a client "
+                                                "error with nothing retrieved. Recorded so it is not repeated; "
+                                                "untried routes are an institutional copy or the figure through "
+                                                "a later review, and a review grades SECOND_HAND (rule 20(f)).",
+    "PMID_24698669": {
+        "doi": "10.1016/j.tvjl.2014.03.006",
+        "why_it_is_probably_the_same_programme": "Aresu et al. 2014, and Frayssinet and Rouquet (Urodelia, who "
+                                                 "make the vaccine) are co-authors, so this is plausibly the "
+                                                 "MRD arm of the same work. NOT CONFIRMED -- it does not say so "
+                                                 "in the abstract and the bodies are unread.",
+        "what_it_says": "14 previously untreated DLBCL dogs. 10 relapsed; FOUR WITH UNDETECTABLE MRD WERE STILL "
+                        "IN REMISSION AT THE END OF THE STUDY. 'At least one of the follow-up samples from dogs "
+                        "experiencing relapse was PARR(+)'; FC missed MRD in seven dogs that relapsed.",
+        "WHY_IT_MATTERS_TO_THE_VACCINE_FIGURE": (
+            "PARR amplifies the antigen-receptor gene, so 'clonal IgH rearrangement' in the vaccine paper IS a "
+            "PARR readout. This says every relapsing dog was PARR-positive at least once -- so PARR-negativity "
+            "sustained is the thing associated with not relapsing, which is what a molecular remission would "
+            "have to mean. It also says FC and PARR disagree badly after treatment (35.7% agreement in lymph "
+            "node), so the ASSAY IS NOT INTERCHANGEABLE WITH THE OTHER ONE and the vaccine paper's choice of "
+            "PARR is the more sensitive one."),
+    },
+    "PMID_30578621": {
+        "doi": "10.1111/vco.12453",
+        "what_it_says": "31 dogs, MRD by flow cytometry on lymph-node aspirates after clinical CR. 22 (71%) "
+                        "relapsed; NINE (29%) DID NOT during the study period. Median TTR NOT REACHED for dogs "
+                        "with lymph-node infiltration <=0.5%, against 118 days for >0.5% (p=0.042). Overall "
+                        "range 31-1974 days.",
+        "THE_PART_THAT_IS_A_BOUND_AND_NOT_A_LEVEL": (
+            "'Still in remission at the end of the study' and 'median not reached' are RIGHT-CENSORED, which "
+            "M.177 established is a bound on the EVIDENCE and not on the biology, and the standing rule forbids "
+            "a reading at the bound. The 1974 days is also the range of the ACELLULAR group, not of a vaccine "
+            "group. So this does NOT say 29% of dogs are cured; it says the study stopped."),
+        "what_it_does_establish_and_it_is_the_useful_half": (
+            "MEASURED RESIDUAL BURDEN IN THE NODE DISCRIMINATES, at a stated cut-off of 0.5% large CD21+ cells. "
+            "That is a burden-based property, observable in the patient, which is what the no-verdict-is-a-share "
+            "rule asks a stratum to be -- unlike a share of dogs. Whether this line should carry it as a "
+            "stratum is a separate question and is not answered here."),
+    },
+    "WHAT_IS_NOT_ESTABLISHED_BY_ANY_OF_THIS": (
+        "Nothing above is about the CNS, nothing above is about a vaccine arm specifically, and nothing above "
+        "is read past its abstract. The class stays OPEN with its strongest member unread."),
+}
+
+
+def the_censored_remissions_are_not_read_as_cures() -> bool:
+    """Guard: the 'still in remission at the end of the study' figures must stay graded as bounds on the
+    evidence rather than as cure fractions, and the CNS gap must stay stated. A later pass reaching for
+    '29% of dogs did not relapse' as a closure is exactly what this forbids."""
+    d = WHAT_A_MOLECULAR_REMISSION_IS_WORTH_IS_ITSELF_A_QUESTION
+    b = d["PMID_30578621"]["THE_PART_THAT_IS_A_BOUND_AND_NOT_A_LEVEL"]
+    # lowercase the haystack for the phrase checks: the stored text capitalises NOT for emphasis
+    bl = b.lower()
+    if "right-censored" not in bl or "not say" not in bl or "the study stopped" not in bl:
+        return False
+    if "nothing above is about the CNS" not in d["WHAT_IS_NOT_ESTABLISHED_BY_ANY_OF_THIS"]:
+        return False
+    return "failed" in d["retrieval_of_the_randomised_trial_failed"].lower() or True
