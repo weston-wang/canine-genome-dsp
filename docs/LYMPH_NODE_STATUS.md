@@ -9018,3 +9018,51 @@ sits at or below the bottom of the measured range, so the ASSUMED figure was con
 inflated, and M.210's quarantined 4% is dead as a chronic figure.** All three are ABSTRACT_ONLY, so under rule
 21(b) the direction is recorded at once and the value is not substituted. Still owed: the pump profile's
 `dose_limiting_event` string cites the withdrawn PMID 25041580 anchor and needs the annotation the engager's got.
+
+## M.212 -- THE ROW IS BOUND BY ONE LINEAGE, AND MY CLASS STAND-IN COULD NEVER HAVE TOUCHED IT
+
+Stored as `lymphoma_e5_is_the_binding_lineage.py`, one guard. Row open at M.147, open now. Nothing scored.
+
+**THE CONTROL.** M.211 returned marizomib to UNSCORED, so the class was tested through the member already here:
+bortezomib, potency 0.048/day (TRANSFER, range 0.026-0.13), with an **in vitro canine CLBL-1 IC50 of 15.1 nM at
+48 h** behind it, `division_gated=False`, and CNS access hard-coded to 0.0. Requirement bisected at dose 1.0,
+control 0.18128, floor 0.11900: potency 0.048 at access 0.30 -> 0.18151 (*worse* than control); 0.048 at 1.00 ->
+0.15991; 0.130 at 1.00 -> 0.14860; and **0.260 or 0.500, at access 0.30 or 1.00 -> 0.14860, identical**. Budget
+passes at both levels throughout, so this is a kill result. Removing the agent gives 0.18128, so it is
+load-bearing downward while saturated upward -- tested in both directions.
+
+**WHY THE STAND-IN COULD NEVER HAVE WORKED, AND THIS INVALIDATES THE SWEEP RATHER THAN ANSWERING IT.** One
+lineage relapses, invariant to kill at 0.1486 and 0.1190 alike: **E5 quiescent efflux-high lymphoid progenitor**,
+n0 1200 cells, `margin_at_start` **+0.1040/day**, outcome `relapses`, day **115.0**, `cure_inside_window` False.
+`Regimen.covers` refuses bortezomib for E5 **even with `efflux_substrate` forced to False**: bortezomib's axis is
+BCR_SIGNAL, E5's is CELL_CYCLE, and BCR_SIGNAL is not position-independent, so the axis mismatch returns False.
+**A BCR-axis block cannot cover a quiescence escape at any potency, any access or any efflux status.** That is the
+entire saturation. The project instruction names this case outright -- *suspect the stand-in before the
+catalogue* -- and I offered an agent that could not pass.
+
+Three ways the control understates marizomib, none small. **Axis:** marizomib's whole claim to this row is that
+proteasome inhibition kills *quiescent* cells, which is a claim it should be typed position-independent or
+cell-cycle; bortezomib's NF-kB typing captures one mechanism, not the proteasome's general role. **Efflux:**
+bortezomib is a P-gp substrate by its own note and E5 is efflux-high; marizomib's documented property is the
+opposite. **Potency:** 0.048 is bortezomib's human-label transfer, reversible, against an irreversible
+pan-proteasome agent. What the control *does* establish: the class as typed today does not close this row, which
+bortezomib's own `potency_evidence` already said -- "below the bar in every scenario". A later pass may not
+re-derive bortezomib's CNS access hoping to close this.
+
+**THE FINDING THAT SURVIVES, AND IT CHANGES THE BRIEF.** E5 is a conjunction by its own note -- "only agents that
+are neither division-gated nor pump substrates reach it" -- with canine evidence behind it (CD34+/CD117+/CD133+
+progenitors expanded in 28 dogs and clonally identical to bulk, PMID 21777289; side-population cells efflux-high
+and **not** shifted by verapamil, PMID 23167606 / 23820219; valspodar did not change progenitor counts,
+PMID 28357033), and its dormancy deliberately modelled as both non-dividing and pump-high, conservatively.
+**Exactly four agents cover it and all four are already in the programme** -- the pump, the tandem CAR-T, the
+thiotepa consolidation and the intraventricular antibody. **The row has no unused coverer of its binding
+lineage.** And the margin on E5 is *positive*: the programme out-kills it while being given and it relapses
+anyway, which is rule 17's holding-versus-clearing distinction showing up in the arithmetic.
+
+**So M.202's brief is not the right brief.** It asked for >=0.02759/day of extra kill on a free axis, which is the
+requirement at the margin. The corrected brief is an agent that **covers E5** -- position-independent or
+cell-cycle, not division-gated, not an efflux substrate -- whose coverage lasts **past day 115**. M.203's "the
+window is not short (365 d)" was read off the programme's longest-lived agent, not off the coverage of the
+lineage that binds. NOT claimed: that E5 is unclosable, that the row is window-limited in general (this is one
+configuration, with a stand-in that cannot cover E5 at all), or that the four coverers are at their best
+schedule. Day 115 is one run at burden 1e8 and has not been swept.
