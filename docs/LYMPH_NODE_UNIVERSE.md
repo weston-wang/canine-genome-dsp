@@ -1069,7 +1069,7 @@ Rule 12 asks for a decidable conjunction -- every route CLOSED or OPEN at each c
 `failing()` is empty. 119 tests pass.
 
 ### M.27 What the 0.12 growth point actually is: a burden assumption, which makes the last open row a measurable condition (2026-11-16)
-M.26 left one row OPEN -- growth 0.12/day -- and called it "a sweep point, not an operating value", which was true but unhelpful. Checking the derivation instead of the label resolves it. Code: `CLOSURE_CONDITION_BURDEN_AT_DIAGNOSIS`; test `test_the_0_12_growth_point_is_a_burden_assumption_and_the_condition_is_measurable`.
+M.26 left one row OPEN -- growth 0.12/day -- and called it "a sweep point, not an operating value", which was true but unhelpful. Checking the derivation instead of the label resolves it. Code: `CLOSURE_CONDITION_BURDEN_AT_DIAGNOSIS`; test `test_the_0_12_growth_point_is_a_burden_assumption_and_the_sweep_closes_its_failing_end`.
 
 **The datum is one measurement, not two.** Untreated high-grade canine lymphoma has a 38.5-day median survival against a lethal burden of 1e12 (PMID 9839202). That pins growth x time, so recovering growth needs an **assumed burden at clinical diagnosis**, via `growth = ln(1e12 / B_dx) / 38.5`:
 

@@ -182,6 +182,15 @@ _M146_GUARD = (
 )
 
 DECLARED = {
+    # M.160: concentration-effect shape.
+    'the_derivation_sits_below_the_ic50_which_is_what_sets_the_direction': _M146_GUARD,
+    'the_linear_form_is_inside_the_bracket_not_at_an_end': _M146_GUARD,
+    'the_verdict_is_not_invariant_over_the_bracket': _M146_GUARD,
+    'at_a_steep_exponent_the_closer_contributes_nothing': _M146_GUARD,
+    'the_deciding_input_is_the_shape_not_the_denominator': _M146_GUARD,
+    'the_patient_range_is_recorded_even_though_the_mean_was_right': _M146_GUARD,
+    'both_extrapolations_are_known_non_linear': _M146_GUARD,
+    'nothing_is_re_graded_as_contradicted': _M146_GUARD,
     # M.159: autophagy class successors.
     'the_class_was_searched_not_assumed_exhausted': _M146_GUARD,
     'it_is_excluded_on_two_stated_reasons_not_on_absent_canine_data': _M146_GUARD,

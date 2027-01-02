@@ -1449,7 +1449,7 @@ def test_closure_is_reported_as_a_conjunction_over_growth_rates_including_where_
     assert _open <= OPEN_UNDER_THE_SUPERSEDED_PROGRAMME, _open
 
 
-def test_the_0_12_growth_point_is_a_burden_assumption_and_the_condition_is_measurable():
+def test_the_0_12_growth_point_is_a_burden_assumption_and_the_sweep_closes_its_failing_end():
     """Section M.27 -- what the 0.12 growth point actually is, which turns the last open row into a measurable condition.
 
     The natural-history datum is untreated high-grade canine lymphoma, 38.5-day median survival, lethal burden 1e12 (PMID 9839202).
@@ -1471,8 +1471,15 @@ def test_the_0_12_growth_point_is_a_burden_assumption_and_the_condition_is_measu
     # the two growth values are the same datum under different burdens
     assert abs(growth(cond["fails_near_cells"]) - 0.12) < 0.002
     assert abs(growth(cond["holds_at_or_above_cells"]) - G.GROWTH_PER_DAY) < 0.003
-    # the condition is measurable and is recorded as not yet measured
-    assert cond["measured"] is False and "volume" in cond["how_to_measure"]
+    # M.160: this used to assert that the measurement had NOT been made, which pinned the form the user barred
+    # ("I don't want test based module"). It now asserts WHY the condition is settled: by a sweep that closes the
+    # UNFAVOURABLE end, so the verdict does not turn on which end of the burden prior the dog occupies.
+    assert cond["measurement_is_not_what_decides_it"] is True
+    assert "0.12/day" in cond["resolved_by"] and "both ends" in cond["resolved_by"]
+    assert "NOT AS A ROUTE TO THE ANSWER" in cond["how_to_measure"]
+    # the failing end of the condition is a point the sweep actually covers, and it is closed there
+    assert cond["fails_near_cells"] == 1e10 and 0.12 in tuple(
+        A.growth_sensitivity.__defaults__[0])
     # and the invalid substitution is not what the model does
     assert abs(growth(G.BURDEN_EARLY_DETECTED) - 0.239) < 0.002
     assert G.GROWTH_PER_DAY != growth(G.BURDEN_EARLY_DETECTED)

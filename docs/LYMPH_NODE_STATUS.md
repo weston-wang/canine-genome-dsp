@@ -6667,3 +6667,71 @@ round "100-fold" with no n and no range is a summary of data rather than the dat
 the M.145 reading of rule 18(a).
 
 Stored as `lymphoma_autophagy_class_successors.py`, 6 guards. **Row state unchanged: B CNS open at M.147, open now.**
+
+## M.160 — The word "access" was hiding an exponent, and the row's verdict flips on it rather than on the figure being fetched
+
+**Row state unchanged: B CNS open at M.147, open now.** What moved is the *reason*, and the input that decides it.
+
+The Histiocyte line added a fourth shape to the shared grade rule — **what an extrapolation assumes** — after its
+own repair multiplied a four-hour killing share by six for a daily rate, which assumes contact killing is linear in
+time; it is not, the honest form is a bracket, and that bracket contained the threshold. Its generalisation named
+this line's residual exactly: *the same shape reaches any potency rescaled by an access ratio*. M.158 had named that
+residual here and called it "not a double count, and not nothing". This section stops calling it nothing.
+
+The closer's contribution is potency × access × duty; its potency is derived from an IC50 **at** a measured tumour
+concentration, and its access is the brain-to-tumour concentration ratio. Multiplying is correct only if the
+concentration-effect relationship is a straight line through the origin. **An IC50 relationship is not, and that is
+what an IC50 means.**
+
+**The direction is computable, and the store holds both numbers.** Human CLL IC50 ~95 µM against a measured canine
+tumour concentration ~31 µM, so **the derivation sits at 0.33 of the IC50** — in the steep sub-threshold region, not
+on the plateau. Scaling down again by access 0.11–0.22 puts the brain at 3.6–7.2% of the IC50. Normalising a Hill
+law at the tumour point, `effective access = f(0.326x)/f(0.326)`, `f(c)=cⁿ/(cⁿ+1)`:
+
+| access x | model (x) | n = 1 | n = 2 | n = 3 |
+|---|---|---|---|---|
+| 0.11 | 0.1100 | 0.1408 | 0.0134 | 0.0014 |
+| 0.22 | 0.2200 | 0.2722 | 0.0533 | 0.0110 |
+| 0.30 | 0.3000 | 0.3624 | 0.0986 | 0.0279 |
+| 0.66 | 0.6600 | 0.7202 | 0.4606 | 0.2945 |
+
+**The model's linear form is neither best nor worst case — it sits inside the bracket, near its favourable end.** At
+n=1 the partially saturated tumour point makes the brain point fare slightly *better* than linear; at n≥2, up to
+100× worse. Requirement bisected to 1e-5 against the 0.11900 floor:
+
+| reading | eff. access | requirement | clear day | verdict |
+|---|---|---|---|---|
+| linear 0.11 (stored) | 0.1100 | 0.11932 | 171.0 | OPEN |
+| linear 0.22 (M.155 quotient) | 0.2200 | 0.10219 | 199.0 | CLOSES |
+| n=1 at x=0.11 | 0.1408 | 0.11723 | 171.0 | **CLOSES** |
+| n=2 at x=0.11 | 0.0134 | 0.13626 | 115.0 | OPEN |
+| n=2 at x=0.22 | 0.0533 | 0.13551 | 143.0 | OPEN |
+| n=3 at x=0.22 | 0.0110 | 0.13626 | 115.0 | OPEN |
+| closer absent | 0.0000 | 0.13626 | 115.0 | OPEN |
+
+Read rows 4 and 7 together: **at n=2 the closer contributes exactly nothing**, to five decimals, at the same access
+the store uses. At n=1 the row closes even at the pessimistic access.
+
+**The consequence that matters more than the row.** This session narrowed the row to one quotient and chased its
+unread denominator, and a PDF of that paper is being fetched. **That figure is no longer the deciding input.** The
+verdict is constant in the denominator across its whole plausible range at n≥2 (open at 0.11 *and* 0.22) and
+constant again at n=1 (closes at both). **It is the exponent that decides**, and it had never been examined because
+it is implied by the multiplication itself rather than written anywhere. **A dominant unknown can be an assumed
+functional form rather than a missing number**, and no sweep over the stored numbers would have found it. Ask on
+every line: which of this verdict's inputs is a *shape* rather than a value.
+
+**What the source gives and withholds** (PMID 11167827, abstract; body not in PMC). (1) The IC50 is reported in mass
+units with a **7.5-fold patient range**: *"mean IC50 was 32 ± 7 µg/ml (range, 10–75 µg/ml) for 24 h"*. At the
+free-base molecular weight that mean is 95.3 µM, so **the store's ~95 µM is the correct conversion of the mean and
+is not in error** — but the range, **30–223 µM over 20 patients, is not in the store**, and rule 18(b) requires the
+unfavourable end. At 223 µM the tumour point falls to 0.139 of the IC50, moving the same way as n>1. (2) The time
+course is explicitly non-linear — 28 ± 4% apoptotic at 5 h rising to 82 ± 4% at 18 h, where linear extrapolation
+from 5 h predicts over 100%. **Both extrapolations this entry depends on, in concentration and in time, are known
+non-linear** — one by definition, one by the source's own arithmetic. What it withholds is the Hill coefficient;
+PMC serves no body, so per the standing rule the shape gets a bracket and a sweep rather than a named experiment.
+
+**What is not claimed.** This does not establish that n > 1 and re-grades nothing as contradicted. It establishes
+that the verdict is **not invariant** over the admissible shapes — which under the proof standard is the point: a
+closure must hold for every admissible value, so a row that closes only at n=1 is not closed.
+
+Stored as `lymphoma_concentration_effect_shape.py`, 8 guards.

@@ -633,12 +633,27 @@ CLOSURE_AT_FAST_GROWTH_FREE_OPTION = {"B": "autologous tumour vaccine (APAVAC-ty
 #: CONSEQUENCE, which is the useful part: the choice between the 0.0903 bar and the 0.12 sweep point is exactly the choice of
 #: B_dx = 3e10 versus 1e10 cells at clinical diagnosis. So the closure's condition is not a bare growth number, it is a MEASURABLE
 #: quantity: the lawful closure holds if the burden at clinical diagnosis is about 3e10 cells or more, and fails near 1e10.
-#: The record does not measure it. Tumour burden at diagnosis in dogs is measurable (nodal volumes, or ctDNA), so this is a
-#: decidable condition rather than an open gap.
+#: M.160 REPAIR. This entry used to read "the record does not measure it ... so this is a decidable condition rather than an open
+#: gap", with a how_to_measure field naming nodal volumes or ctDNA. THAT WAS THE BARRED FORM: the user's standing rule is that
+#: naming an assay is not an answer ("I don't want test based module"; no branch may read "decidable once X is measured"), and
+#: that where an answer would rest on a missing measurement the model is upgraded and swept instead. The wording survived even
+#: though THE SWEEP THAT SETTLES IT WAS RUN TWO SECTIONS LATER, so anyone grepping this module found an assay dependency that
+#: the record had already discharged -- which is how a settled item gets re-raised as a gap (CLAUDE.md failure 1).
+#: IT IS SETTLED BY COMPUTATION, NOT BY A MEASUREMENT, AND AT THE UNFAVOURABLE END. The growth band is DERIVED from dog data
+#: (net 0.015-0.12/day, docs/universe/SWEEP_growth_bar.md), growth_sensitivity() sweeps 0.0903 / 0.12 / 0.15 / 0.204, and M.29
+#: CLOSES the 0.12/day point -- i.e. B_dx = 1e10, the end where this condition "fails" -- on one near-future agent, with the
+#: brain needing nothing new in either lineage (BRAIN_AT_FAST_GROWTH). So the verdict holds at BOTH ends of the burden prior and
+#: does not turn on which end the dog occupies. `measured` stays False because it is a true statement about the record, but it
+#: is NOT what decides the condition and must not be read as an open item.
 CLOSURE_CONDITION_BURDEN_AT_DIAGNOSIS = {"holds_at_or_above_cells": 3e10, "fails_near_cells": 1e10,
                                          "formula": "growth = ln(1e12 / B_dx) / 38.5 d (PMID 9839202)",
                                          "measured": False,
-                                         "how_to_measure": "nodal tumour volume at clinical diagnosis, or ctDNA burden"}
+                                         "measurement_is_not_what_decides_it": True,
+                                         "resolved_by": "growth_sensitivity() sweeps the derived band; M.29 closes the 0.12/day "
+                                                        "point (B_dx 1e10, the failing end) on one near-future agent, brain "
+                                                        "unchanged in both lineages. Verdict holds at both ends of the prior.",
+                                         "how_to_measure": "nodal tumour volume at clinical diagnosis, or ctDNA burden -- "
+                                                           "RETAINED AS A FACT ABOUT THE QUANTITY, NOT AS A ROUTE TO THE ANSWER"}
 
 GROWTH_BAR_BASIS_INCONSISTENCY = ("basis text calls 0.0903 the upper end of a band whose stated upper end is 0.12; unresolved, "
                                   "and it decides whether 0.12 is an operating value or an uncertainty bound",)
