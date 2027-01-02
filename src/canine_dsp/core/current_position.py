@@ -178,6 +178,7 @@ def _the_two_axes_missed_entirely() -> dict:
     derate = thm.the_brief_stated_a_refusal_where_the_model_computes_a_derate()
     stratum = thm.a_stratum_read_off_imaging_is_not_a_test_gated_entry()
     argrate = thm.the_arginine_routes_missing_rate_is_not_missing_it_is_measured_at_zero()
+    reaches = thm.which_of_this_lines_closers_reach_the_cells_that_decide_the_row()
     hidstate = thm.are_the_hidden_rows_closed_in_the_wrong_state()
     fluidcell = thm.can_a_cell_in_the_fluid_reach_a_deposit_in_tissue()
     localbot = thm.can_the_local_route_close_the_bottom_of_the_brain_tissue_range()
@@ -296,6 +297,8 @@ def _the_two_axes_missed_entirely() -> dict:
             {k: v for k, v in trioargmax.items() if isinstance(v, str)},
         "the_wrong_state_finding_retracted":
             {k: v for k, v in wrongstate.items() if isinstance(v, str)},
+        "which_of_this_lines_closers_reach_the_cells_that_decide_the_row":
+            {k: v for k, v in reaches.items() if isinstance(v, str)},
         "the_arginine_routes_missing_rate_is_not_missing_it_is_measured_at_zero":
             {k: v for k, v in argrate.items() if isinstance(v, str)},
         "a_stratum_read_off_imaging_is_not_a_test_gated_entry":

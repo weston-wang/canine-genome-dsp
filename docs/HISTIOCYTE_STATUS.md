@@ -568,6 +568,41 @@ is also why age is not an input to this search at all.
   concentration, with a pan-caspase rescue (PMID 39204194). The permitted-endpoint list was too
   NARROW, not wrong.
 
+## 2027-01-02 17:55 -- WHICH CLOSERS REACH THE CELLS THAT DECIDE THE ROW
+
+The lymph node line found its largest kill term -- an order of magnitude above the rest -- was
+division-gated against a lineage that does not divide, so it contributed nothing to the cell deciding its
+row, and it had reported it as a closer for two sections. Run here the check comes back clean, and the
+reason is structural rather than lucky.
+
+**Both closers of the binding row are non-division-gated, and this line searched for that.**
+`combination_search` records that it demanded an effector "both non-antigen-directed and
+non-division-gated" and calls that "a very short list". Radiation kills by DNA damage in any phase, and
+contact killing by an effector population is not gated on the target dividing. The defect that cost them a
+closer cannot arise on this row, because the search that built the row already carried the condition.
+
+**And the duty question is answered by the programme's shape rather than ignored.** `dormancy` records the
+field at a duty of 0.058 -- "a persister that wakes on day 40 meets nothing" -- which is their finding with
+time rather than cell cycle as the gate. It does not bite here, for two reasons that had to be checked
+rather than assumed. The field's kill is **dose-based, not rate-based**: `logs_removed` is α × BED / ln10
+with no time term, verified by 10×4 Gy and 5+5×4 Gy giving identical logs at identical BED, because a
+delivered dose kills when it is delivered and duty limits only an agent whose effect requires presence. And
+what the field's short duty costs is already priced as the 0.29 logs of regrowth over the course -- the
+field/consolidation split **is** the answer to duty, not an evasion of it. The consolidation's own duty is
+about 1 over its persistence, which is why persistence rather than duty is this row's prior.
+
+**Where this line is better off than theirs, and where it is not.** Their census found every route to the
+binding lineage runs through one of two surface markers, which matters because marker-low disease is a
+separate escape on the same row. Here one of the two closers needs no marker at all -- a field does not ask
+what a cell expresses -- so this row is not a pure conjunction on antigen. But the forward half is: the
+consolidation and the alpha-emitter construct both run through CD204, and the per-cell stain share is
+already this row's recorded open quantity, since 50 of 50 and 23 of 23 are shares of tumours that stain and
+never shares of cells within one. So marker-low disease is the same escape as the coverage requirement
+already on this row, reached from the other side, and it is counted once rather than twice.
+
+286 guards pass. No row moved.
+
+
 ## 2027-01-02 17:40 -- THE METABOLIC ROUTE'S MISSING RATE IS NOT MISSING. IT IS MEASURED, AND IT IS ZERO.
 
 The derate result left arginine depletion agent-limited with a nearly free axis, so the one quantity in the

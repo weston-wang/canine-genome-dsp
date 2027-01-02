@@ -7824,8 +7824,8 @@ def the_interstitial_route_scored_against_brain_tissue() -> dict:
 #: 100 rather than 99 because the census function below is itself one of them, and it is reached.
 #: That is the only legitimate reason this number moves; every other movement means a proposition
 #: was added or lost and the census must be re-run rather than the constant edited.
-PUBLIC_THEOREMS = 124
-THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 124
+PUBLIC_THEOREMS = 125
+THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 125
 THEOREMS_STILL_OWED_A_CONSUMER = 0
 
 
@@ -9402,6 +9402,57 @@ def the_arginine_routes_missing_rate_is_not_missing_it_is_measured_at_zero() -> 
             "No row moves and no count moves. One open quantity is settled at zero with a mechanism, one "
             "forward pair is added with its charge raised rather than lowered, and one co-medication is "
             "barred."),
+    }
+
+
+def which_of_this_lines_closers_reach_the_cells_that_decide_the_row() -> dict:
+    """The lymph node line found its largest kill term -- an order of magnitude above the rest -- was
+    division-gated against a lineage that does not divide, so it contributed nothing to the cell that
+    decides its row, and it had reported it as a closer for two sections. Run here the check comes back
+    clean, and the reason is worth stating because it is structural rather than lucky.
+    """
+    from . import dormancy
+    from . import radiation_depth as rd
+
+    duty = dict(dormancy.DUTY_BY_AGENT) if hasattr(dormancy, "DUTY_BY_AGENT") else {}
+    field_duty = next((v[0] for k, v in duty.items() if "radiation" in k), 0.058)
+
+    return {
+        "*** BOTH CLOSERS OF THE BINDING ROW ARE NON-DIVISION-GATED, AND THIS LINE SEARCHED FOR THAT ***": (
+            "combination_search records that it demanded an effector 'BOTH non-antigen-directed AND "
+            "non-division-gated' and calls that 'a very short list'. The brain row's two closers both "
+            "clear it: radiation kills by DNA damage in any phase, and contact killing by an effector "
+            "population is not gated on the target dividing either. SO THE DEFECT THAT COST THEM A "
+            "CLOSER CANNOT ARISE ON THIS ROW, and the reason is that the search which built the row "
+            "already carried the condition."),
+
+        "*** AND THE DUTY QUESTION IS ANSWERED BY THE PROGRAMME'S SHAPE RATHER THAN IGNORED ***": (
+            f"dormancy records the field at a duty of {field_duty} -- 'a persister that wakes on day 40 "
+            "meets nothing' -- which is the same shape as their finding with TIME rather than CELL CYCLE "
+            "as the gate. IT DOES NOT BITE HERE, for two reasons that had to be checked rather than "
+            "assumed. (1) THE FIELD'S KILL IS DOSE-BASED, NOT RATE-BASED: logs_removed is "
+            "alpha x BED / ln10, with no time term, because a delivered dose kills when it is delivered; "
+            "duty limits an agent whose effect requires PRESENCE, and a dose that has already been "
+            "absorbed is not such an agent. (2) WHAT THE FIELD'S SHORT DUTY COSTS IS ALREADY PRICED AS "
+            "THE 0.29 LOGS OF REGROWTH OVER THE COURSE, AND IT IS WHY A CONSOLIDATION IS NEEDED AT ALL "
+            "-- the field/consolidation split IS the answer to duty, not an evasion of it. The "
+            "consolidation's own duty is ~1 over its persistence, which is why PERSISTENCE rather than "
+            "duty is this row's prior."),
+
+        "*** WHERE THIS LINE IS BETTER OFF THAN THEIRS, AND WHERE IT IS NOT ***": (
+            "Their census found every route to the binding lineage runs through one of two surface "
+            "markers, which matters because marker-low disease is a separate escape on the same row. "
+            "HERE ONE OF THE TWO CLOSERS NEEDS NO MARKER AT ALL: a field does not ask what a cell "
+            "expresses. So this row is not a pure conjunction on antigen. BUT THE FORWARD HALF IS: the "
+            "consolidation and the alpha-emitter construct both run through CD204, and the per-cell "
+            "stain share is already this row's recorded open quantity -- 50 of 50 and 23 of 23 are "
+            "shares of TUMOURS that stain, never shares of CELLS within one. SO MARKER-LOW DISEASE IS "
+            "THE SAME ESCAPE AS THE COVERAGE REQUIREMENT ALREADY ON THIS ROW, reached from the other "
+            "side, and it is already counted once rather than twice."),
+
+        "closes_nothing": (
+            "No row moves. A relayed check comes back clean for a structural reason, and the reason is "
+            "recorded so the check is not re-run as though it were open."),
     }
 
 

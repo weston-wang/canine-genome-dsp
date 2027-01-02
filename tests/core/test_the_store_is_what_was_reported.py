@@ -4995,3 +4995,37 @@ def test_the_arginine_monotherapy_rate_is_zero_by_mechanism_and_the_pair_carries
     assert "ATG5" in enabler and "ATG7" in enabler, (
         "the genetic substitutions are what make the second member a function rather than a molecule; "
         "without them the pair rests on chloroquine's own brain access")
+
+
+def test_the_fields_kill_is_dose_based_so_its_short_duty_does_not_silently_scale_it():
+    """The lymph node's largest kill term was division-gated against a lineage that does not divide. The
+    analogue here is duty: dormancy records the field at 0.058. Asserts the field's kill is computed from
+    dose rather than from a rate over time, so duty cannot be the missing factor, and that the reason is
+    on the record rather than left to be re-derived.
+    """
+    from canine_dsp.core import radiation_depth as rd
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    # A dose-based kill is linear in alpha and INDEPENDENT of how long the course is spread over: the
+    # same total BED must give the same logs however it is written.
+    one = rd.logs_removed(0.2792, ((10, 4.0),))
+    same_bed_other_shape = rd.logs_removed(0.2792, ((5, 4.0), (5, 4.0)))
+    assert abs(one - same_bed_other_shape) < 1e-9, (
+        "logs_removed must depend on the delivered dose and not on the schedule's shape; if it ever "
+        "acquires a time term, the duty question becomes live and this row must be re-derived")
+    assert abs(rd.logs_removed(0.5584, ((10, 4.0),)) - 2 * one) < 1e-9, (
+        "and it must stay linear in alpha, which is what makes every threshold on this row a closed form")
+
+    out = thm.which_of_this_lines_closers_reach_the_cells_that_decide_the_row()
+    duty = next(v for k, v in out.items() if "DUTY QUESTION" in k)
+    assert "DOSE-BASED, NOT RATE-BASED" in duty.replace("\n", " "), (
+        "the reason duty does not bite is the form of the kill, not an absence of dormancy modelling; "
+        "this line has a dormancy module and it applies elsewhere")
+    assert "IS the answer to duty" in duty, (
+        "the field/consolidation split is what prices the field's short presence; without that stated it "
+        "reads as an axis nobody charged")
+
+    marker = next(v for k, v in out.items() if "BETTER OFF THAN THEIRS" in k)
+    assert "counted once rather than twice" in marker, (
+        "marker-low disease and the per-cell coverage requirement are the same escape from two sides; "
+        "counting both would double-charge one gap")
