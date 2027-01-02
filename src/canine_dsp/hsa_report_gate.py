@@ -150,7 +150,27 @@ CONDITIONS = (
     "contradicting_guards_run",   # the guards that could contradict it have been executed
     "inputs_audited_before_the_conclusion",  # the ORDER condition; see below
     "swept_for_corrections",      # and see THE_CORRECTIONS_SWEEP for why this is weak
+    "cross_compound_transfer_is_written_and_directed",  # rule 15; see THE_SEVENTH_CONDITION
 )
+
+THE_SEVENTH_CONDITION = {
+    "name": "cross_compound_transfer_is_written_and_directed",
+    "it_is": "A FIGURE MEASURED ON ANOTHER COMPOUND CARRIES A WRITTEN COMPARISON AND A DIRECTION.",
+    "why_it_had_to_be_added": "P61 brought the first figure onto this row that was measured on a "
+        "DIFFERENT MOLECULE -- an unbound brain-compartment ratio for ribociclib, used to bound "
+        "olaparib's tissue binding. It passed all six existing conditions, so the gate listed it "
+        "as reportable while the only thing restraining it was a paragraph of prose inside its own "
+        "entry. A CONSTRAINT THE GATE DOES NOT CHECK IS NOT A CONSTRAINT, and that is the defect "
+        "this gate exists to stop, arriving one level up for the third time.",
+    "the_operational_form": "an entry whose figure was measured on another compound must set this "
+        "key to the name of the proposition that states (a) what differs between the compounds, "
+        "(b) which way each difference pushes the transferred quantity, and (c) that only the "
+        "property the comparison supports is transferred, as a floor or ceiling. An entry measured "
+        "on this row's own compound sets it to True. Missing or False FAILS.",
+    "what_it_does_not_do": "it cannot tell whether the written comparison is CORRECT. It only "
+        "guarantees that one exists and that the transfer is directed, which is rule 15's "
+        "requirement and no more than that.",
+}
 
 THE_FIFTH_CONDITION = {
     "name": "inputs_audited_before_the_conclusion",
@@ -173,6 +193,7 @@ THE_FIFTH_CONDITION = {
 
 LOAD_BEARING = {
     "the_deposit_enhances_25_of_25": {
+        "cross_compound_transfer_is_written_and_directed": True,  # this row's own compound
         "read_in_full": True,      # Okonji 2025, PMID 40454864, read in full
         "which_end": "not a range; a census. The limit that deposits were FOUND BY enhancing is "
                      "stated, and what it destroys is the opposite inference.",
@@ -183,6 +204,7 @@ LOAD_BEARING = {
         "swept_for_corrections": True,
     },
     "olaparib_Kpuu_normal_brain_0.022_to_0.031": {
+        "cross_compound_transfer_is_written_and_directed": True,  # this row's own compound
         "read_in_full": True,      # Groseclose 2025, open access, both halves read
         "which_end": "the HIGHEST of the three measured values is carried, which is the "
                      "unfavourable end for this row because a larger Kp,uu tightens the "
@@ -196,6 +218,7 @@ LOAD_BEARING = {
         "swept_for_corrections": True,
     },
     "tumour_to_normal_brain_ratio_4.07": {
+        "cross_compound_transfer_is_written_and_directed": True,  # this row's own compound
         "read_in_full": True,
         "which_end": "a point estimate at 2 h, n = 9. It is a TOTAL-concentration ratio, hence a "
                      "CEILING on the unbound ratio, and the failure region is stated in tissue "
@@ -209,6 +232,7 @@ LOAD_BEARING = {
         "swept_for_corrections": True,
     },
     "cycling_share_median_0.26": {
+        "cross_compound_transfer_is_written_and_directed": True,  # this row's own compound
         "read_in_full": True,      # the per-case CC0 dataset, read per case
         "which_end": "the empirical distribution is resampled, so no end is read. Transferred "
                      "primary -> deposit as a CEILING, the unfavourable direction here.",
@@ -220,6 +244,7 @@ LOAD_BEARING = {
         "swept_for_corrections": True,
     },
     "radiation_alpha_and_beta": {
+        "cross_compound_transfer_is_written_and_directed": True,  # this row's own compound
         "read_in_full": True,      # Maeda 2016, PMID 27257868
         "which_end": "point estimates from a clonogenic assay; the 3.747-log ceiling follows from "
                      "beta alone and holds for every fractionation.",
@@ -233,6 +258,7 @@ LOAD_BEARING = {
     },
     # ---- the items that DO NOT pass, named rather than quietly omitted ----
     "psi_the_share_of_the_permeability_gap_the_breach_closes": {
+        "cross_compound_transfer_is_written_and_directed": True,  # this row's own compound
         "read_in_full": False,
         "which_end": "swept U(0.05, 1.0) with the verdict read at 0.05.",
         "which_state_or_species": "none. It is a modelling parameter with no measurement anywhere.",
@@ -245,6 +271,8 @@ LOAD_BEARING = {
                                 "the secondary route and must not be quoted as a figure.",
     },
     "the_human_phase_0_ratios_4.2_and_7.5": {
+        "cross_compound_transfer_is_written_and_directed":
+            "NIRAPARIB, not this row's compound. P58 carries the comparison and the direction: the study's own conclusion is that niraparib reaches brain and olaparib does not, so niraparib's figures bound this row's agent only in the direction that DISQUALIFIES niraparib. Credited with nothing in any case.",
         "read_in_full": False,
         "which_end": "both ends quoted, non-enhanced and enhanced.",
         "which_state_or_species": "HUMAN, high-grade glioma, niraparib.",
@@ -257,6 +285,7 @@ LOAD_BEARING = {
                                 "nothing. Listed here so that a later session cannot promote it.",
     },
     "the_gut_and_mouth_charge_at_the_maximum_tolerated_dose": {
+        "cross_compound_transfer_is_written_and_directed": True,  # this row's own compound
         "read_in_full": False,
         "which_end": "Beta(2,6) from one event in six by the 3+3 rule. The SHAPE of the dose "
                      "response is derived (P54); the RATE is a class assumption.",
@@ -271,6 +300,7 @@ LOAD_BEARING = {
                                 "figure most likely to move that row.",
     },
     "the_repair_kinase_inhibitors_brain_efflux": {
+        "cross_compound_transfer_is_written_and_directed": True,  # this row's own compound
         "read_in_full": True,
         "which_end": "measured range 0.04 (mouse) to 0.33 (macaque). THE UNFAVOURABLE END IS "
                      "CARRIED, and the reason is stated: the molecule was selected for brain "
@@ -290,6 +320,7 @@ LOAD_BEARING = {
             "without searching the whole branch failed on a file in the same package.",
     },
     "the_demethylase_inhibitors_brain_efflux": {
+        "cross_compound_transfer_is_written_and_directed": True,  # this row's own compound
         "read_in_full": False,
         "which_end": "no measured value anywhere. Scored in P60 as a CLASS TRANSFER, log-uniform "
                      "on (0.01, 1.0) with the upper end the physical ceiling, and the verdict "
@@ -303,6 +334,84 @@ LOAD_BEARING = {
                                 "(Kp,uu > 0.1663). Not excluded and not a closer. It stays "
                                 "provisional on read_in_full because no source exists to read, "
                                 "which is the one failure mode no amount of work here removes.",
+    },
+    # ------------------------------------------------------------------------------------
+    # 2027-01-02, second pass. P61-P63. THREE MORE FIGURES, AND NOT ONE OF THEM PASSES ALL SIX.
+    # They are entered with the condition each fails written beside it, because the gate's whole
+    # purpose is that an omitted item reads as a passing one.
+    # ------------------------------------------------------------------------------------
+    "the_unbound_enhanced_to_normal_brain_ratio_4.30": {
+        "cross_compound_transfer_is_written_and_directed":
+            "RIBOCICLIB. P61 carries the comparison (structure, polarity, lipophilicity, efflux status, protein binding), says which way each difference pushes the quantity, and transfers only the COMPARTMENT property, as a FLOOR for the less avidly bound compound.",
+        "read_in_full": True,
+        "which_end": "the MEAN of 5 patients, reported with its standard deviation "
+                     "(2316.4 +/- 1786.3 nM enhanced against 538.8 +/- 165.7 nM in "
+                     "cerebrospinal fluid). The spread is wide and is not hidden: at one standard "
+                     "deviation below and above respectively the ratio falls to about 0.75, which "
+                     "is BELOW the requirement, so the figure is carried as a MEAN of a small "
+                     "series and not as a bound.",
+        "which_state_or_species": "HUMAN, gadolinium-ENHANCING brain tumour against a "
+                                  "cerebrospinal-fluid surrogate for normal brain, RIBOCICLIB -- "
+                                  "A DIFFERENT COMPOUND FROM THE ONE THIS ROW USES.",
+        "reaches_the_verdict": True,
+        "contradicting_guards_run": True,
+        "inputs_audited_before_the_conclusion": True,
+        "swept_for_corrections": True,
+        "THE_CONDITION_IT_FAILS_IS_NOT_ON_THIS_LIST_AND_IS_STATED_ANYWAY": "it is a CROSS-COMPOUND "
+            "transfer, so rule 15 governs it rather than rule 18. The comparison is written in "
+            "P61 before the transfer is used, only the COMPARTMENT property is taken, and it is "
+            "taken as a FLOOR for the less avidly bound compound. The figure is NOT olaparib's "
+            "and may never be quoted as olaparib's tissue binding.",
+        "why_it_is_still_here": "it is the only measurement of this compartment pair in unbound "
+                                "terms in any species, and it replaces an UNBOUNDED residual with "
+                                "a bounded one. P61's verdict is read at both ends of the "
+                                "resulting prior and holds at both.",
+    },
+    "the_gut_and_mouth_rate_derived_at_the_dose_actually_given": {
+        "cross_compound_transfer_is_written_and_directed": True,  # this row's own compound
+        "read_in_full": False,
+        "which_end": "ZERO grade 3 or worse events in 24 patients given 50 to 200 mg twice daily "
+                     "with a radiotherapy course, confirmed at three follow-up horizons including "
+                     "a median of 59 months. THE DENOMINATOR AT THE TOP DOSE IS FIVE, NOT 24 -- "
+                     "the 24 are spread over four levels (4/8/7/5) -- so the rule-of-three bound "
+                     "is 0.125 pooled and 0.60 at the top dose, and BOTH are carried. Read at the "
+                     "bound, which for a HARM is the unfavourable direction.",
+        "which_state_or_species": "HUMAN, triple-negative breast cancer, 50 Gy to breast or chest "
+                                  "wall, olaparib (PMID 36301572, 32971187, 34270809, 40393566).",
+        "reaches_the_verdict": True,
+        "contradicting_guards_run": True,
+        "inputs_audited_before_the_conclusion": True,
+        "swept_for_corrections": True,
+        "THE_CONDITION_IT_FAILS": "read_in_full. The results papers are ABSTRACT-ONLY; PMC holds "
+                                  "a record for the primary report but serves no full text, a "
+                                  "publisher restriction rather than an absence. Only the "
+                                  "companion protocol paper is open access and it carries "
+                                  "definitions, not outcomes. Every figure P62 derives is "
+                                  "PROVISIONAL on that, and the class assumption is carried beside "
+                                  "it rather than replaced.",
+        "why_it_is_still_here": "it runs IN FAVOUR of the programme, and a favourable correction "
+                                "held back because it flatters is the same defect as an "
+                                "unfavourable one held back because it does not. Applied, and "
+                                "labelled a correction to a BOUND.",
+    },
+    "the_falling_tumour_to_brain_ratio_that_kills_the_timing_route": {
+        "cross_compound_transfer_is_written_and_directed":
+            "NIRAPARIB. P63 states the comparison: it is read as evidence ABOUT THE CLASS'S TIME COURSE and is used only to remove a route, never to supply a figure for olaparib, which has no 24 h ratio at all.",
+        "read_in_full": True,
+        "which_end": "both timepoints, 2 h and 24 h, read at the same end for both: "
+                     "11.20 falling to 2.55. THE UNFAVOURABLE READING, and it is the one that "
+                     "removes a route this row would have liked.",
+        "which_state_or_species": "MOUSE, orthotopic glioblastoma, NIRAPARIB -- not the compound "
+                                  "that carries this row. Olaparib has no 24 h ratio at all "
+                                  "because it was below quantitation in 8 of 9 normal brains.",
+        "reaches_the_verdict": True,
+        "contradicting_guards_run": True,
+        "inputs_audited_before_the_conclusion": True,
+        "swept_for_corrections": True,
+        "why_it_is_still_here": "it is the evidence that P15's washout route does not supply a "
+                                "second candidate for this row. A negative that removes an option "
+                                "is a result and is stored as one, so that a later session does "
+                                "not re-raise timing as promising.",
     },
 }
 
@@ -330,6 +439,12 @@ def passes(name: str) -> bool:
               "inputs_audited_before_the_conclusion", "swept_for_corrections"):
         if e.get(k) is not True:
             return False
+    # THE SEVENTH CONDITION. True for a figure measured on this row's own compound; for one
+    # measured on another compound it must name the proposition carrying the rule 15 comparison.
+    # Missing FAILS, so an entry added without thinking about it does not pass by omission.
+    xc = e.get("cross_compound_transfer_is_written_and_directed")
+    if xc is not True and not isinstance(xc, str):
+        return False
     return bool(e["which_end"]) and bool(e["which_state_or_species"])
 
 
@@ -357,6 +472,19 @@ def provisional_and_why() -> dict:
             missing.append("not swept for published corrections")
         if not e["which_state_or_species"] or e["which_state_or_species"] == "none":
             missing.append("no state or species behind it")
+        xc = e.get("cross_compound_transfer_is_written_and_directed")
+        if xc is not True and not isinstance(xc, str):
+            missing.append("measured on another compound with no written, directed rule 15 "
+                           "comparison behind the transfer")
+        # AN EMPTY REASON IS THE DEFECT THIS FUNCTION EXISTS TO STOP, one level up: a figure
+        # listed as provisional with nothing beside it reads as a clerical entry rather than as a
+        # failing one. If passes() refused it and no reason was found, that is a disagreement
+        # between the two and it is raised, not smoothed over.
+        if not missing:
+            raise AssertionError(
+                "%r fails passes() but provisional_and_why found no failing condition. The two "
+                "functions disagree, which means a condition was added to one and not the "
+                "other." % (k,))
         out[k] = {"fails": tuple(missing),
                   "why_it_is_still_here": e.get("why_it_is_still_here", "")}
     return out

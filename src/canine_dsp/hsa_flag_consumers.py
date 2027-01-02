@@ -65,8 +65,23 @@ CONSUMERS = {
     # it discounts nothing, so the headline finding stands. Audited, not waved through: the guard
     # fired because a line was added to a module whose reader was already censused, which is the
     # cheapest kind of drift to miss.
-    "readers_of_any_grade_field_in_41_modules": 7,   # 3 -> 4 -> 5 -> 6 -> 7, each audited and
-                                                    # each still a tally, a filter or a formatter
+    # 7 -> 8 on 2027-01-02, AND THE EIGHTH IS A FALSE POSITIVE THAT IS BEING RECORDED RATHER THAN
+    # PATCHED AWAY. hsa_proofs.py reads RADIOPARP_MEASURED["grade_3_or_worse"], which matches the
+    # pattern because the key name begins "grade" -- but the field holds A COUNT OF EVENTS AT A
+    # CTCAE SEVERITY, not a grade assigned to a figure by this line's own grading vocabulary. It is
+    # not a reader of a grade field in the sense this census is about.
+    # THE FIX IS NOT TO RENAME THE KEY. Renaming it would make the guard pass while leaving the
+    # census wrong, which is the defect this module exists to record; and "grade_3_or_worse" is the
+    # right name for what it holds. So the hit is counted, classified, and the two numbers are kept
+    # apart: the pattern matches 8 lines, 7 of which read a grade FIELD.
+    # This is the guard's THIRD false positive (after the "import hsa_delivery" self-match and the
+    # syntax-versus-consumer miss recorded below), and all three have the same cause: A GREP FOR A
+    # SYNTAX IS NOT A CENSUS OF CONSUMERS. The guard is kept anyway, because a guard that fires on
+    # the night the line is written and has to be argued with is doing its job; one that passes
+    # silently is not.
+    "readers_of_any_grade_field_in_41_modules": 8,   # 3 -> 4 -> 5 -> 6 -> 7 -> 8, each audited
+    "of_those_that_actually_read_a_grade_FIELD": 7,  # the eighth is a count keyed by severity
+    "readers_that_DISCOUNT_a_number_from_a_grade": 0,  # still zero, which is the headline
 
     "the_three": (
         "hsa_routes.py:487 -- groups the eight conditions by their status field to produce "
@@ -78,6 +93,10 @@ CONSUMERS = {
         "hsa_citation_audit.py:254 -- counts records whose status begins 'THE DEFECT'. A TALLY, "
         "and my own, added tonight.",
         "hsa_site_enumeration.py:225 -- a tally over the site rows' status fields.",
+        "hsa_proofs.py (P62) -- reads RADIOPARP_MEASURED['grade_3_or_worse'], A COUNT OF EVENTS "
+        "AT A CTCAE SEVERITY and not a grade field at all. Counted by the pattern, classified as "
+        "NOT a grade reader, and deliberately not renamed: renaming a key to make a guard pass is "
+        "the defect this module records.",
         "hsa_monotone_inputs.py:280 -- FIFTH READER, 2026-12-31, caught by this module's own guard "
         "firing on the same night the reader was written, which is the behaviour the guard exists "
         "for. monotone() filters the input census by its direction_on_the_verdict field to answer "

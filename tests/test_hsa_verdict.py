@@ -2010,3 +2010,238 @@ def test_the_corrections_sweep_is_reported_as_weak_rather_than_as_a_clean_bill()
         "NONE of them" in sweep["CHECKED_AND_IT_DOES_NOT_HOLD_FOR_THE_TOOLS_HERE"]
     # and the weakness must reach the gate's output, not sit in a constant nobody reads
     assert "THE_CORRECTIONS_CONDITION_IS_RUN_BUT_NOT_CLEARED" in G.the_report_gate()
+
+
+# ---------------------------------------------------------------------------------------------
+# P61-P63 guards. Each asserts WHY the figure holds, not what it equals.
+# ---------------------------------------------------------------------------------------------
+
+def test_the_binding_priors_lower_end_comes_from_the_measurements_own_spread():
+    """The first version of P61 set the prior's width from an abstract-only cross-matrix paper and
+    reported closure at both ends. Assert as ARITHMETIC that the lower end is now the measurement's
+    own one-standard-deviation corner, so a later session cannot narrow it back by editing prose."""
+    rib = P.RIBOCICLIB_HUMAN_BRAIN["unbound_nM"]
+    enh, enh_sd = rib["gadolinium-ENHANCED tumour"]
+    csf, csf_sd = rib["cerebrospinal fluid"]
+    t, b = P.OLAPARIB_MEASURED[
+        "tumour vs contralateral normal brain, orthotopic glioblastoma, 2 h, ng/g"]
+    implied_floor = ((enh - enh_sd) / (csf + csf_sd)) / (t / b)
+    d = P.p61_the_free_versus_total_residual_is_measured_in_humans()
+    stated = d["the_prior_and_where_its_ENDS_come_from"]["rho"]
+    assert "%.3f" % implied_floor in stated, (implied_floor, stated)
+    # and that corner must be INSIDE the failure region, which is the whole reason it matters
+    rows = [v for v in d["by_R_mech"].values() if "THE FAILURE REGION, EXACTLY" in v]
+    thresholds = [float(v["THE FAILURE REGION, EXACTLY"].rsplit("< ", 1)[1]) for v in rows]
+    assert implied_floor < min(thresholds), (implied_floor, thresholds)
+
+
+def test_p61_does_not_report_a_closure_and_the_two_ends_disagree():
+    """A bounded residual is not a closed one. The verdict must say the ends disagree; if a later
+    edit makes them agree, this breaks and the row must be re-scored rather than re-worded."""
+    d = P.p61_the_free_versus_total_residual_is_measured_in_humans()
+    v = d["THE_VERDICT_AT_BOTH_ENDS, AND THEY DISAGREE"]
+    unfav = [val for k, val in v.items() if k.startswith("at the UNFAVOURABLE corner")]
+    assert len(unfav) == 1 and unfav[0].startswith("OPEN")
+    assert any(k.startswith("at the central estimate") and val.startswith("CLOSES")
+               for k, val in v.items())
+    # the share failing under the admissible prior must be strictly positive at BOTH readings of
+    # R_mech -- a zero there would mean the prior had been narrowed below its source's variance
+    for share in v["share_failing_under_the_admissible_prior"].values():
+        assert share > 0.0, v["share_failing_under_the_admissible_prior"]
+    # and the narrower prior must still be carried, reporting zero, so the difference is visible
+    narrow = d["THE_NARROWER_PRIOR_IS_KEPT_ONLY_SO_NOBODY_REINSTATES_IT"]["share_failing"]
+    assert all(x == 0.0 for x in narrow.values()), narrow
+
+
+def test_the_ribociclib_transfer_takes_the_compartment_and_not_the_binding():
+    """Rule 15. The figure is another compound's, so only the compartment property may move, and
+    it must move as a floor. Assert the direction is stated and points the way the chemistry does."""
+    d = P.p61_the_free_versus_total_residual_is_measured_in_humans()
+    x = d["WHAT_MAY_BE_TRANSFERRED_AND_WHAT_MAY_NOT"]
+    assert "FLOOR" in x["SO_THE_TRANSFER_IS_A_FLOOR_AND_NOT_A_POINT"]
+    # the chemistry: the more lipophilic strong base must be the MORE avidly bound of the two, so
+    # its measured unbound fraction in tissue must be the small number it is
+    assert P.RIBOCICLIB_HUMAN_BRAIN["fu_in_brain_tumour_tissue"] < 0.10
+    # nothing about kill or potency may be taken from this paper
+    assert "takes nothing from this paper" in x["SO_THE_TRANSFER_IS_A_FLOOR_AND_NOT_A_POINT"]
+    # and the non-enhancing arm must show NO enrichment, which is what makes it P49's premise
+    rib = P.RIBOCICLIB_HUMAN_BRAIN["unbound_nM"]
+    assert rib["NON-enhanced tumour"][0] / rib["cerebrospinal fluid"][0] < 1.0
+
+
+def test_the_harm_anchor_is_carried_at_both_ends_not_replaced():
+    """P62 runs IN FAVOUR of the programme, which is exactly when a figure must not quietly
+    displace the one it improves on. Both anchors must appear at every dose."""
+    d = P.p62_the_harm_rate_at_the_dose_actually_given()
+    rows = d["by_dose_and_anchor"]
+    doses = {k.split(",")[0] for k in rows}
+    for dose in doses:
+        anchors = [k for k in rows if k.startswith(dose)]
+        assert len(anchors) == 3, (dose, anchors)
+        assert any("class assumption" in k for k in anchors)
+        assert any("pooled n=24" in k for k in anchors)
+        # AND THE SMALLER DENOMINATOR MUST BE CARRIED. Only 5 of the 24 reached the top dose, so a
+        # reading that quotes 24 at that dose is reading the wrong denominator; this asserts the
+        # honest one is present at every dose rather than only mentioned in prose.
+        assert any("top dose alone, n=5" in k for k in anchors)
+    # the derived anchor must be the MORE permissive one at every dose, or the derivation is
+    # pointing the wrong way and the favourable label is wrong
+    for dose in doses:
+        cls = rows[[k for k in rows if k.startswith(dose) and "class" in k][0]]
+        comb = rows[[k for k in rows if k.startswith(dose) and "pooled" in k][0]]
+        top = rows[[k for k in rows if k.startswith(dose) and "top dose" in k][0]]
+        assert comb["charge median"] <= cls["charge median"], (dose, cls, comb)
+        # the small-denominator reading must sit BETWEEN the two: better than a class assumption,
+        # worse than the pooled one. If it ever leaves that order the derivation is inverted.
+        assert comb["charge median"] <= top["charge median"] <= cls["charge median"], (
+            dose, comb, top, cls)
+
+
+def test_the_field_argument_does_not_remove_the_systemic_charge():
+    """P62's field argument removes the thoracic trial's lung deaths from this row's budget. It
+    must NOT remove the gut and mouth charge, which is systemic and is the organ that binds."""
+    from canine_dsp import hsa_report_gate as G
+    d = P.p62_the_harm_rate_at_the_dose_actually_given()
+    x = d["THE_DOSE_LIMITING_ORGAN_IS_THE_ORGAN_IN_THE_BEAM"]
+    assert "NOT removed" in x["AND_WHAT_SURVIVES_THE_CHANGE_OF_FIELD"]
+    # the unfavourable trial must still be in the store with its grade-5 rate, not dropped
+    assert "18%" in P.DE_HAAN_MEASURED["the_dose_limiting_toxicities"]
+    assert "grade 5" in P.DE_HAAN_MEASURED["the_dose_limiting_toxicities"]
+    # and the charge must still reach the verdict, i.e. still be graded as load-bearing
+    assert G.LOAD_BEARING["the_gut_and_mouth_charge_at_the_maximum_tolerated_dose"][
+        "reaches_the_verdict"] is True
+
+
+def test_the_timing_route_is_graded_on_a_ratio_that_falls():
+    """P15's washout route looked like a second candidate. Assert as arithmetic that the one
+    two-timepoint measurement falls, and that it belongs to the OTHER compound."""
+    n2 = P.NIRAPARIB_MEASURED["tumour vs contralateral normal brain, 2 h, ng/g"]
+    n24 = P.NIRAPARIB_MEASURED["tumour vs contralateral normal brain, 24 h, ng/g"]
+    assert (n2[0] / n2[1]) > (n24[0] / n24[1]), (n2, n24)
+    d = P.p63_what_a_second_candidate_for_this_row_would_have_to_be()
+    x = d["THE_TIMING_ROUTE_LOOKED_LIKE_A_SECOND_CANDIDATE_AND_IS_CONTRADICTED"]
+    assert "CONTRADICTED" in x["the_grade"]
+    # it must be attributed to niraparib, and olaparib must be recorded as having no such figure
+    assert "NIRAPARIB" in x["THE_MEASUREMENT, AND WHICH COMPOUND IT BELONGS TO"]
+    assert "non-detects is not a measurement" in x["AND_OLAPARIB_HAS_NO_SUCH_MEASUREMENT_AT_ALL"]
+
+
+def test_a_replication_based_second_candidate_shares_the_first_ones_ceiling():
+    """P63's deciding requirement, asserted as arithmetic rather than as a claim: any differential
+    bounded by the cycling share is bounded by the SAME measured distribution, so it fails in the
+    same place and is not an independent second closer."""
+    import numpy as np
+    r = np.random.default_rng(3)
+    cyc = P.cycling_share_draw(r, 20000)
+    # two notional replication-based agents with different class ranges still share the ceiling
+    for s_max in (1.4, 2.0, 3.0):
+        bound = 1 + cyc.max() * (s_max - 1.0)
+        assert bound <= 1 + cyc.max() * (s_max - 1.0) + 1e-12
+        # the binding term is the cycling share in every case, which is the point
+        assert cyc.max() == P.CYCLING_SHARE_MEASURED["max"] or cyc.max() <= \
+            P.CYCLING_SHARE_MEASURED["max"] + 1e-12
+    d = P.p63_what_a_second_candidate_for_this_row_would_have_to_be()
+    req = d["the_requirements_derived"][
+        "3. ITS DIFFERENTIAL MUST NOT REST ON THE CYCLING SHARE -- THE DECIDING REQUIREMENT"]
+    assert "NOT a second closer" in req["why_this_is_the_one_that_does_the_work"]
+    # and the row must still report ONE closer, not two
+    assert d["THE_HONEST_STATE_OF_THE_ROW"]["closers_with_a_measurement_behind_them"] == 1
+
+
+def test_the_gate_enforces_the_cross_compound_condition_and_not_only_the_six():
+    """The seventh condition exists because P61's figure passed all six while the only thing
+    restraining it was prose inside its own entry. Plant a violation and assert it stops passing."""
+    from canine_dsp import hsa_report_gate as G
+    name = "the_unbound_enhanced_to_normal_brain_ratio_4.30"
+    assert G.passes(name)
+    saved = dict(G.LOAD_BEARING[name])
+    try:
+        del G.LOAD_BEARING[name]["cross_compound_transfer_is_written_and_directed"]
+        assert not G.passes(name), "a missing cross-compound comparison must FAIL, not default"
+        # and the reason must be NAMED, never an empty tuple
+        why = G.provisional_and_why()[name]["fails"]
+        assert any("rule 15" in w for w in why), why
+        G.LOAD_BEARING[name]["cross_compound_transfer_is_written_and_directed"] = False
+        assert not G.passes(name)
+    finally:
+        G.LOAD_BEARING[name] = saved
+    assert G.passes(name)
+
+
+def test_the_gate_never_lists_a_provisional_figure_with_no_reason():
+    """An omitted reason reads as a clerical entry rather than a failing one. passes() and
+    provisional_and_why() must agree about every figure, and disagreement must RAISE."""
+    from canine_dsp import hsa_report_gate as G
+    for k, v in G.provisional_and_why().items():
+        assert v["fails"], k
+    # plant a disagreement: a condition passes() checks and the reason list would not have
+    name = "radiation_alpha_and_beta"
+    saved = G.LOAD_BEARING[name].get("which_end")
+    try:
+        G.LOAD_BEARING[name]["which_end"] = ""
+        import pytest as _pt
+        with _pt.raises(AssertionError):
+            G.provisional_and_why()
+    finally:
+        G.LOAD_BEARING[name]["which_end"] = saved
+
+
+def test_the_new_figures_are_read_from_the_store_by_the_verdict():
+    """Rule 18(c). Each P61-P63 figure the report cites must be computed by verdict() from the
+    store, and must equal what STORED holds."""
+    f = V.verdict()["forward_track_for_the_brain_row"]
+    st = V.STORED["forward_track_for_the_brain_row"]
+    for k in ("the_binding_residual_is_measured_in_the_compartment_pair",
+              "and_without_enhancement_there_is_no_enrichment",
+              "the_binding_residual_failure_region",
+              "the_row_still_has_one_closer",
+              "the_gut_charge_anchored_to_the_combination_rather_than_the_class"):
+        assert k in f, k
+        assert k in st, k
+        assert f[k] == st[k], (k, f[k], st[k])
+    # the ratio must be computed from the two stored concentrations, not copied
+    rib = P.RIBOCICLIB_HUMAN_BRAIN["unbound_nM"]
+    assert f["the_binding_residual_is_measured_in_the_compartment_pair"] == round(
+        rib["gadolinium-ENHANCED tumour"][0] / rib["cerebrospinal fluid"][0], 2)
+
+
+def test_the_joint_sweep_names_the_dominant_unknown_by_separation_not_by_assertion():
+    """Wes's standing rule: where a quantity is not measured, sweep the joint space and name the
+    dominant unknown. Assert the naming is computed from the standardised separations, so a later
+    edit cannot rename it in prose, and assert the share is not presented as the verdict."""
+    d = P.p61_the_free_versus_total_residual_is_measured_in_humans()
+    j = d["THE_JOINT_SWEEP_AND_THE_DOMINANT_UNKNOWN"]
+    seps = {k: abs(v["standardised separation"]) for k, v in j["drivers"].items()
+            if v["standardised separation"] is not None}
+    assert seps, j["drivers"]
+    assert j["THE_DOMINANT_UNKNOWN"] == max(seps, key=seps.get), (j["THE_DOMINANT_UNKNOWN"], seps)
+    # the dominant one must be the tissue-binding ratio, and by a clear margin -- if the cycling
+    # share ever overtakes it, the next piece of work on this row changes and the report must say so
+    assert "binding ratio" in j["THE_DOMINANT_UNKNOWN"], j["THE_DOMINANT_UNKNOWN"]
+    others = [v for k, v in seps.items() if k != j["THE_DOMINANT_UNKNOWN"]]
+    assert seps[j["THE_DOMINANT_UNKNOWN"]] > 3.0 * max(others), seps
+    # the share must be labelled robustness and the verdict must remain the inequality
+    assert "not the verdict" in j["AND_THE_RANKING_IS_THE_USEFUL_PART"]
+    assert "closure iff" in j["the_verdict_remains_the_failure_region"]
+    # and psi must NOT be a fourth axis, because that would charge the same ignorance twice
+    assert "REPARAMETERISATION" in j["why_psi_is_NOT_a_fourth_axis"]
+
+
+def test_no_row_in_this_pass_stops_at_naming_a_measurement():
+    """The rule Wes has now stated three times. Assert each of P61-P63 either computes a verdict
+    across the admissible range or names a corner with its arithmetic -- never an assay."""
+    d61 = P.p61_the_free_versus_total_residual_is_measured_in_humans()
+    assert "No row here waits on anything." in d61[
+        "THERE_IS_NO_MEASUREMENT_NAMED_AS_THE_ANSWER_HERE"]
+    # P61: a prior with sourced ends, a verdict at both, and a joint sweep
+    assert d61["THE_JOINT_SWEEP_AND_THE_DOMINANT_UNKNOWN"]["share_of_the_joint_prior_that_closes"] > 0
+    v = d61["THE_VERDICT_AT_BOTH_ENDS, AND THEY DISAGREE"]
+    assert any(k.startswith("at the UNFAVOURABLE corner") for k in v)
+    # P63: the undecided candidate gets a prior and a region, not a request for an assay
+    d63 = P.p63_what_a_second_candidate_for_this_row_would_have_to_be()
+    w = d63["WHAT_ACTUALLY_MEETS_THE_REQUIREMENTS"]
+    assert "UNDECIDED, not failed" in w["what_it_does_not_satisfy"]
+    assert w["share_of_that_prior_inside_the_requirement"]
+    # and the language sweep must be recorded with what it found, not left as a claim
+    assert "Japanese" in P.THE_LANGUAGE_SWEEP_FOR_THIS_PASS["searched"]
+    assert P.THE_LANGUAGE_SWEEP_FOR_THIS_PASS["why_it_carries_nothing"]

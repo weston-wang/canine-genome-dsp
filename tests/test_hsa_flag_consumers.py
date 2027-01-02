@@ -1,5 +1,6 @@
 """Does a caveat change a number, or only get reported?"""
 
+import ast
 import re
 import pathlib
 import numpy as np
@@ -58,10 +59,29 @@ def test_the_three_readers_are_still_the_only_ones():
     code written hours earlier is the strongest evidence it works; what it must never do is
     pass silently. Count 6, and readers that DISCOUNT a number from a grade remain 0.
     """
-    pat = re.compile(r"""\[["'](?:grade|status|tier|direction|basis|provenance)""")
-    hits = [f"{p.name}:{i}" for p in sorted(SRC.glob("hsa_*.py"))
-            for i, line in enumerate(p.read_text().splitlines(), 1) if pat.search(line)]
-    assert len(hits) == fc.CONSUMERS["readers_of_any_grade_field_in_41_modules"], hits
+    # 2027-01-02: KEYED ON THE AST, NOT ON THE TEXT, because the text version MATCHED ITS OWN
+    # CENSUS. Writing up the eighth hit in hsa_flag_consumers -- in a comment and in a string
+    # describing it -- produced two more hits, so documenting a finding inflated the finding. That
+    # is exactly the self-match this line already recorded once, when a guard keyed on the text
+    # "import hsa_delivery" matched its own source and reported an importer that did not exist.
+    # An AST walk sees SUBSCRIPT EXPRESSIONS and nothing else: comments and string literals are
+    # invisible to it, which is the property a census of CONSUMERS needs and a grep cannot have.
+    prefixes = ("grade", "status", "tier", "direction", "basis", "provenance")
+    hits = []
+    for path in sorted(SRC.glob("hsa_*.py")):
+        tree = ast.parse(path.read_text())
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Subscript) and isinstance(node.slice, ast.Constant) \
+                    and isinstance(node.slice.value, str) \
+                    and node.slice.value.startswith(prefixes):
+                hits.append(f"{path.name}:{node.lineno}")
+    assert len(hits) == fc.CONSUMERS["readers_of_any_grade_field_in_41_modules"], sorted(hits)
+    # AND THE TWO NUMBERS MUST STAY APART. The walk counts subscripts; the census counts readers of
+    # a grade FIELD, and one subscript reads a COUNT OF EVENTS AT A CTCAE SEVERITY. Asserting only
+    # the total would let a real reader be absorbed by an unexplained false positive.
+    assert fc.CONSUMERS["of_those_that_actually_read_a_grade_FIELD"] < len(hits), fc.CONSUMERS
+    # the headline this whole module exists for: no reader DISCOUNTS a number from a grade
+    assert fc.CONSUMERS["readers_that_DISCOUNT_a_number_from_a_grade"] == 0
 
 
 def test_the_kill_prior_really_is_centred_on_the_bound():

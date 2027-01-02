@@ -8379,3 +8379,229 @@ unaudited input — each figure passed on its own terms. A per-figure gate canno
 it is a property of the *order of work*: before re-grading a conclusion, list its inputs and confirm
 each has been read at source **in this pass**. The census keeps the four withdrawals the gate would
 not have prevented, so it cannot flatter itself.
+
+## 2027-01-02, second pass: the three residuals named after P60 (P61-P63)
+
+Tip of the previous pass was `cf8cdd3`, confirmed by a full run of 1,626 tests with 0 failures.
+These three propositions answer the three things that pass left open. **None of them closes the
+brain row**, and the first of them had to be corrected before it was reported.
+
+### P61. The free-versus-total residual is measured in humans, and it does NOT close the row
+
+P57 left exactly one open quantity: its measured tumour-to-normal-brain ratio (4.066) is a **total**
+ratio while the requirement is an **unbound** one, so the row failed iff tumour bound olaparib more
+than 3.25-fold more avidly than normal brain. That was reported as a bound and a direction.
+
+The quantity has been measured, unbound, in the compartment pair at issue, in humans — for
+**another compound**. Ribociclib, 900 mg daily for five days before resection, five patients, both
+compartments in the same patients (PMID 30660034, PMC6863507, doi 10.1016/j.jpba.2019.01.017, read
+in full): unbound **2316.4 ± 1786.3 nM** in gadolinium-enhanced tumour, **455.4 ± 235.3 nM** in
+non-enhanced tumour, **538.8 ± 165.7 nM** in cerebrospinal fluid, which the authors state is their
+surrogate for unbound normal brain. Unbound fractions measured, not assumed: 4.6% in brain tumour
+tissue, 12.7% in these patients' plasma.
+
+- **Enhanced against normal brain = 4.30**, an unbound ratio, agreeing closely with the mouse total
+  ratio of 4.07. So the binding correction is near unity rather than below 0.31.
+- **Non-enhanced against normal brain = 0.85.** Without a breach there is no enrichment at all,
+  which is P49's premise measured in the right species for the compartment.
+- Rule 15 is written before the transfer is used. Ribociclib is a strong base (pKa 8.87) and much
+  more lipophilic, so it is bound **more** avidly in tissue than olaparib — which is what the
+  measured 4.6% shows. Only the **compartment property** transfers, and it transfers as a **floor**
+  for the less avidly bound compound. Nothing about binding, potency or clearance is taken.
+- The drug and the non-enhancing compartment are **already on the project record**: CLAUDE.md
+  failure note 9 cites ribociclib's 65–634 nM unbound there. What is new is the enhanced-versus-
+  normal-brain **ratio**, which is the quantity this residual is about.
+
+**THE CORRECTION, MADE BEFORE THIS WAS REPORTED AND RECORDED AS A NOTE RATHER THAN A WITHDRAWAL.**
+The first version set the prior's width from the only cross-matrix statement anyone has published
+(about twofold either way; Jordan 2024, PMID 38042346, **abstract only**, and it compares tumour to
+tumour and tumour to liver, **not tumour to brain**) and concluded that the row closes at both ends.
+That is a width taken from somebody else's matrices while a variance sits in my own source. This is
+a **five-patient series**: one standard deviation down on the numerator against one up on the
+denominator gives a ratio of **0.752**, implying rho = **0.185**, and **that corner is inside the
+failure region**. The admissible prior is log-uniform over (0.185, 2.0), from the measurement's own
+corners.
+
+**The verdict at both ends, and they disagree.** Central estimate (rho 1.06): closes, 3.11-fold over
+the requirement. Favourable corner: closes. **Unfavourable corner (rho 0.185): OPEN** — R_deliv 0.752
+against a requirement of 1.383 at R_mech's median. Share failing under the admissible prior 0.214
+(R_mech at its maximum) and 0.256 (at its median); the narrower prior reports **zero** at both, which
+is what a prior narrower than its source's variance always reports, and it is kept in the code only
+so nobody reinstates it.
+
+Stated in the measurement's own units so a reader can check it against the paper: **the row fails iff
+the unbound enhanced-to-normal-brain ratio is below 1.383** (at R_mech's median) or 1.251 (at its
+maximum), against a measured mean of 4.30 and a one-standard-deviation-down corner of 0.75.
+
+**So P57's residual goes from unbounded to bounded, and that is all.** Not a closure.
+
+### P62. The gut-and-mouth rate derived at the dose actually given
+
+P54 derived the **shape** of the dose relation and said plainly that the **rate** it was anchored to
+was a class assumption: one event in six at the drug class's monotherapy maximum tolerated dose. Two
+phase 1 trials have given this exact combination — a PARP inhibitor with a radical radiotherapy
+course — and **they disagree about the tolerated dose by sixteenfold**.
+
+- **RADIOPARP** (primary report PMID 36301572, doi 10.1001/jamaoncol.2022.5074; dose levels PMID
+  32971187, doi 10.1016/j.ijrobp.2020.09.032; one-year PMID 34270809, doi 10.1002/ijc.33737;
+  59-month PMID 40393566, doi 10.1016/j.ijrobp.2025.05.013): olaparib escalated 50 → 200 mg twice
+  daily against 50.0–50.4 Gy in 25–28 fractions to breast or chest wall, started a week before
+  radiotherapy and continued throughout, 24 patients. **Reached 200 mg twice daily without a
+  dose-limiting toxicity at any level.** **Zero grade 3 or worse events**, reported independently at
+  completion, at two to three years, and at a **median of 59 months**; no cardiac, pulmonary or
+  **digestive** toxicity related to treatment; one patient (4.2%) with persistent grade 2.
+  **AND THE DENOMINATOR AT THE TOP DOSE IS FIVE, NOT TWENTY-FOUR.** The 24 are spread across four
+  levels — 4, 8, 7 and 5 patients at 50, 100, 150 and 200 mg twice daily. My first derivation read
+  the zero as "0 of 24 at 200 mg twice daily", which is **wrong**, and it was caught before it was
+  reported. Rule of three bounds the rate at **0.125 pooled across the dose range** and **0.60 at
+  the top dose alone**; both are carried at every dose, and a guard asserts the small-denominator
+  reading sits between the pooled one and the class assumption. The conclusion survives the
+  unfavourable correction: at 0.67 of MTD the charge is inside the 0.33 gate in 0.998 of the prior
+  even on the five-patient anchor, against 0.989 on the class assumption.
+- **de Haan** (PMID 33262140, doi 10.1158/1078-0432.CCR-20-2551; protocol PMID 31500595, doi
+  10.1186/s12885-019-6121-3, open access and read): the same combination in the thorax at 66 Gy was
+  tolerated only at **25 mg once daily**, with haematologic and late oesophageal dose-limiting
+  toxicities and **18% grade 5 pulmonary events**, which the authors associate with radiation dose
+  to the lungs.
+
+**THE DOSE-LIMITING ORGAN IS THE ORGAN IN THE BEAM.** The two trials differ sixteenfold and the
+difference is not the drug, the schedule or the species: every dose-limiting toxicity named in the
+thoracic trial is in an organ the breast trial did not irradiate. **This row's field is whole brain**,
+which contains neither lung nor oesophagus nor gut nor oral mucosa, so the 18% grade 5 rate is
+charged to **lung** and does not enter this row's budget — harm is charged to the organ injured.
+What the whole-brain field does charge is late brain injury, already carried at 6.9%.
+
+**And what survives the change of field**: the gut and mouth charge is **systemic**, a property of
+the drug and not of the field. It is the one charge the field argument cannot reach, which is why it
+was the binding organ, and it is the one this proposition re-anchors. Zero grade 3+ in 24 patients across 50–200 mg twice
+daily (the top being two thirds of monotherapy MTD — close to the interior P54 derived, which the
+trial reached independently) bounds the rate at **0.125** by the rule of three; as a distribution,
+Beta(1, 25), median 0.028 and 95th centile 0.113. Drug exposure there ran continuously through 25
+fractions over five weeks, **longer** than this row's 5-fraction course, which is the conservative
+direction.
+
+The correction runs **in favour** of the programme, so it is applied at once and labelled a
+correction to a **bound** rather than reported as progress in the medicine. It buys **budget, not
+depth**: the gut and mouth charge stops being the binding organ at every dose rather than only below
+about 0.6 of MTD, and the row still needs R_mech × R_deliv ≥ R*. The class assumption is carried
+**beside** the derived anchor at every dose, not replaced, and a guard asserts both are present.
+
+**The condition it fails: read in full.** The results papers are abstract-only. PMC holds a record
+for the primary report (PMC9614672) but **serves no full text** for it — a publisher restriction
+rather than an absence, and an earlier note on this row said "no PMC record", which was wrong for
+that paper. Only the protocol paper is open access and it carries definitions, not outcomes. Every
+figure here is **provisional** on that, named in the gate. What the body would settle is the
+per-dose-level and per-organ breakdown of grade 1–2 events: a grade 2 mucosal rate at the top dose
+would not move the grade 3+ zero but would say how close the combination came to it.
+
+### P63. What a second candidate would have to be, and the honest answer that nothing is one
+
+Four requirements, derived rather than asserted:
+
+1. **Excluded from normal brain**: Kp,uu ≤ 0.1663 at R_mech's measured maximum, ≤ 0.1155 at its
+   median. Every brain-tumour programme selects *for* penetration, so the candidates with good brain
+   data are the ones this row disqualifies — P60 is the worked instance.
+2. **Its value must be a differential**, not absolute logs (P53's governed half).
+3. **Its differential must not rest on the cycling share. This is the requirement that does the
+   work.** P17 bounds the PARP inhibitor's R_mech by the deposit's measured cycling share, so *any*
+   replication-based differential inherits the same ceiling from the same measurement, fails in the
+   same place for the same reason, and is the first candidate wearing another name. That excludes
+   replication-stress and S-phase-dependent repair differentials **as a class, whatever their
+   delivery** — a statement about mechanisms that no better figure for any molecule can overturn.
+4. **Its dose-limiting organ must differ** from gut and oral mucosa and lie outside a whole-brain
+   field, which P62 makes checkable before any potency figure exists.
+
+**The timing route looked like a second candidate and is contradicted.** P15's washout ceiling
+exp(t/τ_b − t/τ_t) was attractive because strong efflux supplies both the low Kp,uu and a fast brain
+washout from one property. It requires the tumour-to-normal ratio to **rise** with time. The only
+two-timepoint reading in this model is **niraparib's**, not olaparib's: 7704 against 688 ng/g at 2 h
+(ratio 11.20) falling to 436 against 171 at 24 h (ratio 2.55) — **the ratio falls 4.4-fold**, so
+tumour clears faster than normal brain and the route points the wrong way. Olaparib has no 24 h ratio
+at all (below quantitation in 8 of 9 normal brains), and a ratio of non-detects is not read as a
+favourable measurement.
+
+**What meets the requirements**: the demethylase inhibitor alone, which satisfies 2, 3 and 4 and is
+**undecided** on 1 — class transfer log-uniform (0.01, 1.0), threshold inside the prior, no measured
+value in any species on this record.
+
+**The honest state of the row: one closer with a measurement behind it, one structurally independent
+undecided candidate, one disqualified on measured delivery.** A requirement set for a second closer
+is a smaller thing than a second closer. **The row still has one, and a row with one closer is one
+correction from opening.**
+
+### The gate gained a seventh condition, because six were not enough
+
+P61 brought the first figure onto this row measured on a **different molecule**. It passed all six
+existing conditions, so the gate listed it as reportable while the only thing restraining it was a
+paragraph of prose inside its own entry. **A constraint the gate does not check is not a constraint**
+— this line's recurring defect arriving one level up for the third time. `CONDITIONS` now carries
+`cross_compound_transfer_is_written_and_directed`: an entry whose figure was measured on another
+compound must name the proposition stating what differs, which way each difference pushes the
+quantity, and that only the supported property transfers, as a floor or ceiling. Missing or False
+**fails**; a guard plants the violation and asserts the figure stops passing.
+
+`provisional_and_why()` now **raises** where `passes()` refuses a figure and no failing condition is
+found, because a figure listed as provisional with an empty reason reads as a clerical entry rather
+than a failing one.
+
+**Gate state**: 8 figures may be reported as results, 5 must be labelled provisional with the
+condition each fails named beside it.
+
+### The joint sweep, and the standing rule it answers
+
+Wes, 2027-01-02: *"Didn't I tell you when you need a measurement you should be upgrading the model
+and running Monte Carlo instead"* — the third statement of this rule. P61 is built to it. The row no
+longer names an assay anywhere: rho's ends come from the ribociclib measurement's own corners, the
+verdict is computed at both, and the three remaining unknowns are swept together.
+
+**Three axes, each with a source**: rho (the measurement's corners), the deposit's cycling share (the
+31 measured per-case Ki-67 indices), and the class mechanism factor (its published range). **psi is
+deliberately not a fourth axis** — P57 showed it was a reparameterisation of the ratio that rho
+multiplies, so sweeping both would charge the same ignorance twice and make the row read as less
+certain than the evidence says.
+
+Closure iff R_total × rho × R_mech ≥ 1.5267. Share of the joint prior that closes: **0.7225**, which
+is robustness and is not the verdict.
+
+**The dominant unknown is rho, the tissue-binding ratio**, named by standardised separation and not
+by assertion: 1.378 against 0.075 for the class mechanism factor and 0.058 for the cycling share —
+roughly twentyfold. So the cycling share, which dominated this row a day ago and forced ten stored
+figures to move, is now almost inert in it, and **the next piece of work on this row is about tissue
+binding and nothing else**. A guard asserts the naming is computed and that rho's separation exceeds
+three times the largest of the others, so if that ordering ever changes the report must say so.
+
+### Languages searched this pass
+
+English, Japanese, Chinese and Korean, on PARP inhibition with brain irradiation and on
+tumour-versus-normal-brain drug access. **Nothing that moves the row.** One adjacent item: a Japanese
+case report (Gan To Kagaku Ryoho, PMID 35046348) of brain metastases given whole-brain irradiation
+**then** olaparib, maintaining a partial response. It carries nothing — sequential rather than
+concurrent, one patient so no rate, and a partial response is worth nothing under this project's bar.
+Recorded so the search is not repeated and the case is never promoted. Also searched and empty:
+olaparib's own unbound fraction in tumour tissue, in any species, which is consistent with Groseclose
+2025 stating it was not measured and is why rho is a prior rather than a figure.
+
+### One guard fired, and fixing it fixed the guard
+
+The full run over the final state was **1,637 passed, 1 failed** (42 minutes). The failure was the
+flag-consumer census: a pattern that counts code paths reading a grade field matched an eighth line,
+`RADIOPARP_MEASURED["grade_3_or_worse"]` in P62 — which holds **a count of events at a CTCAE
+severity**, not a grade assigned by this line's grading vocabulary. A false positive.
+
+**The key was not renamed.** Renaming it would have made the guard pass while leaving the census
+wrong, which is the defect that module exists to record, and `grade_3_or_worse` is the right name for
+what it holds. The hit is counted and classified instead, and the census now carries two numbers that
+a guard keeps apart: the walk matches **8** expressions, of which **7** read a grade field, and
+readers that **discount a number from a grade remain 0**, which is the headline the module exists
+for.
+
+**Then writing that up broke the guard again, and that is the more useful half.** Documenting the
+eighth hit — in a comment and in a string describing it — produced two more matches, so recording a
+finding inflated the finding. **That is the self-match this line already recorded once**, when a guard
+keyed on the text `import hsa_delivery` matched its own source and reported an importer that did not
+exist. The guard is now **keyed on the AST**: it walks subscript expressions, to which comments and
+string literals are invisible. It returns the same eight lines. A grep for a syntax is not a census of
+consumers, and this line has now learned that twice in two days from the same cause.
+
+Re-ran the affected files only (153 tests, green) rather than the whole suite, per the project's
+re-run rule: 1 of 1,638 is far under a fifth and nothing else reads the changed constant.

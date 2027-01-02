@@ -443,6 +443,59 @@ def verdict(n: int = 4000, seed: int = 41, robustness: bool = False) -> dict:
         _p60["THE_DEMETHYLASE_INHIBITOR"]["the_inequality"]
     _fwd["the_governed_half_of_the_shelf_has_one_candidate_with_a_measurement"] = \
         _p60["WHAT_THIS_DOES_TO_THE_SHELF"]
+    # 2027-01-02, second pass: the three residuals the relay named after P60.
+    _p61 = P.p61_the_free_versus_total_residual_is_measured_in_humans()
+    _p62 = P.p62_the_harm_rate_at_the_dose_actually_given()
+    _p63 = P.p63_what_a_second_candidate_for_this_row_would_have_to_be()
+    # P57's residual is now a BOUNDED quantity with a measurement of the compartment pair behind
+    # it, and the verdict is read at BOTH ends of the prior rather than at one. Keyed by position
+    # for the same reason the P55 corner is: the key names carry an R_mech value that a later
+    # correction to the cycling share would move.
+    _p61_rows = [v for k, v in _p61["by_R_mech"].items() if "THE FAILURE REGION, EXACTLY" in v]
+    assert len(_p61_rows) == 2, "P61 must report the residual at two readings of R_mech"
+    # READ FROM THE STORE, not parsed out of the proposition's prose. The first version of this
+    # line split the premise string on the word "Ratio", which is a figure recovered from a
+    # sentence rather than computed from the measurement -- the defect rule 18(c) names.
+    _rib = P.RIBOCICLIB_HUMAN_BRAIN["unbound_nM"]
+    _fwd["the_binding_residual_is_measured_in_the_compartment_pair"] = round(
+        _rib["gadolinium-ENHANCED tumour"][0] / _rib["cerebrospinal fluid"][0], 2)
+    _fwd["and_without_enhancement_there_is_no_enrichment"] = round(
+        _rib["NON-enhanced tumour"][0] / _rib["cerebrospinal fluid"][0], 2)
+    _p61v = _p61["THE_VERDICT_AT_BOTH_ENDS, AND THEY DISAGREE"]
+    _fwd["the_binding_residual_verdict_at_both_ends"] = {
+        "the ends disagree": True,
+        "at the unfavourable corner of the measurement's own spread":
+            [v for k, v in _p61v.items() if k.startswith("at the UNFAVOURABLE corner")][0],
+        "share failing under the admissible prior":
+            _p61v["share_failing_under_the_admissible_prior"],
+        "so": _p61v["SO_THIS_IS_NOT_A_PROOF_OVER_THE_RANGE"],
+    }
+    # THE PRIOR'S WIDTH HAD TO BE CORRECTED BEFORE THIS WAS REPORTED, and the note is carried into
+    # the verdict rather than left in the proposition, because a width taken from somebody else's
+    # paper while a variance sits in my own source is the flattering-end defect in a new place.
+    _fwd["why_the_binding_residual_is_not_a_closure"] = \
+        _p61["the_prior_and_where_its_ENDS_come_from"][
+            "WHERE_THE_LOWER_END_COMES_FROM_AND_WHY_IT_IS_NOT_MINE_TO_CHOOSE"]
+    _fwd["the_binding_residual_failure_region"] = \
+        _p61_rows[0]["THE FAILURE REGION, EXACTLY"]
+    _fwd["the_binding_transfer_is_a_floor_not_a_point"] = \
+        _p61["WHAT_MAY_BE_TRANSFERRED_AND_WHAT_MAY_NOT"]["SO_THE_TRANSFER_IS_A_FLOOR_AND_NOT_A_POINT"]
+    # P62: the harm anchor derived at the dose actually given. A FAVOURABLE correction, applied
+    # here rather than held, and labelled a correction to a BOUND. The class assumption is carried
+    # BESIDE it, not replaced, so both ends stay visible in the store.
+    _fwd["the_gut_charge_anchored_to_the_combination_rather_than_the_class"] = {
+        k: v["share inside the 0.33 gate"] for k, v in _p62["by_dose_and_anchor"].items()}
+    _fwd["the_dose_limiting_organ_is_the_organ_in_the_beam"] = \
+        _p62["THE_DOSE_LIMITING_ORGAN_IS_THE_ORGAN_IN_THE_BEAM"]["what_it_means_for_this_row"]
+    _fwd["what_survives_the_change_of_field"] = \
+        _p62["THE_DOSE_LIMITING_ORGAN_IS_THE_ORGAN_IN_THE_BEAM"]["AND_WHAT_SURVIVES_THE_CHANGE_OF_FIELD"]
+    # P63: the second candidate as a requirement set, and the honest answer that nothing meets it.
+    _fwd["the_second_candidates_requirements"] = list(_p63["the_requirements_derived"].keys())
+    _fwd["the_timing_route_is_contradicted_not_promising"] = \
+        _p63["THE_TIMING_ROUTE_LOOKED_LIKE_A_SECOND_CANDIDATE_AND_IS_CONTRADICTED"]["the_grade"]
+    _fwd["the_row_still_has_one_closer"] = \
+        _p63["THE_HONEST_STATE_OF_THE_ROW"]["closers_with_a_measurement_behind_them"]
+
     # THE GATE MUST REACH THE VERDICT, OR IT IS THE DEFECT IT EXISTS TO STOP. The uncalled-function
     # guard caught this: the gate was written, tested, and called by nothing in the computation
     # path -- a function that grades what may be reported, which no report read. Wired here rather
@@ -836,6 +889,33 @@ STORED["forward_track_for_the_brain_row"] = {
     "the_cycling_correction_is_unfavourable_and_applied": 1.221,
     "the_repair_kinase_is_measured_and_disqualified_not_unmeasured": True,
     "repair_kinase_Kpuu_measured_range": (0.04, 0.33),
+    # 2027-01-02, second pass: P61-P63. EVERY ONE OF THESE RESTS ON AN ABSTRACT-ONLY OR
+    # CROSS-COMPOUND SOURCE AND IS GRADED AS SUCH IN hsa_report_gate.LOAD_BEARING. The store
+    # carries the figure; the gate carries what may be said about it.
+    "the_binding_residual_is_measured_in_the_compartment_pair": 4.3,
+    "and_without_enhancement_there_is_no_enrichment": 0.85,
+    "the_binding_residual_verdict_at_both_ends": {
+        "the ends disagree": True,
+        "share failing under the admissible prior": {
+            "R_mech at its maximum": 0.2135, "R_mech at its median": 0.2556}},
+    "the_binding_residual_failure_region": "rho = fu_normal/fu_tumour < 0.3076",
+    "the_row_still_has_one_closer": 1,
+    "the_gut_charge_anchored_to_the_combination_rather_than_the_class": {
+        "dose 1.00 of MTD, class assumption at monotherapy MTD": 0.7304,
+        "dose 1.00 of MTD, derived from the combination trial, pooled n=24": 0.9999,
+        "dose 1.00 of MTD, derived at the top dose alone, n=5": 0.91,
+        "dose 0.80 of MTD, class assumption at monotherapy MTD": 0.9392,
+        "dose 0.80 of MTD, derived from the combination trial, pooled n=24": 1.0,
+        "dose 0.80 of MTD, derived at the top dose alone, n=5": 0.9838,
+        "dose 0.67 of MTD, class assumption at monotherapy MTD": 0.9885,
+        "dose 0.67 of MTD, derived from the combination trial, pooled n=24": 1.0,
+        "dose 0.67 of MTD, derived at the top dose alone, n=5": 0.9975,
+        "dose 0.50 of MTD, class assumption at monotherapy MTD": 0.9996,
+        "dose 0.50 of MTD, derived from the combination trial, pooled n=24": 1.0,
+        "dose 0.50 of MTD, derived at the top dose alone, n=5": 0.9999,
+        "dose 0.30 of MTD, class assumption at monotherapy MTD": 1.0,
+        "dose 0.30 of MTD, derived from the combination trial, pooled n=24": 1.0,
+        "dose 0.30 of MTD, derived at the top dose alone, n=5": 1.0},
     "which_refusals_were_derived_against_an_intact_barrier": (
         "of four, ONE reverses outright (the sensitiser direction, which had been "
         "closed by proof), ONE has its premise weakened without closing (the cell "

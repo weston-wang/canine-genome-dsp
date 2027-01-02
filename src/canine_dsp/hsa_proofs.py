@@ -6099,3 +6099,702 @@ def p60_the_two_unscored_candidates(n_mc: int = 200_000, seed: int = 149) -> dic
             "CANDIDATE WITH A MEASUREMENT BEHIND IT, AND A ROW WITH ONE CLOSER IS ONE CORRECTION "
             "FROM OPENING. That is a worse position than P53 reported, and it is the honest one.",
     }
+
+
+# ---------------------------------------------------------------------------------------------
+# P61-P63. The three residuals the relay named after P60: the free-versus-total bound, the harm
+# rate at the dose actually given, and what a second candidate for this row would have to be.
+# ---------------------------------------------------------------------------------------------
+
+THE_LANGUAGE_SWEEP_FOR_THIS_PASS = {
+    "searched": "English, Japanese, Chinese and Korean (PubMed language filters), on the "
+                "PARP-inhibitor-with-brain-irradiation question and on tumour-versus-normal-brain "
+                "drug access.",
+    "what_was_found": "nothing that moves this row. The one adjacent item is a Japanese case "
+                      "report (Gan To Kagaku Ryoho, PMID 35046348): brain metastases of "
+                      "triple-negative breast cancer given WHOLE-BRAIN IRRADIATION and then "
+                      "olaparib, maintaining a partial response.",
+    "why_it_carries_nothing": "SEQUENTIAL, not concurrent, so it is not the combination this row "
+                              "uses; one patient, so it supports no rate; and a partial response "
+                              "is worth nothing under this project's bar. Recorded so the search "
+                              "is not repeated and so the case is never promoted.",
+    "also_searched_and_empty": "olaparib's own unbound fraction in tumour tissue, in any species. "
+                               "No record. That is consistent with Groseclose 2025 stating it was "
+                               "not measured, and it is why P61's rho is a prior rather than a "
+                               "figure.",
+}
+
+RIBOCICLIB_HUMAN_BRAIN = {
+    "what": "unbound drug concentrations measured in RESECTED HUMAN BRAIN TUMOUR TISSUE and in "
+            "cerebrospinal fluid, in the SAME patients, after 900 mg daily for five days before "
+            "resection. n = 5.",
+    "source": "Martinez-Chavez / Beijnen group, J Pharm Biomed Anal, PMID 30660034, PMC6863507, "
+              "doi 10.1016/j.jpba.2019.01.017. READ IN FULL.",
+    "unbound_nM": {
+        "gadolinium-ENHANCED tumour": (2316.4, 1786.3),
+        "NON-enhanced tumour": (455.4, 235.3),
+        "cerebrospinal fluid": (538.8, 165.7),
+    },
+    "fu_plasma_pooled_healthy": 0.289,
+    "fu_plasma_in_these_patients": 0.127,
+    "fu_in_brain_tumour_tissue": 0.046,
+    "what_the_authors_call_the_CSF_figure": "their stated surrogate for the unbound concentration "
+                                           "in NORMAL brain.",
+    "ALREADY_ADJACENT_TO_THE_PROJECT_RECORD": "CLAUDE.md failure note 9 cites this drug's "
+                                              "'65-634 nM unbound in that compartment' on the "
+                                              "histiocyte line, so the molecule and the "
+                                              "non-enhancing compartment are already on the "
+                                              "record. WHAT IS NEW HERE IS THE RATIO OF THE "
+                                              "ENHANCING COMPARTMENT TO NORMAL BRAIN, which is "
+                                              "the quantity this row's residual is about. Report "
+                                              "the drug as already covered and the ratio as new.",
+}
+
+CROSS_MATRIX_TUMOUR_BINDING = {
+    "what": "tumour tissue binding compared across eleven matrices and cell lines; the abstract "
+            "reports binding highly correlated across them with about TWOFOLD equivalency, the "
+            "exception being one mouse melanoma line.",
+    "source": "Jordan et al., J Pharm Sci, PMID 38042346, doi 10.1016/j.xphs.2023.11.024.",
+    "HOW_FAR_IT_WAS_READ": "ABSTRACT ONLY. No PMC record found for it. Under rule 18(a) it may "
+                           "not carry a closure, and it is used here only to set the WIDTH of a "
+                           "prior, never its verdict.",
+    "AND_WHAT_IT_DOES_NOT_COMPARE": "tumour against tumour and tumour against liver. It does NOT "
+                                    "compare tumour against BRAIN, which is precisely the pair "
+                                    "this residual needs. So it bounds the general variability of "
+                                    "tissue binding and says nothing specific about this pair.",
+}
+
+
+def p61_the_free_versus_total_residual_is_measured_in_humans(n_mc: int = 200_000,
+                                                             seed: int = 151) -> dict:
+    """P61. P57 left exactly one open quantity: its measured tumour-to-normal-brain ratio is a
+    TOTAL ratio and the requirement is an UNBOUND one, so the row failed iff tumour bound the drug
+    more than 3.25-fold more avidly than normal brain. That was reported as A BOUND AND A
+    DIRECTION. The relay asked for a prior with its mass where the evidence does not exclude and a
+    verdict at both ends. It turns out the ratio HAS been measured unbound, in the compartment pair
+    at issue, in humans -- for another compound, so rule 15 governs what may be taken from it."""
+    r = np.random.default_rng(seed)
+    t, b = OLAPARIB_MEASURED[
+        "tumour vs contralateral normal brain, orthotopic glioblastoma, 2 h, ng/g"]
+    r_total = t / b
+    rmech_max = 1 + CYCLING_SHARE_MEASURED["max"] * 0.4
+    rmech_med = 1 + CYCLING_SHARE_MEASURED["median"] * 0.4
+    worst = max(differential_needed(g, 5) for g in STRATUM_GROWTH.values())
+
+    enh = RIBOCICLIB_HUMAN_BRAIN["unbound_nM"]["gadolinium-ENHANCED tumour"][0]
+    non = RIBOCICLIB_HUMAN_BRAIN["unbound_nM"]["NON-enhanced tumour"][0]
+    csf = RIBOCICLIB_HUMAN_BRAIN["unbound_nM"]["cerebrospinal fluid"][0]
+    measured_unbound_ratio = enh / csf
+    non_enhancing_ratio = non / csf
+    # rho = fu_normal / fu_tumour, the binding correction that turns the measured TOTAL ratio into
+    # the UNBOUND one the requirement is written in. The human measurement gives it directly for a
+    # compound of this general kind, by dividing the measured unbound enrichment by the total
+    # enrichment that the same compartment pair produces.
+    rho_implied = measured_unbound_ratio / r_total
+
+    rows = {}
+    for label, rm in (("R_mech at the measured maximum %.3f" % rmech_max, rmech_max),
+                      ("R_mech at the measured median %.3f" % rmech_med, rmech_med)):
+        tgt = worst / rm
+        rho_fail = tgt / r_total
+        rows[label] = {
+            "R_deliv needed at the worst cell": round(tgt, 4),
+            "THE FAILURE REGION, EXACTLY": "rho = fu_normal/fu_tumour < %.4f" % rho_fail,
+            "rho implied by the human measurement": round(rho_implied, 3),
+            "how far the measurement sits above the failure region, as a multiple":
+                round(rho_implied / rho_fail, 2),
+            "verdict at the FAVOURABLE end of the prior (rho = 2.0)":
+                "CLOSES" if r_total * 2.0 >= tgt else "OPEN",
+            "verdict at the UNFAVOURABLE end of the prior (rho = 0.5)":
+                "CLOSES" if r_total * 0.5 >= tgt else "OPEN",
+        }
+
+    # THE PRIOR'S LOWER END MUST COME FROM THE MEASUREMENT'S OWN SPREAD, NOT FROM A CONVENIENT
+    # EXTERNAL STATEMENT. The first version of this proposition took the width from the
+    # cross-matrix abstract -- about twofold either way -- and reported that the row closes at
+    # both ends. But this is a FIVE-PATIENT series with a wide spread, and one standard deviation
+    # down on the numerator with one up on the denominator gives a ratio well below 1, which
+    # implies a rho inside the failure region. Taking a width from somebody else's paper while a
+    # variance sits in my own source is reading the flattering end by another route.
+    enh_sd = RIBOCICLIB_HUMAN_BRAIN["unbound_nM"]["gadolinium-ENHANCED tumour"][1]
+    csf_sd = RIBOCICLIB_HUMAN_BRAIN["unbound_nM"]["cerebrospinal fluid"][1]
+    ratio_at_one_sd_down = (enh - enh_sd) / (csf + csf_sd)
+    rho_floor = ratio_at_one_sd_down / r_total
+    rho_ceiling = ((enh + enh_sd) / max(csf - csf_sd, 1e-9)) / r_total
+    # Admissible prior: log-uniform between what the measurement's own one-standard-deviation
+    # corners imply, capped above at the twofold point the cross-matrix statement supports, since
+    # nothing supports a binding ratio far above equality.
+    lo, hi = rho_floor, min(rho_ceiling, 2.0)
+    rho = np.exp(r.uniform(np.log(lo), np.log(hi), n_mc))
+    fail_max = (r_total * rho) < (worst / rmech_max)
+    fail_med = (r_total * rho) < (worst / rmech_med)
+    # The narrower prior, kept only so that the difference between the two is visible and nobody
+    # reinstates it: this is the one whose width came from somebody else's matrices.
+    rho_narrow = np.exp(r.uniform(np.log(0.5), np.log(2.0), n_mc))
+    narrow_max = (r_total * rho_narrow) < (worst / rmech_max)
+    narrow_med = (r_total * rho_narrow) < (worst / rmech_med)
+
+    return {
+        "what_was_open": "P57's residual, in its own words: the measured ratio is TOTAL, the "
+                         "paper states tumour unbound fraction was NOT measured, so closure holds "
+                         "iff R_total x (fu_normal/fu_tumour) >= R*/R_mech. Reported then as a "
+                         "bound and a direction rather than a measurement.",
+        "premises": {
+            "1": "MEASURED, in humans, in the compartment pair at issue, in the SAME patients: "
+                 "unbound ribociclib %.1f nM in gadolinium-ENHANCED tumour against %.1f nM in "
+                 "cerebrospinal fluid, the authors' own stated surrogate for unbound NORMAL brain. "
+                 "Ratio %.2f. Unbound fractions measured, not assumed: %.1f%% in brain tumour "
+                 "tissue and %.1f%% in these patients' plasma (PMID 30660034, read in full)."
+                 % (enh, csf, measured_unbound_ratio,
+                    100 * RIBOCICLIB_HUMAN_BRAIN["fu_in_brain_tumour_tissue"],
+                    100 * RIBOCICLIB_HUMAN_BRAIN["fu_plasma_in_these_patients"]),
+            "2": "the same study's NON-enhancing tumour gives %.2f against the same surrogate, so "
+                 "THE ENRICHMENT IS A PROPERTY OF ENHANCEMENT AND NOT OF TUMOUR: without a breach "
+                 "there is no enrichment at all. That is P49's premise measured in the right "
+                 "species for the compartment." % non_enhancing_ratio,
+            "3": "THE CROSS-COMPOUND COMPARISON, WRITTEN BEFORE THE TRANSFER IS USED (rule 15) -- "
+                 "see WHAT_MAY_BE_TRANSFERRED_AND_WHAT_MAY_NOT below.",
+        },
+        "WHAT_MAY_BE_TRANSFERRED_AND_WHAT_MAY_NOT": {
+            "the_two_compounds_differ": "ribociclib is a STRONG BASE (pKa 8.87) and markedly more "
+                                       "lipophilic (logP about 2.5) than olaparib, which is "
+                                       "near-neutral and less lipophilic. Both are "
+                                       "P-glycoprotein substrates. Plasma unbound fractions are "
+                                       "comparable (ribociclib %.1f%% in these patients; olaparib "
+                                       "about 18%% in humans)."
+                                       % (100 * RIBOCICLIB_HUMAN_BRAIN[
+                                           "fu_plasma_in_these_patients"]),
+            "WHICH_WAY_EACH_DIFFERENCE_PUSHES": "a lipophilic strong base is trapped in acidic "
+                                                "lysosomes and binds phospholipid, so it is bound "
+                                                "MORE avidly in any tissue than a near-neutral, "
+                                                "less lipophilic compound -- which is what the "
+                                                "measured %.1f%% unbound in tumour tissue shows. "
+                                                "The tissue-binding penalty is therefore LARGER "
+                                                "for ribociclib than for olaparib."
+                                                % (100 * RIBOCICLIB_HUMAN_BRAIN[
+                                                    "fu_in_brain_tumour_tissue"]),
+            "SO_THE_TRANSFER_IS_A_FLOOR_AND_NOT_A_POINT": "the quantity transferred is the "
+                "COMPARTMENT property -- how much unbound enrichment an enhancing lesion produces "
+                "over normal brain -- and it is transferred as a FLOOR for a less avidly bound "
+                "compound. Neither binding nor potency nor clearance is transferred, and the "
+                "row's kill arithmetic takes nothing from this paper.",
+            "THE_SECOND_FAVOURABLE_DIRECTION_ALSO_STATED": "cerebrospinal fluid generally "
+                "OVERSTATES unbound drug in brain interstitium for an efflux substrate, because "
+                "the choroid plexus barrier is the weaker of the two. If the surrogate overstates "
+                "the denominator, the true enhanced-to-normal-brain ratio is HIGHER than %.2f. "
+                "Both identified directions move the same way, which is stated because two "
+                "favourable directions are a reason to distrust a figure, not to lean on it."
+                % measured_unbound_ratio,
+            "AND_WHAT_IS_STILL_NOT_MEASURED": "nobody has measured olaparib's own unbound fraction "
+                                              "in this tumour's brain deposit. P61 replaces an "
+                                              "UNBOUNDED residual with a BOUNDED one; it does not "
+                                              "turn the quantity into a measurement of olaparib.",
+        },
+        "the_prior_and_where_its_ENDS_come_from": {
+            "rho": "fu_normal/fu_tumour, log-uniform over (%.3f, %.3f)." % (lo, hi),
+            "WHERE_THE_LOWER_END_COMES_FROM_AND_WHY_IT_IS_NOT_MINE_TO_CHOOSE": "the measurement's "
+                "OWN spread. One standard deviation down on the enhanced tumour (%.1f - %.1f nM) "
+                "against one up on the surrogate for normal brain (%.1f + %.1f nM) gives a ratio "
+                "of %.3f, which implies rho = %.3f. THAT CORNER IS INSIDE THE FAILURE REGION."
+                % (enh, enh_sd, csf, csf_sd, ratio_at_one_sd_down, rho_floor),
+            "the_upper_end": "the measurement's other corner implies rho = %.2f, capped at 2.0 "
+                             "because nothing published supports a tissue-binding ratio far above "
+                             "equality (CROSS_MATRIX_TUMOUR_BINDING, abstract only)."
+                             % rho_ceiling,
+            "why_log_uniform": "a binding ratio is multiplicative; a uniform prior would place most "
+                               "of its mass on one side of equality and build an answer into the "
+                               "prior's shape.",
+            "WHAT_THE_FIRST_VERSION_OF_THIS_PROPOSITION_DID_WRONG": "it set the width from the "
+                "cross-matrix abstract -- about twofold either way -- and reported that the row "
+                "closes at both ends. A five-patient series with a standard deviation of %.0f nM "
+                "on a mean of %.0f nM does not support a prior that narrow, and taking a width "
+                "from somebody else's matrices while a variance sits in my own source is reading "
+                "the flattering end by another route. CORRECTED BEFORE IT WAS REPORTED, which is "
+                "the only reason it is written here as a note rather than as a withdrawal."
+                % (enh_sd, enh),
+        },
+        "by_R_mech": rows,
+        "THE_VERDICT_AT_BOTH_ENDS, AND THEY DISAGREE": {
+            "at the central estimate (rho = %.2f)" % rho_implied: "CLOSES, by %.2f-fold over the "
+                "requirement at R_mech's median." % (r_total * rho_implied / (worst / rmech_med)),
+            "at the favourable corner (rho = %.2f)" % hi: "CLOSES",
+            "at the UNFAVOURABLE corner (rho = %.3f)" % lo:
+                "OPEN. R_deliv would be %.3f against a requirement of %.3f at R_mech's median."
+                % (r_total * lo, worst / rmech_med),
+            "SO_THIS_IS_NOT_A_PROOF_OVER_THE_RANGE": "P57's residual goes from UNBOUNDED to "
+                "BOUNDED, and that is all. The row closes at the central estimate and at the "
+                "favourable corner of a five-patient series and OPENS at its unfavourable corner, "
+                "so the honest statement is a failure region with a measurement sitting above it "
+                "and a variance that reaches into it -- NOT a closure.",
+            "the_failure_region_restated_in_the_measurement_itself": "the row fails iff the "
+                "unbound enhanced-to-normal-brain ratio is below %.3f (at R_mech's median) or "
+                "%.3f (at its maximum), against a measured mean of %.2f and a "
+                "one-standard-deviation-down corner of %.2f. STATED IN THE MEASUREMENT'S OWN "
+                "UNITS so that a reader can check it against the paper without going through "
+                "rho at all."
+                % (worst / rmech_med, worst / rmech_max, measured_unbound_ratio,
+                   ratio_at_one_sd_down),
+            "share_failing_under_the_admissible_prior": {
+                "R_mech at its maximum": round(float(fail_max.mean()), 4),
+                "R_mech at its median": round(float(fail_med.mean()), 4),
+            },
+        },
+        "THE_NARROWER_PRIOR_IS_KEPT_ONLY_SO_NOBODY_REINSTATES_IT": {
+            "prior": "rho log-uniform (0.5, 2.0), the version whose width came from the "
+                     "cross-matrix abstract rather than from this measurement's spread.",
+            "share_failing": {
+                "R_mech at its maximum": round(float(narrow_max.mean()), 4),
+                "R_mech at its median": round(float(narrow_med.mean()), 4),
+            },
+            "WHY_IT_IS_NOT_THE_ANSWER": "it reports zero failure at both ends, which is what a "
+                                        "prior narrower than its own source's variance will always "
+                                        "report. The difference between these shares and the ones "
+                                        "above is entirely the width of an endpoint I chose, which "
+                                        "is P58's lesson arriving on a different quantity.",
+        },
+        "THE_JOINT_SWEEP_AND_THE_DOMINANT_UNKNOWN": _p61_joint_sweep(r, n_mc, r_total, worst),
+        "THERE_IS_NO_MEASUREMENT_NAMED_AS_THE_ANSWER_HERE": "the standing rule on this project is "
+            "that naming the assay which would settle a quantity is not an answer: the model is "
+            "upgraded and swept instead. What is named above as not measured -- olaparib's own "
+            "unbound fraction in this tumour's deposit -- is a statement about the EVIDENCE, and "
+            "it is followed immediately by a prior whose ends come from a measurement of the same "
+            "compartment pair, a verdict computed at both of those ends, and the joint sweep "
+            "above. No row here waits on anything.",
+        "how_far_each_source_was_read": {
+            "PMID 30660034, ribociclib in human brain tumour tissue": "READ IN FULL",
+            "PMID 38042346, cross-matrix tumour binding": "ABSTRACT ONLY, width of a prior only",
+        },
+    }
+
+
+def _p61_joint_sweep(r, n_mc: int, r_total: float, worst: float) -> dict:
+    """The three unknowns this row now has, swept together, with the dominant one named by
+    STANDARDISED separation rather than by the raw gap -- the priors have different widths, so a
+    raw difference of means would rank them by the width of the prior and not by how much each
+    one matters. Reported as robustness, never as the verdict."""
+    # 1. rho, the tissue-binding ratio: ends from the ribociclib measurement's own corners (P61).
+    rib = RIBOCICLIB_HUMAN_BRAIN["unbound_nM"]
+    enh, enh_sd = rib["gadolinium-ENHANCED tumour"]
+    csf, csf_sd = rib["cerebrospinal fluid"]
+    lo = ((enh - enh_sd) / (csf + csf_sd)) / r_total
+    hi = min((((enh + enh_sd) / max(csf - csf_sd, 1e-9)) / r_total), 2.0)
+    rho = np.exp(r.uniform(np.log(lo), np.log(hi), n_mc))
+    # 2. the cycling share, which bounds R_mech: the 31 MEASURED per-case Ki-67 indices (P59).
+    cyc = cycling_share_draw(r, n_mc)
+    s_class = r.uniform(1.0, 1.4, n_mc)          # the PARP class range
+    r_mech = 1.0 + cyc * (s_class - 1.0)
+    # 3. psi is NOT swept as a third axis here, and that is the point of P57: it was only a
+    #    reparameterisation of the ratio that rho multiplies, so sweeping both would double-count
+    #    the same ignorance. It enters only through r_total, which is measured.
+    r_achieved = r_total * rho * r_mech
+    ok = r_achieved >= worst
+    fail = ~ok
+    drivers = {}
+    for name, v in (("rho, the tissue-binding ratio", rho),
+                    ("the deposit's cycling share", cyc),
+                    ("the class mechanism factor", s_class)):
+        drivers[name] = {
+            "mean among closures": round(float(v[ok].mean()), 4) if ok.any() else None,
+            "mean among failures": round(float(v[fail].mean()), 4) if fail.any() else None,
+            "standardised separation": round(
+                float((v[ok].mean() - v[fail].mean()) / v.std()), 3)
+            if ok.any() and fail.any() else None,
+        }
+    ranked = sorted((k for k in drivers if drivers[k]["standardised separation"] is not None),
+                    key=lambda k: -abs(drivers[k]["standardised separation"]))
+    return {
+        "what_is_swept": "rho from the measurement's own corners, the cycling share from the 31 "
+                         "measured per-case indices, and the class mechanism factor over its "
+                         "published range. Three axes, each with a source.",
+        "why_psi_is_NOT_a_fourth_axis": "P57: psi was a REPARAMETERISATION of the tumour-to-normal "
+                                        "ratio, which is measured end to end. Sweeping both psi "
+                                        "and rho would charge the same ignorance twice and make "
+                                        "the row look more uncertain than the evidence says.",
+        "share_of_the_joint_prior_that_closes": round(float(ok.mean()), 4),
+        "drivers": drivers,
+        "THE_DOMINANT_UNKNOWN": ranked[0] if ranked else "none; the verdict is the same everywhere",
+        "AND_THE_RANKING_IS_THE_USEFUL_PART": "the share is robustness and is not the verdict. What "
+                                              "the sweep is for is saying WHICH quantity to go "
+                                              "after, and the answer is the one ranked first "
+                                              "above -- so the next piece of work on this row is "
+                                              "about that quantity and not about the others.",
+        "the_verdict_remains_the_failure_region": "closure iff R_total x rho x R_mech >= %.4f. The "
+            "sweep does not replace that inequality; it says where inside it the admissible values "
+            "sit." % worst,
+    }
+
+
+RADIOPARP_MEASURED = {
+    "what": "olaparib dose-escalated 50 -> 100 -> 150 -> 200 mg twice daily against 50.0-50.4 Gy "
+            "in 25-28 fractions to the breast or chest wall (with a 63 Gy simultaneously "
+            "integrated boost to the tumour bed in patients under 60, and regional nodes included "
+            "where node-positive), in 24 patients with triple-negative breast cancer. Olaparib was "
+            "started ONE WEEK BEFORE radiotherapy and continued CONCOMITANTLY throughout.",
+    "source_primary": "Loap et al., JAMA Oncology 8:1802-1808, PMID 36301572, "
+                      "doi 10.1001/jamaoncol.2022.5074. Follow-up to November 2021.",
+    "source_dose_levels": "Loap et al., Int J Radiat Oncol Biol Phys 109:436-440, PMID 32971187, "
+                          "doi 10.1016/j.ijrobp.2020.09.032.",
+    "source_one_year": "Loap et al., Int J Cancer 149:1828-1832, PMID 34270809, "
+                       "doi 10.1002/ijc.33737.",
+    "source_long_term": "Loap et al., Int J Radiat Oncol Biol Phys 123:726-731, PMID 40393566, "
+                        "doi 10.1016/j.ijrobp.2025.05.013. MEDIAN FOLLOW-UP 59 MONTHS.",
+    "dose_reached": "200 mg twice daily, WITHOUT reaching the maximum tolerated dose and with no "
+                    "dose-limiting toxicity at any level.",
+    "n_total": 24,
+    # THE DENOMINATOR THAT MATTERS, AND IT IS NOT 24 AT THE TOP DOSE. Rule 18(b): which end, and
+    # which denominator. My first derivation read the zero as "0 of 24 at 200 mg twice daily",
+    # which is wrong -- the 24 are spread across four dose levels and only FIVE reached the top.
+    "n_by_dose_level_mg_twice_daily": {50: 4, 100: 8, 150: 7, 200: 5},
+    "grade_3_or_worse": 0,
+    "WHICH_EVENTS_THE_ZERO_COVERS": "the trial's own summary states that NO GRADE 3 OR GREATER "
+                                    "ADVERSE EVENTS were observed, which is broader than "
+                                    "treatment-related events alone. The one-year report states "
+                                    "no treatment-related grade 3+ and no cardiac, pulmonary or "
+                                    "DIGESTIVE toxicity related to treatment; the 59-month report "
+                                    "states no grade 3+ toxicities and rare grade 2 (fibrosis, "
+                                    "telangiectasia).",
+    "persistent_grade_2": (1, "breast pain, fibrosis and deformity, at the two-year follow-up"),
+    "THE_ZERO_IS_CONFIRMED_AT_THREE_HORIZONS": "three publications of the same 24 patients -- at "
+                                               "completion, at two to three years, and at a median "
+                                               "of 59 months -- each independently report no grade "
+                                               "3 or worse event. That is stronger than one "
+                                               "abstract, and it is why this is carried despite "
+                                               "the condition it fails.",
+    "HOW_FAR_IT_WAS_READ": "ABSTRACTS ONLY, three of them, including the structured abstract and "
+                           "Key Points of the primary report. PMC HOLDS A RECORD FOR THE PRIMARY "
+                           "REPORT (PMC9614672) BUT SERVES NO FULL TEXT FOR IT, a publisher "
+                           "restriction rather than an absence -- an earlier note on this row said "
+                           "'no PMC record', which was wrong for this paper. Under rule 18(a) the "
+                           "body is still unread, so every figure derived here is PROVISIONAL with "
+                           "that condition named.",
+    "WHAT_THE_BODY_WOULD_SETTLE": "the per-dose-level and per-organ breakdown of grade 1-2 events. "
+                                  "A grade 2 mucosal or gastrointestinal rate at the top dose "
+                                  "would not change the grade 3+ zero but would say how close the "
+                                  "combination came to it.",
+}
+
+DE_HAAN_MEASURED = {
+    "what": "olaparib dose-escalated against 66 Gy in 24 fractions to the thorax, with and without "
+            "daily low-dose cisplatin, in 28 patients with non-small-cell lung cancer.",
+    "source": "de Haan et al., Clin Cancer Res 27:1256-1266, PMID 33262140, "
+              "doi 10.1158/1078-0432.CCR-20-2551. Protocol paper PMID 31500595, "
+              "doi 10.1186/s12885-019-6121-3, open access.",
+    "maximum_tolerated_dose_without_cisplatin": "25 mg ONCE daily.",
+    "n": 28,
+    "the_dose_limiting_toxicities": "haematologic and late OESOPHAGEAL with cisplatin; severe "
+                                   "PULMONARY events in 5 patients across all dose levels, 18% "
+                                   "grade 5, which the authors' own exploratory analysis "
+                                   "associates with the RADIATION DOSE TO THE LUNGS.",
+    "HOW_FAR_IT_WAS_READ": "ABSTRACT ONLY for the results paper. No PMC record. The companion "
+                           "PROTOCOL paper is open access and was read for the dose-limiting "
+                           "toxicity definitions and the escalation method.",
+    "WHY_IT_IS_CARRIED_DESPITE_BEING_UNFAVOURABLE": "it is the evidence that this combination can "
+                                                    "kill people, and a correction that runs "
+                                                    "against the programme is applied at once. It "
+                                                    "is carried here in full and charged to the "
+                                                    "organ it injured.",
+}
+
+
+def p62_the_harm_rate_at_the_dose_actually_given(n_mc: int = 200_000, seed: int = 157) -> dict:
+    """P62. P54 derived the SHAPE of the gut-and-mouth dose relation and said plainly that what it
+    could not derive was the RATE the shape is anchored to: one event in six, the drug class at its
+    monotherapy maximum tolerated dose. The relay's point was that reading a harm at full dose was
+    already wrong once on this row, so derive the rate at the dose actually given. Two phase 1
+    trials have given this exact combination -- a PARP inhibitor with a radical radiotherapy course
+    -- and they disagree about the tolerated dose by sixteenfold."""
+    r = np.random.default_rng(seed)
+    n_pts = RADIOPARP_MEASURED["n_total"]
+    events = RADIOPARP_MEASURED["grade_3_or_worse"]
+    n_top = RADIOPARP_MEASURED["n_by_dose_level_mg_twice_daily"][200]
+    # TWO DENOMINATORS, AND THE SMALLER ONE IS THE HONEST ANCHOR FOR THE TOP DOSE. Rule of three
+    # gives an upper 95% bound from zero events in n.
+    rule_of_three = 3.0 / n_pts          # pooled across the four dose levels
+    rule_of_three_top = 3.0 / n_top      # at 200 mg twice daily alone
+    # A uniform prior updated by 0 of n is Beta(1, n+1). The POOLED posterior is the anchor used,
+    # and the top-dose one is carried beside it so the difference is never hidden.
+    posterior = r.beta(1.0 + events, 1.0 + n_pts - events, n_mc)
+    posterior_top = r.beta(1.0 + events, 1.0 + n_top - events, n_mc)
+    class_anchor = r.beta(2.0, 6.0, n_mc)
+    h = r.uniform(1.0, 3.0, n_mc)
+
+    # The dose actually given, as a fraction of olaparib's own monotherapy maximum tolerated dose
+    # (300 mg twice daily for the tablet formulation).
+    dose_given_fraction = 200.0 / 300.0
+
+    rows = {}
+    for d in (1.0, 0.8, dose_given_fraction, 0.5, 0.3):
+        for name, x in (("class assumption at monotherapy MTD", class_anchor),
+                        ("derived from the combination trial, pooled n=24", posterior),
+                        ("derived at the top dose alone, n=5", posterior_top)):
+            charge = (d ** h) * x
+            rows["dose %.2f of MTD, %s" % (d, name)] = {
+                "charge median": round(float(np.median(charge)), 4),
+                "charge 95th centile": round(float(np.percentile(charge, 95)), 4),
+                "share inside the %.2f gate" % H.BUDGET: round(float((charge < H.BUDGET).mean()), 4),
+            }
+
+    return {
+        "what_was_open": "P54's own stated limit: 'the anchor is ONE EVENT IN SIX at the maximum "
+                         "tolerated dose, a class assumption, so every figure here inherits that "
+                         "denominator. What is derived is the SHAPE; what is assumed is the rate.'",
+        "premises": {
+            "1": "RADIOPARP gave olaparib with a radical radiotherapy course, started a week "
+                 "before it and continued throughout, and escalated to 200 mg twice daily WITHOUT "
+                 "a dose-limiting toxicity at any level. ZERO grade 3 or worse events in 24 "
+                 "patients, reported independently at completion, at two to three years and at a "
+                 "median of 59 months, with no digestive toxicity related to treatment "
+                 "(PMID 36301572, 32971187, 34270809, 40393566).",
+            "2": "the same combination in the thorax was tolerated only at 25 mg ONCE daily -- "
+                 "SIXTEENFOLD lower in daily dose -- and produced 18% grade 5 pulmonary events, "
+                 "which the authors associate with the radiation dose to the lungs "
+                 "(PMID 33262140).",
+            "3": "these two do not contradict each other, and reconciling them is the whole "
+                 "result: see THE_DOSE_LIMITING_ORGAN_IS_THE_ORGAN_IN_THE_BEAM.",
+        },
+        "THE_DOSE_LIMITING_ORGAN_IS_THE_ORGAN_IN_THE_BEAM": {
+            "the_observation": "the two trials differ by sixteenfold in tolerated daily dose and "
+                               "the difference is not the drug, the schedule or the species. The "
+                               "breast trial's high-dose volume contains chest wall and breast; "
+                               "the thoracic trial's contains LUNG and OESOPHAGUS. Every "
+                               "dose-limiting toxicity named in the thoracic trial is in an organ "
+                               "the breast trial did not irradiate.",
+            "what_it_means_for_this_row": "this row's field is WHOLE BRAIN. It contains neither "
+                                          "lung nor oesophagus nor gut nor oral mucosa. So the "
+                                          "thoracic trial's 18% grade 5 rate is charged to LUNG "
+                                          "and does not enter this row's budget -- not because it "
+                                          "is inconvenient but because harm is charged to the "
+                                          "organ injured and that organ is not in this beam.",
+            "AND_WHAT_SURVIVES_THE_CHANGE_OF_FIELD": "the gut and mouth charge is SYSTEMIC, a "
+                                                     "property of the drug rather than of the "
+                                                     "field, so it is NOT removed by this "
+                                                     "argument. It is the one charge the field "
+                                                     "argument cannot reach, which is exactly why "
+                                                     "it was the binding organ, and it is the one "
+                                                     "this proposition re-anchors.",
+            "what_the_whole_brain_field_does_charge": "late brain injury, already carried on this "
+                                                      "row at 6.9% and not touched here.",
+        },
+        "the_derivation": {
+            "the_anchor_as_it_stood": "Beta(2, 6), one event in six, the drug CLASS at its "
+                                      "monotherapy maximum tolerated dose. A class assumption, "
+                                      "labelled as one in the code since P54.",
+            "the_anchor_derived_at_the_dose_actually_given": "zero grade 3 or worse events in %d "
+                "patients given 50 to 200 mg twice daily WITH a radiotherapy course. Rule of three "
+                "gives an upper 95%% bound of %.3f on the rate across that dose range; as a "
+                "distribution, a uniform prior updated by 0 of %d is Beta(1, %d), median %.4f and "
+                "95th centile %.4f."
+                % (n_pts, rule_of_three, n_pts, n_pts + 1,
+                   float(np.median(posterior)), float(np.percentile(posterior, 95))),
+            "AND_THE_DENOMINATOR_AT_THE_TOP_DOSE_IS_FIVE_NOT_TWENTY_FOUR": "the 24 are spread "
+                "across four dose levels -- 4, 8, 7 and 5 patients at 50, 100, 150 and 200 mg "
+                "twice daily -- so only %d reached the top. At that dose alone the rule of three "
+                "bounds the rate at %.3f rather than %.3f, median %.4f and 95th centile %.4f. MY "
+                "FIRST DERIVATION READ THE ZERO AS '0 of 24 AT 200 mg TWICE DAILY', WHICH IS "
+                "WRONG, and it was caught before it was reported. Both are carried in "
+                "by_dose_and_anchor."
+                % (n_top, rule_of_three_top, rule_of_three,
+                   float(np.median(posterior_top)), float(np.percentile(posterior_top, 95))),
+            "WHAT_THE_POOLED_READING_ASSUMES": "that the grade 3+ rate does not rise steeply "
+                "between 150 and 200 mg twice daily. Harm is monotone in dose, so zeros at four "
+                "ascending levels are evidence about the whole range; what they cannot do is "
+                "supply 24 patients' worth of denominator at the top of it. The pooled bound is "
+                "used as the anchor and the top-dose bound is the one to quote where the dose is "
+                "at the top.",
+            "the_dose_that_was_given": "200 mg twice daily against a monotherapy maximum tolerated "
+                                       "dose of 300 mg twice daily, so %.2f of MTD -- which is "
+                                       "close to the 0.5 to 0.6 of MTD that P54 identified as the "
+                                       "interior of the trade. The trial independently landed "
+                                       "near the dose P54 derived." % dose_given_fraction,
+            "and_the_exposure_is_LONGER_not_shorter": "RADIOPARP ran the drug continuously through "
+                                                      "a 25-fraction course over five weeks. This "
+                                                      "row's whole-brain course is 5 fractions, so "
+                                                      "the drug exposure being bounded here is "
+                                                      "longer than the one the row needs, which is "
+                                                      "the conservative direction.",
+        },
+        "by_dose_and_anchor": rows,
+        "THE_RESULT_AND_ITS_DIRECTION": {
+            "which_way_it_runs": "IN FAVOUR of the programme, so it is applied at once and "
+                                 "labelled a correction to a BOUND, not reported as progress in "
+                                 "the medicine. Nothing about the drug changed; what changed is "
+                                 "that the rate now has a denominator from the combination at "
+                                 "issue instead of from the class.",
+            "what_it_buys": "the gut and mouth charge stops being the binding organ on this row at "
+                            "every dose, rather than only below about 0.6 of MTD.",
+            "WHAT_IT_DOES_NOT_BUY": "nothing on the depth axis. The row still needs R_mech x "
+                                    "R_deliv >= R*, and P61 is what speaks to that. A harm axis "
+                                    "stopping binding is not a closure, exactly as P54 said.",
+        },
+        "THE_CONDITION_THIS_FAILS_AND_WHY_IT_IS_PROVISIONAL": {
+            "condition": "rule 18(a), read in full. The results papers are ABSTRACT-ONLY. PMC "
+                         "holds a record for the primary report (PMC9614672) but serves no full "
+                         "text for it, which is a publisher restriction rather than an absence. "
+                         "Only the thoracic trial's companion PROTOCOL paper is open access and "
+                         "was read, and a protocol carries definitions, not outcomes.",
+            "consequence": "every figure in this proposition is PROVISIONAL and named as such in "
+                           "the report gate. The class assumption is NOT deleted: it is carried "
+                           "beside the derived anchor in by_dose_and_anchor so that both ends are "
+                           "visible, and the gate reports which end each verdict is read at.",
+            "what_reading_the_body_could_change": "the breast trial's zero is a count of "
+                                                  "TREATMENT-RELATED grade 3+ events at one year. "
+                                                  "The body would say how attribution was decided "
+                                                  "and whether any grade 3 event was attributed "
+                                                  "elsewhere, which is the reading that could turn "
+                                                  "a zero into a one and the bound from %.3f to "
+                                                  "%.3f." % (rule_of_three, 2.0 / n_pts),
+        },
+        "how_far_each_source_was_read": {
+            "PMID 36301572, RADIOPARP primary report": "ABSTRACT AND KEY POINTS ONLY; PMC "
+                                                        "record exists, no full text served",
+            "PMID 32971187, RADIOPARP dose levels": "ABSTRACT ONLY; source of the per-level "
+                                                    "denominators",
+            "PMID 40393566, RADIOPARP at 59 months": "ABSTRACT ONLY",
+            "PMID 34270809, RADIOPARP one-year toxicity": "ABSTRACT ONLY",
+            "PMID 33262140, thoracic phase 1": "ABSTRACT ONLY",
+            "PMID 31500595, the three-trial protocol": "READ, open access; definitions only",
+        },
+    }
+
+
+def p63_what_a_second_candidate_for_this_row_would_have_to_be(n_mc: int = 200_000,
+                                                              seed: int = 163) -> dict:
+    """P63. The relay's third point: a row with one candidate needs a second that fails for an
+    UNRELATED reason more than it needs a better figure for the first. P60 left this row with
+    exactly one candidate carrying a measurement. So state the requirements a second one must meet,
+    derive them rather than assert them, and then say honestly whether anything meets them."""
+    r = np.random.default_rng(seed)
+    rmech_max = 1 + CYCLING_SHARE_MEASURED["max"] * 0.4
+    rmech_med = 1 + CYCLING_SHARE_MEASURED["median"] * 0.4
+    worst = max(differential_needed(g, 5) for g in STRATUM_GROWTH.values())
+    psi = PSI_AT_THE_UNFAVOURABLE_END
+    # Kp,uu threshold from P50's parameterisation, at the unfavourable end of the psi prior.
+    def kpuu_threshold(rm):
+        tgt = worst / rm
+        return psi / (tgt - 1.0 + psi)
+    thr_max, thr_med = kpuu_threshold(rmech_max), kpuu_threshold(rmech_med)
+
+    # The timing route of P15: a washout differential needs the tumour-to-normal ratio to RISE with
+    # time. The one two-timepoint measurement in this model is niraparib's.
+    n2 = NIRAPARIB_MEASURED["tumour vs contralateral normal brain, 2 h, ng/g"]
+    n24 = NIRAPARIB_MEASURED["tumour vs contralateral normal brain, 24 h, ng/g"]
+    ratio_2h, ratio_24h = n2[0] / n2[1], n24[0] / n24[1]
+
+    requirements = {
+        "1. EXCLUDED FROM NORMAL BRAIN, quantitatively": {
+            "requirement": "Kp,uu (unbound brain-to-plasma in NORMAL brain) <= %.4f at R_mech's "
+                           "measured maximum, <= %.4f at its median." % (thr_max, thr_med),
+            "why_it_is_a_requirement_and_not_a_preference": "P49 put this row in the enhancing "
+                "stratum, so R_deliv = 1 + psi(1/Kp,uu - 1) and the requirement is an upper bound "
+                "on Kp,uu. The threshold is read at the unfavourable end of the psi prior (%.2f)."
+                % psi,
+            "THE_INVERSION_THAT_MAKES_THIS_HARD_TO_SHOP_FOR": "every brain-tumour drug-development "
+                "programme selects FOR brain penetration, so the published candidates with good "
+                "brain data are exactly the ones this row disqualifies. P60 is the worked "
+                "instance: the repair-kinase inhibitor was selected for brain penetration and is "
+                "disqualified on delivery for that reason. A second candidate has to be found by "
+                "searching for the property that reads as a WEAKNESS in its own literature.",
+        },
+        "2. ITS VALUE MUST BE A DIFFERENTIAL, NOT ABSOLUTE LOGS": {
+            "requirement": "it must sit in P53's GOVERNED half -- an agent whose worth is a ratio "
+                           "against irradiated normal brain.",
+            "why": "P53: for a radioligand, an antibody-drug conjugate or a liposomal cytotoxic the "
+                   "row asks for absolute logs, so a low Kp,uu buys a rate multiplier and not the "
+                   "quantity that is short. Applying this requirement to them would be grading a "
+                   "new mechanism against an old mechanism's premise.",
+        },
+        "3. ITS DIFFERENTIAL MUST NOT REST ON THE CYCLING SHARE -- THE DECIDING REQUIREMENT": {
+            "requirement": "R_mech must not be ceilinged by the share of the deposit in cycle.",
+            "why_this_is_the_one_that_does_the_work": "P17 bounds the PARP inhibitor's R_mech by "
+                "the deposit's cycling share, measured at median %.3f with a maximum of %.3f "
+                "across the 31 cases. ANY agent whose differential is replication-based inherits "
+                "that same ceiling from the same measurement, so it fails in the same place for "
+                "the same reason and is NOT a second closer -- it is the first one wearing another "
+                "name. That disqualifies replication-stress and S-phase-dependent repair "
+                "differentials as a class, whatever their delivery."
+                % (CYCLING_SHARE_MEASURED["median"], CYCLING_SHARE_MEASURED["max"]),
+            "what_is_left_after_it": "a differential resting on a tumour property that is not "
+                                     "proliferation. On this record that is the DEMETHYLASE "
+                                     "INHIBITOR, whose differential rests on an epigenetic state "
+                                     "rather than on division.",
+        },
+        "4. ITS DOSE-LIMITING ORGAN MUST DIFFER FROM THE FIRST'S": {
+            "requirement": "not gut or oral mucosa, and not an organ inside a whole-brain field.",
+            "why": "the toxicity gate is per organ over the whole course, so two agents sharing a "
+                   "binding organ share one budget and cannot both be given at a dose that "
+                   "matters. P62 establishes that the field decides which organ binds, so this "
+                   "requirement is checkable before any potency figure exists.",
+        },
+    }
+
+    return {
+        "what_was_asked": "say what the second candidate would have to be, given that this row "
+                          "wants a drug kept OUT of normal brain rather than let in.",
+        "the_requirements_derived": requirements,
+        "THE_TIMING_ROUTE_LOOKED_LIKE_A_SECOND_CANDIDATE_AND_IS_CONTRADICTED": {
+            "the_idea": "P15 left two engineerable routes to selectivity: a target-density ratio, "
+                        "and a WASHOUT WINDOW with ceiling exp(t/tau_b - t/tau_t). The second "
+                        "looked attractive here because a compound strongly effluxed from normal "
+                        "brain clears that compartment fast by construction, so one property would "
+                        "supply both the low Kp,uu and the timing differential.",
+            "what_it_requires": "the tumour-to-normal-brain ratio must RISE with time after dosing.",
+            "THE_MEASUREMENT, AND WHICH COMPOUND IT BELONGS TO": "the only two-timepoint reading in "
+                "this model is NIRAPARIB's, not olaparib's: %.0f against %.0f ng/g at 2 h (ratio "
+                "%.2f) and %.0f against %.0f at 24 h (ratio %.2f). THE RATIO FALLS BY %.1f-FOLD. "
+                "For the one compound of this class with the measurement, tumour clears FASTER "
+                "than normal brain and the timing route points the wrong way."
+                % (n2[0], n2[1], ratio_2h, n24[0], n24[1], ratio_24h, ratio_2h / ratio_24h),
+            "AND_OLAPARIB_HAS_NO_SUCH_MEASUREMENT_AT_ALL": "at 24 h olaparib was detectable in 1 of "
+                "9 normal brains and 3 of 9 tumours, so no ratio can be formed from it; the paper "
+                "itself says the 2 h reading is the one with a denominator. A ratio of "
+                "non-detects is not a measurement in either direction, and is not read as a "
+                "favourable one here.",
+            "the_grade": "the timing route is CONTRADICTED for the compound that has the "
+                         "measurement and UNMEASURED for the one that carries this row. Either "
+                         "way it does not supply a second candidate, and recording it as "
+                         "'promising' would be the defect rule 18 exists to stop.",
+        },
+        "WHAT_ACTUALLY_MEETS_THE_REQUIREMENTS": {
+            "the_one_class_that_does": "the demethylase inhibitor. It satisfies requirement 2 (its "
+                                       "worth is a differential), requirement 3 (its differential "
+                                       "is not replication-based, so it does not inherit the "
+                                       "cycling ceiling) and requirement 4 (its class's binding "
+                                       "toxicity is haematologic rather than mucosal).",
+            "what_it_does_not_satisfy": "requirement 1 is UNDECIDED, not failed: P60 gives it a "
+                                        "class-transfer prior log-uniform (0.01, 1.0) with the top "
+                                        "as the physical ceiling, and the threshold %.4f sits "
+                                        "inside it." % thr_max,
+            "share_of_that_prior_inside_the_requirement": {
+                "at R_mech's maximum": round(float((np.exp(r.uniform(np.log(0.01), np.log(1.0),
+                                                                     n_mc)) <= thr_max).mean()), 3),
+                "at R_mech's median": round(float((np.exp(r.uniform(np.log(0.01), np.log(1.0),
+                                                                    n_mc)) <= thr_med).mean()), 3),
+            },
+            "AND_THAT_SHARE_IS_NOT_THE_VERDICT": "the prior's endpoints are a physical ceiling and "
+                                                 "a round number I chose, so its share is mostly a "
+                                                 "statement about the round number. The verdict is "
+                                                 "the threshold and the fact that no measurement "
+                                                 "of this molecule's brain efflux exists in any "
+                                                 "species on this record -- which P60 established "
+                                                 "after P53 and P56 had both wrongly said the same "
+                                                 "of the repair kinase.",
+        },
+        "THE_HONEST_STATE_OF_THE_ROW": {
+            "closers_with_a_measurement_behind_them": 1,
+            "structurally_independent_candidates_that_are_undecided": 1,
+            "candidates_disqualified_on_measured_delivery": 1,
+            "so": "THE ROW STILL HAS ONE CLOSER. What P63 adds is that the second candidate's "
+                  "requirement set is now stated and checkable, and that the one class meeting the "
+                  "independence requirement is identified -- which is a different and smaller "
+                  "thing than a second closer. A row with one closer is one correction from "
+                  "opening, and that remains true of this row.",
+            "and_the_search_is_not_left_open_ended": "requirement 3 closes the largest part of the "
+                                                     "search space by proof rather than by "
+                                                     "enumeration: every replication-based "
+                                                     "differential is excluded as a second closer "
+                                                     "whatever its delivery, because it shares the "
+                                                     "first one's ceiling. That is a statement "
+                                                     "about mechanisms and cannot be overturned by "
+                                                     "a better figure for any molecule.",
+        },
+    }
