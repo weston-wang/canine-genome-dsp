@@ -71,6 +71,14 @@ T_SYSTEMIC_MAX_POSTERIOR_RELIEF = 0.0218
 #: the closer would have to cost <= 0.001. M.145 also found oral cytarabine's marrow charge UNDERSTATED (grade
 #: III-IV neutropenia uncharged; grade >=3 marrow events could reach 7 of 26, a charge up to 0.808 against the
 #: stored 0.346), so this route is both the largest and the one whose figure is least flattering to us.
+#: CORRECTED AT M.150 -- READ `lymphoma_charge_attribution.T_SYSTEMIC_MARROW` FOR THE SHARES. The figures below
+#: are LEAVE-ONE-OUT DELTAS ("what does removing this buy"), not per-agent shares of the axis, and the two are
+#: different quantities. The graft has no row here because it CANNOT be left out (compartment-replacing: dropping
+#: it collapses the two-phase charge and the call raises), so its absence is a hole in the table rather than a
+#: zero. The deltas themselves are correct for the question they answer, and the conclusion drawn from them --
+#: that a cheaper closer cannot fix this row, since removing the closer leaves 0.999 -- stands on exactly that
+#: question. What did NOT follow from them is attribution: M.150's exact decomposition gives oral cytarabine
+#: 0.600 of 1.079 (55.6%) and the graft NONE of it.
 WHERE_THE_SHORTFALL_ACTUALLY_SITS = {
     "oral cytarabine": 0.600, "hydroxychloroquine (the closer)": 0.080,
     "dual-target CAR-T": 0.018, "cyclophosphamide": 0.018,

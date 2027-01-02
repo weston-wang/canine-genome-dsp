@@ -4309,3 +4309,53 @@ def test_the_t_systemic_marrow_row_is_open_across_the_range_its_source_supports(
     assert M.the_binding_axis_migrates_rather_than_simply_rising()
     assert M.my_two_m148_claims_are_withdrawn_rather_than_edited_away()
     assert M.the_closer_conclusion_survives_both_withdrawals()
+
+
+def test_the_budget_axis_is_attributed_exactly_and_agrees_with_the_budget_itself():
+    """M.150. The per-agent attribution is RECOMPUTED and checked against `two_phase_budget`'s own number.
+
+    This is the instrument that replaces a leave-one-out for attribution: the organ total is a sum of per-agent
+    terms, so an agent's share is its own term. The test asserts the terms sum to what the budget reports, that
+    the compartment-replacing agent is absent from the phase-2 decomposition, and that oral cytarabine -- not the
+    graft -- carries the majority of the T systemic marrow axis, which is the fact M.148 had right and M.149
+    wrongly withdrew.
+    """
+    from canine_dsp import (lymphoma_sustained as S, lymphoma_clearing_objective as CO,
+                            lymphoma_charge_attribution as A)
+    from canine_dsp.core.lymphoma_catalogue import SYSTEMIC
+
+    prog = dict(S.CLEARING_PROGRAMME_WITH_CLOSER[("T", SYSTEMIC)])
+    CO._BUDGET_CACHE.clear()
+    budget = CO.two_phase_budget("T", SYSTEMIC, prog)
+    p2 = budget["phase_2_after_engraftment"]
+
+    got = A.decompose("T", SYSTEMIC, prog, phase="after")
+
+    # THE DECOMPOSITION MUST AGREE WITH THE FUNCTION THAT DECIDES THE ROW, not merely be self-consistent.
+    assert got["axis"] == str(p2["worst_axis"]), (got["axis"], p2["worst_axis"])
+    assert abs(got["total"] - float(p2["value"])) < 0.002, (got["total"], p2["value"])
+    assert abs(sum(v["charge"] for v in got["per_agent"].values()) - got["total"]) < 1e-6
+
+    # The replacing agent is charged in phase 1 ALONE and carries none of the phase-2 axis.
+    assert not any("allogeneic" in n for n in got["per_agent"]), sorted(got["per_agent"])
+    pre = A.decompose("T", SYSTEMIC, prog, phase="pre")
+    assert all("allogeneic" in n for n in pre["per_agent"]), sorted(pre["per_agent"])
+    assert abs(pre["total"] - float(budget["phase_1_conditioning_and_pre_engraftment"]["value"])) < 0.002
+
+    # THE FACT M.149 WRONGLY WITHDREW: oral cytarabine carries the majority of the axis, via its q multiplier.
+    cyt = next(v for n, v in got["per_agent"].items() if "cytarabine ocfosfate" in n)
+    assert cyt["share"] > 0.5, cyt
+    assert cyt["q"] > 1.0 and abs(cyt["load"] * cyt["q"] * cyt["dose"] - cyt["charge"]) < 1e-9
+    # and the closer is a small part of it, which is why a cheaper closer cannot fix the row
+    closer = next(v for n, v in got["per_agent"].items() if "hydroxychloroquine" in n)
+    assert closer["charge"] < 0.2 * cyt["charge"], (closer, cyt)
+
+    # Every stored figure in the module reproduces from the live computation.
+    for name, stored in A.T_SYSTEMIC_MARROW.items():
+        live = got["per_agent"][name]
+        assert abs(live["charge"] - stored["charge"]) < 0.002, (name, stored, live)
+
+    assert A.the_decomposition_reproduces_the_budget_total()
+    assert A.the_m149_withdrawal_is_itself_withdrawn()
+    assert A.the_graft_carries_none_of_the_phase_two_axis()
+    assert A.the_counts_lookup_must_not_be_made_to_raise()

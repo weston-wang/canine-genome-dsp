@@ -6161,3 +6161,58 @@ than as a route to closing the row.
 Stored as `lymphoma_marrow_counts.py` (five guards) with a suite test that RECOMPUTES the deciding boundary --
 k=3 and k=4 -- from the budget, and asserts the axis is still unwired so the section cannot silently start
 asserting one end.
+
+## M.150 -- EXACT ATTRIBUTION OF A BUDGET AXIS, AND A DOUBLE WITHDRAWAL (M.149 WITHDREW A CORRECT FIGURE)
+
+**THE INSTRUMENT, AND IT MAKES THE PROBLEM GO AWAY RATHER THAN MANAGING IT.** `budget_ok` computes
+`tot = (load * q * dose).sum(axis=0)`, so an organ total is an **exact sum of per-agent terms**. An agent's share
+of an axis is therefore its own term -- no leave-one-out, no approximation -- and it reproduces the budget's own
+figure to the digit. Added as `lymphoma_charge_attribution.decompose()`, with a guard that the terms sum to what
+`two_phase_budget` reports and a suite test that checks the two against each other rather than self-consistently.
+
+**WHY LEAVE-ONE-OUT WAS THE WRONG INSTRUMENT, WITH THE DIRECTION OF THE ERROR.** Dropping an agent can change the
+STRUCTURE of the charge, not just remove a term. The graft is compartment-replacing, so removing it collapses the
+two-phase charge into one phase and `phase_2_after_engraftment` ceases to exist -- the call raises. **An agent
+that cannot be left out has no row in the table, and the restructuring its absence causes is absorbed into
+whatever else moved.** A leave-one-out prices a MARGINAL EFFECT, which equals a share only where the function is
+linear and the structure fixed. Checked across the line: the only other substantive use is M.143's, which asks
+"what does removing this buy" -- the question leave-one-out actually answers -- so that stands, as do M.113's
+closer counts.
+
+**THE DOUBLE WITHDRAWAL, STATED PLAINLY BECAUSE IT IS MY OWN THRASH.**
+- M.148: "oral cytarabine carries 0.600 of the phase-2 MARROW axis" -- **CORRECT**.
+- M.149: withdrew that, calling the 0.600 the graft's and cytarabine's 0.350 -- **WRONG, WITHDRAWN**.
+
+The exact decomposition settles it: cytarabine's charge is load 0.350 x posterior multiplier **q 1.715** x dose
+1.00 = **0.600, 55.6% of the 1.079**, and the six terms sum to 1.079 exactly.
+
+| agent | load | q | dose | charge | share |
+|---|---|---|---|---|---|
+| cytarabine ocfosfate, oral continuous | 0.350 | 1.715 | 1.00 | **0.600** | 55.6% |
+| CD5+CD7 dual-target CAR-T | 0.400 | 1.000 | 0.73 | 0.292 | 27.0% |
+| cyclophosphamide | 0.300 | 1.416 | 0.24 | 0.100 | 9.3% |
+| hydroxychloroquine (the closer) | 0.200 | 0.434 | 1.00 | 0.087 | 8.0% |
+| dTERT vaccine / T-cell add-back | 0.000 | — | 1.00 | 0.000 | 0% |
+
+Two things went wrong at M.149 and both are worth keeping. **(a) I tabulated `load x dose` and called it the
+charge**, omitting `q`; for cytarabine q is 1.715, so 0.350 was never its charge. **(b) There are two different
+0.600s in this row and they collide** -- the graft's PHASE-1 total is 0.600 (charged alone, being the replacing
+agent) and cytarabine's PHASE-2 charge is also 0.600. I read a phase-1 figure as a phase-2 contribution and
+"confirmed" a withdrawal on a numerical coincidence. **The graft carries none of the 1.079.**
+So M.148's recommendation -- replacing oral cytarabine is the route with room -- was right and M.149's retraction
+was wrong. Verified three independent ways and not revisited: leave-one-out delta 0.600, exact decomposition
+0.600 = 55.6% reproducing the total, and the phase structure explaining the coincidence.
+
+**WHAT IS UNAFFECTED, CHECKED NOT ASSUMED:** M.149's sweep and verdict. The row still fails at k=4..7 of 26 and at
+today's floored reading, and closes only at k=3, which M.145 showed undercounts. This changes which agent the
+overspend is attributed to, hence where a replacement search goes -- not the verdict.
+
+**THE LOOKUP IS NOT LEAKING, WHICH IS THE OPPOSITE OF WHAT WAS SUSPECTED.** Exactly **one** counts prefix matches
+more than one catalogue agent: the CD5+CD7 construct's IMMUNE_MEDIATED counts reaching both the systemic and the
+intraventricular formulation -- and that transfer is **deliberate and documented** (M.142: CD5/CD7 are pan-T, so
+an intraventricular construct depletes CSF T cells as its own mechanism, and the harm is charged from the human
+series on purpose). So `counts_for` returning None **must not be made to raise**: 25 of the 37 catalogue agents
+legitimately have no counts and the floor path depends on that None. The real defect is the opposite, a MISSING
+entry, and the census found **four** agents citing a published k-of-n in their evidence with no entry matching
+their name: oral cytarabine (3 of 26, PMID 31769013), doxorubicin (20 of 494), venetoclax (1 of 13) and the
+P-gp/TGF-beta chemosensitiser (4 of 5). Named so the next pass does not rediscover them.
