@@ -9881,3 +9881,124 @@ THE_ALKYLATOR_REFUSAL_REBUILT = {
         "identity, to UNSCORED on kill and REFUSED on the survival gate by a measured per-dose "
         "mortality."),
 }
+
+
+# =============================================================================================
+# P87. FOUR CNS CELLS REST ON A CONDITION GRADED BEFORE THE TOXICITY GATE EXISTED, MET BY NAMING
+#      TWO AGENTS THE PROGRAMME DOES NOT GIVE.
+# =============================================================================================
+# HOW THIS WAS REACHED, because the route matters: a sibling line asked whether my coverage claims
+# come from a "not defeated by this escape" predicate or a "reaches it" one, and whether my largest
+# contributor reaches my binding escape. Asked here, the answer was worse than either -- my coverage
+# verification's predicate is COVERED = "already in the record", i.e. PRESENCE IN THE LEDGER, which
+# is weaker than both. Following that down found this.
+#
+# THE CHAIN, EVERY LINK READ AT ITS SOURCE IN THIS PASS (rule 20(e)).
+#  1. hsa_deterministic_closure.CONDITIONS holds "a CNS-penetrant, antigen- and pathway-independent
+#     agent must be added" for routes 8 and 12b, graded "MET at TRANSFERRED -- lomustine ... and
+#     temozolomide", and ALREADY LABELLED "UNQUANTIFIED on logs delivered against these compartments".
+#  2. Routes 4 and 14 at the CNS inherit from those same two agents A FORTIORI --
+#     hsa_distant_credit.cells_that_would_open() returns them with now_closed_by = [lomustine,
+#     temozolomide], status CLOSED. Before that fix they rested on anti-PD-1 alone, against a clone
+#     defined by a T cell being unable to see it, which is why the alkylators were added.
+#  3. SO FOUR CNS ROUTE-SITE CELLS (4, 8, 12b, 14) DEPEND ON THOSE TWO AGENTS.
+#  4. NEITHER IS GIVEN. RECOMMENDED has lomustine_in_block=False, and temozolomide is in
+#     LEDGER_AGENTS_NO_SCHEDULE_CAN_GIVE -- no schedule can give it at all. Lomustine is additionally
+#     subtracted by name from cumulative_toxicity's reachability census, so both CNS agents are
+#     excused from the check that asks whether any schedule gives them.
+#  5. AND THE CONDITION WAS GRADED BEFORE THE GATE THAT REFUSES THEM. The module's own supersession
+#     notice says it: "The route matrix below is still correct for the gates it applies, but its
+#     CONDITIONS list PREDATES THE TOXICITY GATE and is not the live one." P84's refusal of lomustine
+#     IS a toxicity-gate refusal -- marrow 0.748 against a budget of 0.33, plus a measured grade 5
+#     death in 1 of 21 dogs. So the condition's "MET" was graded in a world without the gate that
+#     refuses the agent meeting it, and nothing re-grades it: the LIVE condition list
+#     (hsa_routes.verdict(), C1 to C8) DOES NOT CARRY THIS CONDITION AT ALL.
+#  6. AND ITS KILL CANNOT BE QUANTIFIED TO REPAIR IT, because P84 showed that figure is
+#     pharmacology.max_kill_from_emax(growth, fraction) = growth * fraction -- an identity, graded an
+#     assumption by its own module. The "UNQUANTIFIED" label at step 1 was not a gap waiting to be
+#     filled; the quantity that would fill it does not exist.
+#
+# WHAT THIS IS AND IS NOT. It is NOT a new escape and NOT a new agent failing. It is the standing
+# instruction applied: NOTHING IN A PROGRAMME MAY BE CREDITED TO AN AGENT THE PROGRAMME NO LONGER
+# GIVES, and when an agent is removed every route, site and cell it was credited with is re-scored,
+# recording whether each still has another closer or now has none. P84 removed the basis; this traces
+# what was standing on it. The honest reading is that these four cells were never closed UNDER THE
+# GATE -- they were closed under a pre-gate condition that the live list does not track.
+#
+# WHAT ROUTE 8 KEEPS, STATED SO THIS IS NOT OVERCLAIMED. Route 8's SYSTEMIC logs do not depend on the
+# alkylators at all: its closers are (doxorubicin, eBAT, lomustine, temozolomide) and its own reason
+# says the requirement is met by "doxorubicin 3.1-5.1 plus one early eBAT cycle 5.2-7.8" against ~7.2
+# logs needed. Doxorubicin and eBAT ARE given. So route 8 outside the CNS is untouched; it is the CNS
+# LEG, where neither of those two reaches, that loses its closer.
+def cns_cells_resting_on_agents_not_given(n: int = 20_000, seed: int = 87) -> dict:
+    """Re-score the CNS cells credited to agents the programme does not give.
+
+    Computed from the store: the dependency from hsa_distant_credit, the schedule membership from
+    hsa_horizon, the gate from cumulative_toxicity. Nothing typed in from a scratch run.
+    """
+    import dataclasses
+
+    from . import hsa_distant_credit as DC
+
+    inherited = DC.cells_that_would_open()
+    agents = sorted({a for cell in inherited["cells_that_rested_on_the_T_cell_argument_alone"]
+                     for a in cell["now_closed_by"]})
+
+    given_in_recommended = {"eBAT", "doxorubicin", *H.RECOMMENDED.days()}
+    if H.RECOMMENDED.lomustine_in_block:
+        given_in_recommended.add("lomustine")
+
+    with_them = H.cumulative_toxicity(
+        dataclasses.replace(H.RECOMMENDED, lomustine_in_block=True), n=n, seed=5)
+    marrow = with_them["axes"]["marrow"]["expected"]
+
+    return {
+        "the_cells": {
+            "from_the_a_fortiori_fix": [f"route {c['route']} ({c['name']}) at {c['site']}"
+                                        for c in
+                                        inherited["cells_that_rested_on_the_T_cell_argument_alone"]],
+            "and_the_two_they_inherit_from": "routes 8 and 12b at the CNS, via the condition "
+                                             "'a CNS-penetrant, antigen- and pathway-independent "
+                                             "agent must be added'",
+            "count": inherited["count"] + 2,
+        },
+        "the_agents_they_rest_on": agents,
+        "none_of_which_is_given": {
+            a: ("NOT in RECOMMENDED" if a not in given_in_recommended else "given")
+            for a in agents},
+        "and_both_are_excused_from_the_reachability_census": (
+            "temozolomide by LEDGER_AGENTS_NO_SCHEDULE_CAN_GIVE, which says no schedule can give it; "
+            "lomustine by being subtracted BY NAME from the same census in cumulative_toxicity. So "
+            "the one check that asks whether a schedule gives an agent skips both CNS agents."),
+        "the_condition_predates_the_gate_that_refuses_them": {
+            "the_modules_own_words": "The route matrix below is still correct for the gates it "
+                                     "applies, but its CONDITIONS list PREDATES THE TOXICITY GATE "
+                                     "and is not the live one.",
+            "and_P84s_refusal_is_a_toxicity_gate_refusal": (
+                f"marrow {marrow:.3f} against a budget of {H.BUDGET}, plus a measured grade 5 death "
+                "in 1 of 21 dogs (Burton 2016, read in full)."),
+            "and_the_live_list_does_not_carry_it": "hsa_routes.verdict() holds C1 to C8 and none of "
+                                                   "them is this condition, so nothing re-grades it.",
+        },
+        "why_quantifying_it_cannot_repair_it": (
+            "the condition is labelled UNQUANTIFIED on logs delivered. P84 showed the figure that "
+            "would fill that label is max_kill_from_emax(growth, fraction) = growth * fraction, an "
+            "IDENTITY graded an assumption by its own module. The gap is not waiting to be filled; "
+            "the quantity does not exist."),
+        "what_route_8_keeps": (
+            "its SYSTEMIC logs, which never depended on the alkylators: closers are (doxorubicin, "
+            "eBAT, lomustine, temozolomide) and the stored reason meets ~7.2 logs with 'doxorubicin "
+            "3.1-5.1 plus one early eBAT cycle 5.2-7.8'. Both are given. Only the CNS LEG, which "
+            "neither reaches, loses its closer."),
+        "the_re_score": (
+            "THESE FOUR CNS CELLS HAVE NO CLOSER ON THE CURRENT BASIS. Not a new escape and not a "
+            "new failure -- the standing instruction applied: nothing may be credited to an agent "
+            "the programme does not give, and on removal every cell is re-scored. They were never "
+            "closed UNDER THE GATE; they were closed under a pre-gate condition the live list does "
+            "not track."),
+        "how_this_was_found": (
+            "a sibling line asked whether coverage claims come from a 'not defeated by this escape' "
+            "predicate or a 'reaches it' one. Mine is weaker than both: "
+            "hsa_coverage_verification.COVERED means 'already in the record', i.e. PRESENCE IN THE "
+            "LEDGER -- and it marks 'anatomical sanctuary: brain' covered by naming route 9."),
+    }

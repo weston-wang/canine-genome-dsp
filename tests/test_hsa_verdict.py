@@ -3623,3 +3623,65 @@ def test_a_quoted_budget_figure_is_what_the_budget_function_returns():
         "the conditional 'only if imaging finds brain disease' use is barred by the standing rule "
         "that nothing is gated on a test being run, and was also uncharged while the agent would "
         "still be given")
+
+
+def test_no_cns_cell_is_credited_to_an_agent_the_programme_does_not_give():
+    """P87. Nothing in a programme may be credited to an agent the programme no longer gives, and on
+    removal every route, site and cell it was credited with is re-scored.
+
+    Asserts the chain rather than the count, each link recomputed from the store:
+      (a) the dependency really exists -- the a fortiori cells name those agents as their closers;
+      (b) neither agent is given by the recommended schedule;
+      (c) the gate that refuses them is a TOXICITY gate, which is the gate the condition predates;
+      (d) the live condition list does not carry the condition, so nothing re-grades it;
+      (e) route 8's systemic leg is NOT claimed to fall, because its logs come from agents that are
+          given -- the guard fails if the re-score ever overreaches to the whole route.
+    """
+    from canine_dsp import hsa_distant_credit as DC
+    from canine_dsp import hsa_horizon as H
+    from canine_dsp import hsa_routes
+    from canine_dsp import hsa_verdict as V
+
+    entry = V.verdict()["cns_cells_resting_on_agents_not_given"]
+
+    # (a) the dependency is real and read from the module that created it.
+    inherited = DC.cells_that_would_open()
+    named = {a for cell in inherited["cells_that_rested_on_the_T_cell_argument_alone"]
+             for a in cell["now_closed_by"]}
+    assert named == {"lomustine", "temozolomide"}, (
+        "the re-score is about these two agents; if the a fortiori fix ever names a different "
+        "closer, the whole chain must be re-argued rather than left standing")
+    assert entry["the_cells"]["count"] == inherited["count"] + 2
+
+    # (b) neither is given.
+    given = {"eBAT", "doxorubicin", *H.RECOMMENDED.days()}
+    if H.RECOMMENDED.lomustine_in_block:
+        given.add("lomustine")
+    for agent in named:
+        assert agent not in given, (
+            f"{agent!r} is now given by the recommended schedule, so the re-score no longer applies "
+            "and these cells may have a live closer again")
+    assert "temozolomide" in H.LEDGER_AGENTS_NO_SCHEDULE_CAN_GIVE
+
+    # (c) the refusal is a TOXICITY-gate refusal, which is what the condition predates.
+    import dataclasses
+    charged = H.cumulative_toxicity(
+        dataclasses.replace(H.RECOMMENDED, lomustine_in_block=True), n=20_000, seed=5)
+    assert charged["axes"]["marrow"]["expected"] > H.BUDGET, (
+        "the chain depends on the gate actually refusing the agent; if it stops doing so, these "
+        "cells are not re-scored by this argument")
+
+    # (d) the live condition list does not carry the condition, so nothing re-grades it.
+    live = hsa_routes.verdict()
+    live_text = " ".join(str(x) for x in
+                         (live["met"], live["partial"], live["not_met"], live["unknown"]))
+    assert "CNS-penetrant" not in live_text, (
+        "if the live condition list now carries the CNS-penetrant-agent condition, it IS tracked "
+        "and P87's 'nothing re-grades it' is stale")
+
+    # (e) the re-score must not overreach to route 8 as a whole.
+    assert "systemic" in entry["what_route_8_keeps"].lower(), (
+        "route 8's systemic logs come from doxorubicin and eBAT, which ARE given; claiming the whole "
+        "route falls would overstate the finding")
+    assert "CNS LEG" in entry["what_route_8_keeps"], (
+        "the finding is scoped to the CNS leg and must say so")

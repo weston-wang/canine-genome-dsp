@@ -827,6 +827,11 @@ def verdict(n: int = 4000, seed: int = 41, robustness: bool = False) -> dict:
     # rather than onto a local dict, which is this branch's recurring computing-is-not-storing
     # defect (three instances), and after the snapshot restore, which is the fourth shape of it.
     out["corner"]["the_alkylator_refusal_rebuilt"] = P.THE_ALKYLATOR_REFUSAL_REBUILT
+    # P87, 2027-01-02. What was standing on the basis P84 removed. Four CNS route-site cells are
+    # credited to two agents the programme does not give, on a condition the module itself says
+    # predates the toxicity gate that refuses them. Surfaced at the top level, not inside "corner",
+    # because it re-scores cells rather than recording a bound.
+    out["cns_cells_resting_on_agents_not_given"] = P.cns_cells_resting_on_agents_not_given()
     out["what_is_not_short_on_the_brain_row"] = P.WHAT_IS_NOT_SHORT_ON_THE_BRAIN_ROW
     # P81, 2027-01-02. The vaccine is one of the four outcome-calibrated systemic agents, so what
     # its number is and is not reaches every stratum's closure. Surfaced here rather than left in
