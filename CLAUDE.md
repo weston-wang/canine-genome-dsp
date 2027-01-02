@@ -230,45 +230,28 @@ Concrete failures (so the rules have a reason):
    intrathecal pump was saturated upward AND load-bearing downward, 0.13 against 0.32). And NOTHING IS REPORTED
    AS PUSHED until `git rev-parse HEAD @{u}` agree -- a push to the wrong branch answers "Everything up-to-date".
 
-19. **Rule 18's gate needs two more conditions, and the gate must be ENFORCED rather than named.**
-   The Spleen line censused its own withdrawals the same evening: eight in three days, six of them real
-   defects (the other two being a figure correctly graded at the time and a sound bound retired by a better
-   measurement -- counting those teaches "report less" rather than "grade what you report"). The causes do
-   not match rule 18's four. **ONLY ONE CAME FROM A SOURCE NOT BEING READ. The rest were figures the code
-   had ALREADY GRADED -- as a class assumption, a borrowed bound, or in one case an outright definition --
-   and that were reported WITHOUT THE GRADE.** So on that line the defect was not in the evidence: the
-   grading vocabulary lives in the store and the report flattens it. Carry the grade in the same sentence
-   as the figure, to the coordinator and to the user both.
-   (e) **INPUTS AUDITED BEFORE THE CONCLUSION IS RE-GRADED, AND NO PER-FIGURE CHECK CAN HOLD THIS.** Three
-       of the eight were conclusions computed correctly from an input nobody had opened; every figure in
-       them passed rule 18 (a) to (d) on its own terms. It is a property of the ORDER OF WORK. Before
-       re-grading any conclusion, list the inputs it is computed from and confirm each has been read at
-       its source IN THIS PASS; otherwise the output is provisional even where every figure is sound. The
-       worked instance: a brain-corner correction made within the hour was overturned the next day because
-       the quantity two levels beneath it was a median taken from the WRONG COLUMN of a deposited dataset
-       (an optical-grid count, range 5.5-148, read as a percentage) and carried as separate literals in
-       four modules. A CONFIDENT CORRECTION THAT HAS TO BE CORRECTED AGAIN IS WORSE THAN THE ORIGINAL
-       ERROR, BECAUSE IT SPENDS THE USER'S TRUST TWICE.
-   (f) **SWEPT FOR PUBLISHED CORRECTIONS, AND A CHECK THAT CANNOT FAIL IS NOT A CHECK.** A retracted or
-       corrected source passes every other condition. But the sweep was relayed as reading a field the
-       literature tool returns on every lookup, and that tool returns no such field here, so a clean sweep
-       would have been vacuous. The route that exists -- each first author's surname against Published
-       Erratum[Publication Type], then reading each hit to see which paper it corrects -- has DEMONSTRATED
-       false positives (a surname-and-initial match to a different person in another field) and obvious
-       false negatives (a correction indexed without the original author, a retraction typed otherwise, an
-       expression of concern). A null result from it is graded SWEPT, NOT CLEARED. Before recording any
-       sweep as done, state what it would look like if it failed. Related: a figure quoted THROUGH a review
-       is invisible to a citation sweep, because the sweep reads the PMID the record holds and that is the
-       review's -- grade every figure by how far its source was read, with SECOND_HAND below ABSTRACT_ONLY.
-   **AND THE GATE MUST FAIL LOUDLY, OR IT IS THE DEFECT IT EXISTS TO STOP.** Hold it as a function the
-   suite runs, in which an ungraded figure RAISES rather than passing, with a test that plants a violation
-   of EVERY condition in turn and asserts the figure stops passing. Two instances from writing it, both
-   this same defect one level up: the first version listed the order condition in prose and CHECKED ONLY
-   THE PER-FIGURE ONES; and the finished gate was written, tested, and CALLED BY NOTHING in the
-   computation path until the uncalled-function guard caught it. Wire it into the verdict; never declare
-   it uncalled. `hsa_report_gate.py` is the reference implementation, and the verdict carries
-   `what_may_be_reported_as_a_result` beside `what_must_be_labelled_provisional` WITH THE CONDITION EACH
-   FAILING FIGURE FAILS, because an omitted item reads as a passing one.
+19. **A row's state is reported ONCE, when it is settled. Every intermediate state stays on the branch.** Wes,
+   2027-01-02, after rule 18 was already in force: *"didnt i just tell you to stop giving me back and forth
+   messages? you said it closed previously now it's open, now it's closed again, then open, then. closed"*. RULE 18
+   DID NOT FIX THIS AND COULD NOT, and understanding why is the whole point. Rule 18 grades whether each FIGURE is
+   solid; this failure is that a figure which is perfectly solid AT THAT MOMENT is reported at all while the row is
+   still being worked. Every one of the oscillating messages passed rule 18 on its own terms. A correct
+   intermediate state is still noise, and six correct messages that alternate read exactly like six errors --
+   worse, because the reader cannot tell which they are getting. The cost is the same as rule 18's: confidence in
+   every row that was not revised.
+   THE GATE IS ON THE ROW, NOT THE FIGURE. Nothing about a row reaches the user until ALL of: its figures are read
+   in full, it is recomputed from the store, the guards that could contradict it have run, and the suite is green
+   OVER THE FINAL STATE. Until then the work goes in the status document and the commits, where it belongs, and the
+   checklist carries the fact that the row is being worked.
+   THREE CONSEQUENCES, and the second is the one that catches the wording dodge. (a) WHERE A ROW'S STATE HAS NOT
+   CHANGED, SAY THAT AND NOTHING MORE -- "open then, open now" is the whole report, even when the number behind it
+   moved a long way, because the user tracks states and not figures. (b) A HEDGE IS NOT A LICENCE. "Provisionally",
+   "preliminary", "still checking" and "this may move" do not convert an intermediate state into something
+   reportable; rule 18's PROVISIONAL label is for a finding that is FINAL FOR THIS SESSION and missing one of its
+   four parts, never for a row mid-re-score. (c) A SEARCH THAT CHANGES A ROW'S NUMBER WITHOUT CHANGING ITS VERDICT
+   IS NOT NEWS. Report the verdict; keep the number in the record.
+   WHAT DOES STILL GO UP IMMEDIATELY, because it is not an intermediate state: a question only the user can answer,
+   a step that cannot be undone, and a correction to something ALREADY REPORTED that changes what they would do.
 
 ## Standing standards for the cancer durable-response work (the user's words)
 
