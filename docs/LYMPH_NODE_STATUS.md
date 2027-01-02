@@ -6496,3 +6496,67 @@ M.152 again -- negligible kill still occupies organ budget and de-rates what doe
 access is 1.0 and it is still the only HDAC inhibitor in this catalogue reaching E5, so nothing here touches the
 body rows. **And the row's state is unchanged -- open at M.147, open now**; removing a candidate does not move a
 verdict. Stored as `lymphoma_hdac_class_closed.py` (5 guards).
+
+## M.157 -- RADIATION IS REFUTED FOR THE B CNS ROW IN ALL THREE FORMS, AND THE REASON IS STRUCTURAL
+
+**Row state unchanged: open at M.147, open now.** Removing a candidate does not move a verdict.
+
+**Why it was tried, and why it should have been tried earlier.** Enumerating the B CNS pool properly (rule 9)
+rather than by the agents that came to mind gives **30 agents, of which the stored programme gives four**, and
+**eight** are marker-free, non-division-gated and CNS-accessing -- the class that can kill a quiescent lineage
+without stripping normal B cells. **Craniospinal radiotherapy is in that class, is in the pool, and was not in the
+programme.** Its own entry says why it matters here: "Access 1.0 by physics and antigen-indifferent by physics, so
+it covers the antigen-loss escapes the immune arm cannot", not division-gated (M.137, PMID 27551505), potency
+derived from **measured** clonogenic survival of canine lymphoid lines at the **most resistant** line
+(PMID 27257868).
+
+**Not the duty defect, checked before use.** Its year-averaged 0.0047/day looks like M.145's shape (a
+pharmacodynamic effect charged a pharmacokinetic duty). It is not: the potency is a per-day rate *across the
+course* and the duty is the course's real length, so total kill is conserved. The entry's note already says so.
+
+**The kill side does close** -- the first thing tried on this row that does. Requirement falls from 0.11933 to
+**0.10814** with craniospinal RT, 0.09831 with the transplant arm, 0.08285 with both; the floor is 0.11900.
+
+**It fails on toxicity, on the same axis every time: CNS_LOCAL, and it does not come down.**
+
+| RT dose | 0.00 | 0.10 | 0.25 | 0.30 | 0.40 | 0.50 | 0.75 | 1.00 |
+|---|---|---|---|---|---|---|---|---|
+| CNS_LOCAL | 0.969 | 1.055 | 1.213 | 1.266 | 1.371 | 1.476 | 1.740 | 2.003 |
+
+The axis is **already at 0.969 of 1.0 with no radiation at all**. Marginal charge ~1.03 per unit dose, so the
+largest affordable dose is ~0.03 -- a protocol sitting **exactly on its constraint**, which the standing rule
+forbids scoring, buying ~0.0003/day.
+
+**Substitution and splitting were both tested, because refusing one arrangement is not refusing the class.**
+
+| arrangement | requirement | budget | CNS_LOCAL |
+|---|---|---|---|
+| drop the construct, RT 1.00 | **never clears** even at 0.40/day | fails | -- |
+| construct 0.35 + RT 0.50 | 0.20710 | fails | 1.137 |
+| construct 0.35 + RT 0.30 | 0.21934 | **OK** | 0.926 |
+| construct 0.50 + RT 0.25 | 0.17498 | fails | 1.019 |
+
+**Every split is worse than the 0.11933 baseline**, and substitution does not clear at all. So the trade is not
+merely unaffordable, it is unfavourable in kill too: cutting the construct costs more than radiation adds at every
+ratio tried.
+
+**THE STRUCTURAL STATEMENT, which is the transferable part.** The CNS_LOCAL budget is **~97% consumed by the
+intraventricular construct before any second CNS-local modality is considered**, and M.147 showed that load is the
+construct's *own on-target mechanism* (CD19/CD20 are pan-B), so it cannot be engineered away. Therefore **this row
+cannot buy CNS kill from any CNS-local modality at all**, whatever its potency. The search must go to agents whose
+harm lands on a **different axis** -- which is exactly what hydroxychloroquine is (IMMUNE_MEDIATED and GI, not
+CNS_LOCAL), and why it is the only addition that has ever helped this row.
+
+**A question the spleen line raised, answered honestly: is this row's "open" a cross-sourced corner?** Their
+finding is that sweeping one input while holding another at a corner from a *different* source manufactures
+corners no animal occupies. This row's OPEN does read both inputs at their unfavourable ends from unrelated
+sources: brain access 0.11 (low end of a rat **chloroquine** ratio, M.118) **and** the CAR-T rate at the 0.11900
+transfer-prior **floor** (canine persistence data). At the access range's central 0.30, the row **closes**.
+**The asymmetry is the answer and it is not a licence**: for a *closure* claim, reading every input at its
+unfavourable end is required -- that is what "closes for every admissible value" means. For an *open* verdict the
+same reading is not automatically justified, because an unoccupied corner is not a failure mode. So the honest
+statement is narrower than "open": **it is open in a corner one point of the access range wide**, and the M.155
+quotient decides whether that corner is occupied. Recorded, not resolved -- resolving it needs that reading.
+
+Stored as `lymphoma_cns_local_budget.py` (6 guards), including one asserting the class was tested in all three
+arrangements and one asserting this section does not claim to have settled the corner question.

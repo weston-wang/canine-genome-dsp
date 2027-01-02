@@ -182,6 +182,12 @@ _M146_GUARD = (
 )
 
 DECLARED = {
+    # M.157: CNS-local budget guards.
+    'the_class_was_tested_in_every_arrangement': _M146_GUARD,
+    'the_kill_side_closed_and_the_toxicity_side_did_not': _M146_GUARD,
+    'the_axis_does_not_come_down_with_dose': _M146_GUARD,
+    'the_budget_is_spent_before_radiation_is_considered': _M146_GUARD,
+    'the_corner_question_is_recorded_not_resolved': _M146_GUARD,
     # M.156: HDAC class-closure guards.
     'the_class_is_excluded_for_a_stated_scientific_reason': _M146_GUARD,
     'the_refutation_is_an_inequality_needing_no_access_figure': _M146_GUARD,
