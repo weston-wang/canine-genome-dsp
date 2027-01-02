@@ -182,6 +182,8 @@ _M146_GUARD = (
 )
 
 DECLARED = {
+    "the_non_detection_is_never_transferred_to_another_compound": _M146_GUARD,
+    "every_bound_is_pushed_the_way_it_points": _M146_GUARD,
     "the_binding_horizon_identity_is_stable_under_the_splice": _M146_GUARD,
     # M.176: the three-routes item is called by failing(); no declaration needed, listed for the record.
     # M.174: the measured canine floor, compared across the import boundary core/ forbids.

@@ -7402,3 +7402,45 @@ distribution" has nothing here to act on. And histiocyte's self-correction -- an
 in its own module docstring -- does NOT apply: grepped the docstrings, and the n's present belong to other
 cohorts (15-dog transplant series, 7 dogs, 20 of 494), not to PMID 37700548's CHOP arm. M.175's statement
 stands, now checked where it could have been wrong.
+
+## M.177 -- level or bound? The census histiocyte's form asks for, run over this line's store
+
+ROW STATE: B CNS open at M.147, open now. This census moves no verdict, and the last section below says why
+with the numbers read from the store rather than from the record.
+
+**THE FORM, ADOPTED AFTER MY SELINEXOR FLAG WAS UPHELD ON THE HISTIOCYTE LINE.** Ask whether a transferred
+figure is a LEVEL or a BOUND *before* asking whether its value transfers, because A BOUND CAN ONLY BE PUSHED
+THE WAY IT ALREADY POINTS. Their defect: a non-detection (an upper bound on selinexor) was turned into a lower
+bound for verdinexor by a lipophilicity argument pointing upward -- but an upper bound on a quantity never
+measured bounds nothing in the other direction. Stored as `lymphoma_level_or_bound.py`, 2 guards.
+
+**SIX OF SEVEN ENTRIES ARE PUSHED THE WAY THEY POINT.** Cytarabine's ocular ceiling and the CD5 rule-of-three
+bound are upper bounds on HARM used as the charge, so they over-charge. The plasma-versus-IC50 kill is a lower
+bound on KILL used as the rate, so it under-states. The rat chloroquine ratio is an upper bound on ACCESS and
+0.11, its low end, is taken as the admissible value -- which is precisely why the row reads OPEN there rather
+than closed. Panobinostat's CSF non-detection is the histiocyte shape exactly, and it is used only to push its
+OWN agent out, never transferred to another compound (guarded).
+**THE ENTRY THEIR DEFECT WOULD HAVE BROKEN IS THE HYDROXYCHLOROQUINE EYE FIGURE**, and it survives: human
+retinopathy is under 1% at five years *below* the human ceiling while the canine dose is 2.5x that ceiling, so
+for this dog the human number is a FLOOR on risk, not a ceiling. The store charges an ocular load of 0.30 and
+records cumulative equivalence as an assumption, rather than reading the low human figure as if it applied.
+
+**THE ONE EXCEPTION, AND IT IS A DEFECT IN KIND RATHER THAN IN SIGN.** `CANINE_CENSORED_FLOOR_DAYS = 50.0` is,
+by its own comment, a bound on THE EVIDENCE and not on the construct -- a node peak in one dog, right-censored
+by rescue chemotherapy started on day 50 itself. It is written into three CAR-T profiles as
+`sustainable_days = hard_cap_days = 50.0`. As `sustainable_days`, the field the verdict reads, that is A
+READING AT THE BOUND of an evidence-limited length, which the project instruction forbids outright ("never a
+reading at the bound"); it is conservative, but conservative is not the test the instruction sets. As
+`hard_cap_days` it is worse in kind: that field is documented as a TOXICITY cap and no toxicity identified this
+number, so an evidence floor is wearing a toxicity cap's clothes -- and M.176 established the verdict never
+reads that field, so there it is inert.
+
+**WHY IT CHANGES NO VERDICT, READ FROM THE STORE.** This line does not buy window length by extending a course,
+it RE-DOSES: M.142 closed T CNS by giving the intraventricular construct twice at a window of exactly 2x this
+floor, expressly so no human persistence figure is used. On the open row, `THE_AXIS_REACHES_A_CLOSING_RATE`
+shows two infusions at a 100-day window reaching requirement **0.08-0.09, inside the 0.11900 floor** -- and
+`budget_ok` False at every systemic dose, the binding axis migrating from IMMUNE_MEDIATED 1.643 to CNS_LOCAL at
+an identical **1.624 for systemic 0.20, 0.10 and 0.00**. Backing the dose off buys nothing. `THE_CORNER`'s
+frontier is disjoint: 0.70 closes at budget 0.966 (allowed), 0.75 at 1.015 (refused). SO PUTTING A PRIOR WITH
+MASS ABOVE 50 ON THE WINDOW MOVES THE REQUIREMENT FROM 0.21 TO 0.08 AND MOVES NO VERDICT, because affordability
+refuses throughout and the refusal does not come down with dose. Recorded here, not reported.
