@@ -7824,8 +7824,8 @@ def the_interstitial_route_scored_against_brain_tissue() -> dict:
 #: 100 rather than 99 because the census function below is itself one of them, and it is reached.
 #: That is the only legitimate reason this number moves; every other movement means a proposition
 #: was added or lost and the census must be re-run rather than the constant edited.
-PUBLIC_THEOREMS = 143
-THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 143
+PUBLIC_THEOREMS = 144
+THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 144
 THEOREMS_STILL_OWED_A_CONSUMER = 0
 
 
@@ -10892,6 +10892,83 @@ def what_the_access_figure_behind_the_crossover_actually_is() -> dict:
             "lipophilic weak base that accumulates in acidic compartments and a sulfa-conjugate "
             "cleaved by gut flora are not alike, and the generic figure has been treating them as "
             "though they were."),
+    }
+
+
+def the_access_limit_is_withdrawn_and_the_binding_constraint_moves_to_potency() -> dict:
+    """The largest correction on this row in several days, and it runs BOTH ways. Run because the
+    crossover had become the row's whole verdict, so the figure under it had to be checked per agent."""
+    import math
+    from canine_dsp.core import catalogue as cat
+    from canine_dsp.core import radiation_depth as rd
+    from canine_dsp.core import escape_by_escape as ebe
+
+    comp = cat.COMPARTMENTS[0]
+    sm = cat.SMALL_MOLECULE_ACCESS[comp]
+    bar = (6.5 + cat.GROWTH_PER_DAY * rd.COURSE_DAYS / math.log(10)) / ebe.WINDOW_DAYS
+    crossover_access = 0.0591  # recomputed in the companion theorem
+    cq_lowest_kp = 11.3        # lowest of four methods, PMID 33277347
+
+    return {
+        "*** THE COMPARISON THAT IS ACTUALLY LIKE FOR LIKE, AND IT IS NOT CLOSE ***": (
+            f"The stored {sm} is CHLORAMBUCIL's total brain:plasma ratio in normal RAT brain. "
+            f"CHLOROQUINE's total brain:plasma ratio, MEASURED IN THE SAME QUANTITY, THE SAME SPECIES "
+            f"AND THE SAME TISSUE, is 19.0 at 10 h, 38.4 at 50 h and 84.5 at 150 h, with four "
+            f"estimation methods giving 11.3 to 40.2 (PubMed PMID 33277347, "
+            f"DOI 10.1124/jpet.120.000385). A nitrogen mustard and a lysosomotropic weak base do not "
+            f"partition into brain alike, and the class constant assigns the mustard's figure to both. "
+            f"*** ACCESS IS A FRACTION, SO ANY Kp ABOVE 1.0 SATURATES IT. THE CLASS CONSTANT IS NOT "
+            f"MERELY LOW -- IT IS ON THE WRONG SIDE OF SATURATION. *** My reported crossover asked for "
+            f"{crossover_access} against {sm}, a 2.812-fold gain; the lowest of the four published "
+            f"methods exceeds the required figure by {cq_lowest_kp/crossover_access:.0f}x."),
+
+        "*** SO THE CONSTRAINT I REPORTED AS THIS ROW'S BINDING ONE IS WITHDRAWN ***": (
+            "I reported to the user that every non-gated agent is access-limited and that the row "
+            "turns on about a threefold improvement in penetration. THAT IS WITHDRAWN FOR THE "
+            "AUTOPHAGY AGENT. It is not access-limited; it is the one agent in the non-gated set whose "
+            "own chemistry puts it orders of magnitude above the bar its class constant assigns it. "
+            "The withdrawal is reported rather than filed, and it is reported even though it is "
+            "FAVOURABLE, because holding a favourable correction is the same defect as holding an "
+            "unfavourable one."),
+
+        "*** AND THE ROW DOES NOT CLOSE, FOR A REASON THE SAME CHECK SUPPLIES ***": (
+            f"The catalogue entry for this agent ends 'Potency ASSUMED; no canine HS data.' With access "
+            f"saturated at 1.0 the agent delivers its potency outright, so the {bar:.5f}/day bar is "
+            f"met by ANY assumed potency at or above that value, and the stored 0.10 is "
+            f"{0.10/bar:.1f}x it. *** AN ASSUMED POTENCY MULTIPLIED BY A SATURATED ACCESS IS AN "
+            f"ASSUMPTION AMPLIFIED, NOT A MEASUREMENT, AND THIS LINE HAS BEEN HERE BEFORE: an assumed "
+            f"kill rate once became the best answer to 10 of 11 routes at a stroke. THE BINDING "
+            f"CONSTRAINT MOVES FROM ACCESS TO POTENCY; IT DOES NOT DISAPPEAR. *** The row stays open "
+            f"and the reason for its openness changes, which is the useful part: it is no longer "
+            f"'not reachable by any agent in the catalogue' but 'reachable, with no measured rate'."),
+
+        "*** THE OBJECTION TO MY OWN FAVOURABLE FINDING, WHICH IS THE PAPER'S OWN ***": (
+            "The same PBPK model computes subcellular concentrations and reports that 'the free drug in "
+            "plasma, IS concentrations, and cytosol water concentrations are generally similar' while "
+            "'the lysosome concentrations are far higher than all others'. *** SO THE 19-TO-84-FOLD IS "
+            "LYSOSOMAL SEQUESTRATION, AND FOR A DRUG WITH A CYTOSOLIC TARGET THE TOTAL FIGURE IS "
+            "MEANINGLESS -- THE THIRD APPEARANCE OF THE LOCALISATION CAUSE ON THIS ROW, after the "
+            "nanoparticle DEF/SER split and the canine gadolinium failure. *** WHAT RESCUES IT FOR "
+            "THIS ONE AGENT AND NOT FOR THE OTHER THREE: hydroxychloroquine's mechanism IS the "
+            "lysosome -- it blocks autophagolysosome function -- so the compartment that sequesters it "
+            "is the compartment it acts in, and this branch's own note already records that persisters "
+            "'depend on an EXPANDED autophagy-lysosome compartment', which means the target cells hold "
+            "MORE of the compartment that concentrates the drug. RECORDED AS A MECHANISTIC ARGUMENT "
+            "AND NOT SCORED AS A MEASUREMENT, because a favourable mechanism argument is the shape this "
+            "line distrusts. The other three non-gated small molecules get NO relief from this: a "
+            "thiol-reactive lactone, a sulfa-conjugate and a statin are not lysosomotropic, and their "
+            "0.021 stands until each is looked up on its own."),
+
+        "*** WHAT IS STILL OWED, STATED SO IT IS NOT COUNTED AS DONE ***": (
+            "Neither load-bearing paper could be read in full: PubMed Central served no XML for either, "
+            "and two fetch attempts on the canine trial failed at the site. So this rests on the "
+            "abstract plus the PBPK model's own tables and subcellular ranking, and under this "
+            "project's rule NO AGENT COUNTS TOWARD A CLOSURE ON AN ABSTRACT ALONE -- which is why this "
+            "WITHDRAWS A CONSTRAINT rather than closing a row. Also still owed: chloroquine is an "
+            "analogue and not the agent, rat is not dog, and the agent's own canine figure (PMC4203518, "
+            "a 100-fold tumour:plasma increase in spontaneous canine lymphoma) is a PERIPHERAL LYMPH "
+            "NODE WITH NO BARRIER, so it is the wrong compartment for this row however well measured "
+            "-- it is evidence about the molecule's tissue partitioning, not about crossing."),
     }
 
 

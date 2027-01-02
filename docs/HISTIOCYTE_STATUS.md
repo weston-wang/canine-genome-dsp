@@ -13135,3 +13135,53 @@ the counts by reflex because the preceding sections had each added one. A report
 rather than read from the module is the defect this line has a regeneration snippet to prevent; the
 snippet regenerates CURRENT POSITION and does not touch prose below it. Brain tissue and the spine both
 open.
+
+## 2027-01-03 05:45 — THE ACCESS LIMIT IS WITHDRAWN, AND THE CONSTRAINT MOVES RATHER THAN DISAPPEARS
+
+The four pharmacokinetic lookups named two hours ago were the right next step and the first one answers
+the row. According to PubMed, chloroquine's total brain:plasma ratio in rat is **19.0 at 10 h, 38.4 at
+50 h and 84.5 at 150 h**, with four estimation methods giving 11.3 to 40.2
+([DOI 10.1124/jpet.120.000385](https://doi.org/10.1124/jpet.120.000385), PMID 33277347).
+
+**That is the same quantity, the same species and the same tissue as the stored 0.021** — which is
+chlorambucil's. A nitrogen mustard and a lysosomotropic weak base do not partition into brain alike, and
+the class constant assigns the mustard's figure to both. **Access is a fraction, so any Kp above 1.0
+saturates it: the class constant is not merely low, it is on the wrong side of saturation.** My reported
+crossover asked for 0.0591 against 0.0210, a 2.812-fold gain. The lowest of the four published methods
+exceeds the required figure by **191×**.
+
+**So the constraint I reported to you as this row's binding one is withdrawn for the autophagy agent.**
+It is not access-limited. Reported even though it is favourable, because holding a favourable correction
+is the same defect as holding an unfavourable one.
+
+**And the row does not close, for a reason the same check supplies.** The catalogue entry ends "Potency
+ASSUMED; no canine HS data." With access saturated the agent delivers its potency outright, so the
+0.02441/day bar is met by any assumed potency at or above it — and the stored 0.10 is **4.1× it**. An
+assumed potency multiplied by a saturated access is an assumption amplified, not a measurement, and this
+line has been here before: an assumed kill rate once became the best answer to 10 of 11 routes at a
+stroke. **The binding constraint moves from access to potency; it does not disappear.** What changes is
+the reason the row is open — no longer "not reachable by any agent in the catalogue" but **"reachable,
+with no measured rate"**, which calls for the opposite search.
+
+**The objection to my own favourable finding, which is the paper's own.** The same model computes
+subcellular concentrations and reports that "the free drug in plasma, IS concentrations, and cytosol water
+concentrations are generally similar" while "the lysosome concentrations are far higher than all others."
+So the 19-to-84-fold is **lysosomal sequestration**, and for a drug with a cytosolic target the total
+figure is meaningless — **the third appearance of the localisation cause on this row**, after the
+nanoparticle DEF/SER split and the canine gadolinium failure. What rescues it for this one agent and not
+the other three: hydroxychloroquine's mechanism **is** the lysosome, so the compartment that sequesters it
+is the compartment it acts in, and this branch's own note already records that persisters "depend on an
+EXPANDED autophagy-lysosome compartment" — the target cells hold more of the compartment that concentrates
+the drug. Recorded as a mechanistic argument and **not scored as a measurement**. Parthenolide,
+sulfasalazine and the statin get no relief: a thiol-reactive lactone, a sulfa-conjugate and a statin are
+not lysosomotropic, and their 0.021 stands until each is looked up on its own.
+
+**What is still owed, stated so it is not counted as done.** Neither load-bearing paper could be read in
+full — PubMed Central served no XML for either, and two fetch attempts on the canine trial failed at the
+site. Under this project's rule no agent counts toward a closure on an abstract alone, which is why this
+withdraws a constraint rather than closing a row. Chloroquine is an analogue and not the agent; rat is not
+dog; and the agent's own canine figure (PMC4203518, a 100-fold tumour:plasma increase in spontaneous
+canine lymphoma) is a **peripheral lymph node with no barrier**, so it is the wrong compartment for this
+row however well measured.
+
+Theorems 144, live claims 480. Brain tissue and the spine both open.

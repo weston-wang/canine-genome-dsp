@@ -6060,3 +6060,52 @@ def test_the_counts_in_the_status_document_are_the_counts_the_modules_report():
         "the miscount is kept on the record rather than silently repaired, per the standing rule that "
         "a withdrawal quotes what it withdraws"
     )
+
+
+def test_the_withdrawn_access_limit_does_not_become_a_closure_by_way_of_an_assumed_potency():
+    """Why: the access limit I reported as this row's binding constraint is withdrawn for the autophagy
+    agent, whose own chemical class measures 11-84 where the class constant says 0.021. That is
+    favourable, and the failure mode it opens is the one this line has already suffered: an assumed
+    potency multiplied by a saturated access reads as a closure. This guard pins the reason the row
+    stays open, so the favourable half cannot travel without the unfavourable half."""
+    import math
+    from canine_dsp.core import catalogue as cat
+    from canine_dsp.core import radiation_depth as rd
+    from canine_dsp.core import escape_by_escape as ebe
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    comp = cat.COMPARTMENTS[0]
+    hcq = next(a for a in cat.agents_in(comp) if "hydroxychloroquine" in a.name)
+    bar = (6.5 + cat.GROWTH_PER_DAY * rd.COURSE_DAYS / math.log(10)) / ebe.WINDOW_DAYS
+
+    assert "ASSUMED" in hcq.note, (
+        "the whole force of this guard is that potency is the assumed quantity. If the note ever "
+        "stops saying so, a measured rate has arrived and the row must be re-scored, not passed."
+    )
+    # with access saturated the agent delivers its potency outright, which clears the bar trivially
+    assert hcq.potency > bar, (
+        f"the stored potency {hcq.potency} is {hcq.potency / bar:.1f}x the {bar:.5f}/day bar, so at "
+        f"access 1.0 it would clear the row on an assumption alone. That is the finding, not a pass."
+    )
+    # and the access stored must still be the class constant: this correction is NOT yet applied
+    assert abs(hcq.access - cat.SMALL_MOLECULE_ACCESS[comp]) < 1e-12, (
+        "the agent still carries the class constant. Raising it here without a measured potency would "
+        "convert an assumption into a closure, which is precisely what the theorem refuses."
+    )
+
+    said = thm.the_access_limit_is_withdrawn_and_the_binding_constraint_moves_to_potency()
+    joined = " ".join(v for v in said.values() if isinstance(v, str))
+    assert "THE BINDING CONSTRAINT MOVES FROM ACCESS TO POTENCY; IT DOES NOT DISAPPEAR" in joined, (
+        "the correction must carry where the constraint went, or it reads as the row closing"
+    )
+    assert "LYSOSOMAL SEQUESTRATION" in joined, (
+        "the paper's own subcellular model says cytosol is about plasma-free, so the total-tissue "
+        "figure is the wrong quantity for any agent whose target is not the lysosome"
+    )
+    assert "NO AGENT COUNTS TOWARD A CLOSURE ON AN ABSTRACT ALONE" in joined, (
+        "neither load-bearing paper could be read in full, and that limit travels with the finding"
+    )
+    assert "WRONG COMPARTMENT FOR THIS ROW" in joined.upper(), (
+        "the agent's own canine figure is a peripheral lymph node with no barrier; a row whose problem "
+        "IS the barrier cannot be closed by a measurement taken where there is none"
+    )
