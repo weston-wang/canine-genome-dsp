@@ -4371,3 +4371,37 @@ def test_the_radionuclide_halves_are_never_collapsed_and_the_alpha_half_carries_
     assert "REJECTED" in verdict and "SPLITS" in verdict and "STAND" in verdict, (
         "this branch has twice fixed a defect in one module and left it live in others; the rejection "
         "itself must carry the split")
+
+
+def test_a_case_positivity_is_never_read_as_a_per_cell_expression_fraction():
+    """50 of 50 tumours staining is not 50% of cells staining, and the alpha half's whole requirement is
+    a per-cell share. This branch's rule -- a fraction of DNA is not a fraction of cells -- applies
+    directly. Asserts the distinction survives and that the requirement is recomputed, not typed.
+    """
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    out = thm.the_alpha_halfs_requirement_turned_into_an_expression_fraction()
+    needed = out["the_share_of_cells_that_must_carry_the_target"]
+    R = thm.WORST_CASE_FIELD_RESIDUAL_LOGS
+
+    # The spread across the range is the finding; a single number would hide which isotope is required.
+    assert len(needed) == 3
+    short = needed["1 cell length (50 um, short end)"]
+    long_ = needed["3 cell lengths (100 um, long end)"]
+    assert short > long_ * 5, (
+        "the requirement must span the alpha range by a large factor; if it did not, the choice of "
+        "isotope would be a detail rather than the thing that decides the row")
+
+    # Recomputed from the residual, so a change to the residual moves it.
+    n = thm._cells_within(3.0)
+    assert abs(long_ - (1.0 - (10.0 ** -R) ** (1.0 / n))) < 1e-3
+
+    caveat = next(v for k, v in out.items() if "CASE POSITIVITY IS NOT A CELL FRACTION" in k)
+    assert "NOT ESTABLISHED AT THE SHORT END" in caveat, (
+        "the short end must stay unestablished; reading the case-level stain as a per-cell share there "
+        "would convert a stated requirement into a closure on evidence that cannot carry it")
+
+    assumptions = out["THE_THREE_ASSUMPTIONS_IN_THE_GEOMETRY_AND_WHICH_WAY_EACH_RUNS"]
+    assert "GENEROUS" in assumptions and "CLUSTER" in assumptions, (
+        "the lethal-sphere assumption flatters the candidate and clustering runs against it; a geometry "
+        "argument that states neither would read as a measurement")

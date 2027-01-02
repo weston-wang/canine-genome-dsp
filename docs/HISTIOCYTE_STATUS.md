@@ -221,6 +221,51 @@ radioconjugate. There is no canine evidence of any kind. **The row does not clos
 forward candidate whose failure mode is unrelated to the first's, which this project prices above a
 better figure for the first. Counts unmoved.
 
+## 2027-01-02 11:40 — THE ALPHA HALF'S REQUIREMENT IS AN EXPRESSION FRACTION, AND THE TARGET IS MEASURED HERE
+
+The 0.99987 coverage ceiling was the **wrong quantity**. Coverage is not the share of cells carrying the
+target — each bound cell's alpha reaches a neighbourhood, so the share that must carry it is far smaller.
+A cell escapes only if no target-bearing cell lies within range, so with bearing share p and n cells in
+range the uncovered share is (1−p)ⁿ. Against the 3.87-log residual:
+
+| alpha range | cells in range | share of cells that must carry the target |
+|---|---|---|
+| 1 cell length (50 µm, short end) | ~3 | **94.4%** |
+| 2 cell lengths | ~25 | **30.2%** |
+| 3 cell lengths (100 µm, long end) | ~84 | **10.1%** |
+
+**The 50–100 µm range is not a tolerance on a figure, it is the difference between a demanding
+requirement and an easy one** — and it is a property of the isotope, which is ours to choose.
+
+**And the target is measured in this disease, in this compartment, in dogs — which nothing behind the
+suppression fold ever was.** CD204 was positive in all 50 of 50 canine histiocytic sarcomas, while all 81
+round-cell tumours and pleomorphic sarcomas tested beside them were negative but for one grade III mast
+cell tumour (PubMed 22901707, [DOI](https://doi.org/10.1016/j.jcpa.2012.06.009), Gifu University). In the
+compartment this row is about: tumour cells were strongly positive for CD204 in **all 23 dogs with
+primary intracranial disease** (PubMed 26668164, [DOI](https://doi.org/10.1292/jvms.15-0627), University
+of Tokyo — the Japanese veterinary literature paying on this line again).
+
+**The distinction that stops this being a closure: a case positivity is not a cell fraction.** 50 of 50
+and 23 of 23 are shares of *tumours* that stain; the requirement is a share of *cells* within one tumour.
+This branch's own rule — a fraction of DNA is not a fraction of cells — forbids reading one as the other,
+and "strongly positive" is not a quantified per-cell share. So the requirement is comfortably met at the
+long end of the alpha range on any plausible reading, plausibly met at two cell lengths, and **not
+established at the short end**.
+
+Three assumptions in the geometry, with the direction of each. A **lethal sphere** — every cell in range
+assumed killed — is *generous*, and is the assumption to attack first. **Random spatial distribution** of
+target-bearing cells: real tumours cluster, which is *worse* than random at low shares, so this runs
+against the row at exactly the shares the long end relies on. Close packing at 0.74 with uniform cell
+size is minor either way. None of the three is measured here.
+
+**Why this row is now in better shape than the other one.** Brain tissue's in-hand gap is the suppression
+fold — a host-biology magnitude two independent groups have measured *around* rather than *at*, and which
+no search has produced. This candidate's gap is a per-cell stain share in a tumour whose marker is already
+routinely stained in both papers above. Different kind of unknown. Neither is closed, and one of them is
+the sort of quantity that gets published.
+
+Counts unmoved.
+
 ## CURRENT POSITION, 1 January 2027 (read this first; it supersedes every block below)
 
 **THE PROGRAMME AS ADOPTED, AND IT IS READ FROM HERE RATHER THAN ASSERTED.** The tablets are

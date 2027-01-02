@@ -256,6 +256,7 @@ DECLARED: dict[str, str] = {    "the_verdicts_as_theorems.the_sensitiser_reconci
     "the_verdicts_as_theorems.the_word_functional_audited_where_a_protein_synthesis_rate_stands_behind_it": "TOXICITY",
     "the_verdicts_as_theorems.which_agents_the_reported_position_can_actually_feel": "POTENCY_AND_EXPOSURE",
     "the_verdicts_as_theorems.the_radionuclide_class_split_by_linear_energy_transfer": "RADIOSENSITIVITY",
+    "the_verdicts_as_theorems.the_alpha_halfs_requirement_turned_into_an_expression_fraction": "GENOTYPE_PREVALENCE",
     "the_late_cost_priced.the_fractionation_solved": "RADIOSENSITIVITY",
     "the_late_cost_priced.the_operation_scored_in_and_out": "RESIDUAL_BURDEN",
     "the_late_cost_priced.both_readings_of_the_ceiling": "RADIOSENSITIVITY",

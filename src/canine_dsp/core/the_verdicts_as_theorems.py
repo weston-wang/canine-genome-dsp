@@ -7808,8 +7808,8 @@ def the_interstitial_route_scored_against_brain_tissue() -> dict:
 #: 100 rather than 99 because the census function below is itself one of them, and it is reached.
 #: That is the only legitimate reason this number moves; every other movement means a proposition
 #: was added or lost and the census must be re-run rather than the constant edited.
-PUBLIC_THEOREMS = 110
-THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 110
+PUBLIC_THEOREMS = 111
+THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 111
 THEOREMS_STILL_OWED_A_CONSUMER = 0
 
 
@@ -8393,6 +8393,81 @@ def the_radionuclide_class_split_by_linear_energy_transfer() -> dict:
             "There is no canine evidence of any kind. SO THE ROW DOES NOT CLOSE; it gains a second "
             "forward candidate whose failure mode is unrelated to the first's, which this project "
             "prices above a better figure for the first."),
+    }
+
+
+#: Cells within r cell-diameters in close packing, the cell itself included. Close-packed fraction 0.74.
+def _cells_within(r: float) -> float:
+    import math
+
+    return (4.0 / 3.0) * math.pi * (r ** 3) * 0.74
+
+
+def the_alpha_halfs_requirement_turned_into_an_expression_fraction() -> dict:
+    """The coverage ceiling looked brutal at 0.99987, and that was the WRONG QUANTITY. Coverage is not
+    the share of cells carrying the target -- each bound cell's alpha reaches a NEIGHBOURHOOD, so the
+    share that must carry it is far smaller, and the requirement becomes a property of the tumour that
+    somebody has actually stained for. Unlike the suppression fold this is a GEOMETRIC question about a
+    7,413-cell deposit, which is why it was worth computing before searching for anything else.
+    """
+    R = WORST_CASE_FIELD_RESIDUAL_LOGS
+
+    needed = {}
+    for r, label in ((1.0, "1 cell length (50 um, short end)"),
+                     (2.0, "2 cell lengths"),
+                     (3.0, "3 cell lengths (100 um, long end)")):
+        n = _cells_within(r)
+        needed[label] = round(1.0 - (10.0 ** -R) ** (1.0 / n), 4)
+
+    return {
+        "*** THE REQUIREMENT SPANS TENFOLD ACROSS THE ALPHA RANGE, SO WHICH ISOTOPE IS CHOSEN DECIDES "
+        "THE ROW ***": (
+            f"A cell escapes only if NO target-bearing cell lies within the alpha range, so with the "
+            f"bearing share p and n cells in range the uncovered share is (1-p)^n. Setting that against "
+            f"the {R}-log residual: the share of cells that must carry the target is "
+            f"{needed['1 cell length (50 um, short end)']:.1%} at one cell length, "
+            f"{needed['2 cell lengths']:.1%} at two, and "
+            f"{needed['3 cell lengths (100 um, long end)']:.1%} at three. THE 50-100 um RANGE IS NOT A "
+            "TOLERANCE ON A FIGURE, IT IS THE DIFFERENCE BETWEEN A DEMANDING REQUIREMENT AND AN EASY "
+            "ONE, and it is a property of the isotope, which is ours to choose."),
+
+        "*** AND THE TARGET IS MEASURED IN THIS DISEASE, IN THIS COMPARTMENT, IN DOGS -- WHICH NOTHING "
+        "BEHIND THE SUPPRESSION FOLD EVER WAS ***": (
+            "CD204 was positive in ALL 50 of 50 canine histiocytic sarcomas, while all 81 round-cell "
+            "tumours and pleomorphic sarcomas tested beside them were negative but for one grade III "
+            "mast cell tumour (PubMed 22901707, DOI 10.1016/j.jcpa.2012.06.009, Gifu University). And "
+            "in the compartment this row is about: tumour cells were STRONGLY POSITIVE FOR CD204 IN ALL "
+            "23 DOGS WITH PRIMARY INTRACRANIAL disease (PubMed 26668164, DOI 10.1292/jvms.15-0627, "
+            "University of Tokyo -- the Japanese veterinary literature paying on this line again). Right "
+            "species, right disease, right compartment."),
+
+        "*** THE DISTINCTION THAT STOPS THIS BEING A CLOSURE: A CASE POSITIVITY IS NOT A CELL FRACTION "
+        "***": (
+            "50 of 50 and 23 of 23 are shares of TUMOURS that stain, and the requirement above is a "
+            "share of CELLS within one tumour. This branch's own rule -- a fraction of DNA is not a "
+            "fraction of cells -- forbids reading one as the other, and 'strongly positive' is not a "
+            "quantified per-cell share. SO THE REQUIREMENT IS COMFORTABLY MET AT THE LONG END OF THE "
+            "ALPHA RANGE BY ANY PLAUSIBLE READING, PLAUSIBLY MET AT TWO CELL LENGTHS, AND NOT "
+            "ESTABLISHED AT THE SHORT END, where it needs a share no case-level stain can supply."),
+
+        "THE_THREE_ASSUMPTIONS_IN_THE_GEOMETRY_AND_WHICH_WAY_EACH_RUNS": (
+            "(1) A LETHAL SPHERE: every cell in range is assumed killed. GENEROUS -- the review supports "
+            "death at very low absorbed doses from 5-10 double-strand breaks per traversal, but a "
+            "uniform lethal radius is an idealisation and this is the assumption to attack first. "
+            "(2) RANDOM SPATIAL DISTRIBUTION of target-bearing cells. Real tumours CLUSTER, which is "
+            "WORSE than random at low shares, so this runs against the row at exactly the shares the "
+            "long end relies on. (3) CLOSE PACKING at 0.74 with uniform cell size. Minor, and either "
+            "way. NONE OF THE THREE IS MEASURED HERE."),
+
+        "WHY_THIS_ROW_IS_NOW_IN_BETTER_SHAPE_THAN_THE_OTHER_ONE": (
+            "Brain tissue's in-hand gap is the suppression fold -- a host-biology magnitude that two "
+            "independent groups have measured AROUND rather than AT, and which no search has produced. "
+            "This candidate's gap is a PER-CELL STAIN SHARE in a tumour whose marker is already "
+            "routinely stained in both of the papers above. That is a different kind of unknown, and "
+            "saying so is the point of the comparison -- NEITHER IS CLOSED, and one of them is the sort "
+            "of quantity that gets published."),
+
+        "the_share_of_cells_that_must_carry_the_target": needed,
     }
 
 
