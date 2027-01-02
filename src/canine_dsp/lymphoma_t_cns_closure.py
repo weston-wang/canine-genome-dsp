@@ -126,6 +126,22 @@ WHAT_STILL_FAILS_AND_IS_NOT_THIS_ROW = {
         "narrowing of M.116 to the B lineage stands."),
 }
 
+THE_CLOSURE_IS_CONDITIONAL_ON_THE_PERSISTENCE_WINDOW = (
+    "ADDED AT M.141, AND IT QUALIFIES EVERYTHING ABOVE. The 0.09/day figure is computed at the dual construct's "
+    "stored persistence window of 270 days -- which the catalogue entry itself calls 'the longest detectable "
+    "persistence in the human CD7 series' (PMID 35435984), i.e. A MAXIMUM READ AT ITS MAXIMUM. The MEASURED "
+    "canine durations were already in this repository, unread, at lymphoma_grounded_inputs."
+    "CAR_T_PERSISTENCE_DAYS: 28 d circulating, 50 d at lymph-node peak, 14 d in a CRS case. At the best canine "
+    "figure (50 d) this row needs 0.17/day at share 0.694, WHICH IS NOT A CLOSURE. Bisected: the row closes as a "
+    "verdict iff the window is at least 76.7 days, so it is 1.53x short of the best canine measurement. "
+    "SO THIS ROW IS CLOSED CONDITIONALLY, ON A WINDOW THIS LINE HAS NOT MEASURED IN A DOG, and M.140 failed to "
+    "state the condition because the window was inherited rather than examined. The T SYSTEMIC row needs only "
+    "37.3 days and therefore closes on the dog's own number, unconditionally on the human transfer. "
+    "Full derivation, the candidate mechanisms and the reason the canine figures are a FLOOR rather than a bound "
+    "(the first-in-canine construct was mRNA-electroporated, transient by construction, PMID 27401141) are in "
+    "lymphoma_cart_persistence_window."
+)
+
 THE_ROUTE_IT_TAKES = (
     "The project's SECOND closure route, not the strict one. E5 reaches zero after the CAR-T's documented "
     "window, on the permanently replaced compartment the graft and the conditioning leave behind -- the same "
@@ -211,6 +227,18 @@ def the_closure_does_not_depend_on_the_stored_rule_of_three_bound() -> bool:
         entry.rate = original
         C._BUDGET_CACHE.clear()
     return len(set(seen)) == 1 and "CANCELS EXACTLY" in THE_STORED_RATE_CANCELS_AND_THAT_STRENGTHENS_THE_CLOSURE
+
+
+def the_closure_carries_its_window_condition() -> bool:
+    """Guard: this row may not be reported as closed without the persistence window it turns on.
+
+    Fails if the threshold stops exceeding the best canine measurement -- i.e. if the condition ever becomes
+    unnecessary, in which case the row closes outright and the wording here has to change.
+    """
+    from . import lymphoma_cart_persistence_window as PW
+    return (PW.THRESHOLD_DAYS["T CNS"] > PW.best_measured_canine_day()
+            and "NOT A CLOSURE" in THE_CLOSURE_IS_CONDITIONAL_ON_THE_PERSISTENCE_WINDOW
+            and "MAXIMUM READ AT ITS MAXIMUM" in THE_CLOSURE_IS_CONDITIONAL_ON_THE_PERSISTENCE_WINDOW)
 
 
 def the_corner_is_superseded_rather_than_deleted() -> bool:

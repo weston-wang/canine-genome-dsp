@@ -5609,3 +5609,97 @@ closure-attempt guard, `nothing_in_the_audit_fails`, `verdict_is_discrete_routes
 
 Across M.129–M.140 that is **22 of 135** distinct tests executed. **The full suite has not run since the M.127
 tip** — it takes about 1h 25m, which exceeds the foreground limit here — so the other 113 are **not** claimed green.
+
+## M.141 — the persistence route was never unmeasured. It was unread.
+
+Filed OPEN on all four programmes since M.69 and **carried** rather than derived. Derived, it resolves into a
+decidable inequality — and it **qualifies the closure M.140 reported one section ago**.
+
+### The defect
+
+`lymphoma_grounded_inputs.CAR_T_PERSISTENCE_DAYS` already held the **measured canine** durations — 28 days
+circulating in a 5-dog trial, 50 days at lymph-node peak in one dog, undetectable by 14 days in a CRS case
+(PMIDs 32002286, 35898541, 38573683). **It had no consumer.** Defined once, referenced nowhere. Meanwhile every
+T-row verdict is computed against a window of **270 days** taken from the human CD7 series — and the catalogue
+entry says in its own words that 270 is *"the longest detectable persistence"* there (PMID 35435984), a
+**maximum read at its maximum**. This line's own `lymphoma_windows` states the direction: *"A window read too
+LONG is the dangerous direction."* So the dog's own numbers sat unread while the computation used a human
+ceiling, on the axis that decides every T row.
+
+### The inequality
+
+For the row to close **as a verdict** (requirement at or below the transfer prior's floor of 0.119/day, not at a
+swept share), against the dual construct's persistence window *W*:
+
+| row | closes iff | measured canine floor | verdict |
+|---|---|---|---|
+| T systemic | *W* ≥ **37.3 d** | 50 d | **closes on the dog's own number** |
+| T CNS | *W* ≥ **76.7 d** | 50 d | **1.53× short — does not close** |
+
+Both bisected to 0.1 d against the live model. The sweep is live, not decorative: across *W* the T CNS
+requirement moves 0.30 → 0.17 → 0.10 → 0.09/day at 28 / 50 / 135 / 270 d, and the share 0.009 → 0.694 → 1.000 →
+1.000.
+
+### What it does to M.140
+
+**M.140's T CNS closure is conditional on a window of at least 76.7 days, and I did not state that condition**,
+because the window was inherited rather than examined. At the best canine measurement the same programme needs
+0.17/day at share 0.694, which is not a closure. Applied at once rather than filed as a caveat.
+
+**The T systemic row is unaffected and is strengthened**: 37.3 d is *below* the canine measurement, so that row
+no longer rests on the human transfer at all.
+
+### The classification the route was owed
+
+**Reachable, but not deep enough — and the shortfall is in time, not depth.** The cells arrive: a lymph-node peak
+is *measured* at day 50 in a dog. They do not last. That distinction decides the search — a reach problem calls
+for a delivery route, a duration problem calls for a construct or a host change.
+
+### Why the canine figures are a floor and not a bound on the class
+
+**The first-in-canine CAR-T was mRNA-electroporated, which is transient by construction.** Panjwani 2016 (PMID
+27401141) says so in its own abstract: expression "efficient and **transient**", activity "modest, but
+transient", and the authors conclude that **"stable CAR expression will be necessary for durable clinical
+remissions"**. A construct whose transcript decays cannot persist, so its non-persistence is a property of the
+delivery method, not of canine T-cell biology. Reading 28–50 days as the bound for a stably transduced construct
+would be the mirror of the error above — a bound read at its *unfavourable* end against an agent it does not
+describe. Hence a prior, floor 50 to ceiling 270, with the threshold named.
+
+### Candidates, tiered, none excluded for absent canine data
+
+1. **Stable transduction** instead of mRNA — retroviral transduction of canine T cells at >70%, cytotoxicity
+   confirmed against canine CD20+ lymphoma (PMID 32329214, Yamaguchi University, Japan). The change the first
+   trial's own authors asked for.
+2. **The signalling domain, and it is canine-specific** — canine CARTs with **human** 4-1BB-CD3ζ outperform the
+   canine version in canine T cells, via FcεRγI and a Syk–NF-κB axis, confirmed by CRISPR deletion of *FCER1G*
+   (PMID 41376156, Penn). The failed canine trial used the canine domain, so part of the measured
+   non-persistence is attributable to a design choice this paper shows is the worse one.
+3. **PD-1/CD28 switch receptor**, which preserves central memory phenotype in canine CAR-T — the mechanistic
+   predictor of persistence (PMID 39314237, Azabu University, Japan, with Penn).
+4. **Lymphodepletion, which exists today in the right species and disease** — bendamustine in 11 dogs with
+   relapsed lymphoma, lymphocytes 880 → 310 cells/µL, no dose-limiting toxicities to 90 mg/m², nodal response in
+   8 of 11 (PMID 42969556, Penn). **Its harm is not free**: an alkylator loads MARROW, the axis the T systemic
+   row already fails on at 1.079.
+
+### The dominant unknown
+
+The window itself, shown rather than asserted: across its admissible range the T CNS requirement moves by 3.3×
+and its share by 77×, while the same row is *insensitive* to the closer's brain access across its whole measured
+range (M.118) and to the stored neurotoxicity bound, which M.140 showed cancels exactly.
+
+### Also checked, on the T systemic row's 1.079
+
+The one-way flooring **does** touch that axis — the dual CAR-T and the graft each have their marrow charge raised
+by it (0.176 and 0.224) — **but unflooring them would be unearned**, because both have their counts on
+IMMUNE_MEDIATED and their `ORGAN_OF_INJURY` copies go to SKIN and CNS_LOCAL, *not* marrow. Letting an immune
+posterior lower a marrow charge is exactly the unearned scaling M.140 refused. The real finding is elsewhere: the
+largest single marrow contributor is **oral cytarabine at 0.610**, which has **no counts on any axis, no derived
+entry, and no evidence field at all** — a flat prior read at the 90th percentile. Under the standing rule an
+unmeasured side-effect rate must be derived rather than swept flat. That is the next piece of work on that row,
+and it is a derivation, not a new agent.
+
+### Nothing is claimed as a number
+
+No persistence duration is entered for any candidate and no potency moved. A mechanism with a direction is not a
+count of days, and inventing one would immediately close the row it is aimed at. The route stays **open** — but
+open as an inequality with a named threshold, a measured floor and a stated search, rather than as a label.

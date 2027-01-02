@@ -3928,3 +3928,73 @@ def test_the_t_cns_row_closes_on_a_repaired_bound_and_the_repair_is_labelled_as_
     from canine_dsp import lymphoma_t_cns_corner as TC, lymphoma_t_cns_closure_attempt as AT
     for mod in (TC, AT):
         assert "correct for the budget it was computed against" in mod.SUPERSEDED_AT_M140
+
+
+def test_the_persistence_route_is_an_inequality_in_the_window_and_the_canine_table_is_read():
+    """M.141. The route filed OPEN since M.69, derived rather than carried -- and it qualifies M.140.
+
+    Three things, and the third is the one that runs against the programme.
+
+    (1) THE MEASURED CANINE TABLE IS READ. lymphoma_grounded_inputs.CAR_T_PERSISTENCE_DAYS held the measured
+    durations (28 d circulating, 50 d nodal peak, 14 d in a CRS case) and had NO CONSUMER -- defined once,
+    referenced nowhere -- while every T-row verdict used a 270-day human maximum. Asserted as a consumer, so
+    editing the table moves the prior rather than leaving a second copy behind.
+
+    (2) THE VERDICT TURNS ON THIS PARAMETER AND THE SWEEP IS LIVE. A constant table would prove nothing
+    (M.119(C)), so the requirement must take more than two distinct values across the window.
+
+    (3) THE TWO ENDPOINTS ARE RECOMPUTED AGAINST THE LIVE MODEL, not read off the module. At the stored 270-day
+    window the T CNS row closes as a verdict; at the best canine measurement of 50 days it does NOT. That is
+    what makes M.140's closure conditional, and this asserts it from the model rather than from prose.
+    """
+    from dataclasses import replace as dcr
+    from canine_dsp import lymphoma_cart_persistence_window as PW
+    from canine_dsp import lymphoma_t_cns_closure as X
+    from canine_dsp import lymphoma_sustained as S, lymphoma_joint as J
+    from canine_dsp.core import lymphoma_grounded as G, lymphoma_toxicity as TX
+    from canine_dsp.core.lymphoma_catalogue import CNS
+
+    assert PW.the_measured_canine_table_is_read_and_sets_the_floor()
+    assert PW.the_verdict_turns_on_this_parameter_and_the_sweep_shows_it()
+    assert PW.the_conditional_closure_is_stated_rather_than_absorbed()
+    assert PW.the_canine_negative_is_scoped_to_the_construct_that_produced_it()
+    assert X.the_closure_carries_its_window_condition()
+
+    dual = [n for n in TX.PROFILES if n.startswith("CD5 + CD7")]
+    assert dual, "the dual construct is not in the profiles, so this route cannot be scored"
+    original = {n: TX.PROFILES[n].sustainable_days for n in dual}
+    prog = S.CLEARING_PROGRAMME_WITH_CLOSER[("T", CNS)]
+    esc = J._escapes("T")
+
+    def requirement(window):
+        for n in dual:
+            TX.PROFILES[n] = dcr(TX.PROFILES[n], sustainable_days=window)
+        rate = 0.04
+        while rate <= 0.65 + 1e-9:
+            pool = J._pools("T", round(rate, 4), 0.4)[CNS]
+            reg = [dcr(pool[n], potency=pool[n].potency * d) for n, d in prog.items() if d > 1e-6]
+            if G.evaluate_best_schedule(reg, esc, compartment=CNS, burden=1e8).horizon_strict.cure_inside_window:
+                return round(rate, 2)
+            rate = round(rate + 0.01, 4)
+        return None
+
+    try:
+        at_stored = requirement(PW.WINDOW_STORED)
+        at_canine = requirement(PW.best_measured_canine_day())
+    finally:
+        for n in dual:
+            TX.PROFILES[n] = dcr(TX.PROFILES[n], sustainable_days=original[n])
+
+    assert at_stored is not None and at_canine is not None, (at_stored, at_canine)
+    # the closure holds at the human maximum ...
+    assert at_stored <= PW.TRANSFER_PRIOR_FLOOR, (
+        f"the row no longer closes even at the stored {PW.WINDOW_STORED}-day window ({at_stored}/day), so "
+        f"M.140's verdict has moved and must be re-derived"
+    )
+    # ... and NOT at the best canine measurement, which is exactly why the condition must be stated
+    assert at_canine > PW.TRANSFER_PRIOR_FLOOR, (
+        f"the row now closes at the measured canine window ({at_canine}/day), so the M.141 condition is no "
+        f"longer needed and the wording in lymphoma_t_cns_closure must be corrected rather than left standing"
+    )
+    # the threshold must lie between the two, which is what a bisection means
+    assert PW.best_measured_canine_day() < PW.THRESHOLD_DAYS["T CNS"] <= PW.WINDOW_STORED
