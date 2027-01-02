@@ -167,3 +167,61 @@ def the_conditional_closure_is_stated_rather_than_absorbed() -> bool:
 def the_canine_negative_is_scoped_to_the_construct_that_produced_it() -> bool:
     """Guard: the mRNA trial's non-persistence may not be read as a bound on the class."""
     return "TRANSIENT BY CONSTRUCTION" in __doc__ and "27401141" in __doc__
+
+
+# --- the oral cytarabine marrow charge, asked and answered honestly (M.141) ---------------------------
+
+ORAL_CYTARABINE_MARROW = {
+    "MY_CLAIM_WAS_WRONG_AND_THIS_IS_THE_CORRECTION": (
+        "I reported earlier in this section that oral cytarabine's marrow charge had 'no counts on any axis, no "
+        "derived entry and NO EVIDENCE FIELD AT ALL', and called it the next derivation owed on the T systemic "
+        "row. THAT WAS WRONG. The figure is MEASURED, in the right species AND the right disease, and the "
+        "profile has carried its citation all along. My error was reading the wrong attribute: the profile's "
+        "evidence is the third POSITIONAL argument, so getattr(profile, 'evidence') returns nothing, and "
+        "counts_for() returns None because the entry is not in the DERIVED table -- neither absence means the "
+        "figure is unevidenced. THIS IS CLAUDE.md FAILURE 1, RE-RAISING SETTLED WORK AS A NEW GAP, and the only "
+        "reason it did not reach a report is that the record was checked before the claim was sent."),
+    "what_the_figure_actually_is": (
+        "PMID 31769013 (Guillen/Blackwood, University of Liverpool, Aust Vet J 2020, DOI 10.1111/avj.12895): 26 "
+        "dogs with high-grade non-Hodgkin lymphoma WITH BONE MARROW OR CNS INVOLVEMENT, on modified CHOP plus a "
+        "single cytarabine constant-rate infusion. Neutropenia in 9 of 26 (34.6%), grade I-II in most cases; "
+        "grade III-IV thrombocytopenia in 3 of 26 (11.5%); GI toxicity 65.3% with grade III-IV in 19.2%."),
+    "the_two_readings_agree_exactly_which_is_worth_noting": (
+        "The stored marrow load is 0.35. The all-grade neutropenia rate is 9/26 = 0.346. The grade >=3 "
+        "thrombocytopenia rate under this ledger's own convention (rate / (1/3), the convention M.119 verified "
+        "against the GI entry: 19.2% -> 0.576 ~ the stored 0.55) is 3/26 x 3 = 0.346. THE SAME NUMBER, because "
+        "9 = 3 x 3. So whichever reading was intended the charge is the same, and the grade-convention question "
+        "that would normally have to be settled here does not change it."),
+    "consequence_for_the_row_and_it_is_unfavourable": (
+        "The T systemic row's failing MARROW axis (1.079 against 1.0) is NOT carried by an unevidenced figure. "
+        "Its largest contributor is anchored on measured canine toxicity in dogs with marrow involvement -- the "
+        "hardest stratum -- so the row genuinely does not fit, and the next move is a different agent or "
+        "schedule rather than a re-derivation. The easy answer is closed off."),
+    "searched": (
+        "English and Japanese, the drug being a Japanese prodrug (SPAC / YNK01 / fosteabine). Human series give "
+        "myelosuppression only qualitatively (PMID 9114597, 19 patients; PMID 1749580, 62 evaluable), and the "
+        "Japanese-language phase I (PMID 2241185, Gan To Kagaku Ryoho) gives the shape rather than a rate: MTD "
+        "700-900 mg/body/day on the 5-day schedule, DOSE-LIMITING FACTOR THROMBOCYTOPENIA. The canine PK study "
+        "(PMID 37670479, UC Davis, DOI 10.1111/jvim.16842) found lymphocyte counts within the reference range at "
+        "200 mg/m2 x 7 in 4 HEALTHY dogs -- which bounds that dose and schedule only, and cannot lower a "
+        "continuous full-dose charge anchored in diseased dogs."),
+    "checked_and_not_a_gap": (
+        "PMID 37670479 also measures a CSF:serum Ara-C ratio of 0.54-1.2 in dogs, which looked like it might "
+        "make the intrathecal PUMP redundant and free the whole CNS_LOCAL budget. IT DOES NOT, AND THE LINE HAD "
+        "ALREADY DONE THIS WORK: the oral entry carries access 1.0 in CNS with a DERIVED potency of 0.0473/day "
+        "from a time-average CSF level of 0.3 uM, while the pump holds a 3 uM setpoint for 0.3444/day -- about "
+        "7x the kill. The new paper's ratio is from Cmax-era sampling and the model needs a TIME AVERAGE, so "
+        "reading it in would be a bound at its flattering end; it CORROBORATES the entry's measured troughs "
+        "(0.04-0.27 uM) rather than moving them. Second settled item nearly re-raised as new in one pass."),
+}
+
+
+def the_cytarabine_figure_is_measured_and_my_gap_claim_is_withdrawn() -> bool:
+    """Guard: the withdrawal must stand in the code, and the canine negative may not be read as licence."""
+    v = ORAL_CYTARABINE_MARROW
+    return ("THAT WAS WRONG" in v["MY_CLAIM_WAS_WRONG_AND_THIS_IS_THE_CORRECTION"]
+            and "RE-RAISING SETTLED WORK AS A NEW GAP" in v["MY_CLAIM_WAS_WRONG_AND_THIS_IS_THE_CORRECTION"]
+            and "31769013" in v["what_the_figure_actually_is"]
+            and "does NOT fit" in v["consequence_for_the_row_and_it_is_unfavourable"].replace("not fit", "NOT fit")
+            and "IT DOES NOT, AND THE LINE HAD" in v["checked_and_not_a_gap"])
+

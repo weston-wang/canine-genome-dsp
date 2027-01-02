@@ -5692,11 +5692,30 @@ range (M.118) and to the stored neurotoxicity bound, which M.140 showed cancels 
 The one-way flooring **does** touch that axis — the dual CAR-T and the graft each have their marrow charge raised
 by it (0.176 and 0.224) — **but unflooring them would be unearned**, because both have their counts on
 IMMUNE_MEDIATED and their `ORGAN_OF_INJURY` copies go to SKIN and CNS_LOCAL, *not* marrow. Letting an immune
-posterior lower a marrow charge is exactly the unearned scaling M.140 refused. The real finding is elsewhere: the
-largest single marrow contributor is **oral cytarabine at 0.610**, which has **no counts on any axis, no derived
-entry, and no evidence field at all** — a flat prior read at the 90th percentile. Under the standing rule an
-unmeasured side-effect rate must be derived rather than swept flat. That is the next piece of work on that row,
-and it is a derivation, not a new agent.
+posterior lower a marrow charge is exactly the unearned scaling M.140 refused. The largest single marrow contributor is **oral
+cytarabine at 0.610**, and I first wrote here that it had "no counts on any axis, no derived entry and no
+evidence field at all", calling it the next derivation owed. **That was wrong and is withdrawn.** The figure is
+**measured, in the right species and the right disease**: PMID 31769013 (Guillen/Blackwood, Liverpool,
+*Aust Vet J* 2020), 26 dogs with high-grade NHL **with bone marrow or CNS involvement** on modified CHOP plus a
+cytarabine CRI — neutropenia 9/26 (34.6%), grade III–IV thrombocytopenia 3/26 (11.5%), GI grade III–IV 19.2%
+(which is the anchor for the stored GI 0.55). My error was reading the wrong attribute: the evidence is the third
+*positional* argument, so `getattr(profile, "evidence")` returns nothing, and `counts_for()` returns `None`
+because the entry is not in the DERIVED table — neither absence means the figure is unevidenced. **This is
+CLAUDE.md failure 1**, re-raising settled work as a new gap; it did not reach a report only because the record was
+checked first.
+
+Worth noting: the two admissible readings agree **exactly**. All-grade neutropenia is 9/26 = 0.346; grade ≥3
+thrombocytopenia under this ledger's convention is 3/26 × 3 = 0.346. The same number, because 9 = 3 × 3 — so the
+grade-convention question that would normally have to be settled here does not change the charge.
+
+**The consequence is unfavourable.** That failing axis is not carried by a weak figure; it is anchored on measured
+canine toxicity in the hardest stratum. So the row genuinely does not fit, and the next move is a different agent
+or schedule, not a re-derivation. The easy answer is closed off.
+
+A second settled item was nearly re-raised in the same pass: PMID 37670479 measures a canine CSF:serum Ara-C ratio
+of 0.54–1.2, which looked as though it might make the intrathecal pump redundant and free the whole brain budget.
+It does not — the oral entry already carries access 1.0 in CNS with a derived potency of 0.0473/day from a
+time-average CSF level of 0.3 µM, against the pump's 0.3444/day at a held 3 µM setpoint, about 7× the kill.
 
 ### Nothing is claimed as a number
 
