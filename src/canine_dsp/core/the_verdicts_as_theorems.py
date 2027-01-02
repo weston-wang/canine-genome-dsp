@@ -7824,8 +7824,8 @@ def the_interstitial_route_scored_against_brain_tissue() -> dict:
 #: 100 rather than 99 because the census function below is itself one of them, and it is reached.
 #: That is the only legitimate reason this number moves; every other movement means a proposition
 #: was added or lost and the census must be re-run rather than the constant edited.
-PUBLIC_THEOREMS = 144
-THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 144
+PUBLIC_THEOREMS = 145
+THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 145
 THEOREMS_STILL_OWED_A_CONSUMER = 0
 
 
@@ -10969,6 +10969,85 @@ def the_access_limit_is_withdrawn_and_the_binding_constraint_moves_to_potency() 
             "a 100-fold tumour:plasma increase in spontaneous canine lymphoma) is a PERIPHERAL LYMPH "
             "NODE WITH NO BARRIER, so it is the wrong compartment for this row however well measured "
             "-- it is evidence about the molecule's tissue partitioning, not about crossing."),
+    }
+
+
+def the_measured_effect_in_the_nearest_cell_type_is_arrest_and_a_partner_antagonises_it() -> dict:
+    """Run because the access withdrawal moved this row's constraint onto potency, so the potency had
+    to be looked for rather than assumed. Both halves run AGAINST the programme."""
+    import math
+    from canine_dsp.core import catalogue as cat
+    from canine_dsp.core import radiation_depth as rd
+    from canine_dsp.core import escape_by_escape as ebe
+
+    comp = cat.COMPARTMENTS[0]
+    bar = (6.5 + cat.GROWTH_PER_DAY * rd.COURSE_DAYS / math.log(10)) / ebe.WINDOW_DAYS
+    nong = [a for a in cat.agents_in(comp) if not a.division_gated]
+    hcq = next(a for a in nong if "hydroxychloroquine" in a.name)
+    statin = next(a for a in nong if "statin" in a.name)
+    hk = hcq.potency * hcq.access * hcq.duty
+
+    return {
+        "*** NO CANINE FIGURE EXISTS, AND THE NEAREST CELL TYPE MEASURES THE WRONG KIND OF EFFECT ***": (
+            "Searched for a kill rate for this agent in this disease: canine histiocytic sarcoma with "
+            "autophagy, chloroquine with histiocytic sarcoma, hydroxychloroquine with canine "
+            "histiocytic sarcoma -- ALL THREE RETURN ZERO ARTICLES. The nearest cell type that exists "
+            "is U937, a p53-null HISTIOCYTIC LYMPHOMA line, and it has been tested with this exact "
+            "drug class. According to PubMed (PMID 27288732, DOI 10.1016/j.taap.2016.06.006): 'For "
+            "each s-Et3N, there was an antiproliferative concentration range where CYTOTOXICITY AND "
+            "APOPTOSIS WERE NOT TRIGGERED in U937 cells', and 'The cytopathology induced by cationic "
+            "drug accumulation includes a CYTOSTATIC effect', with the most potent member cytostatic "
+            "at 1-5 uM. *** THIS LINE'S FIRST AND OLDEST RULE IS THAT ARREST IS NOT KILL AND HOLDING "
+            "EARNS NOTHING. SO THE MEASURED EFFECT IN THE CLOSEST AVAILABLE CELL TYPE IS OF THE WRONG "
+            "KIND, AND THE STORED 0.10/day KILL IS NOT MERELY UNMEASURED -- IT IS CONTRADICTED IN "
+            "CATEGORY BY THE ONLY RELEVANT MEASUREMENT FOUND. ***"),
+
+        "*** WHICH MEANS THE DELIVERY QUESTION WAS NEVER THIS AGENT'S PROBLEM ***": (
+            f"An hour ago I withdrew this agent's access limit and called the crossover answered "
+            f"191-fold over. BOTH THINGS ARE TRUE AND TOGETHER THEY SAY SOMETHING I DID NOT EXPECT: "
+            f"the agent reaches the cell perfectly well and then arrests it. At the stored class "
+            f"constant it contributed {hk:.5f}/day, {hk/bar*100:.1f}% of the requirement, so the "
+            f"underpriced access ALSO HID HOW LITTLE THE AGENT WAS CARRYING. At the saturated access "
+            f"the same withdrawal would cost {0.10:.5f}/day, {0.10/bar:.1f}x the entire bar. *** THE "
+            f"SAME WRONG CONSTANT MADE THE AGENT LOOK UNDELIVERABLE AND MADE ITS LOSS LOOK CHEAP. "
+            f"Correcting one figure moved this agent from a rounding error to the largest single "
+            f"contributor and then removed it, which no single check would have caught. ***"),
+
+        "*** AND THE PROGRAMME CONTAINS ITS OWN ANTAGONIST, WHICH THE MODEL CANNOT EXPRESS ***": (
+            f"The same paper reports that 'Co-treatment of cells with inhibitors of cholesterol, "
+            f"beta-cyclodextrin or LOVASTATIN, partially reversed the antiproliferative effect of EACH "
+            f"s-Et3N', and names 'antagonism by a statin' as potentially clinically relevant. *** THIS "
+            f"PROGRAMME CARRIES A LIPOPHILIC STATIN IN THE SAME NON-GATED SET ({statin.name}, "
+            f"{statin.potency * statin.access * statin.duty:.5f}/day) AND THE MODEL ADDS THE TWO. *** "
+            f"The mechanism is coherent rather than incidental: lysosomotropic trapping tracks "
+            f"liposolubility and membrane cholesterol, which is what a statin depletes, so the "
+            f"antagonism is on the very property that delivers the drug. SINGLE SOURCE AND ABSTRACT "
+            f"ONLY -- the publisher serves no full text and a corroborating search returns that one "
+            f"paper alone -- so under this project's rules it RULES NOTHING OUT. It is recorded at "
+            f"full strength anyway, because holding an unfavourable correction is the named defect."),
+
+        "*** THE STRUCTURAL FINDING, WHICH COMPLETES THE ANSWER TO THE SENSITISER QUESTION ***": (
+            "The model has NO TERM ON KILL THAT CAN BE NEGATIVE. survivable.INTERACTION_RANGE is "
+            "(1.0, 1.5) and applies to TOXICITY; the kill arithmetic sums potency * access * duty with "
+            "no cross-agent factor in either direction. *** SO THE GAP I FOUND WHEN ASKED WHETHER "
+            "SENSITISATION IS SCORED -- that nothing can multiply another agent's kill upward -- HAS "
+            "AN EXACT MIRROR: NOTHING CAN MULTIPLY IT DOWNWARD EITHER. One missing representation, two "
+            "signs, and the favourable half is the one that got found first because a sensitiser is "
+            "something you go looking for and an antagonism is something that has to be stumbled on. "
+            "A MODEL THAT CANNOT SCORE A HELPER CANNOT SCORE A SPOILER, AND THE SECOND OMISSION "
+            "FLATTERS EVERY PROGRAMME THAT COMBINES AGENTS. *** Asked of any line: if your kill terms "
+            "are summed, you are assuming independence across every pair in the programme, and nobody "
+            "has checked the pairs."),
+
+        "*** WHAT THE ROW READS NOW, AND WHY NOTHING MOVED ***": (
+            "Brain tissue and the spine stay OPEN and the non-gated set still has exactly one "
+            "meaningful closer, the CD204 cell product, now at 93.8% of what remains rather than "
+            "92.0% -- THE SINGLE-CLOSER SHAPE IS MORE CONCENTRATED, NOT LESS. The stored potency and "
+            "access are left UNCHANGED: raising access without a measured rate would turn an "
+            "assumption into a closure, and zeroing the kill on an abstract would rule an agent out on "
+            "one, and this project bars both. What is established is the ORDER OF THE QUESTIONS: "
+            "delivery is settled for this agent, the kind of effect is not, and the pair interactions "
+            "have never been looked at on any line."),
     }
 
 

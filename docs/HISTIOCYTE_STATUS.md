@@ -13185,3 +13185,52 @@ canine lymphoma) is a **peripheral lymph node with no barrier**, so it is the wr
 row however well measured.
 
 Theorems 144, live claims 480. Brain tissue and the spine both open.
+
+## 2027-01-03 06:20 — THE NEAREST CELL TYPE MEASURES ARREST, AND THE PROGRAMME CARRIES ITS OWN ANTAGONIST
+
+Following the access withdrawal onto the potency it exposed. Both halves run against the programme.
+
+**No canine figure exists.** Canine histiocytic sarcoma with autophagy, chloroquine with histiocytic
+sarcoma, hydroxychloroquine with canine histiocytic sarcoma — **all three return zero articles**. The
+nearest cell type that exists is **U937, a p53-null histiocytic lymphoma line**, and this exact drug class
+has been tested in it. According to PubMed ([DOI 10.1016/j.taap.2016.06.006](https://doi.org/10.1016/j.taap.2016.06.006),
+PMID 27288732): "For each s-Et3N, there was an antiproliferative concentration range where **cytotoxicity
+and apoptosis were not triggered** in U937 cells", and "The cytopathology induced by cationic drug
+accumulation includes a **cytostatic** effect."
+
+**This line's first and oldest rule is that arrest is not kill.** So the measured effect in the closest
+available cell type is of the wrong kind, and the stored 0.10/day is not merely unmeasured — it is
+contradicted in category by the only relevant measurement found.
+
+**Which means delivery was never this agent's problem.** An hour ago I withdrew its access limit and
+called the crossover answered 191-fold over. Both are true, and together they say something I did not
+expect: **the agent reaches the cell perfectly well and then arrests it.** At the class constant it
+contributed 0.00210/day, 8.6% of the requirement — so the underpriced access **also hid how little the
+agent was carrying**. At saturated access the same withdrawal costs 0.10000/day, 4.1× the whole bar. The
+same wrong constant made the agent look undeliverable and made its loss look cheap.
+
+**And the programme contains its own antagonist.** The same paper reports that "Co-treatment of cells with
+inhibitors of cholesterol, β-cyclodextrin or **lovastatin**, partially reversed the antiproliferative
+effect of **each** s-Et3N", and names "antagonism by a statin" as potentially clinically relevant. **This
+programme carries a lipophilic statin in the same non-gated set, and the model adds the two.** The
+mechanism is coherent rather than incidental: lysosomotropic trapping tracks liposolubility and membrane
+cholesterol, which is what a statin depletes — the antagonism is on the very property that delivers the
+drug. Single source, abstract only, publisher serves no full text, corroborating search returns that one
+paper alone. **It rules nothing out** and is recorded at full strength anyway.
+
+**The structural finding, which completes the answer to the sensitiser question.** The model has no term
+on kill that can be negative. The stored interaction range is (1.0, 1.5) and applies to **toxicity**; the
+kill arithmetic sums `potency × access × duty` with no cross-agent factor in either direction. **So the
+gap found when asked whether sensitisation is scored — that nothing can multiply another agent's kill
+upward — has an exact mirror: nothing can multiply it downward either.** One missing representation, two
+signs, and the favourable half got found first because a sensitiser is something you go looking for and an
+antagonism is something you stumble on. A model that cannot score a helper cannot score a spoiler, and the
+second omission flatters every programme that combines agents. **If kill terms are summed, independence is
+being assumed across every pair in the programme, and nobody has checked the pairs — on any line.**
+
+Stored potency and access left unchanged: raising access without a measured rate turns an assumption into
+a closure, and zeroing a kill on an abstract rules an agent out on one. The non-gated set still has one
+meaningful closer, the CD204 cell product, now at **93.8%** of what remains rather than 92.0% — the
+single-closer shape is more concentrated, not less.
+
+Theorems 145, live claims 481. Brain tissue and the spine both open.

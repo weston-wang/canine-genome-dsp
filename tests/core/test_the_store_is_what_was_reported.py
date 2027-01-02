@@ -6109,3 +6109,52 @@ def test_the_withdrawn_access_limit_does_not_become_a_closure_by_way_of_an_assum
         "the agent's own canine figure is a peripheral lymph node with no barrier; a row whose problem "
         "IS the barrier cannot be closed by a measurement taken where there is none"
     )
+
+
+def test_no_kill_term_can_be_negative_and_the_programme_assumes_pairwise_independence():
+    """Why: I found, when asked, that nothing in this model can multiply another agent's kill UPWARD.
+    The mirror was never checked: nothing can multiply it DOWNWARD either, so every programme that
+    combines agents is assuming independence across every pair. One source reports a statin
+    antagonising the very drug class this programme pairs it with. This guard pins the absence."""
+    import inspect
+    from canine_dsp.core import catalogue as cat
+    from canine_dsp.core import survivable as sv
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    # the one interaction range the model holds is on toxicity, not on kill
+    assert hasattr(sv, "INTERACTION_RANGE") and min(sv.INTERACTION_RANGE) >= 1.0, (
+        "the stored interaction range is super-additive and applies to HARM. If a kill-side range "
+        "ever appears, this guard must be re-pointed rather than deleted: the finding is that one "
+        "side has a range and the other has none."
+    )
+    # and the kill arithmetic must still be a plain product of the agent's own three fields
+    src = inspect.getsource(cat.Agent.effective_kill.fget) if isinstance(
+        cat.Agent.effective_kill, property) else ""
+    if src:
+        assert "potency" in src and "access" in src and "duty" in src, (
+            "effective_kill must remain the agent's own three fields. A cross-agent factor appearing "
+            "here means interaction became representable and every pair needs re-scoring."
+        )
+
+    comp = cat.COMPARTMENTS[0]
+    nong = [a for a in cat.agents_in(comp) if not a.division_gated]
+    names = " ".join(a.name.lower() for a in nong)
+    assert "hydroxychloroquine" in names and "statin" in names, (
+        "the reported antagonism is between a lysosomotropic cation and a statin, and BOTH are in the "
+        "non-gated set of this compartment. If either leaves, the finding must be re-scored per site."
+    )
+
+    said = thm.the_measured_effect_in_the_nearest_cell_type_is_arrest_and_a_partner_antagonises_it()
+    joined = " ".join(v for v in said.values() if isinstance(v, str))
+    assert "ARREST IS NOT KILL" in joined, (
+        "the measured effect in the nearest cell type is cytostatic, which under this line's oldest "
+        "rule contributes nothing; that must travel with any claim about this agent"
+    )
+    assert "RULES NOTHING OUT" in joined, (
+        "single source, abstract only. It is recorded at full strength and excludes nothing, because "
+        "this project bars ruling an agent out on an abstract as firmly as counting one in."
+    )
+    assert "NOTHING CAN MULTIPLY IT DOWNWARD EITHER" in joined, (
+        "the structural half is the transferable one: the missing representation has two signs and "
+        "the unfavourable sign flatters every combination programme"
+    )
