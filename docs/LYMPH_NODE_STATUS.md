@@ -9560,3 +9560,91 @@ row. **So on this row, access into the sanctuary and harm in the sanctuary are o
 barrier, open it, or go round it.** Three independent routes, one coupling — and that, not any shortage of
 potency, is why this row has outlived every candidate put to it. For searching: an agent is worth pursuing here
 only if its CNS harm is smaller than its kill is large, which is a single ratio and is the first thing to ask.
+
+## M.222 -- the body carried both the number and an escape the abstract never mentions
+
+Stored as `lymphoma_the_body_carried_an_escape.py`, one guard. Row open at M.147, open now. Nothing scored: the
+escape below is unclosed and the transporter boolean is unmeasured.
+
+According to PubMed, the source is Wang and Konopleva et al., Blood 2025;146(3):341-355
+([PMID 40163809](https://doi.org/10.1182/blood.2024027117)), **read in full** from PMC12333229, with its
+correction already read at M.219. Provenance, recorded and not disqualifying: two authors "are cofounders of, and
+have equity in, Dialectic Therapeutics, which develops BCL-xL PROTAC to treat cancer."
+
+### The kill figure, in the readout this row actually needs
+
+Colony-forming-unit assays on **CD34+ cells sorted from patients**, methylcellulose 10–14 days, 3 primary
+samples: azacitidine 100 nM alone gave a 30% colony reduction; **DT2216 50 nM alone gave 69% (range 58.3–77.5%,
+P=.0003)**; the combination 76%. Colony *size* also fell. E5 is a CD34+/CD117+/CD133+ progenitor whose
+contribution to this row is clonogenic potential rather than bulk viability, so a colony count in sorted CD34+
+primary cells is that exact quantity.
+
+**One tension must travel with it.** The clonogenic assay ran at 50 nM while the viability IC50 in the same cell
+type is 2.19 ± 1.64 µM (range 0.41–4.31) at 24 h — about 40-fold higher; cell lines are 1.61 and 5.35 µM, and
+only iPSC-derived progenitors gave 43 nM. Clonogenic potential being the more sensitive readout is ordinary for
+this assay, but it means **the two figures may not be combined**, and a kill derived from the colony data may not
+later be "checked" against the micromolar IC50 as though they measured one thing.
+
+Derived as a first-order rate, both of the paper's own ranges propagated and computed by the module rather than
+stored: **0.06248/day** (58.3% over the longest assay) to **0.14917/day** (77.5% over the shortest), midpoint
+about 0.098. Graded DERIVED. Read in full text, so not abstract-limited — but human, myeloid and in vitro, so the
+transfer to a canine lymphoid progenitor is cross-species *and* cross-lineage and is **not yet written down**.
+
+### Against M.221's curve — a first on this row
+
+The requirement was 0.03004/day at the stored intrathecal charge, 0.04915 at load 0.84, 0.17028 at 2.01. **Even
+the floor of the derived bracket, 0.06248, exceeds the requirement at every load up to and including 0.84** — a
+27% margin at the tightest of those. At the worst measured series no point of the bracket suffices, not even the
+ceiling. Decidable over the range rather than at a point: three of four anchors clear at every value, the fourth
+fails at every value.
+
+M.203 recorded that this row "has never been short of kill magnitude — it is short of kill on an affordable
+axis." **This is the first agent whose derived rate, on a route the programme already pays for, exceeds the
+requirement that route imposes.** It is still not a closure: the transporter boolean is unmeasured and at
+efflux=True the agent neither covers nor reaches E5 at all; the transfer is unwritten; and there is the escape.
+
+### The escape, in the figure legend and the discussion — not in the abstract
+
+Figure 5D's own text: "In the combination treatment group, although the cell count was the lowest, **remaining
+cells expressed elevated level of MCL-1, suggesting a possible mechanism of cell survival under DT2216
+pressure**." The discussion generalises it to monotherapy and to the second-generation degrader 753B.
+
+**This lands squarely on this row**, because E5 is the lineage that persists — the row is lost to a survivor, not
+to a bulk failure, and this escape is expressed specifically by the cells that survive the agent. Under rule 9 it
+is a new escape route to be enumerated, not a qualification.
+
+Both repairs are blocked, each for its own reason. The MCL-1 inhibitor pairing is the most synergistic they
+tested (CI 0.130) and the discussion refuses it: "clinical use of MCL-1 inhibitors is halted because of on-target
+cardiac toxicities." Note the shape — CARDIAC is a *free* axis here, so this is not an affordability refusal in
+this model; it is a halted class, which rule 13 accepts as a stated scientific reason. Azacitidine does work on
+the escape ("reduced MCL-1, in part, through caspase-induced cleavage") — **but azacitidine's incorporation
+requires DNA synthesis, so it is division-gated**, which is the exact bar that removes every cytotoxic in this
+pool from E5. So the affordable repair cannot reach the lineage that needs it, and the repair that reaches it is
+halted. **Not yet tested in the model; stated as the shape to test.**
+
+**A hypothesis that would dissolve the escape, recorded as unverified.** M.218's premise, borrowed from the
+histiocyte line, is that quiescence drops CDK2 and CDK2 drops MCL-1 — in which case a quiescent cell has little
+MCL-1 to raise, and E5 specifically may be unable to mount this escape because the state that defines it is the
+state that cannot. That is the right question and it must not be used yet: the CDK2→MCL-1 link **reached me as a
+relay and has never been verified here**, and M.195 established that a relayed claim is not evidence. Verifying
+it is now the first thing owed.
+
+### Two things the body settled that were previously inferred
+
+The coherence check is now **measured and stronger than I stated it**: M.218 argued a BCL-2-selective agent
+should fail on a BCL-xL-dependent lineage and offered venetoclax's inertness in this catalogue, which is an
+absence. The body measures it — venetoclax IC50 7.54 ± 0.79 µM in JAK2-mut versus 1.41 ± 1.58 in non-JAK2-mut
+(P<.0001), with BH3 profiling showing less cytochrome c on venetoclax and more on the BCL-xL-selective peptide.
+So the BCL-2 agent is measurably *worse* in that state, not merely inactive.
+
+And the response predictor is a **ratio**: BCL2L1/(BCL2+BCL2L1+MCL1) correlates negatively with IC50
+(r = −0.9033, P = .0484), with no correlation for the other two shares. That is a measurable property of the cell
+and so a proper stratum rather than a share of patients — but **n=4**, so it is a lead and not an input.
+
+### The in vivo arm, at its strength
+
+Four mice per group, 15 mg/kg intraperitoneally every 4 days from day 7 to day 35: "significantly **delayed**
+SET2 AML cells progression", prolonged survival (P=.01), over 60% BCL-xL degraded after two doses. **Under rule 17
+that is holding and earns nothing toward the bar** — burden reduced while dosing, no statement that it reached
+zero, no off-treatment observation. Recorded at that strength deliberately, as the arm a reader would most easily
+over-read. What it does supply is a duty-cycle input: dosing every fourth day sufficed to maintain degradation.
