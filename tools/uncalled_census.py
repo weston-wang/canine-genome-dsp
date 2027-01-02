@@ -182,6 +182,12 @@ _M146_GUARD = (
 )
 
 DECLARED = {
+    # M.156: HDAC class-closure guards.
+    'the_class_is_excluded_for_a_stated_scientific_reason': _M146_GUARD,
+    'the_refutation_is_an_inequality_needing_no_access_figure': _M146_GUARD,
+    'the_b_row_reads_the_unfavourable_end_of_the_target': _M146_GUARD,
+    'the_measurement_is_an_over_estimate_so_the_inequality_is_safe': _M146_GUARD,
+    'removing_a_candidate_does_not_move_the_verdict': _M146_GUARD,
     # M.155: brain-access quotient guards.
     'the_row_state_is_unchanged_and_nothing_is_reported_as_closed': _M146_GUARD,
     'the_missing_condition_is_named_with_the_finding': _M146_GUARD,

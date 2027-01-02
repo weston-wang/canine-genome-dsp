@@ -6452,3 +6452,47 @@ row is not open for want of evidence, it is open for want of a reading.**
 
 Stored as `lymphoma_closer_brain_access.py` (6 guards), including one asserting this section cannot be read as a
 closure and one asserting both halves of the quotient carry their own grade and reading depth.
+
+## M.156 -- THE HDAC CLASS IS CLOSED OUT OF THE B CNS ROW ON MEASUREMENT, BY AN INEQUALITY, WITH NO QUOTIENT
+
+Rule 13 allows a class to be excluded only for a stated scientific reason, never for absent canine data. Both HDAC
+inhibitors in the B CNS pool now have one, and **both reasons are measurements in the compartment at issue**.
+
+**The same paper refutes both.** PMID 32493453 ([DOI](https://doi.org/10.1186/s40478-020-00953-2), Vienna), read
+in full at M.153, measured seven oral agents in CSF via Ommaya reservoir.
+- **Panobinostat: not detected.** Refuted at M.153 -- access ceiling 0.030 against the ~0.20 the closure needed.
+- **Vorinostat: detected, and that is what refutes it.** Mean 75.4 nM total, range 6.4-197.2, 2 patients and 9
+  samples, with the paper's own calculation putting ~99% unbound: **unbound mean 74.6 nM, unbound max 195.2 nM**.
+
+**The inequality, and it needs no access figure at all** -- which is why it is worth more than its size. The other
+candidate hangs on a brain-to-tumour quotient whose denominator has not been read (M.155); vorinostat is settled
+by comparing a measured concentration directly against a measured IC50. Canine IC50 0.6-4.8 uM (PMID 18593248),
+and **the source says T-cell lines were the most sensitive, so a B-cell row reads the least sensitive end**:
+
+| | vs most sensitive (600 nM) | vs least sensitive (4800 nM) |
+|---|---|---|
+| at the measured mean | 8.0x below | **64x below** |
+| **at the measured maximum** | **3.1x below** | **25x below** |
+
+So even reading the measurement at its highest observed value *and* the target at its most favourable value,
+vorinostat is a factor of 3 below its own IC50 in this compartment; at the end that applies to a B-cell row,
+25-64x. **No revision of an access figure can cross that, because no access figure enters the comparison.** The
+authors reach the same place independently, stating the CSF concentration "was about 10-fold lower as compared to
+IC50 values in preclinical models of medulloblastoma".
+
+**And the measurement is read at its favourable end in every other respect**, which is what makes the inequality
+safe rather than merely unflattering: both vorinostat patients had leptomeningeal metastasis and prior
+craniospinal irradiation, and the paper notes leptomeningeal disease "might influence BBB penetration resulting in
+a less effective blood-CSF barrier" -- so these are patients whose barrier is likely **compromised**, and the
+figure **over-estimates** an intact compartment. Vorinostat is also **not** a P-gp or BCRP substrate, so there is
+no efflux story to fix: the shortfall is potency at an achievable exposure, which is not an engineering problem.
+
+**Checked against the store rather than assumed.** The catalogue gives vorinostat 0.026/day potency and 0.06 CNS
+access -- 0.00156/day in the compartment, consistent with the measurement rather than contradicted by it. Added to
+the B CNS programme it makes the row **worse**: requirement 0.120 against 0.11933 with the closer alone. That is
+M.152 again -- negligible kill still occupies organ budget and de-rates what does reach.
+
+**Not claimed:** this closes the HDAC class **for this row and this compartment only**. Vorinostat's systemic
+access is 1.0 and it is still the only HDAC inhibitor in this catalogue reaching E5, so nothing here touches the
+body rows. **And the row's state is unchanged -- open at M.147, open now**; removing a candidate does not move a
+verdict. Stored as `lymphoma_hdac_class_closed.py` (5 guards).
