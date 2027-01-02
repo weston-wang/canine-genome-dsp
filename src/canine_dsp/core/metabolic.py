@@ -228,7 +228,12 @@ def against_the_named_corner() -> dict:
             "The specification asked for an agent dose-limiting in NEITHER marrow, liver NOR brain. "
             "This one clears marrow and liver on a randomised comparison, and the trial named no "
             "nervous-system event among its grade 3-or-worse categories, but the mouse data show a "
-            "real functional effect on normal brain. So the corner is NARROWED, not closed: the "
+            "real effect on normal brain -- *** \"FUNCTIONAL\" WITHDRAWN 2027-01-02, the readout "
+            "being a FRACTIONAL PROTEIN SYNTHESIS RATE with no behaviour, sign or histology "
+            "measured; the clause STANDS on a better footing than the word, because brain was one "
+            "of only three tissues where the citrulline rescue failed while nine others held, so "
+            "normal brain is MORE exposed to this depletion than the organs around it. *** "
+            "So the corner is NARROWED, not closed: the "
             "agent removes the marrow and liver halves of the problem and leaves the brain half, "
             "which is the half that was always binding."),
         "what_would_close_it": (

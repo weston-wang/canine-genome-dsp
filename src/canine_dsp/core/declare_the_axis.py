@@ -253,6 +253,7 @@ DECLARED: dict[str, str] = {    "the_verdicts_as_theorems.the_sensitiser_reconci
     "the_verdicts_as_theorems.which_end_of_the_brain_rows_pair_suffices_alone": "RESIDUAL_BURDEN",
     "the_verdicts_as_theorems.does_the_consolidation_cover_the_spine_or_only_the_skull": "RESIDUAL_BURDEN",
     "the_verdicts_as_theorems.which_open_rows_are_agent_limited_and_which_are_budget_limited": "TOXICITY",
+    "the_verdicts_as_theorems.the_word_functional_audited_where_a_protein_synthesis_rate_stands_behind_it": "TOXICITY",
     "the_late_cost_priced.the_fractionation_solved": "RADIOSENSITIVITY",
     "the_late_cost_priced.the_operation_scored_in_and_out": "RESIDUAL_BURDEN",
     "the_late_cost_priced.both_readings_of_the_ceiling": "RADIOSENSITIVITY",

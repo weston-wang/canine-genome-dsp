@@ -7808,8 +7808,8 @@ def the_interstitial_route_scored_against_brain_tissue() -> dict:
 #: 100 rather than 99 because the census function below is itself one of them, and it is reached.
 #: That is the only legitimate reason this number moves; every other movement means a proposition
 #: was added or lost and the census must be re-run rather than the constant edited.
-PUBLIC_THEOREMS = 107
-THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 107
+PUBLIC_THEOREMS = 108
+THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 108
 THEOREMS_STILL_OWED_A_CONSUMER = 0
 
 
@@ -8222,6 +8222,65 @@ def which_open_rows_are_agent_limited_and_which_are_budget_limited() -> dict:
 
         "the_cns_axis_competitors": competitors,
         "how_many_fit_beside_the_course": len(fits),
+    }
+
+
+def the_word_functional_audited_where_a_protein_synthesis_rate_stands_behind_it() -> dict:
+    """Wes: keep working until something closes all three. The one mechanism on this branch with NO
+    effector step and NO delivery requirement is the metabolic dependency, so it is where a closure
+    for brain tissue would have to come from. Re-read the two papers behind its brain clause, per the
+    rule that the papers behind a line's own negative findings are re-read before new candidates are
+    sought. The finding is a WORD, and it is load-bearing in two files in OPPOSITE directions.
+    """
+    return {
+        "*** THE SAME OVERSTATEMENT PROPS UP AN ACCESS NUMBER AND A HARM NUMBER AT ONCE, SO "
+        "CORRECTING IT CUTS BOTH WAYS AND PARTLY CANCELS ***": (
+            "catalogue.SUBSTRATE_DEPLETION_ACCESS says the depletion 'has a measured FUNCTIONAL "
+            "consequence' in brain, and metabolic.against_the_named_corner says the mouse data show 'a "
+            "real FUNCTIONAL effect on normal brain'. BOTH rest on the same readout: a FRACTIONAL "
+            "PROTEIN SYNTHESIS RATE (PubMed 25775142, DOI 10.1371/journal.pone.0119801). No behaviour, "
+            "no neurological sign, no histology was measured. THE PHENOTYPE-NOT-FUNCTION DEFECT THIS "
+            "BRANCH ALREADY FOUND IN THE SUPPRESSION PANEL, in a second place. Withdrawn in both. "
+            "WHAT MAKES IT UNUSUAL: in the catalogue the word supports the route's REACH (favourable) "
+            "and in the corner specification it supports the route's HARM (unfavourable), so the "
+            "correction weakens the route's access and its charge together."),
+
+        "*** AND THE REFUSAL'S SUBSTANCE IS STRONGER THAN ITS WORDING, WHICH IS WHY NO VERDICT MOVES "
+        "-- I NEARLY REPORTED THIS AS A FLIP ***": (
+            "The paper's own title is that arginine depletion does NOT affect whole protein metabolism, "
+            "and body weight and composition were unaffected -- it is a NEGATIVE SAFETY PAPER. But the "
+            "mechanism behind the brain clause is not the size of the dip: BRAIN WAS ONE OF ONLY THREE "
+            "TISSUES WHERE THE CITRULLINE RECYCLING RESCUE FAILED TO COMPENSATE, thymus and testicle "
+            "being the others, while liver, kidney, spleen, heart, lung, stomach, intestine and "
+            "pancreas all held their rate. So normal brain is MORE exposed to this depletion than the "
+            "organs around it, not less -- the therapeutic window is narrowest in exactly the "
+            "compartment that binds. The word was wrong and the concern it labelled is better founded "
+            "than the word was."),
+
+        "THE_CLINICAL_BOUND_THAT_DOES_EXIST_AND_WHAT_IT_DOES_NOT_COVER": (
+            "The randomised trial (PubMed 27584578, DOI 10.1001/jamaoncol.2016.3049) ran 44 treated "
+            "against 24 on best supportive care with 38 months of follow-up: symptomatic grade 3+ "
+            "events 25% vs 17%, P=.43, led by immune-related, non-febrile neutropenia, "
+            "gastrointestinal and fatigue, WITH NO CNS CATEGORY NAMED. That bounds a clinical CNS "
+            "EVENT at that exposure and says nothing about a subclinical protein-synthesis dip, which "
+            "is the readout the charge is built on. So the 0.25 sits between a measured biochemical "
+            "effect above zero and a clinical series naming none, WITH NO DERIVATION BETWEEN THEM."),
+
+        "WHY_THIS_STILL_CLOSES_NOTHING_AND_THE_REASON_IS_NOT_HARM": (
+            "The route supplies NO ADMISSIBLE KILL RATE on this branch, and that is handled correctly "
+            "rather than being a defect: the agent is deliberately out of agents_in because an assumed "
+            "potency of 0.10/day made it the best single agent for TEN OF ELEVEN escapes at both sites "
+            "and cut a required multiplier from 9.35 to 2.56 -- one invented number carrying the whole "
+            "route list. So the metabolic row is AGENT-LIMITED in the precise sense: the mechanism is "
+            "right, the reach is measured, and there is no rate that may be entered. Correcting the "
+            "word does not supply one."),
+
+        "THE_NARROW_MISS_WORTH_RECORDING": (
+            "At 0.25 of the CNS axis this agent misses sitting BESIDE the adopted field by 0.05, the "
+            "narrowest miss among the three agents loading that axis. Recorded as a fact about the "
+            "ledger, NOT as a route: a charge with no derivation is not re-derived downward because "
+            "the answer would be convenient, which is this branch's own rule about reading a bound at "
+            "its flattering end."),
     }
 
 

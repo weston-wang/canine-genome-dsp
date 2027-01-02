@@ -87,6 +87,54 @@ never has to *arrive* and is still *charged*.
 
 Counts unmoved.
 
+## 2027-01-02 10:45 — THE ONE MECHANISM WITH NO EFFECTOR STEP, RE-READ. THE FINDING IS A WORD.
+
+Tonight's gate result says the brain row's covering must not have an effector-cell step, so the
+metabolic dependency is where a closure would have to come from: it never has to arrive, and nothing
+about access or curve shape can bind it. Re-read the two papers behind its brain clause, per the rule
+that a line's own negative findings are re-read before new candidates are sought.
+
+**The same overstatement props up an access number and a harm number at once, so correcting it cuts
+both ways and partly cancels.** `catalogue.SUBSTRATE_DEPLETION_ACCESS` says the depletion "has a
+measured *functional* consequence" in brain; `metabolic.against_the_named_corner` says the mouse data
+show "a real *functional* effect on normal brain". Both rest on one readout — a fractional protein
+synthesis rate (PubMed 25775142, [DOI](https://doi.org/10.1371/journal.pone.0119801)). No behaviour, no
+neurological sign, no histology was measured. That is the phenotype-not-function defect this branch
+already found in the suppression panel, in a second place. Withdrawn in both. What makes it unusual:
+in the catalogue the word supports the route's *reach* and in the corner specification it supports the
+route's *harm*, so the correction weakens access and charge together.
+
+**And the refusal's substance is stronger than its wording, which is why no verdict moves — I nearly
+reported this as a flip.** The paper's own title is that arginine depletion does *not* affect whole
+protein metabolism, and body weight and composition were unaffected: it is a negative safety paper.
+But the mechanism behind the brain clause is not the size of the dip — **brain was one of only three
+tissues where the citrulline recycling rescue failed to compensate**, thymus and testicle being the
+others, while liver, kidney, spleen, heart, lung, stomach, intestine and pancreas all held their rate.
+So normal brain is *more* exposed to this depletion than the organs around it. The word was wrong and
+the concern it labelled is better founded than the word was.
+
+**The clinical bound that does exist, and what it does not cover.** The randomised trial (PubMed
+27584578, [DOI](https://doi.org/10.1001/jamaoncol.2016.3049)) ran 44 treated against 24 on best
+supportive care over 38 months: symptomatic grade 3+ events 25% vs 17%, P=.43, led by immune-related,
+non-febrile neutropenia, gastrointestinal and fatigue, **with no CNS category named**. That bounds a
+clinical CNS event and says nothing about a subclinical protein-synthesis dip, which is the readout the
+charge is built on. So the 0.25 sits between a measured biochemical effect above zero and a clinical
+series naming none, with no derivation between them.
+
+**Why this still closes nothing, and the reason is not harm.** The route supplies no admissible kill
+rate, and that is handled correctly rather than being a defect: the agent is deliberately out of
+`agents_in` because an assumed potency of 0.10/day made it the best single agent for ten of eleven
+escapes at both sites and cut a required multiplier from 9.35 to 2.56 — one invented number carrying
+the whole route list. The metabolic row is agent-limited in the precise sense: the mechanism is right,
+the reach is measured, and there is no rate that may be entered. Correcting the word does not supply
+one.
+
+Recorded and not acted on: at 0.25 of the CNS axis this agent misses sitting *beside* the adopted field
+by 0.05, the narrowest miss of the three agents loading that axis. A charge with no derivation is not
+re-derived downward because the answer would be convenient.
+
+Counts unmoved.
+
 ## CURRENT POSITION, 1 January 2027 (read this first; it supersedes every block below)
 
 **THE PROGRAMME AS ADOPTED, AND IT IS READ FROM HERE RATHER THAN ASSERTED.** The tablets are

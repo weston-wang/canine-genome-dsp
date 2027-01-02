@@ -70,7 +70,11 @@ CELL_ACCESS = {PARENCHYMA: 0.50, LEPTOMENINGEAL: 0.50, LOCAL: 1.0}
 #:   * ADI-PEG 20 in mice depleted circulating arginine to <1 umol/L and REDUCED THE FRACTIONAL
 #:     PROTEIN SYNTHESIS RATE OF BRAIN, one of only three tissues that could not compensate, the
 #:     others being thymus and testicle (PMID 25775142). So the depletion reaches brain tissue and
-#:     has a measured functional consequence there. That is an effect measurement, not an inference.
+#:     has a measured consequence there. *** "FUNCTIONAL" WITHDRAWN 2027-01-02: the readout is a
+#:     FRACTIONAL PROTEIN SYNTHESIS RATE and no behaviour, sign or histology was measured, so the
+#:     word claimed more than the paper. The access figure is NOT withdrawn -- what the paper
+#:     establishes is that the depletion REACHES brain tissue, which is what this number is, and
+#:     brain was one of only three tissues where the citrulline rescue failed to compensate. ***
 #:   * The same paper names why it is not 1.0: most tissues RECYCLE citrulline back to arginine
 #:     through ASS1/ASL, citrulline rises more than tenfold, and any residual recycling capacity in
 #:     the tumour blunts the depletion. That recycling IS the escape on this axis.

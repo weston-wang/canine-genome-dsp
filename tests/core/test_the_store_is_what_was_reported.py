@@ -4262,3 +4262,35 @@ def test_no_open_row_is_sent_to_an_agent_search_when_its_limit_is_a_budget_or_a_
     assert "withdrawn" in own and "REPLACE" in own, (
         "the replace-versus-add reading is what makes the budget bind or not; dropping it would leave "
         "the lock-out reading as an unconditional refusal, which is the error that was withdrawn")
+
+
+def test_no_brain_readout_is_called_functional_while_a_protein_synthesis_rate_stands_behind_it():
+    """The word propped up an ACCESS figure in catalogue.py and a HARM clause in metabolic.py from one
+    readout, in opposite directions. Asserts both carry the withdrawal and that the access figure is
+    NOT withdrawn with the word -- the paper does establish reach, which is what that number is.
+    """
+    import inspect
+
+    from canine_dsp.core import catalogue, metabolic
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    cat_src = inspect.getsource(catalogue)
+    i = cat_src.index("SUBSTRATE_DEPLETION_ACCESS")
+    note = cat_src[max(0, i - 2600):i]
+    assert "WITHDRAWN" in note and "FRACTIONAL PROTEIN SYNTHESIS RATE" in note, (
+        "the access note must name the readout the withdrawn word stood on, or a later reader restores "
+        "the stronger word from the weaker evidence")
+    assert "access figure is NOT withdrawn" in note or "NOT withdrawn" in note, (
+        "withdrawing the word must not be read as withdrawing the reach it mislabelled; those are "
+        "separate claims and this branch has conflated a label with its figure before")
+
+    why = metabolic.against_the_named_corner()["why"]
+    assert "WITHDRAWN" in why and "STANDS" in why, (
+        "the brain clause survives the withdrawal on a better footing, and saying so is what stops the "
+        "correction reading as a closure")
+
+    out = thm.the_word_functional_audited_where_a_protein_synthesis_rate_stands_behind_it()
+    nothing = out["WHY_THIS_STILL_CLOSES_NOTHING_AND_THE_REASON_IS_NOT_HARM"]
+    assert "NO ADMISSIBLE KILL RATE" in nothing, (
+        "the route's blocker is an absent rate, not the harm charge; filing it under harm would send "
+        "this row to a toxicity search when what it lacks is a derivable potency")
