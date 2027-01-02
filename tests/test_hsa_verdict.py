@@ -2922,3 +2922,33 @@ def test_the_survival_gate_is_consulted_by_the_position_and_still_bites():
                 f"treatment cannot kill the patient")
     assert "retired as the gate" in g["WHAT_WAS_RETIRED_AND_WHY"]
 
+
+def test_the_inverted_axis_shelf_does_not_add_a_closer():
+    """The talazoparib measurement found by searching the INVERTED property. It must stay recorded as
+    strengthening the existing closer's mechanism and NOT as a second closer: same class, so P63(3)
+    excludes it by proof whatever its delivery. Also asserts the ratio stays labelled TOTAL, since
+    converting it with P64's correction would be the wrong tissue pair, and that the unfavourable
+    orthotopic half stays on the record."""
+    sh = P.THE_CLASS_SHELF_ON_THE_INVERTED_AXIS
+    excl = [v for k, v in sh.items() if "DOES NOT ADD A SECOND CLOSER" in k][0]
+    assert "P63 requirement (3)" in excl and "under another name" in excl
+    unb = [v for k, v in sh.items() if "TOTAL, NOT UNBOUND" in k][0]
+    assert "DOES NOT APPLY" in unb, (
+        "P64's binding correction must stay barred here: it was measured on the brain-versus-tumour "
+        "pair, not brain-versus-plasma")
+    unfav = [v for k, v in sh.items() if "UNFAVOURABLE HALF" in k][0]
+    assert "p=0.93" in unfav and "INDIRECT FOR THIS ROW" in unfav
+    shelf = sh["THE CLASS SHELF, WHICH IS WHAT THIS PAPER REALLY ADDS (Discussion, in one place)"]
+    # the ordering is what matters, and it must stay inverted relative to the source's own reading
+    assert shelf["talazoparib brain:plasma"] < shelf["rucaparib brain:plasma"]         < shelf["veliparib brain:plasma"]
+    assert "DISQUALIFIED" in shelf["the ordering is inverted for this row"]
+    # and the row must still report ONE closer
+    assert "ONE CLOSER" in sh["NO ROW STATE CHANGES AND THAT IS THE WHOLE REPORT"]
+    v = V.verdict()
+    # No `or` fallback here: a two-branch assertion passes on whichever branch happens to hold,
+    # and that is exactly how a store reads as wired when it is not.
+    carried = v["forward_track_for_the_brain_row"][
+        "the_cleared_share_is_a_cdf_in_closed_form"]["the_class_shelf_on_the_inverted_axis"]
+    assert carried["THE CLASS SHELF, WHICH IS WHAT THIS PAPER REALLY ADDS "
+                   "(Discussion, in one place)"]["talazoparib brain:plasma"] == 0.02
+

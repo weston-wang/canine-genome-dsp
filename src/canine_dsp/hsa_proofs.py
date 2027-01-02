@@ -1570,6 +1570,77 @@ THE_CLEARED_SHARE_IN_CLOSED_FORM = {
 }
 
 
+THE_CLASS_SHELF_ON_THE_INVERTED_AXIS = {
+    "what was searched and why": (
+        "P63 requirement (1) inverted: every brain-tumour programme selects FOR penetration, so a "
+        "candidate for THIS row -- which needs the agent kept OUT of normal brain -- must be found by "
+        "searching for the property that reads as a WEAKNESS in its own literature. Searched exactly "
+        "that. According to PubMed: Kizilbash, Gupta, Chang, Kawashima, Parrish, Carlson, Bakken, "
+        "Mladek, Schroeder, Decker, Kitange, Shen, Feng, Protter, Elmquist, Sarkaria, 'Restricted "
+        "Delivery of Talazoparib Across the Blood-Brain Barrier Limits the Sensitizing Effects of "
+        "PARP Inhibition on Temozolomide Therapy in Glioblastoma', Mol Cancer Ther "
+        "2017;16(12):2735-2746, PMID 28947502, PMC5716902, doi 10.1158/1535-7163.MCT-17-0365. "
+        "*** READ IN FULL, body and tables, not the abstract. ***"
+    ),
+    "the measurement, and it is knockout-controlled": (
+        "FVB mice, single dose 0.15 mg/kg, 2 h, n=3 per group. Brain 0.49 +/- 0.07 ng/g (1.3 nmol/L) "
+        "against plasma 25.5 +/- 4.1 ng/mL (67.1 nmol/L) = BRAIN-TO-PLASMA 0.02. In Mdr1a/b-/- it "
+        "rises to 0.23 and in the double knockout 0.24; in Bcrp-/- IT DOES NOT DIFFER FROM WILD TYPE. "
+        "In vitro: MDCKII-MDR1 accumulation 18.6 +/- 1.2% of control (p<0.001), FULLY REVERSED by "
+        "1 uM zosuquidar; MDCKII-BCRP 83.1 +/- 4.4%, p=0.06, not altered. So the exclusion is "
+        "MDR1-mediated and BCRP-independent, established by knockout AND by transfected cells AND by "
+        "chemical reversal -- three independent handles on one mechanism."
+    ),
+    "THE CLASS SHELF, WHICH IS WHAT THIS PAPER REALLY ADDS (Discussion, in one place)": {
+        "talazoparib brain:plasma": 0.02,
+        "rucaparib brain:plasma": 0.11,
+        "veliparib brain:plasma": 0.47,
+        "the ordering is inverted for this row": (
+            "Those figures are quoted there as a LIABILITY scale -- talazoparib and rucaparib both "
+            "lacked orthotopic efficacy, veliparib has it despite being about 300-fold less potent "
+            "(PARylation inhibited at 1000 nmol/L against 3 nmol/L). THIS ROW WANTS THE AGENT KEPT "
+            "OUT OF NORMAL BRAIN, so the scale reads backwards: talazoparib is the best of the three "
+            "on this axis and VELIPARIB AT 0.47 IS DISQUALIFIED. Veliparib had already left this "
+            "shelf because a measurement replaced the question it answered; this is a SECOND and "
+            "INDEPENDENT reason, recorded as a confirmation and NOT as news."),
+    },
+    "*** IT DOES NOT ADD A SECOND CLOSER, AND MY OWN P63(3) IS WHAT EXCLUDES IT. ***": (
+        "Talazoparib is a PARP inhibitor, the SAME class as this row's one closer. Its differential "
+        "with radiation is REPLICATION-GATED, so it inherits the same R_mech ceiling from the same 31 "
+        "measured cycling indices and fails in the same place -- P63 requirement (3), which excludes "
+        "any replication-based differential BY PROOF WHATEVER ITS DELIVERY. It is the first candidate "
+        "under another name. A better delivery figure for the existing closer is worth LESS than a "
+        "second closer failing for an unrelated reason, and this is the former."
+    ),
+    "AND THE RATIO IS TOTAL, NOT UNBOUND -- RULE 15, STATED BEFORE USE": (
+        "0.02 is a TOTAL brain-to-plasma ratio in ng/g against ng/mL; neither unbound fraction is "
+        "measured here. P64's measured near-unity binding correction DOES NOT APPLY: that was the "
+        "BRAIN-versus-TUMOUR tissue pair, and this is BRAIN-versus-PLASMA, where plasma protein "
+        "binding is a different quantity entirely. So nothing is converted. The stored requirement "
+        "is Kp,uu <= 0.1663 (R_mech max) / 0.1155 (median) and a TOTAL 0.02 is not a Kp,uu, however "
+        "comfortably it sits below them."
+    ),
+    "*** THE UNFAVOURABLE HALF, WHICH IS THE PART NOT TO BURY. ***": (
+        "The paper's whole point is that restricted brain delivery KILLED THE TUMOUR-SIDE EFFICACY: "
+        "orthotopic median survival 37 days with the combination against 30 with temozolomide alone, "
+        "p=0.93, while the SAME regimen in flank tumours gave 76 against 50, p=0.005. Same tumour "
+        "line, same drugs, different side of a barrier. R = R_mech x R_deliv needs the TUMOUR "
+        "concentration ABOVE normal brain, and this shows that for a strong MDR1 substrate the "
+        "TUMOUR side fails too behind an intact barrier. INDIRECT FOR THIS ROW, because P49 and P57 "
+        "moved it into the disrupted/enhancing stratum, and scored as indirect rather than ignored. "
+        "The Discussion also states the coverage-definition problem outright -- 'infiltrating glioma "
+        "cells extend well beyond the margins of contrast enhancement' and 'the concentration of many "
+        "drugs is significantly lower at the infiltrating GBM rim as compared to the necrotic tumour "
+        "core' -- WHICH IS THE HISTIOCYTE LINE'S RELAYED COVERAGE POINT ARRIVING HERE FROM ANOTHER "
+        "DIRECTION, in the authors' own words."
+    ),
+    "NO ROW STATE CHANGES AND THAT IS THE WHOLE REPORT": (
+        "The brain row stays OPEN ON DELIVERY WITH ONE CLOSER. What changed is the evidence behind "
+        "that one closer's mechanism, not the count of closers."
+    ),
+}
+
+
 THE_SIZE_LAW_IS_WRITTEN_IN_THREE_PLACES_AND_TWO_DISAGREE = {
     "how it was found": (
         "The relayed correction to my own census method: 'no reader outside the module' is TOO "
@@ -1780,6 +1851,7 @@ def p76_the_cleared_share_is_a_cdf_in_closed_form(n_mc: int = 40_000, seed: int 
         "monotone_non_decreasing_in_the_radiation_term": monotone,
         "THE_MASS_VOLUME_QUANTITY_IS_PUBLISHED": THE_MASS_VOLUME_QUANTITY_IS_PUBLISHED,
         "THE_FILTERED_SET_CENSUS": THE_FILTERED_SET_CENSUS,
+        "THE_CLASS_SHELF_ON_THE_INVERTED_AXIS": THE_CLASS_SHELF_ON_THE_INVERTED_AXIS,
         "THE_SIZE_LAW_IS_WRITTEN_IN_THREE_PLACES_AND_TWO_DISAGREE":
             THE_SIZE_LAW_IS_WRITTEN_IN_THREE_PLACES_AND_TWO_DISAGREE,
         "THE REDUNDANCY TEST HAS NO INSTANCE ON THIS ROW": (

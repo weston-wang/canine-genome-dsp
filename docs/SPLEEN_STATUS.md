@@ -9563,3 +9563,59 @@ Full suite over the final state: **1,687 passed, 1 failed in 37m37s.** The failu
 paper above is what would settle it" — which defers an answer to a reading, exactly what Wes's rule bars.
 Replaced with the sweep that answers it instead: P75's volume-ceiling table, share 0.418 / 0.463 / 0.501 /
 0.572 as the ceiling falls 500 / 300 / 200 / 100 cm³, so the verdict is the same at every ceiling in range.
+
+## The class shelf on the inverted axis (2027-01-02)
+
+**Searched the inverted property, as P63(1) says to.** Every brain-tumour programme selects *for*
+penetration, so a candidate for this row — which needs the agent kept *out* of normal brain — is found by
+searching for the property its own literature reports as a weakness. According to PubMed: Kizilbash, Gupta,
+Chang, Parrish, Elmquist, Sarkaria et al., "Restricted Delivery of Talazoparib Across the Blood-Brain
+Barrier Limits the Sensitizing Effects of PARP Inhibition on Temozolomide Therapy in Glioblastoma", *Mol
+Cancer Ther* 2017;16(12):2735-2746, PMID 28947502, PMC5716902,
+[DOI](https://doi.org/10.1158/1535-7163.MCT-17-0365). **Read in full**, body and tables.
+
+**The measurement is knockout-controlled, three independent handles on one mechanism.** FVB mice, single
+0.15 mg/kg dose, 2 h, n=3/group: brain 0.49 ± 0.07 ng/g (1.3 nmol/L) against plasma 25.5 ± 4.1 ng/mL
+(67.1 nmol/L), **brain-to-plasma 0.02**. In Mdr1a/b−/− it rises to 0.23 and in the double knockout 0.24;
+in Bcrp−/− **it does not differ from wild type**. MDCKII-MDR1 accumulation 18.6 ± 1.2% of control
+(p<0.001), **fully reversed** by 1 µM zosuquidar; MDCKII-BCRP 83.1 ± 4.4%, p=0.06, unchanged.
+
+**What the paper really adds is the class shelf, stated in one place in its Discussion:**
+
+| agent | brain:plasma |
+|---|---|
+| talazoparib | 0.02 |
+| rucaparib | 0.11 |
+| veliparib | 0.47 |
+
+Quoted there as a *liability* scale — talazoparib and rucaparib both lacked orthotopic efficacy, veliparib
+has it despite being ~300-fold less potent (PARylation inhibited at 1000 nmol/L against 3 nmol/L). **This
+row reads the scale backwards:** talazoparib is the best of the three on this axis and **veliparib at 0.47
+is disqualified**. Veliparib had already left this shelf because a measurement replaced the question it
+answered; this is a second, independent reason, recorded as a **confirmation and not as news**.
+
+**It does not add a second closer, and my own P63(3) is what excludes it.** Talazoparib is a PARP
+inhibitor, the same class as this row's one closer, so its differential with radiation is
+replication-gated and it inherits the same R_mech ceiling from the same 31 measured cycling indices. It is
+the first candidate under another name. A better delivery figure for the existing closer is worth **less**
+than a second closer failing for an unrelated reason, and this is the former.
+
+**The ratio is total, not unbound — rule 15, stated before use.** Neither unbound fraction is measured
+here. **P64's near-unity binding correction does not apply:** that was the brain-versus-*tumour* tissue
+pair, and this is brain-versus-*plasma*, where plasma protein binding is a different quantity. Nothing is
+converted; a total 0.02 is not a Kp,uu, however comfortably it sits below the 0.1663/0.1155 thresholds.
+
+**The unfavourable half, which is the part not to bury.** The paper's whole point is that restricted brain
+delivery killed the *tumour-side* efficacy: orthotopic median survival 37 days with the combination against
+30 with temozolomide alone, **p=0.93**, while the same regimen in flank tumours gave 76 against 50,
+p=0.005. Same tumour line, same drugs, different side of a barrier. R = R_mech × R_deliv needs the tumour
+concentration *above* normal brain, and this shows that for a strong MDR1 substrate the tumour side fails
+too behind an intact barrier. **Indirect for this row**, since P49 and P57 moved it into the
+disrupted/enhancing stratum — scored as indirect rather than ignored. The Discussion also states the
+coverage-definition problem outright: "infiltrating glioma cells extend well beyond the margins of contrast
+enhancement" and "the concentration of many drugs is significantly lower at the infiltrating GBM rim as
+compared to the necrotic tumour core" — **the histiocyte line's relayed coverage point arriving here from
+another direction, in the authors' own words.**
+
+**No row state changes.** The brain row stays open on delivery with one closer. What changed is the
+evidence behind that closer's mechanism, not the count of closers.

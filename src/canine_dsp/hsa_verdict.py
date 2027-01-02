@@ -613,6 +613,8 @@ def verdict(n: int = 4000, seed: int = 41, robustness: bool = False) -> dict:
         "the_mass_volume_quantity_is_published":
             _p76["THE_MASS_VOLUME_QUANTITY_IS_PUBLISHED"],
         "the_filtered_set_census": _p76["THE_FILTERED_SET_CENSUS"],
+        "the_class_shelf_on_the_inverted_axis":
+            _p76["THE_CLASS_SHELF_ON_THE_INVERTED_AXIS"],
         "the_size_law_is_written_in_three_places_and_two_disagree":
             _p76["THE_SIZE_LAW_IS_WRITTEN_IN_THREE_PLACES_AND_TWO_DISAGREE"],
         "the_redundancy_test_is_inapplicable_here":
