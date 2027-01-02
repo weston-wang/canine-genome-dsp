@@ -6937,3 +6937,45 @@ step for body size to enter. **Body size narrows a range that this row does not 
 re-raised as an unapplied instruction: it was genuinely unapplied, it is now applied, and it changes nothing here.
 
 **Row state unchanged: B CNS open at M.147, open now.**
+
+## M.166 — The hazard M.164 named is WITHDRAWN in its stated form. I had not read the third layer of the guard I named
+
+Spleen's repair order (perturb the claimed input, close the guard before the edit) sent me to read M.118's
+saturation guard properly. **Read in full, it does not have the defect I attributed to it, and the withdrawal runs
+in the favourable direction — which the standing rule says is applied, not held.**
+
+M.164 said folding the access ratio into potency *"would silently invalidate M.118's saturation guard, which sweeps
+brain access 0.11→1.00 … the guard would keep passing on a meaningless sweep."* **Three things are wrong with that.**
+
+1. **`BY_BRAIN_ACCESS` is not a live sweep. It is a frozen literal**, `{0.11: (0.20, 0.427), 0.30: (0.17, 0.694),
+   0.66: …, 1.00: …}`, and so is `SATURATION_IS_STRUCTURAL["fine_grid_0_001"]`. The module is **SUPERSEDED AT
+   M.140** and the test asserts the table *"must be preserved as computed, not edited to agree with M.140"*, so it
+   is deliberately a **record of a superseded computation**. A record cannot be silently invalidated by a later
+   edit; that is what preserving it is for.
+2. **The M.119 anti-vacuity repair is already here**, not on some other guard: `len(set(BY_BRAIN_ACCESS.values()))
+   > 1`, with the relayed reason written beside it, plus the same check on the fine grid and
+   `fine_grid_0_001[0.11] != fine_grid_0_001[1.00]`.
+3. **The guard's force is a structural proof, and I had not read it.** `SATURATION_IS_STRUCTURAL`: the requirement
+   is a **maximum over lineages**; at and above access 0.30 the argmax is *E5 quiescent efflux-high lymphoid
+   progenitor*; hydroxychloroquine is `efflux_substrate=True` so **never reaches E5**; therefore *"a requirement
+   that is a maximum over lineages does not depend on a parameter appearing only in non-argmax terms"* — the row is
+   independent of the closer's brain access **by construction**. M.119 even swept the argmax rather than asserting
+   it, after histiocyte found its own argmax moved.
+
+**Why the fix cannot touch it.** Moving access inside the law changes the **magnitude** of the closer's contribution
+to lineages it reaches. It does not make an efflux substrate reach E5. The argmax above the crossover is unchanged,
+so the independence proof is **invariant to the reparameterisation** — the guard is neither silently passed nor
+broken; it is untouched. If anything the fix makes the closer stronger below the crossover, which pushes the
+crossover **down** and strengthens independence rather than weakening it.
+
+**The one real residual, left for whoever does it, and it fires loudly.** If a later pass ever un-freezes those
+tables to recompute them, a stronger closer could make the low end agree with the saturated region and the
+`> 1 distinct value` assertion would **fail** — which is the correct behaviour and the opposite of a silent pass.
+
+**So the access fix is unblocked, and the reason it is still not applied is now only M.164's, not M.118's.** It
+remains a change to the generic kill term that every agent reads, needing the full contradicting set over the final
+state. **And it does not close the row either way:** M.161 computes the row closing at access 0.11 under the fix
+(0.11723 against the 0.11900 floor), but that reading is the exponent-1 end of M.164's bracket, whose other end has
+no source — so the row stays open on the **shape**, which is the thing the fix does not address.
+
+**Row state unchanged: B CNS open at M.147, open now.** Sixth consecutive section; nothing reported.
