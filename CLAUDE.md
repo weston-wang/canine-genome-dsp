@@ -183,15 +183,59 @@ Concrete failures (so the rules have a reason):
    reads "this figure is beyond the range the curve was fitted to" is a statement about the data and
    is required. Keep the second, delete the first. The toxicity and mortality gates are untouched:
    they are about what the treatment does to the animal, not about what the animal had left.
+   NOT THE SAME THING, and not barred: using age to work out which of a measured cohort's deaths were
+   from something other than the tumour. That is arithmetic on that cohort, and stripping it charges
+   every death in a comparator series to the cancer, which flatters doing nothing.
+
+17. **The bar is the disease removed as a failure mode, permanently, with the dog surviving the treatment. Years lived
+   afterwards are not this search's to count.** The user (2026-12-31), after being given a ten-year horizon table: *"you are
+   thinking statistics, im thinking if you remove that as a failure mode, and start introducing anti aging things, 20+ is
+   probably much more possible right"*, then *"ok so anchor everything on that"*. So a horizon column is no longer the
+   verdict. CLEARING is: burden below one cell inside every agent's documented dosing window, which is the decidable form of
+   "removed as a failure mode", and it is what rule 12's conjunction now resolves to. Three consequences, and the second is
+   the one that changes answers. (a) HOLDING EARNS NOTHING. A programme that beats the tumour while being given has not
+   removed the failure mode, it has deferred it; it is reported as holding and never scored as a partial success toward the
+   bar. (b) A PROBABILITY OF BEING ALIVE AT A DATE IS NOT THE ANSWER AND NEVER WAS -- it mixes the disease with everything
+   else that kills a dog, which is exactly the statistics the user is telling us not to think in. Report the day the burden
+   reaches zero and the window it has to happen inside. (c) WHAT A PERSISTENCE OR DURABILITY REQUIREMENT ASKS FOR GETS
+   SHORTER, not longer: an agent must last long enough to FINISH THE CLEARING, not long enough to hold a result. The
+   survival gate is untouched -- the dog must survive the treatment, scored on the whole course, because a cure that kills
+   the patient removes nothing.
+
+18. **A result is not reported until it passes the four-part gate. Wes, 2027-01-02: *"Look at your own chat
+   history, there way too much back and forth where you report something and then withdraw. Fix it"*.** This is a
+   gate on REPORTING, not a new rule on the work, and it exists because the cost is asymmetric: a provisional
+   finding reported as provisional costs nothing, while a closure reported and withdrawn costs confidence in every
+   other row that was not withdrawn. EIGHT withdrawals happened on the lymph node line in one evening and every
+   one traces to four causes the rules already forbade, so the repair is a checklist executed before the message,
+   not another principle. Nothing may be sent as a result, a closure or a number unless ALL FOUR hold:
+   (a) **READ IN FULL.** Every load-bearing figure comes from the body of its paper, not an abstract. An abstract
+       states an ASSOCIATION; only the body carries the dates and denominators that can refute one. Two of the
+       eight died exactly here -- "CAMA was associated with CAR T cell loss" (the antibody appeared ten days
+       AFTER the cells were gone) and the mRNA-transience story (that trial used lentivectors; the mRNA study was
+       a different paper).
+   (b) **WHICH END, AND WHICH STATE.** Each figure states which end of its range it is read at and which species,
+       dose, compartment and construct it was measured in. The T CNS closure was reported at a window of 270 days
+       that is a HUMAN MAXIMUM read at its maximum; a per-agent load was quoted at 0.011 when that was its
+       TOKEN-dose figure and 0.271 at the dose actually given.
+   (c) **COMPUTED FROM THE STORE.** The figure is read from the store by the function that computes the verdict,
+       with a test that fails if the reported number differs from the computed one. A figure worked out in a
+       scratch script and written up is a computation, not a verdict.
+   (d) **THE CONTRADICTING GUARDS HAVE RUN.** Not the guards thought to be affected -- the ones that could
+       contradict it. Where the full suite has not finished, say so and name what did not execute.
+   WHERE ANY OF THE FOUR IS MISSING, THE FINDING IS REPORTED AS PROVISIONAL AND THE MISSING ONE IS NAMED IN THE
+   SAME MESSAGE. Not in a footnote, not in the next message.
+   TWO COROLLARIES, both from the same evening. A SATURATION OR INERTNESS CLAIM IS TESTED IN BOTH DIRECTIONS
+   before it is reported: raising an agent's dose and finding no gain says nothing about removing it (the
+   intrathecal pump was saturated upward AND load-bearing downward, 0.13 against 0.32). And NOTHING IS REPORTED
+   AS PUSHED until `git rev-parse HEAD @{u}` agree -- a push to the wrong branch answers "Everything up-to-date".
 
 ## Standing standards for the cancer durable-response work (the user's words)
 
 - "make sure every mechanism and every escape is closed by either real data or rigorous model, potency,
   toxicity etc all need to be considered"
 - "looking for 10+ years of durability"; and whether 2+ years disease-free is a reasonable inference
-  for 10+. **SUPERSEDED 2026-12-31 by "THE BAR, RESET" below -- kept because it is what the earlier work
-  was graded against. Ten years was always a conservative TEST FOR CURE rather than a survival
-  prediction; the reset makes that explicit and removes the horizon from the test entirely.**
+  for 10+
 - "assuming early detection"
 - Reports "in layman's terms"
 - "I'm not asking if it's been demonstrated, I know it's not."
@@ -199,29 +243,6 @@ Concrete failures (so the rules have a reason):
   access figure transferred from another species, disease or a class-level mechanism is acceptable **if the
   transfer is justified in writing** and the number is graded TRANSFERRED (never MEASURED). A number with no
   basis at all stays ASSUMED and does not count as closure. Do not tune any input to force a closure.
-- **THE BAR, RESET (2026-12-31, and it governs everything above it).** *"you are thinking statistics,
-  im thinking if you remove that as a failure mode, and start introducing anti aging things, 20+ is
-  probably much more possible right"*, then *"ok so anchor everything on that"*. **The bar is no longer
-  ten years alive. It is that the disease is removed as a FAILURE MODE, permanently, with the dog
-  surviving the treatment.** Three consequences, and every line is now graded on them:
-  1. **HOLDING EARNS NOTHING AT ALL**, rather than earning a short horizon. A programme that controls a
-     tumour while it is given has not met the bar.
-  2. **Durability is judged by whether the tumour CAN COME BACK, not by how long a dog is observed.** So
-     an observation window is no longer the measure, and a survival horizon is no longer the test.
-  3. **The years the dog then lives belong to the anti-ageing side, not to this search.** Which is why a
-     lifespan may not bound the prize (rule 16) and why no horizon table is the headline.
-  HIS PREMISE IS CORRECT AND IS CHECKED, NOT TAKEN ON FAITH
-  (`oral_net_survival.do_cancer_removal_and_slower_ageing_compound`): survival is the exponential of
-  MINUS the cumulative hazard, so anything that scales the hazard enters MULTIPLICATIVELY. Removing this
-  class of disease is worth +1.47 years at today's ageing rate and +2.12 years if the rest of the hazard
-  were cut to a third, where mean age at death reaches 19.0 years. The gains **compound rather than
-  add**, exactly as he argued, and the anti-ageing factors in that check are ILLUSTRATIVE and ungraded
-  because no canine anti-ageing hazard ratio is cited anywhere in this project.
-  **THE EVIDENCE FORM THAT NOW COUNTS: the day the last cancer cell is gone, inside the documented
-  dosing window, recorded per closing route.** Spleen reports 97.5 per cent of cured dogs reaching zero
-  before its last dose on day 843; lymph node reports days 44 to 70. Only an endpoint that shows cells
-  were LOST can support that figure (see `docs/ENDPOINT_PERMISSION.md`), so each line must say which of
-  its agents qualify before quoting one.
 - **AGE IS NOT A FACTOR IN THE SEARCH** (2026-12-31): "dont look at age as part of this, im saying that
   shouldnt be a factor in our search from the getgo", after "no all of those hold, i believe these
   diseases are part of the reason why dogs dont live longer, so 10 years is an important hold." So the
@@ -236,23 +257,38 @@ Concrete failures (so the rules have a reason):
   stands as that measurement. ONE NUMBER, TWO USES, AND ONLY THE SECOND IS BARRED: as an answer to "do
   these cancers hold canine lifespan down", it stands; as a CEILING on what a cure may be worth or a
   reason a stratum deserves less work, it is withdrawn.
+- **THE BAR, AS THE USER SET IT** (2026-12-31): "you are thinking statistics, im thinking if you remove that as a failure
+  mode, and start introducing anti aging things, 20+ is probably much more possible right" and "ok so anchor everything on
+  that". The disease removed as a failure mode, permanently, with the dog surviving the treatment. How long the dog then
+  lives is the anti-ageing question and not this one. This SUPERSEDES "10+ years of durability" as the thing to grade
+  against: ten years was a proxy for permanence, and the user has now named permanence itself. The ten-year framing stays
+  on the record as the superseded bar, not deleted, and the figures computed under it stay valid as what they are.
 - Method reference: "Look at how we went and found all possible mechanisms and routes of escapes, then
   searched and found combined approaches for closing each" -- the user calls this "the HSA branch";
   its content is histiocytic sarcoma (see terminology).
 
 ## Where things live
 
-Verify with `git branch -a`; this list can drift.
+Verify with `git branch -r`; this list can drift. **The table below was badly stale until 2027-01-02: it named
+`claude/canine-hs-analysis-graft`, `claude/codex-branch-audit-clfeiz` and
+`claude/duplicate-codex-prefix-branch-lt1qh6`, NONE of which exist on the remote any more.** Rule 1 sends every
+session to read other branches, so a wrong table silently turns "I searched the record" into "I searched
+nothing". Re-verify before relying on it.
 
 | branch | what it holds |
 |---|---|
 | `main` | base DSP engine, melanoma and osteosarcoma benchmarks. No durable-response work. |
-| `claude/canine-hs-analysis-graft` (PR #3) | **Histiocytic sarcoma** pipeline. `src/canine_dsp/core/` (regimen object model, catalogue, combination search, `tolerable_search`, `toxicity`, `evidence`), `pkpd.py`, `docs/THERAPY_STRATEGY.md`, `docs/CONSOLIDATED_REPORT.md`, `docs/PRIOR_ART_COMBINATIONS.md`. **The method reference.** |
-| `project/spleen` (formerly `claude/codex-branch-audit-clfeiz`; PRs #2 and #5 closed unmerged) | **Hemangiosarcoma** durable-response analysis: `docs/SPLEEN_DURABLE_RESPONSE.md` and the `hsa_*` modules. |
-| `claude/duplicate-codex-prefix-branch-lt1qh6` (PR #4) | The codex branch as of `66cfa76`, merged with `main`, plus the **lymphoma** work: `docs/LYMPHOMA_DURABLE_RESPONSE.md`, `docs/LYMPHOMA_PLAIN_LANGUAGE.html`, `docs/LYMPHOMA_STATUS.md`, `src/canine_dsp/lymphoma_*.py`, `src/canine_dsp/core/lymphoma_*.py`. |
+| `project/histiocyte` | **Histiocytic sarcoma** (HS). Historically the method reference: regimen object model, catalogue, combination search, `tolerable_search`, `toxicity`, `evidence`, `pkpd.py`. |
+| `project/spleen` | **Hemangiosarcoma** (HSA) durable-response analysis. |
+| `project/lymph-node` | **Lymphoma**, B and T lineage, systemic and CNS. `docs/LYMPH_NODE_STATUS.md`, `src/canine_dsp/lymphoma_*.py`, `src/canine_dsp/core/lymphoma_*.py`. |
+| `project/blood`, `project/bone`, `project/mammary`, `project/mast-cell`, `project/oral`, `project/bladder`, `project/soft-tissue` | the other disease lines, each with its own escape ledger and status document. |
+| `platform/lymph-node` | the 22-disease breadth layer with the lymphoma dossier. Read-only; nothing merged either way. |
 
-Read the lymphoma state without switching branches:
-`git show origin/claude/duplicate-codex-prefix-branch-lt1qh6:docs/LYMPHOMA_STATUS.md`
+PRs 3, 4, 5 and 11-13 were CLOSED UNMERGED on purpose: the disease branches stay INDEPENDENT by the user's
+standing decision. Do not open a PR to merge one line into another.
+
+Read another line's state without switching branches:
+`git show origin/project/<line>:docs/<LINE>_STATUS.md`
 
 ## Terminology
 
