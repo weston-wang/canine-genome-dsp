@@ -9752,3 +9752,84 @@ the clearing runs that passed would have stood in for exactly that.
 candidate and re-run. That is a one-off repair every later candidate on every row of this line inherits, and it
 is now the highest-value thing owed here — it blocks the marrow question, the budget half of M.221's curve, and
 any future candidate's affordability.
+
+## M.225 -- the gate runs now, the marrow objection is answered, and my diagnosis of why it did not run was wrong
+
+Stored as `lymphoma_the_gate_runs_now.py`, one guard. Row open at M.147, open now. The candidate gains a new
+tumour-side condition which is unmeasured on this lineage.
+
+### The correction first, because it was relayed to a sibling line as a recommendation
+
+M.221 and M.224 said the clearing path and the budget gate "read two different harm registries". **That is
+wrong.** `budget_ok` calls `_build(ip, (), agents=list(live), ...)`, and `_build` with `agents=` resolves those
+names through `agent_pool`, which is built from the catalogue. So the KeyError is on the **agent name not being
+in the catalogue**, not on a missing toxicity profile — `_build` then calls `regimen_profiles`, which resolves
+through `profile_for`, the same store the clearing path reads and the same one I had populated. **One harm
+registry; two agent-resolution paths.**
+
+Direction: favourable to the fix, unfavourable to my credibility on it. `_build` **already takes `agent_objs=`
+for exactly this case** — its own comment says a programme may contain an agent that is not the catalogue's
+version of itself, and passing the objects avoids dropping it. The repair is to route `budget_ok` through objects
+rather than names. No new registry is needed and none should be built. I had relayed the wrong cause to the
+spleen line with a recommendation; corrected to them in the same pass. Caught by reading `_build` before writing
+the repair, instead of writing it against my own description of the problem.
+
+### The gate now executes and bites
+
+With `agent_pool` patched to include the candidate and the budget cache cleared between points — the M.119
+fingerprint covers profile edits, not an agent-pool change — `two_phase_budget` prices it:
+
+| repair MARROW load | L0.50 | L0.90 |
+|---|---|---|
+| 0.00–0.55 | ok | ok (worst axis IMMUNE_MEDIATED 0.956, unchanged — not binding) |
+| 0.70–0.90 | ok | **refused**, worst axis switches to MARROW |
+| 1.00 | refused, MARROW 1.001 | refused, MARROW 1.753 |
+| 2.00 | MARROW 2.002 | MARROW 3.506 |
+
+M.224 recorded a check that could not fail. This one refuses, names MARROW when it does, moves monotonically, and
+**the binding axis changes at the boundary** — the spleen line's own signature for a gate that is pricing the new
+agent rather than ignoring it.
+
+### M.223's objection, answered as a range
+
+**A myelosuppressive repair fits iff its serious marrow-event rate is below about 18.3%–23.3% at the conservative
+quantile** (load 0.55 passes, 0.70 fails; load = rate over the one-in-three budget). At the central quantile it
+passes to at least 30%. Bisecting further exceeded the timeout twice, at 18 and 25 iterations against a
+4000-sample draw, so it is reported as the stepped bracket it was measured as — the preferred form anyway.
+
+What this does **not** say is whether any real CDK inhibitor is under that bar. A pan-CDK agent is
+myelosuppressive well beyond it on recollection, which is not evidence: the grade 3/4 rate must be read from its
+trials. So M.223's objection is **live and now decidable**, where before it was untestable.
+
+### A condition on the candidate, from the histiocyte line, narrowing M.218
+
+Relayed and checked by them at source (PMID 31792461, doi 10.1038/s41591-019-0668-z), **not read by me** — and
+per M.195 and M.223 a relayed claim is not evidence until read here. VHL was chosen because platelet RNA
+sequencing showed it minimally expressed, confirmed by immunoblot; EC50 0.052 µM on the tumour line against no
+platelet effect at 3 µM.
+
+Two caveats. The separation is a **margin, not an absence**: platelets are mildly and transiently reduced, and
+the ~58-fold is a lower bound because platelets survived the top dose tested. And the load-bearing one: **the
+degrader requires the tumour to express the recruited ligase, and the same paper reports a VHL-null line where it
+fails.** That is a tumour-side requirement the plain inhibitor did not have — **it swaps a priced harm for an
+unmeasured requirement**, a trade this line was caught by at M.186.
+
+**E5's VHL status is unmeasured and has not been searched.** Under rule 13 that is unscored rather than excluded,
+and the move is a prior and a sweep on the VHL-positive share rather than naming an assay. One question worth
+asking first, recorded as a question: VHL is the oxygen-sensing ligase and a quiescent niche progenitor is
+typically hypoxic — but VHL's *expression* and its *activity on HIF* are different quantities, and a PROTAC needs
+the protein present and able to form a ternary complex, which does not obviously require oxygen. **Do not treat
+the hypoxia point as an argument until it is read.**
+
+### Two more from the same note
+
+**A fourth route for the coupling: targeting.** The antigen they were chasing is induced by inflammation, and
+their row's killing releases cytokines into parenchyma as its mechanism, so the treatment induces its own target
+on the normal cells it recruits. Crossing, opening, bypassing, and now targeting — four independent routes, one
+coupling, and the single ratio is now the right first question on two lines rather than one.
+
+**Logic-gated constructs**, checked across all 1,493 commits of their branch and never considered there, fail
+because **a gate multiplies unknowns rather than reducing them** — each arm needs a surface measurement in the
+tumour *and* in the population spared. Recorded here because this row's E7 (antigen-low CD19/CD20) is exactly the
+shape that invites a gated construct. Not a refusal on this line, which has not enumerated it: a reason to expect
+one.
