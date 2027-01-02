@@ -6018,3 +6018,42 @@ correction breaks something.
 **ONE CORRECTION TO THE COORDINATOR'S FRAMING, for the record:** the three abstracts were already read in full at
 M.145, and the retraction check is recorded there (PMID 38145560's erratum, PMID 39298161, logged as UNREAD because
 neither PMC nor the tool serves its text). They are not what stands between tonight's results and verdicts.
+
+## M.147 -- THE B CNS ROW RE-SCORED ON THE SCHEDULE AXIS. IT STAYS OPEN, AND NOW FOR A STRUCTURAL REASON.
+
+A rejection is valid only for the model that produced it, and M.142 had just shown on this line that a requirement
+on DURATION is not a requirement on ONE ADMINISTRATION. So the B CNS row, rejected at M.143 under a single
+administration, was owed the same axis.
+
+**AN UNFAVOURABLE CORRECTION FIRST, APPLIED BEFORE THE SEARCH RATHER THAN AFTER IT.** M.143 reported this row at
+0.13/day. That was computed with the intraventricular construct at its **stored 270-day window** -- the human CD7
+maximum read at its maximum, which is the exact M.141 defect, on a row nobody had re-checked for it. At the canine
+censored floor of 50 days the requirement is **0.21/day**. The row was worse than recorded. Window sensitivity, as
+the standing instruction requires it (half, at, double): **50 d -> 0.21, 100 d -> 0.13, 270 d -> 0.12**.
+
+**THE AXIS IS NOT THE WRONG AXIS -- IT REACHES A CLOSING RATE.** Two infusions of the intraventricular construct at
+a 100-day window (twice the canine floor, the same justification the T CNS closure uses) take the requirement to
+**0.08-0.09/day**, comfortably inside the 0.119 transfer floor. So the M.142 generalisation does hold here.
+
+**WHAT FAILS IS AFFORDABILITY, AND IT CANNOT BE TRADED.** The budget refuses it at IMMUNE_MEDIATED 1.643. Moving
+dose OFF the systemic construct buys nothing: the binding axis simply MIGRATES to CNS_LOCAL and settles at
+**1.624, identical at systemic 0.20, 0.10 and 0.00**, because at that point the load is the intraventricular
+construct's own. There is nothing left to take.
+**WHY THAT IS STRUCTURAL.** CD19 and CD20 are PAN-B antigens, so in a B-lineage tumour the construct's immune load
+IS its on-target mechanism: depleting the tumour depletes normal B cells, and the intraventricular route puts that
+depletion in the compartment whose budget refuses it. This is the M.118 shape with CD19/CD20 where CD5/CD7 stood on
+the T row. **A better construct against either antigen cannot help**, because the harm scales with exactly what the
+kill scales with. Only a different target, or a kill that is not B-lineage-directed, moves this row.
+
+**THE CORNER, AS TWO DISJOINT INTERVALS IN ONE DOSE.** Frontier swept in BOTH directions so the ceiling is
+bracketed rather than asserted: intraventricular total 0.70 -> requirement 0.13, budget 0.966 **allowed**; 0.75 ->
+0.12, 1.015 refused; 0.80 -> 0.12, 1.063 refused; 0.90 -> 0.11, 1.160 refused. So **closure needs >= ~0.90 and
+affordability caps it at <= ~0.74, a gap of about 1.2x in dose, and the intervals do not overlap.** The row is OPEN
+because no dose of this construct is both deep enough and affordable -- not because the catalogue was not searched.
+Stored as `lymphoma_b_cns_redosing.py` (six guards) with a recomputing suite test that asserts the best affordable
+point does NOT clear, that two infusions DO reach a closing rate and are refused on harm alone, and that the load
+is invariant as the systemic dose falls. If an edit ever makes the intervals overlap the suite breaks and the row
+is re-scored as closed rather than kept as a corner -- the M.118 discipline, which has fired once already.
+
+**NOT REVISITED:** the 1.5x multiplier on the measured canine antibody depletion rate that M.143 found would close
+this row stays refused, now on evidence as well as principle (M.145 re-graded that figure downward at source).

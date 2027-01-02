@@ -4141,3 +4141,70 @@ def test_the_t_cns_row_closes_on_a_second_intraventricular_infusion_and_the_harm
     assert R.the_harm_of_the_second_infusion_is_charged_and_the_overcharge_credit_is_not_taken()
     assert R.the_two_m141_claims_are_withdrawn_rather_than_edited_away()
     assert R.the_failure_region_is_stated_as_inequalities_and_includes_the_unfavourable_ones()
+
+
+def test_the_b_cns_row_stays_open_as_two_disjoint_intervals_and_the_window_defect_is_applied():
+    """M.147. Recompute the B CNS corner from the store, and assert WHY it holds rather than what it equals.
+
+    Three things must hold together, each breaking for a different reason:
+      - the schedule axis DOES reach a closing rate here, so the row is not open for want of that axis;
+      - the deepest AFFORDABLE intraventricular dose still leaves the requirement above the transfer floor;
+      - the load is INVARIANT as the systemic dose falls, which is what proves the harm is the construct's own
+        rather than something that could be traded away.
+    """
+    from dataclasses import replace
+    from canine_dsp import (lymphoma_joint as J, lymphoma_sustained as S,
+                            lymphoma_clearing_objective as CO, lymphoma_b_cns_redosing as M)
+    from canine_dsp.core import lymphoma_grounded as G, lymphoma_toxicity as TX
+
+    key = next(k for k in S.CLEARING_PROGRAMME_WITH_CLOSER if k[0] == "B" and "CNS" in k[1])
+    base = dict(S.CLEARING_PROGRAMME_WITH_CLOSER[key])
+    sysc = next(n for n in base if "CAR-T" in n and "intraventricular" not in n)
+    itc = next(n for n in J._pools("B", 0.30, 0.4)[key[1]] if "CAR-T" in n and "intraventricular" in n)
+
+    def pkey(name):
+        want = TX.profile_for(name)
+        return next(k for k, v in TX.PROFILES.items() if v is want)
+    SK, IK = pkey(sysc), pkey(itc)
+
+    def run(sys_d, it_total, it_window):
+        programme = dict(base); programme[sysc] = sys_d; programme[itc] = it_total
+        saved = {SK: TX.PROFILES[SK], IK: TX.PROFILES[IK]}
+        TX.PROFILES[SK] = replace(saved[SK], sustainable_days=M.CANINE_CENSORED_FLOOR_DAYS,
+                                  hard_cap_days=M.CANINE_CENSORED_FLOOR_DAYS)
+        TX.PROFILES[IK] = replace(saved[IK], sustainable_days=float(it_window), hard_cap_days=float(it_window))
+        try:
+            esc = J._escapes("B"); rate = 0.04
+            while rate <= 0.65 + 1e-9:
+                pool = J._pools("B", round(rate, 4), 0.4)[key[1]]
+                reg = [replace(pool[n], potency=pool[n].potency * d)
+                       for n, d in programme.items() if d > 1e-6 and n in pool]
+                st = G.evaluate_best_schedule(reg, esc, compartment=key[1], burden=1e8).horizon_strict
+                if st.cure_inside_window:
+                    b = CO.two_phase_budget("B", key[1], programme)["phase_2_after_engraftment"]
+                    return round(rate, 3), b, round(float(b["value"]), 3)
+                rate += 0.01
+            return None, None, None
+        finally:
+            TX.PROFILES.update(saved)
+
+    # The deepest AFFORDABLE dose does not clear: that is the verdict, and it is computed, not quoted.
+    req_ok, b_ok, load_ok = run(0.30, 0.70, 100.0)
+    assert load_ok < 1.0, ("the 0.70 point must be the affordable one", load_ok)
+    assert req_ok > M.TRANSFER_PRIOR_FLOOR, ("the best affordable point must NOT clear", req_ok)
+    assert M.the_row_is_open()
+
+    # The axis is not the wrong axis: two infusions DO reach a closing rate, and are refused on harm alone.
+    req_deep, b_deep, load_deep = run(0.30, 1.40, 100.0)
+    assert req_deep <= M.TRANSFER_PRIOR_FLOOR, ("two infusions must reach a closing rate", req_deep)
+    assert load_deep > 1.0, ("and must be refused by the budget", load_deep)
+
+    # The harm is the construct's own: taking the systemic construct to zero leaves the load unchanged, so
+    # there is nothing to trade. If this ever stops holding, the corner is tradeable and must be re-scored.
+    _, _, load_no_sys = run(0.00, 1.40, 100.0)
+    assert abs(load_no_sys - load_deep) < 0.05, (load_deep, load_no_sys)
+    assert M.the_load_does_not_move_when_the_systemic_dose_does()
+
+    # The unfavourable window correction is applied before the search, not filed after it.
+    assert M.the_window_defect_is_applied_before_the_search()
+    assert M.the_corner_is_two_disjoint_intervals() and M.the_frontier_is_swept_in_both_directions()

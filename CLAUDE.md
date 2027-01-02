@@ -230,6 +230,29 @@ Concrete failures (so the rules have a reason):
    intrathecal pump was saturated upward AND load-bearing downward, 0.13 against 0.32). And NOTHING IS REPORTED
    AS PUSHED until `git rev-parse HEAD @{u}` agree -- a push to the wrong branch answers "Everything up-to-date".
 
+19. **A row's state is reported ONCE, when it is settled. Every intermediate state stays on the branch.** Wes,
+   2027-01-02, after rule 18 was already in force: *"didnt i just tell you to stop giving me back and forth
+   messages? you said it closed previously now it's open, now it's closed again, then open, then. closed"*. RULE 18
+   DID NOT FIX THIS AND COULD NOT, and understanding why is the whole point. Rule 18 grades whether each FIGURE is
+   solid; this failure is that a figure which is perfectly solid AT THAT MOMENT is reported at all while the row is
+   still being worked. Every one of the oscillating messages passed rule 18 on its own terms. A correct
+   intermediate state is still noise, and six correct messages that alternate read exactly like six errors --
+   worse, because the reader cannot tell which they are getting. The cost is the same as rule 18's: confidence in
+   every row that was not revised.
+   THE GATE IS ON THE ROW, NOT THE FIGURE. Nothing about a row reaches the user until ALL of: its figures are read
+   in full, it is recomputed from the store, the guards that could contradict it have run, and the suite is green
+   OVER THE FINAL STATE. Until then the work goes in the status document and the commits, where it belongs, and the
+   checklist carries the fact that the row is being worked.
+   THREE CONSEQUENCES, and the second is the one that catches the wording dodge. (a) WHERE A ROW'S STATE HAS NOT
+   CHANGED, SAY THAT AND NOTHING MORE -- "open then, open now" is the whole report, even when the number behind it
+   moved a long way, because the user tracks states and not figures. (b) A HEDGE IS NOT A LICENCE. "Provisionally",
+   "preliminary", "still checking" and "this may move" do not convert an intermediate state into something
+   reportable; rule 18's PROVISIONAL label is for a finding that is FINAL FOR THIS SESSION and missing one of its
+   four parts, never for a row mid-re-score. (c) A SEARCH THAT CHANGES A ROW'S NUMBER WITHOUT CHANGING ITS VERDICT
+   IS NOT NEWS. Report the verdict; keep the number in the record.
+   WHAT DOES STILL GO UP IMMEDIATELY, because it is not an intermediate state: a question only the user can answer,
+   a step that cannot be undone, and a correction to something ALREADY REPORTED that changes what they would do.
+
 ## Standing standards for the cancer durable-response work (the user's words)
 
 - "make sure every mechanism and every escape is closed by either real data or rigorous model, potency,
