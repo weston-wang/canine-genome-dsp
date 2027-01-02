@@ -182,6 +182,12 @@ _M146_GUARD = (
 )
 
 DECLARED = {
+    # M.158: outcome-factor census guards.
+    'the_largest_term_is_clean_for_a_stated_reason': _M146_GUARD,
+    'the_linearity_assumption_is_named_rather_than_called_clean': _M146_GUARD,
+    'the_discrepancy_contradicts_a_rule_in_its_own_module': _M146_GUARD,
+    'it_is_inert_here_and_that_was_measured': _M146_GUARD,
+    'the_favourable_change_was_not_made': _M146_GUARD,
     # M.157: CNS-local budget guards.
     'the_class_was_tested_in_every_arrangement': _M146_GUARD,
     'the_kill_side_closed_and_the_toxicity_side_did_not': _M146_GUARD,

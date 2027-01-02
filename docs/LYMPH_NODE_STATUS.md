@@ -6560,3 +6560,52 @@ quotient decides whether that corner is occupied. Recorded, not resolved -- reso
 
 Stored as `lymphoma_cns_local_budget.py` (6 guards), including one asserting the class was tested in all three
 arrangements and one asserting this section does not claim to have settled the corner question.
+
+## M.158 — Census for the outcome-as-a-factor defect, and one catalogue discrepancy (inert here)
+
+Relayed from the Histiocyte line, where it convicted that line's headline figure: **before multiplying two figures,
+ask whether either is an OUTCOME rather than a free parameter**, because an outcome already embeds the other factor
+and the product double-counts. There a capacity floor was divided by a stored effector-to-target ratio and
+multiplied by a separately measured per-cell killing rate — but the stored ratio was the ratio at which deep lysis
+*was measured*, so it already embedded the per-cell killing. Redone from a single assay, capacity fell from
+ten-to-forty-fold to 6–16 and the failure boundary from 187-fold to 25-fold.
+
+Every contribution on this line is `potency × access × duty`, so the census is: for each factor, is it an outcome
+that embeds another?
+
+**The most exposed case comes back clean, for a reason worth keeping.** The largest single term in the B CNS pool
+is the CAR-T construct and its potency is graded **TRANSFER-OUTCOME** — the grade names the risk. It is clean
+because the entry states the compartment its rate belongs to: *"0.12/day = the LOW end of a human-model kill rate
+(Kimmel 2021, PMID 33757357) **at CSF access 1.0**"*. The rate is an in-compartment rate and the intraventricular
+route is given access exactly 1.0, so nothing is applied twice; the systemic route's 0.50 is a genuine change of
+compartment, not a second discount of the same quantity. **The saving convention, not the absence of the bug, is
+the transferable part: an outcome-calibrated rate is safe exactly when the entry writes down the compartment it
+was read in.** An outcome rate with no compartment stated is the dangerous form, because nothing then says whether
+an access multiplier is a transfer or a double count.
+
+**The one place the shape still applies is named rather than claimed clean.** The closer's potency is transferred
+from a human IC50 read *against the measured canine tumour concentration*, and access is then the brain-to-tumour
+ratio. That is the correct construction — it rescales between compartments rather than discounting twice — but it
+assumes kill is **linear in concentration**, which an IC50 relationship is not. Not a double count, not nothing;
+both halves stay on the record, and it is why M.155's quotient must be read as a ratio of like-for-like matrices.
+
+**The discrepancy found while censusing, which is a different defect and is inert on this row.** In the same
+module the T-lineage constructs set their antigen vulnerability *by a rule* —
+`vulnerable_to = frozenset({"antigen_density"}) if len(ants) == 1 else frozenset()` — i.e. a single-target
+construct is vulnerable and a dual-target one is not, because it survives on its second antigen. The B-lineage
+**intraventricular** tandem CD19/CD20 construct is nonetheless **hard-coded** vulnerable despite carrying two
+antigens, while the B-lineage **systemic** tandem — same construct, same antigens, different route — carries
+`frozenset()`, agreeing with the rule. A vulnerability to antigen density is a property of the construct and its
+targets, not of the route it is given by, so the three cannot all be right.
+
+Measured rather than assumed: stripping it and re-bisecting gives **requirement 0.11933, clear day 170.9 —
+identical to five decimals**. So it changes no verdict here, which places it in rule 11's inert-placeholder
+category and **not** in the gap list. **Deliberately not "fixed":** the direction is favourable to this row, it is
+inert here, and which entry is wrong is not established (a lower antigen density in CSF would be a statement about
+the *compartment*, not the construct, and no such statement is written anywhere) — changing a figure on a
+favourable hunch, late, on a row being actively worked is the M.150 shape. **What is not known and is said
+plainly:** whether it is inert on the other rows. The escape list holds *E7 antigen-low (sub-threshold CD20/CD19,
+not null)* as well as outright CD19 and CD20 loss, and the both-antigens-lost stratum is a separate verdict, so
+this may be load-bearing elsewhere and **has not been checked there**.
+
+Stored as `lymphoma_outcome_factor_census.py`, 5 guards. **Row state unchanged: B CNS open at M.147, open now.**
