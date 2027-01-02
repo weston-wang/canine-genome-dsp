@@ -5806,3 +5806,40 @@ def test_the_quiescent_population_has_one_closer_and_the_record_says_so():
         "the corrected specification has to travel with the census, or the next session resumes "
         "searching for a better sensitiser"
     )
+
+
+def test_the_cycle_indifference_answer_keeps_arrest_and_quiescence_apart():
+    """Why: the favourable half of this answer is that both executioners work without mitosis. The
+    unfavourable half is that the cells are arrested BY the treatment, which is not the same as a
+    cell that was already resting. A line that keeps only the favourable half reopens the row on a
+    population it never reached."""
+    from canine_dsp.core import catalogue as cat
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    said = thm.whether_the_metabolic_pairing_reaches_a_cell_that_is_not_dividing()
+    joined = " ".join(v for v in said.values() if isinstance(v, str))
+
+    assert "ARREST IS NOT QUIESCENCE" in joined, (
+        "without this the answer reads as settling the quiescent population, which it does not: it "
+        "settles whether the kill needs mitosis, not whether it reaches a pre-existing resting cell"
+    )
+    assert "IT DOES NOT GIVE THE ROW A SECOND IN-HAND CLOSER" in joined, (
+        "the in-hand and forward tracks cannot move each other's totals, so the single-closer finding "
+        "must survive this in the record"
+    )
+    assert "BOTH FRONT HALVES OF THIS ROUTE KILL BY A MECHANISM THAT IS INDIFFERENT" in joined, (
+        "the reusable part is that necroptosis and the intrinsic apoptotic route both execute without "
+        "mitosis, unlike the mitotic catastrophe that gates radiation"
+    )
+
+    # the claim about the member that IS in the catalogue must match the catalogue
+    hcq = [a for a in cat.agents_in(cat.COMPARTMENTS[0]) if "hydroxychloroquine" in a.name]
+    assert hcq and not hcq[0].division_gated, (
+        "the theorem leans on the store already flagging the present member as non-gated; if that "
+        "flag flips, the argument must be re-derived rather than left standing on prose"
+    )
+    # and arginine must still have no catalogue entry, which is the point of the forward list
+    assert not [a for a in cat.agents_in(cat.COMPARTMENTS[0]) if "arginine" in a.name.lower()], (
+        "arginine depletion having no catalogue entry is correct, not an omission -- it has no "
+        "enterable rate in this tumour class. An entry appearing here means a rate was assumed."
+    )

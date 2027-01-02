@@ -193,6 +193,7 @@ def _the_two_axes_missed_entirely() -> dict:
     nct = thm.neutron_capture_is_the_axis_in_its_purest_form_and_it_fails_on_one_quantity()
     divgate = thm.a_division_gated_sensitiser_trades_selectivity_against_coverage_one_for_one()
     gatecensus = thm.the_division_gate_censused_across_the_whole_catalogue()
+    cycleindiff = thm.whether_the_metabolic_pairing_reaches_a_cell_that_is_not_dividing()
     hidstate = thm.are_the_hidden_rows_closed_in_the_wrong_state()
     fluidcell = thm.can_a_cell_in_the_fluid_reach_a_deposit_in_tissue()
     localbot = thm.can_the_local_route_close_the_bottom_of_the_brain_tissue_range()
@@ -325,6 +326,8 @@ def _the_two_axes_missed_entirely() -> dict:
             {k: v for k, v in divgate.items() if isinstance(v, str)},
         "the_division_gate_censused_across_the_whole_catalogue":
             {k: v for k, v in gatecensus.items() if isinstance(v, str)},
+        "whether_the_metabolic_pairing_reaches_a_cell_that_is_not_dividing":
+            {k: v for k, v in cycleindiff.items() if isinstance(v, str)},
         "a_logic_gated_construct_was_never_considered_here_and_it_makes_the_evidence_worse":
             {k: v for k, v in gated.items() if isinstance(v, str)},
         "the_metabolic_screen_has_four_filters_and_none_is_the_one_that_decides":

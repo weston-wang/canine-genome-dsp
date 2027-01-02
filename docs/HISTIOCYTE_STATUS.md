@@ -12924,3 +12924,44 @@ is not in the catalogue at all** — it has no entry, which is the gap the forwa
 is the next thing to establish, and it decides whether this row has a second closer or one.
 
 Theorems 139, live claims 475. Brain tissue and the spine both open.
+
+## 2027-01-03 03:05 — DOES THE METABOLIC ROUTE REACH A CELL THAT IS NOT DIVIDING?
+
+The gate census left this as the question that decides the row. Answered from mechanism and from evidence
+already read in full and already on this branch, not from a new search.
+
+**Yes, and it is structural rather than measured.** The first member is what stops the cell dividing, so
+the second acts on an arrested cell by construction. Arginine withdrawal produces a generalised cell-cycle
+pause with no significant death of its own (PMID 39898973) — that is the whole reason the pairing exists.
+A second agent that then kills is therefore killing a cell that is not cycling, not because it happens to
+reach resting cells but because the programme put them in that state. This is the shape Wes named directly
+much earlier — stop it, then give something that kills what is stopped — and the branch already carries an
+arrest-then-senolytic module built on it.
+
+**And the execution step needs no mitosis, which is the part that matters.** This branch's own evidence
+register records the death as necroptotic: necrostatin and shRIP1/shRIP3 protect, RIP1 co-precipitates
+RIP3, because starvation itself depletes cIAP1 and caspase 8. Necroptosis is executed at the membrane by
+RIPK3 and MLKL and does not require the cell to enter mitosis — unlike the mitotic catastrophe that gates
+radiation's kill. The alternative second member, a BCL-xL degrader, runs through BAX/BAK and caspase 9,
+which also requires no division. **Both front halves kill by a mechanism indifferent to the cell cycle.**
+
+**The catalogue already agrees for the member that is present**: hydroxychloroquine carries
+`division_gated=False` at 0.00210 logs/day in parenchyma, so the gating claim is not asserted against the
+store. What has no entry at all is arginine depletion, and that absence is correct rather than an omission
+— it has no enterable rate in this tumour class, which is why it sits on the forward list.
+
+**What this does not do, and it is the half that keeps the row open.** It does not give the row a second
+*in-hand* closer. The two tracks cannot move each other's totals, and this route is forward: no rate
+enters, the canine measurement does not exist, the third member is in phase 1. **The single-closer finding
+stands unchanged** — in the catalogue as it is, the quiescent share still has one meaningful closer and it
+is the effector product. What changes is the forward track, which now holds a route whose kill is
+cycle-indifferent at both ends. The entire sensitiser axis could not have supplied that at any enhancement,
+because a multiplier inherits the gating of what it multiplies.
+
+**And the objection to my own answer.** Arrest is not quiescence. The cells this route kills are arrested
+*by the treatment*, and a cell already resting before treatment began is a different population — it may
+not be consuming arginine at a rate that makes withdrawal bite, since the dependency the pairing exploits
+is a metabolic demand. So this answers "does the kill need mitosis" (no) and not "does it reach a
+pre-existing quiescent cell" (unestablished). The second is the harder question and nothing here settles it.
+
+Theorems 140, live claims 476. Brain tissue and the spine both open.

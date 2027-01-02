@@ -7824,8 +7824,8 @@ def the_interstitial_route_scored_against_brain_tissue() -> dict:
 #: 100 rather than 99 because the census function below is itself one of them, and it is reached.
 #: That is the only legitimate reason this number moves; every other movement means a proposition
 #: was added or lost and the census must be re-run rather than the constant edited.
-PUBLIC_THEOREMS = 139
-THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 139
+PUBLIC_THEOREMS = 140
+THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 140
 THEOREMS_STILL_OWED_A_CONSUMER = 0
 
 
@@ -10627,6 +10627,64 @@ def the_division_gate_censused_across_the_whole_catalogue() -> dict:
             "DEPLETION IS GATED IS NOT IN THE CATALOGUE AT ALL -- it has no entry, which is the gap "
             "the forward list exists to hold. THAT IS THE NEXT THING TO ESTABLISH, and it decides "
             "whether this row has a second closer or one."),
+    }
+
+
+def whether_the_metabolic_pairing_reaches_a_cell_that_is_not_dividing() -> dict:
+    """The question the gate census left as the one that decides this row. Answered from mechanism
+    and from evidence already read in full and already on this branch, not from a new search."""
+    from canine_dsp.core import catalogue as cat
+
+    comp = cat.COMPARTMENTS[0]
+    hcq = [a for a in cat.agents_in(comp) if "hydroxychloroquine" in a.name][0]
+
+    return {
+        "*** THE ANSWER IS YES, AND IT IS STRUCTURAL RATHER THAN MEASURED ***": (
+            "*** THE FIRST MEMBER IS WHAT STOPS THE CELL DIVIDING, SO THE SECOND MEMBER ACTS ON AN "
+            "ARRESTED CELL BY CONSTRUCTION. Arginine withdrawal produces a generalised cell-cycle "
+            "pause with no significant death of its own (PMID 39898973, read in full) -- that is the "
+            "whole reason the pairing exists. A second agent that then kills is therefore killing a "
+            "cell that is not cycling, not because it happens to reach quiescent cells but because "
+            "the programme put them in that state. *** This is the shape the project owner named "
+            "directly much earlier -- stop it, then give something that kills what is stopped -- and "
+            "the branch already carries an arrest-then-senolytic module built on it."),
+
+        "*** AND THE EXECUTION STEP NEEDS NO MITOSIS, WHICH IS THE PART THAT MATTERS ***": (
+            "This branch's own evidence register records the death as NECROPTOTIC: necrostatin and "
+            "shRIP1/shRIP3 protect, and RIP1 co-precipitates RIP3, because starvation itself depletes "
+            "cIAP1 and caspase 8. NECROPTOSIS IS EXECUTED AT THE MEMBRANE BY RIPK3 AND MLKL AND DOES "
+            "NOT REQUIRE THE CELL TO ENTER MITOSIS -- unlike the mitotic catastrophe that gates "
+            "radiation's kill. The alternative second member, a BCL-xL degrader, runs through "
+            "BAX/BAK and caspase 9, WHICH ALSO REQUIRES NO DIVISION. *** BOTH FRONT HALVES OF THIS "
+            "ROUTE KILL BY A MECHANISM THAT IS INDIFFERENT TO THE CELL CYCLE. ***"),
+
+        f"*** WHAT THE CATALOGUE ALREADY AGREES WITH ***": (
+            f"The second member that is already in the programme is flagged consistently with this: "
+            f"hydroxychloroquine carries division_gated={hcq.division_gated} at "
+            f"{hcq.effective_kill:.5f} logs/day in parenchyma. So the gating claim is not something "
+            f"this theorem asserts against the store -- the store already says it for the member that "
+            f"is present. WHAT HAS NO ENTRY AT ALL IS ARGININE DEPLETION, and that absence is "
+            f"correct rather than an omission: it has no enterable rate in this tumour class, which "
+            f"is why it sits on the forward list instead."),
+
+        "*** AND WHAT THIS DOES NOT DO, WHICH IS THE HALF THAT KEEPS THE ROW OPEN ***": (
+            "*** IT DOES NOT GIVE THE ROW A SECOND IN-HAND CLOSER. The in-hand and forward tracks "
+            "cannot move each other's totals, and this route is forward: no rate enters, the canine "
+            "measurement does not exist, and the third member is a degrader in phase 1. SO THE "
+            "SINGLE-CLOSER FINDING STANDS UNCHANGED -- in the catalogue as it is, the quiescent share "
+            "still has one meaningful closer and it is the effector product. *** What changes is the "
+            "FORWARD track: it now holds a route whose kill is cycle-indifferent at both ends, which "
+            "is something the entire sensitiser axis could not have supplied at any enhancement, "
+            "because a multiplier inherits the gating of what it multiplies."),
+
+        "*** AND THE OBJECTION TO MY OWN ANSWER ***": (
+            "ARREST IS NOT QUIESCENCE. The cells this route kills are arrested BY THE TREATMENT, and "
+            "a cell already resting before treatment began is a different population -- it may not be "
+            "consuming arginine at a rate that makes withdrawal bite, since the dependency the "
+            "pairing exploits is a metabolic demand. SO THIS ANSWERS 'DOES THE KILL NEED MITOSIS' "
+            "(no) AND NOT 'DOES IT REACH A PRE-EXISTING QUIESCENT CELL' (unestablished). The second "
+            "is the harder question and nothing here settles it. Recorded in the same breath as the "
+            "favourable half rather than left to a later session to find."),
     }
 
 
