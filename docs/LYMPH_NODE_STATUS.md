@@ -8015,3 +8015,77 @@ construct.
 row. What M.189 and M.190 produce together is a *reason* the alpha class was dropped and a *named direction*
 that would revive it — which is what a dropped candidate must carry, and is not the same thing as progress in
 the medicine.
+
+## M.191 — the prior-and-sweep over the allergy rate. The metabolic candidate does not close the B CNS row.
+
+M.187 reduced the candidate to one inequality: the row admits asparaginase only if its clinical immune-mediated
+event rate is below **1.47%**. M.188 removed the escape hatch (the axis's sole contributor carries
+`reversible=True, cumulative=False`, so the allergy is charged there and the rate is the whole question). Wes's
+standing rule is that a bounded unknown gets a prior and a sweep rather than a named assay, so that is what was run.
+
+**The cohorts are deliberately not pooled.** The 9.1% (NOR-GRASPALL, 55 patients) is a *ceiling by construction* —
+every patient was enrolled for having already reacted to PEG-asparaginase, so it measures re-exposure in a selected
+population, not first exposure in a naive one. The 0-of-30 (GRASPA elderly) is the nearer population. Pooling them
+would average a selected cohort with an unselected one and the result would belong to neither.
+
+Beta-binomial on 0 of 30, against the 0.0147 threshold:
+
+| prior | P(rate < 0.0147) | posterior median | 95th percentile |
+|---|---|---|---|
+| uniform, Beta(1, 31) | 0.368 | 0.0221 | 0.0921 |
+| Jeffreys, Beta(0.5, 30.5) | 0.656 | — | — |
+| (0/85 if wrongly pooled) | 0.564 | — | — |
+
+**THE CANDIDATE DOES NOT CLOSE THE ROW.** The posterior median rate, 0.0221, is *above* the threshold the row
+requires, 0.0147. It closes in 37–66% of the posterior depending purely on the choice between two standard
+uninformative priors — and under the standing rule that no verdict is a share, a figure that moves from 0.37 to
+0.66 on a modelling choice is not a closure. **The dominant unknown is the prior itself**, which is to say my own
+choice of it, not a quantity anybody could measure. Zero events in roughly **201** unselected subjects would be
+needed to put P(closes) past 0.95.
+
+Recorded as the honest form: the candidate survived every other test (fresh organ axis, no exponent on its kill,
+a measured compartment property, division-gating settled favourably, a clearing rather than holding statement) and
+fails on this one.
+
+## M.192 — the M.151 dose lever tested here and refuted, and a correction to my own framing.
+
+M.151 closed the T systemic row by **dose rather than by a drug**. M.188 found this row's IMMUNE_MEDIATED axis has
+exactly one contributor, the tandem CD19/CD20 CAR-T at 0.350, so the same lever was the obvious thing to try.
+
+Requirement bisected to 1e-4 on the stored programme with the closer added, against the 0.11900 floor:
+
+| CAR-T dose | 0.99 | 0.80 | 0.60 | 0.40 | 0.20 | 0.00 |
+|---|---|---|---|---|---|---|
+| requirement | 0.14662 | 0.18141 | 0.24191 | 0.36283 | never | never |
+
+**Refuted, and monotonically** — there is no interior optimum to find. The lever is not a general one: on the T
+systemic row the agent being cut was division-gated and clearing nothing (M.151 measured removing it entirely as
+moving the clear day 127.9 → 128.1), so the budget came free. Here the agent being cut is the row's principal
+killer. Removing it outright does not close the row either, so this is not a case where the freed budget could be
+spent on something better.
+
+**A correction to how I have been describing this row.** The same run returns `budget_ok=True` at every dose at the
+default level. M.181's 0.990 and 0.956 are **conservative-quantile** figures; my shorthand since then — "out of
+budget on every axis" — dropped that qualifier, and the unqualified sentence is **withdrawn**. The correct form is
+*out of budget at the conservative quantile, inside it at the standard level*. The conservative reading still
+governs a closure claim (M.157 requires every input at its unfavourable end; M.148 found the carrier undercharged
+3.333×, so the corner widens). But at the standard level the row is short of **kill**, not of budget: 0.14662
+against 0.11900, about 0.028/day missing. Both statements now stand side by side. The three requirement figures on
+this row are **not interchangeable** — 0.11933 (M.153, M.147 schedule and window settings), 0.18128 (M.163, stored
+programme without them) and 0.14662 (here, stored programme with the closer added).
+
+**The three spleen-line checks, answered.** (1) The graded IHC protocol is defined in cell terms, so a
+"percent of tumours positive" paper often carries the per-cell quantity — **accepted as a correction to M.189's
+sentence** that none of the three sources states its threshold, which was a claim about what I had read. It changes
+no verdict: M.189 refused the alpha emitter on the on-target axis argument, not on the cell fraction. The grep
+stands — no CD19/CD20/CD5/CD7 positivity figure exists anywhere in the catalogue. (2) Within-sample heterogeneity
+is not representable by a between-dog stratum, as they say, but nothing here is priced by a cell fraction; recorded
+as a condition on that class rather than a defect now. (3) Searched for a canine-only normal-tissue expression site:
+**no canine normal-tissue survey of these targets exists** (one 1990 record, PMID 2137673, predating the
+nomenclature). CD19 and CD20 are lineage-restricted in every species examined, which is why they are diagnostic
+markers. But the general form of their warning is **live here in a stronger version than they describe**: this row's
+immune load is not a human harm rate at all — M.188 read its entry and it says "in vitro only (PMID 42480604);
+toxicity and persistence in vivo NOT FOUND". An in vitro figure cannot see any in vivo site in any species. The
+direction is already on the record and is unfavourable.
+
+**Row state: B CNS open at M.147, open now.**

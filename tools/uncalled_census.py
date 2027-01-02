@@ -182,6 +182,8 @@ _M146_GUARD = (
 )
 
 DECLARED = {
+    "the_lever_is_refuted_and_my_framing_correction_stands": _M146_GUARD,
+    "the_candidate_is_not_reported_as_closing_and_the_prior_is_named_as_dominant": _M146_GUARD,
     "the_forward_targets_are_recorded_as_unscored_rather_than_excluded_or_claimed": _M146_GUARD,
     "the_substitution_is_scoped_and_the_candidate_carries_its_reason": _M146_GUARD,
     "the_convention_question_is_closed_against_the_favourable_reading": _M146_GUARD,

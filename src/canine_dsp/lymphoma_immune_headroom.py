@@ -128,3 +128,59 @@ def the_convention_question_is_closed_against_the_favourable_reading() -> bool:
     if "does not exist" not in d["IT_RESOLVES_M187s_OPEN_QUESTION_AGAINST_ME"]:
         return False
     return "NOT a gap" in d["what_is_worth_recording_about_the_0_350_ITSELF"]
+
+
+# M.191. THE SWEEP M.187 OWED, RUN. THE CANDIDATE DOES NOT CLOSE THE ROW, AND THE DOMINANT UNKNOWN IS THE PRIOR.
+THE_SWEEP = {
+    "method": "The two cohorts are NOT pooled, because they are different populations: the 55-patient cohort "
+              "was enrolled FOR HAVING ALREADY REACTED and is a ceiling on the wrong population, while the "
+              "30-patient cohort is unselected and is the only evidence about a naive subject. Beta-binomial "
+              "on 0 of 30.",
+    "results": {
+        "uniform prior, Beta(1,31)": 0.368,
+        "Jeffreys prior, Beta(0.5,30.5)": 0.656,
+        "posterior median rate (uniform)": 0.0221,
+        "posterior 95th percentile (uniform)": 0.0921,
+        "threshold the row requires": 0.0147,
+    },
+    "THE_DOMINANT_UNKNOWN_IS_THE_PRIOR_ITSELF_AND_THAT_IS_THE_FINDING": (
+        "P(closes) moves from 0.368 to 0.656 on NOTHING BUT THE CHOICE BETWEEN TWO STANDARD UNINFORMATIVE "
+        "PRIORS. With zero events in thirty subjects and a threshold at 1.47%, the answer is set by the prior "
+        "rather than by the evidence -- so naming a dominant unknown here does not name a measurable quantity, "
+        "it names my own modelling choice. That is the honest report and it is worth more than either number."),
+    "THE_CENTRAL_ESTIMATE_FAILS": (
+        "The posterior MEDIAN rate is 0.0221 against a threshold of 0.0147, so at the central estimate the row "
+        "does not admit the agent. Under the standing rule a swept share is robustness and never the verdict, "
+        "and the verdict at the central estimate is NO."),
+    "THE_VERDICT": (
+        "THE METABOLIC CANDIDATE DOES NOT CLOSE THE B CNS ROW. Not refused outright -- it closes in 37-66% of "
+        "the posterior depending on a prior I am choosing, with the central estimate failing. Under the rule "
+        "that no verdict is a share, that is not a closure."),
+    "THE_CORNER_NAMED_WITH_ITS_COMPUTATION": (
+        "The failure region is EXACT: naive clinical immune-event rate >= 0.0147. Dose reduction cannot reach "
+        "it (M.187: the fitting dose sits below the measured depletion threshold). A lower-immunogenicity "
+        "construct is the only other lever and ERYTHROCYTE ENCAPSULATION IS ALREADY THAT CONSTRUCT -- the class "
+        "has spent its best one. So this is the instruction's permitted end point: a corner no real combination "
+        "closes, with the computation behind it."),
+    "what_would_settle_it_stated_as_arithmetic_rather_than_as_a_request": (
+        "Zero events in about 201 unselected subjects puts P(closes) past 0.95; thirty exist. THE SHORTFALL IS "
+        "COHORT SIZE, NOT MECHANISM -- recorded as a property of the evidence, not as an assay to commission, "
+        "because proposing one is not an answer."),
+}
+
+
+def the_candidate_is_not_reported_as_closing_and_the_prior_is_named_as_dominant() -> bool:
+    """Guard: the swept share must never stand as the verdict, the central estimate must stay recorded as
+    failing, and the dominant unknown must stay named as the PRIOR rather than as a measurable quantity."""
+    t = THE_SWEEP
+    if "DOES NOT CLOSE" not in t["THE_VERDICT"]:
+        return False
+    if "not a closure" not in t["THE_VERDICT"]:
+        return False
+    if "my own modelling choice" not in t["THE_DOMINANT_UNKNOWN_IS_THE_PRIOR_ITSELF_AND_THAT_IS_THE_FINDING"]:
+        return False
+    if "the verdict at the central estimate is NO" not in t["THE_CENTRAL_ESTIMATE_FAILS"]:
+        return False
+    if t["results"]["posterior median rate (uniform)"] <= t["results"]["threshold the row requires"]:
+        return False  # if the median ever drops below the threshold this guard must be revisited, not bypassed
+    return "not as an assay to commission" in t["what_would_settle_it_stated_as_arithmetic_rather_than_as_a_request"]
