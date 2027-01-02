@@ -568,6 +568,49 @@ is also why age is not an input to this search at all.
   concentration, with a pan-caspase rescue (PMID 39204194). The permitted-endpoint list was too
   NARROW, not wrong.
 
+## 2027-01-02 13:20 -- THREE RELAYED CHECKS, ALL CLEAN, AND TWO WERE ANSWERED BEFORE THEY WERE ASKED
+
+The spleen line found a figure serving as an efficacy numerator and a harm exposure denominator at once,
+positively coupled, so that sweeping the two independently understates the joint uncertainty. Its general
+form: a census that checks every harm rate has a named cohort never asks whether a *denominator* is also
+serving as a *numerator*. Run here on the 278-day window, this line's busiest divisor.
+
+**The window does serve two jobs, and they are reciprocal rather than positively coupled, so they are one
+inequality written twice.** `escape_by_escape._need` divides by the window to turn a log requirement into
+a required rate; `all_sites`, `radiation_depth` and `brain_end_to_end` multiply by the same window to turn
+a rate surplus into delivered logs. At 139 / 278 / 556 days the required net rate is 0.10767 / 0.05384 /
+0.02692 per day, each delivering exactly 6.5 logs. The two are duals of one inequality, so they cannot
+disagree, and sweeping both together is required rather than merely safe.
+
+**The check is clean only because it was already run.** I counted twelve literals of 278 and was about to
+report the divisor as scattered. Eight are function default parameters or unrelated windows; the four real
+declarations are the four that commit `f031b37` already found, and a test already reads all four and fails
+if they disagree. Counting occurrences of a literal is not counting declarations of a constant.
+
+**Both halves of what I was about to say about the window itself were false.** I was about to report 278 as
+*where the reports stop*, read at its favourable end. `buildable.INTRACRANIAL_LOMUSTINE_CASE` records that
+thrombocytopenia then ended dosing -- documented harm, one of the two limits that bound the drug in the dog
+rather than the evidence. And `the_window.LENGTH_PRIOR_DAYS` already carries (278, 820), unbounded above by
+any reported harm, with the verdicts read at the lower end. The central reading sits at the *unfavourable*
+end of its own prior.
+
+At half, at, and at double the window, `which_kill_carries_the_day` clears 0 / 6 / 12 rows including the
+response-derived kill and 0 / 0 / 3 on cells-lost evidence alone. Those rows are strongly window-dependent
+and nothing clears at half -- stated because the verdicts that matter here do not run through that
+function, which is this branch's two-layer shape showing up in a divisor.
+
+The other two checks are clean for stated reasons. One paper cited as two cohorts: the gilvetmab trial is
+cited as PMID 42247661 with its 51 dogs everywhere, with no author-versus-trial split; the known defect
+that its 0.02/day kill cites nothing at all stands, but is not an instance of this one. Cleared on silence
+rather than on route: the blocker's zero-event cohort is labelled as a bound with a rule-of-three figure
+charged to the organs its class injures, and the tablets' death prior is earned on mechanism -- 1 to 110
+times the therapeutic dose, four metabolic stresses failing to reveal any hepatic mechanism -- and still
+refuses zero, carrying (0.0, 0.03) for rare idiosyncratic field cases with no denominator.
+
+Nothing moved. The output is the grep order: a question arriving by relay is not evidence that it is
+unanswered, and two of these three were answered before they were asked.
+
+
 ## 2027-01-02 13:00 -- THE PANEL FAILS AS A TARGET SOURCE FROM BOTH ENDS
 
 The narrowed specification (a target microglia do not carry) sent me back to the 23-dog intracranial

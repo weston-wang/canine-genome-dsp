@@ -7808,8 +7808,8 @@ def the_interstitial_route_scored_against_brain_tissue() -> dict:
 #: 100 rather than 99 because the census function below is itself one of them, and it is reached.
 #: That is the only legitimate reason this number moves; every other movement means a proposition
 #: was added or lost and the census must be re-run rather than the constant edited.
-PUBLIC_THEOREMS = 115
-THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 115
+PUBLIC_THEOREMS = 116
+THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 116
 THEOREMS_STILL_OWED_A_CONSUMER = 0
 
 
@@ -8654,6 +8654,78 @@ def why_an_immunohistochemistry_panel_is_the_wrong_place_to_shop_for_a_target() 
             "expression data. IT CLOSES NOTHING on the row, and it does not say no such target exists "
             "-- only that the literature this branch has been reading cannot contain one, which is a "
             "statement about where to look rather than about whether anything is there."),
+    }
+
+
+def the_window_serves_two_reciprocal_jobs_and_they_are_one_inequality() -> dict:
+    """The spleen line found a figure serving as an efficacy NUMERATOR and a harm exposure DENOMINATOR
+    at once, positively coupled, so that sweeping the two independently understates the joint
+    uncertainty. Its general form: a census that checks every harm rate has a named cohort never asks
+    whether a DENOMINATOR is also serving as a NUMERATOR elsewhere. Run here on the 278-day window,
+    which is this line's busiest divisor.
+    """
+    import math
+    from . import escape_by_escape as ebe
+
+    rows = []
+    for t in (139.0, 278.0, 556.0):
+        need = 6.5 * math.log(10) / t
+        rows.append((t, need, need * t / math.log(10)))
+
+    return {
+        "*** THE WINDOW DOES SERVE TWO JOBS HERE, AND THEY ARE RECIPROCAL RATHER THAN POSITIVELY "
+        "COUPLED, SO THEY ARE ONE INEQUALITY WRITTEN TWICE ***": (
+            "escape_by_escape._need DIVIDES by the window to turn a log requirement into a required "
+            "rate; all_sites, radiation_depth and brain_end_to_end MULTIPLY by the same window to turn "
+            "a rate surplus into delivered logs. At 139, 278 and 556 days the required net rate is "
+            + "; ".join(f"{n:.5f}/day delivering exactly {d:.2f} logs" for _, n, d in rows) +
+            " -- THE SAME 6.5 LOGS AT EVERY WINDOW. The two uses are duals of one inequality "
+            "((k-g) >= R*ln10/T if and only if (k-g)*T/ln10 >= R), so they cannot disagree and "
+            "sweeping both together is not merely safe but required. NO JOINT UNDERSTATEMENT HERE, and "
+            "the reason is the sign of the coupling, which is why the spleen's form had to be run "
+            "rather than assumed to transfer."),
+
+        "*** AND THE CHECK IS CLEAN ONLY BECAUSE IT WAS ALREADY RUN -- I NEARLY REPORTED A DEFECT THAT "
+        "WAS FOUND, GUARDED AND GIVEN A PRIOR A DAY EARLIER ***": (
+            "I counted twelve literals of 278 in core and was about to report the divisor as scattered. "
+            "EIGHT OF THE TWELVE ARE FUNCTION DEFAULT PARAMETERS OR UNRELATED WINDOWS; the four real "
+            "declarations are the four commit f031b37 already found, and A TEST ALREADY READS ALL FOUR "
+            "AND FAILS IF THEY DISAGREE. Counting occurrences of a literal is not counting "
+            "declarations of a constant, and the difference is the whole finding."),
+
+        "AND_BOTH_HALVES_OF_WHAT_I_WAS_ABOUT_TO_SAY_ABOUT_THE_WINDOW_ITSELF_WERE_FALSE": (
+            "I was about to report 278 as WHERE THE REPORTS STOP, read at its favourable end. It is "
+            "neither. buildable.INTRACRANIAL_LOMUSTINE_CASE records that THROMBOCYTOPENIA THEN ENDED "
+            "DOSING -- documented harm, which is one of the two limits that bound the drug in the dog "
+            "rather than the evidence. And the_window.LENGTH_PRIOR_DAYS already carries (278, 820), "
+            "'unbounded above by any reported harm', with the verdicts read at the LOWER end. So the "
+            "central reading sits at the UNFAVOURABLE end of its own prior, which is the direction this "
+            "project asks for and the opposite of what I suspected."),
+
+        "WHAT_THE_WINDOW_DECIDES_AND_WHAT_IT_DOES_NOT_REPORTED_AT_HALF_AT_AND_DOUBLE": (
+            "which_kill_carries_the_day at 139 / 278 / 556 days clears 0 / 6 / 12 rows including the "
+            "response-derived kill and 0 / 0 / 3 on cells-lost evidence alone, against a clearing "
+            "threshold of 0.1077 / 0.0538 / 0.0269 per day. SO THE CATALOGUE ROWS ARE STRONGLY "
+            "WINDOW-DEPENDENT AND NOTHING CLEARS AT HALF THE WINDOW -- stated because the verdicts that "
+            "matter here do not run through that function, and a row that is window-dependent in one "
+            "layer and window-free in another is this branch's two-layer shape in a divisor."),
+
+        "THE_OTHER_TWO_RELAYED_CHECKS_BOTH_CLEAN_AND_FOR_STATED_REASONS": (
+            "(a) ONE PAPER CITED AS TWO COHORTS: the gilvetmab trial is cited as PMID 42247661 with its "
+            "51 dogs everywhere it appears, with no author-versus-trial-name split. The known defect "
+            "stands unchanged -- its 0.02/day kill cites nothing at all -- but it is not an instance of "
+            "this one. (b) CLEARED ON SILENCE RATHER THAN ON ROUTE: the two candidates are both cleared "
+            "correctly. The blocker's zero-event cohort is labelled 'a zero-event cohort, so a bound' "
+            "with a rule-of-three bound computed and charged to the organs that class injures; and the "
+            "tablets' death prior is earned on MECHANISM -- 1 to 110 times the therapeutic dose with "
+            "four metabolic stresses failing to reveal any hepatic mechanism -- and STILL refuses zero, "
+            "carrying (0.0, 0.03) because the same authors record rare idiosyncratic field cases with "
+            "no denominator. Cleared on a route and on a dose-response, not on an absence of reports."),
+
+        "CLOSES_NOTHING": (
+            "Three checks, three clean results, no verdict moved and no count moved. The output is the "
+            "grep order: A QUESTION ARRIVING BY RELAY IS NOT EVIDENCE THAT IT IS UNANSWERED, and on "
+            "this branch two of these three were answered before they were asked."),
     }
 
 

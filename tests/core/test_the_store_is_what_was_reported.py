@@ -4513,3 +4513,43 @@ def test_no_intracellular_antigen_is_carried_as_a_candidate_surface_target():
     assert "CLOSES NOTHING" in limits and "does not say no such target exists" in limits, (
         "this is a statement about where to look, not about whether anything is there; the stronger "
         "reading would retire a search that has not been run")
+
+
+def test_the_windows_two_uses_stay_duals_and_the_clean_result_keeps_its_reason():
+    """The window divides on the requirement side and multiplies on the supply side. Asserts they are
+    reported as ONE inequality rather than two sweepable unknowns, and that the clean verdict keeps the
+    reason it is clean -- the work was already done, which is the only thing that stops it being
+    re-run a third time.
+    """
+    import math
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    from canine_dsp.core import escape_by_escape as ebe
+    from canine_dsp.core import the_window as tw
+
+    out = thm.the_window_serves_two_reciprocal_jobs_and_they_are_one_inequality()
+
+    dual = next(v for k, v in out.items() if "RECIPROCAL" in k)
+    assert "THE SAME 6.5 LOGS AT EVERY WINDOW" in dual, (
+        "the two uses must be shown to agree; calling them two unknowns would invite a joint sweep "
+        "that double-counts the one quantity")
+
+    # the duality is arithmetic, not a claim: check it directly at three windows
+    for t in (139.0, 278.0, 556.0):
+        need = 6.5 * math.log(10) / t
+        assert abs(need * t / math.log(10) - 6.5) < 1e-9, (
+            "requirement and supply must invert exactly, or the window is two quantities")
+
+    near = next(v for k, v in out.items() if "NEARLY REPORTED A DEFECT" in k)
+    assert "f031b37" in near and "FUNCTION DEFAULT PARAMETERS" in near, (
+        "the reason the count was wrong is the finding: occurrences of a literal are not declarations "
+        "of a constant, and without that the next pass recounts twelve and reports it")
+
+    halves = out["AND_BOTH_HALVES_OF_WHAT_I_WAS_ABOUT_TO_SAY_ABOUT_THE_WINDOW_ITSELF_WERE_FALSE"]
+    assert "THROMBOCYTOPENIA THEN ENDED DOSING" in halves, (
+        "what ends the window decides whether it bounds the drug or the evidence, and only the first "
+        "may be read at its value")
+    assert tw.LENGTH_PRIOR_DAYS["mebendazole, daily tablets"][0] == ebe.WINDOW_DAYS, (
+        "the verdict must sit at the LOWER end of the window prior; if the stored window ever rises "
+        "above the prior's floor the central reading has become the generous one")
+
+    assert "CLOSES_NOTHING" in out, "three clean checks move no verdict and must not read as progress"
