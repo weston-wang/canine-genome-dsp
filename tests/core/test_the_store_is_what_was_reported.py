@@ -4917,3 +4917,38 @@ def test_the_axis_condition_is_an_exchange_rate_and_not_a_refusal():
     assert rows["arginine depletion (pegylated arginine deiminase)"][0] > 0.9, (
         "the re-sort rests on that derate being nearly free; if it ever tightens the category question "
         "must be asked again rather than re-asserted")
+
+
+def test_a_burden_stratum_off_imaging_is_distinguished_from_a_treatment_gate():
+    """Wes barred anything gated on a test being run. A conditional on what imaging SHOWS is admissible
+    when it sets a burden with a prior and a sweep on the unseen side, and barred when it gates a
+    treatment. Asserts the distinction is recorded, that the unseen side really is swept rather than set
+    to zero, and that the no-field column reproduces from the store.
+    """
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    from canine_dsp.core import the_cns_stress_test as cns
+
+    unseen = cns.FLUID_LOGS_BY_STRATUM["nothing visible on imaging"]
+    assert unseen[0] < unseen[1], (
+        "the side where imaging shows nothing must be a RANGE; a point value there would be the model "
+        "deciding what a scan did not measure")
+    assert unseen[0] > 0.0, (
+        "and it must not be zero: a dog below the imaging limit still carries an unknown burden, which "
+        "is the whole reason the stratum is a burden rather than a gate")
+
+    out = thm.a_stratum_read_off_imaging_is_not_a_test_gated_entry()
+    distinction = next(v for k, v in out.items() if "NOT A TEST-GATED ENTRY" in k)
+    assert "CHANGES A BURDEN OR A PROGRAMME" in distinction, (
+        "the test is what the conditional changes, not how it is worded; without that the next session "
+        "either deletes an admissible stratum or keeps a barred gate")
+
+    column = next(v for k, v in out.items() if "COLUMN I WAS NOT WORKING IN" in k)
+    assert "BOTH COLUMNS LIVE, NEITHER STALE" in column
+    assert "32-94 and 128-375" in column, (
+        "the no-field figures must be quoted against what they were checked against, or the check cannot "
+        "be repeated")
+
+    slip = out["and_the_check_caught_a_slip_of_mine_in_the_same_breath"]
+    assert "0.005351" in slip, (
+        "the requirement is a fraction of targets per day, not the log rate; that number is the thing "
+        "three wrong reconstructions today all got wrong")

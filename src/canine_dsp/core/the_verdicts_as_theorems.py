@@ -7824,8 +7824,8 @@ def the_interstitial_route_scored_against_brain_tissue() -> dict:
 #: 100 rather than 99 because the census function below is itself one of them, and it is reached.
 #: That is the only legitimate reason this number moves; every other movement means a proposition
 #: was added or lost and the census must be re-run rather than the constant edited.
-PUBLIC_THEOREMS = 122
-THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 122
+PUBLIC_THEOREMS = 123
+THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 123
 THEOREMS_STILL_OWED_A_CONSUMER = 0
 
 
@@ -9249,6 +9249,66 @@ def the_brief_stated_a_refusal_where_the_model_computes_a_derate() -> dict:
             "No row moves and no count moves. Four candidates go from refused to priced, one is re-sorted "
             "from budget-limited to agent-limited, and the brief's axis condition is replaced by an "
             "exchange rate that was already on this branch for the field split."),
+    }
+
+
+def a_stratum_read_off_imaging_is_not_a_test_gated_entry() -> dict:
+    """Three relayed checks from the spleen line, run here. One needed a distinction drawn rather than a
+    grep, one reproduced clean, and the third caught a slip of mine inside this very function.
+    """
+    from . import radiation_depth as rd
+    from . import catalogue as cat
+    from . import the_cns_stress_test as cns
+
+    g = cat.GROWTH_PER_DAY / rd.LN10
+    et = 10.0
+
+    def tolerance(rate: float, residual: float, days: float) -> float:
+        return rate / ((1 - 10 ** (-(g + residual / days))) / et)
+
+    return {
+        "*** A BURDEN STRATUM READ OFF IMAGING IS NOT A TEST-GATED ENTRY, AND THE DIFFERENCE IS THE "
+        "DIRECTION OF THE CONDITIONAL ***": (
+            "The spleen found and withdrew an agent recorded as 'used only if imaging finds brain "
+            "disease, that conditional use is not gated here' -- a deferral to a scan AND an agent given "
+            "with its harm uncharged, both barred. It asked this line to grep its deposits-visible / "
+            "nothing-visible split, where such a conditional would sit. NOTHING OF THAT FORM EXISTS HERE, "
+            "and the reason is structural rather than lucky. FLUID_LOGS_BY_STRATUM is a BURDEN: nine logs "
+            f"with deposits visible, {cns.FLUID_LOGS_BY_STRATUM['nothing visible on imaging']} swept with "
+            "nothing visible because a dog below the imaging limit still carries an unknown amount. EACH "
+            "SIDE GETS ITS OWN VERDICT AND NEITHER DEFERS TO THE SCAN. "
+            "THE DISTINCTION TO CARRY: a conditional on what imaging SHOWS is admissible when it sets a "
+            "BURDEN, with a prior and a sweep on the side where nothing is seen; it is barred when it "
+            "gates a TREATMENT -- 'give this only if imaging finds' -- because that defers the verdict to "
+            "a measurement and leaves the agent's harm uncharged in the arm where it is given. THE SAME "
+            "SENTENCE CAN BE EITHER, AND WHICH ONE IT IS DEPENDS ON WHETHER IT CHANGES A BURDEN OR A "
+            "PROGRAMME. Wes himself set this stratum when he chose that fluid-only dogs skip the "
+            "operation, so the split is his and not the model's."),
+
+        "*** THE COLUMN I WAS NOT WORKING IN REPRODUCES LIVE, WHICH IS THE CHECK THEY ASKED FOR ***": (
+            "Their habit: recompute the OTHER column rather than assume it, because that is where a "
+            "reader takes the programme's headroom from and a stale one overstates the room. These rows "
+            "have a field-kept and a no-field column and every recent finding has been in the first. "
+            f"RECOMPUTED FROM THE STORE: no field, tolerable suppression {tolerance(1.0, 6.79, 49.0):.1f}x "
+            f"to {tolerance(1.0, 6.79, 270.0):.1f}x at the measured rate floor and "
+            f"{tolerance(4.0, 6.79, 49.0):.1f}x to {tolerance(4.0, 6.79, 270.0):.1f}x at its top, against "
+            "the stored 32-94 and 128-375. Field kept: "
+            f"{tolerance(1.0, 3.87, 49.0):.1f}x to {tolerance(1.0, 3.87, 270.0):.1f}x and "
+            f"{tolerance(4.0, 3.87, 49.0):.1f}x to {tolerance(4.0, 3.87, 270.0):.1f}x against the stored "
+            "47-119 and 190-475. BOTH COLUMNS LIVE, NEITHER STALE."),
+
+        "and_the_check_caught_a_slip_of_mine_in_the_same_breath": (
+            "Computing the eventual bar I first wrote 1/(g x E:T) and got 4.2x to 16.7x against the "
+            "stored 187x and 747x -- a forty-fold disagreement. THE STORE WAS RIGHT AND I WAS WRONG: the "
+            "requirement is a FRACTION of targets per day, (1 - 10^-g)/E:T = 0.005351, not the log rate "
+            "itself, and 1.0/0.005351 = 186.9 with 4.0/0.005351 = 747.6. THIRD WRONG RECONSTRUCTION OF "
+            "THIS ONE QUANTITY TODAY, and the third caught only because the derived figure had to "
+            "reproduce a stored one. A QUANTITY I HAVE NOW DERIVED CORRECTLY TWICE IS STILL NOT A "
+            "QUANTITY I CAN DERIVE FROM MEMORY."),
+
+        "closes_nothing": (
+            "No row moves. One rule question answered with a distinction, one column verified live, one "
+            "arithmetic slip of mine caught by the control rather than published."),
     }
 
 

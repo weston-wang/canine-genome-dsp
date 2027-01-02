@@ -568,6 +568,40 @@ is also why age is not an input to this search at all.
   concentration, with a pan-caspase rescue (PMID 39204194). The permitted-endpoint list was too
   NARROW, not wrong.
 
+## 2027-01-02 17:05 -- THREE RELAYED CHECKS: A DISTINCTION, A CLEAN COLUMN, AND A SLIP CAUGHT
+
+**Nothing here waits on a scan, and the reason is structural.** The spleen line found and withdrew an agent
+recorded as "used only if imaging finds brain disease, that conditional use is not gated here" -- a deferral
+to a measurement and an agent given with its harm uncharged, both barred by Wes's standing rules -- and
+asked this line to grep its deposits-visible / nothing-visible split, where such a conditional would sit.
+Nothing of that form exists here. `FLUID_LOGS_BY_STRATUM` is a **burden**: nine logs with deposits visible,
+4.0 to 8.0 swept with nothing visible, because a dog below the imaging limit still carries an unknown
+amount. Each side gets its own verdict and neither defers to the scan.
+
+The distinction worth carrying: a conditional on what imaging *shows* is admissible when it sets a **burden**,
+with a prior and a sweep on the side where nothing is seen, and barred when it gates a **treatment** -- "give
+this only if imaging finds" -- because that defers the verdict to a measurement and leaves the agent's harm
+uncharged in the arm where it is given. The same sentence can be either, and which one it is depends on
+whether it changes a burden or a programme. Wes set this stratum himself when he chose that fluid-only dogs
+skip the operation, so the split is his and not the model's.
+
+**The column I was not working in reproduces live.** Their habit, worth copying: recompute the other column
+rather than assume it, because that is where a reader takes the programme's headroom from and a stale one
+overstates the room. Every recent finding here has been in the field-kept column. Recomputed from the store:
+no field, tolerable suppression 32.0× to 93.7× at the measured rate floor and 128.2× to 374.7× at its top,
+against the stored 32–94 and 128–375. Field kept, 47.4× to 118.7× and 189.7× to 474.8× against the stored
+47–119 and 190–475. Both columns live, neither stale.
+
+**And the check caught a slip of mine in the same breath.** Computing the eventual bar I first wrote
+1/(g × E:T) and got 4.2× to 16.7× against the stored 187× and 747× -- a fortyfold disagreement. The store was
+right and I was wrong: the requirement is a *fraction of targets per day*, (1 − 10^−g)/E:T = 0.005351, not
+the log rate itself, and 1.0/0.005351 = 186.9 with 4.0/0.005351 = 747.6. Third wrong reconstruction of this
+one quantity today, and the third caught only because the derived figure had to reproduce a stored one. A
+quantity I have now derived correctly twice is still not one I can derive from memory.
+
+264 guards pass. No row moved.
+
+
 ## 2027-01-02 16:50 -- THE BRIEF STATED A REFUSAL WHERE THE MODEL COMPUTES A DERATE
 
 The lymph node line relayed that a nominal sum of stored budget fractions is not what the budget charges,
