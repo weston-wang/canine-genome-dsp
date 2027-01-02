@@ -5793,3 +5793,79 @@ schedule and nothing here addresses it.
 
 Stored as `src/canine_dsp/lymphoma_t_cns_redosing.py` with seven guards; the suite test recomputes the
 requirement, the budget and the one-infusion counterfactual from the store.
+
+## M.143 — the single-administration assumption, swept across the line
+
+**The census.** Of the agents carrying a window, those with a **hard** cap split cleanly, and the split is the
+reusable part. *Cumulative-dose limits, correctly not re-dosable* — giving them again is the thing the cap
+forbids: TBI 14 d, craniospinal RT 21 d, half-body RT 28 d, prednisolone 68 d, lomustine 84 d, rabacfosadine
+105 d, thiotepa + autologous rescue 115 d, doxorubicin 126 d, allogeneic graft 166 d. *Durations of effect on a
+re-givable product*: CD20 CAR-T, tandem CD19/CD20 CAR-T, and CD20 CAR-T with the PD-1/CD28 switch — **all three
+capped at 50, the censored figure**, and all three cell products.
+
+**A contradiction inside the store.** The **systemic** tandem carries a hard cap of 50 while **its own
+intraventricular variant** carries 270 with no cap — same construct, same binder, two windows 5.4× apart. One
+took the canine figure and one the human; they cannot both describe the same product.
+
+**Which rejections this reaches.** Every entry in `lymphoma_persistence.py`: each candidate is scored on whether
+it makes *one* product last longer, against a stated **259-day requirement**. Under a schedule that gives the
+product again that requirement is withdrawn — the candidates and their directions stand, but several become
+*unnecessary* rather than insufficient. Also the B CNS row, rejected explicitly at the 50-day floor.
+**Not reached:** anything rejected for potency, for toxicity, or for being defeated by a named escape.
+Re-dosing buys time. It does not buy depth and it does not buy a target.
+
+**B CNS re-scored — it improves materially and it does not close.** At burden 1e8, 90th percentile:
+
+| configuration | requirement | budget |
+|---|---|---|
+| stored: systemic once at 0.99, window 50 | 0.19/day | OK |
+| systemic twice, dose doubled | 0.10/day | **refused**, IMMUNE_MEDIATED 1.911 |
+| systemic twice at 0.70 each | 0.13/day | **refused**, 1.351 |
+| intraventricular construct added at 0.30 | 0.13/day | **refused**, 1.246 |
+| dose **moved** systemic 0.30 + intraventricular 0.70 | **0.13/day**, day 108.6, 23 of 23 | OK, 0.966 |
+
+Best affordable **0.13 against the 0.119 floor** — 1.46× better than stored, 1.09× short instead of 1.6×.
+**Still open.** The immune axis saturates at a total construct dose of about 0.70, because depleting CD19/CD20
+depletes normal B cells — the construct's own on-target mechanism. Moving dose from the systemic route to the
+intraventricular one is free on that axis until CNS_LOCAL takes over above ~0.70.
+
+**A closure was found and is refused.** Adding a 1.5× multiplier to the intraventricular anti-CD20 antibody
+closes the row outright (0.09/day, day 113.1, 23 of 23, every budget inside). **Not taken**: that potency *is*
+the measured canine B-cell depletion rate of 0.099/day, and multiplying a measured rate to make a row close is
+tuning an input to force a closure. The antibody's real lever is its **duty** (2/7, ~1 day of CSF coverage per
+dose), and the human anchor is a twice-weekly schedule, so 2/7 is already *at* the documented frequency.
+
+**One reading corrected in the same pass.** I recorded that the intrathecal pump "buys nothing" because raising
+it 0.095 → 0.306 → 1.00 left the requirement at 0.13. True upward, false downward: setting it to **zero** moves
+the row 0.13 → 0.32. **An agent can be saturated and load-bearing at once**; a dose sweep tests one direction
+and a leave-one-out census the other.
+
+**The systemic window, derived.** 50 days is when the looking stopped, not when the cells did. A censored
+observation bounds from below only, so the reading is "≥ 50" — the direction this line already uses, so **no
+currently closing row is at risk** and T systemic's 37.3-day requirement sits below the floor, unaffected. What
+changes is the other direction: a row rejected for needing *more* than 50 days was rejected against a number
+the evidence never asserted.
+
+## M.144 — the reporting gate, and what it makes provisional retroactively
+
+Wes, 2027-01-02: *"Look at your own chat history, there way too much back and forth where you report something
+and then withdraw. Fix it"*. **Eight** withdrawals on this line in one evening — the M.139 monotonicity defect
+(my own sweep artefact), oral cytarabine's marrow charge called unevidenced, the T CNS closure at 0.09, the
+mRNA-transience explanation, the CAMA explanation, the intraventricular load quoted at its token dose, the pump
+called inert, and "pushed" said before the push landed. All four causes were already forbidden. Now **CLAUDE.md
+rule 18**, on every branch: read in full, state which end and which state, compute from the store, run the
+guards that could *contradict* it — and where any is missing, say provisional and name which, in the same
+message.
+
+**Applied retroactively, nothing standing from tonight passes all four**, because the suite has not finished:
+
+| item | status | missing |
+|---|---|---|
+| M.142 T CNS closes, 0.11/day | **provisional** | (d) suite at 65 of 137 |
+| M.141 thresholds 76.7 / 37.3 d | **provisional** | (d) same |
+| M.140 budget repair (brain axis 0.991→0.585) | **provisional** | (a) the 0-of-9 counts read from an abstract; mitigated because M.140 proved the stored rate cancels, so only the counts are load-bearing |
+| M.143 B CNS open at 0.13, 1.5× refused | **provisional** | (a) the twice-weekly intraventricular-rituximab schedule read from an abstract. Direction is safe: reading it in full could only *open* a closure I declined |
+| T systemic MARROW 1.079 | **provisional** | (a) counts read from an abstract; direction runs against the programme, so conservative |
+
+The branch table in CLAUDE.md was also **badly stale** — it named three branches that no longer exist on the
+remote, so rule 1's "read the other branches" would have read nothing. Corrected and propagated to all eleven.
