@@ -12353,3 +12353,34 @@ of which this is one.
 
 COUNTS UNMOVED: 2 unresolvable / 2 by host biology / 1 by harm / 2 not deep enough / 1 by proof / 1 not
 reachable.
+
+## 2027-01-02 18:55 — THE SECOND MEMBER WAS ALREADY BEING GIVEN, AND TWO OF MY FIGURES WERE WRONG
+
+Chased the BCL-XL convergence because this branch already carried a BCL-xL blocker on its forward list
+for an unrelated reason. Read PMID 39898973 (DOI 10.1158/1078-0432.CCR-24-2548) in full, via PubMed.
+
+**Hydroxychloroquine is already in the reported programme.** `durable_regimen` gives it as the only agent
+closing autophagy-independence, and the marrow axis is pinned at exactly 1.00 by temozolomide 0.55 plus
+hydroxychloroquine 0.45. So the programme has been giving **half of a synthetic-lethal pair without the
+other half**, and the pair is one agent away rather than two.
+
+**The binding axis is MARROW, not CNS_LOCAL, and the derate is 0.8696 rather than 0.9524.** Cost 0.1163 of
+0.5582 rather than the 0.039 recorded an hour ago — three times the price. Still above the 0.5814 cliff,
+so no row changes state. I wrote the rule that a filter reading one axis carries the authority of having
+been applied, and then priced this agent on one axis.
+
+**"The covering form costs no derate at all" is withdrawn outright.** Over a real programme the covering
+and the addition cost exactly the same, because what a covering replaces is the radiation, which loads
+nothing on marrow. Dropping the field buys nothing on the axis that sets the price. The earlier figure
+came from pricing the pair with the rest of the programme deleted.
+
+**Two forward routes collapse onto one agent.** Arginine starvation reaches the same state the mitotic
+arrest reaches — CDK2 down, MCL1 down, the cell on BCL-xL alone — so two forward entries with two first
+agents need one second agent. Under this line's rule that a second closer must fail for an unrelated
+reason, they are one route with two front halves, and the shared failure is named: thrombocytopenia is
+BCL-xL's own function in platelets.
+
+**And the in vivo reading I recorded an hour ago is withdrawn.** The volume reduction behind the
+chloroquine pairing is from immune-deficient nude mice. A syngeneic host resupplies arginine through
+macropinocytosis of stromal vesicles, and the syngeneic experiment reports growth reduced rather than
+volume reduced. A dog is a syngeneic host. I took the stronger verb from the weaker model.

@@ -115,6 +115,17 @@ STILL_ASSERTED: dict[str, str] = {
 #: rather than valued, and barred from the in-hand catalogue and the in-hand count.
 FORWARD: dict[str, dict] = {
     "a BCL-xL blocker given with the mitotic arrest (stop, then kill the stopped)": {
+        "*** NOT INDEPENDENT OF THE METABOLIC PAIR, FOUND 2027-01-02 ***":
+            "Arginine starvation reaches THE SAME STATE this entry's arrest reaches: the cycle pause "
+            "drops CDK2, CDK2 drops MCL1 and its S64 phosphorylation, and the cell is left on BCL-xL "
+            "alone -- the identical sentence this entry already uses for the arrest. So the forward "
+            "list holds TWO ROUTES WITH TWO FIRST AGENTS AND ONE SECOND AGENT, and under this line's "
+            "own rule (a second closer must fail for an UNRELATED reason) they are ONE ROUTE WITH TWO "
+            "FRONT HALVES. One correction to the BCL-xL blocker takes both, and the correction is named: "
+            "thrombocytopenia, which this entry already charges at 10 of 26, is BCL-xL's own mechanism "
+            "in platelets and cannot be engineered away at that target. The platelet-sparing degrader "
+            "serves both routes too, so the shared dependency moves from a molecule to a molecule class "
+            "rather than being removed. PMID 39898973, DOI 10.1158/1078-0432.CCR-24-2548, read in full.",
         "why_it_can_be_built": "Both parts exist. The arrest itself strips the cell of MCL-1 and leaves it "
                                "on BCL-xL alone; blocking BCL-xL then took death from 14-95% to 89-100% of "
                                "cells in four lines (PMID 21546570). Navitoclax has been dosed in people and "
@@ -149,6 +160,18 @@ FORWARD: dict[str, dict] = {
         "kept_by": "core/metabolic.py",
     },
     "arginine depletion paired with an autophagy block (starve, then forbid the survival route)": {
+        "*** THE HOST MATTERS AND THE CORRECTION RUNS AGAINST THIS ENTRY ***":
+            "The in vivo evidence for this pairing is in IMMUNE-DEFICIENT NUDE MICE with a nonsyngeneic "
+            "xenograft. A syngeneic host resupplies the starved cell with arginine through "
+            "macropinocytosis of stromal vesicles, and in a syngeneic model the single agent does "
+            "NOTHING (PMID 39898973; PMID 37339179, DOI 10.1158/1078-0432.CCR-22-2642). A DOG IS A "
+            "SYNGENEIC HOST. What partly answers it is that the autophagy block has TWO jobs here rather "
+            "than one -- it forbids the survival route AND blocks the lysosomal step that recycles the "
+            "macropinocytosed vesicles -- so the same member answers both resistance mechanisms. THAT IS "
+            "NOT A SECOND INDEPENDENT CLOSER, IT IS ONE MEMBER DOING TWO JOBS, which is the opposite of "
+            "what this line counts as independence. A SECOND PAIRING EXISTS WITH BETTER IN VIVO "
+            "EVIDENCE (syngeneic, immune-competent, neither agent alone effective) AND ITS SECOND MEMBER "
+            "IS THE BCL-xL BLOCKER THIS LIST ALREADY CARRIES -- see that entry.",
         "why_it_can_be_built": "Both members exist and BOTH ARE ALREADY IN THIS LINE'S CATALOGUE, each "
                                "scored alone and each correctly found inert -- arginine depletion with no "
                                "enterable rate, hydroxychloroquine reaching no claim at all. ADI-PEG20 is "

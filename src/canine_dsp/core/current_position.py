@@ -180,6 +180,8 @@ def _the_two_axes_missed_entirely() -> dict:
     argrate = thm.the_arginine_routes_missing_rate_is_not_missing_it_is_measured_at_zero()
     reaches = thm.which_of_this_lines_closers_reach_the_cells_that_decide_the_row()
     pairneed = thm.what_the_paired_metabolic_route_must_deliver_to_be_worth_keeping()
+    collapse = thm.two_forward_routes_collapse_onto_one_agent_and_the_xenograft_overstated_the_first()
+    marrow_regrade = thm.the_full_programme_marrow_regrading_that_was_named_as_owed()
     hidstate = thm.are_the_hidden_rows_closed_in_the_wrong_state()
     fluidcell = thm.can_a_cell_in_the_fluid_reach_a_deposit_in_tissue()
     localbot = thm.can_the_local_route_close_the_bottom_of_the_brain_tissue_range()
@@ -298,6 +300,10 @@ def _the_two_axes_missed_entirely() -> dict:
             {k: v for k, v in trioargmax.items() if isinstance(v, str)},
         "the_wrong_state_finding_retracted":
             {k: v for k, v in wrongstate.items() if isinstance(v, str)},
+        "the_full_programme_marrow_regrading_that_was_named_as_owed":
+            {k: v for k, v in marrow_regrade.items() if isinstance(v, str)},
+        "two_forward_routes_collapse_onto_one_agent_and_the_xenograft_overstated_the_first":
+            {k: v for k, v in collapse.items() if isinstance(v, str)},
         "what_the_paired_metabolic_route_must_deliver_to_be_worth_keeping":
             {k: v for k, v in pairneed.items() if isinstance(v, str)},
         "which_of_this_lines_closers_reach_the_cells_that_decide_the_row":

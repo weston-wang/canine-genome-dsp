@@ -272,6 +272,8 @@ DECLARED: dict[str, str] = {    "the_verdicts_as_theorems.the_sensitiser_reconci
     "the_verdicts_as_theorems.the_arginine_routes_missing_rate_is_not_missing_it_is_measured_at_zero": "POTENCY_AND_EXPOSURE",
     "the_verdicts_as_theorems.which_of_this_lines_closers_reach_the_cells_that_decide_the_row": "QUIESCENT_FRACTION",
     "the_verdicts_as_theorems.what_the_paired_metabolic_route_must_deliver_to_be_worth_keeping": "POTENCY_AND_EXPOSURE",
+    "the_verdicts_as_theorems.two_forward_routes_collapse_onto_one_agent_and_the_xenograft_overstated_the_first": "POTENCY_AND_EXPOSURE",
+    "the_verdicts_as_theorems.the_full_programme_marrow_regrading_that_was_named_as_owed": "TOXICITY",
     "the_late_cost_priced.the_fractionation_solved": "RADIOSENSITIVITY",
     "the_late_cost_priced.the_operation_scored_in_and_out": "RESIDUAL_BURDEN",
     "the_late_cost_priced.both_readings_of_the_ceiling": "RADIOSENSITIVITY",

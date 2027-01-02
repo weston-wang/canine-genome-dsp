@@ -5067,13 +5067,70 @@ def test_the_paired_routes_requirement_is_computed_from_the_store_and_costs_no_d
         "as a covering the pair must engage no axis above 1.0; if it ever does, the claim that the "
         "covering form is derate-free has to be withdrawn, not softened")
 
-    bound = next(v for k, v in out.items() if "WHAT THE IN VIVO RESULT ACTUALLY BOUNDS" in k)
+    # RE-POINTED 2027-01-02: this guard was written an hour before the reading it defended was
+    # withdrawn, and it asserted "DEMONSTRATED ABOVE GROWTH" -- the exact phrase the withdrawal
+    # removes, because the volume reduction came from an immune-deficient host. The reason that
+    # survives is the narrower one: the in vivo comparison may never be converted into a rate. A
+    # withdrawal quotes what it withdraws, so the phrase is expected to still APPEAR -- marked.
+    bound = next(v for k, v in out.items() if "the_in_vivo_reading_AS_WITHDRAWN" == k)
     assert "comparison is of SIGNS" in bound, (
         "flank tumour volume is not a cell count and the mouse growth rate is not this disease's; "
         "without that the factor of two reads as a measured ratio")
-    assert "DEMONSTRATED ABOVE GROWTH" in bound, (
-        "a volume that falls rather than slows is the whole reason this gap is in magnitude rather than "
-        "direction")
+    assert any("WITHDRAWN" in k and "READING BELOW" in k for k in out), (
+        "the above-growth reading rests on a nonsyngeneic xenograft in an immune-deficient mouse and "
+        "must stay marked as withdrawn; if this mark is ever removed, check whether a syngeneic result "
+        "arrived or whether the withdrawal was simply lost")
     assert "MARROW" in out["owed_and_named_as_unrun"], (
         "the pair is priced against an empty axis; the full-programme marrow re-grading is owed and must "
         "be named rather than assumed free")
+
+
+def test_the_two_forward_pairings_record_that_they_share_their_killing_step():
+    """Why: this line counts a second closer only when it fails for an UNRELATED reason. Two forward
+    entries here reach the same state (MCL1 gone, cell on BCL-xL alone) by different first agents and
+    need the same second agent, so they are not two routes. A guard that only counted forward entries
+    would read the list as having grown when its independence shrank."""
+    from canine_dsp.core import the_evidence_register as reg
+
+    arrest = next(v for k, v in reg.FORWARD.items() if "mitotic arrest" in k)
+    pair = next(v for k, v in reg.FORWARD.items() if "autophagy block" in k)
+
+    shared = [v for v in arrest.values() if isinstance(v, str) and "ONE ROUTE WITH TWO" in v]
+    assert shared, (
+        "The arrest entry no longer records that the metabolic pairing reaches the same state and "
+        "needs the same second agent. If that cross-reference is gone, the forward list reads as two "
+        "independent routes when one correction takes both."
+    )
+    assert "BCL-xL's own mechanism" in shared[0], (
+        "The shared dependency must carry WHY it cannot be engineered away at that target: "
+        "thrombocytopenia is BCL-xL's function in platelets, not an off-target effect."
+    )
+    cross = [v for v in pair.values() if isinstance(v, str) and "BCL-xL BLOCKER THIS LIST ALREADY CARRIES" in v]
+    assert cross, "The metabolic pairing must point at the entry it shares a second agent with."
+
+
+def test_the_metabolic_pairs_in_vivo_evidence_names_the_host_it_was_measured_in():
+    """Why: the pairing's volume-reduction result is from immune-deficient nude mice, and the same
+    group reports that a syngeneic host resupplies arginine so the single agent does nothing there.
+    A dog is syngeneic. Asserting the host is named, rather than asserting any particular verb,
+    survives a better paper arriving."""
+    from canine_dsp.core import the_evidence_register as reg
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    pair = next(v for k, v in reg.FORWARD.items() if "autophagy block" in k)
+    host = [v for v in pair.values() if isinstance(v, str) and "SYNGENEIC HOST" in v]
+    assert host, (
+        "The pairing's entry must say which host its in vivo evidence comes from. Without it the "
+        "xenograft result reads as evidence about a dog."
+    )
+
+    said = thm.what_the_paired_metabolic_route_must_deliver_to_be_worth_keeping()
+    withdrawn = [k for k in said if "WITHDRAWN" in k]
+    assert len(withdrawn) >= 2, (
+        "The 'demonstrated above growth' reading was withdrawn and a withdrawal quotes what it "
+        "withdraws: both the withdrawal block and the preserved original must be present."
+    )
+    assert any("NOTHING PUTS IT ABOVE GROWTH IN AN IMMUNE-COMPETENT ANIMAL" in v
+               for v in said.values() if isinstance(v, str)), (
+        "The withdrawal must state what is no longer established, not merely that something changed."
+    )

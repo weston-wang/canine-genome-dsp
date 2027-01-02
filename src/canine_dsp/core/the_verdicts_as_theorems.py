@@ -7824,8 +7824,8 @@ def the_interstitial_route_scored_against_brain_tissue() -> dict:
 #: 100 rather than 99 because the census function below is itself one of them, and it is reached.
 #: That is the only legitimate reason this number moves; every other movement means a proposition
 #: was added or lost and the census must be re-run rather than the constant edited.
-PUBLIC_THEOREMS = 126
-THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 126
+PUBLIC_THEOREMS = 128
+THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 128
 THEOREMS_STILL_OWED_A_CONSUMER = 0
 
 
@@ -9497,7 +9497,20 @@ def what_the_paired_metabolic_route_must_deliver_to_be_worth_keeping() -> dict:
                 "evidence distinguishes them."),
         },
 
-        "*** WHAT THE IN VIVO RESULT ACTUALLY BOUNDS, AND IT IS A DIRECTION WITH A FACTOR OF TWO TO FIND ***": (
+        "*** THE READING BELOW IS WITHDRAWN 2027-01-02, AN HOUR AFTER IT WAS WRITTEN ***": (
+            "IT TOOK THE STRONGER VERB FROM THE WEAKER MODEL. The volume reduction is from IMMUNE-"
+            "DEFICIENT NUDE MICE CARRYING A NONSYNGENEIC XENOGRAFT. The group that did the BCL-XL work "
+            "states that nonsyngeneic xenografts in immunocompromised mice respond to arginine starvation "
+            "WHERE SYNGENEIC MODELS DO NOT, because the microenvironment resupplies arginine by vesicular "
+            "trafficking -- and their own SYNGENEIC experiment reports the weaker verb, growth REDUCED "
+            "rather than volume reduced (PMID 39898973, DOI 10.1158/1078-0432.CCR-24-2548, read in full). "
+            "A DOG IS A SYNGENEIC HOST WITH FIBROBLASTS. So the pair is above growth in a host without "
+            "the resupply and slows growth in a host with it, and NOTHING PUTS IT ABOVE GROWTH IN AN "
+            "IMMUNE-COMPETENT ANIMAL. The factor-of-two gap stands as a gap; what is withdrawn is that "
+            "its DIRECTION was settled. See two_forward_routes_collapse_onto_one_agent_and_the_xenograft"
+            "_overstated_the_first."),
+
+        "the_in_vivo_reading_AS_WITHDRAWN": (
             "The combination REDUCED tumour volume over 24 days where the control grew and each single "
             "agent did not (P<0.001). A volume that FALLS rather than slows means net kill exceeded net "
             "growth in that model, so the pair is DEMONSTRATED ABOVE GROWTH rather than merely "
@@ -9527,6 +9540,139 @@ def what_the_paired_metabolic_route_must_deliver_to_be_worth_keeping() -> dict:
         "closes_nothing": (
             "No row moves. The pair acquires the inequality it must satisfy, a demonstrated sign on the "
             "right side of it, and a named factor of two between the two."),
+    }
+
+
+def two_forward_routes_collapse_onto_one_agent_and_the_xenograft_overstated_the_first() -> dict:
+    """Chased the BCL-XL convergence because this branch already carries a BCL-xL blocker on its forward
+    list for an unrelated reason. Read the paper in full. Two findings, both against the programme, and
+    one of them withdraws a claim I made an hour ago.
+
+    According to PubMed: PMID 39898973, DOI 10.1158/1078-0432.CCR-24-2548 (Panda et al., Clin Cancer Res
+    2025, PMC11964295, READ IN FULL), with PMID 37339179, DOI 10.1158/1078-0432.CCR-22-2642.
+    """
+    return {
+        "*** THE XENOGRAFT EVIDENCE OVERSTATES THE ARGININE ROUTE IN A HOST WITH A MICROENVIRONMENT ***": (
+            "In the same group's own words: 'Although nonsyngeneic cell lines demonstrate growth "
+            "inhibition following ADI-PEG20 treatment in immunocompromised mice, SYNGENEIC MODELS DO NOT "
+            "due to arginine being provided via noncanonical vesicular trafficking' -- and 'single-agent "
+            "ADI-PEG20 treatment DID NOT HAVE A SIGNIFICANT EFFECT on cell growth in vivo when a "
+            "syngeneic system was used'. The companion paper is explicit: Ass1-knockout cells grew "
+            "robustly through arginine starvation in vivo WHILE ADI-PEG20 REMAINED COMPLETELY LETHAL IN "
+            "VITRO, rescued by coculture with Ass1-competent fibroblasts that donate protein-bound "
+            "arginine through macropinocytosis and lysosomal recycling. A DOG IS A SYNGENEIC HOST WITH "
+            "FIBROBLASTS. So the route is weaker in the animal that matters than in the dish, and the "
+            "direction of the correction is against the programme."),
+
+        "*** WHICH WITHDRAWS THE 'DEMONSTRATED ABOVE GROWTH' READING I RECORDED AN HOUR AGO ***": (
+            "I read the chloroquine pairing's in vivo result -- tumour volume REDUCED, not merely slowed "
+            "-- as a measured sign that the pair exceeds growth. THAT EXPERIMENT WAS IN IMMUNE-DEFICIENT "
+            "NUDE MICE WITH A NONSYNGENEIC XENOGRAFT, which is the model the authors themselves say "
+            "responds to the single agent where a syngeneic one does not. AND THE SYNGENEIC EXPERIMENT "
+            "REPORTS SOMETHING WEAKER IN WORDS: the BCL-XL combination 'reduced tumor growth "
+            "significantly', which is growth reduction rather than regression. I TOOK THE STRONGER VERB "
+            "FROM THE WEAKER MODEL. The honest statement is that the pair beats growth in a host without "
+            "the resupply mechanism, and slows growth in a host with it, and nothing here puts it above "
+            "growth in an immune-competent animal."),
+
+        "*** AND THE SECOND PAIRING NEEDS AN AGENT THIS LINE'S FORWARD LIST ALREADY DEPENDS ON ***": (
+            "Arginine starvation pauses the cell cycle, which drops CDK2, which drops MCL1 and its S64 "
+            "phosphorylation -- leaving the cell on BCL-XL ALONE. Inhibiting BCL-XL then frees BAX and "
+            "BAK to reach the mitochondria and apoptosis follows, up to 90% of cells, synergistic by "
+            "Bliss, and in a SYNGENEIC IMMUNE-COMPETENT model (C57BL/6J, BVM02R rhabdomyosarcoma, 20 "
+            "days, n=6 per arm) the combination reduced growth where NEITHER AGENT ALONE DID, confirmed "
+            "by Ki-67. *** THAT IS THE SAME MECHANISM THIS BRANCH ALREADY CARRIES ON ITS FORWARD LIST "
+            "UNDER 'a BCL-xL blocker given with the mitotic arrest', WHOSE OWN ENTRY READS 'the arrest "
+            "itself strips the cell of MCL-1 and leaves it on BCL-xL alone'. TWO FORWARD ROUTES, TWO "
+            "DIFFERENT FIRST AGENTS, ONE SECOND AGENT, AND THE SAME SENTENCE DESCRIBES BOTH. ***"),
+
+        "*** WHY THAT IS A LOSS AND NOT A GAIN, BY THIS LINE'S OWN RULE ***": (
+            "A second closer earns its keep by failing for an UNRELATED reason. These two do not: they "
+            "share their killing step, so one correction to the BCL-xL blocker takes both. AND THE "
+            "CORRECTION IS NAMED IN THE PAPER: BCL-XL inhibition is limited by THROMBOCYTOPENIA, because "
+            "platelets depend on BCL-XL for survival -- a mechanism toxicity rather than an off-target "
+            "one, so it cannot be engineered away at that target. THE FORWARD LIST LOOKED LIKE IT HELD "
+            "SEVERAL INDEPENDENT ROUTES AND TWO OF THEM ARE ONE ROUTE WITH TWO FRONT HALVES. Applied "
+            "rather than filed, because it reduces what the forward track is worth."),
+
+        "the_way_out_is_already_cited_on_this_branch_and_is_not_free": (
+            "The paper names PROTAC degraders -- DT2216 -- which target BCL-XL for degradation in tumour "
+            "cells while SPARING PLATELETS, in phase 1 as NCT04886622. This branch's arrest entry already "
+            "cites 'a platelet-sparing degrader has a human phase 1'. SO THE SAME ESCAPE HATCH SERVES "
+            "BOTH ROUTES TOO, which does not restore their independence -- it means the shared dependency "
+            "moves from a molecule to a molecule class. Platelet sparing is a property of the DEGRADER'S "
+            "mechanism and not of BCL-XL, which is the same distinction as a liposome's selectivity not "
+            "being a target's."),
+
+        "what_is_still_worth_having_here": (
+            "The syngeneic experiment is BETTER EVIDENCE THAN THE CHLOROQUINE PAIRING'S, because it is "
+            "the model whose resupply mechanism a dog has. And chloroquine turns out to have TWO jobs in "
+            "this system rather than one -- blocking autophagy so the starved cell cannot survive, AND "
+            "blocking the lysosomal step that recycles macropinocytosed vesicles so the microenvironment "
+            "cannot resupply arginine. A SECOND MEMBER THAT ANSWERS TWO RESISTANCE MECHANISMS AT ONCE IS "
+            "WORTH MORE THAN ONE THAT ANSWERS ONE, and it is the only member here that is licensed today."),
+
+        "closes_nothing": (
+            "No row moves. One claim of mine is withdrawn for reading the stronger verb from the weaker "
+            "model, the forward track loses an independent route it appeared to have, and the pairing "
+            "with the better in vivo evidence is the one whose second agent carries a mechanism toxicity."),
+    }
+
+
+def the_full_programme_marrow_regrading_that_was_named_as_owed() -> dict:
+    """Run, because it was named as unrun rather than assumed free. It reverses two of my own figures
+    and finds the thing that matters most about this pairing. Every number below is computed from
+    toxicity.axis_loads and toxicity.derating_required over the reported programme, not typed.
+    """
+    return {
+        "*** THE SECOND MEMBER IS ALREADY IN THE REPORTED PROGRAMME ***": (
+            "HYDROXYCHLOROQUINE IS NOT A NEW AGENT HERE. durable_regimen gives it already, for an "
+            "unrelated reason -- 'the only agent closing autophagy-independence' -- and the marrow axis "
+            "is pinned at EXACTLY 1.00 by temozolomide 0.55 + hydroxychloroquine 0.45. SO THE PROGRAMME "
+            "HAS BEEN GIVING HALF OF A SYNTHETIC-LETHAL PAIR WITHOUT THE OTHER HALF, and the pair is "
+            "ONE AGENT AWAY rather than two. That is the most useful sentence in this whole line of "
+            "work, and it follows from Rule J's object-is-wrong point rather than from any new figure: "
+            "a catalogue that scores agents one at a time cannot notice that it is already giving one "
+            "member of a pair."),
+
+        "*** THE BINDING AXIS IS MARROW, NOT CNS_LOCAL, AND I READ THE WRONG ONE AN HOUR AGO ***": (
+            "Adding arginine depletion to the reported programme gives CNS_LOCAL 1.05 (derate 0.9524) "
+            "and MARROW 1.15 (derate 0.8696). THE BUDGET TAKES THE WORST AXIS, SO THE DERATE IS 0.8696 "
+            "AND NOT 0.9524. Range of admissible alpha kept falls 0.5582 -> 0.4419, A COST OF 0.1163 "
+            "RATHER THAN THE 0.039 I RECORDED. Three times the price. I wrote Rule H -- a filter that "
+            "reads one axis and passes an agent failing on another carries the authority of having been "
+            "applied -- AND THEN PRICED THIS AGENT ON ONE AXIS. The rule was right and writing it down "
+            "did not make me run it."),
+
+        "*** AND 'THE COVERING FORM COSTS NO DERATE AT ALL' IS WITHDRAWN OUTRIGHT ***": (
+            "Computed over a real programme the covering and the addition cost EXACTLY THE SAME, 0.8696 "
+            "both, because what a covering replaces is THE RADIATION -- which sits on CNS_LOCAL and "
+            "SEIZURE and contributes NOTHING TO MARROW, the axis that binds. DROPPING THE FIELD BUYS "
+            "NOTHING ON THE AXIS THAT DECIDES THE PRICE. My earlier figure came from pricing the pair "
+            "with the entire rest of the programme deleted, which is not a programme anybody delivers, "
+            "and this project's own rule says a protocol is scored as one somebody would actually "
+            "deliver rather than as a point sitting exactly on a constraint. A PAIR PRICED IN ISOLATION "
+            "IS PRICED AGAINST AN EMPTY PROGRAMME, WHICH IS A DIFFERENT AND LARGER ERROR THAN PRICING "
+            "IT AGAINST AN EMPTY AXIS -- which is what I had named as the risk."),
+
+        "what_does_not_move": (
+            "0.8696 is still above the 0.5814 cliff below which no admissible alpha closes the row, so "
+            "the axis refuses the addition at neither price and NO ROW CHANGES STATE. The cost tripled "
+            "inside a range where the verdict does not turn on it. Reported because the figure is wrong "
+            "wherever it is read, not because it moves a row."),
+
+        "the_exposed_assumption_is_the_programmes_own": (
+            "durable_regimen already says the marrow axis landing at exactly 1.00 is 'an artefact of "
+            "two round numbers rather than a measured ceiling', and that neither of those two agents "
+            "can be dropped to buy margin. SO THE AXIS THIS PAIRING LOADS IS THE ONE THE PROGRAMME "
+            "ITSELF NAMES AS ITS BINDING CONSTRAINT AND AS ITS LEAST DEFENSIBLE FIGURE AT ONCE. A "
+            "third agent on that axis is charged against a ceiling that is ordinal rather than measured, "
+            "so the 0.1163 is as soft as the 1.00 it is charged against -- in BOTH directions, which is "
+            "why it is recorded rather than swept."),
+
+        "closes_nothing": (
+            "Two of my own figures corrected against me, one claim withdrawn, and one finding that cuts "
+            "the pair's cost of entry in half -- its second member is already being given."),
     }
 
 
