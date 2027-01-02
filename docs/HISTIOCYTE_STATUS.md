@@ -13493,3 +13493,62 @@ a **refused lead with its reason**, not as a forward candidate, because a struct
 measurement.
 
 Theorems 151, live claims 487. Brain tissue and the spine both open.
+
+## 2027-01-03 09:35 — THE SPINE AND FLUID ROWS RE-READ AGAINST EVERYTHING FOUND TODAY
+
+**First, a limit on my own correction, before it reaches these rows.** I was about to extend this
+morning's access correction to the fluid compartment: leptomeningeal small-molecule access is 0.005
+against chloroquine's measured 19–84, which would be a factor of thousands. **That is a category error and
+it is exactly the trap I wrote a rule about this morning.** The parenchymal 0.021 and chloroquine's 19–84
+are both total brain **tissue**:plasma ratios in rat, so that comparison is like for like. The
+leptomeningeal figure is a **fluid**:plasma ratio. CSF is not tissue — it is not acidic and has no
+lysosomal compartment, which is the entire reason a lysosomotropic weak base reaches 19–84 in tissue. A
+base that accumulates in cells does not accumulate in the water around them. **So the class-constant
+correction does not extend to the fluid compartment, and the fluid rows get no relief from it.** The
+favourable finding stops at the compartment boundary, and stating where it stops is worth more than the
+finding.
+
+**The row table, and the spine is not the problem.** Shares of the joint space at the documented window —
+robustness, never a verdict:
+
+| row | share |
+|---|---|
+| fluid inside the skull, deposits visible | **0.606** (weakest) |
+| spine, deposits visible | 0.792 |
+| fluid inside the skull, nothing visible | 0.879 |
+| brain tissue | 0.905 |
+| spine, nothing visible | **0.925** (strongest) |
+
+**Spine with nothing visible is the strongest row in the table, above brain tissue.** So the spine is not
+where this line is weak. The two weakest rows are both the **visible-deposit** strata of the two fluid
+compartments, which is a statement about burden rather than about any agent.
+
+**And today's antagonism lands on the weakest row, which I had not connected.** The fluid rows take
+leptomeningeal access, and that is the compartment where the clodronate / anti-CD47 pair lives. There it
+contributes 0.01880/day — **15.6% of that compartment's non-gated kill and 77% of the daily bar** — with
+one member depleting the effector cell the other requires, summed as independent. **So the weakest row in
+the whole table draws a sixth of its non-gated kill from a pair that opposes itself.** Today's pair probe
+did not open a row; it landed on the row that was already weakest, which is where an understated shortfall
+does most harm. That connection existed all day and I made it only on re-reading the table — which is the
+argument for re-running an old row against new findings rather than assuming a finding announces which
+rows it touches.
+
+**What actually decides the weakest row, and it is not anything found today.** The stress test names its
+own dominant unknown: alpha, the radiosensitivity, "moves the share by 0.93 between its bottom and top
+third". **The weakest row is a radiosensitivity row, not a drug-access row, and a whole day of access and
+antagonism work does not touch its binding quantity.** That is the honest close of this re-run: the access
+correction stops at the compartment boundary, the antagonism enlarges the gap without changing what the
+row turns on, and the quantity that decides it is the same one the sensitiser axis was built to attack
+this morning — which was then refused because radiation is division-gated. **The two ends of the day meet
+on the same row and neither reaches it.**
+
+**One older correction on this row, re-read and confirmed.** The spine's share of active marrow was
+carried as a human 0.25–0.50 and has been re-derived for a dog as 0.10–0.333, because the human figure
+counts the spine against a pool with the limb shafts removed as fatty, and in an adult dog they are not.
+The module records that a non-large breed has proportionally shorter limb bones, which would move the
+spinal share back **up**, and that no canine figure for that scaling exists in any language searched — so
+the derived range "is the favourable direction for a small dog and should not be read at its floor." That
+is the patient definition narrowing a range against the programme and being named rather than applied,
+which is the correct handling, and it is why the spinal field is affordable at all.
+
+Theorems 152, live claims 488. Brain tissue and the spine both open.

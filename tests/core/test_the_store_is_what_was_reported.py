@@ -6378,3 +6378,59 @@ def test_a_sensitiser_is_scored_against_its_partners_gate_and_not_against_the_ba
         "both lines adopted a within-axis pair probe today on the basis of two same-axis antagonisms; "
         "this synergy crosses axes and would have been missed, which qualifies the heuristic"
     )
+
+
+def test_the_access_correction_stops_at_the_fluid_compartment_boundary():
+    """Why: I was about to extend the parenchymal access correction to the fluid compartment, where it
+    would have read as a factor of thousands. The leptomeningeal figure is a FLUID:plasma ratio and the
+    figure I compared it against is a TISSUE:plasma ratio — the same two-quantities-one-name trap I
+    wrote a rule about the same morning. This guard stops the favourable finding crossing the boundary."""
+    from canine_dsp.core import catalogue as cat
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    paren, lepto = cat.COMPARTMENTS[0], cat.COMPARTMENTS[1]
+    assert cat.SMALL_MOLECULE_ACCESS[lepto] < cat.SMALL_MOLECULE_ACCESS[paren], (
+        "the fluid figure is the smaller of the two, which is what makes the cross-quantity comparison "
+        "look dramatic and is exactly why it must not be made"
+    )
+    said = thm.the_spine_and_fluid_rows_re_read_against_everything_found_today()
+    joined = " ".join(v for v in said.values() if isinstance(v, str))
+    assert "THAT IS A CATEGORY ERROR" in joined, (
+        "the limit on my own correction has to be the first thing in the record, or the correction "
+        "reaches the rows where it would do the most damage"
+    )
+    assert "THE FLUID ROWS GET NO RELIEF FROM IT" in joined, (
+        "a base that accumulates in cells does not accumulate in the water around them; CSF is not "
+        "acidic and has no lysosomal compartment, which is the whole mechanism behind the tissue figure"
+    )
+    assert "NOT A DRUG-ACCESS ROW" in joined, (
+        "the weakest row's dominant unknown is radiosensitivity, so a day of access and antagonism work "
+        "does not touch what decides it -- that must be said plainly or the work reads as progress on it"
+    )
+
+
+def test_the_spine_is_not_the_weakest_row_and_the_record_says_which_is():
+    """Why: the spine was carried as an open row needing attention. Re-read, spine-with-nothing-visible
+    is the STRONGEST row in the table and the two weakest are the visible-deposit strata of the two
+    fluid compartments — a statement about burden, not about any agent."""
+    from canine_dsp.core import the_cns_stress_test as cst
+
+    wl = cst.the_weakest_link()
+    rows = wl["every_row_at_the_documented_window"]
+    weakest = min(rows, key=rows.get)
+    assert "fluid" in weakest, (
+        f"the weakest row is {weakest}. If a spine row ever becomes weakest, the re-run's conclusion "
+        f"has inverted and the reported position must be rewritten rather than this guard relaxed."
+    )
+    spine_rows = {k: v for k, v in rows.items() if "spine" in k}
+    assert spine_rows, "the spine must keep its own rows; it is scored per stratum, not as one row"
+    assert max(spine_rows.values()) >= max(rows.values()) - 1e-9, (
+        "spine with nothing visible is the strongest row in the table, above brain tissue. The spine is "
+        "not where this line is weak; the visible-deposit strata are."
+    )
+    # and the two weakest must both be the visible-deposit strata, which is the burden statement
+    two_weakest = sorted(rows, key=rows.get)[:2]
+    assert all("visible" in r and "nothing" not in r for r in two_weakest), (
+        f"the two weakest rows are {two_weakest}; both being visible-deposit strata is what makes this "
+        f"a burden finding rather than an agent finding, and it decides which search comes next"
+    )

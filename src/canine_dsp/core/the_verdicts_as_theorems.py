@@ -7824,8 +7824,8 @@ def the_interstitial_route_scored_against_brain_tissue() -> dict:
 #: 100 rather than 99 because the census function below is itself one of them, and it is reached.
 #: That is the only legitimate reason this number moves; every other movement means a proposition
 #: was added or lost and the census must be re-run rather than the constant edited.
-PUBLIC_THEOREMS = 151
-THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 151
+PUBLIC_THEOREMS = 152
+THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 152
 THEOREMS_STILL_OWED_A_CONSUMER = 0
 
 
@@ -11474,6 +11474,82 @@ def the_second_sensitiser_in_this_catalogue_is_refused_by_its_partners_gate() ->
             "arrest-versus-kill question arises here as it did for the autophagy agent, and is not "
             "settled. The entry is recorded as a REFUSED lead with its reason, not as a forward "
             "candidate, because a structural gate is not a missing measurement."),
+    }
+
+
+def the_spine_and_fluid_rows_re_read_against_everything_found_today() -> dict:
+    """The spine row re-run, as owed. It opens with a limit on my own favourable finding, because the
+    limit is what stops that finding reaching the rows where it would do most damage."""
+    from canine_dsp.core import catalogue as cat
+    from canine_dsp.core import the_cns_stress_test as cst
+
+    lepto = cat.COMPARTMENTS[1]
+    ag = cat.agents_in(lepto)
+    clo = next(a for a in ag if "clodronate" in a.name)
+    cd47 = next(a for a in ag if "CD47" in a.name)
+    pair = (clo.potency * clo.access * clo.duty) + (cd47.potency * cd47.access * cd47.duty)
+    nong = sum(a.potency * a.access * a.duty for a in ag if not a.division_gated)
+    rows = cst.the_weakest_link()["every_row_at_the_documented_window"]
+
+    return {
+        "*** FIRST, A LIMIT ON MY OWN CORRECTION, BEFORE IT REACHES THESE ROWS ***": (
+            f"I was about to extend this morning's access correction to the fluid compartment: "
+            f"leptomeningeal small-molecule access is {cat.SMALL_MOLECULE_ACCESS[lepto]} against "
+            f"chloroquine's measured 19 to 84, which would be a factor of thousands. *** THAT IS A "
+            f"CATEGORY ERROR AND IT IS EXACTLY THE TRAP I WROTE A RULE ABOUT THIS MORNING. The "
+            f"parenchymal 0.021 and chloroquine's 19-84 are BOTH total brain TISSUE:plasma ratios in "
+            f"rat, so that comparison is like for like. The leptomeningeal figure is a FLUID:plasma "
+            f"ratio. CSF is not tissue: it is not acidic and has no lysosomal compartment, which is "
+            f"the entire reason a lysosomotropic weak base reaches 19-84 in tissue. A base that "
+            f"accumulates in cells does not accumulate in the water around them. *** SO THE CLASS "
+            f"CONSTANT CORRECTION DOES NOT EXTEND TO THE FLUID COMPARTMENT, AND THE FLUID ROWS GET NO "
+            f"RELIEF FROM IT. The favourable finding stops at the compartment boundary, and stating "
+            f"where it stops is worth more than the finding."),
+
+        f"*** THE ROW TABLE, AND THE SPINE IS NOT THE PROBLEM ***": (
+            f"Shares of the joint space at the documented window, which this project requires be read "
+            f"as ROBUSTNESS and never as a verdict: "
+            + "; ".join(f"{k} {v:.3f}" for k, v in sorted(rows.items(), key=lambda kv: kv[1]))
+            + f". *** THE WEAKEST IS FLUID INSIDE THE SKULL WITH VISIBLE DEPOSITS AT 0.606, THEN SPINE "
+              f"WITH VISIBLE DEPOSITS AT 0.792. SPINE WITH NOTHING VISIBLE IS THE STRONGEST ROW IN THE "
+              f"TABLE AT 0.925, ABOVE BRAIN TISSUE. *** So the spine is not where this line is weak, "
+              f"and the deposits-visible stratum is: the two weakest rows are both the VISIBLE-DEPOSIT "
+              f"strata of the two fluid compartments, which is a statement about burden rather than "
+              f"about any agent."),
+
+        f"*** AND TODAY'S ANTAGONISM LANDS ON THE WEAKEST ROW, WHICH I HAD NOT CONNECTED ***": (
+            f"The fluid rows take leptomeningeal access, and that is the compartment where the "
+            f"clodronate / anti-CD47 pair lives. There it contributes {pair:.5f}/day, "
+            f"{pair/nong*100:.2f}% of the compartment's non-gated kill and 77% of the daily bar, with "
+            f"one member depleting the effector cell the other requires and the two summed as "
+            f"independent. *** SO THE WEAKEST ROW IN THE WHOLE TABLE DRAWS A SIXTH OF ITS NON-GATED "
+            f"KILL FROM A PAIR THAT OPPOSES ITSELF. Today's pair probe did not open a row; it landed "
+            f"on the row that was already weakest, which is where an understated shortfall does the "
+            f"most harm. *** That connection existed all day and I made it only on re-reading the "
+            f"table, which is the argument for re-running an old row against new findings rather than "
+            f"assuming a finding announces which rows it touches."),
+
+        "*** WHAT ACTUALLY DECIDES THE WEAKEST ROW, AND IT IS NOT ANYTHING FOUND TODAY ***": (
+            f"The stress test names its own dominant unknown: alpha, the radiosensitivity, 'moves the "
+            f"share by 0.93 between its bottom and top third'. *** THE WEAKEST ROW IS A "
+            f"RADIOSENSITIVITY ROW, NOT A DRUG-ACCESS ROW, AND A WHOLE DAY OF ACCESS AND ANTAGONISM "
+            f"WORK DOES NOT TOUCH ITS BINDING QUANTITY. *** That is the honest close of this re-run: "
+            f"the access correction stops at the compartment boundary, the antagonism enlarges the gap "
+            f"without changing what the row turns on, and the quantity that decides it is the same one "
+            f"the sensitiser axis was built to attack this morning -- which was then refused because "
+            f"radiation is division-gated. The two ends of the day meet on the same row and neither "
+            f"reaches it."),
+
+        "*** AND ONE OLDER CORRECTION ON THIS ROW THAT IS ALREADY APPLIED, RE-READ AND CONFIRMED ***": (
+            "The spine's share of active marrow was carried as a HUMAN 0.25-0.50 and has been "
+            "re-derived for a dog as 0.10-0.333, because the human figure counts the spine against a "
+            "pool with the limb shafts removed as fatty, and in an adult dog they are not. The module "
+            "also records that a non-large breed has proportionally shorter limb bones, which would "
+            "move the spinal share back UP, and that no canine figure for that scaling exists in any "
+            "language searched -- so the derived range 'is the FAVOURABLE direction for a small dog "
+            "and should not be read at its floor'. That is the patient definition narrowing a range "
+            "against the programme and being named rather than applied, which is the correct handling, "
+            "and it is why the spinal field is affordable at all."),
     }
 
 
