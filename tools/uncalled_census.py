@@ -182,6 +182,7 @@ _M146_GUARD = (
 )
 
 DECLARED = {
+    "the_requirement_is_a_curve_and_the_budget_gate_did_not_run": _M146_GUARD,
     "the_row_reduces_to_a_boolean_and_an_access_figure_and_two_numbers_were_withdrawn": _M146_GUARD,
     "the_survival_protein_question_is_answered_and_the_candidate_is_unscored": _M146_GUARD,
     "the_routes_collapse_into_five_and_the_CD47_candidate_is_not_a_sixth": _M146_GUARD,

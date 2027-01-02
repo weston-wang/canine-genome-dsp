@@ -9475,3 +9475,88 @@ what happens if the antigen-directed agents fail, which is E7's conjunction.
 excluded at, and inside what any BH3-pathway agent with real activity would deliver. The row turns on **one
 boolean -- is the agent a P-gp substrate -- and one access figure -- does it reach the intact compartment**. Both
 unmeasured for this compound. Not claimed: that the row closes, or that anything has been shown to meet 0.0134.
+
+## M.221 -- the requirement is a curve in two quantities, not a number
+
+Stored as `lymphoma_the_requirement_is_a_curve.py`, one guard. Row open at M.147, open now. Nothing scored, and
+**the budget gate did not execute for this candidate** -- named below rather than counted.
+
+### The access question is answered by a route the programme already pays for
+
+M.220 left the row turning on a boolean and an access figure, and the access half resisted every proxy search: no
+measured CNS concentration exists for any BCL-xL-directed agent, and the only thing found was a 2026 senolytics
+review naming "the identification of senolytic agents with effective central nervous system penetration" as an
+open challenge of the field (according to PubMed, [PMID 41565079](https://doi.org/10.1016/j.arr.2026.103029)) --
+a review, so second-hand, and a statement of difficulty rather than a measurement. Unfavourable, recorded, not a
+number.
+
+But this row's programme **already gives a continuous intrathecal pump and an intraventricular antibody**. For an
+agent given by that route access is 1.0 by construction and the barrier question does not arise -- the delivery
+axis used as the project instruction intends, since it is the budget and not potency that binds here. And M.211
+had already measured that CNS_LOCAL is not the binding axis at the stored doses, so there was headroom to test.
+
+### The failure region, computed rather than sampled
+
+With the global rate pinned at the floor and access fixed at 1.0, the verdict is a function of exactly two
+quantities. Largest CNS_LOCAL load tolerated, by 25-iteration bisection at each kill:
+
+| candidate kill /day | 0.0134 | 0.020 | 0.050 | 0.100 | 0.200 | ≥0.500 |
+|---|---|---|---|---|---|---|
+| tolerates load up to | none | 0.4844 | 0.8514 | 1.3446 | 2.2901 | >3.0 |
+
+Inverted, which is the decision-relevant direction:
+
+| CNS_LOCAL load | what it is | kill needed /day |
+|---|---|---|
+| 0.00 | M.220's best case | **0.0134** |
+| 0.60 | the stored intrathecal cytarabine charge (ASSUMED) | **0.03004** |
+| 0.63 | Nordic randomised series, implied (ABSTRACT_ONLY) | 0.03255 |
+| 0.84 | 14-adult series, implied (ABSTRACT_ONLY) | 0.04915 |
+| 2.01 | 33-patient prospective series, implied (ABSTRACT_ONLY) | 0.17028 |
+
+At zero charge this bisection returns 0.0134, **reproducing M.220's independently-bisected figure exactly** --
+two different bisections over two different parameters agreeing at their shared corner.
+
+**And that corrects M.220's framing.** M.220 reported "clears iff the agent delivers about 0.0134/day", labelled a
+best case because the candidate was charged nothing. The label was right and the framing was still misleading:
+0.0134 is the zero-harm **end of a trade-off**, not a requirement. Against a realistic chronic intrathecal charge
+the requirement is 0.030–0.049/day. Reading a trade-off at its free end is the same defect as reading a bound at
+its flattering end. The requirement is the curve.
+
+### Where that leaves the row
+
+A requirement of 0.030–0.049/day sits **inside the range this catalogue's agents actually deliver**:
+hydroxychloroquine 0.0852 (excluded on efflux), the engager 0.0800, the persistence construct 0.0595, M.213's
+whole antigen-independent total 0.0409. Every previous brief asked for more than anything available. **This is the
+first time the row's requirement has landed inside what the model's own agents produce.** Not a closure and not
+reported as one: nothing has been shown to meet it, and both deciding quantities are unmeasured for this compound.
+
+**The failure mechanism is the derate, not a budget veto.** Above the boundary the row loses both lineages rather
+than being refused on affordability: the candidate's own harm de-rates the programme's other agents until their
+delivered kill falls short — M.181's tail operating at the decision boundary. A kill failure caused by harm is a
+different object from an affordability refusal, and here it bites first.
+
+### Rule 18(d): the gate that did not run
+
+`two_phase_budget` returned ok=False with worst_axis "no harm entry" and value **inf** at every load including
+0.0. `budget_ok` prices agents through `M._build(...)` (`lymphoma_clearing_objective.py:114`), which carries its
+own harm registry keyed by agent name; my profile went into `core.lymphoma_toxicity.PROFILES`, which the clearing
+and derate path reads. So the injection reached the path that produced the curve and not the path that prices the
+budget. M.210 recorded that a check which cannot fail is not a check; **this is the mirror, and it is worse,
+because ok=False reads exactly like a real refusal**. Had the verdict wanted a refusal this would have supplied a
+false one at every load.
+
+It is also a finding for any later pass: **the clearing path and the budget gate read two different harm
+registries**, and an agent added to one is invisible to the other. Both correctly refuse to fall open on an
+unknown name — the M.188 rule working twice; the defect is that they are two. The curve above is therefore a
+clearing-path result only, and the closure direction cannot be asserted from it.
+
+### The coupling, third instance and now general — worth more than the candidate
+
+M.207 found that for a barrier-**crossing** small molecule the CNS toxicity *is* the penetration evidence. M.201
+found barrier **opening** is the wrong door for a cell. This finds that **bypassing** the barrier carries the same
+coupling: the route that supplies access charges harm in the same compartment, and the charge is what defeats the
+row. **So on this row, access into the sanctuary and harm in the sanctuary are one variable whether you cross the
+barrier, open it, or go round it.** Three independent routes, one coupling — and that, not any shortage of
+potency, is why this row has outlived every candidate put to it. For searching: an agent is worth pursuing here
+only if its CNS harm is smaller than its kill is large, which is a single ratio and is the first thing to ask.
