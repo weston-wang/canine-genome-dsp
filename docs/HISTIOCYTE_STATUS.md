@@ -12884,3 +12884,43 @@ assumed: I have not read those trials in full. It does not change the verdict, w
 gate.
 
 Theorems 138, live claims 474. Brain tissue and the spine both open.
+
+## 2027-01-03 02:40 — THE DIVISION GATE CENSUSED, AND IT WITHDRAWS MY OWN NIGHT'S PREMISE
+
+`regimen.Agent` carries `division_gated: bool = True`, and its comment records that the default was once
+wrong and made lomustine fail against antigen loss. So the field has been read, corrected and guarded —
+**for a different purpose**. Nothing had ever censused how much of the catalogue's kill it gates. A stored
+flag that is correct, consumed and load-bearing can still never have been asked the question that matters.
+
+**Radiation is one of the gated agents, and that ends the sensitiser question.** The seven gated agents in
+parenchyma are trametinib, the ERK inhibitor, the PI3K/AKT inhibitor, the CSF1R inhibitor, lomustine,
+intrathecal sustained release and **radiation**. Every sensitiser scored tonight multiplies radiation. If
+radiation's kill does not reach a cell that is not dividing, multiplying it leaves the quiescent share
+exactly where it was, at any enhancement and at any selectivity. **Zero times anything is zero.** That is a
+stronger and more general refusal than the enhancement arithmetic, and it withdraws that arithmetic's
+premise: my fold tables priced the enhancement against the whole requirement as though the field reached
+every cell. Those figures are right for the cycling share and overstated for the rest.
+
+**The census, and it is a single-closer finding.** In invaded parenchyma, 15 agents, 8 not division-gated,
+carrying 0.10868 of 0.26232 logs/day. **But 92.0% of that is one agent** — the CD204 cell product at
+0.10000, against 0.00868 for everything else combined, a ratio of **11.5 to one**. Everything else
+non-gated sits in the thousandths: hydroxychloroquine, parthenolide, sulfasalazine, a lipophilic statin,
+liposomal clodronate, anti-CD47, anti-PD-1. **The quiescent population has exactly one meaningful closer in
+this catalogue.**
+
+**And it is the agent under the most correction on this line.** That one closer is the product whose class
+safety anchor measured the wrong population, whose on-target harm is its own mechanism, and which is
+effector-cell mediated — this row's first structural exclusion, because both open rows already rest on an
+effector product and a second inherits the same suppression gate. A row with a single closer is one
+correction from opening, and this one's single closer has been corrected three times today.
+
+**So the brief was wrong all night.** The specification was "a selective radiosensitiser", refined to "an
+intracellular one". It should be: **an agent that kills a cell which is not dividing, and which is not an
+effector product.** A sensitiser cannot be that by construction — it has no kill of its own and inherits
+the gating of whatever it multiplies. The metabolic pairing is interesting for exactly this reason and not
+the one I had been giving: hydroxychloroquine is already flagged not division-gated, and starvation plus an
+autophagy block kills through a dependency a resting cell still has. **Whether arginine depletion is gated
+is not in the catalogue at all** — it has no entry, which is the gap the forward list exists to hold. That
+is the next thing to establish, and it decides whether this row has a second closer or one.
+
+Theorems 139, live claims 475. Brain tissue and the spine both open.

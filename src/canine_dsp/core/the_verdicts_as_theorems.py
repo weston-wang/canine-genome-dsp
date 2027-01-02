@@ -7824,8 +7824,8 @@ def the_interstitial_route_scored_against_brain_tissue() -> dict:
 #: 100 rather than 99 because the census function below is itself one of them, and it is reached.
 #: That is the only legitimate reason this number moves; every other movement means a proposition
 #: was added or lost and the census must be re-run rather than the constant edited.
-PUBLIC_THEOREMS = 138
-THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 138
+PUBLIC_THEOREMS = 139
+THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 139
 THEOREMS_STILL_OWED_A_CONSUMER = 0
 
 
@@ -10557,6 +10557,76 @@ def a_division_gated_sensitiser_trades_selectivity_against_coverage_one_for_one(
             "RECORDED AS UNRESOLVED RATHER THAN ASSUMED: I have not read these trials in full and do "
             "not know why the programme stopped, so no conclusion about abandonment is entered. It "
             "does not change the verdict, which rests on the division gate and not on the history."),
+    }
+
+
+def the_division_gate_censused_across_the_whole_catalogue() -> dict:
+    """Run after the pyrimidine refusal, on a flag the model has carried all along. It answers the
+    sensitiser question more sharply than any enhancement figure, and it withdraws the premise of my
+    own night's arithmetic."""
+    from canine_dsp.core import catalogue as cat
+
+    out = {}
+    for comp in cat.COMPARTMENTS:
+        ag = cat.agents_in(comp)
+        free = [a for a in ag if not a.division_gated]
+        tot = sum(a.effective_kill for a in ag)
+        fr = sum(a.effective_kill for a in free)
+        cell = max(free, key=lambda a: a.effective_kill)
+        out[comp] = (len(ag), len(free), tot, fr, cell.name, cell.effective_kill)
+
+    comp = cat.COMPARTMENTS[0]
+    n, nfree, tot, fr, top, topk = out[comp]
+    rest = fr - topk
+
+    return {
+        "*** THE FLAG WAS ALREADY THERE, WHICH IS WHY NOBODY LOOKED ***": (
+            "regimen.Agent carries `division_gated: bool = True` and its comment records that the "
+            "default was ONCE WRONG and made lomustine fail against antigen loss. So the field has "
+            "been read, corrected and guarded -- FOR A DIFFERENT PURPOSE. Nothing had ever censused "
+            "HOW MUCH OF THE CATALOGUE'S KILL IT GATES. A stored flag that is correct, consumed and "
+            "load-bearing can still have never been asked the question that matters (Rule P's shape, "
+            "in a boolean that is right rather than one that is wrong)."),
+
+        f"*** AND RADIATION IS ONE OF THE GATED AGENTS, WHICH ENDS THE SENSITISER QUESTION ***": (
+            "The seven gated agents in parenchyma are trametinib, the ERK inhibitor, the PI3K/AKT "
+            "inhibitor, the CSF1R inhibitor, lomustine, INTRATHECAL SUSTAINED RELEASE and RADIATION. "
+            "*** EVERY SENSITISER SCORED TONIGHT MULTIPLIES RADIATION. IF RADIATION'S KILL DOES NOT "
+            "REACH A CELL THAT IS NOT DIVIDING, THEN MULTIPLYING IT LEAVES THE QUIESCENT SHARE "
+            "EXACTLY WHERE IT WAS, AT ANY ENHANCEMENT AND AT ANY SELECTIVITY. Zero times anything is "
+            "zero. *** That is a stronger and more general refusal than the enhancement arithmetic I "
+            "spent the night on, and IT WITHDRAWS THAT ARITHMETIC'S PREMISE: my fold tables priced the "
+            "enhancement against the WHOLE requirement as though the field reached every cell. The "
+            "figures are right for the cycling share and overstated for the rest."),
+
+        f"*** THE CENSUS, AND IT IS A SINGLE-CLOSER FINDING OF THE KIND THIS PROJECT DEMANDS ***": (
+            f"In invaded parenchyma: {n} agents, {nfree} NOT division-gated, carrying {fr:.5f} of "
+            f"{tot:.5f} logs/day. *** BUT {topk/fr:.1%} OF THAT IS ONE AGENT -- {top} at {topk:.5f}, "
+            f"against {rest:.5f} for everything else combined, a ratio of {topk/rest:.1f} TO ONE. "
+            f"THE QUIESCENT POPULATION HAS EXACTLY ONE MEANINGFUL CLOSER IN THIS CATALOGUE. *** "
+            f"Everything else non-gated sits in the thousandths: hydroxychloroquine, parthenolide, "
+            f"sulfasalazine, a lipophilic statin, liposomal clodronate, anti-CD47, anti-PD-1."),
+
+        "*** AND IT IS THE AGENT UNDER THE MOST CORRECTION ON THIS LINE ***": (
+            "The one closer is the CD204 cell product: the agent whose class safety anchor was found "
+            "to have measured the wrong population (clodronate liposomes DO NOT deplete microglia, so "
+            "the anchors cover only recoverable populations), whose on-target harm is its own "
+            "mechanism, and which is EFFECTOR-CELL MEDIATED -- this row's first structural exclusion, "
+            "because both open rows already rest on an effector product and a second inherits the "
+            "same suppression gate. *** A ROW WITH A SINGLE CLOSER IS ONE CORRECTION FROM OPENING, "
+            "AND THIS ONE'S SINGLE CLOSER HAS BEEN CORRECTED THREE TIMES TODAY. ***"),
+
+        "*** SO THE BRIEF WAS WRONG ALL NIGHT, AND THIS IS THE CORRECTION ***": (
+            "The specification was 'a selective radiosensitiser', refined to 'an intracellular one'. "
+            "*** IT SHOULD BE: AN AGENT THAT KILLS A CELL WHICH IS NOT DIVIDING, AND WHICH IS NOT AN "
+            "EFFECTOR PRODUCT. *** A sensitiser cannot be that by construction, because it has no "
+            "kill of its own and inherits the gating of whatever it multiplies. The metabolic pairing "
+            "is interesting for precisely this reason and not for the reason I had been giving: "
+            "hydroxychloroquine is already flagged NOT division-gated, and starvation plus an "
+            "autophagy block kills through a dependency a resting cell still has. WHETHER ARGININE "
+            "DEPLETION IS GATED IS NOT IN THE CATALOGUE AT ALL -- it has no entry, which is the gap "
+            "the forward list exists to hold. THAT IS THE NEXT THING TO ESTABLISH, and it decides "
+            "whether this row has a second closer or one."),
     }
 
 

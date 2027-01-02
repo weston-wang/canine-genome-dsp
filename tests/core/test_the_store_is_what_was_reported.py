@@ -5760,3 +5760,49 @@ def test_the_division_gated_sensitiser_is_refused_by_a_ceiling_and_not_by_a_miss
         "I did not read those trials in full, so no conclusion about why the programme stopped may "
         "stand in the record as though it had been established"
     )
+
+
+def test_the_quiescent_population_has_one_closer_and_the_record_says_so():
+    """Why: this project requires a row with a single closer to be named as one, because it is one
+    correction from opening. Recomputed from the catalogue so the claim cannot drift from the store,
+    and it fails if a second non-gated agent ever becomes material -- which would be good news that
+    must not pass silently."""
+    from canine_dsp.core import catalogue as cat
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    comp = cat.COMPARTMENTS[0]
+    agents = cat.agents_in(comp)
+    free = [a for a in agents if not a.division_gated]
+    assert free, "if nothing is non-gated the quiescent share has no closer at all and this is worse"
+
+    total_free = sum(a.effective_kill for a in free)
+    top = max(free, key=lambda a: a.effective_kill)
+    rest = total_free - top.effective_kill
+    assert top.effective_kill > 5.0 * rest, (
+        f"the finding is that one agent carries the quiescent share: {top.name} at "
+        f"{top.effective_kill:.5f} against {rest:.5f} for all others. If this ever fails, a second "
+        f"non-gated agent has become material and the single-closer warning must be re-derived "
+        f"rather than left standing"
+    )
+
+    # radiation must be gated, because the entire sensitiser argument depends on which side it is on
+    rad = [a for a in agents if a.name == "radiation"]
+    assert rad and rad[0].division_gated, (
+        "every sensitiser scored on this row multiplies radiation, so whether radiation's kill "
+        "reaches a non-dividing cell decides whether the axis can touch the quiescent share at all"
+    )
+
+    said = thm.the_division_gate_censused_across_the_whole_catalogue()
+    joined = " ".join(v for v in said.values() if isinstance(v, str))
+    assert "Zero times anything is" in joined, (
+        "the refusal of the sensitiser axis on this row is that it multiplies a gated agent, which "
+        "is more general than any enhancement figure and must not be lost behind the arithmetic"
+    )
+    assert "IT WITHDRAWS THAT ARITHMETIC'S PREMISE" in joined, (
+        "my own fold tables priced the enhancement against the whole requirement as though the field "
+        "reached every cell; a withdrawal quotes what it withdraws"
+    )
+    assert "AN AGENT THAT KILLS A CELL WHICH IS NOT DIVIDING" in joined, (
+        "the corrected specification has to travel with the census, or the next session resumes "
+        "searching for a better sensitiser"
+    )
