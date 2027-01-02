@@ -156,6 +156,11 @@ def _the_two_axes_missed_entirely() -> dict:
     senoreach = thm.the_senolytics_brain_reach_derived()
     mortgate = thm.the_mortality_gate_checked_for_the_shape_that_hid_it_elsewhere()
     bothread = thm.the_cliff_table_at_both_cells_lost_readings()
+    doseside = thm.which_side_of_the_dose_each_harm_rate_WAS_MEASURED_ON()
+    gradient = thm.the_centre_to_periphery_gradient_applied_to_this_branch()
+    whichend = thm.which_end_of_the_brain_rows_pair_suffices_alone()
+    spinecover = thm.does_the_consolidation_cover_the_spine_or_only_the_skull()
+    limits = thm.which_open_rows_are_agent_limited_and_which_are_budget_limited()
     hidstate = thm.are_the_hidden_rows_closed_in_the_wrong_state()
     fluidcell = thm.can_a_cell_in_the_fluid_reach_a_deposit_in_tissue()
     localbot = thm.can_the_local_route_close_the_bottom_of_the_brain_tissue_range()
@@ -274,6 +279,16 @@ def _the_two_axes_missed_entirely() -> dict:
             {k: v for k, v in trioargmax.items() if isinstance(v, str)},
         "the_wrong_state_finding_retracted":
             {k: v for k, v in wrongstate.items() if isinstance(v, str)},
+        "which_open_rows_are_agent_limited_and_which_are_budget_limited":
+            {k: v for k, v in limits.items() if isinstance(v, str)},
+        "does_the_consolidation_cover_the_spine_or_only_the_skull":
+            {k: v for k, v in spinecover.items() if isinstance(v, str)},
+        "which_end_of_the_brain_rows_pair_suffices_alone":
+            {k: v for k, v in whichend.items() if isinstance(v, str)},
+        "the_centre_to_periphery_gradient_applied_to_this_branch":
+            {k: v for k, v in gradient.items() if isinstance(v, str)},
+        "which_side_of_the_dose_each_harm_rate_was_measured_on":
+            {k: v for k, v in doseside.items() if isinstance(v, str)},
         "the_cliff_table_at_both_cells_lost_readings":
             {k: v for k, v in bothread.items() if isinstance(v, str)},
         "the_mortality_gate_checked_for_the_shape_that_hid_it_elsewhere":

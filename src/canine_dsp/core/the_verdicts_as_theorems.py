@@ -7808,8 +7808,8 @@ def the_interstitial_route_scored_against_brain_tissue() -> dict:
 #: 100 rather than 99 because the census function below is itself one of them, and it is reached.
 #: That is the only legitimate reason this number moves; every other movement means a proposition
 #: was added or lost and the census must be re-run rather than the constant edited.
-PUBLIC_THEOREMS = 102
-THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 102
+PUBLIC_THEOREMS = 107
+THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 107
 THEOREMS_STILL_OWED_A_CONSUMER = 0
 
 
@@ -7931,6 +7931,297 @@ def the_cliff_table_at_both_cells_lost_readings() -> dict:
 
         "the_cliffs": {"favourable": {k: round(v, 3) for k, v in fav.items()},
                        "unfavourable": {k: round(v, 3) for k, v in unf.items()}},
+    }
+
+
+def which_side_of_the_dose_each_harm_rate_WAS_MEASURED_ON() -> dict:
+    """Relayed check: a harm rate measured BELOW a dose ceiling, applied at or above it, is a FLOOR on
+    risk read as a value -- the flattering error. Run here it is not one entry, it is the record.
+    """
+    import dataclasses
+
+    from . import toxicity
+
+    fields = [f.name for f in dataclasses.fields(toxicity.PROFILES["radiation"])]
+    return {
+        "*** THE PROFILE RECORD HAS NO FIELD FOR THE DOSE ITS RATE WAS MEASURED AT ***": (
+            f"ToxicityProfile carries {fields}. SPECIES IS RECORDED AND DOSE LEVEL IS NOT. "
+            "dose_limiting_event names the EVENT, not where the measurement sat relative to the "
+            "ceiling, so for all 28 profiles the ledger cannot tell a rate measured below the dose "
+            "ceiling from one measured at it. This is not a wrong entry, it is a missing dimension, "
+            "and it joins this branch's own family -- no duration term, no half-life field, no "
+            "multiplicative term, no spatial term, and now no dose-level term. FIVE MISSING "
+            "DIMENSIONS IN ONE LEDGER IS A PROPERTY OF THE LEDGER."),
+
+        "THE_DIRECTION_AND_IT_IS_THE_FLATTERING_ONE": (
+            "A rate measured below the ceiling and applied at or above it UNDER-charges, so the absent "
+            "field biases every such agent towards affording its place in the programme. The harm of "
+            "the absence is therefore not symmetric, and a census of entries cannot fix it because "
+            "there is nowhere for the answer to go."),
+
+        "WHERE_THIS_LINE_GETS_IT_RIGHT_AND_WHY_THAT_IS_THE_ARGUMENT": (
+            "The one quantity on this line that DOES carry its dose scope keeps it IN THE NAME OF THE "
+            "CONSTANT, outside the profile table: NORMAL_MARROW_MULTIPLIER_WITHIN_THE_TESTED_WINDOW "
+            "against CLASS_AT_MTD_MARROW, swept between the tested window and the class at its maximum "
+            "tolerated dose beyond nine days. That is the correct treatment AND IT WORKS ONLY BECAUSE "
+            "IT SITS OUTSIDE THE TABLE. So the repair is a field, not a comment."),
+
+        "NOT_CLAIMED": (
+            "WHICH entries are affected is NOT established here. The dose side is absent from the "
+            "RECORD, which is what stops the computation reading it; whether each rate's dose level is "
+            "documented in prose somewhere on this branch is a separate question and is not answered "
+            "by this census. Saying otherwise would be calling a figure missing without searching the "
+            "whole branch, which this session has already got wrong four times tonight."),
+
+        "the_fields": tuple(fields),
+    }
+
+
+def the_centre_to_periphery_gradient_applied_to_this_branch() -> dict:
+    """Relayed measurement: in resected human brain tumour, doxorubicin was 3730 at the centre against
+    360 at the periphery in one patient and 310 against 110 in another -- TEN-FOLD AND THREE-FOLD, in
+    patients, in the compartment at issue. So any access or kill figure read from a tumour's CENTRE
+    overstates the periphery by three to ten fold, and the periphery is the invading edge.
+
+    Censused here. NO VERDICT ON THIS BRANCH IS INFLATED BY IT, and the reason matters more than the
+    result: the two figures that would be are both kept out of the computation already.
+    """
+    lo_fold, hi_fold = 3.0, 10.0
+    margin = (19.0, 96.0)
+    return {
+        "*** THE CENSUS: TWO FIGURES ON THIS BRANCH COME FROM A RESECTED MASS, NEITHER IS SCORED ***": (
+            "(1) presentation.CHLORAMBUCIL_GLIOMA_INTRATUMOURAL, 0.37 intratumoural:serum in canine "
+            "glioma, n=8, range 0-178% (PMID 29775768) -- recorded expressly as the wrong tumour, the "
+            "wrong drug and the wrong barrier state, with evidence.py machinery built BECAUSE it was "
+            "very nearly misread once. It reaches no verdict. (2) The abemaciclib tier's human "
+            "brain-tumour TISSUE exposure at 19-96x the CDK4/6 IC50 -- a forward plan, not a verdict, "
+            "and it reaches no verdict either. NOTHING ELSE ON THIS BRANCH TAKES A FIGURE FROM A "
+            "RESECTED MASS: the effector-killing figures come from effectors freshly taken from "
+            "tumour, which is a cell source and not a concentration."),
+
+        "*** WHAT THE GRADIENT DOES TO THE ONE MARGIN THAT LOOKS ENORMOUS ***": (
+            f"At the periphery the abemaciclib tier's {margin[0]:.0f}-{margin[1]:.0f}x becomes "
+            f"{margin[0] / hi_fold:.1f}-{margin[1] / lo_fold:.0f}x. IT STILL CLEARS ONE AT EVERY FOLD, "
+            "so the tier survives -- but its low end goes from nineteen-fold to UNDER TWO-FOLD, which "
+            "is the difference between a margin nobody need check and one that is thin. A figure "
+            "quoted as 19-96x invites exactly the reach this check is about, so the gradient is "
+            "attached to it here rather than left to be rediscovered."),
+
+        "*** AND IT IS THE SAME OBJECT AS THE COVERAGE DENOMINATOR THIS LINE ALREADY REFUSED ***": (
+            "The interstitial route was refused on coverage defined against an MRI-DEFINED target "
+            "volume, with necropsies showing sharp transitions to viable untreated tumour. THE CELLS "
+            "BEYOND WHAT A SCAN DEFINES ARE THE PERIPHERY THESE FIGURES SIT THREE TO TEN FOLD ABOVE. "
+            "So the coverage denominator and the concentration gradient are one defect measured two "
+            "ways, and this line had the first with no number and now has a number for the second."),
+
+        "WHAT_IT_DOES_NOT_LICENCE": (
+            "The gradient is a human, doxorubicin, two-patient measurement and the formulation in that "
+            "trial was LIPOSOMAL, so it cannot serve as an access figure for anything here -- only the "
+            "RATIO travels, and only as a direction with a magnitude. It is not applied to the brain "
+            "row's own threshold, which is derived from radiation physics and carries no tumour "
+            "concentration at all."),
+
+        "*** THE DIVISION TEST RUN ON THIS BRANCH'S OWN PARTITION RATIOS, AND IT SEPARATES THE PAIR ***": (
+            "Relayed test, refined: ASK FIRST WHETHER THE FIGURE IS AN ACCUMULATION OR A FRACTION, because residual blood can pull a tissue value TOWARD plasma but cannot manufacture an accumulation above it -- so only fractions are in the vulnerable class, and 0.60-0.72 are fractions, so they are IN it and pass the test rather than being exempt from it. When a measured brain-to-plasma ratio EQUALS the compartment's blood volume, "
+            "the figure may be residual blood rather than tissue -- found elsewhere at 0.0310 against a "
+            "cerebral blood volume of about the same, with that paper's own Discussion saying so. Run "
+            "here by dividing rather than by reading methods. CEREBRAL BLOOD VOLUME IS ABOUT 0.02-0.05 "
+            "OF BRAIN VOLUME. Selinexor's total brain:plasma of 0.60-0.72 is TWELVE TO THIRTY-SIX TIMES "
+            "that, so residual blood cannot account for it and those are genuinely tissue figures -- "
+            "the test comes back clean and it comes back clean decisively, in one division. AND THE "
+            "SAME DIVISION CONDEMNS THE OTHER HALF OF THAT TABLE: the successor KPT-8602's monkey "
+            "figure of <0.02 sits AT OR BELOW cerebral blood volume, which is consistent with "
+            "essentially no tissue penetration and is exactly why it is already recorded as an upper "
+            "bound rather than a level. One table, one division, two opposite answers, matching what "
+            "its authors designed the pair to do. NOTHING ON THIS BRANCH IS SCORED ON EITHER, so this "
+            "changes no verdict; it removes a candidate explanation rather than a figure."),
+
+        "the_numbers": {"fold_range": (lo_fold, hi_fold),
+                        "cerebral_blood_volume_share": (0.02, 0.05),
+                        "selinexor_brain_to_plasma": (0.60, 0.72),
+                        "abemaciclib_centre": margin,
+                        "abemaciclib_periphery": (round(margin[0] / hi_fold, 1),
+                                                  round(margin[1] / lo_fold, 1))},
+    }
+
+
+def which_end_of_the_brain_rows_pair_suffices_alone() -> dict:
+    """Relayed refinement, and it is sharper than variance: WHEN TWO UNKNOWNS HAVE COMPARABLE SWING,
+    RANK THEM BY WHETHER EITHER END SUFFICES ALONE. Run on this row's suppression-and-persistence pair
+    it does not merely rank them -- it says they are not the same kind of thing.
+    """
+    import math
+
+    from . import radiation_depth as rd
+
+    g = rd.GROWTH_PER_DAY
+    R = WORST_CASE_FIELD_RESIDUAL_LOGS
+    rate_lo, rate_hi = SERIAL_KILLING_TARGETS_PER_EFFECTOR_PER_DAY
+    t_lo, t_hi = ENGRAFTED_PERSISTENCE_DAYS
+
+    def depth(rate: float, fold: float, days: float) -> float:
+        return ((rate / REQUIRED_EFFECTOR_TO_TARGET) / fold / math.log(10) - g) * days
+
+    corners = {
+        f"no suppression, slowest killing, {t_hi:.0f} d": depth(rate_lo, 1.0, t_hi),
+        f"no suppression, fastest killing, {t_lo:.0f} d": depth(rate_hi, 1.0, t_lo),
+        f"at the 187-fold bar, fastest killing, {t_hi:.0f} d": depth(rate_hi, 187.0, t_hi),
+    }
+    return {
+        "*** THEY ARE NOT CO-EQUAL UNKNOWNS: THE SUPPRESSION IS A GATE AND THE PAIR IS INSIDE IT ***": (
+            f"Against the field's worst-case residual of {R} logs. AT NO SUPPRESSION the row closes at "
+            f"the FASTEST measured killing rate at BOTH ends of the persistence prior "
+            f"({corners[f'no suppression, fastest killing, {t_lo:.0f} d']:.1f} logs of depth at the "
+            f"SHORTEST persistence, so persistence is not what is short). AT EITHER MEASURED "
+            "SUPPRESSION BAR -- 187-fold at the floor of the killing rate or 747-fold at its top -- IT "
+            "FAILS AT EVERY COMBINATION of persistence and rate, because the realised kill never "
+            "exceeds growth and no duration multiplies a negative. SO PERSISTENCE BUYS NOTHING ONCE "
+            "THE SUPPRESSION IS PAST ITS BAR, and the thing persistence trades against is the KILLING "
+            "RATE, never the suppression."),
+
+        "*** WHAT THIS REPLACES, AND IT IS A CORRECTION OF EMPHASIS RATHER THAN OF ARITHMETIC ***": (
+            "This line has carried the row as ONE INEQUALITY IN TWO VARIABLES where each buys the "
+            "other -- true, and it obscured that the two variables are a product sitting INSIDE a "
+            "gate that neither of them can open. The earlier framing invited the reading that enough "
+            "persistence could substitute for function at arrival. IT CANNOT, at any value on the "
+            "stored prior. Nothing numerical is withdrawn; the product, the bars and the headroom "
+            "floor all stand."),
+
+        "THE_HONEST_SECOND_GATE": (
+            f"It is NOT that no suppression closes the row. At no suppression and the SLOWEST measured "
+            f"killing rate the depth is {corners[f'no suppression, slowest killing, {t_hi:.0f} d']:.1f} "
+            "logs at the LONGEST persistence -- still failing, because the kill is below growth there "
+            "too. So the row needs the fast end of the measured killing rate AS WELL as a suppression "
+            "below its bar. Two conditions, and only one of them is the unmeasured magnitude."),
+
+        "SO_WHAT_IT_SAYS_TO_SEARCH_FOR": (
+            "ONLY THE SUPPRESSION FOLD. A better persistence figure cannot close this row and neither "
+            "can a longer window, so neither is worth looking for. That is a narrower search than the "
+            "row had before and it points at the one quantity this branch has already recorded as "
+            "underivable on the present record -- which is not progress in the medicine, but it does "
+            "stop three searches that could not have paid."),
+
+        "the_corners": {k: round(v, 2) for k, v in corners.items()},
+    }
+
+
+def does_the_consolidation_cover_the_spine_or_only_the_skull() -> dict:
+    """Wes: close all three lines. This row had NO forward closer of any kind on the record, and the
+    sentence excluding the one candidate was mine: "AN INTRACRANIAL EFFECTOR PRODUCT IS NOT A SPINAL
+    ONE". IT IS ABOUT THE WRONG OBJECT. The product on this branch is INFUSED -- EFFECTORS_PER_KG with
+    a trafficking share whose own declaration reads "the share of an infused effector population that
+    reaches A GIVEN COMPARTMENT". The objection is true of a ventricular port or an intratumoural
+    infusion and says nothing about a population given into the blood.
+    """
+    import math
+
+    R = WORST_CASE_FIELD_RESIDUAL_LOGS
+    residual_cells = 10.0 ** R
+    corners = {}
+    for kg in PATIENT_WEIGHT_KG_RANGE:
+        for share in EFFECTOR_TRAFFICKING_SHARE:
+            arriving = EFFECTORS_PER_KG * kg * share
+            corners[f"{kg:.0f} kg at trafficking {share}"] = round(arriving / residual_cells, 1)
+    worst = min(corners.values())
+
+    return {
+        "*** THE SPINE HAS A FORWARD COVERING AND THE RECORD SAID IT HAD NONE. THE EXCLUSION WAS MINE "
+        "AND IT NAMED THE WRONG DELIVERY ***": (
+            "The spine's threshold EQUALS brain tissue's exactly (0.279) over the same course, so its "
+            f"residual at the unfavourable alpha is the same {R} logs and its consolidation "
+            "requirement is the SAME INEQUALITY, not an analogous one. Nothing needed deriving for the "
+            "spine that was not already derived for the skull."),
+
+        "THE_ARRIVAL_CONDITION_CHECKED_RATHER_THAN_ASSUMED": (
+            f"The requirement holds the measured killing ratio of {RATIO_THE_KILLING_WAS_MEASURED_AT}:1. "
+            f"At the WORST corner of both priors at once -- smallest patient and lowest trafficking "
+            f"share -- the infused dose supplies {worst:.0f}:1 against the residual, so ARRIVAL IS NOT "
+            "THE BINDING TERM AT ANY CORNER and the row is not short of cells. The burden is small "
+            "because the field already took it down; this is the arithmetic of a CONSOLIDATION and not "
+            "of a clearing course."),
+
+        "*** WHAT IT IS WORTH, AND THIS LINE'S OWN RULE SAYS IT IS WORTH LESS THAN IT LOOKS ***": (
+            "It fails for THE SAME REASON as brain tissue -- the suppression gate -- and a second "
+            "covering earns its keep by failing for an UNRELATED reason. So the spine does NOT close "
+            "and neither row gains a closer. WHAT ACTUALLY CHANGES IS THE COUPLING: one unmeasured "
+            "quantity now decides TWO rows instead of one, and the suppression fold is the only thing "
+            "either of them is short of. That concentrates the search; it does not advance it, and "
+            "reporting it as progress in the medicine would be wrong."),
+
+        "THE_TRANSFER_THIS_CARRIES_AND_IT_IS_LABELLED": (
+            "The suppression panel (PubMed 31784984) was measured in BRAIN. Reading it onto cord "
+            "parenchyma is a within-CNS-parenchyma transfer -- narrower than the species transfer this "
+            "route already admits, and still a transfer, so it is written down rather than assumed. "
+            "The trafficking share needs no new label: its own declaration is already scoped to a "
+            "compartment rather than to the skull."),
+
+        "WHAT_IS_NOT_CLAIMED": (
+            "The spinal FIELD's own problems are untouched: no canine craniospinal series exists in any "
+            "language searched, so its feasibility is a planning transfer and its tolerance is a beagle "
+            "LOWEST DOSE TESTED rather than a measured limit. This covering sits beside that, and does "
+            "not repair it."),
+
+        "the_effector_to_target_ratio_at_each_corner": corners,
+    }
+
+
+def which_open_rows_are_agent_limited_and_which_are_budget_limited() -> dict:
+    """Relayed from the lymph node line, whose open row turned out not to be short of agents at all --
+    it was out of toxicity budget on every axis its drug class loads, and at low dose an ADDED agent
+    made the row WORSE, because a present agent occupies budget and de-rates the rest. Asked here, the
+    answer classifies this branch's own rows and names which search each one calls for.
+    """
+    from . import toxicity
+
+    field = toxicity.PROFILES["radiation"]
+    spare = 1.0 - field.budget_fraction
+    competitors = {}
+    for name, pr in toxicity.PROFILES.items():
+        if name == "radiation":
+            continue
+        for axis, frac in ((pr.axis, pr.budget_fraction),
+                           (pr.secondary_axis, pr.secondary_fraction)):
+            if axis is not None and "CNS" in str(axis):
+                competitors[name] = frac
+
+    fits = {n: f for n, f in competitors.items() if f <= spare}
+
+    return {
+        "*** EVERY CNS AGENT IN THIS CATALOGUE IS LOCKED OUT BY THE FIELD, AND THAT IS A STATEMENT "
+        "ABOUT ADDITION AND NOT ABOUT THE AGENTS ***": (
+            f"Radiation occupies {field.budget_fraction:.2f} of the CNS axis, leaving {spare:.2f}. The "
+            f"{len(competitors)} other agents loading that axis ask "
+            f"{min(competitors.values()):.2f} to {max(competitors.values()):.2f}, so "
+            f"{len(fits)} of them fit beside the course. THE ROW IS NOT SHORT OF AGENTS WHILE THE FIELD "
+            "IS GIVEN; it has no room for one."),
+
+        "*** AND IT IS EXACTLY THE REFUSAL I MANUFACTURED TONIGHT, WHICH MAKES THE RELAYED POINT THIS "
+        "BRANCH'S OWN ***": (
+            "I priced the consolidation against what the radiation leaves on normal brain and refused "
+            "it OPEN, BY HARM -- withdrawn within the hour, because the route is a COVERING FOR THE "
+            "REGION WHERE THE FIELD ITSELF FAILS and may REPLACE the thing that fails there. So the "
+            "same arithmetic gives opposite answers on the two readings: as an ADDITION the row is "
+            "budget-limited and no catalogue agent fits; as a REPLACEMENT the field's whole share is "
+            "freed and the budget stops binding altogether. The lymph node line's finding and my "
+            "withdrawn refusal are ONE DEFECT IN TWO REGISTERS."),
+
+        "SO_THE_CLASSIFICATION_HAS_THREE_CATEGORIES_AND_NOT_TWO": (
+            "AGENT-LIMITED: the clear-fluid deposits row, which is not reachable deeply enough by "
+            "anything measured and wants a new agent. BUDGET-LIMITED: any brain row read as an "
+            "ADDITION to the adopted field, where the search should be for dose and schedule rather "
+            "than for molecules. BIOLOGY-LIMITED, and this is where brain tissue and the spine "
+            "actually sit: a covering exists, its arrival holds at every corner, its budget is free "
+            "because it replaces rather than adds, AND IT IS SHORT OF ONE UNMEASURED MAGNITUDE -- the "
+            "suppression fold. No agent search and no dose search reaches that. NAMING THE CATEGORY IS "
+            "WHAT STOPS THE WRONG SEARCH, which is the whole value of the question."),
+
+        "ONE_THING_WORTH_SAYING_ABOUT_THE_METABOLIC_ROUTE": (
+            "The arginine-depletion entry carries a CNS charge of its own, so the mechanism that needs "
+            "no delivery is still not free of this axis -- a dependency never has to ARRIVE and it is "
+            "still CHARGED. Worth stating because the two properties get conflated."),
+
+        "the_cns_axis_competitors": competitors,
+        "how_many_fit_beside_the_course": len(fits),
     }
 
 

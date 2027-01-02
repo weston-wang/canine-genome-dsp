@@ -4016,3 +4016,249 @@ def test_the_cliff_table_is_never_reported_at_one_cells_lost_reading_alone():
     # argument exists at all.
     assert thm.THRESHOLDS_AT_THE_COURSE_OF_RECORD["brain tissue"] == 0.279
     assert "brain row's in-hand verdict is untouched" in out["WHAT_DOES_NOT_MOVE"]
+
+
+def test_the_missing_dose_level_dimension_is_stated_as_a_field_and_not_as_a_census():
+    """A harm rate measured BELOW a dose ceiling and applied at or above it is a FLOOR read as a value.
+    Run here it is not one entry, it is the record: ToxicityProfile has no field for the dose its rate
+    was measured at, so there is nowhere for the answer to live.
+
+    Asserts the FIELD LIST against the live dataclass, so adding the field breaks this guard and forces
+    the finding to be re-stated rather than left standing after it is repaired.
+    """
+    import dataclasses
+
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    from canine_dsp.core import toxicity
+
+    out = thm.which_side_of_the_dose_each_harm_rate_WAS_MEASURED_ON()
+    live = tuple(f.name for f in dataclasses.fields(toxicity.PROFILES["radiation"]))
+    assert out["the_fields"] == live, "the stored field list must be read from the dataclass, not typed"
+    assert not any("dose" == f or f.endswith("_dose") or "dose_level" in f for f in live), (
+        "if a dose-level field now exists, this finding is repaired and the proposition must be "
+        "rewritten rather than left asserting an absence that is no longer true")
+    assert "measured_in_dogs" in live, (
+        "species is recorded while dose level is not, which is the contrast that makes this a missing "
+        "dimension rather than an oversight in one entry")
+
+    assert "FIVE MISSING" in out["*** THE PROFILE RECORD HAS NO FIELD FOR THE DOSE ITS RATE WAS "
+                               "MEASURED AT ***"]
+    assert "UNDER-charges" in out["THE_DIRECTION_AND_IT_IS_THE_FLATTERING_ONE"]
+
+    # The scope limit must stay: which entries are affected is NOT established by this census.
+    assert "is a separate question" in out["NOT_CLAIMED"], (
+        "the dose side is absent from the RECORD; claiming it is absent from the branch would be "
+        "calling a figure missing without searching the whole branch")
+
+    # And the one quantity that does carry its scope must keep carrying it in its own name.
+    from canine_dsp.core import the_cns_stress_test as cns
+    assert hasattr(cns, "NORMAL_MARROW_MULTIPLIER_WITHIN_THE_TESTED_WINDOW")
+    assert hasattr(cns, "CLASS_AT_MTD_MARROW")
+
+
+def test_the_orphaned_tolerance_constant_is_not_described_as_kept_for_a_consumer():
+    """Its docstring said MARROW_TOLERANCE_PRIOR_DAYS was "kept only for the marrow-harm side". Nothing
+    reads it, on that side or any other -- the fourth false claim-of-this-kind on this branch tonight,
+    and each one stops the next reader looking."""
+    import ast
+    import pathlib
+
+    from canine_dsp.core import the_cns_stress_test as cns
+
+    source = pathlib.Path(cns.__file__).read_text()
+    assert "IS WITHDRAWN AS FALSE" in source and "NOTHING READS IT AT ALL" in source
+
+    # Enforce the absence of a reader by AST, not by the comment that claims it.
+    tree = ast.parse(source)
+    reads = sum(1 for node in ast.walk(tree)
+                if isinstance(node, ast.Name) and node.id == "MARROW_TOLERANCE_PRIOR_DAYS"
+                and isinstance(node.ctx, ast.Load))
+    assert reads == 0, (
+        "if something now reads the tolerance prior, the withdrawal above is stale and the comment must "
+        "say which consumer reads it")
+
+
+def test_no_access_or_kill_figure_from_a_resected_mass_reaches_a_verdict():
+    """Measured gradient in resected human brain tumour: ten-fold and three-fold from centre to
+    periphery. So any figure read from a tumour's CENTRE overstates the periphery three to ten fold,
+    and the periphery is the invading edge -- the compartment this line's open row is about.
+
+    Asserts the two resected-mass figures stay OUT of the reported position, which is what makes the
+    census a statement about verdicts rather than about prose.
+    """
+    import json
+
+    from canine_dsp.core import current_position as cp
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    # RE-POINTED BEFORE IT EVER PASSED. The first version asserted these words were ABSENT from the
+    # position -- and the census itself names them, so it failed on its own wiring. That is this
+    # branch's own rule, that a withdrawal contains the words it withdraws, broken in the act of
+    # applying it, and for the second time tonight. The durable form: wherever a resected-mass figure
+    # is named in the position, the gradient correction must be named in the SAME claim.
+    claims = {k: v for k, v in cp.live_claims().items() if isinstance(v, str)}
+    for figure in ("chlorambucil", "abemaciclib", "intratumoural"):
+        naming = {k: v for k, v in claims.items() if figure in v.lower()}
+        for key, text in naming.items():
+            low = text.lower()
+            assert ("periphery" in low or "resected mass" in low or "wrong tumour" in low), (
+                f"{key!r} names {figure!r}, which is read from a resected mass and sits three to ten "
+                "fold above the invading edge; any claim naming it must carry that correction")
+
+    out = thm.the_centre_to_periphery_gradient_applied_to_this_branch()
+    nums = out["the_numbers"]
+    lo_fold, hi_fold = nums["fold_range"]
+    centre_lo, centre_hi = nums["abemaciclib_centre"]
+    assert nums["abemaciclib_periphery"] == (round(centre_lo / hi_fold, 1),
+                                             round(centre_hi / lo_fold, 1)), (
+        "the periphery range must be computed from the centre range and the measured folds, not typed")
+    assert nums["abemaciclib_periphery"][0] > 1.0, (
+        "the tier survives the gradient at every fold; if it stops clearing one, that is a different "
+        "finding and must be reported as the tier failing rather than as a margin narrowing")
+    assert nums["abemaciclib_periphery"][0] < 2.0, (
+        "and its low end must stay visibly thin -- nineteen-fold reads as a margin nobody need check, "
+        "under two-fold does not, and that difference is the whole point of the census")
+
+    # The gradient may not be promoted into an access figure: wrong species, wrong drug, liposomal.
+    assert "LIPOSOMAL" in out["WHAT_IT_DOES_NOT_LICENCE"]
+    assert "only the" in out["WHAT_IT_DOES_NOT_LICENCE"] and "RATIO travels" in out[
+        "WHAT_IT_DOES_NOT_LICENCE"]
+
+
+def test_the_partition_ratios_are_divided_by_blood_volume_and_the_position_has_no_snapshot():
+    """Two relayed checks, both structural and both cheap.
+
+    (1) A brain-to-plasma ratio equal to the compartment's blood volume may be residual blood rather
+    than tissue. Asserted as the DIVISION, so a later revision of either figure re-runs the test.
+    (2) A verdict function that snapshots a dict and restores it later drops anything written in
+    between -- the assignment succeeds and the key is absent. Asserted by AST against the position.
+    """
+    import ast
+    import pathlib
+
+    from canine_dsp.core import current_position as cp
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    nums = thm.the_centre_to_periphery_gradient_applied_to_this_branch()["the_numbers"]
+    cbv_lo, cbv_hi = nums["cerebral_blood_volume_share"]
+    ratio_lo, _ = nums["selinexor_brain_to_plasma"]
+    assert ratio_lo / cbv_hi >= 10.0, (
+        "the partition ratio must sit an order of magnitude above cerebral blood volume for the tissue "
+        "reading to survive; if a revision brings it near blood volume the figure becomes a candidate "
+        "for residual blood and the reading must be withdrawn, not re-argued")
+
+    # The position must build its claims once and return them: no snapshot, no restore, no mutation
+    # after the fact, or tonight's wiring could be undone invisibly.
+    tree = ast.parse(pathlib.Path(cp.__file__).read_text())
+    fn = next(n for n in ast.walk(tree)
+              if isinstance(n, ast.FunctionDef) and n.name == "live_claims")
+    for node in ast.walk(fn):
+        if isinstance(node, ast.Try):
+            raise AssertionError(
+                "live_claims must not wrap its construction in try/finally: a restore in the finally "
+                "silently drops anything written in between")
+        if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute):
+            assert node.func.attr not in ("copy", "deepcopy", "update"), (
+                f"live_claims calls .{node.func.attr}(), which is the snapshot-and-restore shape; the "
+                "claims dict is built once and returned")
+
+
+def test_persistence_cannot_substitute_for_function_at_arrival_at_any_stored_value():
+    """The row was carried as one inequality in two variables where each buys the other. True, and it
+    obscured that the two are a product sitting INSIDE a gate neither can open: past the suppression
+    bar the realised kill is below growth, and no duration multiplies a negative.
+
+    Asserts the STRUCTURE -- that the longest persistence at the fastest rate still fails past the bar,
+    and that the shortest persistence suffices without it -- rather than the depths themselves.
+    """
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    out = thm.which_end_of_the_brain_rows_pair_suffices_alone()
+    c = out["the_corners"]
+    R = thm.WORST_CASE_FIELD_RESIDUAL_LOGS
+
+    past_bar = next(v for k, v in c.items() if "187-fold" in k)
+    assert past_bar < 0, (
+        "past the suppression bar the kill must be BELOW growth, which is what makes persistence "
+        "worthless there; a positive depth would mean duration could still buy the row and the whole "
+        "gate reading would be wrong")
+
+    shortest_no_suppression = next(v for k, v in c.items()
+                                   if "no suppression" in k and "fastest" in k)
+    assert shortest_no_suppression >= R, (
+        "at no suppression the SHORTEST persistence must already clear the residual, or persistence "
+        "rather than function would be the binding term and the row's search would point elsewhere")
+
+    slowest = next(v for k, v in c.items() if "slowest" in k)
+    assert slowest < 0, (
+        "the honest second gate: even with no suppression the slowest measured killing rate fails at "
+        "the longest persistence, so the row needs the fast end of the rate AS WELL, and reporting "
+        "only the suppression condition would overstate what one number buys")
+
+    # The correction must be marked as one of emphasis, since no figure is withdrawn.
+    replaced = out["*** WHAT THIS REPLACES, AND IT IS A CORRECTION OF EMPHASIS RATHER THAN OF "
+                  "ARITHMETIC ***"]
+    assert "Nothing numerical is withdrawn" in replaced
+    assert "IT CANNOT" in replaced, (
+        "the reading this corrects -- that enough persistence substitutes for function at arrival -- "
+        "must be named and refused, not quietly dropped")
+
+
+def test_no_row_is_recorded_as_having_no_forward_covering_on_a_delivery_word():
+    """The spine carried "NO FIELD-INDEPENDENT ONE" because of a sentence of mine about an INTRACRANIAL
+    product, while the product this branch costs is INFUSED. Asserts the reason, not the verdict: any
+    row excluding a systemically given agent must exclude it on something other than where a
+    differently-delivered version of it would go.
+    """
+    from canine_dsp.core import the_cns_stress_test as cns
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    spine = cns.SECOND_CLOSERS["the spine"]
+    assert "NO FIELD-INDEPENDENT ONE" in spine, (
+        "the withdrawn words must stay in the text that withdraws them -- this branch has twice written "
+        "a guard asserting the ABSENCE of a withdrawn phrase, which a correction cannot satisfy")
+    assert "CORRECTED" in spine and "INFUSED" in spine
+
+    out = thm.does_the_consolidation_cover_the_spine_or_only_the_skull()
+    worth = next(v for k, v in out.items() if "WORTH LESS THAN IT LOOKS" in k)
+    assert "does NOT close" in worth and "UNRELATED reason" in worth, (
+        "a covering that fails for the same reason as the row it sits beside must say so; this line's "
+        "own rule prices an unrelated failure higher and a shared one must not read as a second closer")
+
+    # The arrival condition must be checked at the joint worst corner, not at a midpoint.
+    ratios = out["the_effector_to_target_ratio_at_each_corner"]
+    assert len(ratios) == 4, "both ends of both priors, or it is not a worst-corner check"
+    assert min(ratios.values()) >= thm.RATIO_THE_KILLING_WAS_MEASURED_AT, (
+        "if the worst corner fell below the measured ratio the binding term would be ARRIVAL rather "
+        "than function, and the row's search would point at delivery instead of at the suppression")
+
+
+def test_no_open_row_is_sent_to_an_agent_search_when_its_limit_is_a_budget_or_a_magnitude():
+    """The relayed finding and this branch's own withdrawn harm refusal are one defect: the same
+    arithmetic says budget-limited read as an ADDITION and unconstrained read as a REPLACEMENT.
+    Asserts the classification keeps three categories, because collapsing it to "agent-limited or not"
+    is what sends a row to the wrong search.
+    """
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    from canine_dsp.core import toxicity
+
+    out = thm.which_open_rows_are_agent_limited_and_which_are_budget_limited()
+
+    # The lock-out must be recomputed from the ledger, not asserted in prose.
+    field = toxicity.PROFILES["radiation"].budget_fraction
+    spare = 1.0 - field
+    comps = out["the_cns_axis_competitors"]
+    assert comps, "an empty competitor set would make the lock-out vacuous rather than computed"
+    assert out["how_many_fit_beside_the_course"] == sum(1 for f in comps.values() if f <= spare)
+
+    three = out["SO_THE_CLASSIFICATION_HAS_THREE_CATEGORIES_AND_NOT_TWO"]
+    for category in ("AGENT-LIMITED", "BUDGET-LIMITED", "BIOLOGY-LIMITED"):
+        assert category in three, (
+            f"{category} must survive in the classification: a row whose limit is an unmeasured "
+            "magnitude is sent on a useless agent search if it is filed under either of the others")
+
+    # The withdrawn refusal must stay named as this branch's own, not relayed as someone else's lesson.
+    own = next(v for k, v in out.items() if "MANUFACTURED" in k)
+    assert "withdrawn" in own and "REPLACE" in own, (
+        "the replace-versus-add reading is what makes the budget bind or not; dropping it would leave "
+        "the lock-out reading as an unconditional refusal, which is the error that was withdrawn")

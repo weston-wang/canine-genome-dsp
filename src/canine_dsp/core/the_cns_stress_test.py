@@ -222,7 +222,16 @@ SECOND_CLOSERS = {
         "NO FIELD-INDEPENDENT ONE, AND ITS FIELD IS ITSELF A TRANSFER. No canine craniospinal series "
         "exists in any language searched, so the spinal field's feasibility is a planning transfer "
         "and its tolerance is a beagle LOWEST DOSE TESTED rather than a measured limit. The tablets "
-        "are the only field-independent contributor and they alone reach about one log at 100 mg/kg."),
+        "are the only field-independent contributor and they alone reach about one log at 100 mg/kg. "
+        "*** \"NO FIELD-INDEPENDENT ONE\" IS CORRECTED 2027-01-02 AND THE ERROR WAS A DELIVERY "
+        "WORD: the consolidation was kept off this row by my own sentence that an INTRACRANIAL "
+        "effector product is not a spinal one, and the product this branch costs is INFUSED, with "
+        "a trafficking share declared over A GIVEN COMPARTMENT rather than over the skull. The "
+        "spine shares brain tissue's threshold exactly, so it shares the same requirement, and the "
+        "arrival condition holds at the worst corner of both priors. THE ROW STILL DOES NOT CLOSE: "
+        "the covering fails on the SAME suppression gate as brain tissue, and a second closer "
+        "earns its keep by failing for an UNRELATED reason. See the_verdicts_as_theorems."
+        "does_the_consolidation_cover_the_spine_or_only_the_skull. ***"),
 }
 
 
@@ -2137,8 +2146,14 @@ ONE_SUBJECT_SUPPORTS_NO_RATE = True
 def a_draw_from_the_windows_prior(rng) -> float:
     """The ONE prior on the starvation course's window. Every function that needs a window length for
     this agent draws from here, so a correction to it cannot leave a second copy reporting the old
-    figure. MARROW_TOLERANCE_PRIOR_DAYS is superseded for this use and kept only for the marrow-harm
-    side, where the quantity is how long marrow tolerates the exposure rather than how long it was run."""
+    figure. MARROW_TOLERANCE_PRIOR_DAYS is superseded for this use, and the
+    clause that used to stand here -- "kept only for the marrow-harm side" -- IS WITHDRAWN AS FALSE:
+    NOTHING READS IT AT ALL, on that side or any other. The marrow-harm side uses a two-ended CHARGE
+    prior instead (rule-of-three within the tested window at the floor, the class at its maximum
+    tolerated dose above nine days at the ceiling), which is the better design, so the constant is
+    orphaned rather than repurposed. A comment saying a constant is kept for a particular consumer,
+    where that consumer does not read it, is the fourth false claim-of-this-kind found on this branch
+    tonight, and each one stops the next reader looking."""
     floor, ceiling = STARVATION_WINDOW_PRIOR_DAYS
     if rng.random() < STARVATION_WINDOW_PRIOR_MASS_AT_OR_ABOVE_THE_REPORTS:
         return rng.uniform(STARVATION_WINDOW_DAYS, ceiling)

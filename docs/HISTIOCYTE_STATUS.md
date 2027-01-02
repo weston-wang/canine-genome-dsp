@@ -14,6 +14,79 @@ keyword.
 
 ---
 
+## 2027-01-02 10:20 — THE SPINE HAD A FORWARD COVERING AND THE SENTENCE EXCLUDING IT WAS MINE
+
+Wes: close all three lines, keep going. Two results, and the second one corrects this branch's own
+record rather than adding to it.
+
+**The brain row's pair are not co-equal unknowns: the suppression is a gate and the pair sits inside
+it.** Persistence and killing rate were carried as one inequality in two variables where each buys the
+other — true, and it obscured the shape. At no suppression the row closes at the fastest measured
+killing rate at BOTH ends of the persistence prior (5.8 logs of depth at the *shortest* persistence,
+so persistence was never what was short). At either measured suppression bar — 187-fold at the floor
+of the killing rate, 747-fold at its top — it fails at EVERY combination, because the realised kill
+never exceeds growth and no duration multiplies a negative. So persistence buys nothing once the
+suppression is past its bar, and the thing persistence trades against is the killing rate. The honest
+second gate: even at no suppression the *slowest* measured rate fails at the longest persistence, so
+the row needs the fast end of the rate as well. Two conditions, one of them the unmeasured magnitude.
+Consequence for the search: **only the suppression fold is worth looking for.** A better persistence
+figure and a longer window cannot close this row, which stops three searches that could not have paid.
+
+**The spine: "NO FIELD-INDEPENDENT ONE" is corrected, and the error was a delivery word.** The
+consolidation was kept off this row by a sentence of mine — that an *intracranial* effector product is
+not a spinal one. That is true of a ventricular port or an intratumoural infusion and says nothing
+about this branch's product, which is INFUSED, with a trafficking share whose own declaration reads
+"the share of an infused effector population that reaches A GIVEN COMPARTMENT". The spine shares brain
+tissue's threshold exactly (0.279) over the same course, so its residual is the same 3.87 logs and its
+requirement is the SAME inequality rather than an analogous one. Arrival checked at the joint worst
+corner — smallest patient, lowest trafficking share — supplies 17:1 against the measured 10:1 ratio, so
+arrival is not the binding term at any corner.
+
+**It does not close the row, and this line's own rule says why it is worth less than it looks.** The
+covering fails on the SAME suppression gate as brain tissue, and a second closer earns its keep by
+failing for an unrelated reason. What actually changes is the coupling: one unmeasured quantity now
+decides two rows instead of one. That concentrates the search and does not advance the medicine.
+Labelled transfer: the suppression panel was measured in brain, so reading it onto cord parenchyma is a
+within-CNS-parenchyma transfer — narrower than the species transfer this route already admits, and
+still a transfer. Not repaired: the spinal field's own problems, which are a planning transfer and a
+beagle lowest-dose-tested tolerance.
+
+Counts unmoved: 2 unresolvable / 2 by host biology / 1 by harm / 2 not deep enough / 1 by proof /
+1 not reachable.
+
+## 2027-01-02 10:30 — WHICH OPEN ROWS ARE AGENT-LIMITED, WHICH ARE BUDGET-LIMITED, AND A THIRD CATEGORY
+
+Relayed from the lymph node line, whose open row was not short of agents at all — it was out of
+toxicity budget on every axis its drug class loads, and at low dose an *added* agent made the row
+worse, because a present agent occupies budget and de-rates the rest. Asked here, the answer is sharp
+and it makes that line's finding this branch's own.
+
+**Every CNS agent in this catalogue is locked out by the field, and that is a statement about addition
+rather than about the agents.** Radiation occupies 0.80 of the CNS axis, leaving 0.20. The three other
+agents loading that axis ask 0.25, 0.40 and 0.70 — so **none of them fits beside the course**.
+
+**And it is exactly the refusal I manufactured earlier tonight.** I priced the consolidation against
+what the radiation leaves on normal brain and refused it OPEN, BY HARM; that was withdrawn within the
+hour because the route is a covering for the region where the field *itself* fails, and may replace the
+thing that fails there. The same arithmetic therefore gives opposite answers on the two readings: as an
+ADDITION the row is budget-limited and nothing in the catalogue fits; as a REPLACEMENT the field's
+whole share is freed and the budget stops binding at all. The lymph node's finding and my withdrawn
+refusal are one defect in two registers.
+
+**So the classification has three categories, not two.** Agent-limited: the clear-fluid deposits row,
+not reachable deeply enough by anything measured, which wants a new agent. Budget-limited: any brain
+row read as an addition to the adopted field, where the search is for dose and schedule rather than for
+molecules. Biology-limited, and this is where brain tissue and the spine actually sit: a covering
+exists, its arrival holds at every corner, its budget is free because it replaces rather than adds, and
+it is short of one unmeasured magnitude — the suppression fold. No agent search and no dose search
+reaches that. Naming the category is what stops the wrong search, which is the value of the question.
+
+Worth stating because the two properties get conflated: the arginine-depletion entry carries a CNS
+charge of its own, so the mechanism that needs no delivery is still not free of this axis. A dependency
+never has to *arrive* and is still *charged*.
+
+Counts unmoved.
+
 ## CURRENT POSITION, 1 January 2027 (read this first; it supersedes every block below)
 
 **THE PROGRAMME AS ADOPTED, AND IT IS READ FROM HERE RATHER THAN ASSERTED.** The tablets are
