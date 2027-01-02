@@ -12440,3 +12440,49 @@ line searches for. A veto in a record outlives an argument.
 depletion alone is measured cytostatic in sarcoma, which no budget correction touches, and MTAP/PRMT5's
 rate is the open question on the forward list. What changes is the instruction to the next search: look
 for a rate, not for a thirteenth class.
+
+## 2027-01-02 20:15 — THE SCREEN'S FOUR FILTERS, AND THE ONE THAT ACTUALLY DECIDES
+
+`MetabolicClass` carries four booleans and a prose verdict, and **not one field records whether the
+evidence behind a class is cell loss or arrest**. The fourth filter asks whether an anchor *exists*; none
+asks what it measured. This project's first rule is that arrest is not kill, so the distinction the screen
+omits is the one that decides whether a class can enter a closure sum at all.
+
+**Both classes that clear the other four fail that missing one, each on its own record.** Arginine
+auxotrophy is measured cytostasis in sarcoma. MTAP/PRMT5's own forward entry already says its rate is
+"DERIVED from a viability figure, which is arrest-satisfiable, so it cannot enter a closure sum as it
+stands". Neither judgement is new and neither was wrong; what is new is that they are the same judgement,
+and the screen reporting on this axis cannot express it.
+
+So the axis was shut for the wrong reason twice over. Correct the organ veto and it looks open; the
+refusal then moves to a place the screen cannot see. **A record can be wrong about its reason and right
+about its conclusion, which is the hardest kind to find, because nothing downstream disagrees with it.**
+
+The one thing on this axis measured as cell loss rather than viability is the **pair** — count down by day
+3, extensive death by PI/FACS, reproduced by two further lysosomal inhibitors and by ATG5 and ATG7
+knockdown. A screen of single classes could not contain it whatever its filters.
+
+**Method note:** I keyword-scanned the fourteen verdict strings for death-type and viability-type words
+and discarded the result. Eleven came back "no readout named", which is a statement about my word list,
+not about the classes. The repair the screen wants — a fifth field — is named as owed rather than stubbed,
+because populating it from the verdict prose would be that same string search.
+
+## 2027-01-02 20:25 — "CANNOT BE ENGINEERED AWAY AT THAT TARGET" WAS TOO STRONG
+
+Raised by the lymph node line, checked at source. **On-target harm cannot be engineered away by changing
+the target, but it can be escaped where the harmed cell lacks the effector machinery the drug recruits.**
+DT2216 is ABT263's own binding moiety tied to a VHL ligand, and VHL was chosen because platelet RNA
+sequencing showed it minimally expressed there, confirmed by immunoblot as barely detectable. EC50 0.052 µM
+on the tumour line against no effect on platelet viability at 3 µM; in vivo platelet counts only mildly and
+transiently reduced (PMID 31792461, DOI 10.1038/s41591-019-0668-z; reproduced PMID 32677976,
+DOI 10.1186/s13045-020-00928-9, via PubMed).
+
+**The escape is not free**, which is the half the relay did not carry. It is a margin rather than an
+absence, so the harm is smaller and still charged, and the 58-fold figure is a lower bound because
+platelets survived the top dose tested. And the degrader requires the **tumour** to express the recruited
+ligase — the same paper reports a VHL-null line where it fails — which is a new tumour-side condition with
+no canine measurement in any language searched. It swaps a priced platelet harm for an unmeasured
+requirement.
+
+The two forward routes still share their second agent. What changes is the named cause: the shared point
+of failure becomes the VHL requirement, which both routes also share.

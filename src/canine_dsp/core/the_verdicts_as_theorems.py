@@ -7824,8 +7824,8 @@ def the_interstitial_route_scored_against_brain_tissue() -> dict:
 #: 100 rather than 99 because the census function below is itself one of them, and it is reached.
 #: That is the only legitimate reason this number moves; every other movement means a proposition
 #: was added or lost and the census must be re-run rather than the constant edited.
-PUBLIC_THEOREMS = 130
-THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 130
+PUBLIC_THEOREMS = 131
+THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 131
 THEOREMS_STILL_OWED_A_CONSUMER = 0
 
 
@@ -9600,7 +9600,40 @@ def two_forward_routes_collapse_onto_one_agent_and_the_xenograft_overstated_the_
             "itself strips the cell of MCL-1 and leaves it on BCL-xL alone'. TWO FORWARD ROUTES, TWO "
             "DIFFERENT FIRST AGENTS, ONE SECOND AGENT, AND THE SAME SENTENCE DESCRIBES BOTH. ***"),
 
-        "*** WHY THAT IS A LOSS AND NOT A GAIN, BY THIS LINE'S OWN RULE ***": (
+        "*** NARROWED 2027-01-02, SAME DAY: 'CANNOT BE ENGINEERED AWAY AT THAT TARGET' IS TOO STRONG ***": (
+            "Raised by the lymph node line and checked at source rather than on the relay. ON-TARGET "
+            "HARM CANNOT BE ENGINEERED AWAY BY CHANGING THE TARGET, BUT IT CAN BE ESCAPED WHERE THE "
+            "HARMED CELL LACKS THE EFFECTOR MACHINERY THE DRUG RECRUITS. DT2216 is ABT263's own binding "
+            "moiety tied to a VHL ligand, and VHL was picked BECAUSE platelet RNA sequencing showed it "
+            "minimally expressed there, confirmed by immunoblot as 'barely detectable'. Same protein in "
+            "both cells; what differs is what is recruited to destroy it. EC50 0.052 uM on the tumour "
+            "line against no effect on platelet viability at 3 uM, and in vivo platelet counts only "
+            "'mildly reduced', 'moderate and transient', with no reactive thrombocytosis (PMID 31792461, "
+            "DOI 10.1038/s41591-019-0668-z; reproduced PMID 32677976, DOI 10.1186/s13045-020-00928-9). "
+            "*** SO A DEGRADER HAS AN AXIS AN OCCUPANCY INHIBITOR DOES NOT, AND ANYTHING THIS LINE "
+            "REFUSED FOR ON-TARGET HARM DESERVES THAT PASS. ***"),
+
+        "*** AND THE ESCAPE IS NOT FREE, WHICH IS THE HALF THE RELAY DID NOT CARRY ***": (
+            "(1) IT IS A MARGIN, NOT AN ABSENCE. 'Minimally expressed' is not unexpressed and platelets "
+            "are reduced mildly rather than not at all, so the harm is SMALLER AND STILL CHARGED -- "
+            "which is how this project handles harm anyway. The 58-fold figure is a LOWER BOUND because "
+            "platelets were not killed at the top dose tested, so it is a bound on the selectivity and "
+            "not a measurement of it. (2) THE DEGRADER REQUIRES THE TUMOUR TO EXPRESS THE RECRUITED "
+            "LIGASE: the same paper reports a VHL-null renal line in which it does not work. That is a "
+            "NEW EXPRESSION CONDITION ON THE TUMOUR SIDE, and NOTHING MEASURES VHL IN CANINE HISTIOCYTIC "
+            "CELLS IN ANY LANGUAGE SEARCHED. The occupancy inhibitor had no such condition. SO THE "
+            "DEGRADER SWAPS A PRICED PLATELET HARM FOR AN UNMEASURED TUMOUR-SIDE REQUIREMENT, and it is "
+            "not obvious which is the better trade on a row this line cannot measure."),
+
+        "*** WHAT THE NARROWING DOES TO THE SHARED-DEPENDENCY FINDING ABOVE ***": (
+            "The two forward routes STILL SHARE THEIR SECOND AGENT -- that does not move. What weakens "
+            "is my claim that their shared failure mode is unescapable: thrombocytopenia is escapable by "
+            "the degrader, so the shared point of failure becomes the VHL requirement instead, which "
+            "both routes also share. THE DEPENDENCY IS UNCHANGED AND THE NAMED CAUSE OF IT IS "
+            "DIFFERENT. Applied rather than filed, and labelled a correction to a bound rather than "
+            "reported as progress, because it is favourable to the programme."),
+
+        "*** WHY THAT IS A LOSS AND NOT A GAIN, BY THIS LINE\'S OWN RULE ***": (
             "A second closer earns its keep by failing for an UNRELATED reason. These two do not: they "
             "share their killing step, so one correction to the BCL-xL blocker takes both. AND THE "
             "CORRECTION IS NAMED IN THE PAPER: BCL-XL inhibition is limited by THROMBOCYTOPENIA, because "
@@ -9813,6 +9846,67 @@ def the_metabolic_screens_headline_rests_on_a_veto_the_budget_prices_instead() -
         "closes_nothing": (
             "No row moves. A reported count of zero is wrong about the reason, and the axis this line "
             "recorded as exhausted was closed by a veto rather than by a price."),
+    }
+
+
+def the_metabolic_screen_has_four_filters_and_none_is_the_one_that_decides() -> dict:
+    """Followed the veto correction one step further, to ask what the screen would have concluded if its
+    organ filter had priced instead of vetoing. The answer is that it would have passed two classes that
+    both fail a filter the screen does not have.
+
+    METHOD NOTE, because this project bars string search as a method: I first keyword-scanned the
+    fourteen verdict strings for death-type and viability-type words. THAT RESULT IS DISCARDED. Eleven
+    classes came back 'no readout named', which is a statement about my word list and not about the
+    classes. What is below is read from the dataclass definition and from the two entries' own stored
+    fields instead.
+    """
+    return {
+        "*** MetabolicClass CARRIES FOUR BOOLEANS AND A PROSE VERDICT, AND NOT ONE FIELD RECORDS "
+        "WHETHER THE EVIDENCE BEHIND A CLASS IS CELL LOSS OR ARREST ***": (
+            "substrate_dependency, reaches_brain, organ_free, anchored. The fourth asks whether an "
+            "anchor EXISTS; none asks WHAT THE ANCHOR MEASURED. *** AND THIS PROJECT'S FIRST RULE IS "
+            "THAT ARREST IS NOT KILL AND HOLDING EARNS NOTHING, so the distinction the screen does not "
+            "record is the one that decides whether a class can enter a closure sum at all. *** A "
+            "filter set can be complete about the biology and silent about the arithmetic."),
+
+        "*** AND BOTH CLASSES THAT CLEAR THE OTHER FOUR FAIL THAT MISSING ONE, EACH ON ITS OWN "
+        "RECORD ***": (
+            "ARGININE AUXOTROPHY: measured cytostasis in sarcoma -- fifteen cell lines, no cell death in "
+            "any, reduced S-phase entry, xenografts that still grew, ASS1 re-expressed in five of five "
+            "resistant tumours at two months (PMID 27735949, read in full). MTAP/PRMT5: its own forward "
+            "entry already says the rate is 'DERIVED from a viability figure, WHICH IS ARREST-"
+            "SATISFIABLE, so it cannot enter a closure sum as it stands; swept'. NEITHER JUDGEMENT IS "
+            "NEW AND NEITHER WAS WRONG. What is new is that they are THE SAME JUDGEMENT, and that the "
+            "screen which reports on this axis cannot express it."),
+
+        "*** SO THE AXIS WAS SHUT FOR THE WRONG REASON TWICE OVER, AND THE SECOND REASON IS THE REAL "
+        "ONE ***": (
+            "Layer one: organ_free vetoed what the budget prices, which made the axis look exhausted on "
+            "TOXICITY. Correct that and the axis looks open. Layer two: the two survivors fail on "
+            "READOUT KIND, which the screen does not carry, so correcting layer one does not open the "
+            "axis -- IT MOVES THE REFUSAL TO A PLACE THE SCREEN CANNOT SEE. A record can be wrong about "
+            "its reason and right about its conclusion, and that is the hardest kind to find, because "
+            "nothing downstream disagrees with it."),
+
+        "*** WHAT MAKES THE PAIR DIFFERENT, AND IT IS THE ONLY THING ON THIS AXIS THAT IS ***": (
+            "Arginine depletion with an autophagy block is measured as CELL LOSS and not as viability: "
+            "cell count DOWN by day 3 (P=0.001), extensive death by propidium iodide and FACS "
+            "(P<0.001), reproduced by two further lysosomal inhibitors and by ATG5 and ATG7 knockdown. "
+            "THAT IS THE READOUT KIND THE CLOSURE SUM REQUIRES, and on this axis it belongs to the PAIR "
+            "rather than to any single class -- which is why a screen of single classes could not "
+            "contain it, whatever its filters. The pair remains short of its requirement and its best "
+            "in vivo evidence is in a host a dog is not."),
+
+        "the_repair_and_why_it_is_not_made_here": (
+            "The screen wants a fifth field recording what each anchor measured. IT IS NOT ADDED IN "
+            "THIS PASS, because filling it honestly means re-reading fourteen classes' sources in full "
+            "under this project's depth rule, and a field populated from the verdict prose would be the "
+            "string search this project bars -- the exact method I discarded above. NAMED AS OWED WITH "
+            "ITS COST, rather than stubbed."),
+
+        "closes_nothing": (
+            "The metabolic axis stays shut and its two near-misses stay shut, now for a stated reason "
+            "that is the same reason, on a filter the screen does not have."),
     }
 
 

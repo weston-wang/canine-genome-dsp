@@ -5102,6 +5102,7 @@ def test_the_two_forward_pairings_record_that_they_share_their_killing_step():
     need the same second agent, so they are not two routes. A guard that only counted forward entries
     would read the list as having grown when its independence shrank."""
     from canine_dsp.core import the_evidence_register as reg
+    from canine_dsp.core import the_verdicts_as_theorems as thm
 
     arrest = next(v for k, v in reg.FORWARD.items() if "mitotic arrest" in k)
     pair = next(v for k, v in reg.FORWARD.items() if "autophagy block" in k)
@@ -5113,8 +5114,20 @@ def test_the_two_forward_pairings_record_that_they_share_their_killing_step():
         "independent routes when one correction takes both."
     )
     assert "BCL-xL's own mechanism" in shared[0], (
-        "The shared dependency must carry WHY it cannot be engineered away at that target: "
-        "thrombocytopenia is BCL-xL's function in platelets, not an off-target effect."
+        "The shared dependency must carry WHY the shared failure bites. NOTE: the 'cannot be engineered "
+        "away' half was NARROWED the same day -- a degrader escapes it via a ligase platelets barely "
+        "express -- so the guard checks the dependency is recorded, not that the escape is impossible."
+    )
+    collapse = thm.two_forward_routes_collapse_onto_one_agent_and_the_xenograft_overstated_the_first()
+    narrowed = [v for k, v in collapse.items() if isinstance(v, str) and "NARROWED 2027-01-02" in k]
+    assert narrowed, (
+        "On-target harm can be escaped where the harmed cell lacks the machinery the drug recruits. "
+        "Without that narrowing the line keeps refusing degraders for an inhibitor's toxicity."
+    )
+    assert any("NEW EXPRESSION CONDITION ON THE TUMOUR SIDE" in v
+               for v in collapse.values() if isinstance(v, str)), (
+        "The escape is not free: it requires the tumour to express the recruited ligase, unmeasured "
+        "here. A favourable correction recorded without its cost is the shape to distrust."
     )
     cross = [v for v in pair.values() if isinstance(v, str) and "BCL-xL BLOCKER THIS LIST ALREADY CARRIES" in v]
     assert cross, "The metabolic pairing must point at the entry it shares a second agent with."
@@ -5213,4 +5226,41 @@ def test_the_metabolic_screens_organ_filter_is_reconciled_against_what_the_budge
     assert "IT DOES NOT CLOSE THE ROW" in joined, (
         "affordable on the toxicity axis is not enough kill; without that the finding reads as the "
         "metabolic axis reopening rather than as its refusal being the wrong kind"
+    )
+
+
+def test_the_metabolic_screen_records_no_readout_kind_and_the_gap_is_named_rather_than_stubbed():
+    """Why: this project's first rule is that arrest is not kill, so whether a class's anchor measured
+    cell loss or viability decides whether it can enter a closure sum. The screen carries four filters
+    and none is that one. Read from the dataclass definition, never from the verdict prose -- a field
+    populated by keyword-scanning those strings would be the string search this project bars."""
+    import dataclasses
+    from canine_dsp.core import metabolic as met
+    from canine_dsp.core import the_evidence_register as reg
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    fields = {f.name for f in dataclasses.fields(met.MetabolicClass)}
+    readoutish = {f for f in fields if any(w in f for w in ("readout", "kill", "death", "loss", "arrest"))}
+    assert not readoutish, (
+        "a readout-kind field has appeared on MetabolicClass. If it was populated, re-derive this "
+        "theorem and check the sources were read in full rather than keyword-scanned from the verdict "
+        f"strings; if it is a stub, that is the thing this theorem said not to do ({readoutish})"
+    )
+
+    prmt5 = next(v for k, v in reg.FORWARD.items() if "PRMT5" in k)
+    assert "arrest-satisfiable" in prmt5["rate"].lower() or "ARREST-SATISFIABLE" in prmt5["rate"], (
+        "the PRMT5 entry's own rate field is half the evidence that both near-miss classes fail the "
+        "same missing filter; if it changes, the theorem rests on one case and must be re-derived"
+    )
+
+    said = thm.the_metabolic_screen_has_four_filters_and_none_is_the_one_that_decides()
+    joined = " ".join(v for v in said.values() if isinstance(v, str))
+    assert "NAMED AS OWED WITH" in joined, (
+        "the repair is deliberately not made; without saying so the gap reads as an oversight and the "
+        "next session stubs the field from the prose"
+    )
+    assert "THAT RESULT IS DISCARDED" in said.__doc__ or "DISCARDED" in (
+        thm.the_metabolic_screen_has_four_filters_and_none_is_the_one_that_decides.__doc__ or ""), (
+        "the discarded keyword scan must stay on the record, so the next session does not redo it and "
+        "report its eleven 'no readout named' as a finding about the classes"
     )
