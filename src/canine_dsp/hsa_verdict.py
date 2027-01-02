@@ -1245,9 +1245,17 @@ STORED["forward_track_for_the_brain_row"] = {
     "barrier_crossing_radioligand": {"median_logs_over_four_cycles": 2.97,
                                      "share_of_prior_closing_the_band": 0.496,
                                      "share_of_prior_closing_the_slow_stratum": 0.25},
+    # P82's sharpening reached arginine_for_the_brain() and NOT this stored copy, so the
+    # report-versus-store guard failed on it in the full suite. Computing is not storing,
+    # and this is the fourth instance on this branch. The computed text is the correct one.
     "depleting_enzyme": "share of the agent prior where every occult deposit clears, IF the tumour "
                         "lacks the enzyme. Robustness, not dogs. The depleting enzyme is a partner "
-                        "for the vaccine on a readable deposit and nothing else.",
+                        "for the vaccine on a readable deposit and nothing else. *** AND P82 "
+                        "SHARPENS WHY: on the conservative reading, where the activator and the "
+                        "vaccine are NOT credited at the deposit, this track is 0.000 in EVERY "
+                        "stratum at EVERY window. So the partnership is the whole of its value, and "
+                        "the partner is credited at a site where crediting it double-counts a "
+                        "whole-dog survival endpoint. ***",
     "neither_track_moves_the_other": "nothing in this block enters an in-hand verdict; the two "
                                      "tracks are reported side by side and never summed.",
     "the_only_class_whose_refusal_is_not_proved": "a kill by RECOGNITION of a non-cycling cell "
