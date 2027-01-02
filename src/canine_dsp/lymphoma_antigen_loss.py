@@ -217,7 +217,12 @@ T_ROW_MARROW = {
 
 
 def the_closer_is_not_affordable_on_the_t_row() -> dict:
-    """The closer costs 0.193 of marrow and the T row has 0.001 to spare, so M.116's claim halves in scope.
+    """The closer costs more marrow than the T row has to spare, so M.116's claim halves in scope.
+
+    M.146: THE COST FIGURE IS NOT QUOTED HERE ANY MORE. This docstring said "0.193", which was true of the M.119
+    budget and is 0.08 under the repaired one, while the conclusion -- over 1.0 either way -- is unchanged. A
+    docstring carrying a figure the function recomputes is the same defect as a guard pinned to an equality: it
+    goes stale silently and in whichever direction the model moves. State the INEQUALITY, read the figure.
 
     Note the shape of the number it leaves behind: 0.999 against 1.0 is A NEAR-MISS, NOT SLACK -- the same shape
     M.113 flagged when dropping cyclophosphamide left 0.9998. A protocol sitting exactly on a constraint is not
@@ -225,7 +230,7 @@ def the_closer_is_not_affordable_on_the_t_row() -> dict:
     """
     # M.140. THESE FIGURES ARE NOW COMPUTED, AND THAT CHANGED THE VERDICT. They were typed literals
     # (T_ROW_MARROW), and a typed literal cannot notice that the model moved underneath it: after the M.140
-    # budget repair the live charge is ~0.99, not 1.192, so this function was reporting a figure the model no
+    # budget repair the live charge is 1.079, not 1.192, so this function was reporting a figure the model no
     # longer produces while the audit item above it carried a hardcoded passes=False. That is the
     # computing-rather-than-storing defect ON THE AUDIT ITSELF -- the same defect this very function was written
     # to record, one layer up. The stored literals are kept as `as_of_M119` so the movement can be read.

@@ -5986,3 +5986,35 @@ deposit -- a raw nuclear count read as a percentage, 51.4 against a true index o
 and the tell (the column reaches 148, impossible for a percentage) was visible without opening the data. This
 line's candidates are its abstract-sourced rates with per-patient tables behind them: PMID 38662527 (42 dogs),
 PMID 31769013 (26 dogs), PMID 38145560 (9 infused).
+
+### M.146b -- THE 1.079 IS COMPUTED, AND THE GUARD-SHAPE CENSUS
+
+**THE T SYSTEMIC 1.079 IS NOT A STORED NUMBER.** Checked because the stale-store finding above is the same shape
+and the suggestion was a fair one. `the_closer_is_not_affordable_on_the_t_row()` recomputes it live from
+`two_phase_budget`: **with the closer 1.079, worst axis MARROW, `affordable_now` False**; without it 0.999. M.140
+had already converted this item from typed literals to a computation, and the conversion holds. So the row's
+shortfall is real and still needs a different agent or schedule, not a re-derivation -- unchanged.
+TWO STALE FIGURES IN THE PROSE AROUND IT, BOTH NOW FIXED AND NEITHER LOAD-BEARING: the docstring said the closer
+costs **0.193** of marrow, which was true of the M.119 budget and is **0.08** under the repaired one, and an inline
+comment predicted the repaired charge would be "~0.99" when it computes 1.079. No guard pinned either. The
+conclusion -- over 1.0 either way -- is untouched. A docstring carrying a figure its own function recomputes goes
+stale exactly as a pinned guard does, so the docstring now states the INEQUALITY and leaves the figure to be read.
+
+**THE GUARD-SHAPE CENSUS, and the result is better than expected.** 36 assertions in the suite pin a numeric
+equality. Classified:
+- **13 pin a declared INPUT** (a module constant, a measured dose cap, a published access figure). LEGITIMATE and
+  wanted: that is a guard catching an unnoticed edit to the store.
+- **15 pin a BOUNDARY, 0.0 or 1.0** -- "this agent contributes exactly nothing", "the margin objective gives the
+  clock agent dose exactly zero", "the share is the whole prior". These are MECHANISM claims, not magnitude claims,
+  and they are the form the standing rule asks for. Not defects.
+- **8 pin a MAGNITUDE of a computed output.** Of those, four read back a declared input (0.3 and 0.1 are
+  rule-of-three bounds on 0/10 and 1/10; 365.0 and 0.06 are stated), and one (18.42 e-folds) is the arithmetic
+  identity ln(1e8) = 18.4207, which cannot drift. **The genuine exposure is two or three lines**, not 36.
+So the suite is mostly written in the right form already and tonight's four were the exceptions rather than the
+rule. The remaining magnitude pins are left AS THEY ARE AND NAMED HERE rather than rewritten: all pass, none is
+known wrong, and editing a passing guard without a cause weakens it. They are the first place to look if a future
+correction breaks something.
+
+**ONE CORRECTION TO THE COORDINATOR'S FRAMING, for the record:** the three abstracts were already read in full at
+M.145, and the retraction check is recorded there (PMID 38145560's erratum, PMID 39298161, logged as UNREAD because
+neither PMC nor the tool serves its text). They are not what stands between tonight's results and verdicts.
