@@ -3133,3 +3133,38 @@ def test_the_consolidation_row_stays_open_on_a_magnitude_and_the_existence_argum
     assert "NOT PER-CELL KILLING" in search and "carries nothing here" in search, (
         "the closest system measures transcription and infiltration and PMC serves no full text for "
         "it, so it must not be admitted as the fold")
+
+
+def test_the_existence_argument_is_narrowed_where_it_was_made_and_not_only_where_it_was_doubted():
+    """My argument reached one step further than its evidence, and the narrowing is applied here."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    out = thm.what_destroys_canine_brain_parenchyma_and_whether_it_is_contact_killing()
+    q = out["*** THE QUALIFICATION, AGAINST MY OWN ARGUMENT, APPLIED HERE RATHER THAN NOTED ***"]
+    assert "does NOT bound per-cell cytotoxic rate" in q, (
+        "the step that fails is from destructive inflammation to per-cell contact killing; a guard "
+        "pinned to the paper rather than to that step would survive the paper being replaced")
+    assert "ABSTRACT ONLY" in q and "carries no figure" in q, (
+        "no full text is served and the series is eight dogs, so nothing here may be admitted as a "
+        "figure under this line's own reporting gate")
+    change = out["*** WHAT THIS DOES AND DOES NOT CHANGE ***"]
+    assert "headroom floor and the 187-fold boundary are unaffected" in change.replace(
+        "The headroom", "headroom"), (
+        "both were derived from contact killing and from the store, so a narrowing of the existence "
+        "argument must not be allowed to move them")
+    assert "OPEN, BY HOST BIOLOGY" in change
+
+
+def test_the_second_depth_mechanism_is_not_counted_as_a_second_closer():
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    out = thm.what_destroys_canine_brain_parenchyma_and_whether_it_is_contact_killing()
+    opened = out["*** AND THE SAME FACT OPENS A DEPTH MECHANISM THE SUPPRESSION PANEL DOES NOT "
+                 "GOVERN ***"]
+    assert "CONTACT killing" in opened, (
+        "the reason the suppression panel does not govern it is that every figure in the panel is a "
+        "contact-killing receptor or a contact-killing assay")
+    change = out["*** WHAT THIS DOES AND DOES NOT CHANGE ***"]
+    assert "THIS IS NOT A SECOND CLOSER" in change and "fail for the same reason" in change, (
+        "two coverings count only where they fail for different reasons; these share the uncharged "
+        "normal-brain cost, so counting them as two would be the error this site is most prone to")
+    cost = out["*** THE COST, AND IT IS THE COUPLING IN ITS SHARPEST FORM YET ***"]
+    assert "SAME QUANTITY WITH TWO SIGNS" in cost and "zero on that axis is not available" in cost

@@ -130,6 +130,7 @@ def _the_two_axes_missed_entirely() -> dict:
     both = thm.the_two_verdicts_side_by_side_with_the_exchange_priced()
     split = thm.the_field_split_scored_and_what_it_does_to_the_spine()
     onecond = thm.the_two_open_conditions_are_one_inequality_in_two_variables()
+    destroys = thm.what_destroys_canine_brain_parenchyma_and_whether_it_is_contact_killing()
     from . import before_it_is_reported as bir
     gate = bir.the_gate_run_over_everything_standing()
     order = bir.the_order_of_work_checked()
@@ -184,6 +185,16 @@ def _the_two_axes_missed_entirely() -> dict:
                  "REPORT ***"],
         "the_spine_is_what_decides_the_trade":
             both["*** AND THE SPINE IS WHAT DECIDES IT, NOT BRAIN TISSUE ***"],
+        "the_existence_argument_narrowed_in_this_species":
+            destroys["*** THE QUALIFICATION, AGAINST MY OWN ARGUMENT, APPLIED HERE RATHER THAN "
+                     "NOTED ***"],
+        "a_depth_mechanism_the_suppression_panel_does_not_govern":
+            destroys["*** AND THE SAME FACT OPENS A DEPTH MECHANISM THE SUPPRESSION PANEL DOES NOT "
+                     "GOVERN ***"],
+        "the_coupling_in_its_sharpest_form":
+            destroys["*** THE COST, AND IT IS THE COUPLING IN ITS SHARPEST FORM YET ***"],
+        "what_the_interferon_axis_does_not_change":
+            destroys["*** WHAT THIS DOES AND DOES NOT CHANGE ***"],
         "the_two_open_conditions_are_one_inequality":
             onecond["*** THE CORRECTION: I REPORTED TWO OPEN CONDITIONS AND THERE IS ONE ***"],
         "the_headroom_floor_that_needs_no_persistence":
