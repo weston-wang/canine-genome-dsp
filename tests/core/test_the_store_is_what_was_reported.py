@@ -4405,3 +4405,27 @@ def test_a_case_positivity_is_never_read_as_a_per_cell_expression_fraction():
     assert "GENEROUS" in assumptions and "CLUSTER" in assumptions, (
         "the lethal-sphere assumption flatters the candidate and clustering runs against it; a geometry "
         "argument that states neither would read as a measurement")
+
+
+def test_the_carrier_objection_is_split_into_three_and_size_alone_is_not_called_a_solution():
+    """Shrinking the carrier replaces one unsolved delivery problem with a smaller one -- the barrier
+    excludes proteins by mechanism, not by weight. Asserts the candidate's three separated blockers
+    survive and that the delivery half is still recorded as unsolved.
+    """
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    out = thm.what_carrier_the_alpha_candidate_needs_and_the_search_that_came_back_empty()
+
+    honest = next(v for k, v in out.items() if "SIZE ALONE DOES NOT BUY BARRIER" in k)
+    assert "still a PROTEIN" in honest and "LARGELY STANDS" in honest, (
+        "a smaller binder must not read as a solved barrier; this branch's pattern is an enthusiastic "
+        "flip on a premise nobody tested, and that is what this key exists to prevent")
+
+    beam = out["THE_ADOPTED_BEAM_DOES_NOT_SERVE_THIS_ROW_AND_THE_BRANCH_ALREADY_SAID_SO"]
+    assert "NO VOLUME TO AIM AT" in beam, (
+        "the beam's scope is recorded on this branch as a row rather than an assumption; a later pass "
+        "must not borrow it for a diffuse residual")
+
+    where = out["WHERE_THAT_LEAVES_THE_CANDIDATE_STATED_PRECISELY"]
+    assert "nothing has closed" in where, (
+        "three named blockers is a narrower position than one vague one and is not a closure")

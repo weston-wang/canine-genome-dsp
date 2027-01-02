@@ -266,6 +266,41 @@ the sort of quantity that gets published.
 
 Counts unmoved.
 
+## 2027-01-02 12:00 — WHAT CARRIER THE ALPHA CANDIDATE NEEDS, AND THE SEARCH THAT CAME BACK EMPTY
+
+The candidate's binding objection is delivery, and this line has an adopted barrier-opening route, so the
+first thing to ask is whether that route already serves it.
+
+**It does not, and the branch already said so.** `adjuvant_route` records the focused-ultrasound gain of
+4.95 as "a NEOADJUVANT-shaped asset: it needs a volume to aim at. The resection bed is such a volume, so
+the edge row keeps it. **Nothing else in the brain may borrow it**, and that is now a row rather than an
+assumption." A diffuse microscopic residual across parenchyma has no volume to aim at. Checked before
+assuming either way, and the answer runs against the candidate.
+
+**So the objection is not "antibody delivery" as a permanent fact, it is a carrier-size specification —
+and the search for one came back empty.** A 150 kDa IgG does not cross an intact barrier, but the
+requirement is only for a CD204-binding moiety, and single-domain antibodies (~15 kDa) and affibodies
+(~7 kDa) are demonstrated platforms against many targets. Searched PubMed: **no single-domain antibody,
+nanobody or other small-format binder against CD204 / MSR1 exists in any species.** Stored as a negative
+so it is not re-run.
+
+**And the honest half, which refuses the easy conclusion: size alone does not buy barrier crossing.** A
+15 kDa single domain is still a protein, and protein entry into brain parenchyma across an intact barrier
+is poor whatever the molecular weight — the barrier excludes by mechanism, not merely by size. Shrinking
+the carrier replaces one unsolved delivery problem with a smaller one. **The delivery objection largely
+stands**, and saying otherwise would be this branch's own pattern of an enthusiastic flip on a premise
+nobody tested.
+
+**Where that leaves the candidate, stated precisely.** Three things are now separated that were bundled
+as "antibody delivery again". The **particle** choice is settled and favourable — alpha, not beta, on a
+mechanism argument. The **target** is measured in this disease, this compartment and this species,
+lacking only a per-cell share. The **carrier** has no demonstrated small-format binder and no route into
+diffuse parenchyma, and that is the one of the three that is genuinely unsolved. A row blocked on one of
+three named things is in better shape than a row blocked on "delivery" — the same shape of progress as
+the suppression gate: the remaining quantity is narrower, and nothing has closed.
+
+Counts unmoved.
+
 ## CURRENT POSITION, 1 January 2027 (read this first; it supersedes every block below)
 
 **THE PROGRAMME AS ADOPTED, AND IT IS READ FROM HERE RATHER THAN ASSERTED.** The tablets are

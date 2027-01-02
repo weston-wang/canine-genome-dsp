@@ -7808,8 +7808,8 @@ def the_interstitial_route_scored_against_brain_tissue() -> dict:
 #: 100 rather than 99 because the census function below is itself one of them, and it is reached.
 #: That is the only legitimate reason this number moves; every other movement means a proposition
 #: was added or lost and the census must be re-run rather than the constant edited.
-PUBLIC_THEOREMS = 111
-THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 111
+PUBLIC_THEOREMS = 112
+THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 112
 THEOREMS_STILL_OWED_A_CONSUMER = 0
 
 
@@ -8468,6 +8468,50 @@ def the_alpha_halfs_requirement_turned_into_an_expression_fraction() -> dict:
             "of quantity that gets published."),
 
         "the_share_of_cells_that_must_carry_the_target": needed,
+    }
+
+
+def what_carrier_the_alpha_candidate_needs_and_the_search_that_came_back_empty() -> dict:
+    """The candidate's binding objection is DELIVERY, and this line has an adopted barrier-opening
+    route, so the first thing to ask is whether that route already serves it. IT DOES NOT, and the
+    reason is recorded on this branch as a row rather than an assumption. Search results here are
+    stored so a later pass does not re-run them.
+    """
+    return {
+        "THE_ADOPTED_BEAM_DOES_NOT_SERVE_THIS_ROW_AND_THE_BRANCH_ALREADY_SAID_SO": (
+            "adjuvant_route records the focused-ultrasound gain of 4.95 as 'a NEOADJUVANT-shaped asset: "
+            "IT NEEDS A VOLUME TO AIM AT. The resection bed is such a volume, so the edge row keeps it. "
+            "NOTHING ELSE IN THE BRAIN MAY BORROW IT, and that is now a row rather than an assumption.' "
+            "A diffuse microscopic residual across parenchyma HAS NO VOLUME TO AIM AT, so the beam "
+            "cannot carry this candidate. Checked before assuming either way, and the answer runs "
+            "AGAINST the candidate -- which is why it is recorded here rather than left implicit."),
+
+        "*** SO THE OBJECTION IS NOT 'ANTIBODY DELIVERY' AS A PERMANENT FACT, IT IS A CARRIER-SIZE "
+        "SPECIFICATION -- AND THE SEARCH FOR ONE CAME BACK EMPTY ***": (
+            "A 150 kDa IgG does not cross an intact barrier, but the requirement is only for a "
+            "CD204-BINDING MOIETY, and single-domain antibodies (~15 kDa) and affibodies (~7 kDa) are "
+            "demonstrated platforms against many targets. SEARCHED ON PUBMED AND FOUND NOTHING: no "
+            "single-domain antibody, nanobody or other small-format binder against CD204 / MSR1 exists "
+            "in ANY species. Stored as a negative so it is not re-run."),
+
+        "*** AND THE HONEST HALF, WHICH REFUSES THE EASY CONCLUSION: SIZE ALONE DOES NOT BUY BARRIER "
+        "CROSSING ***": (
+            "A 15 kDa single domain is still a PROTEIN, and protein entry into brain parenchyma across "
+            "an intact barrier is poor whatever the molecular weight -- the barrier excludes by "
+            "mechanism and not merely by size. So shrinking the carrier does NOT dissolve the "
+            "objection; it replaces one unsolved delivery problem with a smaller one. THE DELIVERY "
+            "OBJECTION LARGELY STANDS, and saying otherwise would be this branch's own pattern of an "
+            "enthusiastic flip on a premise nobody tested."),
+
+        "WHERE_THAT_LEAVES_THE_CANDIDATE_STATED_PRECISELY": (
+            "Three things are now separated that were bundled as 'antibody delivery again'. (1) The "
+            "PARTICLE choice is settled and favourable -- alpha, not beta, on a mechanism argument. "
+            "(2) The TARGET is measured in this disease, this compartment and this species, lacking "
+            "only a per-cell share. (3) The CARRIER has no demonstrated small-format binder AND no "
+            "route into diffuse parenchyma, and that is the one of the three that is genuinely "
+            "unsolved. A row blocked on one of three named things is in better shape than a row "
+            "blocked on 'delivery', and it is the same shape of progress as the suppression gate: the "
+            "remaining quantity is narrower, and nothing has closed."),
     }
 
 
