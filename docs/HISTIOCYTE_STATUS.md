@@ -12743,3 +12743,51 @@ a randomised trial). The test is therefore relative: does the sensitised course 
 
 Closes no row and names no agent. It gives the axis somewhere to be scored and a number to be scored
 against. Theorems 135, live claims 471.
+
+## 2027-01-03 00:55 — THE SENSITISER CLASS SCORED AGAINST THE BAR IT HAS TO CLEAR
+
+**The distinction that decides this, and I nearly read past it.** The DEF is the ratio of locally
+deposited energy with particles to the dose without them — a nanoscale physical quantity predicted by
+Monte Carlo. The SER is the ratio of dose needed for the same *biological* endpoint without the sensitiser
+to that with it. **The bar on this row is an SER**, because a multiplier on effective alpha is a
+whole-tumour biological quantity. A large DEF does not become a large SER unless the particles sit where
+the DNA is, and the same review states that subcellular localisation "can exert an order-of-magnitude
+impact on their radiation SER". So a DEF read as an alpha multiplier would overstate this axis by up to
+tenfold (PubMed PMID 42569506, DOI 10.2147/IJN.S594336, read in full).
+
+**The bar as an addition, which is the filter that applies.** As a sole coverer it is 2.325×, and
+filtering a candidate against that while the field is still being given is the error this project's rules
+name. As an addition at the worst admissible alpha, the shortfall the rest of the programme must carry:
+
+| enhancement | field delivers | shortfall | per day over 278 d |
+|---|---|---|---|
+| 1.0× | 2.918 | 3.868 | 0.01391 |
+| 1.2× | 3.502 | 3.284 | 0.01181 |
+| 1.5× | 4.378 | 2.409 | 0.00867 |
+| 1.8× | 5.253 | 1.533 | 0.00552 |
+| **2.0×** | **5.837** | **0.950** | **0.00342** |
+
+At the top of the published class range the residual is under one log, against a metabolic pairing whose
+own demonstrated death has more than an order of magnitude of headroom over its own bar.
+
+**The selectivity condition is the one that is actually met, and in human brain.** My own control proves a
+non-selective sensitiser closes nothing. AGuIX, given intravenously with whole-brain radiotherapy in 15
+patients with 354 metastases, showed no dose-limiting toxicity to 100 mg/kg, tumour-selective enhancement
+on T1 MRI, and retention in tumour for up to a week against a plasma half-life of 1.3 h (PMID 33961915,
+DOI 10.1016/j.radonc.2021.04.021) — a therapeutic ratio by pharmacokinetics rather than by biology.
+NBTXR3 reaches it differently, by intratumoral injection of "a non-biologically dependent, purely physical
+radio-enhancer": 6 of 56 grade 3+ in head and neck (PMID 41609775, DOI 10.1001/jamaoto.2025.4939), and in
+rectal chemoradiotherapy the authors state addition "does not engender increased toxicity" (PMID 40255171,
+DOI 10.1080/17435889.2025.2487411). **The two routes fail differently**: an injection reaches only what is
+injected, which suits a resection bed and not an infiltrating margin; an intravenous particle reaches what
+has leaky vessels, which is the opposite.
+
+**What is not in hand, and it is the whole verdict.** No SER for any of these particles in this tumour in
+any species. The class figure is 1.2 to over 2.0 and it is gold, in vitro — cross-element,
+cross-tumour-class and cross-state at once, and in vitro is the generous end. **The range straddles the
+bar.** At 1.2× this closes nothing. Above 2.0× the residual is small enough that the metabolic route covers
+it many times over. The row stays open, and its state now turns on a bounded, published, measurable
+quantity rather than on an absent one. **No figure is entered into the store from this pass**, because a
+quantity that swings an order of magnitude on localisation is not a class property.
+
+Theorems 136, live claims 472. Brain tissue and the spine both open.

@@ -5624,3 +5624,60 @@ def test_a_sensitiser_whose_partner_is_absent_raises_rather_than_crediting_a_gai
 
     with pytest.raises(KeyError):
         sa.apply_to([], sa.CONTROL_THAT_SHOULD_PASS)
+
+
+def test_the_sensitiser_class_is_scored_as_an_addition_and_no_class_figure_is_entered():
+    """Why: the sole-coverer bar is 2.325x and the published class range is 1.2-2.0, so filtering
+    this class against the sole-coverer bar would refuse it on the wrong criterion -- the error this
+    project's rules name. And the enhancement quantity must stay OUT of the store: its value swings
+    by an order of magnitude on subcellular localisation, so it is not a class property."""
+    from canine_dsp.core import radiation_depth as rd, catalogue as cat
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    bed = rd.biologically_effective_dose(rd.COURSE_OF_RECORD)
+    req = 6.5 + cat.GROWTH_PER_DAY * rd.COURSE_DAYS / rd.LN10
+    lo = thm.ADMISSIBLE_ALPHA_PER_GY[0]
+
+    sole = req * rd.LN10 / (lo * bed)
+    assert sole > 2.0, (
+        "the sole-coverer bar must sit ABOVE the top of the published class range, which is why "
+        "scoring this class as a sole coverer refuses it and scoring it as an addition does not"
+    )
+    short_at_top = req - lo * 2.0 * bed / rd.LN10
+    assert 0.0 < short_at_top < 1.0, (
+        "at the top of the published range the residual must be positive but under one log: if it "
+        "went negative the class would close the row alone and the selectivity evidence would carry "
+        "far more weight than it can bear; if it exceeded a log the metabolic route could not cover it"
+    )
+
+    said = thm.the_sensitiser_axis_scored_against_the_bar_it_has_to_clear()
+    joined = " ".join(v for v in said.values() if isinstance(v, str))
+    assert "DEF AND SER ARE NOT THE SAME QUANTITY" in joined, (
+        "the bar is an SER and a DEF read as an alpha multiplier overstates the axis by up to "
+        "tenfold; without this the next session enters a Monte Carlo figure as a biological one"
+    )
+    assert "NO FIGURE IS ENTERED INTO THE STORE FROM THIS PASS" in joined, (
+        "a quantity that swings an order of magnitude on localisation is not a class property, and "
+        "this line's rule is that an assumed rate instantly becomes the best answer to every row"
+    )
+    assert "ORDER-OF-MAGNITUDE" in joined, (
+        "the localisation dependence is the argument AGAINST entering any class figure and has to "
+        "travel with the favourable arithmetic, not behind it"
+    )
+
+    # the enhancement must not have leaked into the catalogue as an ordinary additive agent
+    from canine_dsp.core import catalogue, sensitiser_axis as sa
+    for compartment in catalogue.COMPARTMENTS:
+        for a in catalogue.agents_in(compartment):
+            low = a.name.lower()
+            assert not any(w in low for w in ("sensitis", "sensitiz", "radioenhanc", "nbtxr",
+                                              "aguix", "hafnium")), (
+                f"{a.name!r} entered the catalogue as an ordinary agent in {compartment}. A "
+                f"sensitiser's own kill is zero, so in the additive sum it would contribute nothing "
+                f"while carrying its toxicity -- it belongs on the multiplier path in "
+                f"sensitiser_axis, which is the whole point of that module existing."
+            )
+    assert not hasattr(sa.Sensitiser, "potency"), (
+        "a Sensitiser must not carry a potency field at all: giving it one invites the next session "
+        "to put it in the additive sum, which is the representation error this module corrects"
+    )

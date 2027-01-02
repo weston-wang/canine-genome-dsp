@@ -7824,8 +7824,8 @@ def the_interstitial_route_scored_against_brain_tissue() -> dict:
 #: 100 rather than 99 because the census function below is itself one of them, and it is reached.
 #: That is the only legitimate reason this number moves; every other movement means a proposition
 #: was added or lost and the census must be re-run rather than the constant edited.
-PUBLIC_THEOREMS = 135
-THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 135
+PUBLIC_THEOREMS = 136
+THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 136
 THEOREMS_STILL_OWED_A_CONSUMER = 0
 
 
@@ -10326,6 +10326,84 @@ def the_sensitiser_axis_wired_and_proved_to_bite_in_both_directions() -> dict:
             "axis its partner already loads, which is what defeats it. AND A FOLD IS NOT PORTABLE: "
             "Sensitiser records the tissue it was measured in AND the partner it was measured with, "
             "because an enhancement ratio belongs to a pairing."),
+    }
+
+
+def the_sensitiser_axis_scored_against_the_bar_it_has_to_clear() -> dict:
+    """The first candidate class on this row whose structural conditions are all satisfied, scored
+    as an ADDITION and not only as a sole coverer, with the quantity that decides it named."""
+    from canine_dsp.core import radiation_depth as rd, catalogue as cat
+
+    bed = rd.biologically_effective_dose(rd.COURSE_OF_RECORD)
+    req = 6.5 + cat.GROWTH_PER_DAY * rd.COURSE_DAYS / rd.LN10
+    lo = ADMISSIBLE_ALPHA_PER_GY[0]
+    window = 278.0
+    rows = {}
+    for f in (1.0, 1.2, 1.5, 1.8, 2.0):
+        delivered = lo * f * bed / rd.LN10
+        short = req - delivered
+        rows[f] = (round(delivered, 3), round(short, 3), round(short / window, 5))
+
+    return {
+        "*** THE DISTINCTION THAT DECIDES THIS, AND I NEARLY READ PAST IT ***": (
+            "DEF AND SER ARE NOT THE SAME QUANTITY. The DEF is the ratio of locally deposited energy "
+            "with particles to the dose without them -- a NANOSCALE physical quantity predicted by "
+            "Monte Carlo. The SER is the ratio of dose needed for the same BIOLOGICAL endpoint "
+            "without the sensitiser to that with it. *** THE BAR ON THIS ROW IS AN SER. A multiplier "
+            "on effective alpha is a whole-tumour biological quantity, and a large DEF does not "
+            "become a large SER unless the particles sit where the DNA is -- the same review states "
+            "that subcellular localisation 'can exert an ORDER-OF-MAGNITUDE impact on their radiation "
+            "SER'. So a DEF read as an alpha multiplier would overstate this axis by up to a factor "
+            "of ten, and that is the shape of error this line has made before (which object did the "
+            "method measure). *** (PMID 42569506, DOI 10.2147/IJN.S594336, read in full.)"),
+
+        f"*** THE BAR AS AN ADDITION, WHICH IS THE FILTER THAT APPLIES ***": (
+            f"As a SOLE COVERER the bar is {req*rd.LN10/(lo*bed):.3f}x, and filtering a candidate "
+            f"against that when the field is still being given is the error this project's own rules "
+            f"name -- a rule about whether one agent SUFFICES does not transfer to whether it "
+            f"CONTRIBUTES. As an ADDITION at the worst admissible alpha, the shortfall the rest of the "
+            f"programme must still carry is: 1.0x -> {rows[1.0][1]} logs; 1.2x -> {rows[1.2][1]}; "
+            f"1.5x -> {rows[1.5][1]}; 1.8x -> {rows[1.8][1]}; 2.0x -> {rows[2.0][1]} logs, which is "
+            f"{rows[2.0][2]} logs/day over the {window:.0f}-day window. *** AT THE TOP OF THE "
+            f"PUBLISHED CLASS RANGE THE RESIDUAL IS UNDER ONE LOG, against a metabolic pairing whose "
+            f"own demonstrated death has more than an order of magnitude of headroom over its bar. ***"),
+
+        "*** THE SELECTIVITY CONDITION, AND IT IS THE ONE THAT IS ACTUALLY MET ***": (
+            "My own control proves a non-selective sensitiser closes nothing: tripling the tumour's "
+            "sensitivity and normal brain's together is a larger dose, not a better one. THIS CLASS "
+            "MEETS IT, AND IN HUMAN BRAIN. AGuIX, given intravenously with whole-brain radiotherapy "
+            "in 15 patients with 354 metastases, showed NO DOSE-LIMITING TOXICITY UP TO 100 mg/kg, "
+            "tumour-selective enhancement on T1 MRI, and RETENTION IN TUMOUR FOR UP TO A WEEK against "
+            "a plasma half-life of 1.3 h (range 0.8-3) -- so the particle leaves normal tissue and "
+            "stays in tumour, which is a therapeutic ratio by pharmacokinetics rather than by "
+            "biology (PMID 33961915, DOI 10.1016/j.radonc.2021.04.021). NBTXR3 reaches it a different "
+            "way: INTRATUMORAL INJECTION, 'a non-biologically dependent, purely physical radio-"
+            "enhancer', so the enhancement exists only where it was placed. In 56 head-and-neck "
+            "patients its own grade 3+ events were 6 of 56 (PMID 41609775, "
+            "DOI 10.1001/jamaoto.2025.4939); in rectal chemoradiotherapy the authors state addition "
+            "'does not engender increased toxicity' (PMID 40255171, DOI 10.1080/17435889.2025.2487411). "
+            "*** TWO DELIVERY ROUTES, AND THEY FAIL DIFFERENTLY: an injection reaches only what is "
+            "injected, which suits a resection bed and not an infiltrating margin; an intravenous "
+            "particle reaches what has leaky vessels, which is the opposite. ***"),
+
+        "*** WHAT IS NOT IN HAND, AND IT IS THE WHOLE VERDICT ***": (
+            "NO SER FOR ANY OF THESE PARTICLES IN THIS TUMOUR, IN ANY SPECIES. The class figure is "
+            "1.2 to over 2.0 and it is GOLD, IN VITRO -- cross-element, cross-tumour-class and "
+            "cross-state all at once, and in vitro is the generous end because it carries no delivery "
+            "loss and no distribution heterogeneity. THE RANGE STRADDLES THE BAR: at 1.2x this closes "
+            "nothing and the shortfall is still 3.284 logs; above 2.0x the residual is small enough "
+            "that the metabolic route covers it many times over. *** SO THE ROW STAYS OPEN AND ITS "
+            "STATE NOW TURNS ON A BOUNDED, PUBLISHED, MEASURABLE QUANTITY RATHER THAN ON AN ABSENT "
+            "ONE. That is a different position from 'no candidate exists', and it is not a closure. "
+            "Reported at both ends, as this project requires of any prior. ***"),
+
+        "*** AND THE OBJECTION TO MY OWN FRAMING ***": (
+            "The order-of-magnitude localisation dependence cuts BOTH ways and I have recorded it as "
+            "an argument against entering any class figure at all, not as a reason to read 2.0x. A "
+            "quantity whose value swings tenfold on where the particle sits inside the cell is not a "
+            "class property, and treating the published range as a prior over THIS tumour assumes the "
+            "localisation distribution transfers, which nothing here establishes. NO FIGURE IS "
+            "ENTERED INTO THE STORE FROM THIS PASS."),
     }
 
 
