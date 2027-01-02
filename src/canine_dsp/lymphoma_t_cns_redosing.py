@@ -203,6 +203,12 @@ THE_SECOND_INFUSION_MUST_BE_FULLY_EFFECTIVE = {
         "infusion enters a compartment the first has already depleted of antigen-positive targets. A real "
         "prior for f < 1, with no measurement behind it -- which is why the row is stated as REQUIRING "
         "f = 1 rather than as comfortable at it."),
+    # M.168, from histiocyte: A MAXIMUM OVER SURVIVORS GETS BETTER AS THE SURVIVORS GET FEWER, so any summary
+    # figure defined over a FILTERED set must carry the size of that set or the comparison is not like-for-like.
+    # This requirement IS a maximum over escape lineages, and the sweep above was first recorded WITHOUT the
+    # count -- the hole they name. Checked: the set is the SAME SIZE at every point, so the f comparison is
+    # like-for-like and the falling requirement reflects the parameter and not a shrinking set.
+    "escape_lineages_in_the_set": {0.00: 24, 0.50: 24, 1.00: 24},
     "verdict_unchanged": "T CNS closed at M.142 and closes now. This enlarges the FAILURE REGION, which the "
                          "section already reports in kind; it is not a re-grade of the row.",
 }
@@ -225,6 +231,9 @@ def the_closure_requires_the_second_infusion_to_be_fully_effective() -> bool:
     if THE_CLOSURE["requirement_per_day"] > TRANSFER_PRIOR_FLOOR:
         return False                      # and f=1 must still close, or the section is already withdrawn
     d = THE_SECOND_INFUSION_MUST_BE_FULLY_EFFECTIVE
+    sizes = set(d["escape_lineages_in_the_set"].values())
+    if len(sizes) != 1:
+        return False      # the maximum must be taken over the SAME set at every f, or the sweep is not like-for-like
     return ("TRANSFERRED" in d["f_is_TRANSFERRED_not_MEASURED"]
             and "PAN-T" in d["what_cuts_the_other_way"]
             and "closed at M.142 and closes now" in d["verdict_unchanged"])
