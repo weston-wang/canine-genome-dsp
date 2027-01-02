@@ -1,0 +1,422 @@
+"""THE GATE A FIGURE PASSES BEFORE IT IS REPORTED, BECAUSE CARE HAS NOT BEEN ENOUGH.
+
+Wes, 2027-01-02: "Look at your own chat history, there way too much back and forth where you report
+something and then withdraw.  Fix it"
+
+He is right and the causes are not varied. Every withdrawal on this line tonight had one of three
+causes, and all three are already forbidden by this project's standing rules:
+
+  1. A figure taken from an ABSTRACT while the paper's own body contradicted or qualified it.
+  2. A figure read at ONE END of its range without saying which end.
+  3. A figure carried across without checking WHICH STATE it was measured in -- or carried
+     SECOND-HAND through a review that quoted it.
+
+A fourth cause is procedural rather than evidential: a figure reported before the guards that could
+contradict it had run, or before the function computing the verdict read it from the store.
+
+So this module is not advice. It is a LOOKUP KEYED BY THE FIGURE, and an unregistered figure RAISES
+-- the same shape as reach_prior_for_the_barrier_state, which exists because an untagged barrier
+state was very nearly used as evidence. A figure with no provenance record cannot be reported at
+all, and a figure whose record is short of any condition is reported as PROVISIONAL with the missing
+condition named IN THE SAME BREATH, never as a result.
+
+WHAT THIS CANNOT DO, said plainly: it checks that a claim about how a figure was read EXISTS and is
+consistent, not that the reading was correct. It makes the gap visible; it does not close it.
+"""
+
+from __future__ import annotations
+
+import enum
+from dataclasses import dataclass, field
+
+
+class HowFarItWasRead(enum.Enum):
+    """How far into the source the figure was actually read."""
+
+    #: Only the abstract. The commonest cause of a withdrawal on this line.
+    ABSTRACT_ONLY = "abstract only"
+    #: The full text, but located by searching for the passages that bear on the claim.
+    FULL_TEXT_BY_KEYWORD = "full text, read by keyword"
+    #: The whole paper, front to back.
+    FULL_TEXT_WHOLE = "full text, read whole"
+    #: The deposited per-case values behind the paper, not only its summary statistics.
+    DEPOSITED_PER_CASE_DATA = "deposited per-case data"
+    #: Quoted by another paper. The figure's own source was not opened.
+    SECOND_HAND = "second-hand through a citing paper"
+    #: Derived here from figures already in the store; no external source to read.
+    DERIVED_IN_THIS_REPOSITORY = "derived here, no external source"
+
+
+#: The depths that satisfy the gate. A keyword read passes because a claim located by its own
+#: vocabulary in the body is not an abstract reading -- but it is recorded as the weaker kind, so a
+#: later session can tell the two apart.
+DEPTHS_THAT_PASS = frozenset({
+    HowFarItWasRead.FULL_TEXT_BY_KEYWORD,
+    HowFarItWasRead.FULL_TEXT_WHOLE,
+    HowFarItWasRead.DEPOSITED_PER_CASE_DATA,
+    HowFarItWasRead.DERIVED_IN_THIS_REPOSITORY,
+})
+
+
+@dataclass(frozen=True)
+class Provenance:
+    """What has to be true of a figure before it may be reported as a result."""
+
+    #: The figure, in words, as it would appear in a report.
+    figure: str
+    #: Where it came from: a PubMed id and DOI, or a commit on this branch.
+    source: str
+    how_far_it_was_read: HowFarItWasRead
+    #: Which end of its range this value sits at, or why the question does not arise.
+    which_end_of_its_range: str
+    #: The state it was measured in -- species, barrier state, parent or induced cell, in vivo or in
+    #: dish. Never blank: where it does not arise, say why.
+    which_state_it_was_measured_in: str
+    #: The function in the computation path that reads it from the store.
+    read_from_the_store_by: str
+    #: The guards that would fail if it were wrong, and whether they have been run.
+    guards: tuple = field(default_factory=tuple)
+    guards_have_been_run: bool = False
+
+    def what_is_missing(self) -> tuple:
+        """The conditions this figure does not meet. Empty means it may be reported as a result."""
+        missing = []
+        if self.how_far_it_was_read not in DEPTHS_THAT_PASS:
+            missing.append(f"read only {self.how_far_it_was_read.value}")
+        if not self.which_end_of_its_range.strip():
+            missing.append("does not say which end of its range")
+        if not self.which_state_it_was_measured_in.strip():
+            missing.append("does not say which state it was measured in")
+        if not self.read_from_the_store_by.strip():
+            missing.append("no function in the computation path reads it from the store")
+        if not self.guards:
+            missing.append("no guard would fail if it were wrong")
+        elif not self.guards_have_been_run:
+            missing.append("its guards have not been run")
+        return tuple(missing)
+
+    def may_be_reported_as_a_result(self) -> bool:
+        return not self.what_is_missing()
+
+
+#: Every load-bearing figure this line reported on 2027-01-02, keyed by a short name. The audit
+#: reads this; a figure reported without an entry here has no provenance and the lookup raises.
+THE_FIGURES_REPORTED_TONIGHT = {
+    "the pump blocker's ataxia charge": Provenance(
+        figure="reversible grade 3 ataxia in 7 of 23, charged 0.304 against a budget of 0.333",
+        source="PubMed 16126736, DOI 10.1093/annonc/mdi396",
+        how_far_it_was_read=HowFarItWasRead.FULL_TEXT_WHOLE,
+        which_end_of_its_range=(
+            "a point estimate from one cohort, reported with its rule-of-three bound rather than as "
+            "a rate; the charge uses the observed proportion, which is the unfavourable reading for "
+            "the agent and the favourable one for nobody"),
+        which_state_it_was_measured_in=(
+            "HUMAN, phase I, adults with solid tumours, co-dosed with two cytotoxics. Transferred to "
+            "the dog as a class assumption and labelled as one. No canine exposure exists."),
+        read_from_the_store_by="the_pump_blocker_charged_to_the_organ_it_injures",
+        guards=("test_the_pump_blocker_is_charged_to_the_brain",
+                "test_the_withdrawn_stack_is_marked_where_it_is_rendered"),
+        guards_have_been_run=True,
+    ),
+    "the half-life theorem": Provenance(
+        figure="depth D = [k0 - g(1 + ln(k0/g))]/lambda; thresholds 17.7 and 31.0 days",
+        source="derived on this branch; inputs are the stored growth rate and burden",
+        how_far_it_was_read=HowFarItWasRead.DERIVED_IN_THIS_REPOSITORY,
+        which_end_of_its_range=(
+            "reported at both ends of the rate grid at once, and the thresholds quoted are at the "
+            "TOP of the grid, which is the unfavourable statement"),
+        which_state_it_was_measured_in=(
+            "does not arise: it is arithmetic over the stored burden and growth rate, with no "
+            "measured quantity of its own"),
+        read_from_the_store_by="what_the_persistence_route_requires_is_a_half_life_not_a_potency",
+        guards=("test_depth_is_linear_in_the_half_life_and_convex_in_the_rate",
+                "test_an_agent_below_growth_reaches_nothing_at_any_half_life"),
+        guards_have_been_run=True,
+    ),
+    "the meningeal enhancement series": Provenance(
+        figure="19 of 19 dogs with CNS disease had meningeal enhancement, often remote from the mass",
+        source="PubMed 25711602, DOI 10.1111/jvim.12554",
+        how_far_it_was_read=HowFarItWasRead.FULL_TEXT_WHOLE,
+        which_end_of_its_range=(
+            "a complete count, so no range; the narrowing that matters is that it was imaged AT "
+            "PRESENTATION and therefore bounds presentation rather than the residual"),
+        which_state_it_was_measured_in=(
+            "CANINE, this disease, at presentation, before any operation. The state is the point of "
+            "the finding rather than a caveat on it."),
+        read_from_the_store_by=(
+            "was_the_brain_refusal_derived_in_the_state_this_tumour_presents_in"),
+        guards=("test_the_state_finding_widens_the_prior_rather_than_replacing_it",
+                "test_the_enhancement_series_bounds_presentation_not_the_residual"),
+        guards_have_been_run=True,
+    ),
+    "the depleting class's two reactions": Provenance(
+        figure="deiminase yields citrulline; arginase yields ornithine; one third regain the "
+               "recycling enzyme on progression",
+        source="PubMed 36091646, DOI 10.2147/LCTT.S335117",
+        how_far_it_was_read=HowFarItWasRead.FULL_TEXT_WHOLE,
+        which_end_of_its_range=(
+            "no range: the products are chemistry, and the one-third is a reported proportion from "
+            "rebiopsy quoted as such"),
+        which_state_it_was_measured_in=(
+            "HUMAN thoracic cancers for the rebiopsy proportion; the reactions themselves are "
+            "species-independent chemistry. The macrophage refuelling finding is human and is "
+            "reported as direction rather than magnitude for that reason."),
+        read_from_the_store_by="which_depleting_enzyme_and_the_row_scored_for_each",
+        guards=("test_the_enzyme_choice_is_a_property_of_the_agent_and_not_a_sweep",
+                "test_the_deiminase_refusal_rests_on_a_measured_resistance_mechanism_not_on_the_"
+                "derivation"),
+        guards_have_been_run=True,
+    ),
+    "the glioma trial's response figures": Provenance(
+        figure="stable disease in 8 of 10, no objective responses, PFS 5.2 months",
+        source="PubMed 30796035, DOI 10.1158/1078-0432.CCR-18-3729",
+        how_far_it_was_read=HowFarItWasRead.ABSTRACT_ONLY,
+        which_end_of_its_range=(
+            "I first reported the zero-response end alone. Corrected: the recorded best overall "
+            "response is stable disease in 8 of 10, which is the figure to quote."),
+        which_state_it_was_measured_in=(
+            "HUMAN recurrent high-grade glioma, selected for lacking the recycling enzyme, and "
+            "GIVEN WITH PEMETREXED AND CISPLATIN -- so it bounds the combination, not the enzyme."),
+        read_from_the_store_by="which_depleting_enzyme_and_the_row_scored_for_each",
+        guards=("test_the_brain_trial_is_reported_as_stable_disease_and_not_as_an_absent_response",),
+        guards_have_been_run=True,
+    ),
+    "the degrader's potency cost": Provenance(
+        figure="parent 6.2 nM against degrader 51 nM in the tumour cell, 22-fold platelet selectivity",
+        source="quoted in PubMed 35263486, DOI 10.1002/cbic.202100689, from its reference 40",
+        how_far_it_was_read=HowFarItWasRead.SECOND_HAND,
+        which_end_of_its_range=(
+            "point values at stated assay times, 72 hours for both arms of the comparison that the "
+            "figure is used for"),
+        which_state_it_was_measured_in=(
+            "IN A DISH, human leukaemia line and human platelets, no barrier of any kind. That is "
+            "what makes it usable as a lower bound on the permeability penalty."),
+        read_from_the_store_by="the_platelet_sparing_agent_scored_rather_than_listed",
+        guards=("test_the_permeability_cost_is_measured_where_there_is_nothing_to_cross",),
+        guards_have_been_run=True,
+    ),
+    "the platelet-sparing mechanism": Provenance(
+        figure="every strategy in the class spares platelets by restricting cell permeability",
+        source="PubMed 35263486, DOI 10.1002/cbic.202100689",
+        how_far_it_was_read=HowFarItWasRead.FULL_TEXT_BY_KEYWORD,
+        which_end_of_its_range=(
+            "does not arise: it is the review's own stated explanation, in its own words, not a "
+            "value with a range"),
+        which_state_it_was_measured_in=(
+            "a statement about molecules rather than a measurement in a state. It is the mechanism "
+            "the proof rests on; the numbers beside it are corroboration."),
+        read_from_the_store_by="the_platelet_sparing_agent_scored_rather_than_listed",
+        guards=("test_every_platelet_sparing_strategy_spares_by_restricting_permeability",
+                "test_the_degrader_claim_is_withdrawn_where_it_was_made_and_not_only_where_it_was_"
+                "disproved"),
+        guards_have_been_run=True,
+    ),
+    "the degrader's own safety result": Provenance(
+        figure="clears senescent cells in naturally aged mice without severe thrombocytopenia",
+        source="PubMed 32332723, DOI 10.1038/s41467-020-15838-0",
+        how_far_it_was_read=HowFarItWasRead.ABSTRACT_ONLY,
+        which_end_of_its_range=(
+            "no range quoted; the claim used is qualitative and is the paper's own conclusion"),
+        which_state_it_was_measured_in=(
+            "MOUSE, naturally aged, systemic dosing. Nothing canine, and nothing in brain."),
+        read_from_the_store_by="the_platelet_sparing_agent_scored_rather_than_listed",
+        guards=("test_the_candidate_leaves_the_forward_list_for_a_scientific_reason_not_a_missing_"
+                "number",),
+        guards_have_been_run=True,
+    ),
+    "the substrate recycling review": Provenance(
+        figure="constitutive recycling in neurons, an astrocyte store, inducible by inflammation",
+        source="PubMed 11275358, DOI 10.1016/s0301-0082(00)00056-3",
+        how_far_it_was_read=HowFarItWasRead.FULL_TEXT_BY_KEYWORD,
+        which_end_of_its_range=(
+            "the share it feeds is SWEPT 0.30 to 1.00 with its mass weighted upward, and the verdict "
+            "is reported at both ends at once"),
+        which_state_it_was_measured_in=(
+            "RODENT brain, normal, reviewed rather than measured here -- labelled a review in the "
+            "function that reads it."),
+        read_from_the_store_by="the_resupply_rate_derived_and_swept",
+        guards=("test_the_resupply_derivation_runs_against_the_barrier_finding",
+                "test_the_weighted_prior_is_not_reported_as_a_measurement"),
+        guards_have_been_run=True,
+    ),
+    "the twelve per cent factor": Provenance(
+        figure="one factor of 1.119 on reach times multiplier",
+        source="derived on this branch from the stored access multiplier and reach prior",
+        how_far_it_was_read=HowFarItWasRead.DERIVED_IN_THIS_REPOSITORY,
+        which_end_of_its_range=(
+            "computed at the TOP of the reach prior, the favourable end, and said to be so -- at any "
+            "other point in the prior the shortfall is larger"),
+        which_state_it_was_measured_in=(
+            "its inputs' states are the point of the finding: the multiplier is a single "
+            "TRANSFERRED human figure with no dispersion, the reach ceiling is a bounded prior and "
+            "not a measurement. That is why the factor is unresolvable."),
+        read_from_the_store_by="the_twelve_per_cent_gap_as_an_inequality",
+        guards=("test_the_twelve_per_cent_is_one_factor_payable_on_either_side_of_a_product",
+                "test_the_gap_is_reported_as_below_the_resolution_of_its_inputs_and_not_as_a_near_"
+                "miss"),
+        guards_have_been_run=True,
+    ),
+}
+
+
+def provenance_of(figure_name: str) -> Provenance:
+    """Raise on a figure with no provenance record, rather than fall through to a default.
+
+    One unregistered figure is exactly how a withdrawal happens: it is reported because nothing
+    stopped it. A lookup keyed by an unknown name must raise -- this line's standing rule.
+    """
+    try:
+        return THE_FIGURES_REPORTED_TONIGHT[figure_name]
+    except KeyError:
+        raise KeyError(
+            f"{figure_name!r} has no provenance record, so it may not be reported at all. "
+            f"Register it in THE_FIGURES_REPORTED_TONIGHT with how far its source was read, which "
+            f"end of its range it sits at, which state it was measured in, the function that reads "
+            f"it from the store, and the guards that would fail if it were wrong. "
+            f"Registered: {sorted(THE_FIGURES_REPORTED_TONIGHT)}") from None
+
+
+def the_gate_run_over_everything_standing() -> dict:
+    """Which of tonight's figures may be reported as results and which only as provisional."""
+    passing, provisional = {}, {}
+    for name, prov in THE_FIGURES_REPORTED_TONIGHT.items():
+        missing = prov.what_is_missing()
+        (passing if not missing else provisional)[name] = (
+            prov.how_far_it_was_read.value if not missing else list(missing))
+    return {
+        "THE_GATE": (
+            "A figure may be reported as a result only if its source was read past the abstract and "
+            "not second-hand, it says which end of its range it sits at and which state it was "
+            "measured in, a function in the computation path reads it from the store, and the "
+            "guards that would fail if it were wrong have been run. Any figure short of one of "
+            "those is reported as PROVISIONAL with the missing condition named in the same message."),
+        "WHY_IT_IS_A_LOOKUP_AND_NOT_A_HABIT": (
+            "Wes's point is that care has not worked: every withdrawal tonight had one of three "
+            "causes this project already forbids in writing. A rule that is followed by remembering "
+            "is a rule that fails under load. provenance_of RAISES on an unregistered figure, the "
+            "same shape as the barrier-state lookup, which exists for the same reason."),
+        "may_be_reported_as_a_result": passing,
+        "*** PROVISIONAL, WITH WHAT IS MISSING ***": provisional,
+        "HOW_MANY": {"as results": len(passing), "provisional": len(provisional)},
+        "THE_TWO_THAT_FAIL_AND_WHAT_FOLLOWS": (
+            "The glioma trial's response figures and the degrader's own safety result were read "
+            "ABSTRACT ONLY, and the degrader's potency cost is SECOND-HAND through the review that "
+            "quotes it. *** THE PROOF DOES NOT REST ON ANY OF THE THREE. It rests on the review's "
+            "own stated mechanism, read in its own words: the class buys platelet safety by "
+            "restricting cell permeability. The numbers are corroboration and are now labelled as "
+            "such rather than load-bearing. The spleen line caught the first of these by checking my "
+            "relay against the source, which is the check this gate automates. ***"),
+        "WHAT_THIS_GATE_CANNOT_DO": (
+            "It checks that a claim about how a figure was read exists and is consistent, NOT that "
+            "the reading was right. It cannot catch a figure read in full and misunderstood, and it "
+            "cannot catch a figure whose record is optimistic about its own depth. IT MAKES THE GAP "
+            "VISIBLE; IT DOES NOT CLOSE IT. Reported as a floor, never as a ceiling."),
+    }
+
+# ------------------------------------------------- what a per-figure gate cannot catch
+
+#: Relayed from the spleen line, which found it the hard way: a correction it had made within the
+#: hour turned out to be wrong because a quantity TWO LEVELS BENEATH IT had never been opened. Every
+#: figure inside the correction passed its own checks. What failed was the ORDER OF WORK.
+THE_ORDER_OF_WORK_RULE = (
+    "Before re-grading any conclusion, list the inputs it is computed from and confirm each has been "
+    "read at its source IN THIS PASS. If one has not, the output is PROVISIONAL even where every "
+    "figure in it is individually sound.")
+
+#: Whether each conclusion re-graded tonight had its inputs audited BEFORE it was re-graded.
+CONCLUSIONS_REGRADED_TONIGHT = {
+    "the pump blocker's stack withdrawn on harm": (
+        True,
+        "The ledger and the catalogue were both read before the charge was computed, which is how "
+        "the multiplicative cost was found to have no term at all. Inputs first."),
+    "the resupply rate derived and swept": (
+        True,
+        "The barrier finding was re-opened before the derivation ran, which is what overturned my "
+        "own carried-over permeability argument. Inputs first, and it paid."),
+    "nothing admissible covers the twelve per cent factor": (
+        False,
+        "*** THIS ONE FAILED THE ORDER-OF-WORK RULE AND THE CONCLUSION IS NARROWED. I enumerated the "
+        "platelet-sparing CONSTRUCT class and concluded nothing admissible covers the factor, "
+        "without first auditing what this branch already held about the platelet cap. It holds a "
+        "route I did not list: core/metabolic.py records that two candidates on this row DEPLETE THE "
+        "RETICULOENDOTHELIAL CELL, which is the cell that clears platelets, so depleting it would be "
+        "expected to REDUCE the platelet harm -- raising the tolerated dose WITHOUT TOUCHING "
+        "PERMEABILITY, which is exactly what I said only a degrader could do and then proved a "
+        "degrader cannot. It is recorded there as a DIRECTION ONLY with no measurement in any "
+        "species, so it cannot be credited with a factor and the row does not close on it. But the "
+        "conclusion must read: NOTHING IN THE PLATELET-SPARING CONSTRUCT CLASS COVERS IT, and one "
+        "uncredited direction already on this branch would raise the cap at no permeability cost. "
+        "THE PROOF OVER THE CONSTRUCT CLASS STANDS; THE WORD 'NOTHING' DID NOT. ***"),
+    "the enzyme choice decides the starvation row": (
+        True,
+        "The branch's own prior was read first, which is how the entry was found to be generic over "
+        "a class in which an agent-level split exists."),
+}
+
+#: Papers behind tonight's figures and what the corrections check returned. NOTE THE DISAGREEMENT,
+#: recorded rather than resolved: the spleen line reports that its lookup exposes no corrections
+#: field at all. In THIS session get_article_metadata DOES return a notices field, and it returned a
+#: correction for one paper below, so the field exists here. Neither session's tooling bounds the
+#: other's, and the weaker claim is the one to carry.
+CORRECTIONS_SWEEP = {
+    "16126736": None,
+    "25711602": None,
+    "11275358": None,
+    "35353498": None,
+    "17917377": None,
+    "30796035": None,
+    "36091646": None,
+    "35263486": None,
+    "32332723": None,
+    "29422017": "correction published, BMC Cancer 2018;18(1):268, PMID 29519248",
+    "the macrophage-resistance paper, never looked up here":
+        "PUBLISHED ERRATUM, Pharmacol Rep 2023;75(3):753, PMID 37195562, text not retrievable",
+}
+
+
+def the_order_of_work_checked() -> dict:
+    """The defect a per-figure gate passes every time, because each input is individually sound."""
+    failed = {k: v[1] for k, v in CONCLUSIONS_REGRADED_TONIGHT.items() if not v[0]}
+    hits = {k: v for k, v in CORRECTIONS_SWEEP.items() if v}
+    return {
+        "THE_RULE": THE_ORDER_OF_WORK_RULE,
+        "WHY_THE_PER_FIGURE_GATE_CANNOT_CATCH_IT": (
+            "Because it is not a figure defect. Every input can pass its own five conditions and the "
+            "conclusion still be wrong, since the fault is that the conclusion was re-graded before "
+            "the things beneath it were opened. A gate reading figures one at a time sees nothing "
+            "wrong. SO THE GATE NEEDED A SECOND HALF AND THIS IS IT."),
+        "conclusions_re_graded_tonight":
+            {k: ("inputs audited first" if v[0] else "INPUTS NOT AUDITED FIRST")
+             for k, v in CONCLUSIONS_REGRADED_TONIGHT.items()},
+        "*** WHICH FAILED AND WHAT IT COST ***": failed,
+        "WHY_A_CONFIDENT_CORRECTION_IS_WORSE_THAN_THE_ERROR": (
+            "The spleen line's words and they are right: a correction that has to be corrected again "
+            "is worse for the reader than the original error, because it spends their trust twice. "
+            "That is the pattern Wes objected to across all three lines, and it is why the narrowing "
+            "above is recorded here rather than relayed as a fresh result."),
+        "papers_carrying_a_published_correction": hits,
+        "*** THE HIT THAT MATTERS, AND IT WAS FOUND BY ANOTHER LINE SWEEPING ITS OWN CITATIONS ***": (
+            "The macrophage-resistance paper -- the source of my finding that ASS1-EXPRESSING "
+            "MACROPHAGES are upregulated in relapsing tumours, which I called the wrong direction "
+            "for this site -- CARRIES A PUBLISHED ERRATUM. Its text is not retrievable, so per the "
+            "rule that came with this check THAT PAPER IS RECORDED AS UNREAD RATHER THAN REVIEWED, "
+            "and the macrophage finding is downgraded from a direction worth reporting to a pointer "
+            "needing the corrected paper. Nothing numerical moves, because it was never scored."),
+        "*** AND THE SHARPER LESSON, WHICH NEITHER LINE HAD STATED ***": (
+            "MY OWN SWEEP MISSED IT, and not because the field was absent. It missed because I never "
+            "looked that paper up: I took it SECOND-HAND through a review that cited it. A "
+            "corrections sweep can only cover the papers you opened, SO EVERY SECOND-HAND CITATION "
+            "IS INVISIBLE TO IT BY CONSTRUCTION. The two defects compound -- reading a figure "
+            "second-hand also hides whether its source still stands -- which is a further reason the "
+            "gate refuses a second-hand figure outright rather than discounting it."),
+        "HOW_FAR_THE_SWEEP_REACHES_AND_NOT_ONE_STEP_FURTHER": (
+            "SWEPT, NOT CLEARED. A null bounds nothing here: the spleen line demonstrated a false "
+            "positive from an author-surname search, and a correction indexed without the original "
+            "author, a retraction typed as something other than an erratum, or an expression of "
+            "concern would all be missed. Recorded with that grade so it cannot be read as clean "
+            "later."),
+        "WHAT_THIS_HALF_STILL_CANNOT_DO": (
+            "It records whether the inputs were audited, which is my own claim about my own process. "
+            "It cannot tell a thorough audit from a cursory one, and it does not reach the level "
+            "beneath the inputs. The spleen line's failure was two levels down; this check sees one."),
+    }

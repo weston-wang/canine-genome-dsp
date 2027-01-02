@@ -4982,11 +4982,23 @@ def which_depleting_enzyme_and_the_row_scored_for_each() -> dict:
             "need a neighbour to hand it arginine, it can rebuild the pathway itself."),
         "*** AND THE ONLY BRAIN TRIAL OF THIS CLASS MEASURED THE PRODUCT RISING AND REMOVED "
         "NOTHING ***": (
+            "*** CORRECTED IN PLACE, AND THE CORRECTION CAME FROM THE SPLEEN LINE CHECKING MY RELAY "
+            "AGAINST THE SOURCE. I reported this as ZERO OBJECTIVE RESPONSES. Literally true and "
+            "MISLEADING AS A SUMMARY: the recorded best overall response is STABLE DISEASE IN 8 OF "
+            "10, with progression-free survival 5.2 months and overall survival 6.3, and the authors "
+            "call it favourable against historical controls. Report it as stable disease in 8 of 10, "
+            "never as an absent response. Under this project's bar stable disease is worth nothing, "
+            "so the refusal stands -- but it stands as A CEILING ON DEPTH rather than as a "
+            "demonstrated absence of effect, and those are not the same claim. AND THE SHARPER HALF: "
+            "THE ENZYME WAS GIVEN WITH PEMETREXED AND CISPLATIN, SO THE TRIAL BOUNDS THE "
+            "COMBINATION AND NOT THE ENZYME. That cuts both ways and both are said: it means the "
+            "figure cannot be attributed to the enzyme alone, and it means three agents together "
+            "produced no regression in this compartment. *** "
             f"{GLIOMA_TRIAL_PATIENTS} patients with recurrent high-grade glioma selected for "
             "lacking the recycling enzyme, given pegargiminase with two cytotoxics. Plasma arginine "
             "fell and citrulline rose RECIPROCALLY, measured in those same patients. Best overall "
-            f"response was STABLE DISEASE in {GLIOMA_TRIAL_STABLE_DISEASE} and "
-            f"{GLIOMA_TRIAL_OBJECTIVE_RESPONSES} OBJECTIVE RESPONSES. So in the one compartment this "
+            f"response was STABLE DISEASE IN {GLIOMA_TRIAL_STABLE_DISEASE} OF "
+            f"{GLIOMA_TRIAL_PATIENTS}. So in the one compartment this "
             "row is about, at the selected-for genotype, with chemotherapy alongside, the class "
             "removed no measurable tumour while its product was measured going up. THE READOUT RULE "
             "CUTS THE RIGHT WAY HERE: a response share bounds a kill from below and is refused as "
@@ -5133,7 +5145,20 @@ def the_twelve_per_cent_gap_as_an_inequality() -> dict:
                 "the list -- but the cap is platelet loss, which IS the BCL-xL mechanism and "
                 "therefore cannot be engineered away at that target."),
             "THE PLATELET-SPARING DEGRADER": (
-                "*** THE ONE THING THAT COVERS IT, AND IT FOLLOWS FROM THE REFUSAL ABOVE. It is the "
+                "*** WITHDRAWN THE SAME NIGHT IT WAS OFFERED. See "
+                "the_platelet_sparing_agent_scored_rather_than_listed: every construct in this class "
+                "spares platelets BY RESTRICTING CELL PERMEABILITY -- the field's own explanation, "
+                "not an inference -- so it lifts the dose cap with the very property the reach term "
+                "is. The two are one quantity read twice. A measured potency cost points the same "
+                "way and is corroboration rather than the proof, being second-hand. SO NOTHING "
+                "IN THE PLATELET-SPARING CONSTRUCT CLASS COVERS THE FACTOR AND THE ROW IS OPEN BY "
+                "PROOF ON THAT CLASS -- narrowed from 'nothing admissible' by this line's "
+                "order-of-work check, which found an uncredited route already on this branch that "
+                "would raise the cap without a permeability cost (before_it_is_reported."
+                "the_order_of_work_checked). The proof over the construct class stands; the word "
+                "'nothing' did not. What "
+                "follows is kept as the reasoning that was wrong, because it is why the proof was "
+                "looked for: *** It is the "
                 "only candidate that raises the side of the inequality that is capped by a "
                 f"MECHANISM rather than by a measurement: a degrader sparing platelets needs only a "
                 f"{shortfall_factor - 1:.1%} higher tolerated exposure than the capped dose to meet "
@@ -5152,4 +5177,260 @@ def the_twelve_per_cent_gap_as_an_inequality() -> dict:
             f"{multiplier_needed:.2f} in the canine skull the row closes on the device alone; if it "
             "is meaningfully below 5.9 the degrader's required margin grows. A single mean with no "
             "spread cannot decide a factor of 1.12, and saying so is the verdict."),
+    }
+
+
+# ------------------------------------------------- the platelet-sparing agent, scored not listed
+
+#: Every real strategy for relieving the BCL-xL platelet cap, with the molecule, its clinical stage,
+#: and HOW it spares platelets -- taken from a review that enumerates the field and is read whole
+#: (PubMed 35263486, DOI 10.1002/cbic.202100689). Keyed by strategy -> (molecule, stage, mechanism
+#: of sparing, whether that mechanism is a restriction of cell permeability).
+HOW_EACH_PLATELET_SPARING_STRATEGY_SPARES_PLATELETS = {
+    "VHL-recruiting degrader": (
+        "DT2216", "phase I", "added E3-ligand mass lowers cell permeability", True),
+    "CRBN-recruiting degrader": (
+        "PZ15227", "preclinical", "added E3-ligand mass lowers cell permeability", True),
+    "IAP-recruiting eraser": (
+        "PROTAC-4b / 8a", "preclinical", "same bivalent architecture, same mass penalty", True),
+    "phosphate prodrug": (
+        "APG-1252 (pelcitoclax)", "phase I/II",
+        "charged promoiety lowers platelet permeability; hydrolysed intracellularly", True),
+    "antibody conjugate": (
+        "ABBV-155", "phase I", "antibody confines the drug to antigen-bearing cells", True),
+    "dendrimer conjugate": (
+        "AZD0466", "phase I", "PEGylated poly-lysine carrier confines and releases slowly", True),
+    "galactose conjugate": (
+        "Nav-Gal", "preclinical",
+        "needs senescence-associated lysosomal beta-galactosidase inside the target cell", True),
+}
+#: The field's own word for the mass penalty, used three times in that review as a LOAD-BEARING
+#: explanation rather than an aside: DT2216's platelet sparing is "directly affected by the presence
+#: of an extra-large structure ... (also called 'molecular obesity') ... which certainly attributed
+#: to lowering its cell permeability".
+THE_FIELDS_OWN_WORD_FOR_THE_MASS_PENALTY = "molecular obesity"
+#: The measured magnitude, and the part that settles it: converting A-1155463 to the CRBN degrader
+#: XZ424 bought a 22-fold platelet selectivity and cost the agent's OWN potency in the tumour cell.
+PARENT_TUMOUR_EC50_NM = 6.2
+DEGRADER_TUMOUR_EC50_NM = 51.0
+DEGRADER_PLATELET_SELECTIVITY_FOLD = 22.0
+#: What the row needs the degrader to supply, from the_twelve_per_cent_gap_as_an_inequality.
+FACTOR_THE_ROW_NEEDS_FROM_THE_DEGRADER = 1.119
+
+
+def the_platelet_sparing_agent_scored_rather_than_listed() -> dict:
+    """*** THIS WITHDRAWS MY OWN CLAIM OF ONE REPLY AGO. I said the platelet-sparing degrader was the
+    one admissible thing that covers the factor. IT IS NOT, AND THE REASON IS A THEOREM RATHER THAN A
+    MISSING MEASUREMENT: the class buys its platelet safety with the very property this row needs.
+    """
+    potency_cost = DEGRADER_TUMOUR_EC50_NM / PARENT_TUMOUR_EC50_NM
+    by_permeability = [k for k, v in HOW_EACH_PLATELET_SPARING_STRATEGY_SPARES_PLATELETS.items()
+                       if v[3]]
+    return {
+        "THE_PARTS_THAT_ARE_DEMONSTRATED": (
+            "All of them, which is why this is scored and not listed. A BCL-xL degrader exists, is "
+            "in phase I, clears senescent cells in naturally aged mice without severe "
+            "thrombocytopenia, and works because the E3 ligase it recruits is poorly expressed in "
+            "platelets. A phosphate prodrug of the same warhead is in six phase I and I/II trials "
+            "and kills platelets 30-fold less than its own active form. NOTHING HERE IS "
+            "SPECULATIVE; the question is only whether any of it supplies the factor this row is "
+            "short of."),
+        "how_each_strategy_spares_platelets":
+            {k: v[2] for k, v in HOW_EACH_PLATELET_SPARING_STRATEGY_SPARES_PLATELETS.items()},
+        "clinical_stage_of_each":
+            {k: v[1] for k, v in HOW_EACH_PLATELET_SPARING_STRATEGY_SPARES_PLATELETS.items()},
+        "*** THE THEOREM, AND IT IS THE FIELD'S OWN EXPLANATION RATHER THAN MY INFERENCE ***": (
+            f"EVERY strategy in this class -- all {len(by_permeability)} of them -- spares "
+            "platelets by RESTRICTING WHERE THE DRUG GOES. The review attributes the degraders' "
+            f"safety to '{THE_FIELDS_OWN_WORD_FOR_THE_MASS_PENALTY}', stating outright that the "
+            "extra-large structure 'certainly attributed to lowering its cell permeability', and it "
+            "lists poor cell permeability among the class's limitations. The prodrug spares "
+            "platelets by a charged promoiety and intracellular hydrolysis; the antibody and "
+            "dendrimer by confining the drug to a carrier; the sugar by requiring a lysosomal enzyme "
+            "inside the target. SO THE PLATELET THERAPEUTIC INDEX AND THE PARENCHYMAL REACH ARE "
+            "BOUGHT AND PAID WITH ONE PHYSICAL PROPERTY, IN OPPOSITE DIRECTIONS. The cap lifts "
+            "exactly to the extent the permeability falls, and the brain behind an intact barrier "
+            "is the compartment that property is already most restricted from."),
+        "THE_MAGNITUDE_IS_CORROBORATION_AND_NOT_THE_PROOF, AND IT IS SECOND-HAND": (
+            "*** NARROWED BY THIS LINE'S OWN REPORTING GATE, WHICH CAUGHT IT. These numbers are "
+            "quoted by the review from its reference 40; I did not open that paper. A SECOND-HAND "
+            "FIGURE MAY NOT CARRY A PROOF, so the proof rests on the review's own stated MECHANISM, "
+            "read in its own words, and these numbers stand beside it as corroboration. Removing "
+            "them does not weaken the conclusion; it only removes the magnitude. *** "
+            f"Converting the parent to its CRBN degrader bought {DEGRADER_PLATELET_SELECTIVITY_FOLD:.0f}-fold "
+            f"platelet selectivity and cost {potency_cost:.1f}-fold of the agent's OWN potency in "
+            f"the tumour cell ({PARENT_TUMOUR_EC50_NM:g} nM to {DEGRADER_TUMOUR_EC50_NM:g} nM). "
+            "*** THAT LOSS WAS MEASURED IN A DISH, WITH NO BARRIER BETWEEN THE DRUG AND THE CELL. A "
+            "permeability penalty visible where there is nothing to cross can only be larger where "
+            "there is something to cross, so the direction is determined without needing the brain "
+            "figure at all. ***"),
+        "SO_IS_A_TENTH_MORE_EXPOSURE_REACHABLE_FROM_THESE_PARTS": (
+            f"NO, AND NOT FOR WANT OF A MEASUREMENT. The row needs a factor of "
+            f"{FACTOR_THE_ROW_NEEDS_FROM_THE_DEGRADER:.3f} on reach x multiplier. The degrader "
+            "raises the tolerated dose by far more than a tenth -- the cap is gone, not loosened -- "
+            "but it does so BY lowering the permeability that the reach term is. The two are not "
+            "independent inputs to be multiplied; they are one quantity read twice. "
+            f"AND THE POTENCY LOSS ALONE ({potency_cost:.1f}-fold) ALREADY EXCEEDS THE FACTOR THE "
+            "ROW NEEDED, in the easy direction, with no barrier in the way."),
+        "WHICH_MEMBER_COMES_CLOSEST_AND_WHY_IT_STILL_FAILS": (
+            "The phosphate prodrug, and it is worth saying why, because its failure is structurally "
+            "different. Its active form carries the PARENT'S scaffold -- the bulk is REMOVED on "
+            "activation, not added -- so its reach term is the parent's rather than worse. That is "
+            "the only member where lifting the cap does not cost reach. But the review states it is "
+            "hydrolysed INTRACELLULARLY, so the species that must cross the barrier is the charged "
+            "phosphate ester, and a charged promoiety is the least likely thing in this list to "
+            "cross an intact one. IT FAILS AT THE PARENCHYMA FOR THE OPPOSITE REASON TO THE "
+            "DEGRADER AND IT FAILS. Worth keeping for every site that is NOT behind a barrier, "
+            "where it lifts the cap at no reach cost at all."),
+        "*** THIRD INSTANCE OF ONE FAMILY, AND THE FAMILY IS NOW NAMED ***": (
+            "THE PROPERTY THAT MAKES AN AGENT SAFE IS THE PROPERTY THAT MAKES IT USELESS HERE. This "
+            "line already recorded it for glutamine (the property that makes it safe makes it "
+            "useless) and the spleen line derived it for barrier-selective constructs (selectivity "
+            "by barrier and reach behind an intact barrier are the same property with opposite "
+            "signs). This is the third, and the first where the FIELD ITSELF names the mechanism. A "
+            "THIRD INSTANCE MAKES IT A CHECK TO RUN RATHER THAN A COINCIDENCE: for any agent "
+            "admitted on an improved therapeutic index, ask WHAT THE INDEX WAS BOUGHT WITH, and "
+            "whether this site needs that same quantity."),
+        "WHY_THIS_IS_A_REFUSAL_AND_NOT_AN_ABSENCE_OF_DATA": (
+            "The candidate does not leave the forward list for having no canine number, which this "
+            "line's rules forbid. It leaves because its mechanism of safety is its mechanism of "
+            "failure at this site, which is a scientific reason and is recorded as one. It stays "
+            "credited at every site where the barrier is not the obstacle."),
+        "WHAT_SURVIVES_ON_THE_FORWARD_LIST_SO_IT_DOES_NOT_EMPTY": (
+            "Two things, and neither is a drug. (1) A MOLECULAR GLUE: a small monovalent degrader "
+            "recruiting a ligase by induced proximity, with no linker and no second warhead, which "
+            "escapes the mass term entirely while keeping the ligase-expression selectivity that "
+            "does the real work. SEARCHED AND GENUINELY ABSENT -- no BCL-xL molecular glue is on "
+            "record, so this is an unbuilt molecule rather than an unsearched one. (2) THE VEHICLE "
+            "ALREADY ON THIS LIST, and the theorem is the reason it is the right answer: a "
+            "receptor-mediated carrier does not cross by permeability at all, so the mass penalty "
+            "that convicts every member above does not apply to it. THE THEOREM RE-DERIVES THIS "
+            "LINE'S EXISTING POSITION FROM A NEW DIRECTION -- what reopens this row is a vehicle, "
+            "not a drug -- which is corroboration and not a new claim."),
+        "LANGUAGES_SEARCHED_AND_ONE_HONEST_FAILURE": (
+            "English throughout. The Chinese-language axis is represented only indirectly: the "
+            "prodrug is Ascentage Pharma (Suzhou) with the supporting work from Sun Yat-sen "
+            "University Cancer Center (Guangzhou), published in English. A SEARCH WITH CHINESE "
+            "TERMS WAS ATTEMPTED AND THE INDEX SILENTLY DISCARDED THEM, returning the English "
+            "translation of the query instead, so it is NOT a Chinese-language search and is not "
+            "counted as one. Japanese and Korean not searched on this axis."),
+    }
+
+
+# ------------------------------------------------- the three missing dimensions, censused
+
+#: Each dimension the ledger or the catalogue has no term for, the class of agent it prices at zero,
+#: and the DIRECTION of the bias. A cost with no dimension is a cost of zero, and zero is not
+#: neutral. Keyed by dimension -> (what has no term, the class mispriced, the direction).
+THE_MISSING_DIMENSIONS = {
+    "duration": (
+        "the toxicity budget charges a share at FULL DOSE with no duration anywhere",
+        "short courses and one-time procedures",
+        "OVER-charges them"),
+    "persistence": (
+        "the catalogue has no half-life field, so route (b) has no door but the catalogue",
+        "agents that keep killing after dosing stops",
+        "DELETES them"),
+    "multiplicative cost": (
+        "axis_loads sums additive per-organ shares and has no term for a partner dose cut",
+        "agents that shrink a partner's usable dose",
+        "UNDER-charges them"),
+}
+
+
+def the_missing_dimensions_censused_with_their_direction() -> dict:
+    """Three now, which is a property of the model rather than three accidents.
+
+    And the directions do not cancel: two of the three punish the same class.
+    """
+    rows = {k: {"what_has_no_term": v[0], "class_mispriced": v[1], "direction": v[2]}
+            for k, v in THE_MISSING_DIMENSIONS.items()}
+    return {
+        "the_dimensions": rows,
+        "ROWS_SCORED_AS_IF_DURATION_WERE_ZERO": (
+            "Every row carried by the radiation course, which is five of eight sites: the field runs "
+            "on twelve days and is charged as a continuous agent, a 23.2-fold over-charge already "
+            "on this record. And the clear-fluid row, whose forward closer is a course that ENDS. "
+            "DIRECTION: against the agents that close by finishing."),
+        "ROWS_SCORED_AS_IF_PERSISTENCE_WERE_ZERO": (
+            "Brain tissue, the spine and the clear-fluid row, all three of which needed a second "
+            "closer and whose only candidate for one would be an agent valued on time. And the "
+            "marrow, the one place ever scored on that route at all. DIRECTION: against the same "
+            "class again -- a gated-by-default flag discounts a persisting agent by 1/duty, which "
+            "for a vaccine is 92.7-fold."),
+        "ROWS_SCORED_AS_IF_THE_MULTIPLICATIVE_COST_WERE_ZERO": (
+            "Brain tissue, the spine and the clear-fluid top, through the shared senolytic reach "
+            "term that the transporter block was multiplying. DIRECTION: the only one of the three "
+            "that runs the OTHER way -- it flatters an enabling agent rather than punishing a "
+            "persisting one."),
+        "*** THE DIRECTIONS DO NOT CANCEL AND THAT IS THE FINDING ***": (
+            "Two of the three punish agents valued on TIME and the third flatters agents valued on "
+            "ACCESS. So the ledger is systematically generous to a continuous direct-killing drug "
+            "and systematically punitive to everything else -- which is exactly the shape of a "
+            "catalogue built around cytotoxics. THE BIAS HAS A DIRECTION, SO IT IS NOT A GAP: every "
+            "closure of record on this line is carried by a continuous or field agent, and that is "
+            "partly a fact about the medicine and partly a fact about which dimensions the model "
+            "happens to have. Neither half can be separated from the other without adding the "
+            "terms, and adding them is a change to the model rather than a parameter."),
+        "WHAT_IS_NOT_CLAIMED": (
+            "No verdict is restated here. Naming a bias is not the same as knowing which way a row "
+            "would move, and inventing a term to fill a dimension would put a number where the "
+            "model has no quantity. The census says which rows would have to be re-scored if any "
+            "dimension were added, and stops."),
+    }
+
+
+# ------------------------------------------------- open versus unresolvable on the evidence
+
+#: Whether a row that does not close is OPEN (the verdict is determined and negative across the
+#: admissible range, so the next search is for another agent) or UNRESOLVABLE ON THE EVIDENCE (the
+#: verdict flips inside the provenance of its own inputs, so the next search is for a better figure).
+#: The two call for opposite work, which is why they may not share a mark.
+WHY_EACH_UNCLOSED_ROW_IS_UNCLOSED = {
+    "brain tissue, on the ultrasound alone":
+        "UNRESOLVABLE ON THE EVIDENCE",
+    "brain tissue, on any platelet-sparing construct":
+        "OPEN, BY PROOF",
+    "brain tissue, on the transporter stack":
+        "OPEN, BY HARM",
+    "brain tissue and the spine, on the field at the bottom of the admissible range":
+        "OPEN, NOT DEEP ENOUGH",
+    "the clear-fluid row at the top of its burden range":
+        "OPEN, NOT DEEP ENOUGH",
+    "the starvation course at brain tissue":
+        "OPEN, BY HOST BIOLOGY",
+    "the marrow as a tumour site":
+        "OPEN, NOT REACHABLE",
+}
+
+
+def open_or_unresolvable_stated_per_row() -> dict:
+    """The difference decides whether the next search is for a figure or for an agent."""
+    counts: dict = {}
+    for verdict in WHY_EACH_UNCLOSED_ROW_IS_UNCLOSED.values():
+        counts[verdict] = counts.get(verdict, 0) + 1
+    return {
+        "THE_DISTINCTION": (
+            "OPEN means the verdict is DETERMINED and negative: it holds at every admissible value, "
+            "so no better figure moves it and the next search is for another agent. UNRESOLVABLE ON "
+            "THE EVIDENCE means the verdict FLIPS inside the provenance of its own inputs: the "
+            "agent may well be sufficient and the measurement cannot say, so the next search is for "
+            "a better figure and a new agent buys nothing. THE TWO MAY NOT SHARE A MARK, because a "
+            "reader who treats the second as the first goes looking for a drug that is already "
+            "there."),
+        "why_each_row_is_uncloseed": dict(WHY_EACH_UNCLOSED_ROW_IS_UNCLOSED),
+        "counts": counts,
+        "THE_ONE_ROW_IN_THE_SECOND_CATEGORY_AND_WHAT_IT_ASKS_FOR": (
+            "Brain tissue on the ultrasound alone is the only UNRESOLVABLE row this line has. It "
+            "asks for a DISPERSION on one access multiplier -- not a new device, not a new drug, "
+            "not another axis. That is the cheapest outstanding item on this site and it has been "
+            "mis-filed as a near miss in every report so far."),
+        "AND_THE_SUB_KINDS_OF_OPEN_ARE_NOT_INTERCHANGEABLE_EITHER": (
+            "OPEN BY PROOF (the construct class cannot supply it, whatever is measured) is the "
+            "strongest and closes a search. OPEN BY HARM says the arithmetic worked and the dog "
+            "pays, so the search is for the same access by another route. OPEN BY HOST BIOLOGY says "
+            "nothing the treatment controls decides it. OPEN, NOT DEEP ENOUGH says the agent "
+            "arrives and the course ends first. OPEN, NOT REACHABLE says no agent in the catalogue "
+            "touches those cells. FIVE REASONS, FIVE DIFFERENT NEXT STEPS, AND ONLY THE LAST TWO "
+            "WERE EVER DISTINGUISHED ON THIS LINE."),
     }

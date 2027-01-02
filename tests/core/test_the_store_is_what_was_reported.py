@@ -2036,3 +2036,297 @@ def test_exactly_one_admissible_thing_covers_the_factor_and_it_is_the_forward_mo
     assert "mechanism" in routes["a higher dose of the senolytic"].lower()
     # The state covers it and is not a treatment, so it must not be counted as one.
     assert "not a treatment" in routes["the disrupted barrier state"].lower()
+
+
+def test_every_platelet_sparing_strategy_spares_by_restricting_permeability():
+    """That is the theorem, and it is why none of them covers the factor."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    rows = thm.HOW_EACH_PLATELET_SPARING_STRATEGY_SPARES_PLATELETS
+    assert len(rows) >= 7
+    assert all(v[3] for v in rows.values()), "a member sparing by another mechanism breaks the proof"
+
+
+def test_the_permeability_cost_corroborates_the_proof_and_does_not_carry_it():
+    """Re-pointed by this line's own reporting gate: that figure is second-hand.
+
+    It still points the same way, and a second-hand number may not be load-bearing, so the guard
+    asserts the DIRECTION and the labelling rather than the inequality it used to assert.
+    """
+    from canine_dsp.core import before_it_is_reported as bir
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    cost = thm.DEGRADER_TUMOUR_EC50_NM / thm.PARENT_TUMOUR_EC50_NM
+    assert cost > 1.0, "the degrader must be the less potent of the pair for the direction to hold"
+    prov = bir.provenance_of("the degrader's potency cost")
+    assert prov.how_far_it_was_read is bir.HowFarItWasRead.SECOND_HAND
+    assert not prov.may_be_reported_as_a_result()
+    text = thm.the_platelet_sparing_agent_scored_rather_than_listed()[
+        "THE_MAGNITUDE_IS_CORROBORATION_AND_NOT_THE_PROOF, AND IT IS SECOND-HAND"].lower()
+    assert "no barrier" in text and "may not carry a proof" in text
+
+
+def test_the_degrader_claim_is_withdrawn_where_it_was_made_and_not_only_where_it_was_disproved():
+    """An unfavourable correction is applied in place, at the point a reader meets the claim."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    routes = thm.the_twelve_per_cent_gap_as_an_inequality()[
+        "WHICH_ADMISSIBLE_THINGS_CAN_SUPPLY_THE_FACTOR"]
+    degrader = routes["THE PLATELET-SPARING DEGRADER"]
+    assert degrader.strip().startswith("*** WITHDRAWN")
+    assert "the_platelet_sparing_agent_scored_rather_than_listed" in degrader
+    # And nothing on the card may still read as covering it.
+    assert not any("THE ONE THING THAT COVERS IT" in v for v in routes.values())
+
+
+def test_the_candidate_leaves_the_forward_list_for_a_scientific_reason_not_a_missing_number():
+    """This line's rules forbid dropping a candidate for having no canine figure."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    out = thm.the_platelet_sparing_agent_scored_rather_than_listed()
+    text = out["WHY_THIS_IS_A_REFUSAL_AND_NOT_AN_ABSENCE_OF_DATA"].lower()
+    assert "not leave the forward list for having no canine number" in text
+    assert "every site where the barrier is not the obstacle" in text
+
+
+def test_the_forward_list_does_not_empty_and_the_survivor_is_not_a_drug():
+    """What reopens this row is a vehicle, which the theorem re-derives from a new direction."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    text = thm.the_platelet_sparing_agent_scored_rather_than_listed()[
+        "WHAT_SURVIVES_ON_THE_FORWARD_LIST_SO_IT_DOES_NOT_EMPTY"].lower()
+    assert "molecular glue" in text and "vehicle" in text
+    assert "unbuilt molecule rather than an unsearched one" in text
+    assert "receptor-mediated" in text
+
+
+def test_the_failed_non_english_search_is_recorded_as_failed_and_not_counted():
+    """An index that discards the terms has not run the search."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    text = thm.the_platelet_sparing_agent_scored_rather_than_listed()[
+        "LANGUAGES_SEARCHED_AND_ONE_HONEST_FAILURE"].lower()
+    assert "not a chinese-language search" in text
+    assert "not counted as one" in text
+
+
+def test_every_missing_dimension_carries_the_class_it_misprices_and_a_direction():
+    """A cost with no dimension is a cost of zero, and zero is not neutral."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    rows = thm.the_missing_dimensions_censused_with_their_direction()["the_dimensions"]
+    assert len(rows) == 3
+    for name, row in rows.items():
+        assert row["class_mispriced"], name
+        assert row["direction"] in ("OVER-charges them", "DELETES them", "UNDER-charges them"), name
+
+
+def test_the_missing_dimensions_are_not_reported_as_cancelling():
+    """Two punish agents valued on time and one flatters agents valued on access."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    out = thm.the_missing_dimensions_censused_with_their_direction()
+    text = out["*** THE DIRECTIONS DO NOT CANCEL AND THAT IS THE FINDING ***"].lower()
+    assert "do not cancel" in " ".join(out.keys()).lower()
+    assert "not a gap" in text
+    # And no verdict may be restated off the back of a bias.
+    assert "no verdict is restated" in out["WHAT_IS_NOT_CLAIMED"].lower()
+
+
+def test_open_and_unresolvable_never_share_a_mark():
+    """They call for opposite work, so a reader must be able to tell them apart."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    rows = thm.WHY_EACH_UNCLOSED_ROW_IS_UNCLOSED
+    unresolvable = [k for k, v in rows.items() if v == "UNRESOLVABLE ON THE EVIDENCE"]
+    assert len(unresolvable) == 1, unresolvable
+    assert "ultrasound alone" in unresolvable[0]
+    for name, verdict in rows.items():
+        if name not in unresolvable:
+            assert verdict.startswith("OPEN"), name
+
+
+def test_the_sub_kinds_of_open_are_distinguished_and_each_names_its_next_step():
+    """Five reasons, five different next steps, and only two were ever distinguished here."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    out = thm.open_or_unresolvable_stated_per_row()
+    kinds = {v for v in thm.WHY_EACH_UNCLOSED_ROW_IS_UNCLOSED.values() if v.startswith("OPEN")}
+    assert len(kinds) >= 5, kinds
+    text = out["AND_THE_SUB_KINDS_OF_OPEN_ARE_NOT_INTERCHANGEABLE_EITHER"].lower()
+    for phrase in ("by proof", "by harm", "by host biology", "not deep enough", "not reachable"):
+        assert phrase in text
+
+
+def test_the_brain_trial_is_reported_as_stable_disease_and_not_as_an_absent_response():
+    """Corrected in place after the spleen line checked my relay against the source."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    key = ("*** AND THE ONLY BRAIN TRIAL OF THIS CLASS MEASURED THE PRODUCT RISING AND REMOVED "
+           "NOTHING ***")
+    text = thm.which_depleting_enzyme_and_the_row_scored_for_each()[key]
+    assert text.strip().startswith("*** CORRECTED IN PLACE")
+    lower = text.lower()
+    assert "stable disease in 8 of 10" in lower
+    assert "never as an absent response" in lower
+    # And the trial must be reported as bounding the combination, not the enzyme.
+    assert "bounds the combination and not the enzyme" in lower
+    assert "ceiling on depth" in lower
+
+
+def test_a_figure_with_no_provenance_record_cannot_be_reported_at_all():
+    """A lookup keyed by an unknown name must raise, which is why withdrawals happen without one."""
+    import pytest
+
+    from canine_dsp.core import before_it_is_reported as bir
+
+    with pytest.raises(KeyError):
+        bir.provenance_of("a figure nobody registered")
+    # And the message must say what to do, not only that it failed.
+    try:
+        bir.provenance_of("a figure nobody registered")
+    except KeyError as exc:
+        assert "how far its source was read" in str(exc)
+        assert "which state it was measured in" in str(exc)
+
+
+def test_an_abstract_only_or_second_hand_figure_never_passes_the_gate():
+    """Those are two of the three causes of every withdrawal on this line tonight."""
+    from canine_dsp.core import before_it_is_reported as bir
+
+    for depth in (bir.HowFarItWasRead.ABSTRACT_ONLY, bir.HowFarItWasRead.SECOND_HAND):
+        assert depth not in bir.DEPTHS_THAT_PASS, depth
+    planted = bir.Provenance(
+        figure="x", source="y", how_far_it_was_read=bir.HowFarItWasRead.ABSTRACT_ONLY,
+        which_end_of_its_range="top", which_state_it_was_measured_in="dish",
+        read_from_the_store_by="f", guards=("g",), guards_have_been_run=True)
+    assert not planted.may_be_reported_as_a_result()
+    assert "abstract only" in planted.what_is_missing()[0]
+
+
+def test_the_gate_bites_on_each_missing_condition_one_at_a_time():
+    """Offer it a figure that should fail for each reason and prove that it does."""
+    from canine_dsp.core import before_it_is_reported as bir
+
+    base = dict(
+        figure="x", source="y", how_far_it_was_read=bir.HowFarItWasRead.FULL_TEXT_WHOLE,
+        which_end_of_its_range="top", which_state_it_was_measured_in="canine",
+        read_from_the_store_by="f", guards=("g",), guards_have_been_run=True)
+    assert bir.Provenance(**base).may_be_reported_as_a_result()
+    for key, phrase in (("which_end_of_its_range", "which end"),
+                        ("which_state_it_was_measured_in", "which state"),
+                        ("read_from_the_store_by", "reads it from the store")):
+        broken = dict(base)
+        broken[key] = "  "
+        missing = bir.Provenance(**broken).what_is_missing()
+        assert any(phrase in m for m in missing), (key, missing)
+    unrun = dict(base)
+    unrun["guards_have_been_run"] = False
+    assert "its guards have not been run" in bir.Provenance(**unrun).what_is_missing()
+    ungurded = dict(base)
+    ungurded["guards"] = ()
+    assert any("no guard" in m for m in bir.Provenance(**ungurded).what_is_missing())
+
+
+def test_tonights_figures_that_fail_the_gate_are_named_rather_than_quietly_passing():
+    """The three that fail are reported as provisional, not dropped and not promoted."""
+    from canine_dsp.core import before_it_is_reported as bir
+
+    out = bir.the_gate_run_over_everything_standing()
+    provisional = out["*** PROVISIONAL, WITH WHAT IS MISSING ***"]
+    assert len(provisional) == 3, sorted(provisional)
+    assert "the glioma trial's response figures" in provisional
+    assert "the degrader's potency cost" in provisional
+    assert out["HOW_MANY"]["provisional"] == len(provisional)
+
+
+def test_no_proof_on_this_line_rests_on_a_figure_that_fails_the_gate():
+    """A second-hand number may corroborate a proof and may not carry one."""
+    from canine_dsp.core import before_it_is_reported as bir
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    out = bir.the_gate_run_over_everything_standing()
+    assert "does not rest on any of the three" in out["THE_TWO_THAT_FAIL_AND_WHAT_FOLLOWS"].lower()
+    key = "THE_MAGNITUDE_IS_CORROBORATION_AND_NOT_THE_PROOF, AND IT IS SECOND-HAND"
+    text = thm.the_platelet_sparing_agent_scored_rather_than_listed()[key]
+    assert text.strip().startswith("*** NARROWED BY THIS LINE'S OWN REPORTING GATE")
+    assert "may not carry a proof" in text.lower()
+    assert "removing them does not weaken the conclusion" in text.lower()
+
+
+def test_the_gate_reports_its_own_limit_as_a_floor():
+    """It checks that a claim about the reading exists, not that the reading was right."""
+    from canine_dsp.core import before_it_is_reported as bir
+
+    text = bir.the_gate_run_over_everything_standing()["WHAT_THIS_GATE_CANNOT_DO"].lower()
+    assert "makes the gap visible; it does not close it" in text
+    assert "floor, never as a ceiling" in text
+
+
+def test_the_audit_reads_the_reporting_gate_rather_than_only_the_caveats():
+    """An audit that checks caveats are recorded finds every record honest."""
+    from canine_dsp.core import every_item_in_exactly_one_list as audit
+
+    out = audit.audit()
+    assert "FIGURES_THAT_ARE_PROVISIONAL" in out
+    assert out["figures_registered_with_a_provenance_record"] >= 10
+    assert out["FIGURES_THAT_ARE_PROVISIONAL"], (
+        "a run with nothing provisional means the gate has stopped reading the registry")
+
+
+def test_the_order_of_work_is_checked_and_a_failure_is_named():
+    """A per-figure gate passes this defect every time, so the gate needed a second half."""
+    from canine_dsp.core import before_it_is_reported as bir
+
+    out = bir.the_order_of_work_checked()
+    failed = out["*** WHICH FAILED AND WHAT IT COST ***"]
+    assert failed, "a run with nothing failing means the check has stopped reading the registry"
+    assert "nothing admissible covers the twelve per cent factor" in failed
+    assert "THE WORD 'NOTHING' DID NOT" in failed[
+        "nothing admissible covers the twelve per cent factor"]
+
+
+def test_the_word_nothing_is_narrowed_where_the_conclusion_is_rendered():
+    """Narrowed in place, not only where it was disproved."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    routes = thm.the_twelve_per_cent_gap_as_an_inequality()[
+        "WHICH_ADMISSIBLE_THINGS_CAN_SUPPLY_THE_FACTOR"]
+    text = routes["THE PLATELET-SPARING DEGRADER"]
+    assert "IN THE PLATELET-SPARING CONSTRUCT CLASS COVERS THE FACTOR" in text
+    assert "the word 'nothing' did not" in text.lower()
+
+
+def test_the_corrections_sweep_is_recorded_as_swept_and_never_as_cleared():
+    """A null bounds nothing: a false positive is demonstrated and false negatives are easy."""
+    from canine_dsp.core import before_it_is_reported as bir
+
+    out = bir.the_order_of_work_checked()
+    text = out["HOW_FAR_THE_SWEEP_REACHES_AND_NOT_ONE_STEP_FURTHER"].lower()
+    assert "swept, not cleared" in text
+    assert "a null bounds nothing" in text
+    assert out["papers_carrying_a_published_correction"], "the sweep must report its hits"
+
+
+def test_a_second_hand_citation_is_invisible_to_a_corrections_sweep():
+    """The two defects compound, which is why the gate refuses second-hand rather than discounting."""
+    from canine_dsp.core import before_it_is_reported as bir
+
+    key = "*** AND THE SHARPER LESSON, WHICH NEITHER LINE HAD STATED ***"
+    text = bir.the_order_of_work_checked()[key].lower()
+    assert "second-hand" in text
+    assert "invisible to it by construction" in text
+
+
+def test_the_macrophage_source_is_recorded_as_unread_rather_than_reviewed():
+    """Its erratum's text cannot be retrieved, so the finding is downgraded to a pointer."""
+    from canine_dsp.core import before_it_is_reported as bir
+
+    hits = bir.the_order_of_work_checked()["papers_carrying_a_published_correction"]
+    macrophage = [v for k, v in hits.items() if "macrophage" in k]
+    assert macrophage and "PUBLISHED ERRATUM" in macrophage[0]
+    key = ("*** THE HIT THAT MATTERS, AND IT WAS FOUND BY ANOTHER LINE SWEEPING ITS OWN "
+           "CITATIONS ***")
+    text = bir.the_order_of_work_checked()[key].lower()
+    assert "unread rather than reviewed" in text
+    assert "nothing numerical moves" in text

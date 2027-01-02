@@ -111,7 +111,53 @@ def _the_two_axes_missed_entirely() -> dict:
     enz = thm.which_depleting_enzyme_and_the_row_scored_for_each()
     mchg = thm.the_multiplicative_charge_the_ledger_cannot_express()
     gap = thm.the_twelve_per_cent_gap_as_an_inequality()
+    spare = thm.the_platelet_sparing_agent_scored_rather_than_listed()
+    dims = thm.the_missing_dimensions_censused_with_their_direction()
+    openness = thm.open_or_unresolvable_stated_per_row()
+    from . import before_it_is_reported as bir
+    gate = bir.the_gate_run_over_everything_standing()
+    order = bir.the_order_of_work_checked()
     return {
+        "the_gate_a_figure_passes_before_it_is_reported": gate["THE_GATE"],
+        "why_the_gate_is_a_lookup_and_not_a_habit": gate["WHY_IT_IS_A_LOOKUP_AND_NOT_A_HABIT"],
+        "figures_that_may_be_reported_as_results": sorted(gate["may_be_reported_as_a_result"]),
+        "figures_that_are_provisional_and_why": gate["*** PROVISIONAL, WITH WHAT IS MISSING ***"],
+        "the_figures_that_fail_the_gate_and_what_follows":
+            gate["THE_TWO_THAT_FAIL_AND_WHAT_FOLLOWS"],
+        "what_the_reporting_gate_cannot_do": gate["WHAT_THIS_GATE_CANNOT_DO"],
+        "the_order_of_work_rule": order["THE_RULE"],
+        "why_a_per_figure_gate_cannot_catch_it": order["WHY_THE_PER_FIGURE_GATE_CANNOT_CATCH_IT"],
+        "conclusions_re_graded_tonight": order["conclusions_re_graded_tonight"],
+        "which_conclusion_failed_the_order_of_work":
+            order["*** WHICH FAILED AND WHAT IT COST ***"],
+        "papers_carrying_a_published_correction":
+            order["papers_carrying_a_published_correction"],
+        "the_corrections_hit_that_matters":
+            order["*** THE HIT THAT MATTERS, AND IT WAS FOUND BY ANOTHER LINE SWEEPING ITS OWN "
+                  "CITATIONS ***"],
+        "a_second_hand_citation_is_invisible_to_a_corrections_sweep":
+            order["*** AND THE SHARPER LESSON, WHICH NEITHER LINE HAD STATED ***"],
+        "how_far_the_corrections_sweep_reaches":
+            order["HOW_FAR_THE_SWEEP_REACHES_AND_NOT_ONE_STEP_FURTHER"],
+        "the_platelet_sparing_parts_that_are_demonstrated": spare["THE_PARTS_THAT_ARE_DEMONSTRATED"],
+        "why_no_platelet_sparing_construct_covers_the_factor":
+            spare["*** THE THEOREM, AND IT IS THE FIELD'S OWN EXPLANATION RATHER THAN MY INFERENCE ***"],
+        "the_permeability_cost_is_measured_without_a_barrier":
+            spare["THE_MAGNITUDE_IS_CORROBORATION_AND_NOT_THE_PROOF, AND IT IS SECOND-HAND"],
+        "is_a_tenth_more_exposure_reachable": spare["SO_IS_A_TENTH_MORE_EXPOSURE_REACHABLE_FROM_THESE_PARTS"],
+        "which_platelet_sparing_member_comes_closest":
+            spare["WHICH_MEMBER_COMES_CLOSEST_AND_WHY_IT_STILL_FAILS"],
+        "the_safety_property_is_the_failure_property":
+            spare["*** THIRD INSTANCE OF ONE FAMILY, AND THE FAMILY IS NOW NAMED ***"],
+        "what_survives_on_the_forward_list_here":
+            spare["WHAT_SURVIVES_ON_THE_FORWARD_LIST_SO_IT_DOES_NOT_EMPTY"],
+        "the_missing_dimensions_and_their_direction": dims["the_dimensions"],
+        "the_missing_dimensions_do_not_cancel":
+            dims["*** THE DIRECTIONS DO NOT CANCEL AND THAT IS THE FINDING ***"],
+        "open_versus_unresolvable": openness["THE_DISTINCTION"],
+        "why_each_unclosed_row_is_unclosed": openness["why_each_row_is_uncloseed"],
+        "the_one_unresolvable_row_and_what_it_asks_for":
+            openness["THE_ONE_ROW_IN_THE_SECOND_CATEGORY_AND_WHAT_IT_ASKS_FOR"],
         "which_depleting_enzyme_the_row_turns_on":
             enz["THE_CLASS_IS_TWO_REACTIONS_AND_BOTH_HAVE_MOLECULES_IN_PEOPLE"],
         "the_deiminase_feeds_its_own_defeat_and_it_is_measured":

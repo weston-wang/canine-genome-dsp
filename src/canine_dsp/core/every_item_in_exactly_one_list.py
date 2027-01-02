@@ -112,6 +112,7 @@ def audit() -> dict:
         "procedures_in_the_mortality_ledger": PROCEDURES_IN_THE_MORTALITY_LEDGER,
         "radiation_is_in_a_phase": _in_a_phase("radiation"),
         **_the_aiding_agents_audited(),
+        **_the_reporting_gate_audited(),
     }
 
 
@@ -142,4 +143,26 @@ def _the_aiding_agents_audited() -> dict:
             "IS HOW A SCORED CATALOGUE STAYED OUTSIDE EVERY VERDICT: an audit that asks which kill "
             "list an agent is on cannot see an agent that does not kill. The question it owes is "
             "about the CHARGE."),
+    }
+
+
+def _the_reporting_gate_audited() -> dict:
+    """The audit reads the gate, so a provisional figure cannot reach a verdict unnoticed."""
+    from . import before_it_is_reported as bir
+
+    out = bir.the_gate_run_over_everything_standing()
+    order = bir.the_order_of_work_checked()
+    provisional = out["*** PROVISIONAL, WITH WHAT IS MISSING ***"]
+    return {
+        "figures_registered_with_a_provenance_record": len(bir.THE_FIGURES_REPORTED_TONIGHT),
+        "figures_that_may_be_reported_as_results": sorted(out["may_be_reported_as_a_result"]),
+        "FIGURES_THAT_ARE_PROVISIONAL": {k: list(v) for k, v in provisional.items()},
+        "CONCLUSIONS_WHOSE_INPUTS_WERE_NOT_AUDITED_FIRST":
+            sorted(order["*** WHICH FAILED AND WHAT IT COST ***"]),
+        "papers_carrying_a_published_correction":
+            sorted(order["papers_carrying_a_published_correction"]),
+        "why_the_audit_reads_this": (
+            "An audit that checks whether caveats are RECORDED finds every record honest. This one "
+            "asks whether a figure short of the gate is carrying a verdict, which is the question "
+            "that catches a withdrawal before it is reported rather than after."),
     }

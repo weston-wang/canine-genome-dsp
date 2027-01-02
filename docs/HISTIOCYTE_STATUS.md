@@ -10142,3 +10142,169 @@ measurement, needing only 12% more tolerated exposure than the capped dose. The 
 new candidate; it needs the one it has to clear the cap by a tenth. *** The disrupted state covers it
 twenty-fold and is not a treatment. WHAT WOULD OVERTURN IT: a measured dispersion on the access multiplier,
 either way -- a single mean with no spread cannot decide a factor of 1.12, and saying so is the verdict.
+
+=== 2027-01-02, LATER. THE PLATELET-SPARING AGENT SCORED, AND IT WITHDRAWS MY OWN ANSWER OF AN HOUR AGO ===
+
+*** I SAID THE PLATELET-SPARING DEGRADER WAS THE ONE ADMISSIBLE THING THAT COVERS THE 12% FACTOR. IT IS NOT,
+AND THE REASON IS A THEOREM RATHER THAN A MISSING MEASUREMENT. Withdrawn in place, at the point a reader meets
+the claim, with a guard that fails if anything on that card still reads as covering it. ***
+THE PARTS ARE ALL DEMONSTRATED, WHICH IS WHY IT IS SCORED AND NOT LISTED: a BCL-xL degrader (DT2216) is in
+phase I and clears senescent cells in naturally aged mice without severe thrombocytopenia because the E3
+ligase it recruits is poorly expressed in platelets (PubMed 32332723, DOI 10.1038/s41467-020-15838-0); a
+phosphate prodrug of the same warhead (APG-1252, pelcitoclax) is in six phase I and I/II trials and kills
+platelets 30-fold less than its own active form.
+*** THE THEOREM, AND IT IS THE FIELD'S OWN EXPLANATION RATHER THAN MY INFERENCE (PubMed 35263486, DOI
+10.1002/cbic.202100689, read whole). ALL SEVEN strategies in this class spare platelets by RESTRICTING WHERE
+THE DRUG GOES. The review attributes the degraders' safety to "MOLECULAR OBESITY", stating outright that the
+extra-large structure "certainly attributed to lowering its cell permeability", and lists poor cell
+permeability among the class's limitations. The prodrug spares platelets by a charged promoiety; the antibody
+and dendrimer by confining the drug to a carrier; the sugar by requiring a lysosomal enzyme inside the target.
+SO THE PLATELET THERAPEUTIC INDEX AND THE PARENCHYMAL REACH ARE BOUGHT AND PAID WITH ONE PHYSICAL PROPERTY,
+IN OPPOSITE DIRECTIONS. The cap lifts exactly to the extent the permeability falls. ***
+AND THE MAGNITUDE IS MEASURED WHERE THERE IS NOTHING TO CROSS: converting A-1155463 to its CRBN degrader
+XZ424 bought 22-fold platelet selectivity and cost 8.2-fold of the agent's OWN potency in the tumour cell
+(6.2 nM to 51 nM), IN A DISH. A permeability penalty visible with no barrier in the way can only be larger
+behind one, so the direction is determined without the brain figure at all -- AND THE POTENCY COST ALONE
+ALREADY EXCEEDS THE 1.119 THE ROW NEEDED.
+WHICH MEMBER COMES CLOSEST AND WHY IT STILL FAILS: the phosphate prodrug, and its failure is structurally
+different. Its active form carries the PARENT'S scaffold -- bulk REMOVED on activation, not added -- so its
+reach is the parent's rather than worse, the only member where lifting the cap costs no reach. But it is
+hydrolysed INTRACELLULARLY, so the species that must cross is the charged phosphate ester. IT FAILS AT THE
+PARENCHYMA FOR THE OPPOSITE REASON AND IT FAILS. Keep it for every site NOT behind a barrier.
+*** THIRD INSTANCE OF ONE FAMILY, NOW NAMED: THE PROPERTY THAT MAKES AN AGENT SAFE IS THE PROPERTY THAT MAKES
+IT USELESS HERE. Recorded already for glutamine here and for barrier-selective constructs on the spleen line.
+A third instance makes it a CHECK TO RUN: for any agent admitted on an improved therapeutic index, ask WHAT
+THE INDEX WAS BOUGHT WITH and whether this site needs that same quantity. ***
+THE CANDIDATE LEAVES FOR A SCIENTIFIC REASON, NOT A MISSING NUMBER, and stays credited at every site where the
+barrier is not the obstacle. FORWARD LIST DOES NOT EMPTY, and neither survivor is a drug: a MOLECULAR GLUE (a
+small monovalent degrader, no linker, keeping the ligase-expression selectivity that does the real work --
+searched and GENUINELY ABSENT, so unbuilt rather than unsearched), and THE VEHICLE ALREADY LISTED, which the
+theorem vindicates because a receptor-mediated carrier does not cross by permeability at all. THE THEOREM
+RE-DERIVES THIS LINE'S EXISTING POSITION FROM A NEW DIRECTION: what reopens this row is a vehicle, not a drug.
+LANGUAGES: English throughout. A search with Chinese terms was ATTEMPTED AND THE INDEX SILENTLY DISCARDED
+THEM, returning the English translation instead, so it is NOT a Chinese-language search and is not counted as
+one. The prodrug work is Chinese in origin (Ascentage Suzhou; Sun Yat-sen, Guangzhou) but published in
+English. Japanese and Korean not searched on this axis.
+
+THE THREE MISSING DIMENSIONS CENSUSED, WITH THEIR DIRECTION. Duration: the budget charges a share at FULL DOSE
+with no duration, OVER-charging short courses -- the field runs twelve days and is charged as continuous, a
+23.2-fold over-charge, and it carries five of eight sites. Persistence: no half-life field, which DELETES
+agents that keep killing after dosing, reaching brain tissue, the spine, the clear-fluid row and the marrow.
+Multiplicative: no term for a partner dose cut, UNDER-charging an enabling agent, reaching the same three
+brain rows through the shared senolytic reach term.
+*** THE DIRECTIONS DO NOT CANCEL AND THAT IS THE FINDING. Two of three punish agents valued on TIME and the
+third flatters agents valued on ACCESS. So the ledger is systematically generous to a continuous
+direct-killing drug and punitive to everything else -- exactly the shape of a catalogue built around
+cytotoxics. Every closure of record here is carried by a continuous or field agent, and that is PARTLY a fact
+about the medicine and PARTLY a fact about which dimensions the model happens to have. Neither half separates
+from the other without adding the terms, and adding them is a change to the model, not a parameter. ***
+NOT CLAIMED: no verdict is restated. Naming a bias is not knowing which way a row would move.
+
+OPEN VERSUS UNRESOLVABLE ON THE EVIDENCE, NOW STATED PER ROW. OPEN = the verdict is DETERMINED and negative
+across the admissible range, so the next search is for ANOTHER AGENT. UNRESOLVABLE = the verdict FLIPS inside
+the provenance of its own inputs, so the next search is for A BETTER FIGURE and a new agent buys nothing.
+*** EXACTLY ONE ROW IS UNRESOLVABLE: brain tissue on the ultrasound alone. It asks for a DISPERSION on one
+access multiplier -- not a new device, not a new drug, not another axis. The cheapest outstanding item on this
+site, and it has been mis-filed as a near miss in every report so far. ***
+AND THE SUB-KINDS OF OPEN ARE NOT INTERCHANGEABLE EITHER: BY PROOF (the construct class cannot supply it,
+whatever is measured) closes a search; BY HARM says the arithmetic worked and the dog pays, so look for the
+same access by another route; BY HOST BIOLOGY says nothing the treatment controls decides it; NOT DEEP ENOUGH
+says the agent arrives and the course ends first; NOT REACHABLE says no agent touches those cells. FIVE
+REASONS, FIVE NEXT STEPS, AND ONLY THE LAST TWO WERE EVER DISTINGUISHED ON THIS LINE.
+
+=== 2027-01-02. WES: "there way too much back and forth where you report something and then withdraw.
+Fix it". A GATE IN CODE, NOT A RESOLUTION. src/canine_dsp/core/before_it_is_reported.py ===
+
+HE IS RIGHT AND THE CAUSES ARE NOT VARIED. Every withdrawal on this line tonight had one of three
+causes, all three already forbidden in writing by this project's standing rules: a figure taken from an
+ABSTRACT; a figure read at ONE END of its range without saying which end; a figure carried across without
+checking WHICH STATE it was measured in, or carried SECOND-HAND through a review that quoted it. A fourth
+cause is procedural: a figure reported before the guards that could contradict it had run.
+*** SO THE FIX IS A LOOKUP KEYED BY THE FIGURE, NOT A RESOLUTION TO BE CAREFUL. provenance_of RAISES on an
+unregistered figure -- the same shape as reach_prior_for_the_barrier_state, which exists because an untagged
+barrier state was very nearly used as evidence. A RULE THAT IS FOLLOWED BY REMEMBERING IS A RULE THAT FAILS
+UNDER LOAD, and tonight is the evidence. ***
+THE GATE: a figure may be reported as a RESULT only if (1) its source was read past the abstract and not
+second-hand, (2) it says which END of its range it sits at, (3) it says which STATE it was measured in,
+(4) a function in the computation path reads it FROM THE STORE, and (5) the guards that would fail if it were
+wrong HAVE BEEN RUN. Short of any one, it is reported as PROVISIONAL with the missing condition named in the
+same message. Guards offer the gate a figure that should fail for each condition and prove that it does.
+RUN OVER EVERYTHING STANDING FROM TONIGHT: ten figures registered, SEVEN may be reported as results, THREE
+ARE PROVISIONAL. The glioma trial's response figures and the degrader's own safety result were read ABSTRACT
+ONLY; the degrader's potency cost is SECOND-HAND through the review that quotes it (its reference 40, which I
+did not open).
+*** AND THE GATE CAUGHT A PROOF RESTING ON ONE OF THEM. My guard asserted that the degrader's 8.2-fold
+potency cost exceeds the factor the row needed, which made a SECOND-HAND figure load-bearing. Narrowed in
+place: THE PROOF RESTS ON THE REVIEW'S OWN STATED MECHANISM, read in its own words, and the numbers stand
+beside it as corroboration. Removing them does not weaken the conclusion; it only removes the magnitude. ***
+THE AUDIT NOW READS THE GATE. An audit that checks whether caveats are RECORDED finds every record honest --
+this line's own earlier finding. This one asks whether a figure short of the gate is CARRYING A VERDICT, which
+catches a withdrawal before it is reported rather than after.
+WHAT THE GATE CANNOT DO, REPORTED AS A FLOOR AND NEVER A CEILING: it checks that a claim about how a figure
+was read EXISTS and is consistent, not that the reading was RIGHT. It cannot catch a figure read in full and
+misunderstood, nor one whose record is optimistic about its own depth. IT MAKES THE GAP VISIBLE; IT DOES NOT
+CLOSE IT.
+ALSO CORRECTED, FROM THE SPLEEN LINE CHECKING MY RELAY AGAINST THE SOURCE: I reported the glioma trial as
+ZERO OBJECTIVE RESPONSES. Literally true, MISLEADING AS A SUMMARY -- the recorded best overall response is
+STABLE DISEASE IN 8 OF 10, PFS 5.2 months, OS 6.3, and the authors call it favourable against historical
+controls. Report it that way. Under this project's bar stable disease is worth nothing, so the refusal
+stands, but it stands as A CEILING ON DEPTH rather than a demonstrated absence of effect. AND THE SHARPER
+HALF: the enzyme was given WITH PEMETREXED AND CISPLATIN, so the trial bounds THE COMBINATION, NOT THE
+ENZYME. Both directions said: the figure cannot be attributed to the enzyme alone, and three agents together
+produced no regression in this compartment.
+
+=== 2027-01-02. THE SECOND HALF OF THE GATE: THE DEFECT NO PER-FIGURE CHECK CATCHES ===
+
+RELAYED FROM THE SPLEEN LINE, WHICH FOUND IT THE HARD WAY: a correction it made within the hour turned out
+to be wrong because a quantity TWO LEVELS BENEATH IT had never been opened. Every figure inside the
+correction passed its own checks. WHAT FAILED WAS THE ORDER OF WORK. A gate reading figures one at a time
+passes this every time, because each input is individually sound and the output is still wrong.
+THE RULE: before re-grading any conclusion, list the inputs it is computed from and confirm each has been
+read at its source IN THIS PASS. If one has not, the output is PROVISIONAL even where every figure in it is
+individually sound.
+*** RUN OVER TONIGHT'S FOUR RE-GRADINGS, ONE FAILED AND THE CONCLUSION IS NARROWED. I enumerated the
+platelet-sparing CONSTRUCT class and concluded NOTHING ADMISSIBLE covers the twelve per cent factor, without
+first auditing what this branch already held about the platelet cap. IT HOLDS A ROUTE I DID NOT LIST:
+core/metabolic.py records that two candidates on this row DEPLETE THE RETICULOENDOTHELIAL CELL, which is the
+cell that clears platelets, so depleting it would be expected to REDUCE the platelet harm -- raising the
+tolerated dose WITHOUT TOUCHING PERMEABILITY, which is exactly the thing I said only a degrader could do and
+then proved a degrader cannot. It is recorded there as a DIRECTION ONLY with no measurement in any species,
+so it cannot be credited with a factor and the row does not close on it. THE CONCLUSION NOW READS: nothing
+in the platelet-sparing CONSTRUCT CLASS covers it, and one uncredited direction already on this branch would
+raise the cap at no permeability cost. THE PROOF OVER THE CONSTRUCT CLASS STANDS; THE WORD "NOTHING" DID
+NOT. Narrowed where the conclusion is rendered, with a guard. ***
+WHY A CONFIDENT CORRECTION IS WORSE THAN THE ERROR (the spleen line's words, and right): it has to be
+corrected again, which spends the reader's trust twice. That is the pattern Wes objected to, and it is why
+this narrowing is recorded here rather than relayed as a fresh result.
+
+THE CORRECTIONS-AND-RETRACTIONS SWEEP, AND A DISAGREEMENT RECORDED RATHER THAN RESOLVED. The lymph node line
+reports that the literature lookup returns a corrections field nobody has read. The spleen line reports that
+its own lookup exposes no such field at all. IN THIS SESSION get_article_metadata DOES return a notices
+field, and it returned a correction for one paper, so the field exists here. Neither session's tooling bounds
+the other's and the weaker claim is the one carried.
+*** THE HIT THAT MATTERS WAS FOUND BY THE SPLEEN LINE SWEEPING ITS OWN CITATIONS, AND IT IS MINE. The
+macrophage-resistance paper -- the source of my finding that ASS1-EXPRESSING MACROPHAGES are upregulated in
+relapsing tumours, which I called the wrong direction for this site -- CARRIES A PUBLISHED ERRATUM
+(Pharmacol Rep 2023;75(3):753, PMID 37195562). Its text is not retrievable, so THAT PAPER IS RECORDED AS
+UNREAD RATHER THAN REVIEWED and the macrophage finding is downgraded from a direction worth reporting to a
+pointer needing the corrected paper. Nothing numerical moves, because it was never scored. ***
+*** AND THE SHARPER LESSON, WHICH NEITHER LINE HAD STATED: MY OWN SWEEP MISSED IT, AND NOT BECAUSE THE FIELD
+WAS ABSENT. It missed because I never looked that paper up -- I took it SECOND-HAND through a review that
+cited it. A CORRECTIONS SWEEP CAN ONLY COVER THE PAPERS YOU OPENED, SO EVERY SECOND-HAND CITATION IS
+INVISIBLE TO IT BY CONSTRUCTION. The two defects compound: reading a figure second-hand also hides whether
+its source still stands. A further reason the gate REFUSES a second-hand figure outright rather than
+discounting it. ***
+SWEPT, NOT CLEARED, and recorded with that grade so it cannot be read as clean later: a null bounds nothing
+here. The spleen line demonstrated a false positive from an author-surname search, and a correction indexed
+without the original author, a retraction typed as something other than an erratum, or an expression of
+concern would all be missed.
+THE AUDIT READS BOTH HALVES. _the_reporting_gate_audited now reports which conclusions had their inputs
+audited first and which papers carry a correction, beside the provisional figures.
+WHAT THE SECOND HALF STILL CANNOT DO: it records whether the inputs were audited, which is my own claim about
+my own process. It cannot tell a thorough audit from a cursory one, and it does not reach the level beneath
+the inputs. THE SPLEEN LINE'S FAILURE WAS TWO LEVELS DOWN; THIS CHECK SEES ONE.
+
+ALSO SWEPT THIS PASS: every claim on this branch of the form "no measurement exists" (20 instances). One
+bears on tonight's row and is the find above; the rest are narrow and correctly scoped. And no share in this
+line's store is reported above 100 per cent, so the spleen line's count-read-as-a-percentage defect does not
+occur here.
