@@ -202,6 +202,34 @@ Concrete failures (so the rules have a reason):
    survival gate is untouched -- the dog must survive the treatment, scored on the whole course, because a cure that kills
    the patient removes nothing.
 
+18. **A result is not reported until it passes the four-part gate. Wes, 2027-01-02: *"Look at your own chat
+   history, there way too much back and forth where you report something and then withdraw. Fix it"*.** This is a
+   gate on REPORTING, not a new rule on the work, and it exists because the cost is asymmetric: a provisional
+   finding reported as provisional costs nothing, while a closure reported and withdrawn costs confidence in every
+   other row that was not withdrawn. EIGHT withdrawals happened on the lymph node line in one evening and every
+   one traces to four causes the rules already forbade, so the repair is a checklist executed before the message,
+   not another principle. Nothing may be sent as a result, a closure or a number unless ALL FOUR hold:
+   (a) **READ IN FULL.** Every load-bearing figure comes from the body of its paper, not an abstract. An abstract
+       states an ASSOCIATION; only the body carries the dates and denominators that can refute one. Two of the
+       eight died exactly here -- "CAMA was associated with CAR T cell loss" (the antibody appeared ten days
+       AFTER the cells were gone) and the mRNA-transience story (that trial used lentivectors; the mRNA study was
+       a different paper).
+   (b) **WHICH END, AND WHICH STATE.** Each figure states which end of its range it is read at and which species,
+       dose, compartment and construct it was measured in. The T CNS closure was reported at a window of 270 days
+       that is a HUMAN MAXIMUM read at its maximum; a per-agent load was quoted at 0.011 when that was its
+       TOKEN-dose figure and 0.271 at the dose actually given.
+   (c) **COMPUTED FROM THE STORE.** The figure is read from the store by the function that computes the verdict,
+       with a test that fails if the reported number differs from the computed one. A figure worked out in a
+       scratch script and written up is a computation, not a verdict.
+   (d) **THE CONTRADICTING GUARDS HAVE RUN.** Not the guards thought to be affected -- the ones that could
+       contradict it. Where the full suite has not finished, say so and name what did not execute.
+   WHERE ANY OF THE FOUR IS MISSING, THE FINDING IS REPORTED AS PROVISIONAL AND THE MISSING ONE IS NAMED IN THE
+   SAME MESSAGE. Not in a footnote, not in the next message.
+   TWO COROLLARIES, both from the same evening. A SATURATION OR INERTNESS CLAIM IS TESTED IN BOTH DIRECTIONS
+   before it is reported: raising an agent's dose and finding no gain says nothing about removing it (the
+   intrathecal pump was saturated upward AND load-bearing downward, 0.13 against 0.32). And NOTHING IS REPORTED
+   AS PUSHED until `git rev-parse HEAD @{u}` agree -- a push to the wrong branch answers "Everything up-to-date".
+
 ## Standing standards for the cancer durable-response work (the user's words)
 
 - "make sure every mechanism and every escape is closed by either real data or rigorous model, potency,
