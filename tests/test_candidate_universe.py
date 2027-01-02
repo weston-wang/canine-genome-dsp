@@ -691,3 +691,31 @@ def test_discontinued_omacetaxine_is_not_graded_obtainable():
     m = next(x for x in cu.UNIVERSE if x.name == "translation-elongation inhibition")
     assert m.availability is cu.Availability.NEAR_FUTURE
     assert "DISCONTINUED" in m.availability_basis
+
+
+def test_the_xpo1_transfer_is_a_bound_and_is_never_read_as_a_floor():
+    """Cross-line flag: the only selinexor-and-CSF paper reports the drug BELOW THE LIMIT OF
+    QUANTIFICATION in all eight specimens. So the quantity is a NON-DETECTION, an upper bound, and no
+    lipophilicity argument turns an upper bound on one compound into a FLOOR for another.
+
+    This branch never scored it, which is the first thing asserted: the guard exists so a later pass
+    cannot find the word FLOOR in this row and read it as a transferable lower bound.
+    """
+    import json
+
+    from canine_dsp import candidate_universe as cu
+    from canine_dsp.core import current_position as cp
+
+    text = open(cu.__file__).read()
+    assert "BOUND-VERSUS-LEVEL ERROR" in text, (
+        "the correction must stay on the record beside the word FLOOR it withdraws; a withdrawal "
+        "contains the words it withdraws, so this asserts the marking rather than the absence")
+    assert "THE QUANTITY IS A NON-DETECTION, AN UPPER" in text
+    assert "the word FLOOR is withdrawn here" in text
+
+    # And the class must stay out of the reported position: it is OPEN, not credited.
+    carried = json.dumps(cp.live_claims()).lower()
+    for name in ("verdinexor", "selinexor", "xpo1"):
+        assert name not in carried, (
+            f"{name} is an OPEN class with no canine-HS potency and no verdinexor tissue distribution "
+            "in any species; it must not reach a verdict while that is true")

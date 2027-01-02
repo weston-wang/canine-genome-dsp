@@ -11354,3 +11354,39 @@ survival.
 
 COUNTS UNMOVED: 2 unresolvable / 2 by host biology / 1 by harm / 2 not deep enough / 1 by proof / 1 not
 reachable.
+
+## 2 JANUARY 2027, 09:55 — TWO CROSS-LINE CHECKS: ONE CLEAN FOR A GOOD REASON, ONE A CATEGORY ERROR
+
+**AN ABSENT CAP READ AS AN UNBOUNDED ONE — CLEAN HERE, AND THE REASON IS BETTER THAN ABSENCE.** The hazard
+is real on this branch: `the_window.LENGTH_PRIOR_DAYS` carries the tablets at 278–820 days with the note
+"unbounded above by any reported harm", and the toxicity budget has no duration term at all, so running
+longer is free in the ledger. But the module states the classification outright — **not one window in this
+programme is ended by a documented harm of the drug that sets it**; 820 days is *a report being written
+up*, not a limit; and the length is a prior with its mass above the longest reported exposure rather than
+a number read at it. Checked rather than trusted: **820 appears nowhere in the reported position**, so the
+claim that no verdict is restated at the longer end holds in fact and not only in the comment. The
+reusable half of the warning — running longer is still dosing, where persistence is a mechanism acting
+after dosing stops — is also satisfied: route (b) is scored by asking whether what persists out-kills
+regrowth *on its own*, never by extending a course.
+
+**THE NUCLEAR-EXPORT TRANSFER IS ON THIS BRANCH, AND IT IS A BOUND READ AS A LEVEL.** The row records a
+sibling branch's correction that "selinexor's CSF figure is a FLOOR for verdinexor rather than its value".
+Per PubMed the entire selinexor-and-cerebrospinal-fluid literature is one paper
+([DOI 10.1111/cts.70796](https://doi.org/10.1111/cts.70796)), and what it reports is selinexor **below the
+limit of quantification in all eight CSF specimens** at a 1 ng/mL limit, the authors stating CSF was not a
+validated matrix and the result exploratory — marrow was measurable at 79.1% of plasma, CSF was not.
+
+**So there is no selinexor CSF level to transfer: the quantity is a non-detection, an upper bound.** A
+lipophilicity-and-efflux argument pointing upward cannot turn an upper bound on one compound into a floor
+for another, so the repaired reading was still too strong in the favourable direction. The word FLOOR is
+withdrawn, with the correction recorded beside it so a later pass cannot find the word and read it as a
+transferable lower bound.
+
+**WHAT THIS BRANCH NEVER DID WITH IT:** the 0.60–0.72 figures here are **total brain:plasma** from a
+three-species PK table — levels, and a different quantity from a CSF concentration — and the row already
+refuses to compare them with the unbound parenchymal requirement. The class appears **nowhere in the
+reported position**, so nothing was scored on it and no verdict is at risk. It stays OPEN on five reasons,
+of which this is one.
+
+COUNTS UNMOVED: 2 unresolvable / 2 by host biology / 1 by harm / 2 not deep enough / 1 by proof / 1 not
+reachable.
