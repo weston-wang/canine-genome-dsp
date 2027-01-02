@@ -6360,3 +6360,43 @@ replaced, not relaxed**: it now asserts the single point of failure by name, so 
 Contradicting guards run: the catalogue-literal grade guard, the derived-access guard, the full audit (302 s), the
 sourced-rate guard (262 s), and the uncalled census -- **which was red for all 25 guards written at M.147-M.152**,
 added without being declared and caught only by a run. Declared in one pass; the census is green.
+
+## M.154 -- THE DELIVERY AXIS FOR THE REFUTED BRAIN AGENT: REAL, IN PATIENTS, AND THE WRONG GEOMETRY
+
+M.153 measured panobinostat out of the CSF. The standing instruction says a barrier-bypassing route "only earns
+its keep for an agent that does not already cross and can be given at each session" -- exactly this agent -- so
+the delivery axis was searched before the class was set aside.
+
+**The route exists and is in patients.** MTX110 is aqueous panobinostat for direct intraparenchymal infusion.
+- **PMID 29856296** ([DOI](https://doi.org/10.3171/2018.2.PEDS17663), Bristol). Convection-enhanced delivery to
+  the pons in rats and pigs, **using a delivery system designed for humans**. No clinical or neuropathological
+  toxicity to 30 uM in either species; rat brain half-life 2.9 h; infusion-to-distribution volume ratio 2 (white)
+  and 3 (grey). It also states in its own abstract that panobinostat **does not cross the blood-brain barrier in
+  humans** -- independent confirmation of M.153, from a different group by a different method.
+- **PMID 37318058** ([DOI](https://doi.org/10.1093/neuonc/noad105), UCSF, PNOC015). **Repeated** CED in children
+  with newly diagnosed DIPG after radiation: 7 patients, 48 infusions, 30-90 uM, **repeat every 4-8 weeks** with
+  real-time MR monitoring. Median OS 26.1 months (95% CI 14.8-NR). Cumulative tumour coverage 35.6-81.0%. Three
+  dose-limiting toxicities, four grade 3 treatment-related events, mostly transient neurologic. More infusions
+  were **negatively** associated with quality of life.
+
+**Concentration stops being the constraint.** CED delivers 30-90 uM against a canine IC50 of 5.4-18.32 nM --
+1,600 to 16,000x. The quantity M.153 refuted is not what limits this route. Coverage and duty are.
+
+**AND THAT IS WHY IT IS SET ASIDE -- GEOMETRY, NOT PHARMACOLOGY.** CED is a focal route for a focal mass: a
+catheter into one tumour, coverage measured as a percentage *of that tumour*. This line models CNS involvement as
+a **compartment**, which is why every other CNS agent in the programme (cytarabine pump, anti-CD20 antibody,
+intraventricular construct) is delivered intraventricularly. Covering 35-81% of one lesion does not address a
+compartment, and a partial compartment is not a partial closure. The reason is scientific and stated, not
+"no canine data".
+
+**What would change it, as a next search rather than a gap:** MTX110's defining property is that it is
+**water-soluble**, which is what an intraventricular or intrathecal formulation needs. No intraventricular
+panobinostat data exists in any species -- a derivation to attempt, not an assay to request.
+
+**EVIDENCE GRADE, and the reason nothing here is scored.** PNOC015's full text is **not served by PMC**, so every
+figure above is **ABSTRACT_ONLY** -- below the rule 18(a) gate for a load-bearing figure. And PMID 29856296 **has
+a published erratum** (PMID 30485228, J Neurosurg Pediatr 2019;23(1):133), whose text is not served either, so
+what it corrects is **UNREAD, not reviewed**. Worth carrying to every line: the literature tool's `notices` field
+**did** return this correction on this record, so it is worth reading rather than assumed absent -- while a null
+result from it still grades SWEPT, not CLEARED. Recorded as EXISTS / NEAR-FUTURE FOR THE DOG / GEOMETRY WRONG /
+FIGURES ABSTRACT_ONLY: not counted toward any closure, and not dropped from the forward list.

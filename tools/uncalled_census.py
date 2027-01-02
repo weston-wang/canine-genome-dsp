@@ -182,6 +182,11 @@ _M146_GUARD = (
 )
 
 DECLARED = {
+    # M.154: delivery-axis guards.
+    'the_delivery_axis_was_searched_before_the_class_was_set_aside': _M146_GUARD,
+    'concentration_is_not_what_limits_this_route': _M146_GUARD,
+    'nothing_here_is_scored_because_the_bodies_were_not_served': _M146_GUARD,
+    'the_route_is_not_dropped_from_the_forward_list': _M146_GUARD,
     # M.153: the census was RED for every guard written at M.147-M.152 -- they were added without being
     # declared, and only a run caught it. Declared here in one pass; `decompose` is M.150's exact budget
     # attribution, which the suite calls to reproduce the total rather than the verdict path calling it.
