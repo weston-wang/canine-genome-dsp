@@ -7937,3 +7937,49 @@ in vivo toxicity was never measured. **Under rule 11 that is not a gap** — it 
 basis, and M.148 already read this row at each agent's own posterior and found the carrier undercharged
 3.333×, so the evidential direction is toward a *larger* load. Recorded so a later pass does not mistake "in
 vitro only" for "unsupported" and try to relax it.
+
+## M.189 -- the alpha-emitter candidate, and the tumour-versus-cell substitution checked on my own catalogue
+
+ROW STATE: B CNS open at M.147, open now. Stored as `lymphoma_alpha_emitter.py`, 1 guard.
+
+**THE SUBSTITUTION CHECK DOES NOT BITE RETROSPECTIVELY, AND THE REASON TRANSFERS.** `lymphoma_antigen_loss.py`
+read in full: the strata are **not sized by an expression fraction at all**. Each row is a required kill per
+day, a share of the transfer prior and a clear day, computed for a dog *already in* that stratum; no figure of
+the form "x% of tumours express CD20" enters any of them, and the both-lost closer is hydroxychloroquine, which
+is target-free by mechanism (`vulnerable_to=()`). A grep of the catalogue and escape ledger for positivity or
+expression figures returns nothing on CD19, CD20, CD5 or CD7.
+**Why the line is immune is the transferable part: the standing rule that forbids a verdict from being a share
+of dogs is what protects it.** Because a share of dogs had to become a named stratum with its own verdict, the
+antigen question became a property the dog either has or does not — and a property needs no prevalence. A line
+still pricing antigen loss as a percentage *would* carry this defect.
+**But the caution is confirmed about the sources.** According to PubMed every canine CD20 source reports
+per-case calls and never a per-cell fraction: 153 T-cell lymphomas scored 46/66, 17/66, 32/42 (PMID 43235866);
+27 T-zone lymphomas "negative for CD20" as a case call (PMID 33208032); 28 neoplasms scored as "moderate to
+strong immunoreaction" (PMID 42575081). It is systematic, not accidental — FFPE immunohistochemistry is scored
+per case by design. So the caution is right about the sources and wrong about where this line uses them.
+
+**WHERE A CELL FRACTION IS GENUINELY NEEDED, IT IS BRACKETED AND THE THRESHOLD SITS INSIDE IT.** A per-case
+positive call has a scoring threshold, and that threshold is the lower bound on the cell fraction. None of the
+three sources states its threshold, so the bracket is [threshold, 100%] with the threshold unread, and the
+10–94% requirement sits inside any plausible bracket. Per-case positivity cannot decide the candidate either
+way — M.187's shape again.
+
+**THE CANDIDATE FAILS ON THIS ROW, FOR A DIFFERENT REASON FROM THE ONE THAT PRUNES BETA.** What is genuinely
+attractive: their proof prunes the beta half outright (same DNA-repair dependence as an external field, so
+never an independent backup at any dose with any carrier), while an alpha emitter's clustered damage resolves
+through neither repair pathway — **its kill carries no exponent and no access ratio**, which is exactly what
+M.181's shape-free enumeration was short of.
+The axis census first looked favourable: computed from the store, this row loads only **four** axes (MARROW
+1.200, CNS_LOCAL 0.700, GI 0.550, IMMUNE_MEDIATED 0.350) and **eleven carry zero, RENAL among them** — renal
+being the classic dose-limiting organ for targeted alpha therapy, the same fresh-axis shape that kept the
+metabolic candidate alive.
+**It is not available by either route.** Systemic: renal is free but MARROW is at 1.200 and already binding, and
+a systemic radioconjugate loads marrow heavily. Intraventricular: marrow is bypassed — which is why this row
+already gives an intraventricular anti-CD20 — but the harm lands on CNS_LOCAL, which M.157 measured at 97%
+spent *and* showed is the construct's own on-target mechanism, CD19 and CD20 being pan-B. **The renal advantage
+exists only on the route where marrow binds, and the route that avoids marrow lands on the spent axis.**
+M.157's wall restated. The on-target reading is now confirmed by staining rather than argued: PMID 42575081
+records that "residual **non-neoplastic** T and B-cells were also immunolabeled", so the load is a property of
+the **target** and not the payload, and cannot be engineered away at CD20.
+**The forward item this leaves is a target not carried by normal B cells**, which is a different search from a
+better isotope. The alpha class is dropped from this row carrying that reason — the target, not the particle.
