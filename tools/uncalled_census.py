@@ -182,6 +182,8 @@ _M146_GUARD = (
 )
 
 DECLARED = {
+    # M.165: scope of the concavity result, after the Spleen line refused the transfer.
+    'the_concavity_result_is_scoped_to_this_line': _M146_GUARD,
     # M.164: bracket census.
     'the_bracket_was_asymmetrically_checked_and_says_so': _M146_GUARD,
     'the_census_does_not_convert_into_a_closure': _M146_GUARD,

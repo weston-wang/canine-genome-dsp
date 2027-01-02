@@ -6884,3 +6884,56 @@ guard needs repairing, which is why this is the next task rather than a same-pas
 correction that needs a second correction spends the user's trust twice.
 
 **Row state unchanged: B CNS open at M.147, open now.**
+
+## M.165 — Three cross-line items, run. One corrects my own overstatement, one narrows a range by body size, one gives the order to repair the pending fix in
+
+**(1) The concavity result is scoped to this line, and the word "anyone" was mine.** M.161 proved
+`ln(1+ax) ≥ x·ln(1+a)`, so every requirement computed the current way is an upper bound and the pending fix can
+only lower one. I relayed the consequence as *"no closure **anyone** has already reported can be broken by this
+fix"*. The Spleen line refused the transfer, flagging it expressly so it would not flatter them, and they are right:
+their quantity is not a rate but a **ratio of two effects**, with access entering numerator and denominator
+differently, so the inequality says nothing about the quotient — and their own check has the curvature running the
+**other** way, which makes the linear form the most **favourable** reading there rather than a conservative bound.
+Exactly inverted from here. The three scope conditions are now written into the module
+(`THE_CONCAVITY_RESULT_HOLDS_ONLY_WHERE`, with `WHERE_IT_DOES_NOT_HOLD` naming both the ratio case and the steeper
+Hill case), because a result quoted one line over without its scope is how a sound proof becomes an unsound
+reassurance. It also may not be used to defend M.164's unsourced bracket: **concavity is the premise, so the
+protection covers the fix and never the shape.**
+
+**(2) The repair order for the hazard M.164 named, sharper than "check the guard".** Spleen: *a guard whose spread
+comes from a different input than the one it claims to sweep cannot fail, whatever the composition does* — theirs
+asserted a radiation term returned a genuine distribution while the entire spread came from a deposit-size law. That
+is precisely the shape of M.164's named hazard for M.118's saturation sweep over brain access. **The repair is to
+perturb the claimed input and assert the outputs respond, and to close the guard BEFORE the edit, not after.** That
+is the order this line will use for the access fix.
+
+**(3) Body size, which the standing instruction requires and no pass here had applied.** The patient is a non-large
+breed, and the rule is to use that to narrow ranges and say where it **removes** one. Censused every range body size
+bounds. **Exactly one function in the package divides a dose by a volume:** `dog_csf_volume_ml(kg) = 1.39·kg + 17.5`
+(MEASURED, MRI in 12 dogs, 7.5–35 kg), consumed by `it_mtx_derived_kill`, whose signature defaults to **20 kg**.
+
+| bodyweight | CSF volume | derived IT-MTX kill |
+|---|---|---|
+| 5 kg | 24.4 mL | 0.10003 /day |
+| 10 kg | 31.4 mL | 0.09651 /day |
+| 15 kg | 38.3 mL | 0.09370 /day |
+| **20 kg (stored default)** | **45.3 mL** | **0.09135 /day** |
+| 25 kg | 52.2 mL | 0.08935 /day |
+| 35 kg | 66.2 mL | 0.08603 /day |
+
+**What it removes and what it does not.** Narrowing to a non-large breed deletes the 25–35 kg rows, and within the
+remaining 5–25 kg band the stored 20 kg default sits near the **unfavourable** end — so the stored reading is
+conservative for this patient and **needs no edit**, which is the honest form of the narrowing rather than a
+favourable re-read. The gain from the narrowing is only 4–10%, and the reason is this line's own law again:
+`ln(1+C/IC50)` is concave, so halving the volume does not double the kill. **The concavity that makes
+access-inside-the-law favourable is what damps the body-size gain** — the same property, cutting both ways.
+
+**It does not touch the open row, and the check that establishes that is the one worth keeping.** Intrathecal
+methotrexate is **not in the B CNS pool** (30 agents, enumerated, not recalled). The three CNS agents this row does
+give — the intraventricular tandem construct, the intraventricular anti-CD20 antibody and the continuous intrathecal
+cytarabine pump — carry **outcome-calibrated or ceiling-graded rates with no volume term** (the antibody's 0.099/day
+is the measured canine depletion rate, graded at M.145 as a ceiling on a combination), so there is no dose-over-volume
+step for body size to enter. **Body size narrows a range that this row does not read.** Recorded so it is not
+re-raised as an unapplied instruction: it was genuinely unapplied, it is now applied, and it changes nothing here.
+
+**Row state unchanged: B CNS open at M.147, open now.**

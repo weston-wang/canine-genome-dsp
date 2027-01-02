@@ -396,3 +396,54 @@ def the_hazard_is_named_before_the_edit_not_after() -> bool:
     obvious implementation would silently invalidate must be named here, with why it would keep passing."""
     return ("M.118" in THE_IMPLEMENTATION_HAZARD and "cannot fail" in THE_IMPLEMENTATION_HAZARD
             and len(ACCESS_FIELD_CONSUMERS) == 4)
+
+
+# --- M.165: the scope of the concavity result, after the Spleen line refused it -----------------
+#
+# I relayed the concavity consequence as "no closure ANYONE has already reported can be broken by
+# this fix". That word was wrong and the overstatement was mine. The Spleen line flagged it against
+# its own interest: their quantity is not a rate but a RATIO OF TWO EFFECTS, with access entering
+# numerator and denominator differently, so the inequality does not apply there at all -- and their
+# own check has the curvature running the OTHER way, which makes the linear form the most FAVOURABLE
+# reading for them rather than a conservative bound. Exactly inverted from here.
+#
+# So the protection is this line's alone, and it holds because of three properties of THIS law.
+# Written down because a result quoted one line over, without its scope, is how a sound proof
+# becomes an unsound reassurance -- and a scope condition is cheaper to state than to re-derive.
+THE_CONCAVITY_RESULT_HOLDS_ONLY_WHERE = (
+    "(1) the quantity is a RATE, not a ratio of two effects -- a ratio puts access in both "
+    "numerator and denominator and the inequality says nothing about the quotient;",
+    "(2) access enters as a SIMPLE MULTIPLIER on the concentration, once;",
+    "(3) the law is CONCAVE with f(0) = 0, which ln(1 + C/IC50) is and a steeper Hill form is not.",
+)
+
+#: Where it does NOT hold, named rather than left to inference.
+WHERE_IT_DOES_NOT_HOLD = {
+    "a ratio of two effects": (
+        "The Spleen line's composition. Access enters numerator and denominator differently, their "
+        "curvature runs the other way, and there the LINEAR form is the most favourable reading "
+        "rather than a conservative bound. My relay said 'anyone'; it should have said 'this line'."
+    ),
+    "a Hill form steeper than n=1": (
+        "Concavity is the premise, so the inequality is not available to defend the very bracket "
+        "M.164 says is unsourced. The protection covers the FIX, never the SHAPE."
+    ),
+}
+
+
+def the_concavity_result_is_scoped_to_this_line() -> bool:
+    """The scope conditions are recorded, and the line that refused the transfer is named.
+
+    Asserts WHY it is scoped -- the rate-versus-ratio distinction -- rather than pinning a word.
+    """
+    if len(THE_CONCAVITY_RESULT_HOLDS_ONLY_WHERE) != 3:
+        return False
+    if not any("RATE, not a ratio" in c for c in THE_CONCAVITY_RESULT_HOLDS_ONLY_WHERE):
+        return False
+    if not any("CONCAVE" in c for c in THE_CONCAVITY_RESULT_HOLDS_ONLY_WHERE):
+        return False
+    ratio = WHERE_IT_DOES_NOT_HOLD["a ratio of two effects"]
+    if "numerator and denominator" not in ratio or "anyone" not in ratio:
+        return False
+    # And it must not be offered as a defence of the unsourced bracket.
+    return "never the SHAPE" in WHERE_IT_DOES_NOT_HOLD["a Hill form steeper than n=1"]
