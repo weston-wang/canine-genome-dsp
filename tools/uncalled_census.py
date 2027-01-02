@@ -182,6 +182,7 @@ _M146_GUARD = (
 )
 
 DECLARED = {
+    "the_routes_collapse_into_five_and_the_CD47_candidate_is_not_a_sixth": _M146_GUARD,
     "the_predicted_refusal_did_not_appear_and_the_candidate_is_provisional": _M146_GUARD,
     "the_E10_gap_was_refuted_and_the_CD47_candidate_is_unscored_with_its_likely_refusal_named": _M146_GUARD,
     "the_efflux_exclusion_is_measured_on_both_legs_and_the_workaround_is_refuted": _M146_GUARD,

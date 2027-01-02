@@ -9265,3 +9265,55 @@ question this section answers, but it is the marizomib shape and any kill figure
 discontinuation; PMID 27856424 in full, which this line cites for the canine CD47/SIRPa axis and has never read;
 and whether any anti-CD47 reagent cross-reacts with canine CD47 -- an antibody is the one modality where species
 specificity is the binding constraint rather than a transfer.
+
+## M.217 -- THE FIFTEEN AGENTS REACHING E5 ARE FIVE KILLING STEPS, AND THE CANDIDATE M.215 OPENED IS NOT A SIXTH
+
+Stored as `lymphoma_five_killing_steps.py`, one guard. Row open at M.147, open now. An independence audit
+borrowed from the histiocyte line, narrowing my own new lead before it was scored.
+
+**THE RULE.** For every pair of forward routes, ask whether they share their **killing step** rather than their
+target. Two routes reaching the same state by different first agents and needing the same second agent are one
+route with two front halves, and one correction takes both -- so under the standing rule that a second closer is
+worth more when it fails for an unrelated reason, such a pair supplies no second closer at all. **A census that
+counts forward entries cannot see this**, because the entries are genuinely distinct agents.
+
+**THE CENSUS. Fifteen agents, five groups.**
+
+| killing step | agents | summed kill | shared failure |
+|---|---|---|---|
+| redirected T-cell cytotoxicity | 4 | **0.5700** | CD19/CD20-directed; **three carry `antigen_density`, which E7 defeats** |
+| macrophage phagocytosis / complement | 2 | 0.0285 | both carry `macrophage_checkpoint`, `antigen_density` **and** `adhesion_protection` |
+| endogenous T-cell recognition of presented antigen | 4 | 0.0243 | **all four carry `antigen_presentation` -- one tag takes the group**, both vaccines and the graft |
+| radiation | 3 | 0.0143 | no escape tag, but all three refused on CNS_LOCAL (M.157) -- a shared *axis* |
+| direct apoptosis induction | 2 | 0.0024 | prednisolone carries `gc_resistance`; vorinostat carries none |
+
+So **95% of the antigen-directed kill reaching E5 is four front halves of one killing step, and one escape tag
+takes three of them at once.** M.213 said every route to E5 runs through CD19 or CD20; this is sharper -- they
+also run through the same effector. And the group a vaccine-based closure would live in is taken entire by a
+single tag.
+
+**THE NARROWING OF MY OWN LEAD, ARRIVING BEFORE IT WAS SCORED.** M.215 presented an anti-CD47 agent as a route to
+E5 that does not run through CD19 or CD20 -- true of its *target*. **Its killing step is macrophage phagocytosis,
+which is group 2: the group already in the programme, and the group E10 already defeats. It is not an independent
+sixth route; it is a repair to the most fragile group on the row.** The complementarity is real and is not
+withdrawn -- E10 defeats exactly the `macrophage_checkpoint` tag, and the two group-2 agents are the only agents
+carrying it, so CD47 blockade removes the checkpoint disabling precisely this group's phagocytosis arm. M.215's
+reasoning was incomplete rather than wrong.
+
+**But the arithmetic is the problem: group 2's whole kill is 0.0285/day.** Restoring it in full does not reach the
+~0.06/day the brief needs to bring the antigen-independent total past growth 0.0903. So unless an anti-CD47 agent
+carries **direct** kill of its own beyond de-repressing the antibody, repairing group 2 is not sufficient here --
+and that is a different figure from the one M.216 was chasing. Further: whatever it restores is performed by
+resident macrophages in the sanctuary, whose presence this line has never established. M.215 and M.216 both
+flagged that such an agent inherits the effector's access; the independence audit sharpens it, because **group 2
+has no member that kills without those macrophages, so the effector question is not a caveat on one agent -- it
+is the group's single point of failure.**
+
+**A SECOND BORROWED CHECK, RECORDED AS OWED RATHER THAN RUN.** The histiocyte line found its
+metabolic-plus-autophagy in vivo evidence is in **immune-deficient nude mice**, that a **syngeneic** host
+resupplies the starved cell through macropinocytosis of stromal vesicles, and that the syngeneic result reports
+growth reduced rather than *volume* reduced -- the stronger verb read off the weaker model. **A dog is
+syngeneic.** M.185 here rests on the same pairing shape, and M.184's in vivo readout is LC3B puncta in marrow,
+blood and CNS. **Which host that was measured in is not recorded on this branch, and it must be.** Their
+references, neither read here: PMID 39898973 ([DOI](https://doi.org/10.1158/1078-0432.CCR-24-2548)) and
+PMID 37339179 ([DOI](https://doi.org/10.1158/1078-0432.CCR-22-2642)).
