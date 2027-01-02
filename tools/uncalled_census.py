@@ -182,6 +182,7 @@ _M146_GUARD = (
 )
 
 DECLARED = {
+    "the_enhancement_needs_the_drug_present_so_the_member_fails_and_the_class_does_not": _M146_GUARD,
     "antagonism_is_unreachable_by_the_sweep_but_reachable_by_the_agent_model": _M146_GUARD,
     "the_fold_has_to_be_delivered_and_the_access_is_what_binds": _M146_GUARD,
     "a_real_sensitiser_exists_and_the_fold_is_the_whole_question": _M146_GUARD,

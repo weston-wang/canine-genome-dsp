@@ -10265,3 +10265,55 @@ already there. The programme-level reading governs.
 **Owed:** an additivity family member that can fall below max(k), or every q=∞ verdict restated as "independent of
 stacking"; a search of the six programme pairs, starting with the two IMMUNE_EFFECTOR agents against each other;
 spleen's which-layers-apply-it probe, still owed since M.228.
+
+## M.235 — the wash-out experiment exists, was done both ways, and answers against the favourable arm
+
+**Row state: B CNS open at M.147, open now. Nothing scored.**
+
+M.233 reduced the row to one binary: does the fold need the drug present where the killing happens, or does it
+change a trafficking effector's state so the state travels? At the fold's ceiling the concurrent reading gives
++0.0006/day and the primed reading +0.1533/day, so the binary decided the row and the fold did not.
+
+**The experiment, read in full** (PMID 29061640, PMC5991104, doi 10.1158/1078-0432.CCR-17-0344, City of Hope).
+CAR-T cells transduced and expanded with lenalidomide, then infused without further drug — the only shape that
+separates the two states, and the enhanced agent is a CAR-T, which on this row is one of the two agents carrying
+all the kill reaching E5. **Its abstract points the other way:** "the addition of lenalidomide during CS1 CAR T
+cell expansion in vitro enhanced the immune functions…". On that sentence the primed arm is established and the
+row closes. **The fourth time on this line a body has carried a negative its abstract reversed.**
+
+The body refutes it twice. Infusion test: *"no improved antitumor activity was observed when mice were treated
+with the lenalidomide pre-treated CAR T cell products as compared with untreated CS1 CAR T cells"* — the primed
+arm, run, negative. Split-culture test: discontinuation lost IL-2 and CD8 share and **raised PD1**, with CD107a
+the one quantity that persisted. The authors state it outright: the effects *"rely on the continuing activation
+of the T cell signaling pathway… therefore not an enhancement during manufacturing but rather a combinatorial
+agent."* **And the favourable arm is holding, not clearing** — remission during 30 days of dosing, relapse two
+weeks after stopping, the authors calling it maintenance therapy. Rule 17 scores that at nothing regardless of
+the arithmetic. Transferred (rule 15): the **state-dependence**, a property of T-cell signalling. Not transferred:
+any effect size, the CD4/CD8 magnitude, the antitumour result.
+
+**So the concurrent reading governs, and the refusal is a proof over a rectangle.** Two unknowns with measured
+ranges: fold 1.769–2.794 (the top already a ceiling), access 0.013–0.024. Kill reaching E5 at the four corners:
+0.0881, 0.0888, 0.0892, 0.0909 against growth 0.0903. **Three corners below growth; the fourth — both unknowns at
+their most favourable, one of them a ceiling — clears by 0.0006/day, 0.7% of growth, a tie.** The kill is monotone
+in both unknowns, so every interior point lies between these corners and the refusal holds over the whole
+admissible region rather than a sampled share of it. Three independent sufficient grounds (state-dependence;
+1.3–2.4% access; the resulting 1.02–1.04 delivered fold) plus a fourth about shape rather than size (rule 17).
+No clearing run was done because the arithmetic refuses first — rule 18(d), said plainly.
+
+**The class is not refused, and the successor is named.** Rule 13 allows exclusion only for contradicted kill, a
+named escape, or unaffordable toxicity; none applies. What failed is one member's **access**, the quantity on
+which this class is measured to differ most — 1.3% to 42% across three compounds in one assay. A refusal driven
+by the variable with the widest within-class spread is the least generalisable kind. Pomalidomide's bracket is
+**derived in two steps, both named**: an order-of-magnitude-higher *in-vitro influx permeability* (step one), then
+carrying that to a *clinical CSF ratio* (step two, which also depends on clearance and binding). So 0.13–0.24 is
+graded DERIVED / ABSTRACT_ONLY and is **not** a measurement; its own clinical ratio returns zero records, ABSENT
+not negative. Across that bracket the kill reaching E5 is 0.0959–0.1247, **clearing growth at every corner** —
+opposite in direction to lenalidomide everywhere. **But clearing growth is not clearing the lineage**, the bar is
+burden below one cell inside every window, and that has not been run. Pomalidomide also inherits the concurrent
+requirement and therefore the rule-17 maintenance problem, unresolved.
+
+**Owed:** pomalidomide's own measured CSF ratio; a readable source for its PCNSL activity (body unreachable by
+three routes, so it cannot count toward a closure under the project's own bar); the rule-17 problem is now the
+class's, so any IMiD here is admissible only inside a clearing course, never as maintenance; neither drug has been
+through the budget gate, priceable since M.227; rule-20(f) sweep not run on any of the five new sources, so every
+figure on this row is SWEPT AT ZERO.
