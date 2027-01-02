@@ -137,6 +137,9 @@ def _the_two_axes_missed_entirely() -> dict:
     quot = thm.which_reported_figures_are_quotients_graded_by_their_better_half()
     brack = thm.the_headroom_bracketed_because_killing_is_not_linear_in_time()
     clean = thm.the_three_relayed_checks_that_come_back_clean_and_why()
+    swept = thm.the_ceiling_swept_to_where_the_claim_dies_and_both_branches_checked()
+    expo = thm.the_implied_exponent_censused_in_this_lines_own_products()
+    oneaxis = thm.which_results_this_branch_holds_have_only_been_applied_on_one_axis()
     gate = bir.the_gate_run_over_everything_standing()
     order = bir.the_order_of_work_checked()
     return {
@@ -190,6 +193,28 @@ def _the_two_axes_missed_entirely() -> dict:
                  "REPORT ***"],
         "the_spine_is_what_decides_the_trade":
             both["*** AND THE SPINE IS WHAT DECIDES IT, NOT BRAIN TISSUE ***"],
+        "the_exponent_table_assumes_where_on_the_curve_it_sits":
+            expo["*** AND A CORRECTION TO THE TABLE ABOVE, WHICH ASSUMES WHAT IT IS TRYING TO "
+                 "SHOW ***"],
+        "results_held_but_applied_on_one_axis_only": {
+            k: v for k, v in oneaxis.items() if not k.startswith("***") and k != "not_claimed"},
+        "why_the_one_axis_census_was_run":
+            oneaxis["*** WHY THIS CENSUS AND NOT ANOTHER SEARCH ***"],
+        "the_implied_exponent_at_the_centre_of_the_catalogue":
+            expo["*** THE SHAPE, AND IT IS AT THE CENTRE OF THE CATALOGUE RATHER THAN AT AN EDGE ***"],
+        "which_rows_the_implied_exponent_reaches":
+            expo["*** WHICH VERDICTS IT REACHES, AND THE CLOSURE OF RECORD IS NOT ONE OF THEM ***"],
+        "where_the_implied_exponent_bites":
+            expo["*** WHERE IT DOES BITE, AND IT IS THE ROW ALREADY CARRYING ANOTHER DEFECT ***"],
+        "the_exponent_is_severe_only_where_access_is_small":
+            expo["*** AND THE ASYMMETRY THAT SAYS WHERE TO WORRY: IT IS SEVERE ONLY WHERE ACCESS IS "
+                 "SMALL ***"],
+        "the_interval_ceiling_swept_to_where_the_claim_dies":
+            swept["*** THE CEILING SWEPT INSTEAD OF MERELY MARKED, WHICH IS THE BETTER REPAIR ***"],
+        "the_generous_end_in_the_right_functional_form":
+            swept["*** THE GENEROUS END REDONE IN THE RIGHT FUNCTIONAL FORM ***"],
+        "which_branch_of_the_bracket_flatters_which_standing_position":
+            swept["*** AND THE THIRD POINT, WHICH IS ABOUT ME AND NOT ABOUT THE ARITHMETIC ***"],
         "the_headroom_rescaled_a_four_hour_assay_to_a_day":
             brack["*** THE DEFECT, IN THE NUMBER I REPAIRED AN HOUR AGO ***"],
         "the_headroom_as_a_bracket_rather_than_a_point":

@@ -3333,3 +3333,128 @@ def test_the_clean_relayed_checks_state_their_reason_rather_than_passing_blank()
     assert "already contain" in trap.lower() and "never to the field" in trap, (
         "alpha was derived from in-dog results that already contain their tumours' cycling, so a "
         "future cycling term belongs to an agent needing mitosis and not to the field")
+
+
+def test_the_interval_ceiling_is_swept_to_where_the_claim_dies_not_merely_marked():
+    """A range with no better-read half is repaired by a boundary, not by a grade."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    from canine_dsp.core import the_cns_stress_test as cns
+    out = thm.the_ceiling_swept_to_where_the_claim_dies_and_both_branches_checked()
+    swept = out["the_ceiling_swept_over_the_delivered_dose"]
+    doses = sorted(swept)
+    shares = [swept[d]["share_brain_tissue_closes_over"] for d in doses]
+    assert shares == sorted(shares, reverse=True), (
+        "a higher delivered dose implies a lower admissible ceiling and a smaller share, so the "
+        "sweep must be monotonic or it has been built the wrong way round")
+    death = out["the_delivered_dose_at_which_the_share_claim_dies_gy"]
+    assert death > max(cns.PALLIATIVE_CANINE_BED10_GY), (
+        "the claim survives every protocol in the canine palliative span; if the span is ever widened "
+        "past this value the claim dies inside it and this guard must fail")
+    text = out["*** THE CEILING SWEPT INSTEAD OF MERELY MARKED, WHICH IS THE BETTER REPAIR ***"]
+    assert "not 0.56" in text, (
+        "the repair is that the share may not be quoted as one number, which is the part a later "
+        "pass would drop first")
+
+
+def test_both_branches_of_the_bracket_are_checked_and_the_flattering_one_is_named():
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    out = thm.the_ceiling_swept_to_where_the_claim_dies_and_both_branches_checked()
+    third = out["*** AND THE THIRD POINT, WHICH IS ABOUT ME AND NOT ABOUT THE ARITHMETIC ***"]
+    assert "SUITED TWO POSITIONS I ALREADY HELD" in third, (
+        "checking only the branch that agrees with the standing verdict is the defect; naming it is "
+        "the repair, and a guard on the arithmetic alone would not hold it")
+    assert "I WITHDRAW IT AS ESTABLISHED" in third and "rests on the tracks rule" in third, (
+        "the computed reason to refuse the trade existed on one branch only and must read as "
+        "withdrawn wherever it appears")
+    generous = out["headroom_on_the_generous_branch"]
+    for residual, by_days in generous.items():
+        for days, h in by_days.items():
+            assert h > 1.0, (
+                "on the generous branch the route clears at every corner, which is precisely why the "
+                "conservative branch could not be reported alone")
+    ends = out["the_boundary_on_both_branches"]
+    assert (ends["conservative, no killing after the assay"]
+            < ends["correct form, constant rate"]), "both ends must be present and ordered"
+
+
+def test_the_correct_functional_form_runs_against_the_direction_i_was_correcting_in():
+    import math
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    out = thm.the_ceiling_swept_to_where_the_claim_dies_and_both_branches_checked()
+    killed, et, hours = thm.THE_CONTROL_ARM_AS_ONE_SOURCE
+    exponential = -math.log(1.0 - killed) / hours * 24.0 / et
+    linear = killed / et * (24.0 / hours)
+    assert exponential > linear, (
+        "a share cannot exceed one and a rate can, so the share form understates as the window "
+        "lengthens; if this ever reverses the derivation has been mis-stated")
+    form = out["*** THE GENEROUS END REDONE IN THE RIGHT FUNCTIONAL FORM ***"]
+    assert "RUNS AGAINST THE DIRECTION I HAD BEEN CORRECTING IN" in form, (
+        "a correction that happens to flatter must be labelled as a correction rather than reported "
+        "as progress, and this one does flatter")
+
+
+def test_the_implied_exponent_is_named_as_a_shape_and_its_reach_is_bounded():
+    """Relayed: ask which input is a SHAPE rather than a value. This line has one at its centre."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    from canine_dsp.core import catalogue as cat
+    from canine_dsp.core import radiation_depth as rd
+    out = thm.the_implied_exponent_censused_in_this_lines_own_products()
+    shape = out["*** THE SHAPE, AND IT IS AT THE CENTRE OF THE CATALOGUE RATHER THAN AT AN EDGE ***"]
+    assert "POTENCY x ACCESS x DUTY" in shape and "IMPLIES AN EXPONENT OF ONE" in shape, (
+        "the defect is the multiplication itself, which no sweep over stored values can reach")
+    over = out["how_much_the_linear_form_overstates_by_compartment_and_exponent"]
+    for name in cat.SMALL_MOLECULE_ACCESS:
+        assert name in over, "every compartment in the store must be censused, not a chosen subset"
+    small = over["invaded parenchyma, intact barrier"]
+    assert small[1.0] < 1.0 < small[1.5] < small[2.0] < small[3.0], (
+        "the linear form understates at an exponent of one and overstates above it, so it cannot be "
+        "called conservative or generous without naming the exponent")
+    adopted = [v for k, v in rd.brain_tissue()["rows"].items() if k.startswith("100 mg/kg")]
+    assert max(v["logs_the_drugs_remove"] for v in adopted) == 0.0, (
+        "the closure of record is immune only while the tablets contribute nothing to brain tissue "
+        "at the adopted dose; if that term ever becomes positive the exponent reaches a closure and "
+        "this guard must fail rather than the claim quietly surviving")
+    assert "CANNOT MOVE A CLOSURE OF RECORD" in out[
+        "*** WHICH VERDICTS IT REACHES, AND THE CLOSURE OF RECORD IS NOT ONE OF THEM ***"]
+
+
+def test_the_exponent_lands_on_the_row_that_already_carries_another_defect():
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    out = thm.the_implied_exponent_censused_in_this_lines_own_products()
+    bites = out["*** WHERE IT DOES BITE, AND IT IS THE ROW ALREADY CARRYING ANOTHER DEFECT ***"]
+    assert "clear-fluid row" in bites and "QUIESCENT DEPOSIT" in bites, (
+        "two independent defects landing on one row is why that row takes both forward closers, and "
+        "the connection is the part worth keeping")
+    assert "no concentration-response curve" in out["not_claimed"], (
+        "the exponent is an unmeasured shape and must not be swept into a share, which would make it "
+        "look like a bounded unknown when nothing bounds it")
+
+
+def test_the_exponent_table_states_that_it_assumes_where_on_the_curve_the_dose_sits():
+    """Low access does not establish that the tissue sits below the knee."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    out = thm.the_implied_exponent_censused_in_this_lines_own_products()
+    corr = out["*** AND A CORRECTION TO THE TABLE ABOVE, WHICH ASSUMES WHAT IT IS TRYING TO SHOW ***"]
+    assert "A PREMISE, NOT A MEASUREMENT" in corr, (
+        "the table places the parenchymal concentration below the knee by assumption, and saying so "
+        "is what stops it being read as evidence")
+    assert "the whole direction reverses" in corr, (
+        "a small partition of a large plasma concentration can still saturate, and where it does the "
+        "linear form stops overstating; losing that sentence turns a bound into a claim")
+    assert "DIFFERENT QUANTITIES" in corr
+
+
+def test_the_one_axis_census_reports_its_misses_as_well_as_its_hits():
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    out = thm.which_results_this_branch_holds_have_only_been_applied_on_one_axis()
+    entries = {k: v for k, v in out.items() if not k.startswith("***") and k != "not_claimed"}
+    assert len(entries) >= 4, "a census of one result is an anecdote"
+    hits = [k for k, v in entries.items() if "APPLIED ON ONE AXIS ONLY" in v]
+    misses = [k for k, v in entries.items() if "ALREADY APPLIED ON TWO AXES" in v]
+    assert hits and misses, (
+        "a census that lists only hits cannot be told from a search for confirmation, which is why "
+        "the once-paid procedure is recorded as not an instance")
+    assert any("NOT AVAILABLE" in v for v in entries.values()), (
+        "one result has no second axis to move to because marrow has no state in which the "
+        "compartment attacks itself, and that negative is part of the census rather than a gap")
+    assert "named, not scored" in out["not_claimed"]

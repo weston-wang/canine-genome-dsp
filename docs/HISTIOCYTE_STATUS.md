@@ -10942,3 +10942,58 @@ DOES NOT ARISE HERE. The burden is a post-debulking residual carried as the entr
 
 Not claimed: The mark does not move -- it was OPEN, BY HOST BIOLOGY before any of tonight's three narrowings and it is open now, which is why none of them was reported as a reversal. The field's in-hand verdict for brain tissue still reads neither figure. What has changed across the three is that the route's margin went from comfortable to thin, and THIN IS THE WORD FOR IT wherever it is rendered.
 
+## 2027-01-02, THE SHAPE PASS: A BOUNDARY, BOTH BRANCHES, AN IMPLIED EXPONENT, AND A ONE-AXIS CENSUS
+
+Marking the interval's ceiling abstract-only says the figure is weak. Sweeping it says WHERE THE CLAIM ENDS, which is stronger. The ceiling is not a datum at all: it is 9 logs x ln10 divided by the biologically effective dose that series delivered, and the dose is unreported. So sweep the dose. The share brain tissue closes over runs 0.56 at the published reading down to 0.32 at the far end of the canine palliative span, and DIES AT A DELIVERED DOSE OF 74 Gy -- above the whole span (58.4 Gy), so THE CLAIM SURVIVES EVERY PROTOCOL THAT SERIES COULD PLAUSIBLY HAVE USED. What it does not survive is being quoted as one number: the share is somewhere between a third and a half, not 0.56.
+
+The relayed difference between their clean site and my failing one is the form, not the extrapolation: they infer a CONSTANT EXPONENTIAL RATE from an endpoint inside the window; I scaled a SHARE. Redone their way, k = -ln(1 - 0.22) / 4 h gives 0.1491 kills per effector per day against the 0.1320 I got by scaling. THE CORRECT FORM IS SLIGHTLY MORE GENEROUS, WHICH IS WORTH SAYING BECAUSE IT RUNS AGAINST THE DIRECTION I HAD BEEN CORRECTING IN. A share cannot exceed one and a rate can, which is exactly why the share form understates as the window lengthens.
+
+I checked one branch of my bracket with care and took the other on trust, AND THE ONE I CHECKED WAS THE ONE THAT SUITED TWO POSITIONS I ALREADY HELD. The conservative end keeps the row OPEN, which is its mark, and it is what I used to give the refusal of the dose trade a computed reason. Run the generous branch with equal care and that second claim goes: at 0.1491 per effector per day the route clears at EVERY corner including with no field at all (4.78-fold). *** SO THE COMPUTED REASON TO REFUSE THE TRADE EXISTS ONLY ON THE CONSERVATIVE BRANCH AND I WITHDRAW IT AS ESTABLISHED. The refusal rests on the tracks rule, as it did before I claimed to have strengthened it. *** That is the defect these censuses exist to catch and it was mine, one hour after I relayed the rule to others.
+
+
+| delivered dose assumed | admissible ceiling | share brain tissue closes over |
+| --- | --- | --- |
+| 43.2 Gy | 0.480 | 0.558 |
+| 50.0 Gy | 0.414 | 0.460 |
+| 58.4 Gy | 0.355 | 0.323 |
+| 65.0 Gy | 0.319 | 0.200 |
+| 74.0 Gy | 0.280 | 0.007 |
+| 80.0 Gy | 0.259 | 0.000 |
+
+The share claim dies at a delivered dose of 74 Gy.
+
+
+### The implied exponent
+
+regimen.py defines effective kill as POTENCY x ACCESS x DUTY, and access is declared in the same file as 'fraction of systemic concentration reaching the compartment'. THAT IS A POTENCY RESCALED BY A CONCENTRATION RATIO, WHICH IMPLIES AN EXPONENT OF ONE -- kill linear in concentration -- and a concentration-response relationship is not. The exponent is never written down anywhere, so no sweep over the stored numbers could find it. THIS LINE SPENT SESSIONS NARROWING ACCESS AND NONE ON THE SHAPE THE MULTIPLICATION ASSUMES.
+
+At an exponent of one the linear form UNDERSTATES by about two-fold at small access, so it is conservative there. At 1.5 it OVERSTATES by 3.5-fold in parenchyma and 7-fold in the fluid; at 2 by 24-fold and 100-fold; at 3 by more than a thousand. SO THE ANSWER SPANS FOUR ORDERS OF MAGNITUDE OVER THE ORDINARY RANGE OF THE EXPONENT, and calling the linear form either conservative or generous would be wrong -- it sits inside the bracket and moves sides as the exponent crosses one.
+
+At the cell product's access of 0.50 the whole range of the exponent moves the answer between 0.75-fold and 2.25-fold, which is inside everything else on that row. THE IMPLIED EXPONENT IS DANGEROUS EXACTLY WHERE A DRUG BARELY ARRIVES, which is the parenchymal and fluid rows and nowhere else.
+
+AT THE ADOPTED DOSE THE TABLETS CONTRIBUTE 0.00 LOGS TO BRAIN TISSUE -- their margin there is NEGATIVE, so the term is already zero and the threshold of 0.279 comes from radiation alone. A term that is zero cannot be overstated. So brain tissue, the spine and every field-carried row are IMMUNE to this shape, and radiation never enters the product at all, being scored through the linear term of the survival curve at an access of one by construction. THE EXPONENT CANNOT MOVE A CLOSURE OF RECORD ON THIS LINE, and that is a property of the adopted dose rather than luck.
+
+The clear-fluid row, whose tablet contribution is credited at the leptomeningeal access of 0.005 -- the compartment where the linear form overstates by 7-fold at an exponent of 1.5 and 100-fold at 2. THAT IS THE SAME ROW THIS BRANCH ALREADY FLAGGED FOR CREDITING MITOSIS-DEPENDENT KILLING TO A LARGELY QUIESCENT DEPOSIT. Two independent defects landing on one row is the third time that has happened at this site, and it is the reason that row takes both forward closers rather than one.
+
+The overstatement figures are computed with the calibration point AT the half-maximal concentration, which places the parenchymal concentration far BELOW the knee of the curve. THAT IS A PREMISE, NOT A MEASUREMENT. A small partition of a LARGE plasma concentration can still sit at or above the knee, and where it does the linear form stops overstating and the whole direction reverses. So the table bounds the overstatement ONLY WHERE THE SYSTEMIC CONCENTRATION IS NEAR THE HALF-MAXIMAL ONE, and says nothing where it is far above. Same defect as reading low access to normal tissue as evidence that normal tissue sits below the knee: THE ACCESS FRACTION AND THE POSITION ON THE CURVE ARE DIFFERENT QUANTITIES, and one does not establish the other.
+
+
+### Results held but applied on one axis only
+
+Three times tonight a finding already on this branch was sitting on the wrong axis: the aiding-agent catalogue outside the computing layer, the enzyme findings in a file nothing imported, and the dose layer's per-compartment fractions that my own field-split refusal had not used. A FOURTH WOULD STOP BEING A COINCIDENCE, so the question is asked directly rather than waited for.
+
+
+**the logarithm-against-linear asymmetry.** HELD, AND APPLIED ON ONE AXIS ONLY. This line proved that a suppression requirement takes the LOGARITHM of the residual while radiation removes logs LINEARLY in dose, and used it exactly once -- to price the field against the consolidation. IT IS A STATEMENT ABOUT TWO KINDS OF AGENT AND NOT ABOUT THOSE TWO AGENTS: it applies to every pairing of a one-off depth against a sustained rate, which on this line includes the ported enzyme against the tablets and the operation against everything. NOT APPLIED THERE AND WORTH APPLYING.
+
+
+**a covering may replace rather than add.** HELD, AND APPLIED ON ONE AXIS ONLY. It was derived an hour ago to withdraw a harm refusal -- a second closer for a failure region may REPLACE the thing that fails there rather than stack on it. Used on the consolidation against the field and nowhere else. THE CLEAR-FLUID ROW TAKES TWO FORWARD CLOSERS AND THEY WERE PRICED AS A PAIR, which is the same question and was answered the other way. Whether that pricing survives the replace-rather-than-add reading is NOT SCORED HERE and is the first thing this census hands forward.
+
+
+**the once-paid procedure.** HELD AND ALREADY APPLIED ON TWO AXES -- the port and direct intraosseous delivery -- so it is not an instance. Recorded because a census that lists only hits looks like a search for confirmation.
+
+
+**the existence argument in a matching state.** HELD, AND APPLIED ON ONE AXIS ONLY, BUT THE OTHER AXIS IS NOT AVAILABLE. It was built for the brain compartment; the marrow's effector product faces the same question of whether its compartment permits cytotoxic function. MARROW HAS NO EQUIVALENT OF ENCEPHALITIS -- no documented state in which the compartment attacks itself hard enough to bound the suppression -- so the argument has no second home. A NEGATIVE RESULT FOR THE CENSUS AND A REAL ONE.
+
+
+Not claimed: No verdict moves. Two of the five are genuine one-axis results and one of those, the replace-rather-than-add reading applied to the clear-fluid row's pair, could change how that row is priced. It is named, not scored.
+

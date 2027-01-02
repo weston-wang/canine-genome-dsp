@@ -7135,3 +7135,198 @@ def the_three_relayed_checks_that_come_back_clean_and_why() -> dict:
             "is cheap to re-run and the answer will change if a burden is ever re-derived from a "
             "molecular measurement."),
     }
+
+
+def the_ceiling_swept_to_where_the_claim_dies_and_both_branches_checked() -> dict:
+    """Three repairs relayed from the spleen line, and the third is about my own even-handedness."""
+    import math
+    from . import radiation_depth as rd
+    from . import the_cns_stress_test as cns
+
+    lo = min(ADMISSIBLE_ALPHA_PER_GY)
+    theta = THRESHOLDS_AT_THE_COURSE_OF_RECORD["brain tissue"]
+    logs = cns.UNDEBULKED_LOGS_AT_A_LIMB
+    swept = {}
+    for bed in (43.2, 50.0, 58.4, 65.0, 74.0, 80.0):
+        hi = logs * rd.LN10 / bed
+        swept[bed] = {"ceiling_per_gy": round(hi, 3),
+                      "share_brain_tissue_closes_over": round(
+                          max(0.0, (hi - theta) / (hi - lo)) if hi > lo else 0.0, 3)}
+    bed_at_death = logs * rd.LN10 / theta
+    killed, et, hours = THE_CONTROL_ARM_AS_ONE_SOURCE
+    exponential = -math.log(1.0 - killed) / hours * 24.0 / et
+    linear = killed / et * (24.0 / hours)
+    floor = killed / et
+    g = rd.GROWTH_PER_DAY / rd.LN10
+    frac = 1.0 - 10.0 ** (-g)
+    residual_without = round(WORST_CASE_FIELD_RESIDUAL_LOGS + rd.logs_removed(
+        min(ADMISSIBLE_ALPHA_PER_GY), rd.COURSE_OF_RECORD), 3)
+    generous = {}
+    for residual in (WORST_CASE_FIELD_RESIDUAL_LOGS, residual_without):
+        generous[residual] = {days: round(exponential / (
+            (1.0 - 10.0 ** (-(g + residual / days))) / et), 2)
+            for days in ENGRAFTED_PERSISTENCE_DAYS}
+    return {
+        "*** THE CEILING SWEPT INSTEAD OF MERELY MARKED, WHICH IS THE BETTER REPAIR ***": (
+            f"Marking the interval's ceiling abstract-only says the figure is weak. Sweeping it says "
+            f"WHERE THE CLAIM ENDS, which is stronger. The ceiling is not a datum at all: it is "
+            f"{logs:.0f} logs x ln10 divided by the biologically effective dose that series "
+            f"delivered, and the dose is unreported. So sweep the dose. The share brain tissue closes "
+            f"over runs {swept[43.2]['share_brain_tissue_closes_over']:.2f} at the published reading "
+            f"down to {swept[58.4]['share_brain_tissue_closes_over']:.2f} at the far end of the canine "
+            f"palliative span, and DIES AT A DELIVERED DOSE OF {bed_at_death:.0f} Gy -- above the "
+            f"whole span ({max(cns.PALLIATIVE_CANINE_BED10_GY):.1f} Gy), so THE CLAIM SURVIVES EVERY "
+            "PROTOCOL THAT SERIES COULD PLAUSIBLY HAVE USED. What it does not survive is being quoted "
+            "as one number: the share is somewhere between a third and a half, not 0.56."),
+        "the_ceiling_swept_over_the_delivered_dose": swept,
+        "the_delivered_dose_at_which_the_share_claim_dies_gy": round(bed_at_death, 1),
+        "*** THE GENEROUS END REDONE IN THE RIGHT FUNCTIONAL FORM ***": (
+            f"The relayed difference between their clean site and my failing one is the form, not the "
+            f"extrapolation: they infer a CONSTANT EXPONENTIAL RATE from an endpoint inside the "
+            f"window; I scaled a SHARE. Redone their way, k = -ln(1 - {killed:.2f}) / {hours:.0f} h "
+            f"gives {exponential:.4f} kills per effector per day against the {linear:.4f} I got by "
+            "scaling. THE CORRECT FORM IS SLIGHTLY MORE GENEROUS, WHICH IS WORTH SAYING BECAUSE IT "
+            "RUNS AGAINST THE DIRECTION I HAD BEEN CORRECTING IN. A share cannot exceed one and a "
+            "rate can, which is exactly why the share form understates as the window lengthens."),
+        "headroom_on_the_generous_branch": generous,
+        "*** AND THE THIRD POINT, WHICH IS ABOUT ME AND NOT ABOUT THE ARITHMETIC ***": (
+            "I checked one branch of my bracket with care and took the other on trust, AND THE ONE I "
+            "CHECKED WAS THE ONE THAT SUITED TWO POSITIONS I ALREADY HELD. The conservative end keeps "
+            "the row OPEN, which is its mark, and it is what I used to give the refusal of the dose "
+            "trade a computed reason. Run the generous branch with equal care and that second claim "
+            f"goes: at {exponential:.4f} per effector per day the route clears at EVERY corner "
+            f"including with no field at all ({generous[residual_without][min(ENGRAFTED_PERSISTENCE_DAYS)]:.2f}"
+            "-fold). *** SO THE COMPUTED REASON TO REFUSE THE TRADE EXISTS ONLY ON THE CONSERVATIVE "
+            "BRANCH AND I WITHDRAW IT AS ESTABLISHED. The refusal rests on the tracks rule, as it did "
+            "before I claimed to have strengthened it. *** That is the defect these censuses exist to "
+            "catch and it was mine, one hour after I relayed the rule to others."),
+        "the_boundary_on_both_branches": {
+            "conservative, no killing after the assay": round(floor * et / frac, 1),
+            "correct form, constant rate": round(exponential * et / frac, 1),
+        },
+        "not_claimed": (
+            "The mark still does not move. What moves is a claim I made about the refusal, which is "
+            "withdrawn to what it rested on before. The row is open, its margin is thin on one branch "
+            "and comfortable on the other, and NAMING WHICH BRANCH FLATTERS WHICH STANDING POSITION "
+            "is now part of reporting it."),
+    }
+
+
+def the_implied_exponent_censused_in_this_lines_own_products() -> dict:
+    """Relayed: ask which of a verdict's inputs is a SHAPE rather than a value.
+
+    No sweep over stored numbers finds one. This line has such a shape at the centre of its
+    catalogue, and the census says exactly which rows it reaches.
+    """
+    from . import catalogue as cat
+    from . import radiation_depth as rd
+
+    def effect(ratio: float, hill: float) -> float:
+        x = ratio ** hill
+        return x / (x + 1.0)
+
+    overstatement = {}
+    for name, acc in sorted(cat.SMALL_MOLECULE_ACCESS.items()):
+        overstatement[name] = {
+            hill: round(acc / (effect(acc, hill) / effect(1.0, hill)), 2)
+            for hill in (1.0, 1.5, 2.0, 3.0)}
+    bt = rd.brain_tissue()
+    adopted = [v for k, v in bt["rows"].items() if k.startswith("100 mg/kg")]
+    drug_logs_at_the_adopted_dose = max(v["logs_the_drugs_remove"] for v in adopted)
+    return {
+        "*** THE SHAPE, AND IT IS AT THE CENTRE OF THE CATALOGUE RATHER THAN AT AN EDGE ***": (
+            "regimen.py defines effective kill as POTENCY x ACCESS x DUTY, and access is declared in "
+            "the same file as 'fraction of systemic concentration reaching the compartment'. THAT IS "
+            "A POTENCY RESCALED BY A CONCENTRATION RATIO, WHICH IMPLIES AN EXPONENT OF ONE -- kill "
+            "linear in concentration -- and a concentration-response relationship is not. The "
+            "exponent is never written down anywhere, so no sweep over the stored numbers could "
+            "find it. THIS LINE SPENT SESSIONS NARROWING ACCESS AND NONE ON THE SHAPE THE "
+            "MULTIPLICATION ASSUMES."),
+        "how_much_the_linear_form_overstates_by_compartment_and_exponent": overstatement,
+        "*** THE DIRECTION, AND IT DEPENDS ON THE EXPONENT IN A WAY THAT IS NOT A CORRECTION ***": (
+            "At an exponent of one the linear form UNDERSTATES by about two-fold at small access, so "
+            "it is conservative there. At 1.5 it OVERSTATES by 3.5-fold in parenchyma and 7-fold in "
+            "the fluid; at 2 by 24-fold and 100-fold; at 3 by more than a thousand. SO THE ANSWER "
+            "SPANS FOUR ORDERS OF MAGNITUDE OVER THE ORDINARY RANGE OF THE EXPONENT, and calling the "
+            "linear form either conservative or generous would be wrong -- it sits inside the bracket "
+            "and moves sides as the exponent crosses one."),
+        "*** AND THE ASYMMETRY THAT SAYS WHERE TO WORRY: IT IS SEVERE ONLY WHERE ACCESS IS SMALL ***": (
+            "At the cell product's access of 0.50 the whole range of the exponent moves the answer "
+            "between 0.75-fold and 2.25-fold, which is inside everything else on that row. THE "
+            "IMPLIED EXPONENT IS DANGEROUS EXACTLY WHERE A DRUG BARELY ARRIVES, which is the "
+            "parenchymal and fluid rows and nowhere else."),
+        "*** WHICH VERDICTS IT REACHES, AND THE CLOSURE OF RECORD IS NOT ONE OF THEM ***": (
+            f"AT THE ADOPTED DOSE THE TABLETS CONTRIBUTE {drug_logs_at_the_adopted_dose:.2f} LOGS TO "
+            "BRAIN TISSUE -- their margin there is NEGATIVE, so the term is already zero and the "
+            "threshold of 0.279 comes from radiation alone. A term that is zero cannot be overstated. "
+            "So brain tissue, the spine and every field-carried row are IMMUNE to this shape, and "
+            "radiation never enters the product at all, being scored through the linear term of the "
+            "survival curve at an access of one by construction. THE EXPONENT CANNOT MOVE A CLOSURE "
+            "OF RECORD ON THIS LINE, and that is a property of the adopted dose rather than luck."),
+        "*** WHERE IT DOES BITE, AND IT IS THE ROW ALREADY CARRYING ANOTHER DEFECT ***": (
+            "The clear-fluid row, whose tablet contribution is credited at the leptomeningeal access "
+            "of 0.005 -- the compartment where the linear form overstates by 7-fold at an exponent of "
+            "1.5 and 100-fold at 2. THAT IS THE SAME ROW THIS BRANCH ALREADY FLAGGED FOR CREDITING "
+            "MITOSIS-DEPENDENT KILLING TO A LARGELY QUIESCENT DEPOSIT. Two independent defects "
+            "landing on one row is the third time that has happened at this site, and it is the "
+            "reason that row takes both forward closers rather than one."),
+        "*** AND A CORRECTION TO THE TABLE ABOVE, WHICH ASSUMES WHAT IT IS TRYING TO SHOW ***": (
+            "The overstatement figures are computed with the calibration point AT the half-maximal "
+            "concentration, which places the parenchymal concentration far BELOW the knee of the "
+            "curve. THAT IS A PREMISE, NOT A MEASUREMENT. A small partition of a LARGE plasma "
+            "concentration can still sit at or above the knee, and where it does the linear form "
+            "stops overstating and the whole direction reverses. So the table bounds the "
+            "overstatement ONLY WHERE THE SYSTEMIC CONCENTRATION IS NEAR THE HALF-MAXIMAL ONE, and "
+            "says nothing where it is far above. Same defect as reading low access to normal tissue "
+            "as evidence that normal tissue sits below the knee: THE ACCESS FRACTION AND THE POSITION "
+            "ON THE CURVE ARE DIFFERENT QUANTITIES, and one does not establish the other."),
+        "not_claimed": (
+            "No verdict moves here either. The exponent is named as a SHAPE that no stored number "
+            "carries, its direction is given at both sides of one, and the rows it reaches are "
+            "listed. What is NOT done is choosing a value for it: this line has no "
+            "concentration-response curve for its own agent in its own tumour, so the exponent is an "
+            "unmeasured shape and is reported as one rather than swept into a share."),
+    }
+
+
+def which_results_this_branch_holds_have_only_been_applied_on_one_axis() -> dict:
+    """Relayed census: evidence in hand, wrong axis. Found three times tonight in other forms."""
+    return {
+        "*** WHY THIS CENSUS AND NOT ANOTHER SEARCH ***": (
+            "Three times tonight a finding already on this branch was sitting on the wrong axis: the "
+            "aiding-agent catalogue outside the computing layer, the enzyme findings in a file "
+            "nothing imported, and the dose layer's per-compartment fractions that my own field-split "
+            "refusal had not used. A FOURTH WOULD STOP BEING A COINCIDENCE, so the question is asked "
+            "directly rather than waited for."),
+        "the logarithm-against-linear asymmetry": (
+            "HELD, AND APPLIED ON ONE AXIS ONLY. This line proved that a suppression requirement "
+            "takes the LOGARITHM of the residual while radiation removes logs LINEARLY in dose, and "
+            "used it exactly once -- to price the field against the consolidation. IT IS A STATEMENT "
+            "ABOUT TWO KINDS OF AGENT AND NOT ABOUT THOSE TWO AGENTS: it applies to every pairing of "
+            "a one-off depth against a sustained rate, which on this line includes the ported enzyme "
+            "against the tablets and the operation against everything. NOT APPLIED THERE AND WORTH "
+            "APPLYING."),
+        "a covering may replace rather than add": (
+            "HELD, AND APPLIED ON ONE AXIS ONLY. It was derived an hour ago to withdraw a harm "
+            "refusal -- a second closer for a failure region may REPLACE the thing that fails there "
+            "rather than stack on it. Used on the consolidation against the field and nowhere else. "
+            "THE CLEAR-FLUID ROW TAKES TWO FORWARD CLOSERS AND THEY WERE PRICED AS A PAIR, which is "
+            "the same question and was answered the other way. Whether that pricing survives the "
+            "replace-rather-than-add reading is NOT SCORED HERE and is the first thing this census "
+            "hands forward."),
+        "the once-paid procedure": (
+            "HELD AND ALREADY APPLIED ON TWO AXES -- the port and direct intraosseous delivery -- so "
+            "it is not an instance. Recorded because a census that lists only hits looks like a "
+            "search for confirmation."),
+        "the existence argument in a matching state": (
+            "HELD, AND APPLIED ON ONE AXIS ONLY, BUT THE OTHER AXIS IS NOT AVAILABLE. It was built "
+            "for the brain compartment; the marrow's effector product faces the same question of "
+            "whether its compartment permits cytotoxic function. MARROW HAS NO EQUIVALENT OF "
+            "ENCEPHALITIS -- no documented state in which the compartment attacks itself hard enough "
+            "to bound the suppression -- so the argument has no second home. A NEGATIVE RESULT FOR "
+            "THE CENSUS AND A REAL ONE."),
+        "not_claimed": (
+            "No verdict moves. Two of the five are genuine one-axis results and one of those, the "
+            "replace-rather-than-add reading applied to the clear-fluid row's pair, could change how "
+            "that row is priced. It is named, not scored."),
+    }
