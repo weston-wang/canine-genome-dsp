@@ -9115,3 +9115,57 @@ effective kills at full dose, several of them transfers, inheriting the worst gr
 antigen-low: its evidence says the progenitors are **clonally identical to bulk**, so CD20 status on this lineage
 is not established either way, and the conjunction with E7 is a structural concern rather than a measured overlap.
 That the day-115 relapse has been swept; it has not.
+
+## M.214 -- THE EFFLUX EXCLUSION IS MEASURED ON BOTH LEGS, AND BLOCKING THE PUMP WAS ALREADY TRIED IN DOGS
+
+Stored as `lymphoma_the_pump_is_pgp.py`, one guard. Row open at M.147, open now. A favourable-looking lead,
+resolved against the programme and applied at once.
+
+**WHAT WAS AT STAKE.** Hydroxychloroquine is position-independent (AUTOPHAGY), not division-gated, not
+antigen-directed, `vulnerable_to` empty, and carries **effective kill 0.0852/day** -- more than *twice* the
+0.0409/day total of every non-antigen-directed agent M.213 found that reaches E5. It is excluded from E5 by one
+field, `efflux_substrate=True`, set on a single inline citation. Had that field been wrong, the
+antigen-independent total against the binding lineage would be 0.1261 against growth 0.0903 -- above growth -- and
+M.213's "every route runs through CD19 or CD20" would fall.
+
+**BOTH LEGS ARE MEASURED.** According to PubMed: the agent *is* a P-gp substrate -- Weiss 2020
+([PMID 32992777](https://doi.org/10.3390/pharmaceutics12100919), Heidelberg) tested it directly and found "P-gp
+overexpressing cells were 5.2-fold more resistant to hydroxychloroquine than control cells **stressing its
+substrate characteristics**". And the lineage's pump *is* P-gp, which I had speculated it was not: Tomiyasu 2013
+([PMID 23167606](https://doi.org/10.3109/10428194.2012.751529), University of Tokyo) found that in two **canine
+lymphoma** cell lines "expression levels of **ABCB1** and LRP genes, which encode efflux pumps, were significantly
+higher in the SP than in the MP", with MeSH terms including *Resting Phase, Cell Cycle* and *Neoplastic Stem
+Cells*. So both sides of the model's boolean are the **same transporter**, each measured in the relevant system.
+The binary coupling is earned here rather than right by accident.
+
+**AND THE OBVIOUS WORKAROUND IS REFUTED, UNDER RANDOMISATION, IN THIS EXACT DISEASE.** Ito and Modiano
+([PMID 28357033](https://doi.org/10.12688/f1000research.6055.3)) ran **20 dogs with therapy-naive large B-cell
+lymphoma, double-blinded and placebo-controlled**, giving neoadjuvant valspodar -- a selective ABCB1 inhibitor --
+then five doses of doxorubicin, with progenitor cells counted in node and blood at three timepoints. "There were
+**no differences** between groups in total LPCs in lymph nodes or peripheral blood, nor in event-free survival or
+overall survival." Their LPCs are CD34+/CD117+/CD133+ with slow-proliferation signatures -- **E5's own evidence
+line**. So "co-administer a P-gp inhibitor so the autophagy inhibitor reaches E5" is refuted in the right species,
+disease, cell population and design. Do not re-search it. What it does *not* refute: a different agent that is
+not a substrate. The trial blocked the pump; bypassing it is the live route.
+
+**A STORE DEFECT FOUND WHILE READING, NOT LOAD-BEARING.** E5's evidence field says "side-population cells
+efflux-high, **not shifted by verapamil** (PMID 23167606, 23820219)". PMID 23167606 reports ABCB1/LRP expression
+and the MAPK/ERK pathway driving it and says nothing about verapamil. The claim may belong to 23820219 alone, or
+may be mine; 23820219 is unread. The refusal no longer needs it.
+
+**THE CROSS-TUMOUR-CLASS TRANSFER AUDIT** (asked for by the histiocyte line, whose arginine rate was borrowed from
+the tumours where that class is lethal). Scanned every `potency_evidence` in the pool: **one real instance**,
+hydroxychloroquine's 0.2840/day from a human CLL IC50 -- and CLL is B-lymphoid, so it is a transfer across disease
+*within a lineage*, weaker than theirs, with the entry naming the more generous alternative it did not take. But
+the sharper version lands: M.184 recorded that chloroquine **alone** left cells "viable and continued to slowly
+proliferate", while the stored potency is a single-agent kill rate. The reconciliation -- that the class kills
+quiescent lymphocytes and arrests dividing ones -- is a mechanism claim that is **not written down**. If right it
+is favourable for E5, which is quiescent, and E5 still refuses it on efflux, so it changes nothing here and is
+recorded for any row whose binding lineage is not pump-high. The audit also turned up that **venetoclax is already
+in the catalogue** -- one of the four shapes M.213 called unsearched -- with `efflux_substrate=True` (on
+conflicting sources, conservatively) and CNS access 0.0074.
+
+**THE BRIEF NARROWS AGAIN:** add **not a P-gp substrate**, and that bar may not be met by co-administering an
+inhibitor. Two of the four shapes M.213 named are already here and blocked -- proteasome inhibition on the axis
+(M.212), BCL-2 inhibition on efflux plus a 0.0074 access. The live shapes are OXPHOS inhibition and CD47
+blockade, and for each the first question is its transporter status, not its potency.
