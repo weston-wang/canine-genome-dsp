@@ -9712,3 +9712,43 @@ and this row's MARROW axis is at 0.9801 at the conservative quantile. The likely
 exactly the kind M.215 predicted for CD47 and M.207 delivered for marizomib. That is the first thing to compute.
 A **CDK2-selective** agent rather than a pan-CDK one is the shape that could survive it, and has not been
 searched. Graded UNSCORED, not excluded.
+
+## M.224 -- the marrow objection is untested, and naming the gate that did not run is the answer
+
+Stored as `lymphoma_the_marrow_objection_is_untested.py`, one guard. Row open at M.147, open now. M.223's repair
+is **untested** — neither admitted nor refused.
+
+M.223 named the likely killer of the CDK-inhibitor repair in advance: a pan-CDK inhibitor is myelosuppressive and
+this row's MARROW axis stands at 0.9801 at the conservative quantile. Run on the clearing path — degrader at
+M.222's derived 0.098/day intrathecally, repair agent charged on MARROW, load swept — the row clears with a
+repair MARROW load **up to and beyond 200**. On this line's convention a load is a serious-event rate over the
+one-in-three budget, so load 3.0 already means a 100% serious-event rate. A row that tolerates 200 is not
+tolerating a drug; it is not pricing the axis at all.
+
+**A correction to my own reasoning, made in the same pass.** On seeing that, I suspected the check could not
+fail, ran a rig test setting each programme agent's load to 99, found it *did* break the row, and concluded my
+suspicion was wrong. **That conclusion was itself wrong.** The rig changed each agent's *axis* as well as its
+load — moving the pump off CNS_LOCAL removes its CNS_LOCAL charge and changes the compartment derate, which is a
+different perturbation. So the rig showed that moving an axis bites, not that a marrow load bites. The tell is in
+its own output: rigging an agent *to* CNS_LOCAL was catastrophic while rigging the same agent *to* MARROW was
+mild — an axis asymmetry, which is the thing in question rather than evidence about it. A check that cannot fail,
+validated by a check that tested something else; the second half is the more dangerous because it manufactures a
+clean bill.
+
+**The resolution is that both behaviours are correct and they are different gates.** The clearing/derate path
+prices harm that reduces *delivery into the compartment*, which is why M.221's CNS_LOCAL curve is real — harm in
+the CNS compartment de-rates CNS delivery. Marrow harm does not reduce delivery into the brain, so the clearing
+path rightly ignores it; its non-response is physiologically sound, not a bug.
+
+Which means the gate that would refuse a myelosuppressive repair is the **budget gate** — and per M.221 that gate
+does not execute for an injected candidate at all, returning `inf` at every load because it prices agents through
+a second harm registry. **The only gate that prices MARROW for a candidate is the one that did not run.**
+
+So the answer is a statement about which guard executed, which is what the standing instruction asks for: say
+which guards did not execute rather than letting a count of the ones that did stand in for the suite. A count of
+the clearing runs that passed would have stood in for exactly that.
+
+**What would settle it is code, not literature:** populate the budget gate's own harm registry for an injected
+candidate and re-run. That is a one-off repair every later candidate on every row of this line inherits, and it
+is now the highest-value thing owed here — it blocks the marrow question, the budget half of M.221's curve, and
+any future candidate's affordability.
