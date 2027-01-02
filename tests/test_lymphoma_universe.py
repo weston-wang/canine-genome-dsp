@@ -4288,23 +4288,22 @@ def test_the_t_systemic_marrow_row_is_open_across_the_range_its_source_supports(
             SV.TRIAL_COUNTS.pop(key, None)
             CO._BUDGET_CACHE.clear()
 
-    lo = M.ADMISSIBLE_RANGE[0]
-    got_lo, got_next = at(lo), at(lo + 1)
-    assert got_lo == M.SWEEP[lo], (got_lo, M.SWEEP[lo])
-    assert got_next == M.SWEEP[lo + 1], (got_next, M.SWEEP[lo + 1])
+    # M.151 SUPERSEDES THIS SECTION'S VERDICT. At the corrected 0.50 dose EVERY point in the range is inside the
+    # allowance, so the closure is robust to the whole admissible range of the evidence that used to decide the
+    # row. Recomputed here rather than quoted, at both ends of the range at once.
+    for k, expected in M.SWEEP_AT_THE_M151_DOSE.items():
+        axis, value, ok = at(k)
+        assert ok, ("the row must now pass across the whole range", k, axis, value)
+        assert abs(value - expected) < 0.002, (k, expected, value)
 
-    # THE BOUNDARY IS THE VERDICT: the only passing point is the extreme low end, and one step up already fails.
-    assert got_lo[2] is True and got_next[2] is False
-    assert got_next[1] > 1.0 >= got_lo[1]
-
-    # And the row as it stands today, with the axis floored at the stored judgement, fails too -- so the verdict
-    # does not turn on the wiring question.
+    # And as it stands, with the axis floored at the stored judgement, it passes too.
     CO._BUDGET_CACHE.clear()
     today = CO.two_phase_budget("T", SYSTEMIC, prog)
-    assert not today["ok"]
-    assert round(float(today["phase_2_after_engraftment"]["value"]), 3) == M.UNWIRED_TODAY[1]
+    assert today["ok"], today
+    assert float(today["phase_2_after_engraftment"]["value"]) < 1.0
 
-    assert M.the_row_is_open_across_its_admissible_range()
+    assert M.the_row_was_open_across_its_admissible_range_at_the_old_dose()
+    assert M.the_counts_question_no_longer_decides_the_row()
     assert M.the_sweep_covers_exactly_the_range_the_source_supports()
     assert M.the_binding_axis_migrates_rather_than_simply_rising()
     assert M.my_two_m148_claims_are_withdrawn_rather_than_edited_away()
@@ -4342,18 +4341,26 @@ def test_the_budget_axis_is_attributed_exactly_and_agrees_with_the_budget_itself
     assert all("allogeneic" in n for n in pre["per_agent"]), sorted(pre["per_agent"])
     assert abs(pre["total"] - float(budget["phase_1_conditioning_and_pre_engraftment"]["value"])) < 0.002
 
-    # THE FACT M.149 WRONGLY WITHDREW: oral cytarabine carries the majority of the axis, via its q multiplier.
+    # THE FACT M.149 WRONGLY WITHDREW: oral cytarabine carried the majority of the axis at its old 1.0 dose, via
+    # its q multiplier. M.151 backed the dose to 0.50 on that evidence, so the live share is now 0.385 and the
+    # axis fits -- the assertion is re-pointed at WHY rather than re-pinned to the old number.
     cyt = next(v for n, v in got["per_agent"].items() if "cytarabine ocfosfate" in n)
-    assert cyt["share"] > 0.5, cyt
+    assert cyt["dose"] == 0.50, ("M.151 stores 0.50; a change here re-opens the row", cyt)
+    assert got["total"] < 1.0, ("the axis must now fit", got["total"])
+    assert cyt["share"] == max(v["share"] for v in got["per_agent"].values()), cyt
     assert cyt["q"] > 1.0 and abs(cyt["load"] * cyt["q"] * cyt["dose"] - cyt["charge"]) < 1e-9
     # and the closer is a small part of it, which is why a cheaper closer cannot fix the row
     closer = next(v for n, v in got["per_agent"].items() if "hydroxychloroquine" in n)
-    assert closer["charge"] < 0.2 * cyt["charge"], (closer, cyt)
+    assert closer["charge"] < cyt["charge"], (closer, cyt)
 
-    # Every stored figure in the module reproduces from the live computation.
-    for name, stored in A.T_SYSTEMIC_MARROW.items():
+    # Every LIVE stored figure reproduces from the computation. T_SYSTEMIC_MARROW is the superseded
+    # before-state at the 1.0 dose, kept as the evidence that justified M.151; AFTER_M151 is what holds now.
+    for name, stored in A.AFTER_M151.items():
         live = got["per_agent"][name]
         assert abs(live["charge"] - stored["charge"]) < 0.002, (name, stored, live)
+        assert abs(live["dose"] - stored["dose"]) < 0.002, (name, stored, live)
+    assert abs(sum(v["charge"] for v in A.AFTER_M151.values()) - A.AFTER_M151_TOTAL) < 0.002
+    assert A.the_agent_carrying_the_axis_was_backed_off_rather_than_replaced()
 
     assert A.the_decomposition_reproduces_the_budget_total()
     assert A.the_m149_withdrawal_is_itself_withdrawn()

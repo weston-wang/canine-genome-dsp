@@ -80,7 +80,10 @@ def decompose(ip: str, comp: str, doses: dict, *, phase: str = "after", level: f
                           for i, nm in enumerate(b["names"])}}
 
 
-#: THE T SYSTEMIC PHASE-2 MARROW AXIS, ATTRIBUTED EXACTLY. Terms sum to 1.079, the figure the budget reports.
+#: THE T SYSTEMIC PHASE-2 MARROW AXIS AT THE 1.0 CYTARABINE DOSE -- THE STATE THAT JUSTIFIED CHANGING IT, KEPT
+#: AS THE "BEFORE". M.151 backed that dose to 0.50 on exactly this evidence, so these are no longer the live
+#: figures; `AFTER_M151` below is, and `decompose()` recomputes either on demand. Terms sum to 1.079, the figure
+#: the budget reported at that dose.
 T_SYSTEMIC_MARROW = {
     "cytarabine ocfosfate, oral continuous": {"load": 0.350, "q": 1.715, "dose": 1.00, "charge": 0.600,
                                               "share": 0.556},
@@ -117,6 +120,26 @@ EVIDENCE_CITES_COUNTS_BUT_NO_ENTRY = {
 #: 25 of the 37 catalogue agents legitimately have no counts, and the floor path depends on that None.
 THE_LOOKUP_IS_NOT_LEAKING = {"prefixes_matching_more_than_one_agent": 1, "and_that_one_is_intended": True,
                              "catalogue_agents": 37, "counts_entries": 12}
+
+
+#: THE LIVE FIGURES AFTER M.151. The dose went 1.0 -> 0.50 because this agent carried 55.6% of a FAILING axis
+#: for 0.2 days of clearing and defeats no escape. Its charge halves with its dose and the axis now passes.
+AFTER_M151 = {
+    "cytarabine ocfosfate, oral continuous": {"dose": 0.50, "charge": 0.300, "share": 0.385},
+    "CD5 + CD7 dual-target CAR-T (canine binder) [buildable]": {"dose": 0.7288, "charge": 0.292, "share": 0.374},
+    "cyclophosphamide": {"dose": 0.2363, "charge": 0.100, "share": 0.129},
+    "hydroxychloroquine (autophagy)": {"dose": 1.00, "charge": 0.087, "share": 0.111},
+}
+AFTER_M151_TOTAL = 0.779   #: against an allowance of 1.0, so the row now FITS
+
+
+def the_agent_carrying_the_axis_was_backed_off_rather_than_replaced() -> bool:
+    """Guard: the charge fell in proportion to the dose and the axis now fits. If the charge stops tracking the
+    dose linearly the decomposition is no longer (load x q x dose) and this instrument is void."""
+    before = T_SYSTEMIC_MARROW["cytarabine ocfosfate, oral continuous"]
+    after = AFTER_M151["cytarabine ocfosfate, oral continuous"]
+    scaled = before["charge"] * after["dose"] / before["dose"]
+    return abs(scaled - after["charge"]) < 0.002 and AFTER_M151_TOTAL < 1.0 < T_SYSTEMIC_MARROW_TOTAL
 
 
 def the_decomposition_reproduces_the_budget_total() -> bool:

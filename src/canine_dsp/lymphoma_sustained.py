@@ -443,6 +443,32 @@ CLEARING_PROGRAMME_WITH_CLOSER = {
 # which goes from a token 0.0166 to a full 1.00; the closer is added as it already is on both body rows. What
 # made the full dose affordable is the M.140 budget repair, NOT any change to an agent -- see
 # lymphoma_t_cns_closure.THE_REPAIR_NOT_THE_MEDICINE.
+# M.151. THE T SYSTEMIC ROW CLOSES ONCE THE ORAL CYTARABINE DOSE IS BACKED OFF TO PAY FOR THE CLOSER, and this
+# override is where that is stored. At 1.0 the agent carried 0.600 of the phase-2 MARROW axis -- 55.6% of a total
+# that FAILED at 1.079 -- while contributing 0.2 DAYS of clearing (127.9 -> 128.1 without it entirely) and
+# defeating NO escape: it has `defeats = ()` and is vulnerable_to nucleoside_activation. So it was paying most of
+# the binding harm for almost none of the kill. The row closes at EVERY dose from 0.00 to 0.75 and fails only at
+# 1.00, so this is a range and not a knife-edge; 0.50 is stored because it is comfortable on both constraints
+# rather than hugging either (phase-2 MARROW 0.779 at the 90th percentile, 0.554 centrally) and keeps part of the
+# agent's kill. Requirement 0.05/day against the 0.119 transfer prior floor, so it clears for EVERY admissible
+# value of the prior -- a verdict, not a share.
+#
+# ONLY IN THIS STORE, DELIBERATELY. In CLEARING_PROGRAMME, which has no closer, the row is already affordable at
+# full dose (phase-2 MARROW 0.999) and closes from 0.11, and cutting the dose there makes it WORSE -- 0.14, outside
+# the floor -- because nothing else carries the kill this agent was doing. The reduction belongs only where the
+# closer pays for it. The two stores therefore differ in TWO respects, the closer added AND this dose backed off,
+# which is the project instruction applied rather than a confounded comparison: once a second independent
+# mechanism carries part of the kill, back the first drug's dose off, because budget buys more than potency.
+#
+# CONSEQUENCE, AND IT REVERSES A NARROWING RATHER THAN ADDING AN AGENT: M.119 recorded that the closer is not
+# affordable on the T row and narrowed M.116 to the B lineage. That narrowing is SUPERSEDED. The closer was never
+# what made the row unaffordable -- it costs 0.087 of marrow, against this agent's 0.600 -- and with the dose
+# corrected it fits with room. No agent was added and no potency revised.
+CLEARING_PROGRAMME_WITH_CLOSER[("T", SYSTEMIC)] = {
+    **CLEARING_PROGRAMME_WITH_CLOSER[("T", SYSTEMIC)],
+    OCFOSFATE: 0.50,
+}
+
 CLEARING_PROGRAMME_WITH_CLOSER[("T", CNS)] = {
     **CLEARING_PROGRAMME[("T", CNS)],
     "CD5 + CD7 dual-target CAR-T, intraventricular/intrathecal [buildable]": 1.00,
@@ -454,8 +480,16 @@ CLEARING_PROGRAMME_WITH_CLOSER_RESULT = {
     ("B", SYSTEMIC): {"kill_per_day": 0.04, "share": 1.000, "clear_day": 148.1, "lineages": "23 of 23",
                       "also_closes": "the marrow-infiltrated stratum to 1e10 residual, and the "
                                      "both-antigens-lost row at 0.05/day day 188.4"},
-    ("T", SYSTEMIC): {"kill_per_day": 0.05, "share": 1.000, "clear_day": 242.8, "lineages": "22 of 22",
-                      "also_closes": "the marrow-infiltrated stratum to 1e10 residual"},
+    ("T", SYSTEMIC): {"kill_per_day": 0.05, "clear_day": 214.7, "lineages": "22 of 22", "share": 1.0,
+                      # M.151: clear_day 242.8 -> 214.7 and the stratum claim RE-SCORED, both because the
+                      # oral cytarabine dose came down to 0.50. The old "to 1e10" was recorded against a
+                      # programme whose budget FAILED at MARROW 1.079, so it was not a valid closure at
+                      # all; on the affordable programme the stratum closes FURTHER, to 1e11, at
+                      # requirements 0.05/0.06/0.07/0.08 per day for residuals 1e8/1e9/1e10/1e11, every
+                      # one inside the 0.119 transfer prior floor. Re-scored per the standing rule that
+                      # an agent's every credited route, site and cell is re-scored when its dose moves.
+                      "also_closes": "the marrow-infiltrated stratum to 1e11 residual, on a programme "
+                                     "that fits the organ budget -- which the 1.0-dose version did not"},
 }
 
 

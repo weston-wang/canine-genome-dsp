@@ -278,9 +278,18 @@ def the_closer_is_not_affordable_on_the_t_row() -> dict:
             "drop the closer": "passes at MARROW 0.999, a near-miss rather than slack",
         },
         "verdict": (
-            "On the T systemic row the closer is NOT affordable, so the marrow-infiltrated stratum and the "
-            "both-antigens-lost row close on the B lineage and NOT on the T lineage. That is a genuine narrowing "
-            "of M.116 and it is recorded as such rather than left in the store."
+            "SUPERSEDED AT M.151, AND THE NARROWING IS REVERSED. This read: 'on the T systemic row the closer is "
+            "NOT affordable, so the marrow-infiltrated stratum and the both-antigens-lost row close on the B "
+            "lineage and NOT on the T lineage.' It was right for the programme it was computed against and the "
+            "diagnosis was wrong. THE CLOSER WAS NEVER WHAT MADE THE ROW UNAFFORDABLE: it costs 0.087 of the "
+            "phase-2 MARROW axis, against the oral cytarabine's 0.600 at its then-stored dose of 1.0 -- 55.6% of "
+            "a total that failed at 1.079, carried for 0.2 days of clearing by an agent that defeats no escape. "
+            "With that dose backed off to 0.50 the axis reads 0.779 and THE CLOSER FITS WITH ROOM, so M.116's "
+            "claim stands on BOTH lineages. No agent was added and no potency revised. The figures below still "
+            "compute live, so `affordable_now` now reads True; they are kept because they are what identified "
+            "the real payer."
         ),
+        "what_superseded_it": "M.151: lymphoma_sustained.CLEARING_PROGRAMME_WITH_CLOSER[('T', SYSTEMIC)] "
+                              "overrides the oral cytarabine dose to 0.50; see lymphoma_charge_attribution.",
     }
 

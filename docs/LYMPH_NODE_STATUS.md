@@ -6216,3 +6216,44 @@ legitimately have no counts and the floor path depends on that None. The real de
 entry, and the census found **four** agents citing a published k-of-n in their evidence with no entry matching
 their name: oral cytarabine (3 of 26, PMID 31769013), doxorubicin (20 of 494), venetoclax (1 of 13) and the
 P-gp/TGF-beta chemosensitiser (4 of 5). Named so the next pass does not rediscover them.
+
+## M.151 -- **THE T SYSTEMIC ROW CLOSES.** Not by adding an agent: by backing one off.
+
+The search asked for was a replacement for the oral cytarabine inside a marrow budget with 0.600 freed. The
+replacement is not needed, because **that agent was paying most of the binding harm for almost none of the kill**:
+
+- it carried **0.600 of the phase-2 MARROW axis, 55.6%** of a total that FAILED at 1.079;
+- removing it entirely moves clearing by **0.2 days** (127.9 -> 128.1) and keeps 22 of 22 lineages;
+- it **defeats no escape at all** (`defeats = ()`), so nothing depends on it structurally.
+
+**THE CLOSURE.** Dose backed off 1.0 -> **0.50** in the closer store only. Phase-2 MARROW **0.779** at the 90th
+percentile (0.554 centrally), requirement **0.05/day against the 0.119 transfer prior floor** -- so it clears for
+every admissible value of the prior, a verdict and not a share -- clear day 214.7, 22 of 22.
+**It is a RANGE, not a knife-edge: the row closes at every dose from 0.00 to 0.75 and fails only at 1.00.**
+
+**AND IT IS ROBUST TO THE EVIDENCE QUESTION THAT USED TO DECIDE IT.** At 0.50 the row passes across the WHOLE
+counts range M.149 swept: k=3 -> 0.696, k=4 -> 0.742, k=5 -> 0.787, k=6 -> 0.830, k=7 -> 0.872, unwired 0.779.
+So M.149's verdict is superseded and its concern is **resolved rather than moved** -- the closure does not turn on
+the unwired counts in either direction.
+
+**ONLY IN THE CLOSER STORE, DELIBERATELY.** In `CLEARING_PROGRAMME`, which has no closer, the row is already
+affordable at full dose (MARROW 0.999) and closes from 0.11, and cutting the dose there makes it **worse** -- 0.14,
+outside the floor -- because nothing else carries the kill this agent was doing. The two stores now differ in TWO
+respects, the closer added AND this dose backed off, which is the project instruction applied rather than a
+confounded comparison: once a second independent mechanism carries part of the kill, back the first drug's dose
+off, because budget buys more than potency.
+
+**M.119's NARROWING IS REVERSED.** M.119 recorded that the closer is not affordable on the T row and narrowed
+M.116 to the B lineage. **The closer was never what made the row unaffordable** -- it costs 0.087 of marrow against
+that agent's 0.600 -- and with the dose corrected it fits with room. So M.116's claim stands on BOTH lineages. No
+agent was added, no potency revised, no figure tuned.
+
+**RE-SCORED, PER THE STANDING RULE, AND IT MOVED.** The stored row claimed "also closes the marrow-infiltrated
+stratum to 1e10 residual" -- recorded against a programme whose budget FAILED, so it was never a valid closure.
+On the affordable programme the stratum closes **further, to 1e11**, at 0.05/0.06/0.07/0.08 per day for residuals
+1e8/1e9/1e10/1e11, every one inside the floor. `clear_day` 242.8 -> 214.7.
+
+**AUDIT: `failing()` is down from two items to one** -- only "every route is closed at both sites, in the hardest
+stratum" remains, which is the B CNS row. Guards re-pointed rather than relaxed: M.150's attribution table is kept
+as the superseded before-state with `AFTER_M151` live beside it, and M.149's sweep guard now asserts the counts
+question no longer decides the row.

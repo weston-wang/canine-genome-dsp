@@ -56,6 +56,15 @@ DENOMINATOR = 26
 #: minimum of its admissible range. It fails at every other value, and it fails as it stands today. So the row is
 #: OPEN, and wiring the missing counts does not rescue it -- it only moves WHERE it fails. Reading it at k=3 would
 #: be reading a bound at its flattering end against this line's own source reading, which the standing rules bar.
+#: SUPERSEDED AT M.151, AND THE CONCERN IS RESOLVED RATHER THAN MOVED. Everything below was computed at the
+#: then-stored oral cytarabine dose of 1.0. M.151 backed that dose to 0.50 -- because the agent carried 55.6% of
+#: the failing axis for 0.2 days of clearing and defeats no escape -- and AT 0.50 THE ROW PASSES ACROSS THE WHOLE
+#: COUNTS RANGE: k=3 -> 0.696, k=4 -> 0.742, k=5 -> 0.787, k=6 -> 0.830, k=7 -> 0.872, unwired 0.779, every one
+#: inside 1.0. So the verdict no longer turns on the counts question in EITHER direction, and the decision below
+#: not to wire a single value stands for the reason given rather than because it would decide anything.
+SWEEP_AT_THE_M151_DOSE = {3: 0.696, 4: 0.742, 5: 0.787, 6: 0.830, 7: 0.872}
+SUPERSEDED_AT_M151 = True
+
 THE_VERDICT = (
     "OPEN. Closes only at k=3 of 26, the extreme low end of the range its own source supports, and fails at k=4 "
     "through 7 as well as at today's floored reading. M.145 established that k=3 UNDERCOUNTS, because grade "
@@ -72,11 +81,19 @@ THE_VERDICT = (
 WHY_NO_SINGLE_VALUE_IS_WIRED = True
 
 
-def the_row_is_open_across_its_admissible_range() -> bool:
-    """Guard: at most one point in the range passes, and it is the minimum. If a future edit makes a second point
-    pass, the range no longer decides the row and the section must be re-scored rather than kept."""
+def the_row_was_open_across_its_admissible_range_at_the_old_dose() -> bool:
+    """Guard on the SUPERSEDED state: at the 1.0 dose at most one point passed and it was the minimum. Kept
+    because it is the evidence that justified changing the dose, not because it is the live verdict."""
     passing = [k for k, (_, _, ok) in SWEEP.items() if ok]
     return passing == [ADMISSIBLE_RANGE[0]] and not UNWIRED_TODAY[2]
+
+
+def the_counts_question_no_longer_decides_the_row() -> bool:
+    """Guard on the LIVE state: at the M.151 dose every point in the range is inside the allowance, so the
+    closure is robust to the whole admissible range of the evidence that used to decide it. If any point
+    returns above 1.0 the closure is no longer range-robust and must be re-reported."""
+    return (SUPERSEDED_AT_M151 and set(SWEEP_AT_THE_M151_DOSE) == set(SWEEP)
+            and max(SWEEP_AT_THE_M151_DOSE.values()) < 1.0)
 
 
 def the_sweep_covers_exactly_the_range_the_source_supports() -> bool:
