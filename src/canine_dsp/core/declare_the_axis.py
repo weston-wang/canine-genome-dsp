@@ -149,6 +149,8 @@ DECLARED: dict[str, str] = {    "the_verdicts_as_theorems.the_sensitiser_reconci
         "POTENCY_AND_EXPOSURE",
     "the_verdicts_as_theorems.which_results_this_branch_holds_have_only_been_applied_on_one_axis":
         "POTENCY_AND_EXPOSURE",
+    "the_verdicts_as_theorems.the_fluid_rows_pair_priced_as_a_pair": "RESIDUAL_BURDEN",
+    "the_verdicts_as_theorems.the_two_relayed_checks_on_sweeps_and_on_body_size": "RADIOSENSITIVITY",
     "the_verdicts_as_theorems.the_platelet_clearance_route_scored_as_a_transfer": "TOXICITY",
     "before_it_is_reported.the_order_of_work_checked": "RESIDUAL_BURDEN",
     "the_verdicts_as_theorems.where_the_withdrawn_exclusion_is_stated_in_prose": "RESIDUAL_BURDEN",

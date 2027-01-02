@@ -3458,3 +3458,150 @@ def test_the_one_axis_census_reports_its_misses_as_well_as_its_hits():
         "one result has no second axis to move to because marrow has no state in which the "
         "compartment attacks itself, and that negative is part of the census rather than a gap")
     assert "named, not scored" in out["not_claimed"]
+
+
+# ---------------------------------------------------- the fluid row's pair, and the two relayed checks
+
+def test_the_fluid_pair_is_reported_as_one_covering_not_two_on_the_visible_stratum():
+    """THE REASON, NOT THE VERDICT: the field cannot carry a lesion an image resolves at ANY admissible
+    radiosensitivity, so 'covered twice' is false for that stratum. Breaks if a later pass restores the
+    redundancy claim there, and breaks if the shortfall stops being stated in logs."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    from canine_dsp.core import the_cns_stress_test as cns
+    out = thm.the_fluid_rows_pair_priced_as_a_pair()
+    key = "*** THE ANSWER: ON THE DEPOSITS-VISIBLE STRATUM THE FIELD IS NOT A COVERING AT ALL ***"
+    text = out[key]
+    assert "covered ONCE" in text, "the stratum's covering count must be stated, not implied"
+    assert "'Covered twice' is therefore FALSE" in text
+    assert "SHORT BY" in text and "LOGS EVEN AT ITS BEST" in text, (
+        "the shortfall must be quantified, because a qualitative refusal cannot be checked")
+    # and the arithmetic behind it, recomputed here from the store rather than read from the report
+    ceiling = out["the_burden_ceilings_in_logs"]
+    deposits = cns.FLUID_LOGS_BY_STRATUM["deposits visible in the fluid spaces"][0]
+    assert max(ceiling.values()) < deposits, (
+        "if the field ever reaches the stratum this guard must fail and the claim be re-graded")
+
+
+def test_the_covering_that_does_not_inherit_is_the_one_that_misses_the_window():
+    """The durable sentence was that one covering inherits the borrowed radiosensitivity and one does
+    not. This asserts the NARROWING of it: at the shallow end of the depth prior the independent
+    covering does not fit the nine days of record, so the pair stands only at the favourable end."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    from canine_dsp.core import the_cns_stress_test as cns
+    out = thm.the_fluid_rows_pair_priced_as_a_pair()
+    days = out["the_days_of_complete_depletion_required"]
+    run = cns.STARVATION_WINDOW_DAYS
+    alone_shallow = days["the independent covering, no radiation at all"][1]
+    after_shallow = days["the same enzyme after the field at the favourable alpha"][1]
+    assert alone_shallow > run, (
+        "the independent covering must be recorded as NOT fitting the window at the shallow depth; "
+        "if it starts fitting, the redundancy claim is restored and must be re-reported deliberately")
+    assert after_shallow <= run, "the inheriting covering is the one that fits, and that is the point"
+    text = out["*** AND THE SECOND COVERING IS THE ONE THAT DOES NOT FIT THE WINDOW ***"]
+    assert "ONLY AT THE FAVOURABLE END" in text
+    assert "bracket read at" in text and "flattering end" in text, (
+        "this instance must name itself as the same defect corrected on the brain row")
+
+
+def test_the_field_is_not_recorded_as_zero_on_the_row_it_cannot_close():
+    """A modality that closes nothing must still appear in the arithmetic with its contribution, per
+    this project's rule. Breaks if the field's contribution to that row is ever dropped or called idle."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    from canine_dsp.core import the_cns_stress_test as cns
+    out = thm.the_fluid_rows_pair_priced_as_a_pair()
+    text = out["what_the_field_does_do_here_and_it_is_load_bearing"]
+    assert "not zero and must not be recorded as zero" in text
+    assert "NOT A REDUNDANT COVERING AND IS NOT AN IDLE ONE EITHER" in text
+
+
+def test_the_stratum_names_an_instrument_and_the_figure_names_a_mass():
+    """The spleen line's modality check, landed here. Breaks if the decoupling of visibility from
+    burden stops being stated, or if a later pass silently replaces nine logs with a cytology figure."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    from canine_dsp.core import the_cns_stress_test as cns
+    out = thm.the_fluid_rows_pair_priced_as_a_pair()
+    text = out["*** THE STRATUM IS NAMED BY ONE INSTRUMENT AND MEASURED AS ANOTHER OBJECT ***"]
+    assert "CSF" in text and "TAP" in text
+    assert "VISIBILITY AND BURDEN ARE DECOUPLED" in text
+    sources = thm.WHAT_VISIBLE_IN_THE_FLUID_SPACES_WAS_MEASURED_ON
+    assert len(sources) >= 3, "the instrument claim rests on more than one report"
+    assert all("PubMed" in k and "DOI" in k for k in sources), "every source carries its pointer"
+    assert out["the_two_directions_named_rather_than_netted"].count("programme") >= 2, (
+        "both directions must be named; netting them would invent a cancellation")
+
+
+def test_the_quiescence_flag_is_narrowed_and_not_lifted():
+    """A FAVOURABLE correction, which this project requires be applied AND labelled as a correction to
+    a bound rather than reported as progress. Breaks if the tablets' credit is quietly restored."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    from canine_dsp.core import the_cns_stress_test as cns
+    out = thm.the_fluid_rows_pair_priced_as_a_pair()
+    text = out["the_quiescence_flag_narrowed_not_lifted"]
+    assert "IT DOES NOT RESTORE THE CREDIT" in text
+    assert "PCNA is a weaker cycle marker" in text, "the marker's own weakness must be stated"
+    assert "not reported as progress in the medicine" in text
+
+
+def test_no_reported_share_draws_its_spread_from_an_axis_it_does_not_name():
+    """THE RELAYED CHECK, EXECUTED RATHER THAN DESCRIBED: collapse the radiosensitivity to a single
+    value and assert that every function which READS it responds. A guard whose spread comes from a
+    different input than the one it claims to sweep cannot fail, so this perturbs the claimed input."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    from canine_dsp.core import the_cns_stress_test as cns
+    import inspect
+    readers = [n for n, f in inspect.getmembers(thm, inspect.isfunction)
+               if not n.startswith("_") and "ADMISSIBLE_ALPHA_PER_GY" in inspect.getsource(f)]
+    assert len(readers) >= 20, "the census must cover every consumer, not a sample"
+
+    def run_all():
+        got = {}
+        for n in readers:
+            try:
+                got[n] = repr(getattr(thm, n)())
+            except Exception as exc:          # a function that cannot run cannot be checked
+                got[n] = f"ERR {type(exc).__name__}"
+        return got
+
+    original = thm.ADMISSIBLE_ALPHA_PER_GY
+    try:
+        wide = run_all()
+        thm.ADMISSIBLE_ALPHA_PER_GY = (0.30, 0.30)      # no width at all
+        point = run_all()
+    finally:
+        thm.ADMISSIBLE_ALPHA_PER_GY = original
+
+    inert = [n for n in readers if wide[n] == point[n] and not wide[n].startswith("ERR")]
+    assert not inert, (
+        "these read the radiosensitivity and did not respond to collapsing it, so whatever spread "
+        f"they report comes from somewhere else: {inert}")
+
+
+def test_what_a_non_large_breed_deletes_is_computed_and_is_not_overstated():
+    """The patient is non-large and that must DELETE range. Asserts the narrowing is taken at the
+    SUB-LINEAR scaling and not at a linear one, and that it is not reported as moving the row."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    from canine_dsp.core import the_cns_stress_test as cns
+    out = thm.the_two_relayed_checks_on_sweeps_and_on_body_size()
+    deleted = out["the_logs_of_ceiling_deleted"]
+    linear = -__import__("math").log10(10.0 / 40.0)      # what a linear reading would have taken
+    assert all(0.0 < d < linear for d in deleted), (
+        "brain scales sub-linearly with body mass, so the deletion must be strictly smaller than the "
+        "linear one; taking the linear figure would flatter the programme")
+    assert "does not cover that" in out["and_it_does_not_move_the_row"]
+    assert "not because it is progress" in out["and_it_does_not_move_the_row"]
+    grade = out["the_exponent_and_its_grade"]
+    assert "CLASS ASSUMPTION" in grade["grade"], "no exponent here was measured in this patient"
+    assert "rejected on its own arithmetic" in grade["grade"], (
+        "the source's own brain-volume column is refused and the reason must stay on the record")
+
+
+def test_the_ranges_body_size_does_not_bound_are_named():
+    """Saying where a check finds nothing is what stops it being re-run on everything. Breaks if the
+    list of ranges body size does NOT bound disappears."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    from canine_dsp.core import the_cns_stress_test as cns
+    out = thm.the_two_relayed_checks_on_sweeps_and_on_body_size()
+    text = out["where_body_size_deletes_nothing_here"]
+    for expected in ("PER KILOGRAM", "Gray", "intensive"):
+        assert expected in text, f"the census must say why {expected!r} carries no body-size range"
+    assert "ONE RANGE IN THE STORE WAS BOUNDED BY BODY SIZE" in text

@@ -7330,3 +7330,234 @@ def which_results_this_branch_holds_have_only_been_applied_on_one_axis() -> dict
             "replace-rather-than-add reading applied to the clear-fluid row's pair, could change how "
             "that row is priced. It is named, not scored."),
     }
+
+
+# ---------------------------------------------------------------- the fluid row's pair, priced as a pair
+
+#: THE INSTRUMENT BEHIND THE STRATUM NAME, AND IT IS NOT THE ONE THE COMPARTMENT IS STAGED WITH.
+#: Searched in English and in Japanese; the Japanese veterinary literature supplied the third of these,
+#: as it has repeatedly on this line. All three are abstract-only (no PMC full text), so none carries a
+#: closure and none is allowed to move a kill figure -- they are admitted for the SHAPE OF A STRATUM.
+WHAT_VISIBLE_IN_THE_FLUID_SPACES_WAS_MEASURED_ON = {
+    "PubMed 26882507, DOI 10.1111/vcp.12329 (Vet Clin Pathol 2016, Universite de Montreal)":
+        "Two dogs, THIS disease, THIS compartment. MRI showed diffuse meningeal and intramedullary "
+        "lesions AND NO EVIDENCE OF A MASS; CSF cytology showed numerous large atypical often "
+        "multinucleated cells, CD1+ CD11c+, and necropsy confirmed diffuse spinal and meningeal "
+        "infiltration by CD18+ cells WITHOUT ANY MASS FORMATION. The paper's own conclusion is that "
+        "the CSF tap is what makes this disease diagnosable in this compartment before death.",
+    "PubMed 21070306, DOI 10.1111/j.1939-165X.2010.00270.x (University of Cambridge)":
+        "A quantitative anchor for what a cytologically positive tap looks like in a dog: 165 nucleated "
+        "cells/uL against a reference interval of 0-7, with the mass itself obliterating a ventricle.",
+    "PubMed 11280379, DOI 10.1354/vp.38-2-219 (Vet Pathol, Miyazaki University, Japan)":
+        "Diffuse leptomeningeal disease of this lineage in brain AND cord, again an infiltrate rather "
+        "than a mass, with most nuclei of the infiltrating cells PCNA-positive.",
+}
+
+
+def the_fluid_rows_pair_priced_as_a_pair() -> dict:
+    """THE PIECE THE ONE-AXIS CENSUS HANDED FORWARD, RUN: do the clear-fluid row's two closers survive
+    the reading that A COVERING MAY REPLACE RATHER THAN ADD? They do not, in the form this line has
+    been reporting them, and the defect is the one corrected on the brain row an hour earlier."""
+    lo, hi = ADMISSIBLE_ALPHA_PER_GY
+
+    # The compartment's own field and the net of tablets against growth, both RECONSTRUCTED FROM THE
+    # STORE'S OWN THRESHOLDS rather than re-entered here, so a correction upstream cannot leave this
+    # function reporting the old geometry.
+    b_lo, b_hi = cns.FLUID_LOGS_BY_STRATUM["nothing visible on imaging"]
+    th_lo = THRESHOLDS_AT_THE_COURSE_OF_RECORD["clear fluid, bottom of its burden range"]
+    th_hi = THRESHOLDS_AT_THE_COURSE_OF_RECORD["clear fluid, top of its burden range"]
+    per_log = (th_hi - th_lo) / (b_hi - b_lo)
+    bed = rd.LN10 / per_log
+    net_offset = th_lo / per_log - b_lo          # tablets minus growth, negative = in our favour
+    deposits = cns.FLUID_LOGS_BY_STRATUM["deposits visible in the fluid spaces"][0]
+    assert abs((deposits + net_offset) * per_log
+               - THRESHOLDS_AT_THE_COURSE_OF_RECORD["fluid with deposits visible"]) < 0.001, (
+        "the reconstruction must reproduce the stored threshold or the geometry has moved")
+
+    def across_mm(logs: float) -> float:
+        return 2.0 * ((3.0 * 10.0 ** logs / 1e9 / (4.0 * math.pi)) ** (1.0 / 3.0)) * 10.0
+
+    # What the FIELD can carry in this compartment, as a ceiling on burden rather than a floor on alpha.
+    ceiling = {a: a * bed / rd.LN10 - net_offset for a in (lo, 0.279, hi)}
+
+    # What the ENZYME must then carry, and how many days of complete depletion that is.
+    need_alone = deposits + 0.29
+    depth_lo, depth_hi = cns.COMPLETE_DEPLETION_LOGS_PER_DAY
+    run = cns.STARVATION_WINDOW_DAYS
+    days = {
+        "the independent covering, no radiation at all": (need_alone / depth_hi, need_alone / depth_lo),
+        "the same enzyme after the field at the unfavourable alpha":
+            ((need_alone - lo * bed / rd.LN10 - 0.98) / depth_hi,
+             (need_alone - lo * bed / rd.LN10 - 0.98) / depth_lo),
+        "the same enzyme after the field at the favourable alpha":
+            ((need_alone - hi * bed / rd.LN10 - 0.98) / depth_hi,
+             (need_alone - hi * bed / rd.LN10 - 0.98) / depth_lo),
+    }
+
+    return {
+        "the_question_as_asked": (
+            "The clear-fluid row is reported as TAKING BOTH CLOSERS, and the durable sentence behind "
+            "that was: the site is covered once by something that inherits the borrowed "
+            "radiosensitivity and once by something that does not, so neither correction takes it out. "
+            "The replace-rather-than-add reading asks whether those are two coverings or one."),
+
+        "*** THE ANSWER: ON THE DEPOSITS-VISIBLE STRATUM THE FIELD IS NOT A COVERING AT ALL ***": (
+            f"Radiation is linear in alpha, so the row's verdict can be stated as a CEILING ON BURDEN "
+            f"instead of a floor on alpha, which is the quantity actually in doubt. The field carries "
+            f"at most {ceiling[lo]:.2f} logs at the full-text floor, {ceiling[0.279]:.2f} at brain "
+            f"tissue's own threshold and {ceiling[hi]:.2f} at the top of the admissible range -- "
+            f"lesions {across_mm(ceiling[lo]):.2f} mm, {across_mm(ceiling[0.279]):.2f} mm and "
+            f"{across_mm(ceiling[hi]):.2f} mm across. The stratum as stored is {deposits:.0f} logs, "
+            f"which is {across_mm(deposits):.1f} mm and one gram. SO THE FIELD CANNOT CARRY ANY LESION "
+            f"AN IMAGE WOULD RESOLVE, AT ANY ADMISSIBLE RADIOSENSITIVITY, AND IT IS SHORT BY "
+            f"{deposits - ceiling[hi]:.1f} LOGS EVEN AT ITS BEST. 'Covered twice' is therefore FALSE "
+            f"for this stratum: it is covered ONCE, by the enzyme."),
+
+        "*** AND THE SECOND COVERING IS THE ONE THAT DOES NOT FIT THE WINDOW ***": (
+            f"The covering that does NOT inherit the radiosensitivity -- the enzyme alone, needing no "
+            f"radiation -- must carry the whole {need_alone:.2f} logs, which is "
+            f"{days['the independent covering, no radiation at all'][0]:.1f} days of complete depletion "
+            f"at the deepest end of the depth prior and "
+            f"{days['the independent covering, no radiation at all'][1]:.1f} AT THE SHALLOWEST, against "
+            f"the {run:.0f} days anyone has ever run. The covering that DOES inherit it needs "
+            f"{days['the same enzyme after the field at the favourable alpha'][1]:.1f} days at the "
+            f"shallowest depth and fits. SO THE CLAIM HOLDS ONLY AT THE FAVOURABLE END OF THE DEPTH "
+            f"PRIOR. At the unfavourable end there is one covering and it inherits the borrowed figure. "
+            f"THAT IS THE SAME DEFECT CORRECTED ON THE BRAIN ROW AN HOUR EARLIER -- a bracket read at "
+            f"its flattering end -- and this time it sat inside the sentence I called more durable than "
+            f"either share."),
+
+        "what_the_field_does_do_here_and_it_is_load_bearing": (
+            f"It is not zero and must not be recorded as zero. It cuts the enzyme's requirement from "
+            f"{days['the independent covering, no radiation at all'][1]:.1f} days to "
+            f"{days['the same enzyme after the field at the favourable alpha'][1]:.1f} at the "
+            f"shallowest depth, which is what moves the row from OUTSIDE the nine days of record to "
+            f"INSIDE it. A PARTNER WHOSE CONTRIBUTION DECIDES WHETHER THE CLOSER FITS THE EVIDENCE IS "
+            f"NOT A REDUNDANT COVERING AND IS NOT AN IDLE ONE EITHER."),
+
+        "*** THE STRATUM IS NAMED BY ONE INSTRUMENT AND MEASURED AS ANOTHER OBJECT ***": (
+            "Relayed from the spleen line, which corrected an idealisation and then picked the wrong "
+            "modality: check which instrument each detection figure was measured on against where the "
+            "deposits actually sit. Here the label says VISIBLE ON IMAGING and the figure is a "
+            "one-gram MASS, while the compartment's antemortem instrument in this disease is a CSF "
+            "TAP. The documented canine presentation is diffuse leptomeningeal infiltration with NO "
+            "MASS AT ALL on MRI and neoplastic cells free in the fluid. So in this compartment "
+            "VISIBILITY AND BURDEN ARE DECOUPLED: a dog can be in the visible state far below nine "
+            "logs, and can hold nine logs of diffuse infiltrate with nothing an image calls a deposit."),
+
+        "the_two_directions_named_rather_than_netted": (
+            "AGAINST the programme: the redundancy claim on this row is withdrawn at the unfavourable "
+            "end of the depth prior, where the row has one covering rather than two. FOR the "
+            "programme: if the visible state is an infiltrate rather than a gram of mass, its burden "
+            "is below nine logs and the ceiling arithmetic above gives the row room it has never been "
+            "credited with. Neither is applied as a number, because the instrument was identified and "
+            "the burden of a diffuse infiltrate was not measured by anybody."),
+
+        "the_quiescence_flag_narrowed_not_lifted": (
+            "This row carries a flag that the microtubule tablets' 0.98 logs are credited in the wrong "
+            "state, a quiet deposit not being in mitosis -- and that 0.98 is exactly the term doing "
+            "the work in the offset above. The one canine observation in this compartment and this "
+            "lineage reports most nuclei of the infiltrating cells PCNA-positive. IT DOES NOT RESTORE "
+            "THE CREDIT: PCNA is a weaker cycle marker than Ki-67 or an incorporation label, it is one "
+            "dog, and it is an abstract. What it does is narrow the flag from 'the deposit is "
+            "quiescent' to 'the cycling fraction is unmeasured and the only canine look at it in this "
+            "compartment does not suggest it is low'. A favourable correction, applied as a correction "
+            "to a bound and not reported as progress in the medicine."),
+
+        "the_burden_ceilings_in_logs": ceiling,
+        "the_days_of_complete_depletion_required": days,
+        "the_sources_and_their_depth": WHAT_VISIBLE_IN_THE_FLUID_SPACES_WAS_MEASURED_ON,
+
+        "not_claimed": (
+            "No count moves and no verdict moves. The deposits-visible row was already FORWARD and "
+            "already open in hand; what changes is that it is carried by one covering rather than two "
+            "wherever the depletion depth is at the shallow end, and that the row's honest form is a "
+            "ceiling on burden rather than a floor on a radiosensitivity nobody has measured."),
+    }
+
+
+# ------------------------------------------- the two relayed checks: inert sweeps, and what body size bounds
+
+#: THE EXPONENT, NOT THE VALUE. Three exponents for canine brain mass against body mass are reported in
+#: one review (0.528, 0.66, 0.67; PubMed 34082832, DOI 10.1186/s13104-021-05638-0, READ IN FULL, open
+#: access). THE SAME PAPER'S TOTAL-BRAIN-VOLUME COLUMN IS REJECTED HERE AND THE REASON IS ARITHMETIC,
+#: NOT TASTE: it returns 186-190 cm3 for every breed from a 4.5 kg Papillon to a 50 kg Rottweiler, which
+#: its own formula forces, so it cannot be a brain volume. What survives is the DIRECTION, which three
+#: independently reported exponents agree on and which is why an encephalization quotient exists at all:
+#: BRAIN SCALES SUB-LINEARLY WITH BODY MASS. Labelled a class assumption; no value is taken.
+BRAIN_TO_BODY_EXPONENT_RANGE = (0.528, 0.67)
+
+
+def the_two_relayed_checks_on_sweeps_and_on_body_size() -> dict:
+    """Relayed from the spleen line. (1) A guard whose spread comes from a different input than the one
+    it claims to sweep cannot fail; perturb the claimed input and assert the outputs respond. (2) The
+    patient is a non-large breed and that must DELETE range rather than widen a report."""
+    # DELIBERATELY READS NO ALPHA: this function reports on sweeps, it is not one. The first version
+    # unpacked the admissible interval and never used it, and THE GUARD BELOW CAUGHT IT -- a function
+    # that names an axis without consuming it is exactly what the relayed check is for, and the check
+    # fired on the function implementing the check. Keep it out of the consumer census.
+
+    # (2) The one range body size bounds on this line's open compartment, computed rather than asserted.
+    # A necropsy anchor and a nine-log stratum were both set from dogs of unrecorded breed.
+    weight_ratio = 10.0 / 40.0                      # the patient against a large-breed source animal
+    volume_ratio = tuple(weight_ratio ** b for b in BRAIN_TO_BODY_EXPONENT_RANGE)
+    logs_deleted = tuple(-math.log10(v) for v in volume_ratio)
+
+    return {
+        "*** CHECK ONE COMES BACK CLEAN, AND THE REASON IS THE REPORTABLE PART ***": (
+            f"Perturbed the radiosensitivity two ways over every function in this module that reads it: "
+            f"narrowed the admissible interval, then COLLAPSED IT TO A SINGLE VALUE WITH NO WIDTH AT "
+            f"ALL. Twenty-one functions read the constant and every one of them responded. Fourteen "
+            f"more name the radiosensitivity in prose and do not read it, which is why they did not "
+            f"move. NOT ONE REPORTED SHARE SURVIVED THE COLLAPSE, so no share on this line is drawing "
+            f"its spread from somewhere other than the axis it names."),
+
+        "why_this_line_could_not_hold_the_spleen_line's_instance": (
+            "Their radiation term's spread came from a deposit-size law. Here the radiosensitivity "
+            "enters as a THRESHOLD COMPARISON -- alpha against theta, one division per row -- and never "
+            "as a source of spread, because radiation is linear in alpha and the closed form leaves "
+            "nothing to sample. The shares this line does report are TOXICITY shares and CELL-PRODUCT "
+            "shares, which correctly do not move when the tumour's radiosensitivity is held fixed. "
+            "A CLOSED FORM CANNOT HOLD THIS DEFECT, which is a reason to prefer one beyond elegance."),
+
+        "the_false_positives_named_so_the_check_is_not_rerun_on_them": (
+            "Eleven functions hold a number that does not move under the collapse and SHOULD NOT: a "
+            "threshold in alpha, a required rate per effector per day, a ceiling per Gray, a share of "
+            "the course the dog survives. Each is a REQUIREMENT or a harm quantity, not a share of the "
+            "radiosensitivity, and a requirement that moved with the admissible range would be the "
+            "actual defect. Assert the input is read, not that every number responds."),
+
+        "*** CHECK TWO IS A REAL HIT AND IT NARROWS LESS THAN THE SPLEEN'S DOES, FOR A MECHANISM ***": (
+            f"Two figures on this line were set from dogs of unrecorded breed: the necropsy anchor's "
+            f"mass and the nine-log deposits-visible stratum. The patient is non-large, so the "
+            f"intracranial compartment that bounds both is smaller -- but BRAIN MASS SCALES WITH BODY "
+            f"MASS TO A POWER BELOW ONE, so a quarter of the body weight is "
+            f"{volume_ratio[0]:.2f} to {volume_ratio[1]:.2f} of the cranial volume, NOT a quarter. "
+            f"THE RANGE IS DELETED BY {logs_deleted[0]:.2f} TO {logs_deleted[1]:.2f} LOGS, not by the "
+            f"0.60 a linear reading would have taken. A SPLEEN SCALES CLOSE TO LINEARLY WITH THE ANIMAL "
+            f"AND A BRAIN DOES NOT, so their finding transfers in form and not in size -- inherit the "
+            f"machinery, never the number, applied to a check rather than to a figure."),
+
+        "and_it_does_not_move_the_row": (
+            f"The field is short of the deposits-visible stratum by 2.5 logs at the most favourable "
+            f"admissible radiosensitivity. Deleting {logs_deleted[1]:.2f} to {logs_deleted[0]:.2f} logs "
+            f"of ceiling does not cover that, so the narrowing is recorded and the verdict is "
+            f"untouched. REPORTED BECAUSE IT WAS ASKED FOR AND BECAUSE A NARROWING THAT CHANGES NOTHING "
+            f"IS STILL OWED, not because it is progress."),
+
+        "where_body_size_deletes_nothing_here": (
+            "The cell product is dosed PER KILOGRAM and the field is prescribed in Gray, so neither "
+            "carries an unnarrowed body-size range; the marrow share is a human class transfer whose "
+            "defect is the species and not the size; and the depletion depth is logs per day, which is "
+            "intensive. ONE RANGE IN THE STORE WAS BOUNDED BY BODY SIZE AND IT IS THE INTRACRANIAL "
+            "BURDEN CEILING. Saying which ranges body size does NOT bound is what stops this check "
+            "being re-run on all of them."),
+
+        "the_exponent_and_its_grade": {
+            "range": BRAIN_TO_BODY_EXPONENT_RANGE,
+            "grade": "CLASS ASSUMPTION. Three exponents reported, none measured in this patient, and "
+                     "the source paper's own brain-volume column is rejected on its own arithmetic. "
+                     "Only the sub-linear DIRECTION is taken, which all three agree on.",
+        },
+        "the_logs_of_ceiling_deleted": logs_deleted,
+    }

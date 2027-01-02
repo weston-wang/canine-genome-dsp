@@ -140,6 +140,8 @@ def _the_two_axes_missed_entirely() -> dict:
     swept = thm.the_ceiling_swept_to_where_the_claim_dies_and_both_branches_checked()
     expo = thm.the_implied_exponent_censused_in_this_lines_own_products()
     oneaxis = thm.which_results_this_branch_holds_have_only_been_applied_on_one_axis()
+    fluidpair = thm.the_fluid_rows_pair_priced_as_a_pair()
+    sweeps = thm.the_two_relayed_checks_on_sweeps_and_on_body_size()
     gate = bir.the_gate_run_over_everything_standing()
     order = bir.the_order_of_work_checked()
     return {
@@ -196,6 +198,24 @@ def _the_two_axes_missed_entirely() -> dict:
         "the_exponent_table_assumes_where_on_the_curve_it_sits":
             expo["*** AND A CORRECTION TO THE TABLE ABOVE, WHICH ASSUMES WHAT IT IS TRYING TO "
                  "SHOW ***"],
+        "the_fluid_rows_pair_does_not_survive_as_a_pair":
+            fluidpair["*** THE ANSWER: ON THE DEPOSITS-VISIBLE STRATUM THE FIELD IS NOT A COVERING AT ALL ***"],
+        "and_the_second_covering_is_the_one_that_misses_the_window":
+            fluidpair["*** AND THE SECOND COVERING IS THE ONE THAT DOES NOT FIT THE WINDOW ***"],
+        "the_fluid_stratum_is_named_by_the_wrong_instrument":
+            fluidpair["*** THE STRATUM IS NAMED BY ONE INSTRUMENT AND MEASURED AS ANOTHER OBJECT ***"],
+        "what_the_field_still_buys_on_that_row":
+            fluidpair["what_the_field_does_do_here_and_it_is_load_bearing"],
+        "the_quiescence_flag_on_the_fluid_row_narrowed":
+            fluidpair["the_quiescence_flag_narrowed_not_lifted"],
+        "no_sweep_on_this_line_borrows_its_spread":
+            sweeps["*** CHECK ONE COMES BACK CLEAN, AND THE REASON IS THE REPORTABLE PART ***"],
+        "why_a_closed_form_cannot_hold_that_defect":
+            sweeps["why_this_line_could_not_hold_the_spleen_line's_instance"],
+        "what_a_non_large_breed_deletes_and_what_it_does_not":
+            sweeps["*** CHECK TWO IS A REAL HIT AND IT NARROWS LESS THAN THE SPLEEN'S DOES, FOR A MECHANISM ***"],
+        "where_body_size_bounds_no_range_here":
+            sweeps["where_body_size_deletes_nothing_here"],
         "results_held_but_applied_on_one_axis_only": {
             k: v for k, v in oneaxis.items() if not k.startswith("***") and k != "not_claimed"},
         "why_the_one_axis_census_was_run":

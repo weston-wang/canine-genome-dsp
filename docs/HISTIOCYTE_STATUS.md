@@ -10997,3 +10997,63 @@ Three times tonight a finding already on this branch was sitting on the wrong ax
 
 Not claimed: No verdict moves. Two of the five are genuine one-axis results and one of those, the replace-rather-than-add reading applied to the clear-fluid row's pair, could change how that row is priced. It is named, not scored.
 
+
+## 2 JANUARY 2027, 07:00 — THE FLUID ROW'S PAIR IS NOT A PAIR, AND TWO RELAYED CHECKS
+
+**THE PIECE THE ONE-AXIS CENSUS HANDED FORWARD, RUN.** The clear-fluid row was reported as taking both
+closers, with the durable sentence being that the site is covered once by something that inherits the
+borrowed radiosensitivity and once by something that does not. Priced under the replace-rather-than-add
+reading, **that is false on the deposits-visible stratum.** Stating the row as a ceiling on burden rather
+than a floor on alpha — the quantity actually in doubt — the field carries at most 2.15 logs at the
+full-text floor and 6.53 at the top of the admissible range, lesions 0.06 mm and 1.86 mm across, against
+a stratum stored at 9 logs, which is 12.4 mm and one gram. **The field cannot carry any lesion an image
+would resolve, at any admissible radiosensitivity, and is short by 2.5 logs even at its best.** That
+stratum is covered once, by the enzyme.
+
+**AND THE SECOND COVERING IS THE ONE THAT MISSES THE WINDOW.** The covering that does *not* inherit the
+radiosensitivity needs 18.6 days of complete depletion at the shallow end of the depth prior against the
+nine days anyone has run; the one that *does* inherit it needs 4.9 and fits. So the pair stands only at
+the favourable end of the depth prior. **The same defect corrected on the brain row an hour earlier — a
+bracket read at its flattering end — and this time it sat inside the sentence called more durable than
+either share.**
+
+**WHAT THE FIELD STILL BUYS, AND IT IS NOT ZERO:** it cuts the enzyme's requirement from 18.6 days to
+4.9, which is what moves the row from outside the evidence to inside it. A partner whose contribution
+decides whether the closer fits the evidence is neither a redundant covering nor an idle one.
+
+**THE STRATUM IS NAMED BY ONE INSTRUMENT AND MEASURED AS ANOTHER OBJECT** (the spleen line's modality
+check, landed here). The label says visible on imaging; the figure is a one-gram mass; the compartment's
+antemortem instrument in this disease is a CSF tap. Searched in English and Japanese. Two dogs of this
+disease in this compartment had diffuse meningeal lesions and **no mass at all** on MRI, with neoplastic
+cells free in the fluid and necropsy confirming infiltration without mass formation (PubMed 26882507,
+DOI 10.1111/vcp.12329); a quantitative anchor for a positive tap is 165 nucleated cells/µL against a
+reference interval of 0–7 (PubMed 21070306, DOI 10.1111/j.1939-165X.2010.00270.x); and the Japanese
+report of the same diffuse presentation is PubMed 11280379, DOI 10.1354/vp.38-2-219. All abstract-only,
+so none carries a closure. **In this compartment visibility and burden are decoupled.** Both directions
+named rather than netted: against the programme, the redundancy claim is withdrawn at the shallow end;
+for it, an infiltrate rather than a gram of mass would sit below nine logs.
+
+**THE QUIESCENCE FLAG NARROWED, NOT LIFTED.** The one canine look at this compartment and lineage reports
+most nuclei of the infiltrating cells PCNA-positive. PCNA is a weaker cycle marker than Ki-67, it is one
+dog, and it is an abstract, so the tablets' credit is not restored; the flag narrows from "the deposit is
+quiescent" to "the cycling fraction is unmeasured and the only canine look does not suggest it is low".
+A favourable correction, labelled as a correction to a bound.
+
+**RELAYED CHECK ONE — INERT SWEEPS — COMES BACK CLEAN, AND THE REASON IS THE REPORTABLE PART.** The
+radiosensitivity was narrowed and then collapsed to a single value with no width. Twenty-one functions
+read it and every one responded; fourteen more name it in prose and do not read it. No reported share
+survived the collapse. **A closed form cannot hold this defect**, because radiation is linear in alpha and
+the threshold comparison leaves nothing to sample — a reason to prefer one beyond elegance. The guard
+fired once, on the function implementing the check, which unpacked the interval and never used it.
+
+**RELAYED CHECK TWO — BODY SIZE — IS A REAL HIT THAT NARROWS LESS THAN EXPECTED, FOR A MECHANISM.** Brain
+mass scales with body mass to a power below one (0.528–0.67, three reported exponents, class assumption;
+the source's own brain-volume column is rejected on its own arithmetic — PubMed 34082832,
+DOI 10.1186/s13104-021-05638-0, read in full). So a quarter of the body weight is 0.48–0.40 of the cranial
+volume, not a quarter, and the deletion is 0.32–0.40 logs rather than the 0.60 a linear reading would take.
+**A spleen scales close to linearly with the animal and a brain does not**, so that line's finding
+transfers in form and not in size. It does not cover a 2.5-log shortfall, so no verdict moves. The ranges
+body size does *not* bound are named so the check is not re-run on them.
+
+COUNTS UNMOVED: 2 unresolvable / 2 by host biology / 1 by harm / 2 not deep enough / 1 by proof / 1 not
+reachable. Brain tissue remains OPEN, BY HOST BIOLOGY.

@@ -589,8 +589,31 @@ def test_a_planted_fault_rigs_in_the_direction_that_must_flip_the_verdict():
     assert "float(adopted_charge) == 0.0 < float(dropped_charge)" in lens, (
         "and that the charge moves with it, so the flip is not cosmetic"
     )
+    # THE SECOND RIG ON THIS LINE, REGISTERED RATHER THAN EXEMPTED. It collapses the radiosensitivity
+    # interval to a point and asserts the outputs DIFFER, which is the shape this guard demands: a rig
+    # that narrowed the interval and asserted the rows still failed would prove nothing, which is the
+    # lymph node line's own mistake. Its direction is the one that must change the answer, because a
+    # consumer of an interval cannot report the same thing when the interval has no width.
+    perturb = (TESTS / "core" / "test_the_store_is_what_was_reported.py").read_text()
+    # The needle is BUILT rather than written, because writing it would make this file match the rig
+    # regex below -- this line's own recurring defect, a guard that keys on text and matches its own
+    # source. Found here for the second time, which is why it is built and not quoted.
+    needle = "thm." + "ADMISSIBLE_ALPHA_PER_GY" + " = (0.30, 0.30)"
+    assert needle in perturb, (
+        "the perturbation rig must collapse the interval, not merely shift it"
+    )
+    assert "inert = [n for n in readers if wide[n] == point[n]" in perturb, (
+        "and it must assert the outputs DIFFER between the two settings rather than that they are "
+        "still wrong at both"
+    )
+    restore = "finally:\n        thm." + "ADMISSIBLE_ALPHA_PER_GY" + " = original"
+    assert restore in perturb, (
+        "a rig that does not restore the constant leaks into every later test in the session"
+    )
+
     rigs = [p for p in (TESTS / "core").rglob("*.py")
             if re.search(r"\b[a-z_]+\.[A-Z][A-Z_0-9]{2,}\s*=(?!=)", p.read_text())]
-    assert [p.name for p in rigs] == ["test_the_condition_is_not_prose.py"], (
+    assert sorted(p.name for p in rigs) == [
+        "test_the_condition_is_not_prose.py", "test_the_store_is_what_was_reported.py"], (
         "a new guard rigs a constant; check it rigs in the direction that must flip the verdict, then "
         f"add it here: {[p.name for p in rigs]}")
