@@ -4294,3 +4294,38 @@ def test_no_brain_readout_is_called_functional_while_a_protein_synthesis_rate_st
     assert "NO ADMISSIBLE KILL RATE" in nothing, (
         "the route's blocker is an absent rate, not the harm charge; filing it under harm would send "
         "this row to a toxicity search when what it lacks is a derivable potency")
+
+
+def test_the_agent_reachability_census_has_a_positive_control_and_is_not_a_check_that_cannot_fail():
+    """A verification of mine could not have failed earlier tonight, so this census is pinned by its
+    CONTROL rather than by its result: the guard re-runs the removal itself and asserts that dropping a
+    load-bearing agent moves a claim. If live_claims ever stops reading the catalogue the census would
+    silently return all-zero and read as a clean bill; this breaks instead.
+    """
+    import canine_dsp.core.catalogue as c
+    from canine_dsp.core import current_position as cp
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    out = thm.which_agents_the_reported_position_can_actually_feel()
+    control = out["THE_POSITIVE_CONTROL_FIRST_BECAUSE_A_ZERO_IS_WORTH_WHAT_ITS_CONTROL_IS_WORTH"]
+    assert "RAISES" in control and "detectable" in control
+
+    orig = c.agents_in
+    before = cp.live_claims()
+    try:
+        c.agents_in = lambda s, *a, **k: [x for x in orig(s, *a, **k) if x.name != "trametinib (MEK)"]
+        after = cp.live_claims()
+    finally:
+        c.agents_in = orig
+
+    moved = sum(1 for k in before if before[k] != after.get(k))
+    assert moved > 0, (
+        "dropping a load-bearing agent must change the reported position; if it does not, the census's "
+        "eight zeros say nothing about those agents and the whole finding is an artefact of a harness "
+        "that cannot feel the catalogue")
+
+    # The exoneration must not be read as the defect being absent.
+    resolved = out["THE_INCONSISTENCY_THAT_PROMPTED_THIS_RESOLVES_AND_THE_RECORD_IS_EXONERATED"]
+    assert "IN CONSEQUENCE" in resolved, (
+        "an inert invented number and a load-bearing one differ in consequence; collapsing them would "
+        "either condemn a sound exclusion or excuse an unsound inclusion")

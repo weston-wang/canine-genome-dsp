@@ -7808,8 +7808,8 @@ def the_interstitial_route_scored_against_brain_tissue() -> dict:
 #: 100 rather than 99 because the census function below is itself one of them, and it is reached.
 #: That is the only legitimate reason this number moves; every other movement means a proposition
 #: was added or lost and the census must be re-run rather than the constant edited.
-PUBLIC_THEOREMS = 108
-THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 108
+PUBLIC_THEOREMS = 109
+THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 109
 THEOREMS_STILL_OWED_A_CONSUMER = 0
 
 
@@ -8281,6 +8281,51 @@ def the_word_functional_audited_where_a_protein_synthesis_rate_stands_behind_it(
             "ledger, NOT as a route: a charge with no derivation is not re-derived downward because "
             "the answer would be convenient, which is this branch's own rule about reading a bound at "
             "its flattering end."),
+    }
+
+
+def which_agents_the_reported_position_can_actually_feel() -> dict:
+    """A relayed question about one agent's assumed potency turned into a census, and the census only
+    means anything because the POSITIVE CONTROL was run first -- dropping one agent at a time and
+    checking the reported claims, after proving that a single agent's removal is detectable at all.
+    Tonight a verification of mine could not have failed, so this one was built the other way round.
+    """
+    return {
+        "THE_POSITIVE_CONTROL_FIRST_BECAUSE_A_ZERO_IS_WORTH_WHAT_ITS_CONTROL_IS_WORTH": (
+            "Emptying the catalogue RAISES from inside live_claims (a census names radiation by name), "
+            "which proves the reported position reads agents_in at all. Then single removals: SIX of "
+            "the fifteen agents at the invaded parenchyma move a reported claim when dropped -- "
+            "trametinib, the ERK inhibitor, the PI3K/AKT inhibitor, the CSF1R inhibitor, lomustine and "
+            "the intrathecal sustained release. So single-agent removal IS detectable, and a zero "
+            "elsewhere is a fact about that agent rather than about the harness."),
+
+        "*** EIGHT OF FIFTEEN REACH NO REPORTED CLAIM, AND ONE OF THEM IS THE PRODUCT CARRYING THIS "
+        "BRANCH'S WHOLE FORWARD CASE ***": (
+            "Inert: the checkpoint antibody, liposomal clodronate, parthenolide, sulfasalazine, "
+            "hydroxychloroquine, the statin, anti-CD47 AND THE CD204 CELL THERAPY. The last is the "
+            "consolidation -- the route the brain row and now the spine both rest on. ITS ARITHMETIC "
+            "IS NOT LOST: it is computed in THIS module from its own constants (EFFECTORS_PER_KG, the "
+            "trafficking share, the persistence prior) and never through the catalogue's rate "
+            "machinery. So the entry is a SECOND REPRESENTATION OF ONE AGENT and only the other one is "
+            "read -- the two-layer shape this branch has now found five times, and the reason to state "
+            "it is that nothing would catch the two drifting apart."),
+
+        "THE_INCONSISTENCY_THAT_PROMPTED_THIS_RESOLVES_AND_THE_RECORD_IS_EXONERATED": (
+            "Hydroxychloroquine sits at an ASSUMED 0.10/day with 'no canine HS data', which is the "
+            "exact figure and the exact absence that kept arginine depletion OUT of agents_in. Same "
+            "defect, opposite treatment, and it looked arbitrary. IT IS NOT: the arginine agent was "
+            "excluded because at that very rate it became the best single agent for TEN OF ELEVEN "
+            "escapes and cut a required multiplier from 9.35 to 2.56, while hydroxychloroquine's same "
+            "assumed rate reaches NO reported claim. The two were treated differently because they "
+            "differ IN CONSEQUENCE, not because nobody looked. An inert invented number and a "
+            "load-bearing one are not the same defect."),
+
+        "WHAT_THIS_DOES_NOT_LICENCE": (
+            "An inert entry is not a harmless one, and this is recorded rather than repaired: the "
+            "catalogue is half roster at this site, so the rule that the forward list never empties is "
+            "satisfied in part by entries nothing iterates. No verdict moves either way, so under this "
+            "branch's own inert-placeholder category it is named and left, and NOT reported as a defect "
+            "in the verdicts."),
     }
 
 

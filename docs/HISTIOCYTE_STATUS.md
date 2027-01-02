@@ -135,6 +135,46 @@ re-derived downward because the answer would be convenient.
 
 Counts unmoved.
 
+## 2027-01-02 11:00 — WHICH AGENTS THE REPORTED POSITION CAN ACTUALLY FEEL
+
+A relayed question about one agent's assumed potency turned into a census. It only means anything
+because the positive control was run first — earlier tonight a verification of mine could not have
+failed, so this one was built the other way round.
+
+**The control.** Emptying the catalogue *raises* from inside `live_claims`, which proves the reported
+position reads `agents_in` at all. Then single removals: six of the fifteen agents at the invaded
+parenchyma move a reported claim when dropped — trametinib, the ERK inhibitor, the PI3K/AKT inhibitor,
+the CSF1R inhibitor, lomustine and the intrathecal sustained release. So single-agent removal is
+detectable, and a zero elsewhere is a fact about that agent rather than about the harness.
+
+**Eight of fifteen reach no reported claim, and one of them is the product carrying this branch's whole
+forward case.** Inert: the checkpoint antibody, liposomal clodronate, parthenolide, sulfasalazine,
+hydroxychloroquine, the statin, anti-CD47 and **the CD204 cell therapy**. The last is the consolidation
+— the route brain tissue and now the spine both rest on. Its arithmetic is not lost: it is computed in
+`the_verdicts_as_theorems` from its own constants and never through the catalogue's rate machinery. So
+the entry is a second representation of one agent and only the other is read — the two-layer shape this
+branch has now found five times. Worth stating because nothing would catch the two drifting apart.
+
+**The inconsistency that prompted this resolves, and the record is exonerated.** Hydroxychloroquine
+sits at an assumed 0.10/day with "no canine HS data" — the exact figure and exact absence that kept
+arginine depletion *out* of `agents_in`. Same defect, opposite treatment, and it looked arbitrary. It is
+not: the arginine agent was excluded because at that rate it became the best single agent for ten of
+eleven escapes and cut a required multiplier from 9.35 to 2.56, while hydroxychloroquine's same assumed
+rate reaches no reported claim. They were treated differently because they differ *in consequence*. An
+inert invented number and a load-bearing one are not the same defect.
+
+Recorded and not repaired: the catalogue is half roster at this site, so the rule that the forward list
+never empties is satisfied in part by entries nothing iterates. No verdict moves, so it is named and
+left under the inert-placeholder category rather than reported as a defect in the verdicts.
+
+Also checked, from the same relay: autophagy appears **nowhere** in this branch's metabolic module. The
+resupply route here is enzymatic citrulline recycling through ASS1/ASL, measured directly by labelled-
+citrulline incorporation in the same paper, so the neighbouring line's refutation — that autophagy is
+not the amino-acid supply route — does not reach this premise. The hydroxychloroquine entry credits
+autophagy with reaching persisters, not with supplying amino acids, so it is not contradicted either.
+
+Counts unmoved.
+
 ## CURRENT POSITION, 1 January 2027 (read this first; it supersedes every block below)
 
 **THE PROGRAMME AS ADOPTED, AND IT IS READ FROM HERE RATHER THAN ASSERTED.** The tablets are
