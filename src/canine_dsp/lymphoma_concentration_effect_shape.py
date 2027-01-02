@@ -98,7 +98,7 @@ EFFECTIVE_ACCESS = {
     (0.66, 1): 0.7202, (0.66, 2): 0.4606, (0.66, 3): 0.2945,
 }
 
-TRANSFER_PRIOR_FLOOR = 0.11900
+from .lymphoma_cart_transfer import TRANSFER_PRIOR_FLOOR  # M.171: ONE definition, derived from the prior, not a local copy.
 #: Requirement bisected to 1e-5 against that floor. label -> (effective access, requirement, clear day, verdict)
 VERDICT_BY_SHAPE = {
     "linear 0.11 (stored reading)": (0.1100, 0.11932, 171.0, "OPEN"),

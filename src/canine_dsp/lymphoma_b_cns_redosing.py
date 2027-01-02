@@ -15,7 +15,7 @@ schedule work below starts from 0.21 rather than from 0.13.
 """
 from __future__ import annotations
 
-TRANSFER_PRIOR_FLOOR = 0.119  #: lymphoma_cart_transfer.share_above; a requirement at or below this clears for
+from .lymphoma_cart_transfer import TRANSFER_PRIOR_FLOOR  # M.171: ONE definition, derived from the prior, not a local copy.  #: lymphoma_cart_transfer.share_above; a requirement at or below this clears for
 #: every admissible value of the prior, which makes it a verdict rather than a share.
 
 CANINE_CENSORED_FLOOR_DAYS = 50.0  #: PMID 32002286, right-censored by rescue chemotherapy on day 50 itself.

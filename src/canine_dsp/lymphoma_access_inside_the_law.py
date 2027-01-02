@@ -93,7 +93,7 @@ INSIDE_VERSUS_OUTSIDE = {
     0.66: (0.18639, 0.19505, 1.046, 0.6907),
 }
 
-TRANSFER_PRIOR_FLOOR = 0.11900
+from .lymphoma_cart_transfer import TRANSFER_PRIOR_FLOOR  # M.171: ONE definition, derived from the prior, not a local copy.
 REQUIREMENT = {"outside_0.11": (0.11932, 171.0, "OPEN"), "inside_0.11": (0.11723, 171.0, "CLOSES"),
                "outside_0.22": (0.10219, 199.0, "CLOSES"), "inside_0.22": (0.10219, 199.0, "CLOSES")}
 

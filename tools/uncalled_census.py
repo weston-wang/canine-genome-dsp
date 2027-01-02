@@ -182,6 +182,9 @@ _M146_GUARD = (
 )
 
 DECLARED = {
+    # M.171: the floor's single definition and its two guards.
+    'the_floor_is_derived_from_the_prior_and_not_restated': _M146_GUARD,
+    'no_module_keeps_its_own_copy_of_the_floor': _M146_GUARD,
     # M.167: the f sweep on the T CNS closure.
     'the_closure_requires_the_second_infusion_to_be_fully_effective': _M146_GUARD,
     # M.165: scope of the concavity result, after the Spleen line refused the transfer.

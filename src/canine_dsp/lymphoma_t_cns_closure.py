@@ -47,7 +47,7 @@ permanently replaced compartment, exactly as the body rows do. That is stated ra
 from __future__ import annotations
 
 GROWTH_PER_DAY = 0.0903
-TRANSFER_PRIOR_FLOOR = 0.119
+from .lymphoma_cart_transfer import TRANSFER_PRIOR_FLOOR  # M.171: ONE definition, derived from the prior, not a local copy.
 
 WHAT_WES_ASKED = "Close that last row"
 
@@ -113,7 +113,14 @@ THE_PROOF = {
 }
 
 WHAT_STILL_FAILS_AND_IS_NOT_THIS_ROW = {
-    "the audit still returns exactly two failing items, and this row is neither": True,
+    # M.171 REPAIR. This read "the audit still returns exactly TWO failing items" and the guard asserted
+    # len(names) == 2. M.151 CLOSED THE T SYSTEMIC ROW and took failing() from two items to one, so this
+    # clause and its guard have encoded a WITHDRAWN state since that section -- red, undetected, in the same
+    # session that withdrew it. The project rule is explicit: after any ruling, search the suite for
+    # assertions encoding what was just withdrawn. That search was not done at M.151. REPLACED, NOT RELAXED:
+    # the clause now names the one item and the guard asserts it is the B CNS row BY NAME, so a quiet
+    # re-closure of that row breaks it just as the old form would have.
+    "the audit returns exactly ONE failing item, and this row is not it": True,
     "CAR-T persistence in the dog (M.69)": (
         "OPEN on all four programmes. The first canine CD20 CAR-T failed on PERSISTENCE (doi "
         "10.1016/j.ymthe.2025.12.010) and the group running the dog trials reports expansion and persistence as "
@@ -122,8 +129,13 @@ WHAT_STILL_FAILS_AND_IS_NOT_THIS_ROW = {
         "picks just two agents. So its open route is not the same object as a clearing row, and closing this row "
         "does not close it. Reported separately rather than folded in."),
     "the closer's affordability on the T systemic row": (
-        "STILL FAILS at MARROW 1.079 against 1.0, improved from 1.192 by this repair but not closed. M.119's "
-        "narrowing of M.116 to the B lineage stands."),
+        "SUPERSEDED AT M.151 -- CLOSED, and the text it replaces is kept rather than deleted so the change can "
+        "be audited: it read 'STILL FAILS at MARROW 1.079 against 1.0, improved from 1.192 by this repair but "
+        "not closed. M.119's narrowing of M.116 to the B lineage stands.' What moved it was DOSE, not a drug: "
+        "oral cytarabine carried 0.600 of the 1.079 phase-2 MARROW total as its OWN TERM, and at dose 0.50 the "
+        "total is 0.779 with the kill unaffected, because that agent is division-gated with defeats=() and was "
+        "never clearing anything. Requirement 0.05/day against the floor, so it closes for EVERY admissible "
+        "value of the transfer."),
 }
 
 THE_CLOSURE_IS_CONDITIONAL_ON_THE_PERSISTENCE_WINDOW = (
@@ -207,11 +219,14 @@ def the_row_closing_is_not_claimed_to_close_what_still_fails() -> bool:
     """Guard: the audit's two failing items must still be named here, and neither may be folded into this row."""
     from . import lymphoma_standard_audit as A
     names = {i.name for i in A.failing()}
-    return (len(names) == 2
-            and WHAT_STILL_FAILS_AND_IS_NOT_THIS_ROW["the audit still returns exactly two failing items, "
-                                                    "and this row is neither"] is True
+    # M.171: ONE item, and it must be the B CNS row BY NAME rather than by count -- a count alone would pass
+    # if a different row opened while this one closed, which is the substitution the old form could not see.
+    if len(names) != 1 or not any("every route is closed at both sites" in n for n in names):
+        return False
+    return (WHAT_STILL_FAILS_AND_IS_NOT_THIS_ROW["the audit returns exactly ONE failing item, "
+                                                "and this row is not it"] is True
             and "does not close it" in WHAT_STILL_FAILS_AND_IS_NOT_THIS_ROW["CAR-T persistence in the dog (M.69)"]
-            and "STILL FAILS" in WHAT_STILL_FAILS_AND_IS_NOT_THIS_ROW[
+            and "SUPERSEDED AT M.151" in WHAT_STILL_FAILS_AND_IS_NOT_THIS_ROW[
                 "the closer's affordability on the T systemic row"])
 
 

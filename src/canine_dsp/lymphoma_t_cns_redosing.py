@@ -120,7 +120,7 @@ still fails its MARROW budget at 1.079 for an unrelated reason, which this secti
 from __future__ import annotations
 
 GROWTH_PER_DAY = 0.0903
-TRANSFER_PRIOR_FLOOR = 0.119
+from .lymphoma_cart_transfer import TRANSFER_PRIOR_FLOOR  # M.171: ONE definition, derived from the prior, not a local copy.
 CANINE_CENSORED_FLOOR_DAYS = 50.0
 
 #: The conditions under which the canine durations were measured. Every one points UPWARD for this programme.

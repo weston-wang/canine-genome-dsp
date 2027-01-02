@@ -32,7 +32,7 @@ valemetostat Japan), and nothing in this section turned on a new agent.
 from __future__ import annotations
 
 GROWTH_PER_DAY = 0.0903
-TRANSFER_PRIOR_FLOOR = 0.119   # the worst rate the CAR-T transfer evidence allows; at or below it, share == 1.000
+from .lymphoma_cart_transfer import TRANSFER_PRIOR_FLOOR  # M.171: ONE definition, derived from the prior, not a local copy.  # the worst rate the CAR-T transfer evidence allows; at or below it, share == 1.000
 
 WHAT_WES_ASKED = "Close that last row"
 

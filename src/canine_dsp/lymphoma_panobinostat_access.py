@@ -103,7 +103,7 @@ CANINE_IC50_RANGE_NM = (5.4, 18.32)
 REQUIREMENT_BY_PANOBINOSTAT_ACCESS = {0.25: 0.110, 0.20: 0.110, 0.15: 0.120, 0.10: 0.120,
                                       0.05: 0.130, 0.02: 0.140, 0.01: 0.140, 0.00: 0.140}
 REQUIREMENT_WITHOUT_IT_AT_ALL = 0.120
-TRANSFER_PRIOR_FLOOR = 0.119
+from .lymphoma_cart_transfer import TRANSFER_PRIOR_FLOOR  # M.171: ONE definition, derived from the prior, not a local copy.
 
 #: The row's exact requirement, bisected to 1e-4 rather than read off a 0.01 grid.
 EXACT_REQUIREMENT_WITH_THE_CLOSER = 0.11933

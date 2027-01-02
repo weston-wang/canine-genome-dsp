@@ -7119,3 +7119,45 @@ experiment to run** — the distinction that keeps this row clear of the user's 
 later pass does not spend the searches again.
 
 **Row state unchanged: B CNS open at M.147, open now.**
+
+## M.171 — The floor every closure is graded against was eleven separate literals, and the search for it found a guard red since M.151
+
+Spleen's finding: **a store has no caller to be missing, and a test reading a store is not the computation reading
+it** — six of their propositions had zero readers outside their proof module while carrying 4, 3, 2, 5 and 4 tests
+between them, which the uncalled-function census cannot see because nothing is uncalled. Run here, it produced two
+things, and the second is worse than the first.
+
+**(1) THE FLOOR WAS ELEVEN COPIES.** `TRANSFER_PRIOR_FLOOR` — the threshold every closure on this line is graded
+against, and the thing that makes a result a *verdict* rather than a share — was written as **eleven separate
+literals in eleven modules**, nine as `0.119` and two as `0.11900`. Every guard compared a module against **its own
+copy**. Nothing had broken, because all eleven were equal; the instruction's point is that a correction in one would
+have left the other ten reporting the old figure, and that is the state it was in.
+
+**It is not a literal at all.** One comment named the real source and none of the eleven read it: the floor is the
+largest kill for which `lymphoma_cart_transfer.share_above` is exactly 1.0, which is the transfer prior's lower bound
+times the human central case, **0.34 × 0.35 = 0.119**. Now defined once, **derived**, in the module that owns the
+prior, with the eleven importing it — verified identical in value, so no verdict can have moved. Two guards: one
+asserting the floor is the **edge** of the share-1.0 region (`share_above(f) == 1.0` while `share_above(f+1e-6) < 1.0`)
+rather than pinning 0.119, and one that **fails if any module re-declares it as a literal**, because equalising
+eleven copies fixes today while a twelfth written tomorrow is the actual failure mode.
+
+**(2) A GUARD RED SINCE EARLIER TONIGHT, PINNED TO A STATE THIS SESSION WITHDREW.** Running every guard in the
+affected modules over the final state, `lymphoma_t_cns_closure.the_row_closing_is_not_claimed_to_close_what_still_fails`
+returned **False**. **Checked against HEAD before assuming I had caused it: False there too** — found, not broken.
+
+Its assertion was `len(failing()) == 2`, and **M.151 closed the T systemic row and took `failing()` from two items to
+one**. So it has encoded a withdrawn state since that section — *red, undetected, in the same session that withdrew
+it*. The project rule is explicit that after any ruling one searches the suite for assertions encoding what was just
+withdrawn; **that search was not done at M.151**, and this is the second time tonight a guard was found red rather
+than absent.
+
+**Replaced, not relaxed, and strengthened where the old form was weak.** The count is now accompanied by the item's
+**name**: a bare count of one would pass if a different row opened while this one closed, which is a substitution the
+old form could not see. The superseded text is kept verbatim beside the new entry so the change can be audited, with
+what actually moved the row recorded (dose, not a drug: oral cytarabine's own term was 0.600 of the 1.079 total, and
+at dose 0.50 the total is 0.779 with the kill unaffected).
+
+**Verified over the final state:** the repaired guard passes, `failing()` returns exactly the one B CNS item, both new
+floor guards pass, and all 109 guards across the twenty affected modules pass.
+
+**Row state unchanged: B CNS open at M.147, open now.**

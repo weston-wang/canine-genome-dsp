@@ -68,7 +68,7 @@ ROW_STATE_NOW = "OPEN"
 #: The row's verdict by the closer's brain access, computed against the live model.
 VERDICT_BY_BRAIN_ACCESS = {0.11: "OPEN", 0.20: "CLOSES", 0.30: "CLOSES", 0.66: "CLOSES"}
 EXACT_REQUIREMENT_AT_011 = 0.11933
-TRANSFER_PRIOR_FLOOR = 0.119
+from .lymphoma_cart_transfer import TRANSFER_PRIOR_FLOOR  # M.171: ONE definition, derived from the prior, not a local copy.
 
 #: access = (brain:plasma) / (tumour:plasma). Both halves decide the row; only one has been read in full.
 NUMERATOR = {

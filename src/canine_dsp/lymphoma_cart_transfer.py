@@ -114,6 +114,45 @@ def crossover(ip: str, site: str, *, persistence: float = 0.4, lo: float = 0.02,
     return 0.5 * (lo + hi)
 
 
+#: M.171. THE ONE DEFINITION OF THE FLOOR EVERY CLOSURE ON THIS LINE IS GRADED AGAINST.
+#: It was written as ELEVEN SEPARATE LITERALS in eleven modules (nine as 0.119, two as 0.11900), so every guard
+#: compared a module against its own copy and a correction in one would have left the other ten reporting the old
+#: figure -- the separate-literals defect the project instruction names for exactly this kind of divisor.
+#: IT IS NOT A LITERAL AT ALL. It is the largest kill for which share_above is exactly 1.0, which is
+#: TRANSFER's lower bound times the human central case: 0.34 x 0.35. A requirement at or below it clears for
+#: EVERY admissible value of the transfer, which is what makes such a result a VERDICT and not a share.
+TRANSFER_PRIOR_FLOOR = TRANSFER["bounds"][0] * HUMAN_MODEL["central"]
+
+
+def the_floor_is_derived_from_the_prior_and_not_restated() -> bool:
+    """Guard: the floor IS the edge of the share-1.0 region, asserted by behaviour rather than by value.
+
+    Pinning 0.119 would assert what it equals; this asserts why it holds, so a change to either bound of the
+    transfer moves the floor and every module reading it, instead of leaving eleven stale copies behind.
+    """
+    f = TRANSFER_PRIOR_FLOOR
+    if share_above(f) != 1.0:
+        return False                      # at the floor the whole prior must clear
+    if share_above(f + 1e-6) >= 1.0:
+        return False                      # and just above it, it must not: that is what makes f the EDGE
+    return share_above(f - 1e-6) == 1.0   # and just below, still inside
+
+
+def no_module_keeps_its_own_copy_of_the_floor() -> bool:
+    """Guard: the floor is defined ONCE, here. Any module re-declaring it as a literal breaks this.
+
+    The durable half of the M.171 repair. Equalising eleven copies fixes today; this stops a twelfth being
+    written tomorrow, which is the failure mode -- they were all EQUAL when found, so nothing had broken yet
+    and nothing would have, until one of them was corrected alone.
+    """
+    import re as _re, pathlib as _pathlib
+    here = _pathlib.Path(__file__).parent
+    pat = _re.compile(r"^TRANSFER_PRIOR_FLOOR *= *[0-9]", _re.M)
+    offenders = [q.name for q in here.glob("lymphoma_*.py")
+                 if q.name != _pathlib.Path(__file__).name and pat.search(q.read_text())]
+    return not offenders
+
+
 def share_above(kill: float) -> float:
     """Prior mass of the transfer in which the dog's kill exceeds `kill`, integrated rather than sampled."""
     from scipy.stats import beta as _beta

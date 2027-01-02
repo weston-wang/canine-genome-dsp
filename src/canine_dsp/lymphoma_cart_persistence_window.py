@@ -106,7 +106,7 @@ now open AS AN INEQUALITY with a named threshold, a measured floor and a stated 
 """
 from __future__ import annotations
 
-TRANSFER_PRIOR_FLOOR = 0.119
+from .lymphoma_cart_transfer import TRANSFER_PRIOR_FLOOR  # M.171: ONE definition, derived from the prior, not a local copy.
 
 #: Floor = the best MEASURED canine figure. Ceiling = the human maximum the catalogue currently uses as a point.
 WINDOW_PRIOR = (50.0, 270.0)

@@ -88,7 +88,7 @@ against a number the evidence never asserted, which is what the B CNS re-score a
 
 from __future__ import annotations
 
-TRANSFER_PRIOR_FLOOR = 0.119
+from .lymphoma_cart_transfer import TRANSFER_PRIOR_FLOOR  # M.171: ONE definition, derived from the prior, not a local copy.
 CANINE_CENSORED_FLOOR_DAYS = 50.0
 
 CUMULATIVE_DOSE_LIMITS = {

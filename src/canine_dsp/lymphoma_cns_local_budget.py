@@ -73,7 +73,7 @@ MARKER_FREE_NON_GATED_CNS_ACCESSING = 8
 #: Radiation added to the affordable programme: the kill side closes.
 REQUIREMENT_WITH_RADIATION = {"none": 0.11933, "craniospinal": 0.10814,
                               "tbi_transplant": 0.09831, "both": 0.08285}
-TRANSFER_PRIOR_FLOOR = 0.119
+from .lymphoma_cart_transfer import TRANSFER_PRIOR_FLOOR  # M.171: ONE definition, derived from the prior, not a local copy.
 
 #: And the toxicity side does not, on one axis, at any dose.
 CNS_LOCAL_BY_RT_DOSE = {0.00: 0.969, 0.10: 1.055, 0.25: 1.213, 0.30: 1.266,
