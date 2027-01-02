@@ -71,8 +71,19 @@ def test_the_three_readers_are_still_the_only_ones():
     for path in sorted(SRC.glob("hsa_*.py")):
         tree = ast.parse(path.read_text())
         for node in ast.walk(tree):
+            # 2027-01-02, A STRENGTHENING RATHER THAN A RELAXATION: the walk counted
+            # SUBSCRIPT NODES without distinguishing a read from a write, so
+            # `out["grade"] = ...` counted as a READER of a grade field. The census is named
+            # readers_of_any_grade_field and means exactly that. It happened to be right at 8
+            # only because nothing on this line had ever WRITTEN such a key; P88's two entries
+            # write one each and the count went to 10 with no reader added. Filtering on
+            # ast.Load leaves the eight reads untouched -- verified by enumerating both sets,
+            # reads 8 and writes exactly those 2 -- and makes the guard mean what its name
+            # says. A writer that is not also a reader cannot discount a number from a grade,
+            # which is the thing this census exists to keep at zero.
             if isinstance(node, ast.Subscript) and isinstance(node.slice, ast.Constant) \
                     and isinstance(node.slice.value, str) \
+                    and isinstance(node.ctx, ast.Load) \
                     and node.slice.value.startswith(prefixes):
                 hits.append(f"{path.name}:{node.lineno}")
     assert len(hits) == fc.CONSUMERS["readers_of_any_grade_field_in_41_modules"], sorted(hits)
