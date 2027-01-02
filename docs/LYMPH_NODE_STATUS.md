@@ -10006,3 +10006,54 @@ fresh marrow allowance is a finding about biology — it is this model's stated 
 and whether a newly engrafted marrow really tolerates a full fresh allowance of suppression is a question the rule
 assumes rather than answers. Recorded as the assumption it is. The mortality gate is a separate computation and was
 not exercised here.
+
+## M.230 -- the CDK repair read in full: the suppression is transient, the fix is in the same paper, and the mechanism is contested
+
+Row open at M.147, open now. Nothing scored. According to PubMed, read in full: PMC3784060 / PMID 23949430
+([DOI](https://doi.org/10.1007/s00280-013-2249-z)), Gojo et al., phase II, NCT00798213, 20 patients with
+relapsed/refractory acute leukaemia. Reached because M.229 redirected the question from marrow harm to immune harm;
+the body gave neither.
+
+**The load-bearing finding, and it is unfavourable.** MCL-1 fell in all four PBMC specimens 4 h after a 2-hour
+infusion, by 34–76%, with PARP cleavage — and **returned to baseline by 24 h, "indicating that the surviving cells
+were able to recover."** M.222 established this row is lost to a survivor, and M.223 offered a CDK inhibitor as the
+repair for the MCL-1 those survivors raise. A repair whose effect is gone within a day is a **schedule** problem, not
+an agent problem: it lands on the duty term, not the potency term.
+
+**The fix is in the same paper, and it is delivery.** Prolonged exposure of ≥24 h at ≤200 nM — far below the >4,000 nM
+Cmax of the bolus — gave "more profound and persistent" MCL-1 suppression and better kill. Human continuous-infusion
+exposures are quoted at 200–1,031 nM over 8 h and **82.3–184 nM over 24 h**, against a measured 24-hour IC50 of
+**8–17 nM** on six primary samples. So a continuous infusion holds 5–10× the measured IC50 for a full day at the
+bottom of its dose range. That is an inequality in measured human exposure against measured potency. **Its potency
+half is measured in the wrong cell state** — 24-hour WST-1 on proliferating blasts, while this row's binding lineage
+is non-dividing — which has to be said rather than absorbed.
+
+**A conflict with M.223 that is not resolved, and it cuts against where M.229 pointed.** M.223 recorded CDK2
+phosphorylating and *stabilising* MCL-1, with mRNA unchanged. This paper attributes the drop to **CDK9** and
+transcriptional repression, and found the CDK1/2 readout inconsistent — "at least in some leukemias, the primary
+target of dinaciclib activity may not be CDK1/2." If the MCL-1 drop is CDK9-driven, **a CDK2-selective agent does not
+reproduce it**, and M.229's preference for a selective agent is not settled. Recorded open. Both mechanisms do agree
+on the one thing that made the class worth pursuing: neither needs the cell to divide.
+
+**The harm table, and the reading that would refuse it stated first.** Grade ≥3 bacteremia 2/20 and pneumonia 2/20 is
+a 20% serious infection rate, a load of 0.60 against M.229's measured immune bar of 0.12–0.15 — **on a face-value
+transfer the repair is refused outright.** That transfer is not admissible as it stands: the cohort is
+relapsed/refractory acute leukaemia, 85% aged 60+, 80% refractory, median marrow blasts 54%, and the paper itself
+says haematologic toxicity is "difficult to assess in a leukemia patient population" because the disease causes the
+cytopenia that causes the infection. It is a ceiling for a debulked animal, not its rate, and a defensible rate has
+**not** been derived. Tumour lysis is burden-dependent in the same way — half the cohort had a TLS abnormality,
+median circulating blasts 627 × 10⁶/L, and the one death "had evidence of TLS even before treatment" with chronic
+renal insufficiency — and this line's entry condition is after debulking at 1e8 cells. That is a statement about the
+stratum, not a discount of the figure. **The one treatment death, 1/20, belongs to the mortality gate, which M.229
+explicitly did not exercise. It is owed.**
+
+**Second item running against the repair, in the right lineage.** The discussion records that MCL-1 fell in CLL
+patients too but "Mcl-1 modulation was not found to correlate with response." CLL is B-lymphoid — this line's lineage,
+and the lineage M.223's synergy evidence came from. The readout the repair is built on has been measured against
+outcome in the right lineage and did not track it. Not a refutation: a marker can move without being rate-limiting,
+and those were unselected patients rather than the BCL-xL-dependent stratum. References 37 and 38 are unread and now
+owed.
+
+Not claimed: that the repair works, fails or is scored; nothing entered the catalogue and no kill or harm term moved.
+Nor that continuous infusion is available here — a systemic 24-hour infusion is a route with its own procedural
+charge, and this line's rule is that a continuous route is charged exactly as a drug.
