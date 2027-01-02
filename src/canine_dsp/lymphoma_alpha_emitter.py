@@ -99,3 +99,57 @@ def the_substitution_is_scoped_and_the_candidate_carries_its_reason() -> bool:
     if "the target, not the particle" not in w["WHAT_WOULD_MAKE_IT_WORK_AND_IT_IS_A_REAL_FORWARD_ITEM"]:
         return False
     return "sits inside any plausible bracket" in THE_CELL_FRACTION_IS_BRACKETED["what_can_be_bounded"].lower()
+
+
+# M.190. THE FORWARD ITEM NAMED, WITH TWO CANDIDATE TARGET CLASSES, AND NEITHER IS SCORED.
+# The standing rule: an option filed out for having no measurement is NOT excluded, it is UNSCORED. So the
+# target M.189 asks for is written down with what exists behind each candidate, rather than left as a wish.
+A_TARGET_NOT_CARRIED_BY_NORMAL_B_CELLS = {
+    "why_this_is_the_right_search": (
+        "The whole of M.189's refusal is that CD19 and CD20 are pan-B, so the intraventricular agent's "
+        "CNS_LOCAL load is its own on-target mechanism and survives any payload. A target absent from normal B "
+        "cells removes that load rather than reducing it, which would free the axis M.157 measured at 97% spent "
+        "-- and the alpha emitter's no-exponent, no-access-ratio kill then becomes usable on this row."),
+    "candidate_1_ROR1": {
+        "premise": "an oncofetal receptor tyrosine kinase, expressed on human CLL and mantle-cell lymphoma and "
+                   "ABSENT from normal adult B cells, which is exactly the property required.",
+        "THE_CANINE_EVIDENCE_IS_NIL": "A PubMed search for ROR1 with dog or canine returns ONE record, PMID "
+                                      "3032205 from 1987, which predates the gene's characterisation and is "
+                                      "not about it. SO NOBODY HAS LOOKED IN THE DOG -- not a negative result, "
+                                      "an absent one.",
+        "status": "UNSCORED, not excluded. What it needs is a transfer argument for conservation of the "
+                  "expression pattern across mammals, which is a weaker thing to transfer than a rate because "
+                  "it is a presence/absence claim about a lineage marker. NOT ATTEMPTED HERE.",
+    },
+    "candidate_2_THE_CLONAL_IDIOTYPE_and_it_is_stronger_on_availability": {
+        "premise": "the tumour's own rearranged immunoglobulin is BY DEFINITION unique to the clone, so it is "
+                   "carried by no normal B cell at all. The pan-B problem cannot arise, by construction rather "
+                   "than by measurement -- which is the form of argument the proof standard asks for.",
+        "it_is_already_identifiable_in_dogs_today": (
+            "PCR for antigen receptor rearrangement (PARR) is routine canine diagnostics and appears as a "
+            "confirmatory method in PMID 42575081. So the sequence that defines the target is obtainable per "
+            "dog with an existing assay."),
+        "THE_COST_IS_PER_DOG_MANUFACTURE": (
+            "An idiotype-directed binder must be made for each patient. That is the SAME position this line "
+            "already accepts for its tandem CAR-T (canine binder, [buildable]), so it is not a new class of "
+            "objection here -- but it is a real one and it is stated.",),
+        "status": "UNSCORED, not excluded. No kill rate, no load, no canine construct.",
+    },
+    "WHAT_IS_NOT_CLAIMED": (
+        "Neither candidate is on the forward track as a closer. Nothing here changes the B CNS row, which was "
+        "open at M.147 and is open now. What M.189 and M.190 together produce is a REASON the alpha class was "
+        "dropped and a NAMED direction that would revive it -- which under the standing rule is what a dropped "
+        "candidate must carry, and is not the same thing as progress in the medicine."),
+}
+
+
+def the_forward_targets_are_recorded_as_unscored_rather_than_excluded_or_claimed() -> bool:
+    """Guard: both candidates must stay UNSCORED -- neither quietly promoted to the forward track as a closer,
+    nor dropped for lacking canine data, which rule 13 forbids."""
+    d = A_TARGET_NOT_CARRIED_BY_NORMAL_B_CELLS
+    for k in ("candidate_1_ROR1", "candidate_2_THE_CLONAL_IDIOTYPE_and_it_is_stronger_on_availability"):
+        if "UNSCORED, not excluded" not in d[k]["status"]:
+            return False
+    if "an absent one" not in d["candidate_1_ROR1"]["THE_CANINE_EVIDENCE_IS_NIL"]:
+        return False
+    return "is not the same thing as progress in the medicine" in d["WHAT_IS_NOT_CLAIMED"]

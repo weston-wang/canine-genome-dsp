@@ -7983,3 +7983,35 @@ records that "residual **non-neoplastic** T and B-cells were also immunolabeled"
 the **target** and not the payload, and cannot be engineered away at CD20.
 **The forward item this leaves is a target not carried by normal B cells**, which is a different search from a
 better isotope. The alpha class is dropped from this row carrying that reason — the target, not the particle.
+
+## M.190 -- the forward item named, two candidate target classes, neither scored
+
+ROW STATE: B CNS open at M.147, open now.
+
+The standing rule says an option filed out for having no measurement is **not excluded, it is unscored** — so
+the target M.189 asks for is written down rather than left as a wish. Why this is the right search: the whole
+of M.189's refusal is that CD19 and CD20 are pan-B, so the intraventricular agent's CNS_LOCAL load is its own
+on-target mechanism and survives any payload. A target absent from normal B cells **removes** that load rather
+than reducing it, freeing the axis M.157 measured at 97% spent — and the alpha emitter's no-exponent,
+no-access-ratio kill then becomes usable here.
+
+**ROR1.** An oncofetal receptor tyrosine kinase, expressed on human CLL and mantle-cell lymphoma and absent
+from normal adult B cells — exactly the property required. According to PubMed, a search for ROR1 with dog or
+canine returns **one** record, PMID 3032205 from 1987, which predates the gene's characterisation and is not
+about it. **Nobody has looked in the dog** — an absent result, not a negative one. UNSCORED, not excluded. What
+it needs is a transfer argument for conservation of the expression pattern across mammals, which is a weaker
+thing to transfer than a rate because it is a presence/absence claim about a lineage marker. Not attempted.
+
+**The clonal idiotype, and it is stronger on availability.** The tumour's own rearranged immunoglobulin is by
+definition unique to the clone, so it is carried by no normal B cell at all — the pan-B problem cannot arise
+*by construction* rather than by measurement, which is the form the proof standard asks for. It is already
+identifiable in dogs today: PCR for antigen receptor rearrangement is routine canine diagnostics and appears as
+a confirmatory method in PMID 42575081, so the sequence defining the target is obtainable per dog with an
+existing assay. The cost is per-dog manufacture — the same position this line already accepts for its tandem
+CAR-T, so not a new class of objection, but stated. UNSCORED, not excluded: no kill rate, no load, no canine
+construct.
+
+**What is not claimed:** neither candidate is on the forward track as a closer, and nothing here changes the
+row. What M.189 and M.190 produce together is a *reason* the alpha class was dropped and a *named direction*
+that would revive it — which is what a dropped candidate must carry, and is not the same thing as progress in
+the medicine.
