@@ -182,6 +182,7 @@ _M146_GUARD = (
 )
 
 DECLARED = {
+    "the_withdrawal_and_the_missing_axis_both_stand": _M146_GUARD,
     "the_refuted_mechanism_is_recorded_as_refuted_and_the_adverse_half_is_present": _M146_GUARD,
     "the_depletion_depth_is_the_binding_question_and_is_unanswered": _M146_GUARD,
     "the_metabolic_gap_is_recorded_as_a_gap_and_nothing_is_scored_on_it": _M146_GUARD,

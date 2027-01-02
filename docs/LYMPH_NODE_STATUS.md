@@ -7771,3 +7771,48 @@ construct explanation for THIS paper while leaving it standing for the canine du
 TP53 rate; **the immune-axis interaction, which may be the thing that refuses this**; the prednisolone
 antagonism; and M.182's open question of whether the ledger carries a pancreatic or hepatic axis at all. Two of
 those five can make the row WORSE, so scoring before they are priced would be the M.150 shape.
+
+## M.185 -- pricing M.184's two adverse interactions from the store. One of them is withdrawn, and a third thing is missing.
+
+ROW STATE: B CNS open at M.147, open now. Stored as `lymphoma_asparaginase_accounting.py`, 1 guard.
+
+**(1) THE PREDNISOLONE ANTAGONISM IS WITHDRAWN, ONE SECTION AFTER I RECORDED IT.** Searched every stored
+programme for a prednisolone entry: **none, on any of the four rows**. M.184 asserted "this row's programme
+contains prednisolone" from M.164's note that `lymphoma_grounded` uses `a.access < 1.0` as a sentinel for the
+CNS variants of prednisolone and venetoclax — which says prednisolone is in the **catalogue**, not that any
+programme gives it. A catalogue entry is not a programme entry. Recorded rather than deleted, as a **condition
+on the pool**: it goes live the moment prednisolone enters a programme that also gives an autophagy inhibitor,
+which is plausible since it is standard in canine induction. The process point is rule 20(e) — M.184 asserted a
+programme's membership from my own record in the same section that praised rule 18(a) for making a favourable
+finding read its source. **A programme's membership is an input.**
+
+**(2) THE STRUCTURAL POINT, AND IT IS THE STRONGEST FRAMING THIS CANDIDATE HAS.** Three of the four stored
+programmes already give hydroxychloroquine at dose 1.0 (B systemic, T systemic, T CNS); the B CNS dict is the
+one that does not, and M.153 established the closer is *added* to that row when scored. **So the scored B CNS
+programme already contains the autophagy inhibitor.** Adding asparaginase introduces no new inhibitor and pays
+for none — it supplies the metabolic stress that makes autophagy inhibition lethal. Takahashi's synergy is
+between exactly those two halves, and **this row has been giving one of them alone**, which is the arm their
+figure 3c shows "remained viable and continued to slowly proliferate". Under M.181's result that the row is out
+of budget on every axis a lymphoma agent normally loads, a candidate that completes a pair already half
+paid-for is the only shape that can fit. **It establishes nothing about magnitude** — the combination index is
+in human B-precursor ALL lines and no canine rate for the pair exists. Structure, not size.
+
+**(3) THERE IS NO PANCREATIC AXIS, WHICH ANSWERS M.182 ITEM (3) AND ANSWERS IT AGAINST THE DRUG.** The `Organ`
+enum has sixteen members — MARROW, GI, HEPATIC, CARDIAC, RENAL, PULMONARY, BLADDER, PERIPHERAL_NERVE,
+CNS_LOCAL, STEROID_CLASS, IMMUNE_MEDIATED, OCULAR, SKIN, ENDOCRINE, PROCEDURAL, NONE — and **pancreas is not
+among them**, while asparaginase's single most characteristic dose-limiting toxicity is pancreatitis. This is
+the M.119 defect and `core/lymphoma_toxicity.py` already names it in its own comment on ENDOCRINE: "the organ
+census found a MEASURED canine harm with no column to carry it ... **an agent the programme gives with no axis
+for its named injury is charged nothing, and nothing in the model ever asks**." So precedent and repair are
+both on the record. **The direction is unfavourable to the candidate, which is why it matters**: scoring
+asparaginase today would charge its worst harm zero and flatter the verdict by exactly that. Nothing may be
+scored until the axis exists with a derived budget fraction; the same comment notes a new enum member is inert
+until something loads it, so adding it cannot disturb an existing row. Per the standing rule that harm is
+charged to the organ injured, the primary load then belongs on the pancreatic axis and the immune suppression
+becomes a **secondary** fraction — so whether the row survives turns on the secondary fraction against
+M.181's 0.044 of IMMUNE_MEDIATED headroom, not on the primary one.
+
+**BEFORE ANYTHING IS SCORED:** a PANCREATIC axis with a derived fraction; asparaginase's secondary immune
+fraction against 0.044; an outcome-calibrated canine kill rate for **the pair** — and per rule 21(c) the
+combination index is an OUTCOME already embedding both agents, so it may not be multiplied by a separate
+per-agent rate; and the canine TP53 rate for M.184's stratum.
