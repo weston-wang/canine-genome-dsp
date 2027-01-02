@@ -8206,3 +8206,176 @@ Kp,uu inside the measured bounds the binding unknown is psi alone, and psi is a 
 deposit: the remaining question is about the disease rather than about the pharmacy.** That is the
 opposite of where this row sat before P49. Required psi at the measured bounds: olaparib 0.011–0.028,
 veliparib 0.019–0.050 across strata and fractionations.
+
+---
+
+## 2027-01-02 — The four residuals, closed against measurements (P56–P59)
+
+The relay named four residuals. Three of them turned out to be **quantities that had already been
+measured**, and the fourth was **a figure this branch had been reading off the wrong column of its
+own source for weeks**. One open-access paper and one public-domain dataset answer all four.
+
+**Sources, both read in full.** Groseclose, Barry, Alsaid et al., *Scientific Reports* 15:33670,
+29 September 2025, doi 10.1038/s41598-025-18255-9 — open access, both halves read; funded by GSK.
+And the per-case Ki-67 dataset behind PMID 38214328: doi 10.6092/unibo/amsacta/7916, CC0.
+
+### P59. The cycling share was a count read as a percentage. UNFAVOURABLE, APPLIED.
+
+This branch carried "Ki-67 median 51% in 31 canine splenic tumours of this type" as **separate
+literals in four modules** (`hsa_proofs` P17 and P55, `hsa_input_ledger`, `hsa_reapproach`'s
+birth-and-death extinction) and in `docs/SPLEEN_STATUS.md` in four places. The deposited data has
+**two columns**: a grid score (positive nuclei in an optical grid at 40×, median 51.4, **range
+5.5–148**) and the Ki-67 index proper (per cent of positive cells, minimum 1000 counted).
+
+**51.4 is the median of the grid count.** The index median is **26.0%**, range 8.2–55.2.
+
+The tell was available without the data: a count reaching 148 cannot be a percentage. No guard
+caught it because the abstract carries neither median, so every guard compared a module against the
+same wrong literal — the denominator rule in its exact form.
+
+Now single-sourced at `hsa_proofs.KI67_INDEX_PER_CASE`, with `cycling_share_draw` resampling the 31
+measured indices. No prior shape invented. Transferred from primary to deposit as a **ceiling**,
+which is the unfavourable direction here.
+
+**Direction and consequence.** A lower cycling share means a smaller R_mech and a **harder**
+delivery requirement. R_mech's bound falls 1.280 → **1.221**. Ten stored figures moved, all against
+the programme; the report-versus-store guard caught every one. It also **withdraws P17's reported
+crossing of the 1.27 impossibility floor** — nothing rested on it, because P17's verdict always
+turned on R*(1 fraction) = 1.366 and the floor was never the criterion.
+
+**And it withdraws my own correction of the previous session.** P55's "the dead corner needs three
+conditions, not two" was right on the figure it had, and on the measured indices the corner closes
+nothing again. But it now misses by **0.59%**, so the two-versus-three question is decided by the
+third decimal place of the cycling share and **is not to be reported either way**. What is robust is
+the statement that does not depend on the margin: no molecule for which a measurement exists stands
+in the corner at all. *A correction inherits every error in the figure it is computed from — audit
+the inputs before re-grading the conclusions.*
+
+### P57. ψ was never the quantity. The ratio is measured directly.
+
+ψ was swept U(0.05, 1.0) because nobody had measured it. It was a **parameterisation of R_deliv**,
+the tumour-to-normal-brain ratio — and that ratio is measured end to end, in the same animals, at
+the same plasma level, for this exact molecule: **olaparib 309 ng/g in orthotopic tumour against
+76 ng/g in contralateral normal brain at 2 h, n = 9** → **4.07**.
+
+Against a requirement of **1.251** at the worst cell. Roughly three times over.
+
+**This line already held the figure and had filed it correctly.** P17 quarantined "3.0 vs
+0.71 µmol/L brain tumour vs normal mouse brain, ratio 4.2" as belonging to a *different stratum*,
+because it came from an orthotopic xenograft — a disrupted, enhancing lesion. **P49 moved this row
+into that stratum.** So this is already covered, not a finding; the new paper's independent 4.07
+confirms the quarantined 4.2.
+
+**The one real residual, stated exactly.** The measured ratio is of **total** concentrations; the
+paper states tumour unbound fraction was not measured. Closure needs
+`R_total × (fu_normal/fu_tumour) ≥ R*/R_mech`, so the row fails **if and only if tumour tissue binds
+olaparib more avidly than normal brain by more than 3.25-fold**. Brain parenchyma is the more
+lipid-rich tissue, which pushes that ratio down, so the direction is not free — stated as a
+direction and a bound, not as a measurement.
+
+### P58. The mouse-to-dog pump transfer: measured in two species, not swept blind.
+
+Olaparib's **unbound** normal-brain ratio is measured at **0.022 (mouse)** and **0.026 (rhesus
+macaque)** — each from measured unbound fractions in both compartments. Two phylogenetically distant
+species with different P-glycoprotein, **agreeing to within 1.18×**. That is an empirical bound on
+species variation, which a blind prior could not supply.
+
+The requirement is Kp,uu ≤ **0.1637** at the worst cell. **The row holds for every canine value up
+to 6.4× the macaque measurement**, against an observed mammalian spread of 1.18×. The prior
+U(1, 20) was built to be punitive, so its 0.285 share measures the arbitrariness of the upper
+endpoint and nothing about a dog — **the verdict is the crossing, not the share.**
+
+This **supersedes P53's 0.1235 bound** (from a knockout efflux factor) with a direct measurement
+4.8× below it. The bounding method stays on the record; the number it produced is retired, and
+veliparib leaves the shelf because the question it answered is now answered by a measurement.
+
+**The inversion, as a measurement.** The study is GSK-funded and concludes that niraparib reaches
+brain and olaparib does not. This row wants the agent **excluded** from normal brain, so niraparib's
+macaque Kp,uu of **0.313** disqualifies it here. *The figure carrying this row is the one its
+sponsor presents as a weakness.*
+
+### P56. Which requirements the barrier argument actually reaches — and an error it found in P53.
+
+Three outcomes, not two: **governed**, **not governed** (the finding is about a different term), and
+**never needed** (the row closed without it).
+
+**P53 was wrong about the repair-kinase inhibitor.** It read: "excluded by its own mechanism…
+whatever its Kp,uu." But P8's 1.2 caps **R_mech, not R**, and since P11 R = R_mech × R_deliv. So it
+needs only R_deliv ≥ 1.366/1.2 = **1.138**, against the PARP inhibitor's **1.119** on the same axis —
+comparable, and the repair kinase's is the easier of the two. **The argument does reach it, and
+favourably.** It moves from *excluded by mechanism* to *forward and unmeasured*, which is a worse
+place to be scored from and an honester one. The phrase "whatever its Kp,uu" was the tell: a
+sentence calling a quantity irrelevant, written in the session that made that quantity the handle.
+
+**Not governed:** the hypoxic-cell sensitiser. P36's R ≤ 1 is a ceiling on the **effect** — a perfect
+sensitiser only returns survival to the oxic reading, and the clonogenic anchor (Maeda 2016, PMID
+27257868) was measured under air, so the oxic reading is already in the model. No dose lifts
+arithmetic. Correctly excluded. **Never needed:** the p53-lost case, where R_mech is already 1.9–3.0.
+
+### What this does and does not do
+
+**The delivery axis has stopped being the binding one on the brain row.** Untouched: P1's 3.747-log
+ceiling and the sensitised course's gut-and-mouth budget. The agent is still forward for this
+disease, and the in-hand count does not move.
+
+### P60. The two unscored candidates, scored — and the row is worse than P53 reported
+
+An item filed out for having no measurement is **unscored, not excluded**. Both are now scored.
+
+**The repair-kinase inhibitor had a measurement, on this branch, in the module next door.** P53 and
+P56 both said there is no brain-efflux figure for it in any species on this record. That is **false**:
+`hsa_reapproach.RADIOSENSITISER` quotes it twice — unbound brain-to-blood **0.04 in mice, 0.33 in
+macaques, not a human pump substrate** (Durant 2018, PMID 29938225, doi 10.1126/sciadv.aat1719). The
+rule against calling a figure missing without searching the whole branch failed on a file in the
+same package.
+
+Scored against the requirement of Kp,uu ≤ 0.1663 (R_mech max) / 0.1155 (median): the mouse value
+passes, **the macaque value misses by 2.0× and 2.9×**. The direction for a dog is unfavourable and
+stated: the molecule was *selected* for brain penetration and is not a human efflux substrate, so
+the dog sits nearer the macaque. Reading the mouse end would be reading at a bound — and the mouse
+is the species the paper itself calls unrepresentative. **DISQUALIFIED ON DELIVERY.**
+
+This **corrects P56 in the same breath**, and is reported as one item rather than two corrections
+because the second was found before the first was sent. P56's arithmetic stands (P8's 1.2 caps
+R_mech, not R, so the mechanism argument does not exclude this agent); its conclusion that the agent
+is *forward and unmeasured* does not. It is **measured and disqualified**, on a different axis and
+with better evidence.
+
+**The mirror of the olaparib result.** Olaparib qualifies because it is kept out of normal brain;
+this agent is disqualified because it was built to get in. Same property, opposite sign, and **both
+measured rather than argued** — which is the strongest form this row's selectivity claim takes.
+
+**The demethylase inhibitor** has no measured value anywhere. Scored as a labelled class transfer,
+log-uniform on (0.01, 1.0) with the upper end the physical ceiling. **Undecided on delivery**, with
+the failure region stated exactly as Kp,uu > 0.1663. Not excluded and not a closer. It has no
+measured end to be read at, so the honest position is a threshold and no value.
+
+**What this does to the shelf — and it is worse than P53 reported.** Of the four agents whose value
+is a differential with the radiation, the repair kinase is disqualified on measured delivery, the
+demethylase inhibitor is undecided with nothing anywhere, and end-joining inhibitors share the
+repair kinase's problem by construction. **The row has exactly one candidate with a measurement
+behind it, and a row with one closer is one correction from opening.**
+
+### The reporting gate (`hsa_report_gate.py`)
+
+Wes, 2027-01-02: *"Look at your own chat history, there way too much back and forth where you report
+something and then withdraw. Fix it"*.
+
+Eight figures reported and then taken back in under three days, censused in `THE_WITHDRAWALS`. Six
+are real defects; two are not, and counting those would teach "report less" rather than "grade what
+you report". **Of the real defects, only one came from a source not being read.** The rest were
+figures the code had *already graded* — as a class assumption, a borrowed bound, or an outright
+definition — and that were reported without the grade. The grading vocabulary lives in the store and
+the report flattened it.
+
+Five conditions, run by the suite: read in full at its source; which end of its range and why; which
+state and species; read from the store by the function computing the verdict; the guards that could
+contradict it executed. An ungraded figure **raises** rather than passing. Six figures pass; four are
+provisional and the gate **names each and the condition it fails**, because an omitted item reads as
+a passing one.
+
+**The condition the other four miss.** Three withdrawals were conclusions computed correctly from an
+unaudited input — each figure passed on its own terms. A per-figure gate cannot catch that, because
+it is a property of the *order of work*: before re-grading a conclusion, list its inputs and confirm
+each has been read at source **in this pass**. The census keeps the four withdrawals the gate would
+not have prevented, so it cannot flatter itself.

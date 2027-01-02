@@ -358,11 +358,20 @@ GROWTH_EVIDENCE = {
         "implied_per_day": "0.014 to 0.26, centre about 0.10",
     },
     "in_the_dog_proliferation_index": {
-        "what": "Ki-67 labelling index in 31 canine splenic tumours of this type: median 51%, "
-                "mitotic count median 15 (Brigandi 2024, PMID 38214328).",
-        "extrapolation": "half the cells are in cycle. Gross birth rate = ln(1 + 0.51) / cycle time, "
-                         "so 0.10 to 0.21 per day for a 2 to 4 day cycle, before cell loss. An upper "
-                         "limit on net growth, and it says this is a fast tumour.",
+        "what": "Ki-67 labelling index in 31 canine splenic tumours of this type: median 26.0%, "
+                "range 8.2-55.2, n = 31 (Brigandi 2024, PMID 38214328; per-case data "
+                "doi 10.6092/unibo/amsacta/7916, CC0, READ PER CASE).",
+        "CORRECTED": "this entry read 'median 51%' until P59. 51.4 is the median of the dataset's "
+                     "GRID COUNT column (positive nuclei in an optical grid at 40x, range 5.5-148, "
+                     "so not a percentage at all), not of the Ki-67 INDEX. The index median is "
+                     "26.0%. Single-sourced now at hsa_proofs.KI67_INDEX_PER_CASE; this entry is "
+                     "prose and must agree with it.",
+        "extrapolation": "about a quarter of the cells are in cycle. Gross birth rate = "
+                         "ln(1 + 0.26) / cycle time, so 0.058 to 0.116 per day for a 2 to 4 day "
+                         "cycle, before cell loss. An upper limit on net growth. NOTE THE "
+                         "DIRECTION: the corrected figure makes this tumour LESS fast on this "
+                         "anchor than the branch had it, which is an unfavourable correction to "
+                         "every row whose kill scales with division.",
     },
     "dog_tumour_in_mice": {
         "what": "canine tumorgrafts: 50-100 to 1000 mm3 in 21 days, 0.110-0.143/day (Andersen 2015, "

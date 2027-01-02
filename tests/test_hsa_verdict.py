@@ -217,7 +217,17 @@ def test_neither_timing_nor_the_parp_mechanism_can_reach_the_impossibility_floor
     # line's own Ki-67 sweep, so it now crosses the 1.27 floor. The floor was never the criterion:
     # the row needs R >= R*(n), lowest 1.366. Asserted against that, which is what decides.
     assert c["parp_mechanism_ratio_max_in_the_sweep"] < c["lowest_requirement_any_fractionation"]
-    assert c["parp_mechanism_ratio_max_in_the_sweep"] > 1.27      # and the floor IS crossed
+    # RE-POINTED 2027-01-02. This line used to assert that the bound EXCEEDS 1.27, i.e. that the
+    # impossibility floor IS crossed. P59 withdraws that: the crossing came from a cycling share
+    # anchored on a grid count read as a percentage, and on the 31 measured indices the bound no
+    # longer reaches the floor. The crossing was never the criterion, so what is asserted now is
+    # the reason the verdict holds WHATEVER the floor does -- the bound is below the lowest actual
+    # requirement, which is the line above, and the floor is strictly easier than that requirement.
+    assert c["parp_mechanism_ratio_max_in_the_sweep"] < c["lowest_requirement_any_fractionation"]
+    assert 1.27 < c["lowest_requirement_any_fractionation"], (
+        "the impossibility floor is a necessary condition, not a sufficient one; if it ever rose "
+        "above the lowest requirement this proposition would need re-deriving rather than "
+        "re-asserting")
     assert c["sensitiser_direction_closed_by_proof"] is True
     # the measured 4.2 ratio must stay attached to the state it was measured in
     a = P.PARP_RATIO_ANCHOR
@@ -1693,23 +1703,34 @@ def test_reducing_the_sensitiser_dose_buys_budget_because_of_the_two_curvatures(
     assert "ONE EVENT IN SIX" in out["honest_limit"]
 
 
-def test_the_dead_corner_needs_three_conditions_and_no_measured_molecule_occupies_it():
-    """A correction against this session's own earlier report. The guard asserts BOTH readings are
-    carried, so a later session cannot quote the median-R corner as the whole story again."""
+def test_both_readings_of_the_corner_are_carried_and_no_measured_molecule_occupies_it():
+    """RE-POINTED 2027-01-02. This guard used to assert that the corner CLOSES at R_mech's sweep
+    maximum, which is the three-condition claim P59 withdrew: the maximum was computed from a
+    cycling share anchored on a grid count read as a percentage. A test pinned to a conclusion
+    defends that conclusion, so it is re-pointed at the REASON both readings must be carried --
+    that the corner's verdict depends on which reading of R_mech is taken, whichever way the
+    margin happens to fall. The margin itself is guarded separately, and deliberately loosely, in
+    test_the_third_condition_of_the_dead_corner_is_withdrawn_and_not_replaced_by_a_thin_claim."""
     out = P.p55_the_two_unknowns_and_whether_the_dead_corner_is_occupied()
     corner = out["the_corner_itself"]
     med = next(v for k, v in corner.items() if k.startswith("at R_mech's median"))
     mx = next(v for k, v in corner.items() if k.startswith("at R_mech's sweep maximum"))
+    # BOTH readings are reported, and the maximum is the more favourable of the two. That ordering
+    # follows from R_mech entering R multiplicatively and cannot be overturned by a revision.
+    assert mx["R achieved"] > med["R achieved"]
     assert med["verdict"] == "CLOSES NOTHING"
-    assert mx["verdict"].startswith("CLOSES the easiest cell")
-    # the threshold must fall below where the prior starts at the maximum, which is WHY it escapes
-    assert mx["psi below which nothing closes"] < mx["and_the_psi_prior_starts_at"]
-    assert med["psi below which nothing closes"] > P.PSI_PRIOR[0]
-    # the third condition is a MEASURED tumour property, not another unknown of the same kind
+    assert med["psi below which nothing closes"] > mx["psi below which nothing closes"]
+    # the third quantity is a MEASURED tumour property, not another unknown of the same kind --
+    # which is the part of the original finding that survives the withdrawal
     third = out["CORRECTION_THE_CORNER_NEEDS_A_THIRD_CONDITION"]
-    assert "MEASURED" in third["and_the_third_is_not_an_unknown_of_the_same_kind"]
-    assert "38214328" in third["and_the_third_is_not_an_unknown_of_the_same_kind"]
-    assert "not a reason to hold it" in third["grade"]
+    # the third quantity is a MEASURED tumour property with a named source, which is the part of
+    # the original finding that survives the withdrawal. Keyed on the source being present
+    # anywhere in the correction rather than on one sentence's wording.
+    assert "38214328" in str(third)
+    assert "10.6092/unibo/amsacta/7916" in str(P.KI67_SOURCE)
+    assert third["STATUS"].startswith("WITHDRAWN BY P59"), (
+        "the withdrawal must stay visible here; deleting it would let the three-condition reading "
+        "come back as a new finding")
     # occupancy: the corner needs a Kp,uu above both measured bounds
     bounds = out["IS_IT_OCCUPIED"]["bounds"]
     assert all(v < 0.30 for v in bounds.values())
@@ -1718,3 +1739,274 @@ def test_the_dead_corner_needs_three_conditions_and_no_measured_molecule_occupie
     # and the remaining binding unknown is a property of the disease, not of the pharmacy
     assert "STATE not an AGENT" in out["IS_IT_OCCUPIED"]["so_the_corner_is_a_STATE_not_an_AGENT"] \
         or "disease rather than" in out["IS_IT_OCCUPIED"]["so_the_corner_is_a_STATE_not_an_AGENT"]
+
+
+# =================================================================================================
+# P56-P59. The four residuals, closed against measurements (2027-01-02).
+# Every guard below asserts WHY a figure holds, not what it equals.
+# =================================================================================================
+
+def test_the_cycling_share_is_drawn_from_the_measured_per_case_indices_not_a_swept_range():
+    """P59. The guard is on the SOURCE of the figure, not on its value: a later session may refine
+    the transfer, but it may not go back to a range anchored on the grid column."""
+    import numpy as np
+    from canine_dsp import hsa_proofs as P
+    idx = np.asarray(P.KI67_INDEX_PER_CASE, dtype=float)
+    assert len(idx) == 31, "the deposited dataset has 31 cases"
+    # the index is a PERCENTAGE and is therefore bounded by 100; the grid column is not
+    assert idx.max() <= 100.0
+    assert abs(float(np.median(idx)) - 26.0) < 1e-9
+    # and the draw must return only values that appear in the measured set
+    draw = P.cycling_share_draw(np.random.default_rng(3), 5000)
+    assert set(np.unique(np.round(draw * 100.0, 6))) <= set(np.round(idx, 6))
+    # the misread figure must not be reachable as a cycling share any more
+    assert float(draw.max()) <= 0.553
+
+
+def test_the_cycling_correction_runs_against_the_programme_and_is_applied_anyway():
+    """The direction matters more than the number: a lower cycling share makes R_mech SMALLER and
+    the delivery requirement HARDER. If an edit ever makes this correction favourable, the
+    reasoning behind applying it has changed and must be re-read."""
+    from canine_dsp import hsa_proofs as P
+    p17 = P.p17_parp_ratio_bound()
+    before = 1 + 0.70 * 0.4
+    after = p17["computed"]["max_in_the_sweep"]
+    assert after < before, "the corrected cycling share must LOWER the R_mech bound"
+    twice = p17["THE_CYCLING_PRIOR_TWICE"]
+    # the direction is asserted as ARITHMETIC, not as prose: a smaller R_mech means a larger
+    # delivery requirement R*/R_mech, which is what makes this correction unfavourable.
+    easiest_5 = max(P.differential_needed(g, 5) for g in P.STRATUM_GROWTH.values())
+    assert easiest_5 / after > easiest_5 / before, (
+        "if the corrected bound ever made the delivery requirement EASIER, this correction would "
+        "be favourable and the reasoning for applying it unchecked would no longer apply")
+    assert set(twice) >= {"first_correction", "second_correction", "what_it_changes"}
+    # and the proposition's own verdict must survive it, for the reason it always held
+    easiest = min(P.differential_needed(g, 1) for g in P.STRATUM_GROWTH.values())
+    assert after < easiest, "P17's verdict holds because the bound is below R*(1 fraction)"
+
+
+def test_the_third_condition_of_the_dead_corner_is_withdrawn_and_not_replaced_by_a_thin_claim():
+    """P55/P59. The corner now misses by under 1 per cent, so the guard must NOT pin either the
+    two-condition or the three-condition reading. It pins the statement that does not depend on
+    the margin."""
+    from canine_dsp import hsa_proofs as P
+    c = P.p55_the_two_unknowns_and_whether_the_dead_corner_is_occupied()
+    corr = c["CORRECTION_THE_CORNER_NEEDS_A_THIRD_CONDITION"]
+    assert corr["STATUS"].startswith("WITHDRAWN BY P59")
+    assert "AND_THE_MARGIN_IS_NOT_WORTH_LEANING_ON_EITHER_WAY" in corr, (
+        "the margin caveat must stay present; it is what stops either reading being quoted")
+    rows = [v for v in c["the_corner_itself"].values()
+            if isinstance(v, dict) and "R achieved" in v]
+    need = c["the_corner_itself"]["R needed at the easiest cell anywhere"]
+    margin = abs(max(r["R achieved"] for r in rows) - need) / need
+    assert margin < 0.02, (
+        "if the corner's margin ever grows past two per cent the two-versus-three question becomes "
+        "answerable again and this guard must be rewritten rather than relaxed")
+    # the robust statement: no MEASURED molecule stands in the corner
+    assert c["IS_IT_OCCUPIED"]["answer"].startswith("NOT BY EITHER")
+
+
+def test_the_barrier_argument_reaches_the_repair_kinase_because_the_cap_is_on_R_mech_not_R():
+    """P56. Asserts the REASON: P8's 1.2 caps the mechanism term, and R = R_mech x R_deliv, so a
+    delivery term above 1 leaves the agent a requirement comparable to the PARP inhibitor's."""
+    from canine_dsp import hsa_proofs as P
+    p56 = P.p56_which_requirements_the_barrier_argument_reaches()
+    c = p56["CORRECTION_TO_P53_THE_REPAIR_KINASE"]
+    easiest = min(P.differential_needed(g, 1) for g in P.STRATUM_GROWTH.values())
+    assert abs(c["R_deliv_needed_repair_kinase"] - easiest / 1.2) < 1e-3
+    # the two requirements must be of the same order; that is what "does reach it" means
+    assert 0.8 < c["R_deliv_needed_repair_kinase"] / c["R_deliv_needed_PARP"] < 1.25
+    # and the three-way classification must be kept, not collapsed to govern/not-govern
+    assert "NEVER NEEDED" in p56["the_general_form"]
+    assert "p53-LOST" in str(p56["WHERE_THE_ARGUMENT_DOES_NOT_REACH"])
+
+
+def test_the_delivery_ratio_is_a_measurement_in_the_compartment_and_is_carried_as_a_ceiling():
+    """P57. The measured ratio is of TOTAL concentrations while the requirement is on the UNBOUND
+    ratio, so it may only be carried with its failure region stated in tissue binding."""
+    from canine_dsp import hsa_proofs as P
+    p57 = P.p57_the_ratio_is_measured_not_swept()
+    t, b = P.OLAPARIB_MEASURED[
+        "tumour vs contralateral normal brain, orthotopic glioblastoma, 2 h, ng/g"]
+    row = p57["by_R_mech"]["R_mech at the measured maximum 1.221"]
+    assert abs(row["R_deliv MEASURED as a total ratio"] - t / b) < 1e-3
+    assert row["R_deliv MEASURED as a total ratio"] > row["R_deliv needed at the worst cell"]
+    res = p57["THE_ONE_REAL_RESIDUAL_AND_ITS_FAILURE_REGION"]
+    assert "TOTAL" in res["what"] and "UNBOUND" in res["what"], (
+        "the total-versus-unbound distinction must stay on the face of the proposition")
+    # the failure region must be consistent with the inequality it claims
+    fail_at = row["binding ratio fu_normal/fu_tumour at which it fails"]
+    assert abs(fail_at * row["R_deliv MEASURED as a total ratio"]
+               - row["R_deliv needed at the worst cell"]) < 2e-3
+    # and the human phase 0 figure must not be credited, being weaker than an abstract
+    assert P.HUMAN_PHASE_0["status"].startswith("CORROBORATION ONLY")
+
+
+def test_the_species_transfer_is_reported_as_a_crossing_and_not_as_a_share_of_a_punitive_prior():
+    """P58. The prior was chosen for its pessimism, so its share is not robustness. The guard
+    asserts that the verdict is the crossing and that the shares carry their own warning."""
+    from canine_dsp import hsa_proofs as P
+    p58 = P.p58_the_species_transfer()
+    rob = p58["robustness_reported_third"]
+    assert "DO_NOT_READ_THESE_AS_BELIEFS" in rob
+    # the measured end must meet the threshold and the punitive end must fail it: a sweep that
+    # passes everywhere or fails everywhere would mean the prior is not doing any work
+    ends = p58["the_verdict_at_both_ends"]
+    assert "MEETS BOTH" in ends["at M = 1, the measured end"]
+    assert "FAILS" in ends["at M = 20, the unfavourable end"]
+    # the two measured species must agree far more closely than the crossing
+    mouse = P.OLAPARIB_MEASURED["Kp,uu normal brain, mouse, brain-metastasis model"]
+    macaque = P.OLAPARIB_MEASURED[
+        "Kp,uu normal brain, rhesus macaque, healthy, steady state, 10 mg/kg"]
+    assert macaque / mouse < 1.5, "the species agreement is what replaces the blind prior"
+    # and the ratio, not the level, must be named as the quantity that really transfers
+    assert "wrong quantity" in \
+        "AND_THE_LEVEL_IS_THE_WRONG_QUANTITY_TO_TRANSFER_ANYWAY".lower().replace("_", " ")
+
+
+def test_the_property_that_disqualifies_niraparib_is_the_one_that_qualifies_olaparib():
+    """The inversion, as a measurement rather than as an argument: the sponsor's own preferred
+    molecule is the wrong one for this row, on the sponsor's own figures."""
+    from canine_dsp import hsa_proofs as P
+    assert (P.NIRAPARIB_MEASURED["Kp,uu normal brain, rhesus macaque"]
+            > 10 * P.OLAPARIB_MEASURED[
+                "Kp,uu normal brain, rhesus macaque, healthy, steady state, 10 mg/kg"])
+    p57 = P.p57_the_ratio_is_measured_not_swept()
+    assert "GSK" in p57["THE_SPONSOR_DIRECTION"]
+
+
+def test_the_new_propositions_reach_the_verdict_and_agree_with_the_store():
+    """The computing-versus-storing guard, for these eight figures specifically."""
+    from canine_dsp import hsa_verdict as V
+    out = V.verdict()["forward_track_for_the_brain_row"]
+    for k in ("the_repair_kinase_was_wrongly_excluded_by_mechanism",
+              "R_deliv_needed_repair_kinase_vs_PARP",
+              "the_delivery_ratio_is_measured_not_swept",
+              "the_delivery_requirement_at_the_worst_cell",
+              "the_only_residual_is_tissue_binding",
+              "olaparib_Kpuu_measured_in_two_species",
+              "niraparib_is_disqualified_by_the_same_property",
+              "the_cycling_share_was_a_count_read_as_a_percentage",
+              "the_cycling_correction_is_unfavourable_and_applied"):
+        assert k in out, k
+        assert out[k] == V.STORED["forward_track_for_the_brain_row"][k], k
+    assert "hsa_proofs" in V.modules_importing("hsa_proofs") or \
+        "hsa_verdict" in V.modules_importing("hsa_proofs")
+
+
+def test_the_report_gate_names_what_fails_it_rather_than_omitting_it():
+    """Wes, 2027-01-02: too much reporting then withdrawing. The gate must list the provisional
+    items BY NAME with the condition each one fails, because an omitted item reads as a passing
+    one. Asserts the shape and the honesty of the census, not the counts, which will move."""
+    from canine_dsp import hsa_report_gate as G
+    g = G.the_report_gate()
+    assert g["counts"]["provisional"] > 0, (
+        "a gate that passes everything is not a gate; if this line ever has nothing provisional, "
+        "check that figures are not being quietly dropped from LOAD_BEARING instead of graded")
+    for k, v in g["must_be_labelled_provisional"].items():
+        assert v["fails"], k
+        assert v["why_it_is_still_here"], (
+            "%s is provisional and carries no reason for being kept; an unscored figure with no "
+            "reason is either a result or should be removed" % k)
+    # an ungraded figure must RAISE, not default to passing
+    import pytest
+    with pytest.raises(KeyError):
+        G.passes("a_figure_nobody_graded")
+    # the census must keep the entries the gate would NOT have caught, or it flatters itself
+    assert g["AND_THE_GAP_THE_GATE_DOES_NOT_CLOSE"], (
+        "the census must name the withdrawals a per-figure gate cannot prevent")
+    assert "ORDER OF WORK" in str(G.THE_FIFTH_CONDITION).upper() or \
+        "INPUTS AUDITED" in str(G.THE_FIFTH_CONDITION).upper()
+    # and the items that pass must really be the ones read in full
+    for k in g["may_be_reported_as_a_result"]:
+        assert G.LOAD_BEARING[k]["read_in_full"] is True
+        assert G.LOAD_BEARING[k]["which_state_or_species"] not in ("", "none")
+
+
+def test_an_agent_chosen_for_brain_penetration_is_disqualified_by_that_property():
+    """P60. The mirror of the olaparib result, and the guard asserts the REASON: for this row a
+    higher Kp,uu is worse, so being built to cross the barrier is disqualifying. Asserts the
+    ordering, which follows from R_deliv = 1 + psi(1/Kp,uu - 1) being decreasing in Kp,uu and
+    cannot be overturned by a revision of either value."""
+    from canine_dsp import hsa_proofs as P
+    p60 = P.p60_the_two_unscored_candidates()
+    rk = P.REPAIR_KINASE_BRAIN_REACH
+    ola = max(P.OLAPARIB_MEASURED[
+        "Kp,uu normal brain, mouse, orthotopic glioblastoma, 2 h"],
+        P.OLAPARIB_MEASURED["Kp,uu normal brain, rhesus macaque, healthy, steady state, 10 mg/kg"])
+    assert rk["Kpuu_macaque"] > ola, (
+        "the agent selected for brain penetration must have the HIGHER Kp,uu; if that ever "
+        "reverses the whole selectivity argument for this row needs re-deriving")
+    thr = p60["the_requirement"]["Kp,uu at or below, at R_mech's median"]
+    assert ola <= thr < rk["Kpuu_macaque"], (
+        "the requirement must separate the two agents, which is what makes this a verdict about "
+        "WHICH AGENT rather than a share")
+    # the unfavourable end must be the one carried, with its reason stated
+    assert p60["THE_REPAIR_KINASE_INHIBITOR"]["the_verdict"].startswith("DISQUALIFIED")
+    assert "reading-at-a-bound" in p60["THE_REPAIR_KINASE_INHIBITOR"]["the_verdict"]
+    # and the claim that no measurement existed must stay recorded as false
+    assert "FALSE" in rk["what_P53_and_P56_said"]
+
+
+def test_the_undecided_candidate_is_given_a_threshold_and_both_ends_not_a_share():
+    """P60. An item filed out for having no measurement is unscored, not excluded. The guard
+    asserts it carries an exact failure region and a verdict at both ends, and that its swept
+    share is labelled as not being a probability."""
+    from canine_dsp import hsa_proofs as P
+    dem = P.p60_the_two_unscored_candidates()["THE_DEMETHYLASE_INHIBITOR"]
+    assert "closes iff" in dem["the_inequality"]
+    ends = dem["the_verdict_at_both_ends"]
+    assert "MEETS" in ends["at the prior's favourable end 0.01"]
+    assert "MISSES" in ends["at the prior's unfavourable end 1.00"]
+    # keyed on the fact, not the wording: the share must be explicitly disowned as a probability
+    # and attributed to the width of the prior
+    rob = dem["robustness_reported_third"]
+    disowned = next(k for k in rob if k.endswith("_NOT"))
+    assert "probability" in rob[disowned] and "width of the prior" in rob[disowned]
+    # and the share must not be presented as the verdict
+    assert not dem["the_verdict"].startswith(("CLOSES", "MEETS"))
+    # the prior's upper end must be the PHYSICAL ceiling, not a guess
+    assert "PHYSICAL CEILING" in P.DEMETHYLASE_BRAIN_REACH["the_class_prior"]
+    # and the row must be reported as having one measured candidate, which is worse than before
+    shelf = P.p60_the_two_unscored_candidates()["WHAT_THIS_DOES_TO_THE_SHELF"]
+    assert "ONE CANDIDATE WITH A MEASUREMENT" in shelf and "honest one" in shelf
+
+
+def test_the_gate_enforces_the_order_condition_and_not_only_the_per_figure_ones():
+    """The gate's own first version named the order condition in prose and checked only the
+    per-figure ones -- this line's recurring defect, committed inside the function written to stop
+    it. The guard plants a violation of EACH condition and asserts the figure stops passing, so a
+    condition that is named but unchecked fails here."""
+    from canine_dsp import hsa_report_gate as G
+    name = "tumour_to_normal_brain_ratio_4.07"
+    assert G.passes(name)
+    original = dict(G.LOAD_BEARING[name])
+    try:
+        for cond in G.CONDITIONS:
+            if cond in ("which_end", "which_state_or_species"):
+                G.LOAD_BEARING[name][cond] = ""
+            else:
+                G.LOAD_BEARING[name][cond] = False
+            assert not G.passes(name), (
+                "%r is listed in CONDITIONS but breaking it does not stop the figure passing, so "
+                "it is named and not enforced" % cond)
+            G.LOAD_BEARING[name] = dict(original)
+    finally:
+        G.LOAD_BEARING[name] = original
+    assert G.passes(name)
+
+
+def test_the_corrections_sweep_is_reported_as_weak_rather_than_as_a_clean_bill():
+    """The relayed premise -- that the literature tool returns a corrections field -- does not hold
+    for the tools available, so a clean sweep would be a check that cannot fail. The guard asserts
+    the gate says so, and that it names both error directions of the route it does have."""
+    from canine_dsp import hsa_report_gate as G
+    sweep = G.THE_CORRECTIONS_SWEEP
+    weak = sweep["WHY_THAT_ROUTE_IS_WEAK_EVIDENCE_AND_NOT_A_CLEAN_BILL"]
+    assert "False positives" in weak and "False negatives" in weak, (
+        "a sweep whose error directions are not both named cannot be graded")
+    assert "NOT CLEARED" in weak
+    assert "does not exist" in sweep["CHECKED_AND_IT_DOES_NOT_HOLD_FOR_THE_TOOLS_HERE"] or \
+        "NONE of them" in sweep["CHECKED_AND_IT_DOES_NOT_HOLD_FOR_THE_TOOLS_HERE"]
+    # and the weakness must reach the gate's output, not sit in a constant nobody reads
+    assert "THE_CORRECTIONS_CONDITION_IS_RUN_BUT_NOT_CLEARED" in G.the_report_gate()

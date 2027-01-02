@@ -929,14 +929,76 @@ PARP_RATIO_ANCHOR = {
 }
 
 
+# ---------------------------------------------------------------------------------------------
+# THE CYCLING SHARE, FROM THE PER-CASE DATA RATHER THAN FROM A MEDIAN READ OFF THE WRONG COLUMN.
+#
+# P59 below is the correction. In short: this branch carried "Ki-67 median 51% in 31 canine
+# splenic tumours of this type" in FOUR modules as separate literals. The authors deposited the
+# per-case data under CC0 (Brigandi, Valenti, Bacci, Brunetti, Avallone, doi 10.6092/unibo/amsacta/7916,
+# the dataset behind PMID 38214328). It has TWO columns: a GRID SCORE (positive nuclei counted in
+# an optical grid at 40x; median 51.4, range 5.5-148, NOT a percentage and not bounded by 100) and
+# the KI-67 INDEX proper (per cent of positive cells over total neoplastic cells, minimum 1000
+# cells counted). *** 51.4 IS THE MEDIAN OF THE GRID COLUMN. The index median is 26.0%. ***
+# So the figure four modules used as a cycling share was a COUNT read as a PERCENTAGE.
+#
+# Single-sourced here so a later correction cannot leave three modules reporting the old number.
+KI67_INDEX_PER_CASE = (
+    15.2, 30.0, 9.3, 16.9, 11.2, 24.4, 30.5, 8.6, 16.7, 28.4, 34.5, 22.9, 36.7, 33.5, 20.3,
+    13.8, 49.0, 26.0, 21.7, 31.4, 8.2, 46.7, 55.2, 29.5, 36.7, 24.0, 35.0, 40.7, 51.7, 12.9, 20.7,
+)
+
+KI67_SOURCE = {
+    "dataset": "Data about the proliferative activity of neoplastic cells of a case series of 31 "
+               "canine splenic haemangiosarcoma; Brigandi, Valenti, Bacci, Brunetti, Avallone; "
+               "University of Bologna AMS Acta, doi 10.6092/unibo/amsacta/7916, CC0, 2024-07.",
+    "the_paper": "Prognostic impact of Ki-67 in canine splenic haemangiosarcoma: a preliminary "
+                 "study, PMID 38214328, doi 10.1177/03009858231225507.",
+    "the_readout": "per cent of positive cells over total neoplastic cells, minimum 1000 cells "
+                   "counted. A PERCENTAGE, bounded by 100.",
+    "the_other_column": "a grid score, positive neoplastic cells in an optical grid at 40x, "
+                        "median 51.4, range 5.5-148. A COUNT. Not bounded by 100, so a value "
+                        "above 100 in it is the tell that it is not an index.",
+    "n": 31,
+    "read_in_full": "the per-case values, not the abstract. The abstract carries neither column's "
+                    "median, which is why this went four modules without being caught.",
+}
+
+
+def cycling_share_draw(r, n_mc: int):
+    """Draw the deposit's cycling share from the 31 MEASURED per-case Ki-67 indices.
+
+    No prior shape is invented: the empirical distribution is resampled. The measurement is in
+    the PRIMARY SPLENIC tumour and the quantity wanted is an OCCULT BRAIN DEPOSIT's, so this is a
+    TRANSFER and is graded as one. DIRECTION, written down per rule 15: the deposit is smaller,
+    younger and growing by co-option along host vessels rather than by building its own supply,
+    so its cycling share is at most the primary's and plausibly below it. Transferred as a
+    CEILING, which is the unfavourable direction here -- a LOWER cycling share makes R_mech
+    SMALLER and the delivery requirement HARDER -- so the ceiling does not flatter the verdict.
+    """
+    idx = np.asarray(KI67_INDEX_PER_CASE, dtype=float) / 100.0
+    return r.choice(idx, size=n_mc, replace=True)
+
+
+CYCLING_SHARE_MEASURED = {
+    "median": 0.260,
+    "mean": 0.2717,
+    "min": 0.082,
+    "max": 0.552,
+    "n": 31,
+    "what_it_replaces": "a swept U(0.30, 0.70) anchored on 51%, itself a raise from U(0.05, 0.40) "
+                        "made on the strength of that 51%. Both are withdrawn: the raise was made "
+                        "on a misread column, and the ORIGINAL 0.05-0.40 was the closer of the "
+                        "two to the measurement it was overruled by.",
+}
+
+
 def p17_parp_ratio_bound(n_mc: int = 200_000, seed: int = 97) -> dict:
     r = np.random.default_rng(seed)
-    # CORRECTED 2027-01-01, same session: 0.05-0.40 CONTRADICTED THIS LINE'S OWN RECORD, which
-    # carries a Ki-67 labelling index of 51% in 31 canine splenic tumours of this type (Brigandi
-    # 2024, PMID 38214328), swept 0.3-0.7 elsewhere on the branch. A class assumption may not sit
-    # below a measurement already on the record. The bound rises and the verdict survives; see
-    # THE_CYCLING_PRIOR_WAS_TOO_LOW.
-    cyc = r.uniform(0.30, 0.70, n_mc)             # share of deposit cells in cycle over the course
+    # CORRECTED TWICE. First 0.05-0.40 was raised to 0.30-0.70 against "a measured Ki-67 median
+    # of 51%". P59 shows that 51.4 is the median of the dataset's GRID COUNT column; the Ki-67
+    # INDEX median is 26.0%. Both swept ranges are withdrawn and the 31 MEASURED per-case indices
+    # are resampled directly. The bound FALLS and the verdict survives; see THE_CYCLING_PRIOR_TWICE.
+    cyc = cycling_share_draw(r, n_mc)             # share of deposit cells in cycle over the course
     dep = r.uniform(0.3, 1.0, n_mc)               # share of the enhancement that needs replication
     S_full = r.uniform(1.0, 1.4, n_mc)            # class range at full effect, CLASS ASSUMPTION
     # brain keeps only the replication-independent part; the tumour gets all of it, in its
@@ -951,15 +1013,19 @@ def p17_parp_ratio_bound(n_mc: int = 200_000, seed: int = 97) -> dict:
         "premises": {
             "1": "the enhancement has a replication-dependent share (dep) and a rest; only the "
                  "first can be selective, because a neuron does not replicate.",
-            "2": "the share of deposit cells in cycle over the course is 0.30 to 0.70, the "
-                 "line's own sweep around a MEASURED Ki-67 of 51% in 31 canine splenic tumours of "
-                 "this type (Brigandi 2024, PMID 38214328).",
+            "2": "the share of deposit cells in cycle over the course is the EMPIRICAL "
+                 "distribution of the Ki-67 index in 31 canine splenic tumours of this type "
+                 "(median 26.0%, range 8.2-55.2; Brigandi 2024, PMID 38214328, per-case data "
+                 "doi 10.6092/unibo/amsacta/7916). No prior shape is invented. Transferred from "
+                 "the primary to the deposit as a CEILING, the unfavourable direction here.",
             "3": "S at full effect is 1.0 to 1.4. CLASS ASSUMPTION, and the thing being bounded.",
         },
         "the_bound": "R_mech = [1 + (S - 1)(dep x cyc + (1 - dep))] / [1 + (S - 1)(1 - dep)] "
                      "<= S, with equality only at dep = 1 and cyc = 1, i.e. every cell cycling. "
-                     "Because cyc <= 0.70, R_mech <= 1 + 0.7 (S - 1) <= %.3f at the top of the "
-                     "class range." % (1 + 0.7 * 0.4),
+                     "Because the largest MEASURED index is %.3f, R_mech <= 1 + %.3f (S - 1) "
+                     "<= %.3f at the top of the class range."
+                     % (CYCLING_SHARE_MEASURED["max"], CYCLING_SHARE_MEASURED["max"],
+                        1 + CYCLING_SHARE_MEASURED["max"] * 0.4),
         "computed": {"median": round(float(np.median(Rm)), 3),
                      "p95": round(float(np.quantile(Rm, 0.95)), 3),
                      "max_in_the_sweep": round(float(Rm.max()), 3),
@@ -975,20 +1041,31 @@ def p17_parp_ratio_bound(n_mc: int = 200_000, seed: int = 97) -> dict:
                    "same agent would do for a deposit big enough to enhance -- a different "
                    "stratum, and one radiation already closes less easily because it is larger."
                    % floor,
-        "THE_CYCLING_PRIOR_WAS_TOO_LOW": {
-            "what_happened": "this proposition first used a cycling share of 0.05 to 0.40, below a "
-                             "MEASUREMENT already on this branch (Ki-67 median 51%). Corrected to "
-                             "the line's own 0.30-0.70.",
-            "what_it_changed": "the bound rises from 1.15 to %.2f, which CROSSES the 1.27 "
-                               "impossibility floor in a sliver of the sweep." % (1 + 0.7 * 0.4),
-            "what_it_did_not_change": "the verdict. Crossing the floor is necessary, not "
-                                      "sufficient: the row needs R >= R*(n), which is %.3f even in "
-                                      "ONE fraction, and the bound stays below it at every "
-                                      "fraction number. The margin is now %.2f against %.3f instead "
-                                      "of 1.15 against 1.27."
-                                      % (min(differential_needed(g, 1) for g in STRATUM_GROWTH.values()),
-                                         1 + 0.7 * 0.4,
+        "THE_CYCLING_PRIOR_TWICE": {
+            "first_correction": "0.05-0.40 was raised to 0.30-0.70 because it sat below what this "
+                                "branch called a MEASURED Ki-67 median of 51%.",
+            "second_correction": "P59: 51.4 is the median of the dataset's GRID COUNT column "
+                                 "(range 5.5-148, so not a percentage at all). The Ki-67 INDEX "
+                                 "median is 26.0%, range 8.2-55.2. The first correction was made "
+                                 "against a count read as a percentage, and the range it overruled "
+                                 "was the closer of the two to the measurement.",
+            "what_it_changes": "the bound FALLS from %.3f to %.3f, so it no longer crosses the "
+                               "impossibility floor of %.3f at all."
+                               % (1 + 0.7 * 0.4, 1 + CYCLING_SHARE_MEASURED["max"] * 0.4, floor),
+            "the_direction_is_unfavourable_and_it_is_applied_anyway": "a lower cycling share "
+                "makes R_mech SMALLER, so the delivery requirement R*/R_mech is HARDER. This is "
+                "a correction that runs against the programme and it is applied in the "
+                "computation, not recorded as a caveat.",
+            "what_it_did_not_change": "the verdict of this proposition, which was already that "
+                                      "the bound sits below R*(n) at every fraction number: "
+                                      "%.3f against %.3f in ONE fraction. It moves further below."
+                                      % (1 + CYCLING_SHARE_MEASURED["max"] * 0.4,
                                          min(differential_needed(g, 1) for g in STRATUM_GROWTH.values())),
+            "NOR_DOES_IT_CHANGE_THE_FORWARD_ROW": "P57 measures R_deliv at about 4.07, against a "
+                                                  "requirement of R*/R_mech that this correction "
+                                                  "raises to at most %.3f. A measurement three "
+                                                  "times its requirement is not moved by this."
+                                                  % (max(need.values()) / (1 + CYCLING_SHARE_MEASURED["max"] * 0.4)),
         },
         "what_would_overturn_it": "a measured S above %.2f for a p53-intact clone of this tumour, "
                                   "or a cycling share above 0.4 in an occult deposit. Both are "
@@ -4782,7 +4859,7 @@ def p50_the_brain_row_rescored_at_an_enhancing_deposit(n_mc: int = 200_000, seed
     psi = r.uniform(*PSI_PRIOR, n_mc)
     rdeliv = 1.0 + psi * (1.0 / kpuu - 1.0)
     f = r.uniform(0.3, 1.0, n_mc)
-    rmech = 1 + f * (r.uniform(1.0, 1.4, n_mc) - 1) * 0.4 + 0.0   # P17's cycling-share bound
+    rmech = 1 + f * (r.uniform(1.0, 1.4, n_mc) - 1) * CYCLING_SHARE_MEASURED["max"]  # P17/P59
     rmech = np.minimum(rmech, mech["max_in_the_sweep"])
     R = rmech * rdeliv
     worst = max(need[s][5] for s in STRATUM_GROWTH)
@@ -5261,7 +5338,7 @@ def p54_the_gut_charge_at_a_reduced_dose(n_mc: int = 200_000, seed: int = 89) ->
     e = r.uniform(0.1, 1.0, n_mc)
     f = r.uniform(0.3, 1.0, n_mc)
     S = r.uniform(1.0, 1.4, n_mc)              # PARP class range
-    cyc = r.uniform(0.30, 0.70, n_mc)          # P17: the deposit's cycling share bounds R_mech
+    cyc = cycling_share_draw(r, n_mc)          # P17/P59: the MEASURED cycling share bounds R_mech
     rows = {}
     for d in (1.0, 0.8, 0.6, 0.5, 0.4, 0.3, 0.2):
         rho = d * (1.0 + e) / (d + e)          # concave, rho(1) = 1
@@ -5341,26 +5418,53 @@ def p55_the_two_unknowns_and_whether_the_dead_corner_is_occupied(n_mc: int = 200
                                        "< R*_easiest, i.e. psi < (R*_easiest / R_mech - 1) "
                                        "Kp,uu / (1 - Kp,uu).",
         "CORRECTION_THE_CORNER_NEEDS_A_THIRD_CONDITION": {
-            "what_was_said": "that the joint worst corner of the two unknowns closes nothing.",
-            "what_is_true": "that holds at R_mech's MEDIAN and NOT at its sweep maximum. At "
-                            "(psi %.2f, Kp,uu %.2f) with R_mech at %.3f the achieved R is %.4f "
-                            "against the easiest requirement anywhere of %.4f, so it CLOSES by "
-                            "%.4f. The dead corner is a conjunction of THREE conditions, not two."
-                            % (corner_psi, corner_kpuu, mech["max_in_the_sweep"],
-                               mech["max_in_the_sweep"] * (1 + corner_psi * (1 / corner_kpuu - 1)),
-                               easiest,
-                               mech["max_in_the_sweep"] * (1 + corner_psi * (1 / corner_kpuu - 1))
-                               - easiest),
-            "and_the_third_is_not_an_unknown_of_the_same_kind": "R_mech's range comes from the "
-                "deposit's CYCLING SHARE, which this line MEASURED -- Ki-67 median 51 per cent in "
-                "31 canine splenic tumours of this tumour (Brigandi 2024, PMID 38214328), swept "
-                "0.30-0.70. So it is a TUMOUR property with a measurement behind it, while psi is "
-                "a DEPOSIT-VESSEL property with only a census behind it and Kp,uu is a MOLECULE "
-                "property with a published bound. Three quantities, three different owners, and "
-                "naming which is which is what says where to look next.",
-            "grade": "a correction against my own report of an hour earlier, applied here rather "
-                     "than footnoted. It runs IN FAVOUR of the programme, which is not a reason "
-                     "to hold it and not a reason to present it as progress.",
+            "STATUS": "WITHDRAWN BY P59, AND THE WITHDRAWAL IS ITSELF THIN. Kept in place rather "
+                      "than deleted, because what happened to it is the point.",
+            "what_was_said_first": "that the joint worst corner of the two unknowns closes nothing.",
+            "what_I_corrected_it_to": "that this holds at R_mech's MEDIAN and NOT at its sweep "
+                                      "maximum, so the dead corner is a conjunction of THREE "
+                                      "conditions rather than two. That was right ON THE FIGURE IT "
+                                      "HAD: with the cycling share swept to 0.70, R_mech reached "
+                                      "%.3f and the corner closed by %.4f."
+                                      % (1 + 0.70 * 0.4,
+                                         (1 + 0.70 * 0.4) * (1 + corner_psi * (1 / corner_kpuu - 1))
+                                         - easiest),
+            "what_is_true_now": "P59 shows the 0.30-0.70 sweep was anchored on a GRID COUNT read "
+                                "as a percentage. On the 31 measured indices R_mech reaches only "
+                                "%.3f, the achieved R at the corner is %.4f against the easiest "
+                                "requirement anywhere of %.4f, and the corner CLOSES NOTHING "
+                                "again. THE THIRD CONDITION EXISTED ONLY BECAUSE OF THE MISREAD "
+                                "COLUMN."
+                                % (mech["max_in_the_sweep"],
+                                   mech["max_in_the_sweep"] * (1 + corner_psi * (1 / corner_kpuu - 1)),
+                                   easiest),
+            "AND_THE_MARGIN_IS_NOT_WORTH_LEANING_ON_EITHER_WAY": "the corner now misses by %.4f on "
+                "a requirement of %.4f, which is %.2f per cent. Two conditions versus three is "
+                "therefore decided by the third decimal place of the cycling share. IT SHOULD NOT "
+                "BE REPORTED AS EITHER. What is robust is the statement that does not depend on "
+                "it: no molecule for which a measurement exists stands in the corner at all, "
+                "because the corner needs Kp,uu = %.2f and olaparib is MEASURED at %.3f."
+                % (easiest - mech["max_in_the_sweep"] * (1 + corner_psi * (1 / corner_kpuu - 1)),
+                   easiest,
+                   100.0 * (easiest - mech["max_in_the_sweep"] * (1 + corner_psi * (1 / corner_kpuu - 1))) / easiest,
+                   corner_kpuu, 0.026),
+            "and_the_third_is_a_MEASURED_tumour_property": "R_mech's range comes from the "
+                "deposit's CYCLING SHARE, measured as the Ki-67 index in 31 canine splenic tumours "
+                "of this tumour (Brigandi 2024, PMID 38214328; per-case data "
+                "doi 10.6092/unibo/amsacta/7916, median 26.0%, range 8.2-55.2). THAT PART OF THE "
+                "ORIGINAL FINDING SURVIVES THE WITHDRAWAL: psi is a deposit-vessel property, "
+                "Kp,uu a molecule property and the cycling share a tumour property, three "
+                "quantities with three different owners, and naming which is which is what says "
+                "where to look next. What did not survive is the arithmetic built on the wrong "
+                "column of that measurement.",
+            "the_lesson_about_corrections": "I corrected my own report within the hour, and the "
+                "correction was itself overturned the next day by a defect two levels below it in "
+                "the same quantity. A correction inherits every error in the figure it is computed "
+                "from. SO THE ORDER OF WORK MATTERS: audit the inputs before re-grading the "
+                "conclusions, because re-grading a conclusion on an unaudited input produces a "
+                "confident correction that has to be corrected again.",
+            "grade": "the FIRST correction ran in favour of the programme and the second runs "
+                     "against it. Both applied in the computation in the session that found them.",
         },
         "the_corner_itself": {
             "psi": corner_psi, "Kp,uu": corner_kpuu,
@@ -5419,4 +5523,579 @@ def p55_the_two_unknowns_and_whether_the_dead_corner_is_occupied(n_mc: int = 200
                               "case.",
             "robustness_third": "see p50; it is not the verdict.",
         },
+    }
+
+
+# =================================================================================================
+# P56-P59. The four residuals the relay named, closed against MEASUREMENTS rather than sweeps.
+#
+# All four turn on ONE open-access paper and ONE public-domain dataset, both read in full:
+#
+#   Groseclose, Barry, Alsaid et al., "Assessment of brain penetration and tumor accumulation of
+#   niraparib and olaparib", Scientific Reports 15:33670, 29 September 2025,
+#   doi 10.1038/s41598-025-18255-9. OPEN ACCESS, READ IN FULL (both halves).
+#   FUNDED BY GSK, who own niraparib. Its conclusion is that niraparib reaches brain and olaparib
+#   does not. FOR THIS ROW THAT IS INVERTED: low normal-brain exposure is the QUALIFYING property,
+#   so the figure this line relies on is the one the sponsor presents as olaparib's weakness.
+#   A negative relied upon by people pursuing the opposite aim is stronger evidence than a
+#   negative from someone who wanted it. (The histiocyte line's rule, applied here.)
+#
+#   The per-case Ki-67 dataset, doi 10.6092/unibo/amsacta/7916, CC0. See KI67_SOURCE.
+# =================================================================================================
+
+OLAPARIB_MEASURED = {
+    "Kp,uu normal brain, rhesus macaque, healthy, steady state, 10 mg/kg": 0.026,
+    "Kp,uu normal brain, mouse, brain-metastasis model": 0.022,
+    "Kp,uu normal brain, mouse, orthotopic glioblastoma, 2 h": 0.031,
+    "how_Kp,uu_was_formed": "Kp,brain x (Fu,brain / Fu,plasma), both unbound fractions measured by "
+                            "rapid equilibrium dialysis. So these are UNBOUND ratios, which is the "
+                            "quantity P50 needs, and not total-concentration ratios.",
+    "tumour vs contralateral normal brain, orthotopic glioblastoma, 2 h, ng/g": (309.0, 76.0),
+    "n_mice_per_drug_per_timepoint": 9,
+    "at_24_h": "detectable in normal brain in 1 of 9 mice and in tumour in 3 of 9, so the 2 h "
+               "reading is the one with a denominator.",
+    "TWO_SPECIES_AGREE": "0.022 in mouse and 0.026 in macaque, a ratio of 1.18 across two "
+                         "phylogenetically distant species with different P-glycoprotein. That is "
+                         "an EMPIRICAL bound on species variation, and it is what P58 uses in "
+                         "place of a blind prior for the dog.",
+}
+
+NIRAPARIB_MEASURED = {
+    "Kp,uu normal brain, rhesus macaque": 0.313,
+    "Kp,uu normal brain, mouse, brain-metastasis model": 0.026,
+    "Kp,uu normal brain, mouse, orthotopic glioblastoma": (0.011, 0.025),
+    "tumour vs contralateral normal brain, 2 h, ng/g": (7704.0, 688.0),
+    "tumour vs contralateral normal brain, 24 h, ng/g": (436.0, 171.0),
+}
+
+HUMAN_PHASE_0 = {
+    "what": "Kp,tumour 4.2 in NON-ENHANCED tissue and 7.5 in gadolinium-ENHANCED tissue, 43 "
+            "patients, niraparib.",
+    "source": "cited by Groseclose 2025 as a Society for Neuro-Oncology meeting presentation "
+              "(Furey 2023). A CONFERENCE PRESENTATION CITED SECOND-HAND.",
+    "status": "CORROBORATION ONLY. The project rule is that no agent counts toward a closure on an "
+              "abstract, and this is weaker than an abstract. It carries nothing here.",
+    "what_it_nonetheless_shows": "enhancement is worth about 7.5/4.2 = 1.79-fold in the human "
+                                 "tumour, and BOTH figures exceed 1, so even non-enhancing tumour "
+                                 "accumulates. That is the direction P49 and P50 assume, measured "
+                                 "in the compartment at issue in the right species for the "
+                                 "compartment, and it is the only human reading of psi anywhere.",
+}
+
+BARRIER_LIMITATION_STATED = (
+    "the authors state that barrier integrity was NOT directly assessed in either mouse model and "
+    "that a locally compromised barrier may contribute to the tumour accumulation. For this row "
+    "that is not a limitation but the premise: P49 establishes that THIS tumour's deposits enhance, "
+    "so a locally compromised barrier is the state being modelled. The caveat that weakens the "
+    "paper's own conclusion about intrinsic permeability is what makes the figure apply here."
+)
+
+
+def p56_which_requirements_the_barrier_argument_reaches() -> dict:
+    """P56. The relayed check: the barrier finding does not govern every requirement it was
+    applied to. Run against P53's shelf. IT FOUND AN ERROR IN P53, IN THE FAVOURABLE DIRECTION
+    FOR THE AGENT AND THE UNFAVOURABLE ONE FOR MY REPORT."""
+    easiest = min(differential_needed(g, 1) for g in STRATUM_GROWTH.values())
+    atm_cap = 1.2
+    return {
+        "the_check": "the histiocyte line found independently that its own barrier finding did "
+                     "not govern one of its mechanisms. The question here is which of P53's "
+                     "requirements the enhancement finding actually enters.",
+        "CORRECTION_TO_P53_THE_REPAIR_KINASE": {
+            "what_P53_said": "the repair-kinase inhibitor is EXCLUDED BY ITS OWN MECHANISM for a "
+                             "p53-intact clone, because P8's 1.2 cap is the mechanism and no "
+                             "molecule on that target lifts it WHATEVER ITS Kp,uu.",
+            "why_that_is_wrong": "P8's 1.2 caps R_mech, not R. Since P11, R = R_mech x R_deliv, "
+                                 "and P49 makes R_deliv > 1 available. So the agent needs only "
+                                 "R_deliv >= R*/1.2 = %.3f." % (easiest / atm_cap),
+            "against_what": "the PARP inhibitor's own requirement on the same axis is R*/R_mech "
+                            "with R_mech at most %.3f, i.e. R_deliv >= %.3f. The two are "
+                            "COMPARABLE, and the repair kinase's is the EASIER of the two."
+                            % (1 + CYCLING_SHARE_MEASURED["max"] * 0.4,
+                               easiest / (1 + CYCLING_SHARE_MEASURED["max"] * 0.4)),
+            "R_deliv_needed_repair_kinase": round(easiest / atm_cap, 3),
+            "R_deliv_needed_PARP": round(easiest / (1 + CYCLING_SHARE_MEASURED["max"] * 0.4), 3),
+            "so": "THE ARGUMENT DOES REACH IT, and reaches it FAVOURABLY. The word 'whatever its "
+                  "Kp,uu' was the tell: a sentence that says a quantity is irrelevant, written in "
+                  "the same session that made that quantity the handle, is a sentence carried "
+                  "over from before the handle existed.",
+            "what_it_does_not_restore": "the repair-kinase inhibitor still needs a BRAIN-EFFLUX "
+                                        "measurement, which P53 records it as not having in any "
+                                        "species. It moves from EXCLUDED BY MECHANISM to "
+                                        "FORWARD AND UNMEASURED, which is a worse place to be "
+                                        "scored from and an honester one.",
+        },
+        "WHERE_THE_ARGUMENT_DOES_NOT_REACH": {
+            "the_hypoxic-cell_sensitiser": "P36 bounds its R at 1, and that is a ceiling on the "
+                                           "EFFECT, not on the delivery: a perfect hypoxic "
+                                           "sensitiser only returns the surviving fraction to the "
+                                           "OXIC reading, and the clonogenic anchor this line uses "
+                                           "(Maeda 2016, PMID 27257868) was measured UNDER AIR, so "
+                                           "the oxic reading is already in the model. No amount of "
+                                           "extra drug at the deposit lifts a ceiling that is "
+                                           "arithmetic. NOT GOVERNED, and correctly excluded.",
+            "the_absolute-dose_half_of_the_shelf": "radioligand, antibody-drug conjugate, "
+                                                   "liposomal cytotoxic. Already in P53: the row "
+                                                   "asks them for logs, not for a ratio, so there "
+                                                   "is no differential for a low Kp,uu to win. "
+                                                   "UNCHANGED.",
+            "the_p53-LOST_case": "R_mech is already 1.9-3.0 there, above every R*. The argument is "
+                                 "not needed, so it cannot be said to govern it. NEVER NEEDED.",
+        },
+        "the_general_form": "before applying a finding to a shelf, ask of each item whether the "
+                            "finding enters its inequality AT ALL. Three outcomes, not two: "
+                            "GOVERNED, NOT GOVERNED (the finding is about a different term), and "
+                            "NEVER NEEDED (the row closed without it). Only the first changes a "
+                            "verdict, and the last must not be reported as a closure the finding "
+                            "produced.",
+    }
+
+
+def p57_the_ratio_is_measured_not_swept(n_mc: int = 200_000, seed: int = 131) -> dict:
+    """P57. psi was the one unknown left inside the measured bounds, and the relay asked for it to
+    be DERIVED from the imaging rather than swept blind. It turns out the quantity psi was
+    standing in for -- the tumour-to-normal-brain concentration ratio -- IS MEASURED DIRECTLY,
+    in the same animals, at the same plasma level, for this exact molecule."""
+    r = np.random.default_rng(seed)
+    t, b = OLAPARIB_MEASURED["tumour vs contralateral normal brain, orthotopic glioblastoma, 2 h, ng/g"]
+    r_total = t / b
+    rmech_max = 1 + CYCLING_SHARE_MEASURED["max"] * 0.4
+    rmech_med = 1 + CYCLING_SHARE_MEASURED["median"] * 0.4
+    need = {s: {n: differential_needed(g, n) for n in (1, 5)} for s, g in STRATUM_GROWTH.items()}
+    worst = max(need[s][5] for s in STRATUM_GROWTH)
+    rows = {}
+    for label, rm in (("R_mech at the measured maximum %.3f" % rmech_max, rmech_max),
+                      ("R_mech at the measured median %.3f" % rmech_med, rmech_med)):
+        tgt = worst / rm
+        rows[label] = {
+            "R_deliv needed at the worst cell": round(tgt, 3),
+            "R_deliv MEASURED as a total ratio": round(r_total, 3),
+            "headroom as a multiple": round(r_total / tgt, 2),
+            "binding ratio fu_normal/fu_tumour at which it fails": round(tgt / r_total, 4),
+            "so it fails only if tumour binds olaparib more avidly than normal brain by a factor":
+                round(r_total / tgt, 2),
+        }
+    # the one genuine residual: the measured ratio is TOTAL, the requirement is UNBOUND
+    fu_ratio = r.uniform(0.2, 1.0, n_mc)   # fu_normal/fu_tumour; 1.0 = equal binding
+    r_unbound = r_total * fu_ratio
+    return {
+        "premises": {
+            "1": "MEASURED, same animals, same dosing, LC-MS/MS: olaparib %.0f ng/g in orthotopic "
+                 "tumour against %.0f ng/g in contralateral normal brain at 2 h, n = 9 mice "
+                 "(Groseclose 2025, doi 10.1038/s41598-025-18255-9, read in full). Ratio %.2f."
+                 % (t, b, r_total),
+            "2": "P49: this tumour's brain deposits enhance, 25 of 25 imaged, so the enhancing "
+                 "lesion is the right stratum for an orthotopic tumour's ratio.",
+            "3": "THE PROPERTY TRANSFERRED IS REACH, NOT KILL, and it is transferred within the "
+                 "SAME MOLECULE, so rule 15's cross-compound comparison is not needed at all. "
+                 "What IS needed is the within-animal caveat below.",
+        },
+        "THE_QUANTITY_WAS_MEASURED_ALL_ALONG": {
+            "what_psi_was": "the share of the permeability gap the breach closes, swept U(0.05, 1.0) "
+                            "because nobody had measured it.",
+            "what_it_was_standing_in_for": "R_deliv, the tumour-to-normal-brain concentration "
+                                           "ratio. psi was never the quantity of interest; it was "
+                                           "a parameterisation of R_deliv in terms of Kp,uu.",
+            "so": "R_deliv does not have to be inferred from psi and Kp,uu at all where it has "
+                  "been measured end to end. IT HAS BEEN, at %.2f. A MEASUREMENT IN THE "
+                  "COMPARTMENT AT ISSUE OUTRANKS AN INFERENCE INTO IT (rule 14), and it outranks "
+                  "it even when the inference is the line's own." % r_total,
+            "and_this_line_already_held_it": "P17 quarantined '3.0 vs 0.71 micromol/L brain tumour "
+                                             "vs normal mouse brain, ratio 4.2' as belonging to a "
+                                             "DIFFERENT STRATUM because it came from an orthotopic "
+                                             "xenograft, i.e. a disrupted lesion. THAT FILING WAS "
+                                             "CORRECT AND P49 MOVED THIS ROW INTO THAT STRATUM. "
+                                             "So this is a figure the line had, filed rightly, "
+                                             "whose stratum became the row's own. REPORT IT AS "
+                                             "ALREADY COVERED, NOT AS A FINDING. The new paper's "
+                                             "independent %.2f confirms the quarantined 4.2."
+                                             % r_total,
+        },
+        "by_R_mech": rows,
+        "THE_ONE_REAL_RESIDUAL_AND_ITS_FAILURE_REGION": {
+            "what": "the measured %.2f is a ratio of TOTAL concentrations. The paper states "
+                    "explicitly that tumour unbound fraction was NOT measured, so tumour Kp,uu "
+                    "could not be calculated. The requirement is on the UNBOUND ratio."
+                    % r_total,
+            "the_inequality": "closure <=> R_total x (fu_normal / fu_tumour) >= R*/R_mech.",
+            "the_failure_region_exactly": "fu_normal/fu_tumour < %.4f, i.e. the row fails if and "
+                                          "only if tumour tissue binds olaparib MORE AVIDLY than "
+                                          "normal brain by more than %.2f-fold."
+                                          % (worst / rmech_max / r_total,
+                                             r_total / (worst / rmech_max)),
+            "why_that_is_a_strong_place_to_stand": "unbound fraction in tissue is driven by lipid "
+                                                   "and total protein content. Brain parenchyma is "
+                                                   "the more lipid-rich of the two tissues, which "
+                                                   "pushes fu_normal DOWN and the ratio DOWN -- "
+                                                   "so the direction is not free. What is needed "
+                                                   "is only that the difference stays inside "
+                                                   "%.1f-fold, and tissue binding of a single "
+                                                   "small molecule across two soft tissues "
+                                                   "differing by more than threefold is not a "
+                                                   "common finding. STATED AS A DIRECTION AND A "
+                                                   "BOUND, NOT AS A MEASUREMENT."
+                                                   % (r_total / (worst / rmech_max)),
+            "swept": {"prior_on_fu_normal_over_fu_tumour": "U(0.2, 1.0), mass spanning equal "
+                                                           "binding down to fivefold more avid "
+                                                           "tumour binding",
+                      "share_meeting_the_worst_cell_at_R_mech_max":
+                          round(float((r_unbound >= worst / rmech_max).mean()), 3),
+                      "share_meeting_the_worst_cell_at_R_mech_median":
+                          round(float((r_unbound >= worst / rmech_med).mean()), 3),
+                      "median_unbound_ratio": round(float(np.median(r_unbound)), 3)},
+        },
+        "THE_SPONSOR_DIRECTION": "the study was funded by GSK, who own niraparib, and its stated "
+                                 "conclusion is that niraparib reaches brain while olaparib does "
+                                 "not. This row wants the agent EXCLUDED from normal brain, so "
+                                 "olaparib's poor penetration is its qualifying property and "
+                                 "niraparib's macaque Kp,uu of %.3f DISQUALIFIES it here. The "
+                                 "figure carrying this row is the one its sponsor presents as a "
+                                 "weakness." % NIRAPARIB_MEASURED["Kp,uu normal brain, rhesus macaque"],
+        "the_authors_own_limitation": BARRIER_LIMITATION_STATED,
+        "verdict": "the brain row's DELIVERY requirement is MET BY MEASUREMENT at the central "
+                   "reading, with the failure region reduced from two swept unknowns to one "
+                   "inequality in tissue binding. This is not a closure of the row: P1's "
+                   "3.747-log ceiling and the gut-and-mouth budget of the sensitised course are "
+                   "untouched, and the agent is still a forward one for this disease. WHAT "
+                   "CHANGED IS THAT THE DELIVERY AXIS STOPPED BEING THE BINDING ONE.",
+    }
+
+
+def p58_the_species_transfer(n_mc: int = 200_000, seed: int = 137) -> dict:
+    """P58. The mouse-to-dog efflux direction, which the relay named as the one residual that
+    hurts. It is no longer a blind prior: the quantity is measured in TWO species."""
+    r = np.random.default_rng(seed)
+    mouse = OLAPARIB_MEASURED["Kp,uu normal brain, mouse, brain-metastasis model"]
+    macaque = OLAPARIB_MEASURED["Kp,uu normal brain, rhesus macaque, healthy, steady state, 10 mg/kg"]
+    anchor = max(mouse, macaque)
+    rmech_max = 1 + CYCLING_SHARE_MEASURED["max"] * 0.4
+    rmech_med = 1 + CYCLING_SHARE_MEASURED["median"] * 0.4
+    need = {s: {n: differential_needed(g, n) for n in (1, 5)} for s, g in STRATUM_GROWTH.items()}
+    worst = max(need[s][5] for s in STRATUM_GROWTH)
+    # the thresholds from P50, recomputed at the corrected R_mech
+    def kpuu_threshold(rm, psi_min=PSI_AT_THE_UNFAVOURABLE_END):
+        tgt = worst / rm
+        return psi_min / (tgt - 1.0 + psi_min)
+    thr_max = kpuu_threshold(rmech_max)
+    thr_med = kpuu_threshold(rmech_med)
+    # species multiplier: how much higher could the dog's Kp,uu be than the mouse/macaque anchor
+    mult = r.uniform(1.0, 20.0, n_mc)
+    kpuu_dog = anchor * mult
+    _t, _b = OLAPARIB_MEASURED["tumour vs contralateral normal brain, orthotopic glioblastoma, 2 h, ng/g"]
+    r_total_for_text = _t / _b
+    rows = {}
+    for m in (1.0, 1.18, 2.0, 4.0, 8.0, 11.5, 20.0):
+        k = anchor * m
+        rows["dog Kp,uu = %.2fx the macaque value = %.4f" % (m, k)] = {
+            "meets the threshold at R_mech max (%.4f)" % thr_max: bool(k <= thr_max),
+            "meets the threshold at R_mech median (%.4f)" % thr_med: bool(k <= thr_med),
+        }
+    return {
+        "premises": {
+            "1": "olaparib's unbound brain-to-plasma ratio in NORMAL brain is MEASURED at %.3f in "
+                 "mouse and %.3f in rhesus macaque, each from measured unbound fractions in both "
+                 "compartments (Groseclose 2025, read in full)." % (mouse, macaque),
+            "2": "THE TWO SPECIES AGREE TO WITHIN A FACTOR OF %.2f. Mouse and macaque are "
+                 "phylogenetically distant and their P-glycoprotein differs, so that agreement is "
+                 "an EMPIRICAL statement about how much this quantity varies across mammals for "
+                 "this molecule -- which is exactly what the dog transfer needs and what a blind "
+                 "prior could not supply." % (macaque / mouse),
+            "3": "the transfer direction, written down: if canine efflux is WEAKER, Kp,uu RISES "
+                 "and the requirement TIGHTENS. The prior therefore puts its whole mass on the "
+                 "unfavourable side, at or above the highest measured value, and none below.",
+        },
+        "the_prior": "Kp,uu(dog) = %.3f x M, M ~ U(1, 20). M = 1 is the macaque value; M = %.2f is "
+                     "the observed mouse-to-macaque spread; M = 20 is a twentyfold weaker canine "
+                     "pump than the more permissive of the two measured species, which is far "
+                     "beyond anything reported for a P-glycoprotein substrate between mammals. "
+                     "NO MASS BELOW 1." % (anchor, macaque / mouse),
+        "the_verdict_at_both_ends": {
+            "at M = 1, the measured end": "Kp,uu %.4f against a threshold of %.4f at R_mech's "
+                                          "maximum and %.4f at its median: MEETS BOTH, with "
+                                          "%.1f-fold and %.1f-fold to spare."
+                                          % (anchor, thr_max, thr_med,
+                                             thr_max / anchor, thr_med / anchor),
+            "at M = 20, the unfavourable end": "Kp,uu %.4f: %s at R_mech's maximum, %s at its "
+                                               "median."
+                                               % (anchor * 20,
+                                                  "MEETS" if anchor * 20 <= thr_max else "FAILS",
+                                                  "MEETS" if anchor * 20 <= thr_med else "FAILS"),
+            "the_crossing": "the threshold is crossed at M = %.1f at R_mech's maximum and M = %.1f "
+                            "at its median. Both crossings sit ABOVE the mouse-to-macaque spread "
+                            "of %.2f, so the transfer has to be WORSE THAN THE OBSERVED SPECIES "
+                            "VARIATION BY AN ORDER OF MAGNITUDE before the row opens."
+                            % (thr_max / anchor, thr_med / anchor, macaque / mouse),
+        },
+        "by_multiplier": rows,
+        "robustness_reported_third": {
+            "share_of_the_prior_meeting_the_threshold_at_R_mech_max":
+                round(float((kpuu_dog <= thr_max).mean()), 3),
+            "share_of_the_prior_meeting_the_threshold_at_R_mech_median":
+                round(float((kpuu_dog <= thr_med).mean()), 3),
+            "DO_NOT_READ_THESE_AS_BELIEFS": "the prior was built to be punitive -- no mass below "
+                "the more permissive of the two measured species, and a tail out to twentyfold. "
+                "A uniform prior stretched to 20 puts most of its mass above the crossing at "
+                "%.1f BY CONSTRUCTION, so these shares measure the arbitrariness of the upper "
+                "endpoint and nothing about a dog. THE VERDICT IS THE CROSSING, NOT THE SHARE: "
+                "the row holds for every canine value up to %.1f times the macaque measurement, "
+                "against an observed mammalian spread of %.2f. A share computed from a prior "
+                "chosen for its pessimism is not robustness, and reporting it as such would be "
+                "the reading-at-a-bound defect one level up."
+                % (thr_max / anchor, thr_max / anchor, macaque / mouse),
+        },
+        "AND_THE_LEVEL_IS_THE_WRONG_QUANTITY_TO_TRANSFER_ANYWAY": {
+            "why": "P57 measures the tumour-to-normal-brain ratio DIRECTLY, in the same animals at "
+                   "the same plasma level. That is a MEASUREMENT IN THE COMPARTMENT AT ISSUE; the "
+                   "Kp,uu route reaches the same quantity by INFERENCE (psi x 1/Kp,uu). Rule 14 "
+                   "ranks the measurement above the inference, so P57 is the primary reading and "
+                   "this proposition is the more pessimistic secondary one.",
+            "and_the_ratio_is_less_species-sensitive_than_the_level": "the efflux pump appears in "
+                "BOTH terms of a within-animal ratio, so it partly cancels. DIRECTION, stated "
+                "rather than assumed: a weaker canine pump raises normal brain toward plasma while "
+                "the tumour, whose barrier is already breached, is nearer plasma already, so the "
+                "ratio is COMPRESSED TOWARD 1. Unfavourable, and BOUNDED: by P49 the deposit is "
+                "leakier than normal brain, so the ratio cannot fall below 1, and it cannot exceed "
+                "1/Kp,uu.",
+            "so_the_failure_region_is_a_band_not_a_half-line": "the requirement is %.3f at "
+                "R_mech's maximum, so the row fails only where canine compression takes a "
+                "measured %.2f below %.3f, i.e. where the pump difference removes %.0f per cent of "
+                "the measured ratio's distance above 1. Stated as a bound on compression, which "
+                "is a quantity with a floor, rather than as a bound on a level, which has none."
+                % (worst / rmech_max, r_total_for_text, worst / rmech_max,
+                   100.0 * (1.0 - (worst / rmech_max - 1.0) / (r_total_for_text - 1.0))),
+        },
+        "WHAT_THIS_REPLACES": "P53 bounded Kp,uu at 1/8.1 = 0.1235 from a knockout EFFLUX FACTOR, "
+                              "because no absolute figure was on the record and the line's own "
+                              "rule is that a measured ratio plus a physical ceiling can bound an "
+                              "unmeasured absolute. The bound was sound and it is now superseded "
+                              "by a DIRECT MEASUREMENT %.1f-fold below it, in two species. The "
+                              "bounding argument stays on the record as the method; the number it "
+                              "produced is retired." % (0.1235 / anchor),
+        "AND_IT_RETIRES_THE_OTHER_CANDIDATE": "P53's veliparib entry missed the requirement by "
+                                              "0.001 on a derived bound of 0.200. Against a direct "
+                                              "measurement for olaparib at %.3f there is no reason "
+                                              "to carry a candidate whose only figure is a "
+                                              "five-fold efflux statement from an abstract. "
+                                              "Veliparib leaves the shelf not because it failed "
+                                              "but because the question it was answering is now "
+                                              "answered by a measurement." % anchor,
+    }
+
+
+def p59_the_median_was_read_off_the_wrong_column() -> dict:
+    """P59. The correction the per-case data forces. It runs AGAINST the programme and is applied
+    in the computation rather than recorded as a caveat."""
+    rmech_old = 1 + 0.70 * 0.4
+    rmech_new = 1 + CYCLING_SHARE_MEASURED["max"] * 0.4
+    floor = math.sqrt(OCCULT_LOGS / p1_radiation_ceiling()["supremum_logs"])
+    easiest = min(differential_needed(g, 1) for g in STRATUM_GROWTH.values())
+    return {
+        "source": KI67_SOURCE,
+        "what_the_branch_carried": "Ki-67 median 51% in 31 canine splenic tumours of this type, "
+                                  "written as SEPARATE LITERALS in hsa_proofs (P17 and P55), "
+                                  "hsa_input_ledger, hsa_reapproach's birth-and-death extinction, "
+                                  "and docs/SPLEEN_STATUS.md in four places.",
+        "what_the_per_case_data_says": {
+            "the_dataset_has_two_columns": "a GRID SCORE (positive nuclei in an optical grid at "
+                                           "40x) and the KI-67 INDEX (per cent of positive cells "
+                                           "over total neoplastic cells, minimum 1000 counted).",
+            "grid_score_median": 51.4,
+            "grid_score_range": (5.5, 148.0),
+            "ki67_index_median_per_cent": 26.0,
+            "ki67_index_range_per_cent": (8.2, 55.2),
+            "the_error": "51.4 IS THE MEDIAN OF THE GRID COUNT. It was read as a percentage. The "
+                         "index median is 26.0%, so the figure in four modules was about double "
+                         "the measurement it claimed to be.",
+            "the_tell_that_was_available_without_the_data": "a grid COUNT is not bounded by 100 "
+                                                            "and this one reaches 148. Any reading "
+                                                            "of the column would have shown that "
+                                                            "it cannot be a percentage.",
+            "why_no_guard_caught_it": "the abstract carries neither column's median, so every "
+                                      "guard comparing a module against the record compared it "
+                                      "against the same wrong literal. THIS IS THE DENOMINATOR "
+                                      "RULE IN ITS EXACT FORM: one figure written as separate "
+                                      "literals in separate modules, where every guard compares a "
+                                      "module against itself.",
+        },
+        "THE_DIRECTION_IS_UNFAVOURABLE": {
+            "why": "R_mech for a PARP inhibitor is bounded by the cycling share (P17). A LOWER "
+                   "cycling share means a SMALLER R_mech and therefore a HARDER delivery "
+                   "requirement R*/R_mech.",
+            "R_mech_bound_before": round(rmech_old, 3),
+            "R_mech_bound_after": round(rmech_new, 3),
+            "it_is_applied_not_noted": "cycling_share_draw resamples the 31 measured indices and "
+                                       "is the single source for every cyc draw in this module. "
+                                       "The project rule is that a correction running against the "
+                                       "programme is applied at once.",
+        },
+        "WHAT_IT_WITHDRAWS": {
+            "the_first_correction": "the raise from U(0.05, 0.40) to U(0.30, 0.70) was made "
+                                    "BECAUSE the class assumption 'may not sit below a measurement "
+                                    "already on the record'. The measurement was misread, and the "
+                                    "range that was overruled (0.05-0.40) was the CLOSER OF THE TWO "
+                                    "to the true distribution. A correction made for a good reason "
+                                    "on a bad figure.",
+            "the_floor_crossing": "P17 reported that the raised bound %.3f CROSSES the 1.27 "
+                                  "impossibility floor (%.3f) in a sliver. At %.3f it does not "
+                                  "cross it at all. WITHDRAWN."
+                                  % (rmech_old, floor, rmech_new),
+            "what_rested_on_that_crossing": "nothing. P17's own verdict already turned on R*(1 "
+                                            "fraction) = %.3f rather than on the floor, and the "
+                                            "floor was never the criterion. Recorded so that a "
+                                            "later session does not reinstate the crossing as a "
+                                            "lost result." % easiest,
+        },
+        "WHAT_IT_DOES_NOT_CHANGE_AND_WHY": "P57's delivery requirement is met by a MEASURED ratio "
+                                           "of %.2f against a requirement of at most %.3f even at "
+                                           "the corrected R_mech. A measurement nearly three times "
+                                           "its requirement does not move when the requirement "
+                                           "rises by %.1f per cent. THE VERDICT IS ROBUST TO AN "
+                                           "UNFAVOURABLE CORRECTION, which is worth more than a "
+                                           "verdict that needed the flattering figure."
+                                           % (OLAPARIB_MEASURED["tumour vs contralateral normal brain, orthotopic glioblastoma, 2 h, ng/g"][0]
+                                              / OLAPARIB_MEASURED["tumour vs contralateral normal brain, orthotopic glioblastoma, 2 h, ng/g"][1],
+                                              max(differential_needed(g, 5) for g in STRATUM_GROWTH.values()) / rmech_new,
+                                              100.0 * (rmech_old / rmech_new - 1.0)),
+        "the_lesson": "A MEDIAN IS A PROPERTY OF A COLUMN, NOT OF A PAPER. Where a dataset is "
+                      "deposited, read the per-case values: the abstract of this paper would "
+                      "never have caught it, and four modules and a status document carried the "
+                      "wrong figure for weeks because each was checked against the others. "
+                      "Deposited data under an open licence is a primary source and is cheaper to "
+                      "read than any new search.",
+    }
+
+
+# =================================================================================================
+# P60. The two candidates the report gate marked as failing for want of a brain measurement, scored
+# rather than left failing. One of them HAD a measurement, on this branch, in the module next door.
+# =================================================================================================
+
+REPAIR_KINASE_BRAIN_REACH = {
+    "where_it_was": "hsa_reapproach.RADIOSENSITISER, on THIS branch, and quoted twice: 'unbound "
+                    "brain-to-blood ratio 0.33 in monkeys' and 'Mice pump the drug out (unbound "
+                    "brain ratio 0.04); monkeys do not (0.33) and it is not a human pump "
+                    "substrate.' (Durant 2018, PMID 29938225, DOI 10.1126/sciadv.aat1719.)",
+    "what_P53_and_P56_said": "that there is NO brain-efflux measurement for this agent in any "
+                            "species on this record. THAT IS FALSE, and the measurement was one "
+                            "module away on the same branch. The project rule -- never report a "
+                            "figure as missing without searching the branch's whole history and "
+                            "every file on it -- failed on a file in the same package.",
+    "Kpuu_mouse": 0.04,
+    "Kpuu_macaque": 0.33,
+    "human": "not a pump substrate.",
+    "the_direction_for_a_dog": "UNFAVOURABLE, and stated rather than assumed. The molecule was "
+                               "SELECTED for brain penetration and is not a human efflux "
+                               "substrate, so the dog sits nearer the macaque 0.33 than the mouse "
+                               "0.04. For this row a HIGHER Kp,uu is worse, so the property the "
+                               "agent was chosen for is the property that disqualifies it.",
+}
+
+DEMETHYLASE_BRAIN_REACH = {
+    "what_exists": "molecule-level and tumour-line evidence only. NO brain-efflux measurement in "
+                   "any species, on this branch or off it, after searching the branch's history.",
+    "the_class_prior": "log-uniform on (0.01, 1.0). The upper end is the PHYSICAL CEILING for any "
+                       "barrier-limited agent -- unbound brain cannot exceed unbound plasma -- "
+                       "and the lower end is about where a strongly effluxed small molecule sits "
+                       "(olaparib, measured, is 0.022-0.031). Log-uniform because the quantity "
+                       "spans two orders of magnitude and a uniform prior on it would put almost "
+                       "all its mass in the top decade.",
+    "grade": "CLASS TRANSFER, labelled and swept. Not a measurement, and it may carry no closure.",
+}
+
+
+def p60_the_two_unscored_candidates(n_mc: int = 200_000, seed: int = 149) -> dict:
+    """P60. The report gate named two agents failing for want of a brain measurement. An item
+    filed out for having no measurement is not excluded, it is unscored. So: score both."""
+    r = np.random.default_rng(seed)
+    rmech_max = 1 + CYCLING_SHARE_MEASURED["max"] * 0.4
+    rmech_med = 1 + CYCLING_SHARE_MEASURED["median"] * 0.4
+    worst = max(differential_needed(g, 5) for g in STRATUM_GROWTH.values())
+
+    def threshold(rm):
+        tgt = worst / rm
+        return PSI_AT_THE_UNFAVOURABLE_END / (tgt - 1.0 + PSI_AT_THE_UNFAVOURABLE_END)
+
+    thr_max, thr_med = threshold(rmech_max), threshold(rmech_med)
+    # the demethylase inhibitor, class transfer, log-uniform over two decades
+    lo, hi = 0.01, 1.0
+    kpuu_dem = np.exp(r.uniform(math.log(lo), math.log(hi), n_mc))
+    return {
+        "the_requirement": {"Kp,uu at or below, at R_mech's measured maximum": round(thr_max, 4),
+                            "Kp,uu at or below, at R_mech's median": round(thr_med, 4),
+                            "and the benchmark": "olaparib, MEASURED at 0.022 to 0.031, clears "
+                                                 "both with %.1f-fold to spare at the tighter of "
+                                                 "the two." % (thr_med / 0.031)},
+        "THE_REPAIR_KINASE_INHIBITOR": {
+            "anchor": REPAIR_KINASE_BRAIN_REACH,
+            "scored": {
+                "at the mouse value 0.04": "MEETS the requirement at R_mech's maximum (%.4f) and "
+                                           "at its median (%.4f)."
+                                           % (thr_max, thr_med)
+                                           if 0.04 <= thr_med else
+                                           "MEETS at R_mech's maximum (%.4f), MISSES at its "
+                                           "median (%.4f)." % (thr_max, thr_med),
+                "at the macaque value 0.33": "MISSES BOTH, by %.1f-fold and %.1f-fold."
+                                             % (0.33 / thr_max, 0.33 / thr_med),
+            },
+            "the_verdict": "DISQUALIFIED ON DELIVERY, at the end of its own measured range that "
+                           "the evidence points to. The mouse figure would pass and the mouse is "
+                           "the species whose pump the paper says removes the drug; the dog is "
+                           "expected nearer the macaque, where it misses by %.1f-fold. A verdict "
+                           "read at the FAVOURABLE end of that range would be the reading-at-a-"
+                           "bound defect, and the favourable end here is the species the agent's "
+                           "own developers call unrepresentative." % (0.33 / thr_med),
+            "AND_IT_CORRECTS_P56_IN_THE_SAME_BREATH": "P56 was right that P8's 1.2 caps R_mech and "
+                "not R, so the mechanism argument does NOT exclude this agent -- and it moved the "
+                "agent to FORWARD AND UNMEASURED. It is not unmeasured. It is MEASURED AND "
+                "DISQUALIFIED, on a different axis and with better evidence. The arithmetic in P56 "
+                "stands; its conclusion about where the agent sits does not. REPORTED AS ONE ITEM, "
+                "NOT AS A SEQUENCE OF TWO CORRECTIONS, because the second was found before the "
+                "first was sent.",
+            "THE_MIRROR_OF_THE_OLAPARIB_RESULT": "olaparib qualifies for this row because it is "
+                "kept out of normal brain; this agent is disqualified because it was built to get "
+                "in. Same property, opposite sign, and BOTH measured rather than argued. That is "
+                "the strongest form this row's selectivity claim takes, because it is now "
+                "supported by a positive and a negative in the same quantity.",
+        },
+        "THE_DEMETHYLASE_INHIBITOR": {
+            "anchor": DEMETHYLASE_BRAIN_REACH,
+            "the_inequality": "closes iff Kp,uu <= %.4f at R_mech's maximum, %.4f at its median."
+                              % (thr_max, thr_med),
+            "the_verdict_at_both_ends": {
+                "at the prior's favourable end 0.01": "MEETS both.",
+                "at the prior's unfavourable end 1.00": "MISSES both by %.0f-fold and %.0f-fold; "
+                                                        "at Kp,uu = 1 there is no barrier gradient "
+                                                        "left to exploit and R_deliv collapses to "
+                                                        "1." % (1.0 / thr_max, 1.0 / thr_med),
+                "the_crossing": "Kp,uu = %.4f, which is the bottom %.0f per cent of the log prior."
+                                % (thr_max,
+                                   100.0 * (math.log(thr_max) - math.log(lo))
+                                   / (math.log(hi) - math.log(lo))),
+            },
+            "robustness_reported_third": {
+                "share_of_the_class_prior_meeting_the_requirement_at_R_mech_max":
+                    round(float((kpuu_dem <= thr_max).mean()), 3),
+                "share_at_R_mech_median": round(float((kpuu_dem <= thr_med).mean()), 3),
+                "and_what_that_share_is_NOT": "a probability that the molecule works. It is the "
+                                              "fraction of a two-decade class prior below a "
+                                              "threshold, so it is mostly a statement about the "
+                                              "width of the prior.",
+            },
+            "the_verdict": "UNDECIDED ON DELIVERY, with the failure region stated exactly as "
+                           "Kp,uu > %.4f. It is NOT excluded and NOT a closer. Unlike the repair "
+                           "kinase it has no measured end to be read at, so there is nothing here "
+                           "to read at the wrong end -- the honest position is a threshold and no "
+                           "value." % thr_max,
+            "what_would_decide_it": "one unbound brain-to-plasma ratio for this molecule in any "
+                                    "mammal. Per the project rule that is not an answer and is "
+                                    "not offered as one; the answer above is the threshold and "
+                                    "the verdict at both ends.",
+        },
+        "WHAT_THIS_DOES_TO_THE_SHELF": "it EMPTIES the governed half of its alternatives. P53 named "
+            "four agents whose value is a differential with the radiation. The repair kinase is "
+            "now disqualified on measured delivery; the demethylase inhibitor is undecided with no "
+            "value anywhere; end-joining inhibitors share the repair kinase's problem by "
+            "construction, being chosen for brain penetration too. SO THE ROW HAS EXACTLY ONE "
+            "CANDIDATE WITH A MEASUREMENT BEHIND IT, AND A ROW WITH ONE CLOSER IS ONE CORRECTION "
+            "FROM OPENING. That is a worse position than P53 reported, and it is the honest one.",
     }

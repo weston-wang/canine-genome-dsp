@@ -144,11 +144,20 @@ def scaling(n: int = 8000, seed: int = 41, weeks=(72, 104, 140)) -> dict:
 # STEP 7. THE THIRD ROUTE OF THE BAR: a residual too small to regrow
 # ---------------------------------------------------------------------------------------------
 def too_small_to_regrow(n: int = 8000, seed: int = 41) -> dict:
-    """Birth-and-death extinction. Division rate from the growth fraction (Ki-67 51%, PMID
-    38214328, swept 0.3-0.7) and a cell-cycle time of 1-3 days (CLASS ASSUMPTION)."""
+    """Birth-and-death extinction. Division rate from the growth fraction and a cell-cycle time
+    of 1-3 days (CLASS ASSUMPTION).
+
+    CORRECTED by hsa_proofs P59: the growth fraction was swept 0.3-0.7 around a Ki-67 median of
+    51%, which is the median of the dataset's GRID COUNT column, not of the index. The 31 measured
+    per-case indices (median 26.0%) are resampled instead, single-sourced from
+    hsa_proofs.KI67_INDEX_PER_CASE. DIRECTION, UNFAVOURABLE: for a fixed NET growth rate a lower
+    birth rate means a lower death rate too, so stochastic extinction becomes LESS likely, not
+    more. Applied rather than noted.
+    """
+    from canine_dsp.hsa_proofs import cycling_share_draw
     pc, g, masks = _setup(n, seed)
     r = np.random.default_rng(5)
-    b = np.maximum(np.log(2) * r.uniform(0.3, 0.7, n) / r.uniform(1.0, 3.0, n), 1.05 * g)
+    b = np.maximum(np.log(2) * cycling_share_draw(r, n) / r.uniform(1.0, 3.0, n), 1.05 * g)
     return {"without": _run(pc, masks, seed), "with": _run(pc, masks, seed, birth_rate=b),
             "median_division_rate_per_day": round(float(np.median(b)), 3),
             "reading": "worth a few points in the band and almost nothing in the slow stratum: "
@@ -802,6 +811,59 @@ ARGININE = {
                               "tissue. Brain is full of enzyme-competent neighbours.",
     "state_measured": "the induced escape (enzyme switched back on within two months, Bean) is "
                       "a second route out; the prior above is the state BEFORE it.",
+    "WHICH_ENZYME_IS_A_PROPERTY_OF_THE_AGENT_AND_THIS_ENTRY_DID_NOT_SPLIT_IT": {
+        "relayed_from": "the histiocyte line, 2027-01-02, as reasoning. Checked against the "
+                        "sources here rather than taken at face value.",
+        "the_split": "two reactions, both with clinical molecules. ARGININE DEIMINASE "
+                     "(ADI-PEG20, pegargiminase) yields CITRULLINE. ARGINASE (BCT-100, "
+                     "pegzilarginase) yields ORNITHINE. Confirmed in Carpentier 2022, PMID "
+                     "36091646, DOI 10.2147/LCTT.S335117, which names both arms of the class.",
+        "why_it_decides_something": "citrulline is the entry point of the recycling pathway, so a "
+                                    "tumour that switches the missing enzyme back on can rebuild "
+                                    "the pathway FROM THE DEIMINASE'S OWN PRODUCT. Ornithine "
+                                    "returns only through ornithine transcarbamylase, which brain "
+                                    "largely lacks. So the two halves of the class differ in "
+                                    "whether the agent manufactures the raw material for its own "
+                                    "defeat.",
+        "what_this_entry_had_and_what_it_lacked": "the ESCAPE was already on this record and "
+                                                  "correctly sourced ('the enzyme switched back "
+                                                  "on within two months, Bean'). WHAT WAS MISSING "
+                                                  "IS THAT ITS SIZE DEPENDS ON WHICH HALF OF THE "
+                                                  "CLASS IS GIVEN. The entry says 'a depleting "
+                                                  "enzyme' generically, so the prior above was "
+                                                  "built over a class where an agent-level split "
+                                                  "exists. A class entry that is wrong in its "
+                                                  "DEFINITION rather than in its number.",
+        "direction": "FAVOURABLE to the arginase half and unfavourable to the deiminase half. It "
+                     "does NOT move this row's verdict, which is ZERO DEPTH ALONE on the "
+                     "in-vivo feeding result, and depth fails before the escape is reached.",
+    },
+    "THE_ONLY_BRAIN_TRIAL_OF_THE_CLASS_AND_WHAT_IT_ACTUALLY_SAYS": {
+        "source": "Hall 2019, PMID 30796035, DOI 10.1158/1078-0432.CCR-18-3729, abstract read "
+                  "here: phase I of pegargiminase with pemetrexed and cisplatin in 10 patients "
+                  "with ASS1-deficient RECURRENT HIGH-GRADE GLIOMA.",
+        "CORRECTION_TO_THE_RELAY": "it was relayed as 'ZERO objective responses'. That is "
+                                   "literally true and misleading as a summary: the best overall "
+                                   "response was STABLE DISEASE IN 8 OF 10, median "
+                                   "progression-free survival 5.2 months, overall survival 6.3 "
+                                   "months, and the authors conclude it 'compares favorably to "
+                                   "historical controls'. Reported at the strength shown.",
+        "what_it_bounds_HERE": "under this line's bar stable disease is worth nothing, so no "
+                               "objective response in 10 patients is still a ceiling on the "
+                               "depth -- but it bounds THE THREE-DRUG COMBINATION, not the "
+                               "enzyme, and two of the three drugs are cytotoxics this row "
+                               "already counts elsewhere. An absent response bounds a kill from "
+                               "above even though a response share is refused as credit.",
+        "and_it_measures_the_mechanism": "plasma arginine suppressed with A RECIPROCAL INCREASE IN "
+                                         "CITRULLINE during the sampling period. So the "
+                                         "product-feeds-the-escape route is not inferred, it is "
+                                         "measured in the human brain-tumour setting, which is "
+                                         "the compartment at issue for this row.",
+        "grade": "REFUSAL-GRADE for the deiminase half in brain, ABSTRACT ONLY (no PMC record was "
+                 "available when checked), so it carries no closure and is not the load-bearing "
+                 "refusal here. The in-vivo feeding result from Rogers 2023, read in full, "
+                 "remains the refusal this row rests on.",
+    },
     "tier": "FORWARD. The enzyme is in human phase III; no dog data. Toxicity would be a class "
             "assumption; not needed, because the depth fails first.",
     "other_building_blocks": "asparagine: made inside the cell from glutamine in this tumour "

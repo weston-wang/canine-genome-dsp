@@ -383,15 +383,66 @@ def verdict(n: int = 4000, seed: int = 41, robustness: bool = False) -> dict:
         k: v["share inside the 0.33 gate"] for k, v in _p54["by_dose"].items()}
     _fwd["mechanism_factor_retained_by_dose"] = {
         k: v["R_mech retained"] for k, v in _p54["by_dose"].items()}
-    _fwd["the_dead_corner_needs_three_conditions_not_two"] = _p55[
-        "CORRECTION_THE_CORNER_NEEDS_A_THIRD_CONDITION"]["what_is_true"]
+    # RENAMED 2027-01-02. The key used to read "needs_three_conditions_not_two" and the claim it
+    # named is withdrawn by P59, so the key is renamed rather than left pointing at a retracted
+    # conclusion -- a name is a guard too.
+    _fwd["the_dead_corners_condition_count_is_not_decidable_at_this_margin"] = _p55[
+        "CORRECTION_THE_CORNER_NEEDS_A_THIRD_CONDITION"][
+            "AND_THE_MARGIN_IS_NOT_WORTH_LEANING_ON_EITHER_WAY"]
+    # Keyed by POSITION, not by the R_mech value written into the key name. The earlier version
+    # read "at R_mech's median 1.051" literally, so P59's correction to the cycling share would
+    # have raised a KeyError rather than reporting a moved figure -- a guard keyed on what a
+    # figure equals instead of on what it is.
+    _corner_rows = [v for k, v in _p55["the_corner_itself"].items()
+                    if isinstance(v, dict) and "psi below which nothing closes" in v]
+    assert len(_corner_rows) == 2, "P55 must report the corner at two readings of R_mech"
     _fwd["psi_below_which_nothing_closes_at_Kpuu_0.30"] = {
-        "at R_mech's median": _p55["the_corner_itself"]["at R_mech's median 1.051"][
-            "psi below which nothing closes"],
-        "at R_mech's sweep maximum": _p55["the_corner_itself"][
-            "at R_mech's sweep maximum 1.271"]["psi below which nothing closes"]}
+        "at R_mech's median": _corner_rows[0]["psi below which nothing closes"],
+        "at R_mech's sweep maximum": _corner_rows[1]["psi below which nothing closes"]}
     _fwd["no_measured_molecule_occupies_the_dead_corner"] = \
         _p55["IS_IT_OCCUPIED"]["answer"].startswith("NOT BY EITHER")
+    # 2027-01-02. THE FOUR RESIDUALS, CLOSED AGAINST MEASUREMENTS. P56 checks which requirements
+    # the barrier argument reaches (and corrects P53). P57 replaces the psi sweep with a measured
+    # ratio. P58 replaces the mouse-to-dog prior with a two-species measurement. P59 is the
+    # UNFAVOURABLE correction to the cycling share, applied in the computation.
+    _p56 = P.p56_which_requirements_the_barrier_argument_reaches()
+    _p57 = P.p57_the_ratio_is_measured_not_swept()
+    _p58 = P.p58_the_species_transfer()
+    _p59 = P.p59_the_median_was_read_off_the_wrong_column()
+    _fwd["the_repair_kinase_was_wrongly_excluded_by_mechanism"] = \
+        _p56["CORRECTION_TO_P53_THE_REPAIR_KINASE"]["so"].startswith("THE ARGUMENT DOES REACH IT")
+    _fwd["R_deliv_needed_repair_kinase_vs_PARP"] = (
+        _p56["CORRECTION_TO_P53_THE_REPAIR_KINASE"]["R_deliv_needed_repair_kinase"],
+        _p56["CORRECTION_TO_P53_THE_REPAIR_KINASE"]["R_deliv_needed_PARP"])
+    _fwd["the_delivery_ratio_is_measured_not_swept"] = \
+        _p57["by_R_mech"]["R_mech at the measured maximum 1.221"][
+            "R_deliv MEASURED as a total ratio"]
+    _fwd["the_delivery_requirement_at_the_worst_cell"] = \
+        _p57["by_R_mech"]["R_mech at the measured maximum 1.221"][
+            "R_deliv needed at the worst cell"]
+    _fwd["the_only_residual_is_tissue_binding"] = \
+        _p57["THE_ONE_REAL_RESIDUAL_AND_ITS_FAILURE_REGION"]["the_failure_region_exactly"]
+    _fwd["olaparib_Kpuu_measured_in_two_species"] = (
+        P.OLAPARIB_MEASURED["Kp,uu normal brain, mouse, brain-metastasis model"],
+        P.OLAPARIB_MEASURED["Kp,uu normal brain, rhesus macaque, healthy, steady state, 10 mg/kg"])
+    _fwd["the_species_transfer_crossing"] = _p58["the_verdict_at_both_ends"]["the_crossing"]
+    _fwd["niraparib_is_disqualified_by_the_same_property"] = (
+        P.NIRAPARIB_MEASURED["Kp,uu normal brain, rhesus macaque"]
+        > P.OLAPARIB_MEASURED["Kp,uu normal brain, rhesus macaque, healthy, steady state, 10 mg/kg"])
+    _fwd["the_cycling_share_was_a_count_read_as_a_percentage"] = \
+        _p59["what_the_per_case_data_says"]["ki67_index_median_per_cent"]
+    _fwd["the_cycling_correction_is_unfavourable_and_applied"] = \
+        _p59["THE_DIRECTION_IS_UNFAVOURABLE"]["R_mech_bound_after"]
+    # P60: the two candidates the report gate flagged, SCORED rather than left failing the gate.
+    _p60 = P.p60_the_two_unscored_candidates()
+    _fwd["the_repair_kinase_is_measured_and_disqualified_not_unmeasured"] = \
+        _p60["THE_REPAIR_KINASE_INHIBITOR"]["the_verdict"].startswith("DISQUALIFIED ON DELIVERY")
+    _fwd["repair_kinase_Kpuu_measured_range"] = (
+        P.REPAIR_KINASE_BRAIN_REACH["Kpuu_mouse"], P.REPAIR_KINASE_BRAIN_REACH["Kpuu_macaque"])
+    _fwd["the_demethylase_inhibitor_is_undecided_with_the_region_stated"] = \
+        _p60["THE_DEMETHYLASE_INHIBITOR"]["the_inequality"]
+    _fwd["the_governed_half_of_the_shelf_has_one_candidate_with_a_measurement"] = \
+        _p60["WHAT_THIS_DOES_TO_THE_SHELF"]
     out["forward_track_for_the_brain_row"] = _fwd
     _p52 = P.p52_the_body_window()
     out["body_rows"]["the_body_window"] = _p52
@@ -588,7 +639,7 @@ STORED["corner"] = {
     "retention_ceiling_closes_repair_and_endothelial_targets": True,
     "stack_crosses_the_threshold": False,
     "timing_can_never_exceed_the_mechanism_factor": True,
-    "parp_mechanism_ratio_max_in_the_sweep": 1.271,
+    "parp_mechanism_ratio_max_in_the_sweep": 1.216,
     "sensitiser_direction_closed_by_proof": True,
     "sensitiser_closure_covers_concentration_selectivity_only": True,
     "hypoxic_fraction_needed_cheapest_corner": 0.5629,
@@ -711,12 +762,12 @@ STORED["forward_track_for_the_brain_row"] = {
     # prior. The requirement falls as the agent's exclusion from normal brain deepens, which is the
     # exact inversion of the corollary P12 used to empty this row's delivery axis.
     "R_deliv_needed_and_the_agent_threshold": {
-        "slow": {"1 fractions": 0.4012, "5 fractions": 0.2383},
-        "band": {"1 fractions": 0.3673, "5 fractions": 0.2249},
-        "fast": {"1 fractions": 0.3071, "5 fractions": 0.199}},
+        "slow": {"1 fractions": 0.2886, "5 fractions": 0.1906},
+        "band": {"1 fractions": 0.2699, "5 fractions": 0.1816},
+        "fast": {"1 fractions": 0.2346, "5 fractions": 0.1637}},
     "psi_needed_at_the_worst_cell": {
         "which": "fast stratum, five fractions, R_mech at its median",
-        "R_deliv needed": 1.453,
+        "R_deliv needed": 1.491,
         "psi needed at Kp,uu = 0.10": 0.0503,
         "against": "the unfavourable end of the psi prior, 0.05."},
     # THE SHELF SCORED (2027-01-01, P53-P55). The requirement governs the DIFFERENTIAL half of the
@@ -750,8 +801,28 @@ STORED["forward_track_for_the_brain_row"] = {
         "dose 0.3 of the maximum tolerated": 0.563,
         "dose 0.2 of the maximum tolerated": 0.431},
     "psi_below_which_nothing_closes_at_Kpuu_0.30": {
-        "at R_mech's median": 0.1284, "at R_mech's sweep maximum": 0.032},
+        "at R_mech's median": 0.1431, "at R_mech's sweep maximum": 0.0528},
     "no_measured_molecule_occupies_the_dead_corner": True,
+    "the_dead_corners_condition_count_is_not_decidable_at_this_margin":
+        "the corner now misses by 0.0080 on a requirement of 1.3659, which is 0.59 per cent. Two "
+        "conditions versus three is therefore decided by the third decimal place of the cycling "
+        "share. IT SHOULD NOT BE REPORTED AS EITHER. What is robust is the statement that does "
+        "not depend on it: no molecule for which a measurement exists stands in the corner at "
+        "all, because the corner needs Kp,uu = 0.30 and olaparib is MEASURED at 0.026.",
+    # 2027-01-02: the four residuals closed against measurements (P56-P59).
+    "the_repair_kinase_was_wrongly_excluded_by_mechanism": True,
+    "R_deliv_needed_repair_kinase_vs_PARP": (1.138, 1.119),
+    "the_delivery_ratio_is_measured_not_swept": 4.066,
+    "the_delivery_requirement_at_the_worst_cell": 1.251,
+    "the_only_residual_is_tissue_binding":
+        "fu_normal/fu_tumour < 0.3076, i.e. the row fails if and only if tumour tissue binds "
+        "olaparib MORE AVIDLY than normal brain by more than 3.25-fold.",
+    "olaparib_Kpuu_measured_in_two_species": (0.022, 0.026),
+    "niraparib_is_disqualified_by_the_same_property": True,
+    "the_cycling_share_was_a_count_read_as_a_percentage": 26.0,
+    "the_cycling_correction_is_unfavourable_and_applied": 1.221,
+    "the_repair_kinase_is_measured_and_disqualified_not_unmeasured": True,
+    "repair_kinase_Kpuu_measured_range": (0.04, 0.33),
     "which_refusals_were_derived_against_an_intact_barrier": (
         "of four, ONE reverses outright (the sensitiser direction, which had been "
         "closed by proof), ONE has its premise weakened without closing (the cell "

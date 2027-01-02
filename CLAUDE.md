@@ -184,6 +184,34 @@ Concrete failures (so the rules have a reason):
    is required. Keep the second, delete the first. The toxicity and mortality gates are untouched:
    they are about what the treatment does to the animal, not about what the animal had left.
 
+17. **Carry the grade in the same sentence as the figure, and audit inputs before re-grading conclusions.**
+   The user (2027-01-02): *"Look at your own chat history, there way too much back and forth where you
+   report something and then withdraw. Fix it"*. The Spleen line censused its own withdrawals: eight in
+   three days, six of them real defects, and **only one came from a source not being read**. The rest were
+   figures the code had ALREADY GRADED -- as a class assumption, a borrowed bound, or in one case an
+   outright definition -- and that were reported WITHOUT THE GRADE. So the defect is not mainly in the
+   evidence: the grading vocabulary lives in the store and the report flattens it. Nothing leaves a line as
+   a result, closure or number unless every load-bearing figure (a) has been read in full at its source,
+   (b) states which end of its range is used and why, (c) states the state and species it was measured in,
+   (d) is read from the store by the function computing the verdict, (e) has had the guards that could
+   contradict it executed, and (f) has been swept for published corrections. Where one is missing, report
+   the finding as provisional and NAME the missing condition in the same message; an omitted item reads as
+   a passing one. Hold it with a gate function the suite runs, in which an ungraded figure RAISES rather
+   than passing (`hsa_report_gate.py` is the reference implementation).
+   **AND A SIXTH CONDITION THAT NO PER-FIGURE CHECK CAN HOLD.** Three of those withdrawals were conclusions
+   computed correctly from an input nobody had audited -- every figure in them passed on its own terms.
+   It is a property of the ORDER OF WORK, not of any figure: before re-grading a conclusion, list the
+   inputs it is computed from and confirm each has been read at its source IN THIS PASS. A confident
+   correction that has to be corrected again is worse than the original error, because it spends the
+   user's trust twice. The gate must ENFORCE this, not merely name it: the Spleen line's first version
+   listed the condition in prose and checked only the per-figure ones, which is this exact defect committed
+   inside the function written to stop it.
+   **A CHECK THAT CANNOT FAIL IS NOT A CHECK.** The corrections sweep was relayed as reading a field the
+   literature tool returns on every lookup; that tool returns no such field here, so a clean sweep would
+   have been vacuous. The route that exists (author surname against Published Erratum) has demonstrated
+   false positives and obvious false negatives, so a null result is graded SWEPT, NOT CLEARED. Before
+   recording any sweep as done, state what it would look like if it failed.
+
 ## Standing standards for the cancer durable-response work (the user's words)
 
 - "make sure every mechanism and every escape is closed by either real data or rigorous model, potency,
