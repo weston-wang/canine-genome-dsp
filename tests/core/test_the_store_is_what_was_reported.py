@@ -5029,3 +5029,51 @@ def test_the_fields_kill_is_dose_based_so_its_short_duty_does_not_silently_scale
     assert "counted once rather than twice" in marker, (
         "marker-low disease and the per-cell coverage requirement are the same escape from two sides; "
         "counting both would double-charge one gap")
+
+
+def test_the_paired_routes_requirement_is_computed_from_the_store_and_costs_no_derate_as_a_covering():
+    """The pair has no rate, so what it owes is the inequality. Asserts the requirement is computed from
+    the stored window, growth and residual rather than typed, that it reproduces the brief's own covering
+    figure, that the covering form engages no derate, and that the in vivo result is recorded as a sign
+    rather than converted into a magnitude.
+    """
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    from canine_dsp.core import radiation_depth as rd
+    from canine_dsp.core import catalogue as cat
+    from canine_dsp.core import toxicity as tox
+
+    out = thm.what_the_paired_metabolic_route_must_deliver_to_be_worth_keeping()
+    table = out["THE_REQUIREMENT_AS_AN_INEQUALITY_AT_HALF_AT_AND_DOUBLE_THE_WINDOW"]
+
+    g = cat.GROWTH_PER_DAY / rd.LN10
+    for days, residual, key in ((278.0, 6.79, "as a covering, 6.79 logs"),
+                                (278.0, 3.87, "added to the field, 3.87 logs")):
+        net, gross, fold = table[key]["278 d"]
+        assert abs(net - residual / days) < 1e-3, f"{key} net rate is typed rather than derived"
+        assert abs(gross - (residual / days + g)) < 1e-3, f"{key} gross rate drops the growth term"
+        assert abs(fold - (residual / days + g) / g) < 0.01, f"{key} fold is not gross over growth"
+
+    assert table["as a covering, 6.79 logs"]["278 d"][2] == 2.02, (
+        "the covering requirement must reproduce the 2.02x the brief already derived; a new figure here "
+        "would mean one of the two is not reading the store")
+    assert (table["as a covering, 6.79 logs"]["139 d"][2]
+            > table["as a covering, 6.79 logs"]["556 d"][2]), (
+        "the requirement must fall as the window lengthens, and both ends must be reported")
+
+    # the covering form engages no derate, read from the model rather than from the prose
+    pair = [tox.PROFILES["arginine depletion (pegylated arginine deiminase)"],
+            tox.PROFILES["hydroxychloroquine (autophagy)"]]
+    assert not tox.oversubscribed(pair), (
+        "as a covering the pair must engage no axis above 1.0; if it ever does, the claim that the "
+        "covering form is derate-free has to be withdrawn, not softened")
+
+    bound = next(v for k, v in out.items() if "WHAT THE IN VIVO RESULT ACTUALLY BOUNDS" in k)
+    assert "comparison is of SIGNS" in bound, (
+        "flank tumour volume is not a cell count and the mouse growth rate is not this disease's; "
+        "without that the factor of two reads as a measured ratio")
+    assert "DEMONSTRATED ABOVE GROWTH" in bound, (
+        "a volume that falls rather than slows is the whole reason this gap is in magnitude rather than "
+        "direction")
+    assert "MARROW" in out["owed_and_named_as_unrun"], (
+        "the pair is priced against an empty axis; the full-programme marrow re-grading is owed and must "
+        "be named rather than assumed free")

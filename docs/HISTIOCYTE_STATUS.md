@@ -568,6 +568,55 @@ is also why age is not an input to this search at all.
   concentration, with a pan-caspase rescue (PMID 39204194). The permitted-endpoint list was too
   NARROW, not wrong.
 
+## 2027-01-02 18:10 -- WHAT THE PAIRED METABOLIC ROUTE MUST DELIVER, AND IT COSTS NO DERATE AS A COVERING
+
+The pair has no rate, so what it owes is the inequality. Computed from the store rather than typed, at half,
+at and double the window, and priced on both axes.
+
+**As a covering the pair costs no derate at all, which is the opposite of what the brief said.** Without the
+field the pair loads CNS_LOCAL 0.25 and marrow 0.60 -- nothing over 1.0, so nothing is derated. With the
+field kept it forces only the 0.952 already priced at 0.039 of 0.558 in admissible range. The brief said the
+CNS axis had no room for an added agent; for this pair as a covering the axis is **not even engaged**,
+because the thing occupying 0.80 of it is the agent the pair would replace.
+
+| | net logs/day | gross logs/day | as a multiple of growth |
+|---|---|---|---|
+| **as a covering (6.79 logs)**, 139 d | 0.0488 | 0.0727 | 3.05× |
+| 278 d (the stored window) | 0.0244 | 0.0483 | **2.02×** |
+| 556 d | 0.0122 | 0.0361 | 1.51× |
+| **added to the field (3.87 logs)**, 139 d | 0.0278 | 0.0517 | 2.17× |
+| 278 d | 0.0139 | 0.0378 | 1.58× |
+| 556 d | 0.0070 | 0.0308 | 1.29× |
+
+At the stored window the covering requirement is 2.02× growth -- exactly the design figure the brief already
+derived, so the pair inherits it rather than needing a new one. The requirement is strongly window-dependent
+and the verdict is not: at double the window it asks 1.51× and at half 3.05×, and nothing in the evidence
+distinguishes them.
+
+**What the in vivo result actually bounds, and it is a direction with a factor of two to find.** The
+combination *reduced* tumour volume over 24 days where the control grew and each single agent did not
+(P<0.001). A volume that falls rather than slows means net kill exceeded net growth in that model, so the
+pair is **demonstrated above growth** rather than merely cytostatic. The requirement is 2.02× growth. So the
+gap is a factor of about two, and it is a gap in **magnitude rather than in direction** -- a different kind
+of open from the suppression fold, where the direction itself is unestablished. The limit forbids converting
+any of this into a rate: tumour volume in a flank xenograft is not a cell count, the mouse tumour's growth
+rate is not this disease's 0.055/day, and a subcutaneous flank is not brain parenchyma. The comparison is of
+**signs, not magnitudes**, and no figure is entered.
+
+**What would close it:** a cells-lost rate for the pair, in parenchyma or transferred in with the transfer
+written down, at or above 2.02× growth sustained over the window. **What would not:** a better response
+share, a longer median survival, a bigger in vitro death fraction at one timepoint, or an ASS1 prevalence
+figure in canine histiocytic sarcoma -- the last would raise how many dogs the route applies to and says
+nothing about the rate in the dogs it applies to.
+
+**Owed and named as unrun:** the pair spends marrow 0.60 between them, which is under the axis but is most
+of it, and that figure is the pair alone rather than the whole programme. The full-programme marrow
+re-grading is not run, and the marrow row has its own closer charging that same axis. Named rather than
+assumed free, because a pair priced against an empty axis is the favourable reading.
+
+291 guards pass. No row moved and no count moved.
+
+
 ## 2027-01-02 17:55 -- WHICH CLOSERS REACH THE CELLS THAT DECIDE THE ROW
 
 The lymph node line found its largest kill term -- an order of magnitude above the rest -- was

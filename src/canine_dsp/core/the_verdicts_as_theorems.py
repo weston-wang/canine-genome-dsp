@@ -7824,8 +7824,8 @@ def the_interstitial_route_scored_against_brain_tissue() -> dict:
 #: 100 rather than 99 because the census function below is itself one of them, and it is reached.
 #: That is the only legitimate reason this number moves; every other movement means a proposition
 #: was added or lost and the census must be re-run rather than the constant edited.
-PUBLIC_THEOREMS = 125
-THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 125
+PUBLIC_THEOREMS = 126
+THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 126
 THEOREMS_STILL_OWED_A_CONSUMER = 0
 
 
@@ -9453,6 +9453,80 @@ def which_of_this_lines_closers_reach_the_cells_that_decide_the_row() -> dict:
         "closes_nothing": (
             "No row moves. A relayed check comes back clean for a structural reason, and the reason is "
             "recorded so the check is not re-run as though it were open."),
+    }
+
+
+def what_the_paired_metabolic_route_must_deliver_to_be_worth_keeping() -> dict:
+    """The pair has no rate, so the useful thing is the inequality it has to satisfy. Computed from the
+    store rather than typed, reported at half, at and double the window, and priced on both axes.
+    """
+    from . import radiation_depth as rd
+    from . import catalogue as cat
+    from . import toxicity as tox
+
+    g = cat.GROWTH_PER_DAY / rd.LN10
+    P = tox.PROFILES
+    pair = [P["arginine depletion (pegylated arginine deiminase)"], P["hydroxychloroquine (autophagy)"]]
+    as_covering = tox.axis_loads(pair)
+    as_addition = tox.axis_loads([P["radiation"]] + pair)
+
+    def need(residual: float, days: float) -> tuple[float, float, float]:
+        net = residual / days
+        return round(net, 4), round(net + g, 4), round((net + g) / g, 2)
+
+    return {
+        "*** AS A COVERING THE PAIR COSTS NO DERATE AT ALL, WHICH IS THE OPPOSITE OF WHAT THE BRIEF SAID ***": (
+            "Without the field the pair loads CNS_LOCAL "
+            f"{as_covering[tox.Organ.CNS_LOCAL]:.2f} and MARROW {as_covering[tox.Organ.MARROW]:.2f}, "
+            "NOTHING OVER 1.0, SO NOTHING IS DERATED. With the field kept it forces only the 0.952 "
+            "already priced at 0.039 of 0.558 in admissible range. THE BRIEF SAID THE CNS AXIS HAD NO "
+            "ROOM FOR AN ADDED AGENT; for this pair as a covering the axis is not even engaged, because "
+            "the thing occupying 0.80 of it is the agent the pair would replace."),
+
+        "THE_REQUIREMENT_AS_AN_INEQUALITY_AT_HALF_AT_AND_DOUBLE_THE_WINDOW": {
+            "as a covering, 6.79 logs": {
+                "139 d": need(6.79, 139.0), "278 d": need(6.79, 278.0), "556 d": need(6.79, 556.0)},
+            "added to the field, 3.87 logs": {
+                "139 d": need(3.87, 139.0), "278 d": need(3.87, 278.0), "556 d": need(3.87, 556.0)},
+            "reading": (
+                "net logs per day, gross logs per day, and gross as a multiple of untreated growth. AT "
+                "THE STORED WINDOW THE COVERING REQUIREMENT IS 2.02x GROWTH -- exactly the design figure "
+                "the brief already derived for a covering, so the pair inherits it rather than needing a "
+                "new one. The row is strongly window-dependent in the requirement and NOT in the "
+                "verdict: at double the window it asks 1.51x and at half 3.05x, and nothing in the "
+                "evidence distinguishes them."),
+        },
+
+        "*** WHAT THE IN VIVO RESULT ACTUALLY BOUNDS, AND IT IS A DIRECTION WITH A FACTOR OF TWO TO FIND ***": (
+            "The combination REDUCED tumour volume over 24 days where the control grew and each single "
+            "agent did not (P<0.001). A volume that FALLS rather than slows means net kill exceeded net "
+            "growth in that model, so the pair is DEMONSTRATED ABOVE GROWTH rather than merely "
+            "cytostatic. The requirement is 2.02x growth. SO THE GAP IS A FACTOR OF ABOUT TWO AND IT IS "
+            "A GAP IN MAGNITUDE RATHER THAN IN DIRECTION -- which is a different kind of open than the "
+            "suppression fold, where the direction itself is unestablished. "
+            "THE LIMIT, AND IT FORBIDS CONVERTING ANY OF THIS INTO A RATE: tumour volume in a flank "
+            "xenograft is not a cell count, the mouse tumour's growth rate is not this disease's "
+            "0.055/day, and a subcutaneous flank is not brain parenchyma. The comparison is of SIGNS, "
+            "not of magnitudes, and no figure is entered."),
+
+        "what_would_close_it_and_what_would_not": (
+            "WOULD: a cells-lost rate for the pair, in parenchyma or transferred in with the transfer "
+            "written down, at or above 2.02x growth sustained over the window. WOULD NOT: a better "
+            "response share, a longer median survival, a bigger in vitro death fraction at one "
+            "timepoint, or an ASS1 prevalence figure in canine histiocytic sarcoma -- the last of those "
+            "would raise how many dogs the route applies to and says nothing about the rate in the dogs "
+            "it applies to, which is the stratum-versus-rate distinction this line already carries."),
+
+        "owed_and_named_as_unrun": (
+            f"The pair spends MARROW {as_covering[tox.Organ.MARROW]:.2f} between them, which is under the "
+            "axis but is most of it, and this figure is the PAIR ALONE rather than the whole programme. "
+            "THE FULL-PROGRAMME MARROW RE-GRADING IS NOT RUN, and the marrow row has its own closer "
+            "whose charge sits on that same axis. Named rather than assumed free, because a pair priced "
+            "against an empty axis is the favourable reading."),
+
+        "closes_nothing": (
+            "No row moves. The pair acquires the inequality it must satisfy, a demonstrated sign on the "
+            "right side of it, and a named factor of two between the two."),
     }
 
 
