@@ -9399,3 +9399,79 @@ independent of the corrected panel. Said because a check resting on a mislabelle
 The sweep on this source is therefore no longer a null: a correction exists, was found, and has been read in full,
 which is stronger than rule 20(f)'s SWEPT-NOT-CLEARED. The body of the original remains unread and is still owed
 before any figure from it is scored.
+
+## M.220 -- the row reduces to one boolean and one access figure, not to a potency
+
+Stored as `lymphoma_one_boolean_and_one_access.py`, one guard. Row open at M.147, open now. The candidate is
+**unscored**: no catalogue entry, and the two quantities the row now turns on are unmeasured for this compound.
+
+### The transporter question first, as M.214 requires -- and it does not resolve
+
+According to PubMed, **the warhead is a measured P-gp substrate**. Vogler and Cohen, MRC Toxicology Unit
+Leicester, Biochem Biophys Res Commun 2011 ([PMID 21514278](https://doi.org/10.1016/j.bbrc.2011.04.043)) is titled
+outright "The B-cell lymphoma 2 (BCL2)-inhibitors, ABT-737 and ABT-263, are substrates for P-glycoprotein", and it
+has three legs: with tritiated ABT-263 cells with high P-gp activity **accumulated less drug** (a direct transport
+measurement, not an inference from resistance); cells with increased P-gp expression were more resistant to
+apoptosis from either compound; and tariquidar or verapamil sensitised them. Transport, phenotype and reversal all
+agree. The record's MeSH terms include **Dogs**, so the transport work is in dog-derived cells -- on a line whose
+standing problem is moving human figures into a dog, the transporter measurement is in the right species for once.
+Body unread.
+
+That matters because M.214 established E5's pump **is** P-gp, in two canine lymphoma cell lines, and refuted adding
+an inhibitor under randomisation in this disease.
+
+**But the class structure-activity relationship runs the other way.** Zhao, AstraZeneca Gothenburg, Eur J Med Chem
+2023 ([PMID 37774507](https://doi.org/10.1016/j.ejmech.2023.115830)), a large-scale matched-molecular-pair kinetic
+analysis: "Contrary to the rule-of-five compliant compounds, **proteolysis-targeting chimeras (PROTACs) have shown
+the opposite preference of physicochemical properties to evade efflux**", with mitigation "often driven by
+increased passive permeability". Under rule 15 that is the written comparison: it does not make the degrader
+non-effluxed, it removes the entitlement to infer either answer from the parent.
+
+**And a clinical PROTAC engages P-gp hard**, which runs against the candidate and is recorded at once. Yang and
+Tan, Pfizer and Arvinas, Br J Clin Pharmacol 2025, phase 1
+([PMID 40825714](https://doi.org/10.1002/bcp.70198)): a single 200 mg dose of vepdegestrant raised dabigatran
+exposure by **98% in AUC and 92% in Cmax** in healthy humans, against 11% for the BCRP probe. Inhibition is not
+substrate status, but it is direct human evidence that a molecule of this class binds the transporter avidly.
+
+**The compound's own status returns zero records** -- an absent result, not a negative one. So the boolean the row
+turns on is unmeasured, and entering it as False would assert the favourable end of an unmeasured quantity.
+
+### Two numbers withdrawn before they reached anything, and they are the same defect at two levels
+
+The **first** bisection swept the global requirement with a candidate added and returned 0.04, the bottom of the
+range, at every potency from 0.05 to 1.6/day. The swept quantity *is* the pool's per-agent kill scalar, and my
+candidate's potency was a fixed literal outside that scaling, so as the sweep drove the programme down the
+candidate kept its full kill. The tell was the invariance: a requirement that does not move between potency 0.05
+and 1.6 is not measuring potency.
+
+The **second**, re-run with the global rate pinned and the candidate's own kill bisected, returned 0.01341/day at
+efflux=False and **0.03182/day at efflux=True** -- and the second figure contradicted M.214, so it was checked
+before either was believed. At efflux=True the candidate returns **covers(E5)=False and reaches(E5)=False**, so
+raising its potency cannot clear E5; yet the row cleared at 0.04. The cause is that `evaluate_best_schedule`
+searches over schedules, so adding any agent enlarges the search space and a better ordering becomes available in
+which the programme's own antigen-directed agents clear E5. **That figure is a property of the schedule search,
+not a kill requirement**, and is withdrawn.
+
+Three instances this session of a number moving for a reason other than the one it appeared to measure:
+nominal-versus-charged (M.211), scaled-versus-fixed, and kill-versus-schedule. In all three every figure was
+individually correct. The guard is not a per-figure check -- it is asking what else changed when the number
+changed, and for an agent addition the answer always includes the schedule search.
+
+### What survives, and it is the sharpest statement this row has had
+
+With the global rate pinned at the 0.11900 floor and the candidate charged **nothing** on a free axis -- a best
+case that cannot flatter a refusal -- the row clears **iff a non-effluxed, non-division-gated, direct-apoptosis
+agent at access 1.0 delivers about 0.0134/day of effective kill**. Verified per point, not only by bisection: at
+0.010 and 0.0134 the row leaves E5 uncleared; at 0.020, 0.0318 and 0.040 every lineage clears inside every window.
+
+Two further things fell out. **Two lineages are uncleared at the floor, not one** -- "drug-sensitive bulk" as well
+as E5 -- and a candidate at 0.010/day already clears the bulk, so the bulk is the cheap half and E5 the binding
+one. And the **4.5x discrepancy against M.213's 0.06/day brief is not a contradiction**: M.213 asked what the
+antigen-independent agents must total to beat growth *by themselves*, this asks what one agent must add on top of
+a programme whose antigen-directed agents already reach E5 at 0.5985/day. Both stand; M.213's is the question of
+what happens if the antigen-directed agents fail, which is E7's conjunction.
+
+**So the row is not short of potency and never was.** 0.0134/day is a sixth of the rate hydroxychloroquine was
+excluded at, and inside what any BH3-pathway agent with real activity would deliver. The row turns on **one
+boolean -- is the agent a P-gp substrate -- and one access figure -- does it reach the intact compartment**. Both
+unmeasured for this compound. Not claimed: that the row closes, or that anything has been shown to meet 0.0134.
