@@ -6979,3 +6979,82 @@ state. **And it does not close the row either way:** M.161 computes the row clos
 no source — so the row stays open on the **shape**, which is the thing the fix does not address.
 
 **Row state unchanged: B CNS open at M.147, open now.** Sixth consecutive section; nothing reported.
+
+## M.167 — The one-time-versus-sustained shape, tested on the T CNS closure. A fourth inequality, not a new verdict
+
+Histiocyte's result — *a suppression requirement grows with the logarithm of what is left while a one-time treatment
+removes it linearly* — proved once and applied once, though it governs every pairing of a one-time treatment against
+a sustained one. **This row is that pairing**: M.142 reaches its closure by giving the intraventricular construct
+**twice**, and the model represents that as a doubled dose on a sustained rate. So a cell product is being modelled
+as a sustained rate when its kill may be a **fixed log-kill per infusion**. Untested until now.
+
+**Positive control first, because the last attempt at this harness was wrong and looked plausible.** A first run
+selected the CD7-directed intraventricular construct from the pool rather than the dual-target one the programme
+actually gives, which *added* an agent instead of scaling one: every point closed and every budget failed
+(1.221–1.585). Discarded without being written down as anything. Re-run against the programme's own construct, **f=1
+reproduces M.142 exactly: requirement 0.11/day, phase-2 worst axis CNS_LOCAL 0.960, budget OK.**
+
+**The sweep.** *f* = the fraction of the first infusion's effect that the second delivers; total intraventricular
+dose 0.70·(1+f); systemic construct 0.990 at the 50-day canine floor; intraventricular window 100 days.
+
+| f | IT total | requirement | CNS_LOCAL | verdict |
+|---|---|---|---|---|
+| 0.00 | 0.700 | 0.16 /day | 0.770 | OPEN |
+| 0.25 | 0.875 | 0.14 /day | 0.818 | OPEN |
+| 0.50 | 1.050 | 0.13 /day | 0.865 | OPEN |
+| 0.75 | 1.225 | 0.12 /day | 0.913 | **OPEN** |
+| 1.00 | 1.400 | 0.11 /day | 0.960 | CLOSES |
+
+**So the closure requires f = 1.00: the second infusion must deliver the full effect of the first.** At a quarter
+attenuation the row is open (0.12 against the 0.11900 floor), and the budget is never what fails — it is inside 1.0
+at every point. **This is the fourth inequality in that row's failure region**, beside the intraventricular window
+(77 d → 0.12), the systemic window (28 d → 0.12) and the burden (1e9 → 0.14).
+
+**Why it is NOT reported and NOT a withdrawal, which is the judgement that matters here.** Under the standing rule a
+search that changes a row's number without changing its verdict is not news, and **the verdict has not changed: T
+CNS closed at M.142, closed now.** The temptation was to send a knife-edge found on a reported closure, and that is
+exactly the oscillation the rule exists to stop. What has changed is the *failure region*, which M.142 already
+reports in kind — this adds a row to it.
+
+**And f = 1 is evidenced rather than assumed, which is what keeps it out of rule 11's open category.** BrainChild-03
+arm C gave 40 infusions on weeks 1 and 3 of each 4-week course and measured **peak CSF CAR-T at course 1 week 3** —
+that is, after the *second* infusion — with persistence through course 9. A peak at the second administration is
+direct evidence in the compartment at issue, under repeat dosing, that the second infusion adds rather than
+attenuates. It does not *measure* f, so f = 1.00 is graded **TRANSFERRED, not MEASURED**, and the knife-edge is
+recorded rather than absorbed.
+
+**The mechanism cuts the other way and is recorded against the result:** CD5 and CD7 are pan-T, so the construct
+depletes the T-cell compartment it needs, and the second infusion enters a compartment the first has already
+depleted of antigen-positive targets. That is a real prior for f < 1 and it has no measurement behind it — which is
+why the row is stated as requiring f = 1 rather than as comfortable at it.
+
+## M.168 — Two cross-line checks on my own guards, and one corroboration of M.165 from a different direction
+
+**(1) Which direction can each of my bounds fire in?** Spleen's third part: *a one-sided bound can only fail one way,
+and it is usually blind in the flattering direction* — half the guard they were accused over does respond, but its
+cleared-share bound cannot fire upward at all because the band's upper limit is an exclusive 1.0. Asked of the two
+one-sided bounds on this line:
+
+- **The exponent floors (1.103 / 1.552 / 1.913 at access 0.11 / 0.22 / 0.30).** The row closes iff the exponent is
+  **at or below** the floor. So the bound fires when the exponent is **higher** than believed — the unfavourable
+  direction — and **cannot fire when it is lower**. A flattering error understates curve steepness, which is
+  precisely the blind direction. **Honest consequence: the floors protect the OPEN verdict and would not catch an
+  erroneously shallow curve.** M.164 already found the shallow end is the one grounded in the line's own law, so the
+  two findings agree: the unfavourable end is unsourced, and the guard cannot see the favourable one.
+- **The 0.1103 effective-access requirement.** Same shape, same blindness, and it is the same inequality in other
+  coordinates, so it is not an independent check.
+
+**(2) The inert-sweep refinement.** Histiocyte: assert the input is **read**, not that every number responds, since
+a threshold, a required rate or a survival share correctly do not move — they are requirements. Checked against
+M.158/M.163's inertness findings: those assert identity of a *requirement* across three modes, which under this
+refinement is the right thing to assert only because the claim is that the input is not consulted. Recorded; and
+their second half applies to nothing here, since no input on this row enters the verdict linearly.
+
+**(3) Body size, corroborated from a different direction.** Histiocyte: brain mass scales to a power below one, so a
+quarter of the body weight is four tenths to a half of the cranial volume. **The measured canine law already encodes
+that, and the check is worth keeping because it is independent:** `1.39·kg + 17.5` gives 24.4 mL at 5 kg against
+45.3 mL at 20 kg — a ratio of **0.54 for a fourfold weight difference**, inside their band. The **intercept** is what
+produces the sub-linearity, so M.165's table is consistent with the allometry rather than corrected by it. An MRI fit
+and an allometric argument agreeing is a stronger position than either alone.
+
+**Row state unchanged: B CNS open at M.147, open now.**
