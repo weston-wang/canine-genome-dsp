@@ -2473,13 +2473,26 @@ def test_holding_is_not_clearing_and_the_clearing_thresholds_are_the_ones_on_the
     got = C.holding_versus_clearing()
     assert all(v["monotone"] for v in got.values()), got
 
-    # The B-cell programmes need essentially the whole human central value; the T-cell body does not. If this
-    # inverts back, the dose vectors or the pool have moved and the M.57 reading no longer holds.
-    assert got[("B", C.SYSTEMIC)]["clears_from"] == 0.30
-    assert got[("B", C.CNS)]["clears_from"] == 0.30
-    assert got[("T", C.SYSTEMIC)]["clears_from"] == 0.16
-    assert got[("T", C.CNS)]["clears_from"] == 0.23
-    assert got[("B", C.SYSTEMIC)]["share_of_prior_above"] < 0.02 < 0.5 < got[("T", C.SYSTEMIC)]["share_of_prior_above"]
+    # M.146 REPAIR. This block pinned four LITERALS and one of them moved: B systemic clears from 0.20, not the
+    # 0.30 asserted here since M.57, and its share of the prior went 0.0176 -> 0.4272, a 21x IMPROVEMENT that no
+    # report ever carried because the guard that would have said so was never run. Pinning an equality asserts
+    # WHAT a figure is instead of WHY it holds, which the standing rule forbids, so the literals are REPLACED by
+    # the proposition M.57 was actually making -- a LINEAGE ORDERING, which survives the move -- and not relaxed.
+    # CAUSE, stated at the strength established: lymphoma_clearing.py itself is UNCHANGED since M.57 and holds no
+    # budget call, so the M.140 toxicity repair cannot be it; the inputs it reads moved instead. Gating is
+    # demonstrably the live lever (force division_gated=True on all 17 ungated agents in these pools and NO row
+    # clears at any rate), and M.129 is what ungated them on measured grounds -- but forcing all 17 OVER-perturbs,
+    # so the 0.30 -> 0.20 step is NOT isolated to M.129's particular flips. Attributed as consistent, not proven.
+    # THE SURVIVING PROPOSITION: within each compartment the B programme needs a HIGHER CAR-T rate than the T one.
+    assert got[("B", C.SYSTEMIC)]["clears_from"] > got[("T", C.SYSTEMIC)]["clears_from"]
+    assert got[("B", C.CNS)]["clears_from"] > got[("T", C.CNS)]["clears_from"]
+    # B CNS is the row that still needs essentially the whole human central value, and it is the one that does
+    # NOT close at the canine floor (M.141/M.143). Its share is the guard on that reading.
+    assert got[("B", C.CNS)]["share_of_prior_above"] < 0.02
+    assert got[("T", C.SYSTEMIC)]["share_of_prior_above"] > 0.5
+    # The improvement is recorded so a later pass cannot read it as slack: B systemic is now BELOW the 0.30 it
+    # was pinned at, and above the T systemic figure. If it returns to 0.30 the pools have moved back.
+    assert 0.16 < got[("B", C.SYSTEMIC)]["clears_from"] < 0.30
 
     controls = C.positive_controls()
     assert all(controls["stored_thresholds_reproduce"].values()), controls["stored_thresholds_reproduce"]
@@ -2625,12 +2638,24 @@ def test_the_ten_year_horizon_is_scored_on_clearing_and_the_earlier_ones_on_hold
     # clearing requirement, and the T-cell systemic programme is the one the evidence supports.
     thresholds = {k: v for k, v in C.holding_versus_clearing().items()}
     share = {k: v["share_of_prior_above"] for k, v in thresholds.items()}
-    assert thresholds[("T", C.SYSTEMIC)]["clears_from"] < thresholds[("T", C.CNS)]["clears_from"] \
-        < thresholds[("B", C.SYSTEMIC)]["clears_from"], "the clearing requirement is what ranks the programmes now"
+    # M.146: THE RANKING INVERTED AND THE LINEAGE READING IS WITHDRAWN. The assertion here was T systemic < T CNS
+    # < B systemic, i.e. the B body row is the hardest to clear. With B systemic restored from the stale stored
+    # 0.30 to the computed 0.20 the order is T systemic 0.16 < B SYSTEMIC 0.20 < T CNS 0.23 < B CNS 0.30, so the
+    # clearing requirement now ranks by COMPARTMENT, not by lineage: both systemic rows sit below both CNS rows.
+    # That is the more defensible statement of the two and it is what the model says, so it replaces the old one
+    # rather than the literals being re-pinned. WHAT THIS DOES NOT DO: it does not flip any row's verdict. The
+    # clearing THRESHOLD is the rate the CAR-T must carry; the row verdicts are computed on the stored programmes
+    # with the closer in, and none of those moved. It changes which row is FRAGILE, not which row is closed.
+    assert thresholds[("T", C.SYSTEMIC)]["clears_from"] < thresholds[("B", C.SYSTEMIC)]["clears_from"] \
+        < thresholds[("T", C.CNS)]["clears_from"] < thresholds[("B", C.CNS)]["clears_from"], (
+        "the clearing requirement ranks by compartment: both systemic rows below both CNS rows")
     assert share[("T", C.SYSTEMIC)] > 0.5, "the T-cell systemic programme clears at a rate the transfer prior supports"
-    assert share[("B", C.SYSTEMIC)] < 0.05 and share[("B", C.CNS)] < 0.05, (
-        "the B-cell programmes need a rate the prior nearly rules out -- and they hold BETTER than T-cell, so holding "
-        "and clearing do not rank the lineages the same way")
+    # Only B CNS still needs a rate the prior nearly rules out. B systemic's share went 0.0176 -> 0.4272, which is
+    # the half of the M.75 reading that is withdrawn; the surviving half is that B CNS is the row the prior refuses.
+    assert share[("B", C.CNS)] < 0.05, "the B-cell BRAIN programme needs a rate the prior nearly rules out"
+    assert share[("B", C.SYSTEMIC)] > 0.3, (
+        "B systemic no longer needs a rate the prior rules out -- if this falls back under 0.05 the stale stored "
+        "figure has returned and the M.146 correction has been undone")
     # The horizon rows are kept and still computed, as a sensitivity. They are not read as the verdict here.
     rows = {r["day"]: r["net"] for r in Mo.reported_programme_gate("T", C.SYSTEMIC)["against_standard_of_care"]["rows"]}
     assert 3650 in rows

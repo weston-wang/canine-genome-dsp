@@ -17,7 +17,7 @@ over the CAR-T kill and monotonicity asserted at every step rather than presumed
 
 | programme | clears from | share of the transfer prior above it | margin crossover, for comparison |
 |---|---|---|---|
-| B-cell body  | 0.30 /day | **0.9%**  | 0.150 /day (87%) |
+| B-cell body  | 0.20 /day | **42.7%** | 0.150 /day (87%) |
 | B-cell brain | 0.30 /day | **0.9%**  | 0.224 /day (25%) |
 | T-cell body  | 0.16 /day | **78%**   | 0.150 /day (87%) |
 | T-cell brain | 0.23 /day | **21%**   | 0.226 /day (24%) |
@@ -51,10 +51,23 @@ from .core.lymphoma_catalogue import BURDEN_CLINICALLY_OBVIOUS, BURDEN_EARLY_DET
 PROGRAMMES = (("B", SYSTEMIC), ("B", CNS), ("T", SYSTEMIC), ("T", CNS))
 
 #: The thresholds this module computed, stored so a change that moves one fails a test rather than passing quietly.
+# M.146: B SYSTEMIC RESTORED FROM 0.30 TO 0.20, AND THE SHARE FROM 0.0176 TO 0.4272, A 21x IMPROVEMENT.
+# The stored figure was M.57's and the model had moved under it; clearing_threshold() has returned 0.20 for an
+# unknown number of sections while this table and the docstring above both said 0.30, so every reading of this
+# row since has been the STORE's and not the MODEL's. That is the computed-versus-stored defect in its pure
+# form and it ran in the FAVOURABLE direction, which is why nothing noticed. Applied at once and labelled a
+# correction to a stored figure, NOT progress in the medicine: no agent, potency or dose changed.
+# CAUSE, at the strength established and no further: lymphoma_clearing.py is unchanged since M.57 and makes no
+# budget call, so the M.140 toxicity repair is excluded. The inputs moved -- gating is demonstrably the live
+# lever (force division_gated=True on all 17 ungated agents in these pools and no row clears at any rate) and
+# M.129 ungated them on measured grounds, but that perturbation is too blunt to isolate this step to M.129.
 CLEARS_FROM = {
-    (BURDEN_EARLY_DETECTED, "B", SYSTEMIC): 0.30, (BURDEN_EARLY_DETECTED, "B", CNS): 0.30,
+    (BURDEN_EARLY_DETECTED, "B", SYSTEMIC): 0.20, (BURDEN_EARLY_DETECTED, "B", CNS): 0.30,
     (BURDEN_EARLY_DETECTED, "T", SYSTEMIC): 0.16, (BURDEN_EARLY_DETECTED, "T", CNS): 0.23,
-    (BURDEN_CLINICALLY_OBVIOUS, "B", SYSTEMIC): 0.45, (BURDEN_CLINICALLY_OBVIOUS, "B", CNS): None,
+    # M.146: 0.45 -> 0.35, the SAME ROW at the clinically-obvious burden going stale the same way and in the
+    # same favourable direction. Two stale entries, both B systemic, both at 0.10 above the model: that is a
+    # pattern on one row rather than two coincidences, which is itself the finding.
+    (BURDEN_CLINICALLY_OBVIOUS, "B", SYSTEMIC): 0.35, (BURDEN_CLINICALLY_OBVIOUS, "B", CNS): None,
     (BURDEN_CLINICALLY_OBVIOUS, "T", SYSTEMIC): 0.20, (BURDEN_CLINICALLY_OBVIOUS, "T", CNS): 0.28,
 }
 

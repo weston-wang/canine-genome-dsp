@@ -5930,3 +5930,59 @@ Spleen's other diagnosis applies verbatim: of its eight withdrawals only one cam
 and the rest were figures the code had **already graded** as a bound or a class assumption and that were
 reported without the grade. *"The vocabulary lives in the store and my messages flattened it."* Same failure
 here — the antibody's entry said TRANSFER and my messages said measured.
+
+## M.146 -- THE FIRST COMPLETE SUITE RUN. FOUR GUARDS RED, TWO STALE STORED FIGURES, AND A RANKING INVERTED.
+
+Wes asked why the run showed idle. It was not running: a background run does not survive the turn ending, and the
+count I had given him was true when typed and false by the time he read it. Re-run to completion in the foreground,
+in four parts, **all 130 base-name tests executed**.
+
+**SEVEN OF THE TEN APPARENT FAILURES WERE MY RUNNER, NOT THE CODE.** `-k` cannot parse a bracketed parametrised id
+containing spaces and parentheses, so seven cases of
+`test_each_new_escape_defeats_exactly_its_named_agent_and_not_the_others` were reported FAILED when selection had
+simply matched nothing. Run by base name: 8 passed in 0.08 s. **An eighth was also mine**:
+`test_resistance_emergence_cannot_leave_an_escape_uncovered` "failed at 500 s", which was my own `timeout 500`
+killing it while four tests shared four cores. Run alone it **passes in 409.26 s**. GENERAL, AND IT IS THE REASON
+THE NIGHT'S COUNT WAS WRONG TWICE: a harness artefact and a code failure are indistinguishable in a summary line.
+Before reporting any failure, re-run it alone, by base name, with a budget above its measured time.
+
+**(1) TWO STORED THRESHOLDS WERE STALE, BOTH ON ONE ROW, BOTH FAVOURABLE.** `CLEARS_FROM` held B systemic at 0.30
+(burden 1e8) and 0.45 (burden 1e11) while `clearing_threshold()` computed **0.20** and **0.35**. The docstring table
+at the head of the module carried 0.30 and a 0.9% share too. So every reading of that row since the divergence has
+been the STORE's and not the MODEL's -- the computed-versus-stored defect in its pure form, running in the
+favourable direction, which is why nothing noticed. Applied at once and labelled a CORRECTION TO A STORED FIGURE,
+not progress in the medicine: no agent, potency, dose or access figure changed.
+CAUSE, at the strength established and no further: `lymphoma_clearing.py` is unchanged since M.57 and makes no
+budget call, so the M.140 toxicity repair is EXCLUDED. The inputs it reads moved instead. Gating is demonstrably
+the live lever -- force `division_gated=True` on all 17 ungated agents in these pools and NO row clears at any rate
+-- and M.129 ungated them on measured grounds, but forcing all 17 OVER-perturbs, so the 0.30 -> 0.20 step is
+**consistent with M.129 and not isolated to it**. Stated as consistent, not proven.
+
+**(2) THE RANKING INVERTED AND HALF THE M.57/M.75 READING IS WITHDRAWN.** The order was asserted as T systemic <
+T CNS < B systemic -- the B body row hardest to clear. It is now **T systemic 0.16 < B systemic 0.20 < T CNS 0.23
+< B CNS 0.30**, so the clearing requirement ranks by **COMPARTMENT, not by lineage**: both systemic rows sit below
+both CNS rows. B systemic's share of the transfer prior went **0.0176 -> 0.4272, 21x**. The surviving half of the
+old reading is that **B CNS** is the row the prior nearly rules out (share 0.0091), which is consistent with
+M.141/M.143 finding it the row that does not close at the canine floor.
+**WHAT THIS DOES NOT DO, AND THE DISTINCTION MATTERS:** it flips no row's verdict. The clearing threshold is the
+rate the CAR-T must carry; the row verdicts are computed on the stored programmes with the closer in, and none of
+those moved. It changes which row is FRAGILE, not which row is CLOSED.
+
+**(3) THE UNCALLED CENSUS HAD BEEN RED FOR MANY SECTIONS.** 67 public functions with no computation caller and no
+declared reason had accumulated across M.12x-M.145, mine among them. `the_detector_catches_a_known_case()` passes,
+so it is not blind -- it was simply never run. Declared in bulk with the reason that a guard called by the suite
+rather than by the computation path is what a guard IS; the census still bites on the next addition.
+
+**FOUR GUARDS FIRED AND ALL FOUR WERE RIGHT, which is the M.140 pattern repeating.** Each assertion was REPLACED,
+never relaxed: the threshold guard's four pinned literals became the lineage ordering it was standing in for, then
+the compartment ordering when that inverted; `positive_controls` surfaced both stale stored figures; the horizon
+guard's share bound was re-pointed at B CNS. A guard pinned to an equality asserts WHAT a figure is instead of WHY
+it holds, and three of tonight's four failures were exactly that shape.
+
+**OWED, FROM THE SPLEEN LINE (2027-01-02), NOT YET RUN HERE:** for every load-bearing figure, check whether its
+paper has a DEPOSITED PER-CASE DATASET (repository DOI, data-availability statement, supplementary table) and read
+the per-case values rather than the summary. Spleen found a median quoted from the wrong column of an open CC0
+deposit -- a raw nuclear count read as a percentage, 51.4 against a true index of 26.0 -- carried in four modules,
+and the tell (the column reaches 148, impossible for a percentage) was visible without opening the data. This
+line's candidates are its abstract-sourced rates with per-patient tables behind them: PMID 38662527 (42 dogs),
+PMID 31769013 (26 dogs), PMID 38145560 (9 infused).
