@@ -8575,3 +8575,67 @@ a PANCREATIC axis that does not exist) -- M.191 computed the same answer the lon
 (IMMUNE_MEDIATED, and unreachable access per M.198/M.201); **IL-12 or another recruiting cytokine, which M.200
 named as the next thing to price and which does not survive the first filter**; focused ultrasound and osmotic
 disruption (wrong door, M.201); alpha emitters on CD19/CD20 (lineage antigen, M.189); radiation (M.157).
+
+## M.203 -- THE BRIEF RUN AGAINST THE CATALOGUE. TWO UNTESTED CANDIDATES, BOTH REFUSED, ONE AFTER AN INPUT DEFECT
+
+Stored as `lymphoma_engager_refused.py`, one guard. Row open at M.147, open now. Nothing scored.
+
+**THE FILTER'S FIRST RESULT. ZERO OF 25 UNUSED POOL AGENTS SURVIVES THE AXIS FILTER** -- every agent in a 30-agent
+canine lymphoma pool loads MARROW, GI, CNS_LOCAL, IMMUNE_MEDIATED or OCULAR. **The qualifier must travel with it:
+that is the CONSERVATIVE-QUANTILE reading**, since at the standard level the budget passes (M.192); reporting it
+unqualified would repeat the exact shorthand M.192 withdrew, one level up. What it converts the row into is not
+"the agent has not been found yet" but "no member of this catalogue closes it, for a structural reason".
+
+**THE TERMS THAT ARE NOT SHORT**, adopted from the histiocyte brief via the coordinator, and worth more here than
+either candidate. **The kill rate itself is not short**: the pool holds 0.08000/day unused in the engager and
+0.05950 in the persistence construct against a 0.02759 shortfall, so either exceeds the gap -- this row has never
+been short of kill MAGNITUDE, it is short of kill on an AFFORDABLE AXIS. Arrival is not short for an infused
+product (access 0.5 and 1.0; the access problem is specific to endogenous primed cells and does not generalise).
+The window is not short (365 days, and M.142 buys window by re-dosing). **AND IT RESOLVES A STANDING
+DISAGREEMENT**: the coordinator relayed that this row is budget-limited while M.192 measured it short of kill at
+the standard level. **BOTH ARE TRUE OF DIFFERENT OBJECTS** -- with no candidate added the row lacks kill, and the
+moment a candidate with enough kill is added the budget refuses.
+
+**THE ENGAGER CLEARED BOTH GATES AT ONE DOSE, WHICH IS WHY IT WAS AUDITED RATHER THAN REPORTED.** At dose 0.05 the
+requirement falls to 0.11442 against the 0.11900 floor with `two_phase_budget` ok=True at BOTH levels. On its own
+terms that is the first closure this row has produced. It was not reported because **the requirement moved 0.032
+while the agent's own contribution at that dose is 0.004 -- eight times its own contribution**, which is rule
+20(e)'s signature to audit the input before re-grading the conclusion.
+
+**GROUND 1, AND IT ALONE DECIDES IT: THE HARM IS CHARGED AT THE WRONG STRATUM.** `budget_fraction` 0.35 implies an
+11.67% serious-event rate, reconstructing as CRS grade>=3 5% + ICANS 8% -- **the general population**. The
+profile's own `dose_limiting_event` text reads *"ICANS 8% (25% WITH CNS INVOLVEMENT)"*, and this row is by
+definition the CNS-involved patient. Swept:
+
+| load | implied rate | closes | budget | both |
+|---|---|---|---|---|
+| 0.35 | 11.67% | yes | True | **yes** |
+| 0.45 | 15.00% | yes | True | **yes** |
+| 0.50 | 16.67% | yes | False | no |
+| 0.60 | 20.00% | yes | False | no |
+| 0.75 | 25.00% | **no** (0.12667) | False | no |
+
+**THE INEQUALITY: the engager clears both gates only while its serious-event rate is at or below 15.00-16.67%, and
+at the CNS-involved rate of 25% it fails both. The closure exists only at a harm rate this row's own patient
+population does not have.** M.183's shape exactly -- the setting that fits the budget is not a setting the patient
+is in. Unfavourable, so applied at once. Scope checked: the engager is in NO stored programme (all four), so
+re-charging it is inert on every stored row and bites only in candidate evaluation.
+
+The store is ANNOTATED rather than re-valued, deliberately: the composition of 0.35 is reconstructed rather than
+read, so writing 0.90 in would present a derived figure as a stored one. **The verdict does not need the point
+value, because it is robust across the entire range** -- the candidate stops clearing at 0.45-0.50 and every
+CNS-stratum reading exceeds that. A proof over a range rather than at a point.
+
+Three further independent grounds: it is **defeated by a named escape on this row** (`antigen_directed=True`,
+`antigen_targets=('CD20',)`, `vulnerable_to={'antigen_density'}` -- the M.189 alpha-emitter refusal on the same
+panel); the closure **credits 5% of a saturating dose-response as if it were linear**, M.160's defect running the
+flattering way, when human step-up dosing gives fractions of this size deliberately as sub-therapeutic; and
+`hard_cap_days=None` with `obtainable=False`, where M.176 established None means no cap identified rather than a
+longer one.
+
+**THE PERSISTENCE CONSTRUCT** closes on kill at 0.10 and above and fails the budget at every dose that closes,
+fitting the budget only at doses that do not close. **The two conditions never overlap** -- no interior point,
+M.192's monotone shape again. Refused, with no stratum defect behind it.
+
+Also checked, from the histiocyte line: no stale planted test stub is committed on this branch, and the working
+tree is clean.

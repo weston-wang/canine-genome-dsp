@@ -441,7 +441,14 @@ PROFILES["cytarabine ocfosfate, oral continuous"] = P(
 PROFILES["CD3xCD20 bispecific T-cell engager (canine-specific) [needs development]"] = P(
     O.IMMUNE_MEDIATED, 0.35, False,
     "cytokine release 31-63% (grade >=3 3-5%), ICANS 8% (25% with CNS involvement), grade 3 infections 24%, B-cell aplasia",
-    source="HUMAN: PMIDs 39322711, 42622258, 42579821. No canine engager safety data.",
+    source="HUMAN: PMIDs 39322711, 42622258, 42579821. No canine engager safety data. "
+           "M.203: THIS 0.35 IS CHARGED AT THE GENERAL POPULATION (rate 11.67%, reconstructing as CRS "
+           "grade>=3 5% + ICANS 8%). The dose_limiting_event text above gives ICANS 25% WITH CNS "
+           "INVOLVEMENT, so on a CNS row the correct load is 0.75 (ICANS alone) to 0.90 (same convention, "
+           "CRS 5% + ICANS 25%). NOT EDITED TO A POINT VALUE because the composition is reconstructed "
+           "rather than read; the VERDICT is robust across the whole range, since the candidate stops "
+           "clearing both gates at load 0.45-0.50 and every CNS-stratum reading exceeds that. A CNS-row "
+           "evaluation must use the CNS figure, NOT this one.",
     sustainable_days=365.0, hard_cap_days=None, reversible=True)
 
 PROFILES["romidepsin (HDAC inhibitor, human-licensed for PTCL)"] = P(
