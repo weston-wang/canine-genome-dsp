@@ -76,21 +76,6 @@ Concrete failures (so the rules have a reason):
    consulted. Done properly, the measurement is a FLOOR for verdinexor, the old figure is unsupported rather than
    contradicted, and the case turns on one measurement in a dog.
 
-12. **Explaining an empty container from memory instead of re-reading the source.** `core/hs_drug_sensitivity.py`
-   declared a `DrugClass.ANTIMETABOLITE` member with no drug under it. Asked why, the answer written into the file
-   was "PMID 25715778 tested ten drugs and no antimetabolite among them". The paper has **two** antimetabolite
-   rows — methotrexate and cytarabine — and the table had been transcribed **five rows out of ten**. On the
-   strength of that invented explanation, antimetabolites were enumerated as an OPEN modality class and the
-   project's headline was downgraded from "0 unassessed" to "1 open", when the measurements that close the class
-   (cytarabine 38.2–583.8 µM against its own measured canine CSF steady state of 8.3 µM; methotrexate 69.7× to
-   >14,000×) were already cited by the project, one function call away. An empty container is indistinguishable
-   from an absent measurement, and a partial transcription looks exactly like a complete one.
-
-13. **Reading a screening threshold as a potency.** The same class was held open by comparing cytarabine's measured
-   canine CSF concentration (8.3 µM) against the 5 µM at which a screen had shown ≥30% inhibition in 5 of 10 lines,
-   and concluding the class was "open rather than dead". A fixed screening concentration is a **lower bound** on
-   potency, not a potency. The real IC50 was published and is 4.6× above the achievable exposure.
-
 ## Rules
 
 1. **Search the record before answering any "what did we cover / what's missing / did we discuss X"
@@ -185,29 +170,7 @@ Concrete failures (so the rules have a reason):
    another compound cannot "contradict" a number for this one; at most it bounds it. Keep "efficacy" (kill) and
    "exposure/reach" separate and state which one is being transferred.
 
-16. **Before explaining why a container in the model is empty, re-read the source it came from; and before
-   enumerating a class as open, check the data the project already cites.** An empty enum member, a class with no
-   agent, a `None` where a number should be — these have two possible causes that look identical from inside the
-   code: nobody measured it, or somebody only copied half of it. Never write the first explanation without
-   checking for the second. Concretely: open the cited paper's tables and compare them row by row against what the
-   module transcribed. The same applies to a stated potency — a fixed screening concentration ("≤70% viability at
-   5 µM", "≥30% inhibition") is a **lower bound** on potency and must never be read as an IC50 while the real IC50
-   is obtainable. And a rule-9 guard that validates every enumerated class says nothing about classes nobody
-   enumerated: `_validate()` cannot see a missing row, so the candidate list must be rebuilt from the literature,
-   not audited against itself. Three classes were found missing in three days this way.
-   **Rebuild it from an EXTERNAL taxonomy, and say which one.** Asking "what is missing?" while re-reading your
-   own list finds nothing, because the list is what shaped the question. On 2026-11-03 the same catalogue was
-   diffed instead against **ATC L01** (the WHO antineoplastic classification) and against the drug classes
-   represented in the source screen's own pan-active table — and that found **seven** further missing classes,
-   including one containing a canine-licensed agent, taking the count from "29 classes, 1 open" to "36, 6 open".
-   Name the external taxonomy you diffed against in the record, so the next thread can pick a different one.
-   Corollary: a completeness check is a planned step like any other. "It would be better done by someone else"
-   is a quality preference, not a reason to leave it unrun — run it and label its provenance.
-
-<!-- Rule 17 here is the Oral line's rule 16, copied verbatim and renumbered because this
-branch already carries a different rule 16. The TEXT is byte-identical; only the number
-differs, and it differs because the files had already diverged, not by choice. -->
-17. **Never let the patient's age bound the prize, and never qualify a horizon by a lifespan.** The
+16. **Never let the patient's age bound the prize, and never qualify a horizon by a lifespan.** The
    Oral line priced what a cure is worth against how long the dog had left, found the ten-year row
    empty, and reported that "a ten-year test asks for more life than the dog has". The user: *"dont
    look at age as part of this, im saying that shouldnt be a factor in our search from the getgo."*
@@ -220,6 +183,52 @@ differs, and it differs because the files had already diverged, not by choice. -
    reads "this figure is beyond the range the curve was fitted to" is a statement about the data and
    is required. Keep the second, delete the first. The toxicity and mortality gates are untouched:
    they are about what the treatment does to the animal, not about what the animal had left.
+   NOT THE SAME THING, and not barred: using age to work out which of a measured cohort's deaths were
+   from something other than the tumour. That is arithmetic on that cohort, and stripping it charges
+   every death in a comparator series to the cancer, which flatters doing nothing.
+
+17. **The bar is the disease removed as a failure mode, permanently, with the dog surviving the treatment. Years lived
+   afterwards are not this search's to count.** The user (2026-12-31), after being given a ten-year horizon table: *"you are
+   thinking statistics, im thinking if you remove that as a failure mode, and start introducing anti aging things, 20+ is
+   probably much more possible right"*, then *"ok so anchor everything on that"*. So a horizon column is no longer the
+   verdict. CLEARING is: burden below one cell inside every agent's documented dosing window, which is the decidable form of
+   "removed as a failure mode", and it is what rule 12's conjunction now resolves to. Three consequences, and the second is
+   the one that changes answers. (a) HOLDING EARNS NOTHING. A programme that beats the tumour while being given has not
+   removed the failure mode, it has deferred it; it is reported as holding and never scored as a partial success toward the
+   bar. (b) A PROBABILITY OF BEING ALIVE AT A DATE IS NOT THE ANSWER AND NEVER WAS -- it mixes the disease with everything
+   else that kills a dog, which is exactly the statistics the user is telling us not to think in. Report the day the burden
+   reaches zero and the window it has to happen inside. (c) WHAT A PERSISTENCE OR DURABILITY REQUIREMENT ASKS FOR GETS
+   SHORTER, not longer: an agent must last long enough to FINISH THE CLEARING, not long enough to hold a result. The
+   survival gate is untouched -- the dog must survive the treatment, scored on the whole course, because a cure that kills
+   the patient removes nothing.
+
+18. **A result is not reported until it passes the four-part gate. Wes, 2027-01-02: *"Look at your own chat
+   history, there way too much back and forth where you report something and then withdraw. Fix it"*.** This is a
+   gate on REPORTING, not a new rule on the work, and it exists because the cost is asymmetric: a provisional
+   finding reported as provisional costs nothing, while a closure reported and withdrawn costs confidence in every
+   other row that was not withdrawn. EIGHT withdrawals happened on the lymph node line in one evening and every
+   one traces to four causes the rules already forbade, so the repair is a checklist executed before the message,
+   not another principle. Nothing may be sent as a result, a closure or a number unless ALL FOUR hold:
+   (a) **READ IN FULL.** Every load-bearing figure comes from the body of its paper, not an abstract. An abstract
+       states an ASSOCIATION; only the body carries the dates and denominators that can refute one. Two of the
+       eight died exactly here -- "CAMA was associated with CAR T cell loss" (the antibody appeared ten days
+       AFTER the cells were gone) and the mRNA-transience story (that trial used lentivectors; the mRNA study was
+       a different paper).
+   (b) **WHICH END, AND WHICH STATE.** Each figure states which end of its range it is read at and which species,
+       dose, compartment and construct it was measured in. The T CNS closure was reported at a window of 270 days
+       that is a HUMAN MAXIMUM read at its maximum; a per-agent load was quoted at 0.011 when that was its
+       TOKEN-dose figure and 0.271 at the dose actually given.
+   (c) **COMPUTED FROM THE STORE.** The figure is read from the store by the function that computes the verdict,
+       with a test that fails if the reported number differs from the computed one. A figure worked out in a
+       scratch script and written up is a computation, not a verdict.
+   (d) **THE CONTRADICTING GUARDS HAVE RUN.** Not the guards thought to be affected -- the ones that could
+       contradict it. Where the full suite has not finished, say so and name what did not execute.
+   WHERE ANY OF THE FOUR IS MISSING, THE FINDING IS REPORTED AS PROVISIONAL AND THE MISSING ONE IS NAMED IN THE
+   SAME MESSAGE. Not in a footnote, not in the next message.
+   TWO COROLLARIES, both from the same evening. A SATURATION OR INERTNESS CLAIM IS TESTED IN BOTH DIRECTIONS
+   before it is reported: raising an agent's dose and finding no gain says nothing about removing it (the
+   intrathecal pump was saturated upward AND load-bearing downward, 0.13 against 0.32). And NOTHING IS REPORTED
+   AS PUSHED until `git rev-parse HEAD @{u}` agree -- a push to the wrong branch answers "Everything up-to-date".
 
 ## Standing standards for the cancer durable-response work (the user's words)
 
@@ -234,23 +243,52 @@ differs, and it differs because the files had already diverged, not by choice. -
   access figure transferred from another species, disease or a class-level mechanism is acceptable **if the
   transfer is justified in writing** and the number is graded TRANSFERRED (never MEASURED). A number with no
   basis at all stays ASSUMED and does not count as closure. Do not tune any input to force a closure.
+- **AGE IS NOT A FACTOR IN THE SEARCH** (2026-12-31): "dont look at age as part of this, im saying that
+  shouldnt be a factor in our search from the getgo", after "no all of those hold, i believe these
+  diseases are part of the reason why dogs dont live longer, so 10 years is an important hold." So the
+  following are BARRED on every line: bounding what a cure is worth by how long the dog would otherwise
+  have lived; deprioritising a stratum, a stage or a site because its dogs are old; and any argument that
+  a ten-year horizon exceeds the natural lifespan of a dog that presents late. The ten-year bar stands as
+  stated and the search is run as if the dog has the time.
+  WHAT STAYS, because it is a different thing: treatment mortality and the whole-course toxicity budget,
+  computed in the real animal, since the therapy cannot kill the patient. And MEASURING WHAT REMOVING THE
+  DISEASE RETURNS is an answer to his question, not a ceiling -- the Oral line's cause-deleted life table
+  (mean age at death 11.73 to 13.00 years, so this class of disease costs the population about 1.27 years)
+  stands as that measurement. ONE NUMBER, TWO USES, AND ONLY THE SECOND IS BARRED: as an answer to "do
+  these cancers hold canine lifespan down", it stands; as a CEILING on what a cure may be worth or a
+  reason a stratum deserves less work, it is withdrawn.
+- **THE BAR, AS THE USER SET IT** (2026-12-31): "you are thinking statistics, im thinking if you remove that as a failure
+  mode, and start introducing anti aging things, 20+ is probably much more possible right" and "ok so anchor everything on
+  that". The disease removed as a failure mode, permanently, with the dog surviving the treatment. How long the dog then
+  lives is the anti-ageing question and not this one. This SUPERSEDES "10+ years of durability" as the thing to grade
+  against: ten years was a proxy for permanence, and the user has now named permanence itself. The ten-year framing stays
+  on the record as the superseded bar, not deleted, and the figures computed under it stay valid as what they are.
 - Method reference: "Look at how we went and found all possible mechanisms and routes of escapes, then
   searched and found combined approaches for closing each" -- the user calls this "the HSA branch";
   its content is histiocytic sarcoma (see terminology).
 
 ## Where things live
 
-Verify with `git branch -a`; this list can drift.
+Verify with `git branch -r`; this list can drift. **The table below was badly stale until 2027-01-02: it named
+`claude/canine-hs-analysis-graft`, `claude/codex-branch-audit-clfeiz` and
+`claude/duplicate-codex-prefix-branch-lt1qh6`, NONE of which exist on the remote any more.** Rule 1 sends every
+session to read other branches, so a wrong table silently turns "I searched the record" into "I searched
+nothing". Re-verify before relying on it.
 
 | branch | what it holds |
 |---|---|
 | `main` | base DSP engine, melanoma and osteosarcoma benchmarks. No durable-response work. |
-| `claude/canine-hs-analysis-graft` (PR #3) | **Histiocytic sarcoma** pipeline. `src/canine_dsp/core/` (regimen object model, catalogue, combination search, `tolerable_search`, `toxicity`, `evidence`), `pkpd.py`, `docs/THERAPY_STRATEGY.md`, `docs/CONSOLIDATED_REPORT.md`, `docs/PRIOR_ART_COMBINATIONS.md`. **The method reference.** |
-| `claude/codex-branch-audit-clfeiz` (PR #5 open; the earlier PR #2 is closed) | **Hemangiosarcoma** durable-response analysis: `docs/HSA_DURABLE_RESPONSE.md` and the `hsa_*` modules. |
-| `claude/duplicate-codex-prefix-branch-lt1qh6` (PR #4) | The codex branch as of `66cfa76`, merged with `main`, plus the **lymphoma** work: `docs/LYMPHOMA_DURABLE_RESPONSE.md`, `docs/LYMPHOMA_PLAIN_LANGUAGE.html`, `docs/LYMPHOMA_STATUS.md`, `src/canine_dsp/lymphoma_*.py`, `src/canine_dsp/core/lymphoma_*.py`. |
+| `project/histiocyte` | **Histiocytic sarcoma** (HS). Historically the method reference: regimen object model, catalogue, combination search, `tolerable_search`, `toxicity`, `evidence`, `pkpd.py`. |
+| `project/spleen` | **Hemangiosarcoma** (HSA) durable-response analysis. |
+| `project/lymph-node` | **Lymphoma**, B and T lineage, systemic and CNS. `docs/LYMPH_NODE_STATUS.md`, `src/canine_dsp/lymphoma_*.py`, `src/canine_dsp/core/lymphoma_*.py`. |
+| `project/blood`, `project/bone`, `project/mammary`, `project/mast-cell`, `project/oral`, `project/bladder`, `project/soft-tissue` | the other disease lines, each with its own escape ledger and status document. |
+| `platform/lymph-node` | the 22-disease breadth layer with the lymphoma dossier. Read-only; nothing merged either way. |
 
-Read the lymphoma state without switching branches:
-`git show origin/claude/duplicate-codex-prefix-branch-lt1qh6:docs/LYMPHOMA_STATUS.md`
+PRs 3, 4, 5 and 11-13 were CLOSED UNMERGED on purpose: the disease branches stay INDEPENDENT by the user's
+standing decision. Do not open a PR to merge one line into another.
+
+Read another line's state without switching branches:
+`git show origin/project/<line>:docs/<LINE>_STATUS.md`
 
 ## Terminology
 
