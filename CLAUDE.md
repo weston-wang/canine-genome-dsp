@@ -101,7 +101,13 @@ Concrete failures (so the rules have a reason):
    meaningful result is reached, write it into this file (standards) or a `docs/*_STATUS.md` (settled
    results and known gaps), commit and push. The next thread cannot see this one.
 8. **When the user corrects a lapse, add the lesson here in the same session** and propagate it to every
-   branch.
+   branch. **TAKE THE NEXT NUMBER FROM EVERY BRANCH, NOT FROM YOUR OWN COPY, AND NEVER PROPAGATE THIS FILE BY
+   COPYING YOURS OVER THE OTHERS.** Two sessions numbered a rule 19 within hours on 2027-01-02, and the Lymph
+   node line then pushed its own copy byte-identically to all eleven branches, DELETING the other (restored as
+   rule 20 at M.151). Byte-identical is the goal, but `cp` is the wrong instrument for reaching it: read
+   `git show origin/<branch>:CLAUDE.md` for every branch first, take `max(rule number) + 1`, and merge rather
+   than overwrite. A propagation that silently drops another line's rule is worse than drift, because drift is
+   visible and a deletion is not.
 9. **Before any "closed / found / complete" claim, enumerate the candidate universe and record it.** List every
    modality class that could plausibly matter (for cancer work at least: cytotoxics, targeted drugs,
    antibodies and ADCs, bispecifics, cell therapies, stem-cell and marrow transplant, vaccines and other active
@@ -252,6 +258,50 @@ Concrete failures (so the rules have a reason):
    IS NOT NEWS. Report the verdict; keep the number in the record.
    WHAT DOES STILL GO UP IMMEDIATELY, because it is not an intermediate state: a question only the user can answer,
    a step that cannot be undone, and a correction to something ALREADY REPORTED that changes what they would do.
+
+20. **Rule 18's gate needs two more conditions, and the gate must be ENFORCED rather than named.**
+   *(Numbered 20 at M.151. This was written as a second rule 19 on project/spleen and the Lymph node
+   line then propagated its own rule 19 byte-identically to all eleven branches, overwriting it. Two
+   sessions numbered a 19 within hours of each other; that is the collision, and the content below is
+   restored verbatim. The settled-reporting rule keeps 19.)*
+   The Spleen line censused its own withdrawals the same evening: eight in three days, six of them real
+   defects (the other two being a figure correctly graded at the time and a sound bound retired by a better
+   measurement -- counting those teaches "report less" rather than "grade what you report"). The causes do
+   not match rule 18's four. **ONLY ONE CAME FROM A SOURCE NOT BEING READ. The rest were figures the code
+   had ALREADY GRADED -- as a class assumption, a borrowed bound, or in one case an outright definition --
+   and that were reported WITHOUT THE GRADE.** So on that line the defect was not in the evidence: the
+   grading vocabulary lives in the store and the report flattens it. Carry the grade in the same sentence
+   as the figure, to the coordinator and to the user both.
+   (e) **INPUTS AUDITED BEFORE THE CONCLUSION IS RE-GRADED, AND NO PER-FIGURE CHECK CAN HOLD THIS.** Three
+       of the eight were conclusions computed correctly from an input nobody had opened; every figure in
+       them passed rule 18 (a) to (d) on its own terms. It is a property of the ORDER OF WORK. Before
+       re-grading any conclusion, list the inputs it is computed from and confirm each has been read at
+       its source IN THIS PASS; otherwise the output is provisional even where every figure is sound. The
+       worked instance: a brain-corner correction made within the hour was overturned the next day because
+       the quantity two levels beneath it was a median taken from the WRONG COLUMN of a deposited dataset
+       (an optical-grid count, range 5.5-148, read as a percentage) and carried as separate literals in
+       four modules. A CONFIDENT CORRECTION THAT HAS TO BE CORRECTED AGAIN IS WORSE THAN THE ORIGINAL
+       ERROR, BECAUSE IT SPENDS THE USER'S TRUST TWICE.
+   (f) **SWEPT FOR PUBLISHED CORRECTIONS, AND A CHECK THAT CANNOT FAIL IS NOT A CHECK.** A retracted or
+       corrected source passes every other condition. But the sweep was relayed as reading a field the
+       literature tool returns on every lookup, and that tool returns no such field here, so a clean sweep
+       would have been vacuous. The route that exists -- each first author's surname against Published
+       Erratum[Publication Type], then reading each hit to see which paper it corrects -- has DEMONSTRATED
+       false positives (a surname-and-initial match to a different person in another field) and obvious
+       false negatives (a correction indexed without the original author, a retraction typed otherwise, an
+       expression of concern). A null result from it is graded SWEPT, NOT CLEARED. Before recording any
+       sweep as done, state what it would look like if it failed. Related: a figure quoted THROUGH a review
+       is invisible to a citation sweep, because the sweep reads the PMID the record holds and that is the
+       review's -- grade every figure by how far its source was read, with SECOND_HAND below ABSTRACT_ONLY.
+   **AND THE GATE MUST FAIL LOUDLY, OR IT IS THE DEFECT IT EXISTS TO STOP.** Hold it as a function the
+   suite runs, in which an ungraded figure RAISES rather than passing, with a test that plants a violation
+   of EVERY condition in turn and asserts the figure stops passing. Two instances from writing it, both
+   this same defect one level up: the first version listed the order condition in prose and CHECKED ONLY
+   THE PER-FIGURE ONES; and the finished gate was written, tested, and CALLED BY NOTHING in the
+   computation path until the uncalled-function guard caught it. Wire it into the verdict; never declare
+   it uncalled. `hsa_report_gate.py` is the reference implementation, and the verdict carries
+   `what_may_be_reported_as_a_result` beside `what_must_be_labelled_provisional` WITH THE CONDITION EACH
+   FAILING FIGURE FAILS, because an omitted item reads as a passing one.
 
 ## Standing standards for the cancer durable-response work (the user's words)
 
