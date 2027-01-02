@@ -182,6 +182,10 @@ _M146_GUARD = (
 )
 
 DECLARED = {
+    # M.163: antigen-density inertness across rows.
+    'the_inconsistency_is_inert_on_every_row_in_both_directions': _M146_GUARD,
+    'the_adverse_direction_was_tested_not_just_the_favourable_one': _M146_GUARD,
+    'the_stored_and_rescheduled_figures_are_not_conflated': _M146_GUARD,
     # M.162: the requirement as one inequality.
     'the_exponent_floors_are_one_requirement_in_three_coordinates': _M146_GUARD,
     'every_reading_is_decided_by_that_one_inequality': _M146_GUARD,

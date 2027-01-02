@@ -6813,3 +6813,27 @@ Stored as `lymphoma_access_inside_the_law.py`, 10 guards.
 `pubmed_pmc` linkset for 11167827 is empty — and the publisher DOI redirects to Wiley and returns a client error with
 nothing retrieved. Still untried: an institutional copy, or the figure as reproduced in a later review, which would
 grade SECOND_HAND and therefore sit *below* ABSTRACT_ONLY under rule 20(f).
+
+## M.163 — The unchecked half of M.158, now checked: every row, both directions
+
+M.158 recorded the antigen-density inconsistency as inert on the B CNS row and said plainly that the other rows were
+**not** checked. Leaving a named unchecked item unchecked while there is time is the pattern the rules exist to stop,
+so it was run across all four stored rows in **both** directions — stripping the vulnerability from the
+intraventricular tandem (favourable, what M.158 measured) *and* adding it to the systemic tandem (adverse, untested,
+and the direction that could break a closure). Requirement bisected to 1e-5 against the 0.11900 floor:
+
+| row | stored | strip from IT | add to systemic |
+|---|---|---|---|
+| B CNS | 0.18128 OPEN | 0.18128 OPEN | 0.18128 OPEN |
+| B systemic | 0.01000 CLOSES | 0.01000 CLOSES | 0.01000 CLOSES |
+| T CNS | 0.08457 CLOSES | 0.08457 CLOSES | 0.08457 CLOSES |
+| T systemic | 0.04921 CLOSES | 0.04921 CLOSES | 0.04921 CLOSES |
+
+**Identical to five decimals in every cell.** The inconsistency is real and changes no verdict anywhere, in either
+direction — rule 11's inert-placeholder category across the whole table rather than on one row. It stays unfixed for
+the reason M.158 gave (which entry is wrong is not established), but it is **no longer an open question about the
+other rows** and should not be re-raised as one.
+
+*The B CNS figure here is 0.18128 rather than M.153's 0.11933 because this runs the stored programme without the
+M.147 schedule and window settings. The cross-mode comparison is what this section asserts; the absolute figures are
+the stored row's, not the re-scheduled row's.*
