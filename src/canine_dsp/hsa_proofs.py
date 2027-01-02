@@ -1933,6 +1933,90 @@ THE_COMPARATOR_SHAPE_IS_A_PREMISE_NOT_A_QUANTITY = {
 }
 
 
+THE_DECIDING_RATIO_CARRIES_A_RESIDUAL_BLOOD_TERM_IN_BOTH_ARMS = {
+    "the_relayed_question_and_it_was_numbered_not_cautionary": (
+        "Another line read in full a human trial sampling drug in resected brain-tumour tissue and "
+        "found a CENTRE-TO-PERIPHERY GRADIENT the abstract does not mention -- 3730 against 360, "
+        "and 310 against 110, in patients. Its general form: any line holding an access or kill "
+        "figure read from a tumour's CENTRE is overstating its margin three- to ten-fold. Asked of "
+        "this row: was my tumour sample the centre or the whole lesion?"),
+
+    "THE_ANSWER__WHOLE_DISSECTED_TISSUE_BY_LC_MS_MS__SO_NOT_A_CENTRE_READING": (
+        "Groseclose 2025 Table 3: the 309 / 76 ng/g pair is LC-MS/MS bioanalysis of DISSECTED tumour "
+        "tissue and of CONTRALATERAL NORMAL BRAIN, orthotopic GL261, 2 h, n = 9 per drug per "
+        "timepoint. A dissected-tissue homogenate AVERAGES OVER the gradient rather than reading its "
+        "peak, which is the protective shape the other line reported for its own row. The paper's "
+        "imaging half -- quantitative MALDI MSI, which COULD have given a centre reading, over "
+        "cryosections at five anatomical planes with tumour ROIs annotated on co-registered H&E and "
+        "averaged across every section containing the ROI -- DID NOT DETECT OLAPARIB AT ALL in any "
+        "brain section (its olaparib LOD is about 70 ng/g, and 170 ng/g in the mouse table). So the "
+        "census comes back clean here FOR A STATED METHODOLOGICAL REASON, not by luck. The paper "
+        "also names the gradient risk itself in its Discussion (irregular vasculature, necrosis, "
+        "hypoxia) and mitigated the ionisation half with deuterated internal standards."),
+
+    "BUT_READING_IT_IN_FULL_FOUND_A_DIFFERENT_DEFECT_IN_THE_SAME_FIGURE": (
+        "The authors' own Discussion: 'the mean olaparib Kp,brain in mice was around ~0.036, "
+        "therefore THE OLAPARIB BRAIN CONCENTRATION LIKELY REFLECTS MOSTLY RESIDUAL CEREBRAL BLOOD "
+        "CONTENT.' The arithmetic agrees and is the tell: measured Kp,brain = 76/2451 = 0.0310, "
+        "which is essentially the cerebral blood volume of an unperfused mouse brain. So THE "
+        "DENOMINATOR OF THIS ROW'S DECIDING RATIO MAY NOT BE BRAIN AT ALL. This is the other line's "
+        "own stated limit in a different drug (a plasma denominator inflated by circulating drug), "
+        "arriving here as a numerator-and-denominator problem."),
+
+    "WHY_THE_DIRECTION_IS_NOT_FREE__BOTH_ARMS_CARRY_THE_TERM": (
+        "Subtracting a plasma term from the normal-brain arm alone would RAISE the ratio and flatter "
+        "this row. But the tumour arm carries it too, and tumour blood volume is HIGHER: "
+        "Kp,tumour = 309/2451 = 0.1261. So the correction is "
+        "(C - f x C_plasma)/(1 - f) on BOTH arms, and its sign depends on the pair."),
+
+    "SOLVED_AT_THE_WORST_CORNER_RATHER_THAN_SAMPLED": (
+        "The corrected ratio is minimised at min(f_normal_brain) and max(f_tumour). At "
+        "f_nb = 0.015 and f_t = 0.100 the corrected TOTAL ratio is 71.0 / 39.8 = 1.782, against a "
+        "measured 4.066. Combined with P64's binding prior rho log-uniform (0.5, 2.0), the worst "
+        "joint corner gives R_deliv = 0.891, which FAILS both the easiest requirement (1.3659) and "
+        "the worst cell's (1.5267). At rho = 1.0 it is 1.782 and PASSES both."),
+
+    "SO_P64_IS_NARROWED_AND_THIS_IS_THE_UNFAVOURABLE_HALF": (
+        "P64 reported the binding residual CLOSES AT BOTH ENDS, share failing 0.000/0.000. That was "
+        "computed on the measured 4.066, where even rho = 0.5 gives 2.033 and passes. Under the "
+        "blood correction a REAL FAILURE CORNER APPEARS: joint sweep over both blood volumes and the "
+        "binding prior gives R_deliv 1st/5th/50th = 1.593 / 2.366 / 7.872, with 0.0041 failing the "
+        "easiest requirement and 0.0080 the worst cell's. Small, but no longer zero. Applied at "
+        "once per the standing rule, and P64's zero-shares entry is KEPT reporting its old figures "
+        "so the comparison that shows what this changed is not deleted."),
+
+    "AND_THE_CORNER_IS_LEGITIMATE_RATHER_THAN_MANUFACTURED": (
+        "P71(B), as corrected by another line: reading two inputs at their unfavourable ends from "
+        "unrelated sources is REQUIRED for a closure claim and is a defect only for an OPEN verdict, "
+        "where an unoccupied corner is not a failure mode. P64's claim was CLOSURE-shaped ('closes "
+        "at both ends'), so the worst-pair reading is the correct test of it. The corner is also "
+        "occupiable: GL261 is a vascular tumour, and a vascular tumour beside a contralateral "
+        "hemisphere at the low end of normal cerebral blood volume is a state a mouse can be in."),
+
+    "NO_DOMINANT_UNKNOWN__WHICH_IS_ITSELF_THE_FINDING": (
+        "Standardised separation of failing from passing draws: tumour blood volume 1.518, normal "
+        "brain blood volume 1.343, binding ratio 1.200 -- all three within 1.26x of each other. "
+        "CONTRAST P61, where rho dominated at 1.378 against 0.075 and 0.058. There the next work "
+        "was about tissue binding and nothing else; here NARROWING ANY ONE ALONE DOES NOT SETTLE "
+        "IT, and a session that went after the binding ratio again would be working the wrong axis."),
+
+    "the_grade__AND_IT_IS_THE_WEAKEST_LINK_NOT_THE_STRONGEST": (
+        "The two concentrations are MEASURED and read in full; the two blood-volume ranges are "
+        "ASSUMPTIONS with no source in this paper, which does not report perfusion or blood volume. "
+        "Per rule 21(a) the corrected ratio inherits ASSUMPTION, the worst grade among its inputs, "
+        "and it is reported at that grade. What does NOT depend on the assumption, and is the part "
+        "worth keeping: the measured normal-brain Kp equals the cerebral blood volume to two "
+        "decimal places, which is the authors' own reason for doubting their denominator, and it "
+        "stands whatever value the correction is given."),
+
+    "WHAT_DOES_NOT_MOVE": (
+        "THE ROW'S VERDICT. The brain row is OPEN ON DELIVERY, on Kp,uu in normal brain, with ONE "
+        "closer -- open before this and open now. R_deliv is a different term and was never what "
+        "held the row. Under rule 19(a) that is the whole report: a number moved a long way and no "
+        "state changed."),
+}
+
+
 def p76_the_cleared_share_is_a_cdf_in_closed_form(n_mc: int = 40_000, seed: int = 22) -> dict:
     """P76. The radiation term enters as a threshold, so the cleared share is a CDF in closed form.
 

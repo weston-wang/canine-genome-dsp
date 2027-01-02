@@ -9763,3 +9763,75 @@ appears here once, as a pointer to the species-efflux lesson, carrying no number
 The bound-versus-level distinction behind that flag is already applied here — olaparib's 24-hour
 normal-brain values were below quantitation in 8 of 9 animals, and a ratio of non-detections is
 recorded as not readable as favourable.
+
+## 2027-01-02 — the deciding ratio carries a residual-blood term in both arms (P78)
+
+**The relayed question was numbered, not cautionary.** Another line read in full a human trial that
+sampled drug in resected brain-tumour tissue and found a centre-to-periphery gradient the abstract
+does not mention — 3730 against 360, and 310 against 110, in patients. Its general form: *any line
+holding an access or kill figure read from a tumour's centre is overstating its margin three- to
+ten-fold.* Asked of this row: was my tumour sample the centre or the whole lesion?
+
+**Answer: whole dissected tissue by LC-MS/MS, so not a centre reading.** Groseclose 2025 Table 3 —
+the 309 / 76 ng/g pair is LC-MS/MS bioanalysis of dissected tumour tissue and of *contralateral
+normal brain*, orthotopic GL261, 2 h, n = 9. A dissected-tissue homogenate averages over the gradient
+rather than reading its peak. The paper's imaging half, which *could* have given a centre reading —
+quantitative MALDI MSI over cryosections at five anatomical planes, tumour ROIs annotated on
+co-registered H&E and averaged across every section containing the ROI — **did not detect olaparib at
+all** in any brain section (olaparib LOD ≈ 70 ng/g, 170 ng/g in the mouse table). So the census comes
+back clean here for a stated methodological reason rather than by luck.
+
+**But reading it in full found a different defect in the same figure, and this one is load-bearing.**
+The authors' own Discussion: *"the mean olaparib Kp,brain in mice was around ~0.036, therefore the
+olaparib brain concentration likely reflects mostly residual cerebral blood content."* The arithmetic
+is the tell: measured Kp,brain = 76/2451 = **0.0310**, essentially the cerebral blood volume of an
+unperfused mouse brain. **The denominator of this row's deciding ratio may not be brain at all.**
+
+The direction is not free, because both arms carry the term and tumour blood volume is higher
+(Kp,tumour = 0.1261). Correcting both as (C − f·C_plasma)/(1 − f) and **solving at the worst corner
+rather than sampling**: at f_nb = 0.015 and f_t = 0.100 the corrected total ratio is 71.0/39.8 =
+**1.782** against a measured 4.066. With P64's binding prior ρ ~ log-uniform(0.5, 2.0), the worst
+joint corner gives R_deliv = **0.891, failing both the easiest requirement (1.3659) and the worst
+cell's (1.5267)**; at ρ = 1.0 it is 1.782 and passes both.
+
+**So P64 is narrowed, and this is the unfavourable half.** P64 reported the binding residual *closes
+at both ends, share failing 0.000/0.000* — computed on the measured 4.066, where even ρ = 0.5 gives
+2.033 and passes. Under the blood correction a real failure corner appears: the joint sweep gives
+R_deliv 1st/5th/50th = 1.593 / 2.366 / 7.872, with **0.0041 failing the easiest requirement and
+0.0080 the worst cell's**. Small, but no longer zero. Applied at once; P64's zero-shares entry is
+kept reporting its old figures so the comparison that shows what this changed is not deleted.
+
+**The corner is legitimate rather than manufactured.** P71(B): reading two inputs at their
+unfavourable ends from unrelated sources is *required* for a closure claim and is a defect only for
+an open verdict. P64's claim was closure-shaped, so the worst-pair reading is the correct test of it.
+It is also occupiable — GL261 is a vascular tumour, and a vascular tumour beside a contralateral
+hemisphere at the low end of normal cerebral blood volume is a state a mouse can be in.
+
+**No dominant unknown, which is itself the finding.** Standardised separation of failing from passing
+draws: tumour blood volume 1.518, normal-brain blood volume 1.343, binding ratio 1.200 — all within
+1.26× of each other. Contrast P61, where ρ dominated at 1.378 against 0.075 and 0.058, and the next
+work was about tissue binding and nothing else. Here **narrowing any one alone does not settle it**,
+and a session that went after the binding ratio again would be working the wrong axis.
+
+**Grade: ASSUMPTION, the weakest link and not the strongest.** The two concentrations are measured
+and read in full; the two blood-volume ranges have no source in this paper, which reports neither
+perfusion nor blood volume. Per rule 21(a) the corrected ratio inherits the worst grade among its
+inputs. What does *not* depend on the assumption, and is the part worth keeping: the measured
+normal-brain Kp equals the cerebral blood volume to two decimal places, which is the authors' own
+reason for doubting their denominator, and that stands whatever value the correction is given.
+
+**What does not move: the row's verdict.** The brain row is OPEN ON DELIVERY, on Kp,uu in normal
+brain, with one closer — open before this and open now. R_deliv is a different term and was never
+what held the row.
+
+### And the verdict was quietly discarding what was written into it
+
+Wiring P78 in exposed a live trap in `verdict()`: `_fwd = dict(out["forward_track_for_the_brain_row"])`
+takes a **snapshot**, and a later `out["forward_track_for_the_brain_row"] = _fwd` puts it back, so any
+key written to the live dict between the two is **silently discarded — the assignment succeeds and the
+key is simply absent from the result**. P78 was first assigned in that window and vanished with
+nothing raising. Computing is not storing, and a copy-then-restore is the shape that makes the two
+come apart invisibly. Now written after the restore, and guarded by
+`test_the_snapshot_restore_does_not_drop_keys`, which **parses** the function (the defect is invisible
+at runtime by construction), names the offending line numbers, and was confirmed to fail on a planted
+violation and pass once removed.

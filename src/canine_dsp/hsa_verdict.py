@@ -693,7 +693,6 @@ def verdict(n: int = 4000, seed: int = 41, robustness: bool = False) -> dict:
         "the_comparator_shape_is_a_premise_not_a_quantity":
             P.THE_COMPARATOR_SHAPE_IS_A_PREMISE_NOT_A_QUANTITY,
     }
-
     # THE GATE MUST REACH THE VERDICT, OR IT IS THE DEFECT IT EXISTS TO STOP. The uncalled-function
     # guard caught this: the gate was written, tested, and called by nothing in the computation
     # path -- a function that grades what may be reported, which no report read. Wired here rather
@@ -708,6 +707,16 @@ def verdict(n: int = 4000, seed: int = 41, robustness: bool = False) -> dict:
     out["what_the_withdrawal_census_says_the_cause_is"] = \
         _gate["WHAT_THE_CENSUS_SAYS_THE_CAUSE_IS"]
     out["forward_track_for_the_brain_row"] = _fwd
+    # WRITTEN AFTER THE RESTORE, DELIBERATELY, AND THE REASON IS A LIVE TRAP IN THIS FUNCTION.
+    # `_fwd = dict(out["forward_track_for_the_brain_row"])` above takes a SNAPSHOT, and the line
+    # directly above puts it back, so ANY key written to the live dict between the snapshot and the
+    # restore is silently discarded. This proposition was first assigned in that window and vanished
+    # from the verdict while the assignment ran without error -- computing is not storing, and a
+    # copy-then-restore is the shape that makes the two come apart with nothing raising. Guarded by
+    # test_the_snapshot_restore_does_not_drop_keys, which fails if anything is added in the window.
+    out["forward_track_for_the_brain_row"][
+        "the_deciding_ratio_carries_a_residual_blood_term_in_both_arms"] = (
+            P.THE_DECIDING_RATIO_CARRIES_A_RESIDUAL_BLOOD_TERM_IN_BOTH_ARMS)
     _p52 = P.p52_the_body_window()
     out["body_rows"]["the_body_window"] = _p52
     _reg = _p52["the_exact_failure_region"]

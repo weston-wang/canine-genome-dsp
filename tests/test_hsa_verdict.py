@@ -3043,3 +3043,55 @@ def test_the_comparator_shape_is_swept_and_day_thirty_binds_at_every_shape():
     # The asymmetry must be STATED beside the sweep, never instead of it.
     assert "0.120" in NS.SHAPE_EXPOSURE_ASYMMETRY
     assert "ASYMMETRY" in "".join(stored.keys()).upper()
+
+
+def test_the_snapshot_restore_does_not_drop_keys():
+    """verdict() snapshots forward_track_for_the_brain_row and restores it later.
+
+    Any key written to the LIVE dict between the snapshot and the restore is silently discarded,
+    with nothing raising: the assignment succeeds and the key is simply not in the result. This
+    happened on 2027-01-02 to the residual-blood proposition. The guard parses the function rather
+    than running it, because the defect is invisible at runtime by construction.
+    """
+    import ast
+    import inspect
+    from canine_dsp import hsa_verdict as V
+
+    src = inspect.getsource(V.verdict)
+    tree = ast.parse("if 1:\n" + "\n".join(" " + ln for ln in src.splitlines()))
+    KEY = "forward_track_for_the_brain_row"
+
+    snap = restore = None
+    writes = []
+    for node in ast.walk(tree):
+        if not isinstance(node, ast.Assign):
+            continue
+        tgt = node.targets[0]
+        # the snapshot: _fwd = dict(out["forward_track_..."])
+        if (isinstance(tgt, ast.Name) and isinstance(node.value, ast.Call)
+                and getattr(node.value.func, "id", None) == "dict"
+                and KEY in ast.dump(node.value)):
+            snap = node.lineno if snap is None else snap
+        # the restore: out["forward_track_..."] = _fwd
+        if (isinstance(tgt, ast.Subscript) and isinstance(node.value, ast.Name)
+                and KEY in ast.dump(tgt)):
+            restore = node.lineno
+        # a write into the live dict: out["forward_track_..."][...] = ...
+        if (isinstance(tgt, ast.Subscript) and isinstance(tgt.value, ast.Subscript)
+                and KEY in ast.dump(tgt.value)):
+            writes.append(node.lineno)
+
+    assert snap is not None and restore is not None, (
+        "the snapshot/restore pair is gone; if it was removed on purpose, delete this guard, and if "
+        "it was renamed, re-point it -- do not leave it matching nothing")
+    assert snap < restore
+
+    swallowed = [ln for ln in writes if snap < ln < restore]
+    assert not swallowed, (
+        "line(s) %s write into forward_track_for_the_brain_row between the snapshot at %d and the "
+        "restore at %d, so those keys are silently dropped from the verdict. Move them after line "
+        "%d, or write them into the snapshot variable instead." % (swallowed, snap, restore, restore))
+
+    # And the proposition that was dropped must actually be present in the computed verdict.
+    v = V.verdict()
+    assert "the_deciding_ratio_carries_a_residual_blood_term_in_both_arms" in v[KEY]
