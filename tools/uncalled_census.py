@@ -182,6 +182,7 @@ _M146_GUARD = (
 )
 
 DECLARED = {
+    "the_rows_do_not_share_an_inequality_and_the_thin_margin_is_not_reported": _M146_GUARD,
     "the_engager_closure_is_refused_and_the_stratum_defect_is_recorded": _M146_GUARD,
     "the_specification_is_computed_and_the_below_growth_scope_correction_stands": _M146_GUARD,
     "the_wrong_door_reason_is_recorded_and_the_forward_item_is_not_scored": _M146_GUARD,

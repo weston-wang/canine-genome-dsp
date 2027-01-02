@@ -8639,3 +8639,26 @@ M.192's monotone shape again. Refused, with no stratum defect behind it.
 
 Also checked, from the histiocyte line: no stale planted test stub is committed on this branch, and the working
 tree is clean.
+
+## M.204 -- DOES THE OPEN ROW SHARE ITS INEQUALITY WITH A CLOSED ROW? NO, AND THE CHECK FOUND SOMETHING ELSE
+
+The coordinator relayed histiocyte's property that one brief serves both their open rows because the requirement
+is the SAME inequality rather than an analogous one, and asked whether mine has it. The question had teeth: all
+four stored programmes give hydroxychloroquine, so if the open row's verdict turned on the closer and a closed
+row's did too, one correction to its brain access would move both.
+
+**ANSWERED: NO.** Sweeping the closer's dose on the T CNS row gives req 0.08457 / 0.09182 / 0.10861 at dose
+1.00 / 0.50 / 0.25, and **0.11876 with the closer removed entirely** against the 0.11900 floor. **The closed T CNS
+row closes with the closer removed altogether**, so the closer buys that row its MARGIN and not its VERDICT, and a
+correction to the closer's brain access cannot open two rows. The open row's openness is its own.
+
+**THE CHECK FOUND A SEPARATE FRAGILITY, AND IT IS UNFAVOURABLE.** T CNS without the closer clears the floor by
+0.00024, about 0.2% of it. **It is not reported and it is not a correction**: T CNS still closes, at full closer
+dose with a margin of 0.034, so the verdict reported at M.142 has not changed. Under rule 19 a figure moving
+without its verdict moving is not news, and "it closes but only just" is precisely the intermediate state the rule
+exists to keep off the thread. What WOULD be owed immediately is any later correction that takes T CNS below the
+floor, since that changes something already reported.
+
+Also reproduced independently: on the open row the requirement at closer dose 0.25 (0.18655) is WORSE than with
+the closer removed (0.18128) -- the M.152/M.153 tail, a present agent occupying budget and de-rating the rest,
+found at M.181 on a different agent.
