@@ -6030,3 +6030,33 @@ def test_the_binding_axis_is_read_from_the_vector_and_not_only_from_the_minimum(
         "a non-binding axis sitting just under 1.0 would become binding under any upward correction, "
         "which is the case where reading only the minimum misleads"
     )
+
+
+def test_the_counts_in_the_status_document_are_the_counts_the_modules_report():
+    """Why: I typed 144/480 into a status section by reflex because each preceding section had added a
+    theorem, when that section added only guards. A count typed from habit rather than read from the
+    module is the same defect as a figure reported without being stored, and prose below the
+    regenerated block is not covered by the regeneration snippet."""
+    import re
+    from pathlib import Path
+    from canine_dsp.core import current_position as cp
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    doc = Path(__file__).resolve().parents[2] / "docs" / "HISTIOCYTE_STATUS.md"
+    text = doc.read_text()
+    real_t, real_c = thm.PUBLIC_THEOREMS, len(cp.live_claims())
+
+    # every "Theorems N, live claims M" line that is not explicitly marked as a withdrawn figure
+    pairs = re.findall(r"Theorems (\d+), live claims (\d+)([^\n]*)", text)
+    assert pairs, "the status document must state the counts it was written against"
+    latest = pairs[-1]
+    assert int(latest[0]) == real_t and int(latest[1]) == real_c, (
+        f"the most recent status section claims {latest[0]}/{latest[1]} and the modules report "
+        f"{real_t}/{real_c}. Either a count was typed rather than read, or the modules moved after "
+        f"the section was written. Regenerate or correct the section; do not adjust this guard."
+    )
+    # and the withdrawn pair must stay visible as withdrawn, because a correction quotes what it corrects
+    assert 'CORRECTED from "144, live claims 480"' in text, (
+        "the miscount is kept on the record rather than silently repaired, per the standing rule that "
+        "a withdrawal quotes what it withdraws"
+    )

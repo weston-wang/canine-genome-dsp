@@ -13129,4 +13129,9 @@ non-dividing cell and the killing is **distributed** — top agent 22.9% and 0.3
 mine has one closer at 11.5:1. Same probe, opposite answer, so a correction to any single agent opens my
 row and not theirs.
 
-Theorems 144, live claims 480. Brain tissue and the spine both open.
+Theorems 143, live claims 479 -- CORRECTED from "144, live claims 480" as first written in this
+section. This correction added two GUARDS and a docstring withdrawal, not a theorem, and I incremented
+the counts by reflex because the preceding sections had each added one. A reported count typed from habit
+rather than read from the module is the defect this line has a regeneration snippet to prevent; the
+snippet regenerates CURRENT POSITION and does not touch prose below it. Brain tissue and the spine both
+open.
