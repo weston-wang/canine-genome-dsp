@@ -7058,3 +7058,37 @@ produces the sub-linearity, so M.165's table is consistent with the allometry ra
 and an allometric argument agreeing is a stronger position than either alone.
 
 **Row state unchanged: B CNS open at M.147, open now.**
+
+## M.169 — What the access fix actually requires, found by starting it. A third and better reason to wait
+
+M.164 gave a reason to defer the fix that was wrong (it conflated the law question with the access question). M.166
+withdrew the second reason (M.118's guard is invariant to it). **Starting the edit produces the real one, and it is
+neither of those.**
+
+**What was verified, and it clears the way:** the `a.access < 1.0` sentinel in `core/lymphoma_grounded.py:235,239` is
+**name-guarded** — `a.name.startswith("prednisolone") and a.access < 1.0`, likewise venetoclax — so setting access to
+1.0 on the four IC50-derived CNS agents cannot trip it. The same function already rewrites access for those two
+agents with a written transfer beside it, so it is the right place for the fix.
+
+**The obstruction is the inputs, not the mechanism.** Folding access inside the law means recomputing each potency as
+`ln(1 + C·access / IC50) / T`, which needs **each agent's own (IC50, concentration) pair read at source**. I have
+exactly one of the four: hydroxychloroquine's, read this pass (IC50 95.3 µM, canine tumour 31 µM — giving 0.0931/day
+inside against 0.0847 outside at access 0.300, which reproduces M.161's 1.102 ratio). **Doxorubicin, verdinexor and
+panobinostat have not been read at source in this pass.** Rule 20(e) is explicit that a conclusion recomputed from
+inputs not opened in the same pass is provisional however sound each figure looks, and applying the law to one of
+four while the other three keep a linear multiplier is a **partial port** — the project's failure 3, which is the one
+thing this file says never to call the method.
+
+**Why finishing it would change nothing anyway, which is why this is a scoping note and not a blocker.** The three
+unread agents are all small or dead: panobinostat is refuted at access 0.030 (M.153, by a factor of 7, and the fix
+multiplies by at most 1.14), and doxorubicin and verdinexor sit at 0.050 where the same factor cannot move a row.
+**The fix is a consistency repair whose only material effect is on hydroxychloroquine, the one agent whose inputs
+are read** — and even there it does not close the row, because the reading where it closes is the exponent-1 end of
+M.164's unsourced bracket.
+
+**So the task is now stated exactly:** read the (IC50, concentration) pair at source for doxorubicin, verdinexor and
+panobinostat CNS; apply the law to all four in the normalisation function, where the access rewrites already live;
+assert with a guard that each folded potency equals `emax_kill_rate` at the brain concentration and that no agent
+carries both a folded potency and an access below 1.0. **Not a partial port, and not tonight.**
+
+**Row state unchanged: B CNS open at M.147, open now.** Ninth re-score; nothing reported.
