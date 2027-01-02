@@ -7421,3 +7421,181 @@ def p66_the_residual_burden_is_no_longer_a_bare_assumption(n_mc: int = 200_000,
             "in its text and did not compare ctDNA with tumour volume, so the conversion rests on a "
             "swept link and a cohort of RUPTURED spleens read as a ceiling under early detection."),
     }
+
+
+def p67_what_counts_as_detectable_for_scattered_deposits(n_mc: int = 60_000,
+                                                         seed: int = 179) -> dict:
+    """P67. P66 left the row turning on one quantity: the burden at which DISSEMINATED disease
+    becomes clinically apparent. The model uses 1e9 cells, which is one cubic centimetre in ONE
+    lesion, and that is the wrong quantity for a burden spread over many deposits. Derived here
+    from the deposit-size law this branch already carries for the brain row, with the body's own
+    parameters -- the machinery inherited, the numbers not."""
+    r = np.random.default_rng(seed)
+
+    # THE LAW, inherited from _deposit_draw. Sizes are Pareto with tail exponent alpha = 1/rho, and
+    # P7's rho in (0.67, 1.5) gives alpha in (0.667, 1.493). Detection is decided by the LARGEST
+    # deposit; the burden is the SUM. The ratio between them is what the model is missing.
+    alpha = 1.0 / r.uniform(0.67, 1.5, n_mc)
+    # Deposit count. The brain row used 1 to 10 because it is one organ. Disseminated splenic
+    # disease seeds liver, lung and omentum, so this is swept wider and log-uniform.
+    k = np.exp(r.uniform(np.log(3.0), np.log(100.0), n_mc)).astype(int)
+    # The imaging threshold, as a LESION not a burden. A 5 mm hepatic nodule is about 0.065 cm3,
+    # so about 6.5e7 cells at the conventional 1e9 cells/cm3. Swept 2 mm to 10 mm. THE DIRECTION:
+    # this line's own record says 22% of liver lesions are missed, so the effective limit sits at
+    # the HIGH end of that range, which is the unfavourable end here.
+    diam_cm = r.uniform(0.2, 1.0, n_mc)
+    s_det = (4.0 / 3.0) * np.pi * (diam_cm / 2.0) ** 3 * 1e9
+
+    # The ratio of total burden to largest deposit, by simulation of the law rather than by a
+    # closed form, because for alpha below 1 the mean does not exist and a formula would mislead.
+    kmax = int(k.max())
+    u = r.uniform(0, 1, (n_mc, kmax))
+    sizes = u ** (-1.0 / alpha[:, None])
+    mask = np.arange(kmax)[None, :] < k[:, None]
+    sizes = np.where(mask, sizes, 0.0)
+    largest = sizes.max(axis=1)
+    ratio = sizes.sum(axis=1) / largest
+    n_detect = s_det * ratio
+
+    interval, tol = 126.0, 0.0839
+    # The residual P66 derived, recomputed here from the same store so the two cannot drift.
+    p66 = p66_the_residual_burden_is_no_longer_a_bare_assumption(n_mc=n_mc, seed=seed + 1)
+    lg = p66["FINDING_3_THE_RESIDUAL_HAS_A_MEASUREMENT_BEHIND_IT_NOW"][
+        "the_derived_residual_log10_cells"]
+    rows = {}
+    for nm, lv in (("5th percentile", lg["5th"]), ("median", lg["median"]),
+                   ("95th percentile", lg["95th"])):
+        g = np.log(np.maximum(n_detect / (10 ** lv), 1.0 + 1e-12)) / interval
+        rows["residual at its %s (log10 %.2f)" % (nm, lv)] = {
+            "implied growth, median": round(float(np.median(g)), 4),
+            "share inside the tolerance": round(float((g < tol).mean()), 4),
+        }
+    # The two ends of the lumpiness axis on their own, so the corner is named rather than averaged.
+    lumpy = ratio < np.percentile(ratio, 10)
+    spread = ratio > np.percentile(ratio, 90)
+    g_med = np.log(np.maximum(n_detect / (10 ** lg["median"]), 1.0 + 1e-12)) / interval
+
+    return {
+        "the_question": "at what total burden does disease spread over many deposits become "
+                        "clinically apparent? The model uses 1e9 cells, which is one cubic "
+                        "centimetre in ONE lesion.",
+        "why_it_is_the_wrong_quantity": "detection is a property of the LARGEST deposit and burden "
+            "is the SUM over all of them. Those coincide only when one lesion holds nearly "
+            "everything. The same distinction the histiocyte line hit from the other side, where a "
+            "burden spread as single cells behaves differently from the same burden in lumps -- "
+            "there on oxygen, here on detection.",
+        "THE_DERIVATION": "N_detect = s_det x (total burden / largest deposit), with the size law "
+                          "inherited from this branch's own _deposit_draw (Pareto, tail exponent "
+                          "1/rho, rho in 0.67-1.5) and the body's own deposit count and lesion "
+                          "threshold. Simulated rather than solved, because below an exponent of 1 "
+                          "the mean of the size law does not exist and a closed form would mislead.",
+        "THE_DIRECTION_STATED_BEFORE_THE_NUMBERS": "a larger detection burden needs MORE growth over "
+            "the observed interval, so SPREAD-OUT is unfavourable and LUMPY is favourable. The "
+            "lesion threshold's high end is also the unfavourable end, and this line's own 22% "
+            "missed-lesion figure puts the effective limit there.",
+        "the_ratio_of_burden_to_largest_deposit": {
+            "10th": round(float(np.percentile(ratio, 10)), 2),
+            "median": round(float(np.median(ratio)), 2),
+            "90th": round(float(np.percentile(ratio, 90)), 2)},
+        "the_derived_detection_burden_log10_cells": {
+            "10th": round(float(np.log10(np.percentile(n_detect, 10))), 2),
+            "median": round(float(np.log10(np.median(n_detect))), 2),
+            "90th": round(float(np.log10(np.percentile(n_detect, 90))), 2)},
+        "against_the_model's_figure": "log10 9.0. The derived median is %.2f, so the model's figure "
+            "sits %.2f logs %s than the derived centre."
+            % (float(np.log10(np.median(n_detect))),
+               abs(float(np.log10(np.median(n_detect))) - 9.0),
+               "LOWER" if np.log10(np.median(n_detect)) > 9.0 else "HIGHER"),
+        "THE_VERDICT_AT_BOTH_ENDS": {
+            "by where the residual sits": rows,
+            "at the LUMPY end of the deposit law (favourable)": {
+                "implied growth, median": round(float(np.median(g_med[lumpy])), 4),
+                "share inside the tolerance": round(float((g_med[lumpy] < tol).mean()), 4)},
+            "at the SPREAD end (unfavourable)": {
+                "implied growth, median": round(float(np.median(g_med[spread])), 4),
+                "share inside the tolerance": round(float((g_med[spread] < tol).mean()), 4)},
+        },
+    }
+
+
+def p68_three_routes_to_the_residual_disagree_by_four_logs(n_mc: int = 60_000,
+                                                           seed: int = 181) -> dict:
+    """P68. P66 derived the residual from ctDNA and P67 derived the detection burden from the
+    deposit law, and THE FIRST EXCEEDS THE SECOND -- which would mean the dog was already detectable
+    at surgery, contradicting the presentation. A third route exists in the same ctDNA paper and
+    disagrees with both. This names the corner instead of averaging them."""
+    r = np.random.default_rng(seed)
+    interval, tol = 126.0, 0.0839
+    p66 = p66_the_residual_burden_is_no_longer_a_bare_assumption(n_mc=n_mc, seed=seed + 1)
+    p67 = p67_what_counts_as_detectable_for_scattered_deposits(n_mc=n_mc, seed=seed + 2)
+    route_a = p66["FINDING_3_THE_RESIDUAL_HAS_A_MEASUREMENT_BEHIND_IT_NOW"][
+        "the_derived_residual_log10_cells"]
+    n_detect = p67["the_derived_detection_burden_log10_cells"]
+
+    # ROUTE C. The same paper's clinical fact, used as a constraint rather than as colour: 7 of the
+    # 12 dogs who APPEARED LOCALIZED at surgery were diagnosed with metastasis 36-203 days later.
+    # So at surgery they were BELOW the detection burden and at t days they were at it:
+    #   log10 N_residual = log10 N_detect - g t / ln 10.
+    t = r.uniform(36.0, 203.0, n_mc)
+    g = r.uniform(0.0155, 0.1258, n_mc)        # P66's derived surgery-alone growth, 5th-95th
+    nd = r.uniform(n_detect["10th"], n_detect["90th"], n_mc)
+    route_c = nd - g * t / LN10
+
+    return {
+        "the_three_routes": {
+            "A, from the ctDNA fraction ratio through the operation (P66)":
+                "log10 %.2f to %.2f, median %.2f" % (route_a["5th"], route_a["95th"],
+                                                     route_a["median"]),
+            "B, the detection burden the residual must sit BELOW (P67)":
+                "log10 %.2f to %.2f, median %.2f" % (n_detect["10th"], n_detect["90th"],
+                                                     n_detect["median"]),
+            "C, from the measured 36-203 day time to metastasis in the dogs who looked localized":
+                "log10 %.2f to %.2f, median %.2f" % (float(np.percentile(route_c, 5)),
+                                                     float(np.percentile(route_c, 95)),
+                                                     float(np.median(route_c))),
+            "and the assumption all three replace": "log10 6.0 to 9.5, uniform, no source",
+        },
+        "THE_CONTRADICTION, STATED PLAINLY": (
+            "route A's median (log10 %.2f) is ABOVE route B's median (log10 %.2f). A residual above "
+            "the detection burden means the dog was detectable at the moment of surgery, which "
+            "contradicts the presentation of the 12 dogs who appeared localized. Route C, built "
+            "from those same dogs, lands about %.1f logs BELOW route A. THE THREE CANNOT BE "
+            "AVERAGED: they are estimates of one quantity from three different kinds of evidence, "
+            "and at least one of them is measuring something else."
+            % (route_a["median"], n_detect["median"],
+               route_a["median"] - float(np.median(route_c)))),
+        "WHICH_ONE_IS_MOST_LIKELY_WRONG_AND_WHY": {
+            "route A's weakest link, and it is a rule 18(b) question":
+                "WHICH TIMEPOINT the post-resection sample is. The results text says only that "
+                "'blood sample collection was performed prior to splenectomy and at subsequent "
+                "clinical visits', and the paired 11.0-to-7.9% comparison does not state its day. "
+                "If that sample is taken soon after the operation, a large part of the 7.9% is "
+                "WASHOUT from the mass that was just removed and says nothing about residual "
+                "disease. Figure 4's legend lists day-of-surgery plasma separately from days 16 "
+                "and 19 'both after the splenectomy procedure', which SUGGESTS the post-operative "
+                "samples are subsequent visits rather than the same day -- but that is inferred "
+                "from a figure legend, not stated for the paired comparison.",
+            "route A's second weak link": "it needs the pre-operative burden, which comes from a "
+                "mass volume swept 5 to 500 cm3. The upper end is a very large spleen and pushes "
+                "the residual up with it.",
+            "route C's weak link": "it uses P66's growth range, which P66 derived using route A's "
+                "residual. So C is not fully independent of A and the disagreement is, if anything, "
+                "UNDERSTATED.",
+            "route B's weak link": "the deposit count for disseminated splenic disease is swept 3 "
+                "to 100 from the clinical picture, not measured.",
+        },
+        "THE_NAMED_CORNER": (
+            "the residual burden after splenectomy is NOT settled, and this is the corner with the "
+            "computation behind it rather than a verdict. What IS settled: the item's grade is no "
+            "longer 'no basis at all', its lower end of 1e6 is a scan limit, and the growth prior "
+            "said to have replaced it is computed from it. What is NOT: its value, to within four "
+            "orders of magnitude, and therefore not the row. The single thing that would collapse "
+            "the corner is the DAY of the post-resection sample in that paper's Table S2, which is "
+            "not a new experiment but a number already measured and not retrieved here."),
+        "WHAT_THIS_WITHDRAWS_FROM_MY_OWN_PREVIOUS_STEP": (
+            "P66's reading that the residual is LARGER than assumed and that this moves the growth "
+            "margin favourably (share inside the tolerance 0.343 to 0.703). That result stands ON "
+            "ROUTE A'S TERMS and is withdrawn as a statement about the row, because route A is the "
+            "one of the three whose load-bearing timepoint is unverified. Reported as a correction "
+            "in the same breath as the finding, not in a later message."),
+    }

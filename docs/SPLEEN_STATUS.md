@@ -8874,3 +8874,64 @@ the right operation, and its lower end is contradicted by that measurement. NOT 
 `hsa_forward_path_simulation`, `hsa_input_ledger` and two places in `hsa_proofs`, so moving it moves
 every stored figure that depends on it -- the P59 situation, where ten figures moved at once. It is
 changed in one pass with the full suite behind it, not in the middle of a search.
+
+## P67-P68: the residual is a NAMED CORNER, and P66's favourable reading is withdrawn
+
+**P67. What counts as detectable for scattered deposits, derived rather than waited for.** The model
+uses 1e9 cells, which is one cubic centimetre in ONE lesion. Detection is a property of the LARGEST
+deposit while burden is the SUM, and those coincide only when one lesion holds nearly everything.
+Derived from the deposit-size law this branch already carries for the brain row (`_deposit_draw`,
+Pareto with tail exponent 1/rho, rho in 0.67-1.5) with the body's own deposit count (3-100, swept
+log-uniform, disseminated splenic disease seeds liver, lung and omentum) and a LESION threshold
+rather than a burden one (a 2-10 mm hepatic nodule, so 4.2e6 to 5.2e8 cells at 1e9 cells/cm3).
+Simulated, not solved, because below an exponent of 1 the size law has no mean and a closed form
+would mislead. Machinery inherited from the brain row, numbers not.
+
+Ratio of total burden to largest deposit: **1.25 / 2.62 / 6.35** (10th / median / 90th). Derived
+detection burden: **log10 7.47 / 8.47 / 9.13**. So the model's 1e9 sits **0.53 logs ABOVE** the
+derived centre, because ultrasound sees lesions well below one cubic centimetre -- the opposite of
+what I expected when I flagged this in P66, and the reason it was worth deriving rather than
+asserting.
+
+**P68. THE THREE ROUTES DISAGREE BY NEARLY FOUR LOGS, AND ONE PAIR IS STRUCTURALLY IMPOSSIBLE.**
+
+| route | residual, log10 cells |
+|---|---|
+| A, ctDNA fraction ratio through the operation (P66) | 7.55 to 10.11, median **8.83** |
+| B, the detection burden the residual must sit BELOW (P67) | 7.46 to 9.13, median **8.47** |
+| C, the measured 36-203 day time to metastasis in the dogs who looked localized | 0 to 7.66, median **5.14** |
+| the assumption all three replace | 6.0 to 9.5, uniform, no source |
+
+**Route A's median is ABOVE route B's.** A residual above the detection burden means the dog was
+detectable at the moment of surgery, which contradicts the presentation of the 12 dogs who appeared
+localized. Route C, built from those same dogs, lands **3.7 logs below route A**. The three cannot
+be averaged: at least one is measuring something else.
+
+**WHICH IS MOST LIKELY WRONG, AND IT IS MINE.** Route A's weakest link is a rule 18(b) question I
+did not answer: **WHICH TIMEPOINT the post-resection sample is.** The results text says only that
+*"blood sample collection was performed prior to splenectomy and at subsequent clinical visits"*,
+and the paired 11.0-to-7.9% comparison **does not state its day**. If that sample is soon after the
+operation, much of the 7.9% is **washout from the mass just removed** and says nothing about
+residual disease. Figure 4's legend lists day-of-surgery plasma separately from days 16 and 19
+*"both after the splenectomy procedure"*, which suggests the post-operative samples are subsequent
+visits -- but that is inferred from a figure legend, not stated for the paired comparison. Route A's
+second weak link: the pre-operative burden needs a mass volume swept 5 to 500 cm3, and the upper end
+is a very large spleen that pushes the residual up with it. Route C is not fully independent either,
+because it uses the growth range P66 derived from route A, so the disagreement is if anything
+understated.
+
+**WITHDRAWN, in the same breath as the finding and not in a later message:** P66's reading that the
+residual is LARGER than assumed and that this moves the growth margin favourably (share inside the
+tolerance 0.343 to 0.703). That result stands **on route A's terms** and is withdrawn as a statement
+about the row, because route A is the one whose load-bearing timepoint is unverified. Also narrowed:
+P66's "zero of the derived mass falls below the assumed lower end of 6.0" is route-A-specific --
+**route C puts most of its mass below 6.0**, so the assumed floor is bracketed rather than
+contradicted.
+
+**THE NAMED CORNER.** The residual burden after splenectomy is NOT settled, and this is the corner
+with the computation behind it rather than a verdict. SETTLED: the item's grade is no longer "no
+basis at all"; its 1e6 floor is a scan limit; and the growth prior said to have replaced it is
+computed from it, reproduced to the ledger's own 0.10/day centre. NOT SETTLED: its value, to within
+four orders of magnitude, and therefore not the row. **The single thing that would collapse the
+corner is the DAY of the post-resection sample in that paper's Table S2** -- not a new experiment,
+a number already measured and not retrieved here.
