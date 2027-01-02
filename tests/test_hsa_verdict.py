@@ -2505,7 +2505,12 @@ def test_p70_the_overlap_is_reported_as_reduced_and_not_as_resolved():
     r = P.p70_the_residual_corner_resolves()
     sh = r["THE_THREE_ROUTES_NOW_AGREE"]["share of the joint space with A below B"]
     assert sh is not None, "the share must be computed draw-by-draw, not left absent"
-    assert 0.45 < sh < 0.75, "outside this band the row is no longer 'reduced but not resolved'"
+    # P74: the band was set on a 7 mm floor that is now withdrawn. The share at the published
+    # threshold is kept as the reported figure, but the ORDERING it was used to claim is not, and
+    # the honest band spans the defensible floors (3-9 mm gives 0.362, 7-9 mm gives 0.542).
+    assert 0.30 < sh < 0.75, "outside this band the row is no longer 'reduced but not resolved'"
+    assert P.THE_BRACKET_CENSUS["withdrawn"].count("NOT ESTABLISHED") == 1, (
+        "the ordering claim must stay withdrawn; the share alone does not reinstate it")
     moved = r["THE_THREE_ROUTES_NOW_AGREE"][
         "how that share moved, and it is why the threshold was the cause"]
     assert moved["threshold at the modality's measured limit (7-9 mm, occult ratio)"] > \
@@ -2655,3 +2660,34 @@ def test_p73_the_saturation_result_is_credited_to_the_axis_it_was_applied_on():
     assert "DOSE axis" in s and "COMPARTMENT axis" in s, (
         "the point is that the line's own saturation result was applied on one axis and not the "
         "other; losing that wording loses the finding")
+
+
+# --- P74: the bracket census ----------------------------------------------------------------------
+
+def test_p74_the_two_claims_have_opposite_sensitivities_to_the_threshold():
+    t = P.THE_BRACKET_CENSUS["the_two_claims_have_opposite_sensitivities"]
+    # margin improves as the floor falls; ordering breaks as the floor falls. Both must hold, or the
+    # account of why one claim survives and the other does not is wrong.
+    assert t["3-9 mm"][4] > t["7-9 mm"][4], "margin must improve as the floor falls"
+    assert t["7-9 mm"][3] is True and t["5-9 mm"][3] is False, "ordering must break by a 5 mm floor"
+
+
+def test_p74_the_margin_survives_every_floor_and_every_checked_ceiling():
+    t = P.THE_BRACKET_CENSUS["the_two_claims_have_opposite_sensitivities"]
+    assert all(v[4] > 1.0 for v in t.values()), (
+        "the margin proof is the claim that stands; if any admissible bracket takes it below 1.0 it "
+        "must be withdrawn like its neighbour")
+
+
+def test_p74_the_withdrawal_is_recorded_and_the_reason_is_the_wrong_instrument():
+    c = P.THE_BRACKET_CENSUS
+    assert "NOT ESTABLISHED" in c["withdrawn"]
+    assert "WRONG INSTRUMENT FOR THE SITE" in c["why_the_floor_is_not_defensible_at_7mm"]
+    assert "A number moved; no state did" in c["not_withdrawn"]["the verdict"]
+
+
+def test_p74_the_relayed_concavity_is_recorded_as_not_transferring():
+    c = P.THE_BRACKET_CENSUS["the_relayed_concavity_does_not_transfer"]
+    assert "does not apply" in c and "would flatter mine" in c, (
+        "a favourable inequality from another line must be recorded as not transferring, or a later "
+        "pass will apply it")

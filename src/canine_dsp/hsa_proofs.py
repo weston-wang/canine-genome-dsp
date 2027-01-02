@@ -8468,3 +8468,119 @@ def p73_the_implied_exponent(ratio: float = 4.07) -> dict:
         "at_h_zero_does_any_cell_close": bool(rm["max"] >= easiest),
         "the_condition_this_adds": round(max(crit.values()), 3),
     }
+
+
+# =================================================================================================
+# P74. THE BRACKET CENSUS, AND I COMMITTED THE DEFECT I RELAYED. THE ORDERING CLAIM IS WITHDRAWN;
+# THE MARGIN PROOF SURVIVES BOTH ENDS.
+# =================================================================================================
+#
+# Relayed: "census your own brackets for an end checked less hard than its partner", with the
+# histiocyte instance being an end checked thoroughly BECAUSE it supported two standing conclusions.
+# Run here on the 7-9 mm detection threshold P70 introduced. *** I COMMITTED IT, IN THE SAME
+# DIRECTION, WITHIN THE HOUR OF RELAYING IT. *** P72 swept the CEILING to 50 mm and located a
+# boundary; THE FLOOR WAS TAKEN ON TRUST AT 7 mm, and the floor is the end that supports the
+# ordering conclusion P70 reported.
+#
+# WHICH BRANCH FLATTERS WHICH STANDING POSITION -- the naming the histiocyte line turned into a rule,
+# and it is the whole diagnostic here, because THE TWO CLAIMS HAVE OPPOSITE SENSITIVITIES TO THE SAME
+# PARAMETER and I checked each against only one end:
+#
+#   threshold   B median   B 95th   share A<B   ordering at median   margin at worst pair
+#    7-9 mm       8.85      9.36      0.542           holds                1.61
+#    5-9 mm       8.67      9.26      0.456           FAILS                1.69
+#    3-9 mm       8.47      9.19      0.362           FAILS                1.77
+#    3-20 mm      8.57     10.18      0.402           holds                1.12
+#
+# * THE MARGIN PROOF IMPROVES as the floor falls (1.61 -> 1.77) and its dangerous end is the CEILING,
+#   which P72 already swept to the 20 mm boundary. SO IT IS CHECKED AT BOTH ENDS AND SURVIVES BOTH.
+# * THE ORDERING CLAIM is destroyed by the floor: it fails at any floor at or below 5 mm.
+#
+# *** AND THE FLOOR IS NOT DEFENSIBLE AT 7 mm, FOR A REASON THAT IS THE 1e9 DEFECT ONE LEVEL DOWN. ***
+# The cohort was staged with "chest x-rays AND abdominal ultrasounds". I took the threshold from the
+# radiograph. But THIS TUMOUR METASTASISES PREDOMINANTLY TO LIVER AND OMENTUM -- abdominal, which is
+# ultrasound territory, where resolution is far better than a radiograph's, and this line's own record
+# carries the relevant figure for it (22% of LIVER lesions missed, quoted at 1 cm). So the binding
+# threshold for the commonest metastatic site is the ULTRASOUND's and not the radiograph's, and
+# applying a radiograph's limit to the whole burden is the same error in kind as applying a
+# one-lesion convention to a disseminated one: the right threshold for the instrument, the wrong
+# instrument for the site. P70 corrected the idealisation and then picked the wrong modality.
+#
+# WHAT IS WITHDRAWN AND WHAT IS NOT, STATED SEPARATELY BECAUSE THEY ARE NOT THE SAME CLAIM.
+#   WITHDRAWN: "the ordering the presentation requires now holds at the median, where before it did
+#   not", and the 0.542 share that went with it. At a defensible floor the share is about 0.36-0.46
+#   against P68's 0.336, so THE THRESHOLD CORRECTION STILL MOVED IT IN THE RIGHT DIRECTION BUT BY A
+#   SMALL FRACTION OF WHAT I REPORTED. The ordering is NOT ESTABLISHED.
+#   NOT WITHDRAWN: the margin proof, 1.61x at the published threshold and above 1.0 across every
+#   floor from 3 mm and every ceiling to 20 mm. Checked at both ends, which is the only reason it
+#   may stand while its neighbour falls.
+#   ALSO NOT WITHDRAWN: the verdict. The row's residual value was not pinned before this and is not
+#   pinned now, and the overlap was reported as unresolved. A number moved; no state did.
+#
+# ON THE RELAYED CONCAVITY ITEM (2), AND IT DOES NOT TRANSFER -- worth saying because taking it at
+# face value would have been an error in this line's favour. Their inequality ln(1+ax) >= x ln(1+a)
+# makes a concave kill law favourable when access is applied INSIDE it rather than as a multiplier on
+# a finished RATE. R here is not a rate but a RATIO OF TWO EFFECTS, and access enters the numerator
+# and the denominator differently, so the inequality does not apply to it. P73 shows the curvature
+# runs the OTHER way for this composition: R = R_mech x (ratio)^h with h <= 1 under saturation, so
+# the linear h = 1 form is the MOST FAVOURABLE reading, not a conservative bound. THEIR RESULT
+# PROTECTS THEIR CONCLUSIONS AND WOULD FLATTER MINE.
+#
+# ON THE RELAYED FORM COMPARISON: my constant-rate-from-an-endpoint form gives 0.149 against their
+# share-times-six 0.132, so mine is slightly MORE generous, because a share cannot exceed one and a
+# rate can. Recorded here because P72 called mine the better form and did NOT call it conservative,
+# which was right, and a later pass must not promote "better" into "conservative". For P72's own use
+# the direction is harmless and in fact strengthens it: that figure carries a REFUSAL, so a generous
+# form that still fails by 4.8x is a stronger refusal, not a weaker one.
+
+THE_BRACKET_CENSUS = {
+    "the_relayed_check": "census your own brackets for an end checked less hard than its partner, "
+                         "and name which branch flatters which standing position",
+    "i_committed_it": (
+        "P72 swept the detection threshold's CEILING to 50 mm and located a boundary; the FLOOR was "
+        "taken on trust at 7 mm, and the floor is the end supporting P70's ordering conclusion. "
+        "Same direction as the histiocyte instance, within the hour of relaying it."
+    ),
+    "the_two_claims_have_opposite_sensitivities": {
+        # threshold -> (B median, B 95th, share A<B, ordering holds, margin at worst pair)
+        "7-9 mm": (8.85, 9.36, 0.542, True, 1.61),
+        "5-9 mm": (8.67, 9.26, 0.456, False, 1.69),
+        "3-9 mm": (8.47, 9.19, 0.362, False, 1.77),
+        "3-20 mm": (8.57, 10.18, 0.402, True, 1.12),
+    },
+    "why_the_floor_is_not_defensible_at_7mm": (
+        "the cohort was staged with chest radiographs AND abdominal ultrasound, and this tumour "
+        "metastasises predominantly to LIVER and OMENTUM -- ultrasound territory, where resolution "
+        "is far better than a radiograph's, and where this line's own 22%-of-liver-lesions-missed "
+        "figure lives. The binding threshold for the commonest metastatic site is the ultrasound's. "
+        "Right threshold for the instrument, WRONG INSTRUMENT FOR THE SITE: the 1e9 one-lesion "
+        "defect one level down. P70 corrected the idealisation and then picked the wrong modality."
+    ),
+    "withdrawn": (
+        "'the ordering the presentation requires now holds at the median, where before it did not', "
+        "and the 0.542 share with it. At a defensible floor the share is about 0.36-0.46 against "
+        "P68's 0.336, so the threshold correction still moved it the right way but by a small "
+        "fraction of what was reported. THE ORDERING IS NOT ESTABLISHED."
+    ),
+    "not_withdrawn": {
+        "the margin proof": "1.61x at the published threshold, above 1.0 across every floor from "
+                            "3 mm and every ceiling to 20 mm. Checked at BOTH ends, which is the "
+                            "only reason it may stand while its neighbour falls.",
+        "the verdict": "the row's residual value was not pinned before and is not pinned now, and "
+                       "the overlap was reported as unresolved. A number moved; no state did.",
+    },
+    "the_relayed_concavity_does_not_transfer": (
+        "ln(1+ax) >= x ln(1+a) makes a concave kill law favourable when access is applied inside it "
+        "rather than onto a finished RATE. R is not a rate but a RATIO OF TWO EFFECTS, with access "
+        "entering numerator and denominator differently, so the inequality does not apply. P73 shows "
+        "the curvature runs the OTHER way here: the linear h = 1 form is the MOST favourable reading, "
+        "not a conservative bound. Their result protects their conclusions and would flatter mine."
+    ),
+    "the_relayed_form_comparison": (
+        "my rate-from-an-endpoint form gives 0.149 against their share-times-six 0.132, so mine is "
+        "slightly MORE generous, because a share cannot exceed one and a rate can. P72 called mine "
+        "the better form and did not call it conservative, which was right; a later pass must not "
+        "promote 'better' into 'conservative'. For P72's use the direction strengthens the result, "
+        "since that figure carries a REFUSAL and a generous form failing by 4.8x refuses harder."
+    ),
+}

@@ -9245,3 +9245,58 @@ line's own P16 is the nearest evidence for it, applied on the wrong axis.
 Stored as `hsa_proofs.p73_the_implied_exponent()` with `THE_IMPLIED_EXPONENT`, four guards including one
 asserting the exponent stays load-bearing (if R_mech ever reaches the easiest requirement alone, the whole
 proposition must be re-scored) and one holding the both-saturated ordering as NOT excluded.
+
+## 2027-01-02 — P74: the bracket census, and I committed the defect I relayed
+
+Relayed: census your own brackets for an end checked less hard than its partner, and name which branch
+flatters which standing position. **I committed it, in the same direction, within the hour of relaying
+it.** P72 swept the detection threshold's **ceiling** to 50 mm and located a boundary; the **floor** was
+taken on trust at 7 mm, and the floor is the end that supports P70's ordering conclusion.
+
+**The two claims have opposite sensitivities to the same parameter, and I checked each against one end.**
+
+| threshold | B median | B 95th | share A<B | ordering at median | margin at worst pair |
+|---|---|---|---|---|---|
+| 7–9 mm | 8.85 | 9.36 | 0.542 | holds | 1.61 |
+| 5–9 mm | 8.67 | 9.26 | 0.456 | **fails** | 1.69 |
+| 3–9 mm | 8.47 | 9.19 | 0.362 | **fails** | 1.77 |
+| 3–20 mm | 8.57 | 10.18 | 0.402 | holds | 1.12 |
+
+The **margin proof improves** as the floor falls (1.61 → 1.77), and its dangerous end is the ceiling,
+which P72 already swept to the 20 mm boundary. So it is checked at both ends and survives both. The
+**ordering claim** is destroyed by the floor: it fails at any floor at or below 5 mm.
+
+**And the floor is not defensible at 7 mm, for a reason that is the 1e9 defect one level down.** The
+cohort was staged with chest radiographs **and abdominal ultrasound**, and I took the threshold from the
+radiograph. But this tumour metastasises predominantly to **liver and omentum** — abdominal, ultrasound
+territory, where resolution is far better than a radiograph's, and where this line's own
+22%-of-liver-lesions-missed figure lives. The binding threshold for the commonest metastatic site is the
+ultrasound's, not the radiograph's. Right threshold for the instrument, **wrong instrument for the site**:
+the same error in kind as applying a one-lesion convention to a disseminated burden. P70 corrected the
+idealisation and then picked the wrong modality.
+
+**Withdrawn:** "the ordering the presentation requires now holds at the median, where before it did not",
+and the 0.542 share with it. At a defensible floor the share is about 0.36–0.46 against P68's 0.336, so
+the threshold correction still moved it the right way but by a small fraction of what was reported. **The
+ordering is not established.**
+
+**Not withdrawn:** the margin proof — 1.61× at the published threshold, above 1.0 across every floor from
+3 mm and every ceiling to 20 mm. Checked at both ends, which is the only reason it may stand while its
+neighbour falls. And not the verdict: the row's residual value was not pinned before this and is not
+pinned now, and the overlap was reported as unresolved. **A number moved; no state did.**
+
+**The relayed concavity result does not transfer, and saying so matters because taking it at face value
+would flatter this line.** Their `ln(1+ax) ≥ x·ln(1+a)` makes a concave kill law favourable when access is
+applied inside it rather than onto a finished *rate*. R here is not a rate but a **ratio of two effects**,
+with access entering numerator and denominator differently, so the inequality does not apply. P73 shows the
+curvature runs the other way for this composition: the linear h = 1 form is the **most favourable** reading,
+not a conservative bound.
+
+**On the relayed form comparison:** my rate-from-an-endpoint form gives 0.149 against their share-times-six
+0.132, so mine is slightly **more generous** — a share cannot exceed one and a rate can. P72 called mine the
+better form and did not call it conservative, which was right, and a later pass must not promote "better"
+into "conservative". For P72's own use the direction strengthens the result, since that figure carries a
+refusal and a generous form failing by 4.8× refuses harder.
+
+Stored as `hsa_proofs.THE_BRACKET_CENSUS`, four guards; P70's share guard was corrected, since its old band
+only passed on the floor now withdrawn.
