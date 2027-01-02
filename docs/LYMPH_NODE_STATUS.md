@@ -7557,3 +7557,27 @@ ITEM, IT IS THE ONLY ONE THAT CAN CLOSE THIS ROW.** Reading the ABSTRACT_ONLY de
 most favourable value an unfavourable shape leaves the row open. This CORRECTS M.160's basis while keeping its
 conclusion: the shape decides not because its swing is larger (it is marginally smaller) but because it is the only
 unknown whose favourable end suffices alone.
+
+### M.180, continued -- the exponent is UNSOURCEABLE, not merely unsourced, across six routes
+
+M.180 showed the exponent is the only unknown whose favourable end suffices alone, so it is now the whole row.
+Six distinct retrieval routes have failed across two sessions: the source's own figure (not in PMC, publisher
+errors); a published Hill slope for the compound (none, M.164); a digitisable curve in this lineage (M.170, three
+near-misses); two direct Hill-coefficient searches for the hydroxy- and parent compounds (both ZERO results, so
+the absence is a property of the whole compound class); and -- the best remaining idea -- a PUBLISHED DISTRIBUTION
+of Hill slopes to serve as a PRIOR rather than a point, since Wes's standing rule says to upgrade the model and
+sweep rather than name a measurement, and a prior needs a population rather than a compound. PubMed returns one
+paper on that query (PMID 23234571) and it is a GWAS methods paper that uses the Hill equation to SIMULATE
+genotype differences, reporting no distribution.
+
+**WHAT THIS DOES NOT CHANGE.** The row was open at M.147 and is open now. The crossover exponents I computed
+(1.1029 / 1.5519 / 1.9134 at access 0.11 / 0.22 / 0.30) **reproduce M.158's stored floors exactly** and are
+therefore the record rather than a finding -- positive-controlled against the stored `EFFECTIVE_ACCESS` table at
+four points before being believed, which is what stopped them being reported as new.
+
+**WHAT IT ESTABLISHES.** The exponent is unsourceable by literature search. The project instruction says an
+evidence-bounded quantity takes a prior with its mass where the evidence does not exclude, never a reading at the
+bound -- and this bracket is currently read at its unfavourable bound. The honest form of that prior remains open,
+because ANY CHOSEN PRIOR ON THIS EXPONENT DECIDES THE VERDICT and choosing one to close the row is the tuning the
+standing rules forbid. The decidable statement stands in its place: **the row closes if and only if the exponent is
+below 1.1029 at the stored access.**

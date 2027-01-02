@@ -88,3 +88,36 @@ def the_quotient_is_not_a_residual_blood_artefact() -> bool:
     r = THE_RESIDUAL_BLOOD_TEST
     return (r["my_numerator"] > 1.0 and r["my_denominator"] > 1.0
             and r["my_numerator"] / r["blood_volume_signature"] > 100)
+
+
+#: M.180, continued. THE EXPONENT CANNOT BE RETRIEVED, AND THE ROUTES ARE RECORDED SO THEY ARE NOT RE-TRIED.
+#: M.180 established the exponent is the ONLY unknown whose favourable end suffices alone, so it is now the
+#: whole row. Six distinct retrieval routes have failed across two sessions.
+THE_EXPONENT_RETRIEVAL_ROUTES = {
+    "1. the source's own dose-response figure": "Lagneaux 2001, PMID 11167827. Not in PMC (the pubmed_pmc "
+        "linkset is EMPTY) and the publisher DOI redirects to Wiley and returns a client error. M.162.",
+    "2. a published Hill slope for the compound": "searched at M.164, none found in any cell type.",
+    "3. a digitisable concentration-response for the compound in this lineage": "M.170. Per PubMed the whole "
+        "intersection is four papers, one being the target; the other three are the wrong compound and "
+        "lineage, an adjunct study with no curve, and a nanoparticle co-formulation.",
+    "4. 'hydroxychloroquine Hill coefficient concentration response curve'": "M.180, ZERO results.",
+    "5. 'chloroquine Hill slope cytotoxicity'": "M.180, ZERO results. So the absence is not specific to the "
+        "hydroxy- form; it is the whole compound class.",
+    "6. a PUBLISHED DISTRIBUTION of Hill slopes, to serve as a PRIOR rather than a point": "M.180. This was "
+        "the best remaining idea, because Wes's standing rule says to upgrade the model and sweep rather "
+        "than name a measurement, and a prior needs a population not a compound. PubMed returns ONE paper "
+        "on that query (PMID 23234571, doi 10.1186/1756-0381-5-21) and it is a GWAS METHODS paper that uses "
+        "the Hill equation to SIMULATE genotype differences; it reports no slope distribution. FAILED.",
+    "what_this_changes_and_what_it_does_not": (
+        "It does NOT change the verdict: the row was open at M.147 and is open now, and the crossover "
+        "exponents (1.1029 / 1.5519 / 1.9134 at access 0.11 / 0.22 / 0.30) REPRODUCE M.158's stored floors "
+        "exactly rather than being a new finding -- positive-controlled against the stored EFFECTIVE_ACCESS "
+        "table at four points before being believed. "
+        "WHAT IT DOES ESTABLISH is that the exponent is not merely unsourced but UNSOURCEABLE BY LITERATURE "
+        "SEARCH, across six routes. Under the project instruction an evidence-bounded quantity takes a prior "
+        "with its mass where the evidence does not exclude, NEVER a reading at the bound -- and the bracket "
+        "is currently read at its unfavourable bound. The honest form of that prior is still open, because "
+        "ANY CHOSEN PRIOR ON THIS EXPONENT DECIDES THE VERDICT, and choosing one to close the row is the "
+        "tuning the standing rules forbid. So the decidable statement stands in its place: the row closes "
+        "if and only if the exponent is below 1.1029 at the stored access."),
+}
