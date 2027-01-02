@@ -7824,8 +7824,8 @@ def the_interstitial_route_scored_against_brain_tissue() -> dict:
 #: 100 rather than 99 because the census function below is itself one of them, and it is reached.
 #: That is the only legitimate reason this number moves; every other movement means a proposition
 #: was added or lost and the census must be re-run rather than the constant edited.
-PUBLIC_THEOREMS = 131
-THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 131
+PUBLIC_THEOREMS = 132
+THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 132
 THEOREMS_STILL_OWED_A_CONSUMER = 0
 
 
@@ -9907,6 +9907,66 @@ def the_metabolic_screen_has_four_filters_and_none_is_the_one_that_decides() -> 
         "closes_nothing": (
             "The metabolic axis stays shut and its two near-misses stay shut, now for a stated reason "
             "that is the same reason, on a filter the screen does not have."),
+    }
+
+
+def a_logic_gated_construct_was_never_considered_here_and_it_makes_the_evidence_worse() -> dict:
+    """An axis no line in this repository has ever considered. Searched the whole branch and every
+    commit on every branch -- 1,493 commits -- for SynNotch, AND-gate, dual- or two-antigen and
+    logic-gated wording. The only hits were the word 'gate' in the sense of the survival gate, and
+    'two antigen routes' on an unrelated line: A REGEX FALSE POSITIVE, not a precedent.
+
+    According to PubMed: PMID 39954716, DOI 10.1016/j.cellsig.2025.111658; PMID 34359833,
+    DOI 10.3390/cells10071663.
+    """
+    return {
+        "*** WHY IT LOOKED LIKE THE ANSWER TO THIS ROW'S EXACT PROBLEM ***": (
+            "The row's target problem is not that no marker identifies this tumour -- it is that EVERY "
+            "surface marker that does is a myeloid LINEAGE marker, microglia carry those markers, and "
+            "microglial binding is a VETO rather than a charge because that population is maintained by "
+            "local self-renewal. A LOGIC-GATED PRODUCT NEEDS NO TUMOUR-UNIQUE ANTIGEN AT ALL: it needs "
+            "a COMBINATION the spared population does not have, and this line already holds two surface "
+            "candidates from its own panel. It is also buildable rather than theoretical. The axis was "
+            "worth a pass and had never had one."),
+
+        "*** AND IT CORRECTED A SECOND ERROR OF MINE ON THE WAY: I REFUSED CD208 AGAINST THE WRONG "
+        "MODALITY'S REQUIREMENTS ***": (
+            "The coverage arithmetic I used -- 94.9% of cells at one cell length, 30.0% at two -- IS "
+            "ALPHA-EMITTER ARITHMETIC, about per-cell site density for dose delivery. A GATING RECEPTOR "
+            "IS A TRIGGER AND NOT AN EFFECTOR: it has to detect, not to deliver, so a density that "
+            "refuses a radioligand does not refuse a gate. A REQUIREMENT BELONGS TO A MODALITY, AND I "
+            "CARRIED ONE MODALITY'S ACROSS. That part of the CD208 refusal does not transfer."),
+
+        "*** THE GATE STILL FAILS, AND ON THE ONE FACT IT TURNED ON: MICROGLIA CARRY LAMP3 ***": (
+            "A whole paper is about it -- 'LAMP3 exacerbates autophagy-mediated neuronal damage through "
+            "NF-kB in microglia', in HMC3 human microglial cells and in vivo, where LAMP3 regulates "
+            "microglial autophagy and the inflammatory response and its overexpression worsens brain "
+            "damage. So the spared population EXPRESSES THE ARM the gate would use, and it is not an "
+            "inert passenger there. The specific gate this line could build from its own panel -- CD204 "
+            "AND CD208 -- does not separate the tumour from microglia."),
+
+        "*** THE STRUCTURAL REASON, WHICH OUTLIVES THIS PARTICULAR GATE ***": (
+            "A GATE DOES NOT REDUCE THE NUMBER OF UNKNOWNS, IT MULTIPLIES THEM. Each arm needs a SURFACE "
+            "measurement in the tumour AND in the population being spared -- four quantities, where a "
+            "single-antigen product needs two. ON A ROW WHOSE PROBLEM IS THAT NO SURFACE MEASUREMENT "
+            "EXISTS IN THE DOG AT ALL, A GATE MAKES THE EVIDENCE REQUIREMENT STRICTLY WORSE. That is "
+            "arithmetic about the evidence rather than an opinion about the construct, and it is why "
+            "this axis does not help HERE even though it is a real axis."),
+
+        "*** AND THE MIRROR-IMAGE ERROR I DID NOT MAKE, BECAUSE I HAD JUST MADE THE FIRST ONE ***": (
+            "The microglial LAMP3 reports are protein and functional -- immunoblot, overexpression, in "
+            "vivo -- and NOT surface measurements. Having just learned that a compartment label does "
+            "not settle where a protein sits, I do not get to assume microglial LAMP3 IS surface-"
+            "exposed. The asymmetry the gate needs (surface on the tumour, absent from the surface of "
+            "microglia) HAS NO EVIDENCE IN EITHER DIRECTION. THAT IS WHY THE REFUSAL IS THE COUNTING "
+            "ARGUMENT ABOVE AND NOT THE MICROGLIAL EXPRESSION: the expression finding removes the easy "
+            "version, the counting argument removes the axis."),
+
+        "closes_nothing_and_does_not_retire_the_axis": (
+            "No row moves. The axis is refused ON THIS ROW'S AVAILABLE MARKERS and for an evidence-count "
+            "reason, not retired -- a gate whose arms both had canine surface measurements would be "
+            "scored like anything else. Recorded so the next session does not discover it as new, and "
+            "so the refusal is not read as a statement that logic gating cannot work."),
     }
 
 

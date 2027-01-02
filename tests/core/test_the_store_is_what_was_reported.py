@@ -5264,3 +5264,32 @@ def test_the_metabolic_screen_records_no_readout_kind_and_the_gap_is_named_rathe
         "the discarded keyword scan must stay on the record, so the next session does not redo it and "
         "report its eleven 'no readout named' as a finding about the classes"
     )
+
+
+def test_the_logic_gate_refusal_is_a_counting_argument_and_not_the_microglial_expression():
+    """Why: the easy refusal is that microglia carry LAMP3, but that is a protein measurement and this
+    row was just corrected for reading a compartment label as a surface verdict. The refusal that holds
+    is that each gate arm needs a surface measurement in the tumour AND in the spared population -- four
+    quantities where one antigen needs two -- on a row with none in dog. Pinned to the reason, because
+    a canine surface measurement would change the expression half and not the counting half."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    out = thm.a_logic_gated_construct_was_never_considered_here_and_it_makes_the_evidence_worse()
+    joined = " ".join(v for v in out.values() if isinstance(v, str))
+
+    assert "MULTIPLIES THEM" in joined, (
+        "the refusal must rest on the evidence count; without it a single canine surface measurement "
+        "would read as reopening the axis"
+    )
+    assert "NO EVIDENCE IN EITHER DIRECTION" in joined, (
+        "the microglial LAMP3 reports are protein and functional, not surface. Claiming they settle "
+        "the surface question is the same error this row was corrected for an hour earlier, mirrored"
+    )
+    assert "does not refuse a gate" in joined, (
+        "the coverage arithmetic that refused CD208 is alpha-emitter arithmetic about dose delivery; a "
+        "gating receptor is a trigger. A requirement belongs to a modality and must not travel"
+    )
+    assert "not retired" in joined, (
+        "an axis refused on this row's available markers is not an axis shown not to work; without "
+        "that the next session reads this as a general impossibility"
+    )

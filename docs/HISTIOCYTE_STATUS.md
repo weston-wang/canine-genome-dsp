@@ -12486,3 +12486,35 @@ requirement.
 
 The two forward routes still share their second agent. What changes is the named cause: the shared point
 of failure becomes the VHL requirement, which both routes also share.
+
+## 2027-01-02 20:50 — AN AXIS NO LINE IN THIS REPO HAD EVER CONSIDERED
+
+Searched every commit on every branch — 1,493 — for SynNotch, AND-gate, dual- or two-antigen and
+logic-gated wording. The only hits were "gate" in the sense of the survival gate and "two antigen routes"
+on an unrelated line: a regex false positive, not a precedent.
+
+**Why it looked like the answer to this row's exact problem.** The problem is not that no marker
+identifies this tumour; it is that every surface marker that does is a myeloid lineage marker, microglia
+carry them, and microglial binding is a veto rather than a charge. A logic-gated product needs no
+tumour-unique antigen at all — it needs a combination the spared population lacks — and it is buildable
+rather than theoretical.
+
+**It corrected a second error of mine on the way.** The coverage arithmetic I used to refuse CD208 —
+94.9% of cells at one cell length, 30.0% at two — is alpha-emitter arithmetic about per-cell site density
+for dose delivery. A gating receptor is a trigger, not an effector. A requirement belongs to a modality,
+and I carried one across.
+
+**The gate still fails, on the fact it turned on: microglia carry LAMP3.** An entire paper is about it —
+LAMP3 regulating microglial autophagy and the inflammatory response through NF-κB, in human microglial
+cells and in vivo (PMID 39954716, DOI 10.1016/j.cellsig.2025.111658, via PubMed). So the spared population
+expresses the arm, and not as an inert passenger.
+
+**But the refusal that holds is a counting argument, not that expression.** Those reports are protein and
+functional, not surface — and having just been corrected for reading a compartment label as a surface
+verdict, I do not get to assume the mirror image. The asymmetry a gate needs has no evidence in either
+direction. **A gate does not reduce the number of unknowns, it multiplies them:** each arm needs a surface
+measurement in the tumour *and* in the population being spared — four quantities where a single antigen
+needs two. On a row whose problem is that no canine surface measurement exists at all, a gate makes the
+evidence requirement strictly worse.
+
+The axis is refused on this row's available markers, not retired.
