@@ -182,6 +182,13 @@ _M146_GUARD = (
 )
 
 DECLARED = {
+    # M.155: brain-access quotient guards.
+    'the_row_state_is_unchanged_and_nothing_is_reported_as_closed': _M146_GUARD,
+    'the_missing_condition_is_named_with_the_finding': _M146_GUARD,
+    'the_access_is_a_quotient_and_both_halves_are_graded': _M146_GUARD,
+    'the_quotient_would_close_the_row_which_is_why_it_is_held': _M146_GUARD,
+    'the_old_range_is_corroborated_not_contradicted': _M146_GUARD,
+    'the_row_is_open_for_want_of_a_reading_not_of_evidence': _M146_GUARD,
     # M.154: delivery-axis guards.
     'the_delivery_axis_was_searched_before_the_class_was_set_aside': _M146_GUARD,
     'concentration_is_not_what_limits_this_route': _M146_GUARD,

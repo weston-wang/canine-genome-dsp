@@ -6400,3 +6400,55 @@ what it corrects is **UNREAD, not reviewed**. Worth carrying to every line: the 
 **did** return this correction on this record, so it is worth reading rather than assumed absent -- while a null
 result from it still grades SWEPT, not CLEARED. Recorded as EXISTS / NEAR-FUTURE FOR THE DOG / GEOMETRY WRONG /
 FIGURES ABSTRACT_ONLY: not counted toward any closure, and not dropped from the forward list.
+
+## M.155 -- THE ROW TURNS ON A QUOTIENT, AND THE HALF THAT HAS NOT BEEN READ IS THE DENOMINATOR
+
+**PROVISIONAL under rule 18(a). The row's state is unchanged: open at M.147, open now.** Nothing here is reported
+as a closure, and the missing condition is named beside the finding.
+
+After M.153 refuted panobinostat, the B CNS row reduces to **one number**: hydroxychloroquine's brain access. It
+**fails only at 0.11** (requirement 0.11933 against the 0.11900 floor, bisected to 1e-4) and **closes at 0.20,
+0.30 and 0.66**.
+
+**That figure is a quotient, and nothing had ever said so.** Access here means brain-to-**tumour**, because the
+closer's potency is calibrated against the measured canine tumour concentration. So
+`access = (brain:plasma) / (tumour:plasma)`, and both halves decide the verdict. M.118 built it from a rat
+**chloroquine** brain:plasma of 11-66 read as a ceiling -- a cross-compound transfer on the numerator, with the
+denominator carried as a bare 100.
+
+**The numerator is now measured, for the right drug, in a primate, and read in full.** PMID 33519466
+([DOI](https://doi.org/10.3389/fphar.2020.602880), Peking University Third Hospital / Pharmaron). Cynomolgus
+macaques, HPLC-MS/MS, tissue LLOQ 0.40 ng/mL. Table 3: brain **Kp(tissue/plasma) = 21.99 +/- 0.11** on 59.85
++/- 11.81 ng/g. Corroborated in direction by PMID 8593253, which found HCQ **lowest in brain** of eleven rat
+tissues. Both are hydroxychloroquine *itself*, so rule 15's cross-compound problem disappears on this half -- and
+21.99 sits **inside** the old 11-66, so M.118's range is **corroborated, not contradicted**; what changes is that
+its central value is now measurable rather than chosen.
+**Which end, which state** -- the paper's own headline is that tissue:plasma ratios *rise* over time as plasma
+falls faster: the ratio exists **only for group F** (group E's terminal plasma was below quantification),
+group F is **n = 2**, and those animals were euthanised 120 h after the first dose having been dosed through day
+5, i.e. **~20-24 h after the last dose** -- near-steady-state, not deep washout. Also unfavourable and not
+hidden: the monkeys are **healthy**, and the figure is **whole-brain homogenate**, not CSF and not brain tumour.
+
+**The quotient would close the row, which is exactly why it is not being reported as one.** 21.99 / 100 = **0.22**,
+and the row closes at >= 0.20. **The denominator is the one figure that has not been read.** PMID 24991836
+([DOI](https://doi.org/10.4161/auto.29165), Colorado State, 30 pet dogs) is the sole source of "a 100-fold
+increase in HCQ in tumors compared with plasma". PMC does not serve its body, and two attempts at the article page
+were refused by the fetch service's shared rate limit (**the limit is the service's, not the journal's**). A
+PubMed search for any second canine source returns **only this paper**. So there is no readable n, no timing
+relative to dosing, and no statement of matrix. Under rule 18(a) the quotient cannot pass the gate.
+
+**And the argument cuts both ways, which is why the body decides it rather than a judgement.** A whole-brain
+homogenate counts drug sequestered in normal brain lysosomes -- HCQ is lysosomotropic, so total tissue drug
+overstates what is free where a tumour cell sits, which flatters the numerator. But the denominator is **also** a
+tumour homogenate, so homogenate-over-homogenate may be the correct like-for-like and the two overstatements may
+largely cancel. Which of those holds depends on the matrix and timing of the canine measurement -- precisely the
+body that could not be read.
+
+**Next step, named, and it is not an assay:** read PMID 24991836's body once the fetch limit clears, recompute the
+quotient from the store, run the contradicting guards. If the canine figure survives at ~100 with a comparable
+matrix and timing, the row closes on a measured quotient; if it was read at a flattering time or in another
+matrix, the access falls and the row fails by more. **Either way the deciding figure is already published -- the
+row is not open for want of evidence, it is open for want of a reading.**
+
+Stored as `lymphoma_closer_brain_access.py` (6 guards), including one asserting this section cannot be read as a
+closure and one asserting both halves of the quotient carry their own grade and reading depth.
