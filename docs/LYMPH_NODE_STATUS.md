@@ -7092,3 +7092,30 @@ assert with a guard that each folded potency equals `emax_kill_rate` at the brai
 carries both a folded potency and an access below 1.0. **Not a partial port, and not tonight.**
 
 **Row state unchanged: B CNS open at M.147, open now.** Ninth re-score; nothing reported.
+
+## M.170 — The deciding shape, searched a third way. Still nothing, and the negative is now worth recording
+
+M.164 searched for a published Hill slope for hydroxychloroquine or chloroquine by name and found none. This pass
+searched a **different thing**: not a fitted slope but a **digitisable concentration–response** in the right cells,
+which would constrain the exponent just as well. Per PubMed, the whole intersection of chloroquine, lymphoid
+leukemia, dose-response and apoptosis is **four papers**, one of which is the target paper itself.
+
+- **Chloroquine in T-ALL** ([10.1038/s41388-019-0802-x](https://doi.org/10.1038/s41388-019-0802-x)) — wrong
+  compound *and* wrong lineage. Rule 15 forbids carrying a figure across compounds without a written comparison and
+  a direction, and this line's own failure 11 is exactly that defect; a T-lineage curve is also indirect for a
+  B-cell row.
+- **Triciribine in T-ALL** ([10.1002/jcp.22407](https://doi.org/10.1002/jcp.22407)) — chloroquine appears only as an
+  autophagy-inhibiting adjunct, with no concentration–response of its own.
+- **Hydroxychloroquine in B-CLL and Burkitt lines**
+  ([10.2174/157488410793352058](https://doi.org/10.2174/157488410793352058)) — the right compound and the right
+  cells, but delivered in **rituximab-coated nanoparticles co-loaded with chlorambucil**, so any dose-response it
+  reports is of a carrier carrying three agents, not of free drug. Its own abstract says "dose-dependent" without a
+  free-drug curve.
+
+**So three independent routes have now failed**: the slope by name, the concentration–response by subject, and
+direct retrieval of the paper (PMC serves no version; the publisher DOI errors from this environment and from the
+coordinator's). **That is what makes the outstanding item a retrieval of an already-published figure rather than an
+experiment to run** — the distinction that keeps this row clear of the user's bar on test-gated work. Recorded so a
+later pass does not spend the searches again.
+
+**Row state unchanged: B CNS open at M.147, open now.**
