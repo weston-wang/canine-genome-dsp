@@ -9359,3 +9359,68 @@ see. The added guard is still worth having, for that reason rather than the one 
 asserts the asymmetry in both directions so neither half of the account can rot.
 
 Stored as `hsa_proofs.THE_MIRRORED_BRACKET`, three guards.
+
+## P76 (2027-01-02). The sweep becomes a closed form, and the census finds six propositions the computation never read
+
+**Two things, and the second is larger than the first.**
+
+### The closed form, which ends three iterations of getting the same account wrong
+
+Relayed from the histiocyte line, and correct: **radiation is linear in its sensitivity parameter, so it
+enters as a threshold comparison and can never itself be a source of spread — therefore a closed form
+cannot hold the defect the guard was watching for, and the repair for an instance is the closed form where
+one exists, not a better guard.** It also named the false positives a respond-to-everything guard
+generates: a threshold, a required rate and a survival share are *requirements* and correctly do **not**
+move, so the thing to assert is that the input is **read**, not that every number responds.
+
+`deposits_surviving_the_radiation` divides the deposit draw by `10**L` and calls a draw cleared when the
+quotient falls below one. So
+
+> cleared(L) = P(deposit < 10^L) = F_deposit(10^L), **exactly**
+
+— the cleared share **is** the deposit distribution's CDF evaluated at the radiation term. Verified to the
+last digit over the same draws at L/4, L/2, 3L/4, L, 3L/2 and 2L.
+
+| ×L | 0.10 | 0.25 | 0.50 | 0.75 | 1.00 | 1.25 | 1.50 | 2.00 | 3.00 |
+|---|---|---|---|---|---|---|---|---|---|
+| cleared | 0.1511 | 0.4679 | 0.8250 | 0.9495 | 0.9859 | 0.9961 | 0.9990 | 0.9999 | 1.0 |
+
+What the identity proves that the sweep could not: **monotonicity in both directions**, because a CDF is
+non-decreasing — precisely the upward half the old band was blind to, and it now follows from the form
+rather than from two sampled numbers differing; **that the input is read**, since an L reaching nothing
+would break an equality rather than merely fail to move a number; and **no tolerance is needed**, so there
+is no band to get wrong, which is the thing that recurred here.
+
+**Why that matters more than the arithmetic: I got the blind-spot account wrong twice.** First "it would
+pass for any value" (false — the cleared band catches a halving). Then "it cannot fire upward at all"
+(false — it fires at ×3.0, where the share saturates to exactly 1.0 and leaves the exclusive band). The
+accurate account is that the band is blind upward across ×0.75 to ×2.5 and detects a larger term only by
+saturation, needing a threefold error — the band hitting its own ceiling, not the band working. **Three
+passes of a sweep produced two wrong accounts; the identity produced one that cannot be wrong.**
+
+### The census finding: six propositions proved, stored, tested, and read by nothing
+
+Running the item-3 census over this line's own recent work: `THE_PRODUCTS_CENSUS`,
+`THE_EXTRAPOLATION_AND_RANGE_END_CHECKS`, `THE_IMPLIED_EXPONENT`, `THE_BRACKET_CENSUS`,
+`THE_MIRRORED_BRACKET` and the new closed form each had **zero readers outside `hsa_proofs`** while
+carrying 4, 3, 2, 5 and 4 tests respectively. P73 and P76 were additionally uncalled as functions.
+
+**This is the report gate's own defect in the shape the uncalled-function census cannot see.** A store has
+no caller to be missing, so the census walks past it; and **a test reading a store is not the computation
+reading it** — the tests assert the figures are what they are, while the verdict never saw them. Under
+this project's own standard that is a computation and not a verdict.
+
+All six are now read by `forward_track_for_the_brain_row`, `disagreements(v)` returns empty, and a guard
+asserts the verdict reads each one, so a future proposition stored with tests and no consumer breaks the
+suite. The exponent condition h ≥ 0.231 in particular now reaches the verdict instead of sitting in the
+proof module.
+
+**No row verdict moves and saying so is the whole report.** The brain row is open on delivery with one
+closer, exactly as before.
+
+### The relayed redundancy test has no instance here
+
+Also relayed: a redundancy claim is tested by asking whether the **pair** survives at the unfavourable end
+of **both** priors at once. This line makes no such claim — the brain row has one closer with a measurement
+behind it, and a second closer is a stated *requirement* rather than a scored pair. Recorded as
+**inapplicable here, not as passed**; it becomes live the moment a second closer is scored.

@@ -2750,3 +2750,62 @@ def test_p75_the_mirrored_bracket_is_recorded_without_converting_to_a_closure():
 def test_p75_the_unnarrowed_patient_range_is_named_as_an_instruction_not_honoured():
     assert "NON-LARGE BREED" in P.THE_MIRRORED_BRACKET["an_instruction_not_honoured"]
     assert "carried unnarrowed" in P.THE_MIRRORED_BRACKET["an_instruction_not_honoured"]
+
+def test_the_cleared_share_is_a_cdf_in_closed_form():
+    """P76. THE REPAIR FOR P75'S SWEEP, per the relayed rule that a closed form cannot hold the
+    defect a respond-to-everything guard watches for. Radiation is linear in its sensitivity
+    parameter, so the term enters as a THRESHOLD and the cleared share is identically the deposit
+    distribution's CDF at that threshold. Asserts the identity and the monotonicity that follows
+    from it -- including the UPWARD direction P75's band could not see."""
+    r = P.p76_the_cleared_share_is_a_cdf_in_closed_form()
+    assert r["identity_holds_at_every_point"], (
+        "the cleared share is no longer identically the CDF at the threshold, so the radiation term "
+        "has stopped entering as a pure threshold comparison and P76 must be re-derived")
+    assert r["monotone_non_decreasing_in_the_radiation_term"]
+    # The identity is exact, not approximate: no tolerance, because a band is the thing that kept
+    # being got wrong here.
+    for k, row in r["rows"].items():
+        assert row["cleared_share"] == row["cdf_at_the_threshold"], k
+    # And it must actually span the interesting range, or the identity is being checked where
+    # nothing happens.
+    assert r["rows"]["x0.10"]["cleared_share"] < 0.3 < 0.9 < r["rows"]["x1.00"]["cleared_share"]
+
+
+def test_the_closed_form_asserts_the_input_is_read_not_that_numbers_move():
+    """P76, the relayed false-positive warning. A threshold, a required rate and a survival share
+    are REQUIREMENTS and correctly do not move when an input is perturbed, so a guard asserting
+    that every number responds generates false positives. The identity asserts the INPUT IS READ
+    instead: an L that reached nothing would break the equality rather than merely fail to move a
+    number. This test plants exactly that."""
+    import numpy as np
+    base = P.RADIATION_LOGS_AT_THE_DEPOSIT
+    try:
+        # A term that is read gives equality at its own value and INEQUALITY against another's.
+        P.RADIATION_LOGS_AT_THE_DEPOSIT = base
+        _, cleared = P.deposits_surviving_the_radiation(np.random.default_rng(22), 40_000)
+        draws = P._deposit_draw(np.random.default_rng(22), 40_000)
+        assert cleared == float((draws < 10 ** base).mean())
+        assert cleared != float((draws < 10 ** (base * 0.5)).mean()), (
+            "the cleared share matches the CDF at a DIFFERENT threshold too, which would mean the "
+            "stored term is not the one being read")
+    finally:
+        P.RADIATION_LOGS_AT_THE_DEPOSIT = base
+
+
+def test_the_recent_propositions_are_read_by_the_computation_not_only_by_tests():
+    """THE CENSUS FINDING, HELD AS A GUARD. P71-P76 were each proved, stored and covered by tests
+    while being READ BY NOTHING IN THE COMPUTATION PATH -- the report gate's own defect in the shape
+    the uncalled-function census cannot see, because a STORE has no caller to be missing and a test
+    reading it is not the computation reading it. Asserts the verdict reads each one."""
+    v = V.verdict()
+    fwd = v["forward_track_for_the_brain_row"]
+    for key in ("the_products_census", "the_extrapolation_and_range_end_checks",
+                "the_implied_exponent", "the_bracket_census", "the_mirrored_bracket",
+                "the_cleared_share_is_a_cdf_in_closed_form"):
+        assert key in fwd, (
+            f"{key} is stored and tested but the verdict does not read it; a proposition read only "
+            f"by its own tests is a computation, not a verdict")
+    assert fwd["the_cleared_share_is_a_cdf_in_closed_form"]["identity_holds_at_every_point"]
+    assert fwd["the_implied_exponent"]["critical_exponents"], (
+        "the exponent condition h >= 0.231 must reach the verdict, not sit in the proof module")
+

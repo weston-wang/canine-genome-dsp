@@ -1533,6 +1533,82 @@ def deposits_surviving_the_radiation(rng, n: int) -> tuple:
     cleared = post < 1.0
     return np.maximum(post[~cleared], 1.0), float(cleared.mean())
 
+THE_CLEARED_SHARE_IN_CLOSED_FORM = {
+    "WHAT IT REPLACES": (
+        "A SWEEP, AND THE SWEEP IS WHAT KEPT BEING WRONG. P75 perturbed RADIATION_LOGS_AT_THE_DEPOSIT "
+        "and asserted the outputs 'respond'. Relayed from the histiocyte line, and correct: radiation "
+        "is LINEAR in its sensitivity parameter, so it enters as a THRESHOLD COMPARISON and can never "
+        "itself be a source of spread -- therefore A CLOSED FORM CANNOT HOLD THE DEFECT THE GUARD WAS "
+        "WATCHING FOR, and the repair for an instance is the closed form where one exists rather than "
+        "a better guard. It also names the FALSE POSITIVES a respond-to-everything guard generates: a "
+        "threshold, a required rate and a survival share are REQUIREMENTS and correctly do NOT move, "
+        "so the thing to assert is THAT THE INPUT IS READ, not that every number responds."
+    ),
+    "the identity": (
+        "deposits_surviving_the_radiation divides the deposit draw by 10**L and calls a draw cleared "
+        "when the quotient falls below one. So cleared(L) = P(deposit < 10**L) = F_deposit(10**L) "
+        "EXACTLY -- the cleared share IS the deposit distribution's CDF evaluated at the radiation "
+        "term. Verified to the last digit over the same draws at L/4, L/2, 3L/4, L, 3L/2 and 2L."
+    ),
+    "what the identity proves that the sweep could not": (
+        "(a) MONOTONICITY IN BOTH DIRECTIONS, because a CDF is non-decreasing -- which is precisely "
+        "the upward half the old band was blind to, and it now follows from the form rather than "
+        "from a comparison of two sampled numbers. (b) THAT THE INPUT IS READ, since an L that "
+        "reached nothing would break the identity, not merely fail to move a number. (c) NO "
+        "TOLERANCE IS NEEDED: it is an equality at every point, so there is no band to get wrong, "
+        "which is the defect that recurred twice here."
+    ),
+    "the cleared share, as the CDF, at multiples of the stored term": {
+        "x0.10": 0.15110, "x0.25": 0.46790, "x0.50": 0.82498, "x0.75": 0.94947,
+        "x1.00": 0.98593, "x1.25": 0.99605, "x1.50": 0.99897, "x2.00": 0.99992, "x3.00": 1.0,
+    },
+    "NO VERDICT MOVES AND THAT IS THE WHOLE REPORT": (
+        "This is a proof about a guard, not about the medicine. The stored cleared share, the "
+        "survivors and every row verdict are unchanged; what changes is that the claim rests on an "
+        "identity instead of on two sampled numbers differing."
+    ),
+}
+
+
+def p76_the_cleared_share_is_a_cdf_in_closed_form(n_mc: int = 40_000, seed: int = 22) -> dict:
+    """P76. The radiation term enters as a threshold, so the cleared share is a CDF in closed form.
+
+    Replaces P75's sweep-and-compare guard with an identity, per the relayed rule that a closed form
+    cannot hold the defect a respond-to-everything guard watches for.
+    """
+    base = RADIATION_LOGS_AT_THE_DEPOSIT
+    rows, prev, monotone = {}, None, True
+    try:
+        for f in (0.10, 0.25, 0.50, 0.75, 1.00, 1.25, 1.50, 2.00, 3.00):
+            globals()["RADIATION_LOGS_AT_THE_DEPOSIT"] = base * f
+            _, cleared = deposits_surviving_the_radiation(np.random.default_rng(seed), n_mc)
+            draws = _deposit_draw(np.random.default_rng(seed), n_mc)
+            cdf = float((draws < 10 ** (base * f)).mean())
+            rows[f"x{f:.2f}"] = {
+                "cleared_share": cleared,
+                "cdf_at_the_threshold": cdf,
+                "identity_holds_exactly": cleared == cdf,
+            }
+            if prev is not None and cleared < prev:
+                monotone = False
+            prev = cleared
+    finally:
+        globals()["RADIATION_LOGS_AT_THE_DEPOSIT"] = base
+    return {
+        "THE_CLEARED_SHARE_IN_CLOSED_FORM": THE_CLEARED_SHARE_IN_CLOSED_FORM,
+        "rows": rows,
+        "identity_holds_at_every_point": all(r["identity_holds_exactly"] for r in rows.values()),
+        "monotone_non_decreasing_in_the_radiation_term": monotone,
+        "THE REDUNDANCY TEST HAS NO INSTANCE ON THIS ROW": (
+            "Relayed with it: a redundancy claim is tested by asking whether the PAIR survives at the "
+            "unfavourable end of BOTH priors at once. THIS LINE MAKES NO SUCH CLAIM TO TEST -- the "
+            "brain row has ONE closer with a measurement behind it (P60, P65), and a second closer is "
+            "a stated REQUIREMENT rather than a scored pair. So the test is recorded as INAPPLICABLE "
+            "HERE, not as passed, and it becomes live the moment a second closer is scored."
+        ),
+    }
+
+
 def p22_cells_into_the_brain(n_mc: int = 200_000, seed: int = 22) -> dict:
     rng = np.random.default_rng(seed)
     N0 = _deposit_draw(rng, n_mc)
@@ -8675,9 +8751,19 @@ THE_MIRRORED_BRACKET = {
         "(0.4679) and x0.1 (0.1511). SO THE GUARD CATCHES A HALVING OR WORSE. "
         "*** ITS BLIND SPOT IS ASYMMETRIC AND IT IS BLIND IN THE FLATTERING DIRECTION: *** it misses "
         "x0.75 (0.9495, inside the band) and CANNOT FIRE UPWARD AT ALL -- x2.0 gives 0.9999, still "
-        "inside, and the band's upper limit is an exclusive 1.0 that a cleared share can approach "
-        "but not reach. An R composition that OVERSTATES selectivity makes the radiation term LARGER, "
-        "which is exactly the direction the old guard could not see. The added guard is still worth "
-        "having, for that reason rather than the one I gave."
+        "inside. CORRECTED AGAIN, AND THIS IS WHY THE REPAIR IS A CLOSED FORM RATHER THAN A THIRD "
+        "SWEEP: I then wrote that the band CANNOT FIRE UPWARD AT ALL. It does, at x3.0, where the "
+        "share saturates to EXACTLY 1.0 and leaves the exclusive band. So the accurate account is "
+        "that the band is blind upward across x0.75 to x2.5 and detects a larger term only by "
+        "SATURATION, needing a threefold error to do it -- which is the band hitting its own "
+        "ceiling, not the band working. An R composition that OVERSTATES selectivity makes the "
+        "radiation term LARGER, and that is the direction it is blind in over every plausible range."
+    ),
+    "why_this_stopped_being_swept_and_became_an_identity": (
+        "THREE ITERATIONS OF A SWEEP GOT THE BLIND-SPOT ACCOUNT WRONG TWICE, which is the argument "
+        "for P76 and for the relayed rule that A CLOSED FORM CANNOT HOLD THIS DEFECT. The radiation "
+        "term enters deposits_surviving_the_radiation as a DIVISION of the deposit draw by 10**L, so "
+        "the cleared share is IDENTICALLY the deposit distribution's CDF evaluated at 10**L, and no "
+        "sampling question arises. See p76_the_cleared_share_is_a_cdf_in_closed_form."
     ),
 }

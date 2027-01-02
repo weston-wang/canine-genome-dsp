@@ -574,6 +574,46 @@ def verdict(n: int = 4000, seed: int = 41, robustness: bool = False) -> dict:
         "the_grade": _p70["THE_GRADE"],
     }
 
+    # P71-P76 WIRED HERE, AND THE REASON IS THE CENSUS THAT FOUND THEM. Each was proved, stored and
+    # guarded by tests -- AND READ BY NOTHING IN THE COMPUTATION PATH. That is the same defect the
+    # report gate committed two sections earlier (written, tested, called by nothing), in the shape
+    # the uncalled-function census cannot see, because a STORE has no caller to be missing. A test
+    # reading a store is not the computation reading it: the tests assert the figures are what they
+    # are, while the verdict never saw them. Wired rather than declared.
+    _fwd["the_products_census"] = {
+        "R_is_clean": P.THE_PRODUCTS_CENSUS["products_checked"],
+        "R_mech_passes_because_S_is_a_swept_class_assumption":
+            P.THE_PRODUCTS_CENSUS["a_grade_this_line_failed_to_carry"],
+        "route_A_is_a_ceiling_a_DNA_fraction_used_as_a_cell_fraction":
+            P.THE_PRODUCTS_CENSUS["the_asymmetry_my_generalisation_missed"],
+    }
+    _fwd["the_extrapolation_and_range_end_checks"] = P.THE_EXTRAPOLATION_AND_RANGE_END_CHECKS
+    _p73 = P.p73_the_implied_exponent()
+    _fwd["the_implied_exponent"] = {
+        "the_identity_asserts_effect_is_linear_in_concentration":
+            P.THE_IMPLIED_EXPONENT["the_identity"],
+        "critical_exponents": _p73["computed_critical_exponent"],
+        "at_h_equals_zero_no_cell_closes": _p73["at_h_zero_does_any_cell_close"],
+        "THE_CONDITION_THIS_ADDS": _p73["the_condition_this_adds"],
+    }
+    _fwd["the_bracket_census"] = {
+        "the_threshold_table": P.THE_BRACKET_CENSUS["the_two_claims_have_opposite_sensitivities"],
+        "WITHDRAWN": P.THE_BRACKET_CENSUS["withdrawn"],
+        "NOT_WITHDRAWN": P.THE_BRACKET_CENSUS["not_withdrawn"],
+    }
+    _fwd["the_mirrored_bracket"] = P.THE_MIRRORED_BRACKET
+    _p76 = P.p76_the_cleared_share_is_a_cdf_in_closed_form()
+    _fwd["the_cleared_share_is_a_cdf_in_closed_form"] = {
+        "the_identity": _p76["THE_CLEARED_SHARE_IN_CLOSED_FORM"]["the identity"],
+        "identity_holds_at_every_point": _p76["identity_holds_at_every_point"],
+        "monotone_in_the_radiation_term":
+            _p76["monotone_non_decreasing_in_the_radiation_term"],
+        "no_verdict_moves": _p76["THE_CLEARED_SHARE_IN_CLOSED_FORM"][
+            "NO VERDICT MOVES AND THAT IS THE WHOLE REPORT"],
+        "the_redundancy_test_is_inapplicable_here":
+            _p76["THE REDUNDANCY TEST HAS NO INSTANCE ON THIS ROW"],
+    }
+
     # THE GATE MUST REACH THE VERDICT, OR IT IS THE DEFECT IT EXISTS TO STOP. The uncalled-function
     # guard caught this: the gate was written, tested, and called by nothing in the computation
     # path -- a function that grades what may be reported, which no report read. Wired here rather
