@@ -6735,3 +6735,76 @@ that the verdict is **not invariant** over the admissible shapes — which under
 closure must hold for every admissible value, so a row that closes only at n=1 is not closed.
 
 Stored as `lymphoma_concentration_effect_shape.py`, 8 guards.
+
+## M.161–M.162 — The line's own law takes an `access` argument the catalogue path never uses; and the row reduces to one inequality
+
+**Row state unchanged: B CNS open at M.147, open now.**
+
+**M.161.** Rule 20(e) says audit the inputs before re-grading the conclusion, so instead of theorising further about
+M.160's curve shape I read the derivation — **and the shape was already in the code.** `lymphoma_pkpd.emax_kill_rate`
+is `k = ln(1 + C/IC50)/assay_days`, and `lymphoma_pkpd.derive` takes **`access` as a keyword that scales the
+concentration *inside* that law** (`c = concentration.value * access`). The catalogue path does not use it:
+`hcq_transfer()` calls `derive()` with no access argument, so the potency is built at the full tumour concentration
+and the compartment access is applied by the evaluator as a **linear multiplier on the finished rate**. Verified
+against the store — `ln(1 + 31/95)/1 d = 0.2824`, which is the 0.2840 the catalogue carries. **This is the M.148
+shape a third time: a capability implemented in one module and the quantity it governs computed in another, with no
+call between them.**
+
+**Which is correct is not a judgement call.** A potency is a kill rate *at a concentration*. If the brain holds 11%
+of the tumour's concentration, the brain's kill rate is the rate at that concentration. Multiplying the tumour's
+rate by 0.11 agrees only where the law is linear, and this law is not. **Inside is right, and the code already knew.**
+
+**The direction is favourable and provable without running anything.** For `a>0, 0≤x≤1`, `ln(1+ax) ≥ x·ln(1+a)` by
+concavity. So the fix never lowers an agent's kill, which means every requirement computed with access outside is an
+**upper bound**, and **no closure already reported can be broken by it** — M.151's T systemic and M.142's T CNS
+closures survive by an inequality rather than by a re-run.
+
+| access x | outside (now) | inside (law) | ratio | effective access |
+|---|---|---|---|---|
+| 0.11 | 0.03106 | 0.03527 | 1.135 | 0.1249 |
+| 0.22 | 0.06213 | 0.06933 | 1.116 | 0.2455 |
+| 0.30 | 0.08472 | 0.09339 | 1.102 | 0.3307 |
+| 0.66 | 0.18639 | 0.19505 | 1.046 | 0.6907 |
+
+The gain shrinks as access rises — the concavity — and the two readings agree at x=1. **At the pessimistic access
+the row would close:** inside the law at x=0.11 gives requirement 0.11723 against the 0.11900 floor, **without the
+unread canine denominator.**
+
+**Blast radius, enumerated:** 69 distinct (compartment, agent) entries, 23 with partial access, only **four**
+IC50-derived and therefore touched — all CNS: hydroxychloroquine 0.300, doxorubicin 0.050, verdinexor 0.050,
+panobinostat 0.030. Not the M.152 situation where a fix moves every row. *(A first count returned **zero** because
+it keyed on agent name, so every CNS entry was masked by its systemic twin at access 1.0 — it would have read as
+"nothing to fix".)*
+
+**Deliberately not applied tonight**, and a favourable flip is where the temptation is strongest: (a) rule 18(a) —
+PMID 11167827's dose-response curve is unread, and whether `ln(1+C/IC50)` is the right law is decided by that curve,
+not by which side the access goes; re-grading now repeats M.140 exactly. (b) Rule 18(c) — the closing figure came
+from patching access in a harness, not the store. (c) Rule 18(d) — guards have not run, and `access` is also read by
+derating and escape coverage, so an arithmetically equivalent edit may not be. (d) **M.160's bracket is not closed by
+this**: at a Hill exponent ≥2 the closer is worth nothing at any access. Making the line self-consistent does not
+establish that its law is the right law, and a closure must hold for every admissible shape.
+
+**M.162.** Taking the Spleen line's requirement form, bisecting the exponent at which the row stops closing:
+
+| nominal x | exponent floor n\* | effective access at n\* |
+|---|---|---|
+| 0.11 | 1.103 | 0.1103 |
+| 0.22 | 1.552 | 0.1103 |
+| 0.30 | 1.913 | 0.1103 |
+
+**The third column is constant, and that is the result.** The three floors are one requirement in different
+coordinates, so the row's entire verdict reduces to a single inequality:
+
+> **The row closes if and only if effective brain access ≥ 0.1103**
+
+— where effective access is the closer's brain kill as a fraction of its tumour kill, whatever combination of
+concentration ratio and curve shape produces it. Both inputs enter only through it, so neither can overturn it
+separately. **Every finding this session is a reading of that one number:** the store's linear 0.11 → 0.1100, open
+by three ten-thousandths; M.155's quotient → 0.2200, closes; M.161 inside the law → 0.1249, closes; M.160 at n=2 →
+0.0134, open and worth nothing. **The row has never been far from its threshold in either direction** — which is why
+it is not settled by finding one more favourable input, but by establishing the shape, the single thing still unread.
+
+What is outstanding is **a curve that is already published**, in a paper whose body this environment cannot fetch.
+That is a statement about retrieval, not a proposed experiment — the distinction the bar on test-gated rows turns on.
+
+Stored as `lymphoma_access_inside_the_law.py`, 10 guards.

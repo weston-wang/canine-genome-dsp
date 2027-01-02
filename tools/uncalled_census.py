@@ -182,6 +182,18 @@ _M146_GUARD = (
 )
 
 DECLARED = {
+    # M.162: the requirement as one inequality.
+    'the_exponent_floors_are_one_requirement_in_three_coordinates': _M146_GUARD,
+    'every_reading_is_decided_by_that_one_inequality': _M146_GUARD,
+    'the_row_is_close_to_its_threshold_in_both_directions': _M146_GUARD,
+    'a_decidable_condition_is_not_a_verdict': _M146_GUARD,
+    # M.161: access inside the law.
+    'access_inside_never_lowers_kill': _M146_GUARD,
+    'no_reported_closure_can_be_broken_by_the_fix': _M146_GUARD,
+    'the_two_readings_agree_at_full_access': _M146_GUARD,
+    'the_blast_radius_was_enumerated_and_the_first_count_was_wrong': _M146_GUARD,
+    'the_favourable_flip_is_not_reported_as_a_verdict': _M146_GUARD,
+    'the_law_is_the_one_the_store_actually_uses': _M146_GUARD,
     # M.160: concentration-effect shape.
     'the_derivation_sits_below_the_ic50_which_is_what_sets_the_direction': _M146_GUARD,
     'the_linear_form_is_inside_the_bracket_not_at_an_end': _M146_GUARD,
