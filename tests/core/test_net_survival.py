@@ -182,3 +182,45 @@ def test_the_comparators_are_read_from_the_anchor_and_not_restated():
     # And the anchor's interval must still agree with the median it belongs to.
     assert "95% CI 17-97" in p.MEDIAN_SURVIVAL_DEFINITIVE.source
     assert "95% CI 3-22" in p.MEDIAN_SURVIVAL_PALLIATIVE.source
+
+
+def test_the_gate_survives_every_curve_shape_and_the_exponential_is_not_an_end_of_the_range():
+    """The comparator turns a median into an exponential curve, which is a SHAPE and was the gate's one
+    unexamined premise. On another line of this project an assumed functional form decided a whole row.
+
+    Asserts the PROOF (every shape passes) and the HONESTY (the exponential is interior, and the
+    exposure is one-sided), not the margin's value.
+    """
+    from canine_dsp.core import net_survival as ns
+
+    out = ns.the_curve_shape_priced_rather_than_assumed(n=4_000)
+    rows = out["the_rows"]
+
+    assert all(r["passes"] for r in rows.values()), (
+        "the verdict must hold at every admissible shape, which is a proof over a range; a shape that "
+        "fails would make the gate conditional on an unsourced premise")
+    assert all(r["worst_horizon_days"] == 30.0 for r in rows.values()), (
+        "the shape must move the SIZE of the margin and not WHICH point decides; a moving binding "
+        "horizon would be a different finding and must not pass as this one")
+
+    gains = [rows[k]["worst_gain"] for k in sorted(rows)]
+    assert gains == sorted(gains, reverse=True), "the margin is monotone decreasing in k"
+    assert min(gains) > 0.0
+
+    # The exponential must stay INTERIOR: a premise read at an end of its own range is this project's
+    # recurring defect, and saying so is the difference between a priced premise and a flattering one.
+    ks = sorted(rows)
+    assert ks[0] < 1.0 < ks[-1], "k = 1 must be swept from both sides, not anchored at an end"
+    interior = out["*** THE EXPONENTIAL SITS IN THE MIDDLE OF THE RANGE, NOT AT AN END ***"]
+    assert "as wrong as calling it generous" in interior
+    assert "confidence interval on the MEDIAN" in interior, (
+        "the published interval is on the median, not on individual survival, so it does not bound the "
+        "hazard's shape; claiming it does would turn an unsourced premise into a sourced one")
+
+    one_sided = out["*** THE EXPOSURE IS ONE-SIDED, WHICH IS WHY THE MARGIN IS MONOTONE ***"]
+    assert "not protected" in one_sided, (
+        "at full control only the comparator carries a shape term, so the monotonicity is a property "
+        "of the asymmetry rather than evidence that the result is robust")
+
+    # And the by-hand estimate that was nearly reported instead must stay on the record.
+    assert "A by-hand subtraction is not a re-run" in out["AND_I_NEARLY_REPORTED_AN_ESTIMATE_INSTEAD"]

@@ -11308,3 +11308,49 @@ and is named as the next thing to price rather than claimed to be neutral.
 
 COUNTS UNMOVED: 2 unresolvable / 2 by host biology / 1 by harm / 2 not deep enough / 1 by proof / 1 not
 reachable. 250 guards pass.
+
+## 2 JANUARY 2027, 09:40 — THE COMPARATOR'S LAST PREMISE WAS A SHAPE, AND THE GATE HOLDS AT EVERY ONE
+
+The survival comparator turns a **median into an exponential curve**. That is a shape, not a number, and
+on another line of this project an assumed functional form turned out to decide a whole row — so it is
+priced here rather than left as the gate's one unexamined premise.
+
+Weibull pinned to the **same median**, S(t) = 0.5^((t/m)^k), with k = 1 the exponential in use; k < 1 is
+decreasing hazard (deaths front-loaded, responders persist), k > 1 increasing.
+
+| k | passes within a year | binding horizon | margin over standard of care |
+|---|---|---|---|
+| 0.5 | yes | day 30 | 0.216 |
+| 0.7 | yes | day 30 | 0.200 |
+| **1.0 (in use)** | yes | day 30 | **0.181** |
+| 1.5 | yes | day 30 | 0.157 |
+| 2.0 | yes | day 30 | 0.141 |
+| 3.0 | yes | day 30 | 0.125 |
+
+**THE VERDICT SURVIVES EVERY SHAPE.** The margin falls monotonically and never reaches zero, and the
+binding horizon stays day thirty throughout — so the shape moves the size of the margin, not which point
+decides. That is a proof over a range rather than a swept share, and a conclusion holding at every value
+in a range does not need the value inside it.
+
+**THE EXPONENTIAL SITS IN THE MIDDLE OF THAT RANGE, NOT AT AN END**, so calling it conservative would be
+as wrong as calling it generous. Nothing on this record bounds k: the published interval is a confidence
+interval on the **median**, not on individual survival, so it says nothing about the hazard's shape. The
+premise is unsourced and the verdict does not depend on it.
+
+**AND THE EXPOSURE IS ONE-SIDED, WHICH IS WHY THE MARGIN IS MONOTONE.** At full disease control the
+programme's survival inside the held-only window is (1 − treatment death) × 1 and carries **no shape term
+at all**, while the comparator carries one. The two arms are not protected against this premise together,
+so the monotonicity is a property of the asymmetry and not evidence of robustness.
+
+**I NEARLY REPORTED AN ESTIMATE INSTEAD.** Subtracting the shape's effect on a point median by hand gave a
+margin of about 0.079 at k = 2; **re-running the gate gives 0.141.** The estimate was wrong because the
+median is itself drawn log-uniformly over its interval, so the transform does not move the sampled
+survival the way a point calculation says. A by-hand subtraction is not a re-run, and here the difference
+was nearly twofold in the direction that would have looked alarming.
+
+Also confirmed in the same pass, against the splice found elsewhere: both comparator points are median
+survival from one paper and one cohort — no response rate and no disease-free interval standing in for
+survival.
+
+COUNTS UNMOVED: 2 unresolvable / 2 by host biology / 1 by harm / 2 not deep enough / 1 by proof / 1 not
+reachable.

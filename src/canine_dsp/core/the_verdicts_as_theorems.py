@@ -7846,6 +7846,19 @@ def the_mortality_gate_checked_for_the_shape_that_hid_it_elsewhere() -> dict:
             "informative. That is an argument for clearing over holding, which is this line's position, "
             "and it is not the mortality gate failing."),
 
+        "THE_COMPARATOR_S_ONE_UNEXAMINED_PREMISE_IS_A_SHAPE_AND_IT_IS_NOW_PRICED": (
+            "Both points of the comparator are median survival from one paper and one cohort -- no "
+            "response rate and no disease-free interval standing in for survival, which is the splice "
+            "found on another line. WHAT IT DOES ASSUME IS AN EXPONENTIAL CURVE FROM A MEDIAN. Priced "
+            "as a Weibull pinned to the same median: THE GATE PASSES AT EVERY SHAPE FROM k = 0.5 TO 3, "
+            "the margin at the binding horizon falling monotonically from 0.216 to 0.125 and never "
+            "reaching zero, with day thirty binding throughout. A PROOF OVER A RANGE RATHER THAN A "
+            "SWEPT SHARE. The exponential sits in the MIDDLE of that range, so calling it conservative "
+            "would be as wrong as calling it generous, and nothing on this record bounds k -- the "
+            "published interval is on the MEDIAN, not on individual survival. The exposure is "
+            "ONE-SIDED: at full control the programme carries no shape term inside the held window "
+            "while the comparator does, which is WHY the margin is monotone, so the monotonicity is "
+            "not itself reassurance. See net_survival.the_curve_shape_priced_rather_than_assumed."),
         "the_numbers_as_computed": {
             "passes_within_a_year": bites["programme_of_record_passes_at_every_horizon_within_a_year"],
             "worst_horizon_days": bites["programme_of_record_worst_horizon_days"],
