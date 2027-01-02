@@ -568,6 +568,40 @@ is also why age is not an input to this search at all.
   concentration, with a pan-caspase rescue (PMID 39204194). The permitted-endpoint list was too
   NARROW, not wrong.
 
+## 2027-01-02 14:00 -- THE BEAM CANNOT CARRY A CELL, AND THE MODEL ALREADY SAID SO
+
+The lymph node line asked whether this line's focused-ultrasound work could raise **endogenous** effector
+density in the CNS, and said it would take the machinery and not the numbers, since a barrier gain measured
+for a small molecule says nothing about a cell. That instinct is right and it understates the answer:
+**there is no machinery to take.**
+
+`delivery.FOCUSED_ULTRASOUND` is typed `carries=SMALL_MOLECULE_AXES`, which excludes `IMMUNE_EFFECTOR`, and
+the exclusion is designed rather than an omission -- `CONVECTION_ENHANCED_DELIVERY` in the same module is
+typed `SMALL_MOLECULE_AXES + (IMMUNE_EFFECTOR,)`. So the model distinguishes routes that can carry an
+effector from those that cannot, and the beam is deliberately on the cannot side.
+
+The mechanism reason was already written in the route's own note: **it opens tight junctions**. A lymphocyte
+does not cross the barrier by the paracellular route at all -- it crosses by the adhesion cascade and
+diapedesis, which tight-junction permeability does not gate. So opening tight junctions is the wrong door
+for a cell in exactly the way it is the wrong door for a pump substrate. That is the **third** structural
+failure on one route, and the gain of 4.95 is not transferable to a cell in magnitude or in kind; it is a
+small-molecule enhancement measured as contrast.
+
+**One forward item this opens, recorded with its reason and not scored.** Sonication with microbubbles is
+reported to raise adhesion-molecule expression, which *is* the cascade a cell uses. That is a different
+mechanism from the permeability gain, it needs its own canine evidence, and it is not free: inflammation in
+parenchyma is the charge the brain row already pays, where killing inside parenchyma releases cytokines
+into parenchyma as the mechanism rather than as a side effect. The gain and the charge would arrive
+together, which is this line's own coupling.
+
+It does not help this line's open rows, and the reason is worth stating so it is not retried: arrival was
+never the binding term here. At the joint worst corner -- smallest patient, lowest trafficking share -- the
+consolidation still arrives at 17:1 against the 10:1 the killing was measured at. Raising effector density
+would buy margin on a term that is not short.
+
+No row moved. 82 guards run across the routes, the budget, the ledger and the escape table.
+
+
 ## 2027-01-02 13:45 -- THE SAFETY FIGURE BEHIND THIS AGENT WAS MEASURED ON THE WRONG CELLS
 
 The lymph node line passed back a sharper version of its own lesson: when a relayed question sends you to

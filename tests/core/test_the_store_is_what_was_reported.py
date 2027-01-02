@@ -4580,3 +4580,30 @@ def test_the_on_target_charge_never_claims_to_cover_the_population_its_anchors_e
         "does not veto on it, and the priced part remains affordable")
     assert "PRICED AT NOTHING" in closes.upper(), (
         "an unmeasured harm priced at zero is the defect being recorded; naming it is the whole point")
+
+
+def test_the_barrier_route_is_never_offered_to_an_effector_and_says_why():
+    """The beam's gain is the largest multiplier on this line. Asserts it stays typed away from an
+    immune effector and that the reason is the MECHANISM rather than a missing measurement, since a
+    measurement-shaped reason invites someone to go and measure it.
+    """
+    from canine_dsp.core import delivery
+    from canine_dsp.core.catalogue import Axis
+
+    fus = delivery.FOCUSED_ULTRASOUND
+    assert Axis.IMMUNE_EFFECTOR not in fus.carries, (
+        "opening tight junctions is the wrong door for a cell; granting this route an effector would "
+        "hand the line's largest multiplier to an agent it was never measured on")
+    assert Axis.IMMUNE_EFFECTOR in delivery.CONVECTION_ENHANCED_DELIVERY.carries, (
+        "the exclusion above is only meaningful as a DESIGNED one, and this is what makes it designed: "
+        "a sibling route in the same module does carry an effector")
+
+    note = fus.note
+    assert "adhesion cascade and diapedesis" in note, (
+        "the refusal must rest on how a cell crosses, not on the absence of a figure for a cell")
+    assert "DIFFERENT mechanism from the permeability gain" in note, (
+        "the adhesion-molecule route is a separate forward item and must not be read as support for "
+        "transferring the permeability gain")
+    assert "the charge the brain" in note and "arrive together" in note, (
+        "this line's coupling says the inflammation that recruits is the inflammation it is charged "
+        "for; recording the gain without the charge is how the axis would look cheap")
