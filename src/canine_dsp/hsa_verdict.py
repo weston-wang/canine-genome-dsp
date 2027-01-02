@@ -717,6 +717,12 @@ def verdict(n: int = 4000, seed: int = 41, robustness: bool = False) -> dict:
     out["forward_track_for_the_brain_row"][
         "the_deciding_ratio_carries_a_residual_blood_term_in_both_arms"] = (
             P.THE_DECIDING_RATIO_CARRIES_A_RESIDUAL_BLOOD_TERM_IN_BOTH_ARMS)
+    out["forward_track_for_the_brain_row"][
+        "two_sensitiser_classes_this_branch_had_never_assessed"] = (
+            P.TWO_SENSITISER_CLASSES_THIS_BRANCH_HAD_NEVER_ASSESSED)
+    out["forward_track_for_the_brain_row"][
+        "the_selectivity_requirement_is_computed_against_a_target_radiation_need_not_meet_alone"] = (
+            P.THE_SELECTIVITY_REQUIREMENT_IS_COMPUTED_AGAINST_A_TARGET_RADIATION_NEED_NOT_MEET_ALONE)
     _p52 = P.p52_the_body_window()
     out["body_rows"]["the_body_window"] = _p52
     _reg = _p52["the_exact_failure_region"]

@@ -1993,7 +1993,30 @@ THE_DECIDING_RATIO_CARRIES_A_RESIDUAL_BLOOD_TERM_IN_BOTH_ARMS = {
         "occupiable: GL261 is a vascular tumour, and a vascular tumour beside a contralateral "
         "hemisphere at the low end of normal cerebral blood volume is a state a mouse can be in."),
 
-    "NO_DOMINANT_UNKNOWN__WHICH_IS_ITSELF_THE_FINDING": (
+    "THE_EITHER_END_TEST_SUPERSEDES_THE_VARIANCE_RANKING__AND_IT_IS_DECIDABLE": (
+        "Relayed, and it overtakes the variance ranking below: WHEN TWO UNKNOWNS HAVE EQUAL SWING, "
+        "RANK THEM BY WHETHER EITHER END SUFFICES ALONE, NOT BY VARIANCE. Run over all three here, "
+        "solved at the corners rather than sampled. ONE AT ITS BEST WITH THE OTHER TWO AT THEIR "
+        "WORST: normal-brain blood volume 13.941, tumour blood volume 3.047, binding ratio 3.565 -- "
+        "ALL PASS. ONE AT ITS WORST WITH THE OTHER TWO AT THEIR BEST: 12.189, 55.765, 47.666 -- ALL "
+        "PASS. ALL THREE AT THEIR WORST: 0.891, the only failure. SO NO SINGLE UNKNOWN SUFFICES "
+        "ALONE IN EITHER DIRECTION, AND THE FAILURE CORNER IS A TRIPLE COINCIDENCE -- it needs the "
+        "normal-brain blood volume at its floor AND the tumour's at its ceiling AND the binding "
+        "ratio at its floor, three unfavourable readings from three different owners (two tissues "
+        "of one animal, plus a binding ratio from another paper in another species) at once. That "
+        "is the conjunction rule 12 asks for, and it is worth more than the 0.0080 share: a share "
+        "says how much of a sampled box fails, a conjunction says WHAT HAS TO BE TRUE TOGETHER."),
+
+    "WHY_THE_ARTEFACT_BITES_HERE_AT_ALL__ACCUMULATION_VERSUS_FRACTION": (
+        "Relayed refinement, cheaper than the blood-volume arithmetic and it should be asked first: "
+        "ASK WHETHER A PARTITION FIGURE IS AN ACCUMULATION OR A FRACTION, because residual blood can "
+        "only pull a tissue value TOWARD plasma and can never manufacture an accumulation. On the "
+        "line that sent it, the figures are accumulations (22-fold, 100-fold) so the defect cannot "
+        "occur and it took no credit for the favourable direction. HERE BOTH ARMS ARE FRACTIONS -- "
+        "Kp,brain 0.0310 and Kp,tumour 0.1261, both far below 1 -- SO BOTH ARE SUSCEPTIBLE, which is "
+        "exactly why the sign was not free and why both had to be corrected rather than one."),
+
+    "NO_DOMINANT_UNKNOWN__SUPERSEDED_BY_THE_TEST_ABOVE_AND_KEPT_FOR_THE_COMPARISON": (
         "Standardised separation of failing from passing draws: tumour blood volume 1.518, normal "
         "brain blood volume 1.343, binding ratio 1.200 -- all three within 1.26x of each other. "
         "CONTRAST P61, where rho dominated at 1.378 against 0.075 and 0.058. There the next work "
@@ -2009,11 +2032,172 @@ THE_DECIDING_RATIO_CARRIES_A_RESIDUAL_BLOOD_TERM_IN_BOTH_ARMS = {
         "decimal places, which is the authors' own reason for doubting their denominator, and it "
         "stands whatever value the correction is given."),
 
+    "THE_SAME_CAVEAT_CUTS_THE_OTHER_WAY_ON_THE_OTHER_TERM__AND_BOTH_HALVES_ARE_REPORTED": (
+        "The row has two terms that read the same measurement. On R_deliv, the selectivity ratio, "
+        "the blood term HURTS (above). On Kp,uu, the normal-brain exposure requirement, it HELPS, "
+        "and the reason is structural rather than arithmetic: THE REQUIREMENT IS ITSELF A CEILING "
+        "(Kp,uu <= 0.1663 at R_mech max, 0.1155 at its median), and what the authors' caveat does is "
+        "convert the measurement FROM A LEVEL INTO A CEILING. So the figure becomes the RIGHT KIND "
+        "for the claim it serves, which is the level-or-bound rule applied in the direction the "
+        "bound already points -- legitimate precisely because the requirement has the same sense. "
+        "Stored 0.020 clears 0.1155 by 5.78x, and every blood correction lowers it further: 0.0137 "
+        "at f = 0.010, 0.0105 at 0.015, 0.0072 at 0.020, 0.0040 at 0.025, 0.0007 at 0.030. "
+        "IT DOES NOT CLOSE THE ROW. P58's crossing argument already held this term for every canine "
+        "value up to 6.4x the macaque figure against an observed 1.18x species spread; lowering both "
+        "anchors raises that multiple and STRENGTHENS AN INEQUALITY THAT ALREADY HELD. The row is "
+        "not open on this term, and a term that was not holding the row cannot release it."),
+
     "WHAT_DOES_NOT_MOVE": (
         "THE ROW'S VERDICT. The brain row is OPEN ON DELIVERY, on Kp,uu in normal brain, with ONE "
         "closer -- open before this and open now. R_deliv is a different term and was never what "
         "held the row. Under rule 19(a) that is the whole report: a number moved a long way and no "
         "state changed."),
+}
+
+
+TWO_SENSITISER_CLASSES_THIS_BRANCH_HAD_NEVER_ASSESSED = {
+    "why_they_were_looked_for": (
+        "Rule 9 requires the candidate universe to be enumerated and each class recorded as in the "
+        "model, excluded with a reason, or not yet assessed. P63(3) excludes every REPLICATION-GATED "
+        "differential by proof, which removes most of the shelf at once, so the classes worth "
+        "hunting are the ones whose mechanism is NOT replication-gated. Grepped this branch: thiol "
+        "or glutathione depletion appears in ZERO files, and high-Z physical dose enhancement "
+        "(hafnium oxide, NBTXR3) in ZERO files. Both were unscored rather than excluded."),
+
+    "HIGH_Z_PHYSICAL_DOSE_ENHANCEMENT__EXCLUDED_BY_THIS_ROW_S_OWN_NAMED_ESCAPE": {
+        "what_it_is": "a hafnium-oxide radioenhancer injected into the tumour, which raises "
+                      "absorbed dose by photoelectric interaction. Clinical-stage (23 papers on "
+                      "PubMed for NBTXR3 as a radioenhancer) and CATEGORICALLY immune to every "
+                      "biological escape on the ledger, because the mechanism is physics.",
+        "why_it_is_excluded__AND_IT_IS_NOT_FOR_WANT_OF_CANINE_DATA": (
+            "IT MUST BE PLACED WHERE THE TUMOUR IS, AND THIS ROW'S DISEASE IS OCCULT BY "
+            "CONSTRUCTION -- that is what occult means, and it is why the row exists. A deposit "
+            "whose location is unknown cannot be injected. So the class is defeated by a NAMED "
+            "escape already on this branch (forward_track_for_the_brain_row."
+            "occultness_defeats_this_class_too, recorded there for the cell-therapy track), which "
+            "rule 13 accepts as a reason where absence of canine data is not.",
+        ),
+        "what_the_exclusion_also_covers": "every intratumourally PLACED agent, for the same reason "
+                                         "and in one step, rather than one candidate at a time.",
+        "and_it_is_not_the_local_delivery_refusal": (
+            "This line's local-delivery refusal rests on a per-session hazard charged per session, "
+            "and a one-time injection is a DIFFERENT OBJECT -- this line's own rule is that a "
+            "procedure paid once can carry a mortality a per-session one cannot. So that refusal "
+            "would NOT have excluded this, and reaching for it would have been the wrong reason."),
+    },
+
+    "THIOL_DEPLETION__ASSESSED_RATHER_THAN_EXCLUDED__AND_IT_SURVIVES_THE_CLASS_PROOF": {
+        "what_it_is": "buthionine sulfoximine depletes glutathione, so the cell loses the thiol "
+                      "that competes with oxygen for DNA radicals. Systemic, so occultness does not "
+                      "defeat it, and NOT REPLICATION-GATED, so it survives P63(3) -- which no "
+                      "other class on this shelf but the demethylase inhibitor does.",
+        "RULE_14__THE_PROXY_WAS_SEARCHED_AND_IT_IS_MEASURED": (
+            "The quantity that decides it is not 'does it radiosensitise' but 'does it "
+            "radiosensitise AT THE OXYGEN CONCENTRATION THIS MODEL'S ANCHOR WAS MEASURED AT'. "
+            "Measured directly, across oxygen: van der Schans, Vos, Roos-Verheij and Lohman, Int J "
+            "Radiat Biol 1986;50(3):453-70, PMID 3488971, doi 10.1080/09553008614550861. UNDER "
+            "AEROBIC CONDITIONS the sensitisation is 10-20% for single-strand breaks, double-strand "
+            "breaks and cell killing alike. Under SEVERE hypoxia (0.01 uM) it is also small, 0-30%. "
+            "It is LARGEST IN A BAND OF INTERMEDIATE OXYGEN (0.5-10 uM): about 90% for strand breaks "
+            "and about 50% for killing. So it is a band phenomenon, maximal in NEITHER air NOR deep "
+            "hypoxia, and the mechanism is stated: thiols compete with oxygen for the fixation of "
+            "damage."),
+        "WHICH_END_THIS_ROW_READS_IT_AT__AND_WHY_IT_IS_THE_AEROBIC_ONE": (
+            "P1's clonogenic anchor (Maeda 2016, PMID 27257868) was measured UNDER AIR, so the oxic "
+            "reading is already in this model and the aerobic figure is the one that applies. "
+            "THE FAVOURABLE BAND IS NOT AVAILABLE TO THIS ROW: reading the 50-90% figure here would "
+            "be taking a number from an oxygen regime the model is not in, which is the same defect "
+            "as reading a barrier-disrupted concentration at an intact barrier."),
+        "so_S_is_1_10_to_1_20_AND_THE_ARITHMETIC_IS_DECIDED_BY_THIS_LINE_S_OWN_FLOOR": (
+            "Even at the ABSOLUTE mechanism ceiling -- the tumour fully sensitised and normal brain "
+            "not at all, which no evidence supports and which is granted here only to bound the "
+            "class -- R_mech <= 1.20, BELOW this line's impossibility floor of 1.2654. So the "
+            "mechanism term ALONE cannot close at any dose, and the class needs a delivery "
+            "differential to supply the rest: R_deliv >= 1.138 (easiest requirement) to 1.272 "
+            "(worst cell) at S = 1.20, and 1.242 to 1.388 at S = 1.10."),
+        "WHERE_THAT_LEAVES_IT__AND_IT_IS_NOT_A_CLOSER": (
+            "FORWARD AND UNMEASURED ON DELIVERY, in the same place as the PARP inhibitor (needs "
+            "R_deliv 1.119) and the repair kinase (1.138) and on the SAME AXIS, which is the point "
+            "against it: P63(4) wants a second closer whose BINDING ORGAN AND FAILING TERM DIFFER, "
+            "and this one fails on the very term the first candidate is scored on. It does not add "
+            "a closer. What it does is stop being unscored, and it removes a class from the "
+            "not-yet-assessed column without a canine measurement, which is what rule 13 asks for."),
+        "searched_in": "English. Asian-language searching for this class is NOT yet done and is "
+                       "recorded as owed rather than called clean.",
+    },
+
+    "the_row_after_both": "OPEN ON DELIVERY WITH ONE CLOSER. Neither class changes that, and "
+                          "neither was excluded for lacking canine data.",
+}
+
+
+THE_SELECTIVITY_REQUIREMENT_IS_COMPUTED_AGAINST_A_TARGET_RADIATION_NEED_NOT_MEET_ALONE = {
+    "how_it_was_found": (
+        "Not by looking for a better sensitiser. differential_needed(g, n, target_logs=OCCULT_LOGS) "
+        "takes the log-kill target AS A PARAMETER, and a census of its call sites found that ALL "
+        "TWELVE pass the DEFAULT 6.0. So every selectivity requirement on this row -- the numbers "
+        "that keep it open -- is computed on the premise that RADIATION ALONE must deliver all six "
+        "logs at the brain deposit. Nothing in the code states that premise; it is the default "
+        "argument of a function, which is where this line has been caught before."),
+
+    "WHY_THAT_IS_A_QUESTION_AND_NOT_A_BOOKKEEPING_POINT": (
+        "The standing instruction is that EVERY MODALITY IN A PROGRAMME APPEARS IN THE KILL "
+        "CALCULATION OR IS RECORDED AS CONTRIBUTING ZERO WITH A REASON, precisely because a modality "
+        "can vanish from the arithmetic while its harm is still charged, which biases every verdict "
+        "AGAINST closing. This programme gives four systemic agents -- macrophage activator 504 "
+        "days, vaccine 843, cyclophosphamide brake 730, checkpoint antibody 91 -- whose harm IS "
+        "charged over exactly those days on the daily-rate hazard. Their kill at the brain deposit "
+        "is credited as ZERO, and grepping this branch finds NO RECORDED REASON for that zero. "
+        "A reason may well exist; what does not exist is the record of one."),
+
+    "AND_THE_PREMISE_IS_IN_TENSION_WITH_THIS_ROW_S_OWN_STRATUM": (
+        "P49 and P57 moved this row into the BARRIER-DISRUPTED / enhancing stratum, which is what "
+        "P50 re-scores it at. A disrupted barrier is the reason the sensitiser's tumour-to-normal "
+        "ratio exceeds 1 at all. The same disruption is what a systemic agent would cross. So the "
+        "row cannot simultaneously read the barrier as open for the drug that sensitises and shut "
+        "for every drug already being given, without saying which property distinguishes them."),
+
+    "WHAT_IT_IS_WORTH__SOLVED_PER_STRATUM_AT_FIVE_FRACTIONS": {
+        "logs_from_elsewhere_for_PARP_R_mech_at_its_MAXIMUM_1.221": {
+            "slow": 1.93, "band": 2.06, "fast": 2.37},
+        "logs_from_elsewhere_for_PARP_R_mech_at_its_MEDIAN_1.104": {
+            "slow": 2.70, "band": 2.83, "fast": 3.14},
+        "logs_from_elsewhere_for_NO_SENSITISER_AT_ALL": {
+            "slow": 3.32, "band": 3.45, "fast": 3.76},
+    },
+
+    "WHY_THIS_IS_THE_LEVER_THE_ROW_ACTUALLY_NEEDS": (
+        "Between 1.93 and 2.37 logs from elsewhere, PARP's MECHANISM differential suffices AT ITS "
+        "MAXIMUM WITH NO DELIVERY DIFFERENTIAL AT ALL -- R_deliv drops out of the inequality. So the "
+        "row would close INDEPENDENT of Kp,uu, independent of the tumour-to-normal-brain ratio, and "
+        "therefore independent of the residual-blood contamination that P78 just found in both arms "
+        "of that ratio. That is exactly the shape asked for: not a second agent, but a route whose "
+        "closure does not inherit the doubted measurement. And R_mech at its maximum is the "
+        "MEASURED cycling share's maximum over 31 canine tumours, not an assumption."),
+
+    "WHAT_IS_DELIBERATELY_NOT_DONE_HERE__AND_IT_IS_THE_WHOLE_DISCIPLINE": (
+        "NO AGENT IS CREDITED WITH ANY LOGS. target_logs is NOT changed, no call site is edited, and "
+        "the requirement still reads 6.0 everywhere. A kill rate at the deposit must be DERIVED or "
+        "TRANSFERRED in writing, never assumed -- this project's own record says an assumed kill "
+        "rate instantly became the best answer to ten of eleven routes and displaced every measured "
+        "rate, which is why a new agent's rate stays out of the catalogue until it is derived. So "
+        "this is recorded as A NAMED LEVER WITH ITS EXACT REQUIREMENT, not as a closure, and the "
+        "row's verdict is unchanged: OPEN ON DELIVERY WITH ONE CLOSER."),
+
+    "THE_AGREEMENT_AT_2.86_IS_ARITHMETIC_AND_NOT_EVIDENTIAL__CHECKED_BEFORE_IT_WAS_QUOTED": (
+        "The fast stratum at R_mech's median needs radiation to carry 2.86 logs, which is exactly "
+        "RADIATION_LOGS_AT_THE_DEPOSIT = 2.86, the stored figure for what this field delivers there. "
+        "THAT LOOKS LIKE CORROBORATION AND IS NOT. Both quantities are computed from the same alpha "
+        "and beta and the same BRAIN_TOLERANCE_BED, so it is ONE CALCULATION READ TWICE -- this "
+        "line's own two-figures-one-experiment lesson, caught here before the coincidence was "
+        "reported as a confirmation. It is a consistency check on the arithmetic and nothing more."),
+
+    "WHAT_WOULD_SETTLE_IT__AS_A_DERIVATION_AND_NOT_AN_ASSAY": (
+        "For each of the four agents, a kill rate at a barrier-disrupted deposit, derived or "
+        "transferred with the transfer written down, then swept -- and a reason recorded for every "
+        "agent that genuinely contributes zero. The requirement to beat is 1.93 logs in the slow "
+        "stratum and 2.37 in the fast. That is the next work on this row and it is arithmetic on "
+        "agents already in the programme, not a search for a new one."),
 }
 
 

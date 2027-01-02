@@ -9835,3 +9835,94 @@ come apart invisibly. Now written after the restore, and guarded by
 `test_the_snapshot_restore_does_not_drop_keys`, which **parses** the function (the defect is invisible
 at runtime by construction), names the offending line numbers, and was confirmed to fail on a planted
 violation and pass once removed.
+
+## 2027-01-02 — the selectivity requirement assumes radiation must do the whole job alone
+
+Wes, 2027-01-02: *"Make sure to keep working until you find something to close them all. All 3 lines"*.
+
+**Found by censusing a default argument, not by hunting a better drug.**
+`differential_needed(g, n, target_logs=OCCULT_LOGS)` takes the log-kill target as a *parameter*, and a
+parse of its call sites found that **all twelve pass the default 6.0**. So every selectivity
+requirement on this row — the numbers that keep it open — is computed on the premise that **radiation
+alone must deliver all six logs at the brain deposit**. Nothing states that premise; it is the default
+argument of a function, which is where this line has been caught before.
+
+**Why that is a question and not bookkeeping.** The standing instruction is that every modality
+appears in the kill calculation or is recorded as contributing zero *with a reason*, precisely because
+a modality can vanish from the arithmetic while its harm is still charged, biasing every verdict
+against closing. This programme gives four systemic agents — activator 504 days, vaccine 843, brake
+730, checkpoint 91 — whose harm **is** charged over exactly those days. Their kill at the brain
+deposit is credited as zero and **this branch records no reason for that zero**. A reason may exist;
+the record of one does not.
+
+**And it is in tension with the row's own stratum.** P49 and P57 put this row in the barrier-disrupted
+stratum, which is what P50 re-scores it at, and that disruption is why the sensitiser's
+tumour-to-normal ratio exceeds 1 at all. The row cannot read the barrier as open for the drug that
+sensitises and shut for every drug already being given without naming the property that separates them.
+
+**What sharing the logs is worth, solved per stratum at five fractions:**
+
+| logs carried from elsewhere | slow | band | fast |
+|---|---|---|---|
+| for PARP R_mech at its **maximum** (1.221) | 1.93 | 2.06 | 2.37 |
+| for PARP R_mech at its **median** (1.104) | 2.70 | 2.83 | 3.14 |
+| for **no sensitiser at all** | 3.32 | 3.45 | 3.76 |
+
+**Why this is the lever the row needs.** Between 1.93 and 2.37 logs from elsewhere, PARP's *mechanism*
+differential suffices at its maximum **with no delivery differential at all** — R_deliv drops out of
+the inequality. The row would then close independent of Kp,uu, independent of the
+tumour-to-normal-brain ratio, and therefore **independent of the residual-blood contamination P78 just
+found in both arms of that ratio**. That is the shape that was wanted: not a second agent, but a route
+whose closure does not inherit the doubted measurement. And R_mech at its maximum is the *measured*
+cycling share's maximum over 31 canine tumours, not an assumption.
+
+**What is deliberately not done, and it is the whole discipline.** No agent is credited with any logs.
+`target_logs` is unchanged, no call site is edited, and the requirement still reads 6.0 everywhere. A
+kill rate at the deposit must be derived or transferred in writing, never assumed — this project's own
+record says an assumed kill rate instantly became the best answer to ten of eleven routes and
+displaced every measured one. So this is **a named lever with its exact requirement, not a closure**,
+and the row's verdict is unchanged: **open on delivery with one closer**.
+
+**The agreement at 2.86 is arithmetic, not evidential — checked before it was quoted.** The fast
+stratum at R_mech's median needs radiation to carry 2.86 logs, which is exactly
+`RADIATION_LOGS_AT_THE_DEPOSIT = 2.86`. That reads like corroboration and is not: both are computed
+from the same α, β and `BRAIN_TOLERANCE_BED`, so it is **one calculation read twice** — this line's own
+two-figures-one-experiment lesson, caught before the coincidence was reported as a confirmation.
+
+**Next work on this row, and it is arithmetic on agents already in the programme:** for each of the
+four systemic agents, a kill rate at a barrier-disrupted deposit, derived or transferred with the
+transfer written down, then swept — and a recorded reason for every agent that genuinely contributes
+zero. The requirement to beat is 1.93 logs in the slow stratum and 2.37 in the fast.
+
+### Two sensitiser classes this branch had never assessed
+
+Rule 9 requires each class recorded as in-model, excluded with a reason, or not yet assessed. P63(3)
+excludes every *replication-gated* differential by proof, so the classes worth hunting are those whose
+mechanism is not. Grepped: thiol/glutathione depletion appears in **zero** files, high-Z physical dose
+enhancement (hafnium oxide, NBTXR3) in **zero**. Both were unscored rather than excluded.
+
+**High-Z physical dose enhancement — excluded by this row's own named escape.** Clinical-stage, and
+categorically immune to every biological escape because the mechanism is physics. But **it must be
+placed where the tumour is, and this row's disease is occult by construction** — a deposit whose
+location is unknown cannot be injected. Defeated by a named escape already on this branch
+(`occultness_defeats_this_class_too`), which rule 13 accepts where absence of canine data is not. The
+exclusion covers **every intratumourally placed agent in one step**. Note it is *not* the
+local-delivery refusal: that rests on a per-session hazard, and a one-time injection is a different
+object — reaching for it would have been the wrong reason.
+
+**Thiol depletion — assessed rather than excluded, and it survives the class proof.** Systemic, so
+occultness does not defeat it, and not replication-gated, so it survives P63(3). Rule 14: the deciding
+quantity is not *whether* it radiosensitises but whether it does so **at the oxygen concentration this
+model's anchor was measured at**. Measured directly across oxygen — van der Schans, Vos, Roos-Verheij
+and Lohman, Int J Radiat Biol 1986;50(3):453-70, PMID 3488971,
+doi 10.1080/09553008614550861 — **aerobic sensitisation is 10–20%** for single-strand breaks,
+double-strand breaks and cell killing alike; under severe hypoxia (0.01 µM) also small, 0–30%; largest
+in a **band of intermediate oxygen** (0.5–10 µM), about 90% for strand breaks and 50% for killing. P1's
+clonogenic anchor was measured **under air**, so the aerobic figure is the one that applies and the
+favourable band is not available to this row. Even at the absolute ceiling — tumour fully sensitised,
+normal brain not at all, granted only to bound the class — R_mech ≤ 1.20, **below this line's
+impossibility floor of 1.2654**, so mechanism alone cannot close at any dose. It needs R_deliv ≥ 1.138
+(easiest) to 1.272 (worst cell) at S = 1.20. That puts it on the **same axis as the first candidate**,
+which is the point against it: P63(4) wants a second closer whose failing term differs. **It does not
+add a closer**; it stops being unscored, without a canine measurement. Searched in English; Asian-
+language searching for this class is owed, not clean.

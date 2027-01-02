@@ -3095,3 +3095,63 @@ def test_the_snapshot_restore_does_not_drop_keys():
     # And the proposition that was dropped must actually be present in the computed verdict.
     v = V.verdict()
     assert "the_deciding_ratio_carries_a_residual_blood_term_in_both_arms" in v[KEY]
+
+
+def test_the_log_target_census_and_what_logs_from_elsewhere_would_be_worth():
+    """Every differential_needed call passes the default 6.0 logs, and the lever is recomputed.
+
+    Asserts WHY, not what: if a call site ever passes a reduced target_logs, the requirement is no
+    longer 'radiation alone carries all six logs' and every figure on this row must be re-scored
+    rather than left standing. Figures are recomputed from the function, not read from the store.
+    """
+    import ast
+    import inspect
+    from canine_dsp import hsa_proofs as P
+    from canine_dsp import hsa_verdict as V
+
+    # (1) THE CENSUS. Parse, do not grep: a grep for the name matches prose and comments.
+    src = inspect.getsource(P)
+    with_explicit_target = []
+    for node in ast.walk(ast.parse(src)):
+        if (isinstance(node, ast.Call)
+                and getattr(node.func, "id", None) == "differential_needed"
+                and (len(node.args) > 2 or any(k.arg == "target_logs" for k in node.keywords))):
+            with_explicit_target.append(node.lineno)
+    assert not with_explicit_target, (
+        "differential_needed is called with an explicit target_logs at line(s) %s. The stored "
+        "requirement assumes radiation alone carries OCCULT_LOGS; re-score the row." % with_explicit_target)
+
+    stored = V.verdict()["forward_track_for_the_brain_row"][
+        "the_selectivity_requirement_is_computed_against_a_target_radiation_need_not_meet_alone"]
+    worth = stored["WHAT_IT_IS_WORTH__SOLVED_PER_STRATUM_AT_FIVE_FRACTIONS"]
+
+    # (2) RECOMPUTE each figure by bisection on the function itself.
+    def logs_from_elsewhere(g, r_mech):
+        lo, hi = 0.05, P.OCCULT_LOGS
+        for _ in range(80):
+            mid = (lo + hi) / 2.0
+            if P.differential_needed(g, 5, mid) < r_mech:
+                lo = mid
+            else:
+                hi = mid
+        return P.OCCULT_LOGS - (lo + hi) / 2.0
+
+    for key, r_mech in (("logs_from_elsewhere_for_PARP_R_mech_at_its_MAXIMUM_1.221", 1.221),
+                        ("logs_from_elsewhere_for_PARP_R_mech_at_its_MEDIAN_1.104", 1.104),
+                        ("logs_from_elsewhere_for_NO_SENSITISER_AT_ALL", 1.0)):
+        for stratum, reported in worth[key].items():
+            got = logs_from_elsewhere(P.STRATUM_GROWTH[stratum], r_mech)
+            assert abs(got - reported) < 0.01, (key, stratum, got, reported)
+
+    # (3) THE ORDERING THAT MAKES IT A LEVER: a weaker mechanism needs MORE from elsewhere, and
+    # every figure must sit strictly inside (0, OCCULT_LOGS) or the lever is not a real one.
+    for stratum in P.STRATUM_GROWTH:
+        at_max = worth["logs_from_elsewhere_for_PARP_R_mech_at_its_MAXIMUM_1.221"][stratum]
+        at_med = worth["logs_from_elsewhere_for_PARP_R_mech_at_its_MEDIAN_1.104"][stratum]
+        none_at_all = worth["logs_from_elsewhere_for_NO_SENSITISER_AT_ALL"][stratum]
+        assert 0.0 < at_max < at_med < none_at_all < P.OCCULT_LOGS, stratum
+
+    # (4) NOTHING IS CREDITED. The target must still be the default everywhere.
+    assert P.OCCULT_LOGS == 6.0
+    assert "NO AGENT IS CREDITED WITH ANY LOGS" in \
+        stored["WHAT_IS_DELIBERATELY_NOT_DONE_HERE__AND_IT_IS_THE_WHOLE_DISCIPLINE"]
