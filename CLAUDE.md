@@ -230,33 +230,45 @@ Concrete failures (so the rules have a reason):
    intrathecal pump was saturated upward AND load-bearing downward, 0.13 against 0.32). And NOTHING IS REPORTED
    AS PUSHED until `git rev-parse HEAD @{u}` agree -- a push to the wrong branch answers "Everything up-to-date".
 
-17. **Carry the grade in the same sentence as the figure, and audit inputs before re-grading conclusions.**
-   The user (2027-01-02): *"Look at your own chat history, there way too much back and forth where you
-   report something and then withdraw. Fix it"*. The Spleen line censused its own withdrawals: eight in
-   three days, six of them real defects, and **only one came from a source not being read**. The rest were
-   figures the code had ALREADY GRADED -- as a class assumption, a borrowed bound, or in one case an
-   outright definition -- and that were reported WITHOUT THE GRADE. So the defect is not mainly in the
-   evidence: the grading vocabulary lives in the store and the report flattens it. Nothing leaves a line as
-   a result, closure or number unless every load-bearing figure (a) has been read in full at its source,
-   (b) states which end of its range is used and why, (c) states the state and species it was measured in,
-   (d) is read from the store by the function computing the verdict, (e) has had the guards that could
-   contradict it executed, and (f) has been swept for published corrections. Where one is missing, report
-   the finding as provisional and NAME the missing condition in the same message; an omitted item reads as
-   a passing one. Hold it with a gate function the suite runs, in which an ungraded figure RAISES rather
-   than passing (`hsa_report_gate.py` is the reference implementation).
-   **AND A SIXTH CONDITION THAT NO PER-FIGURE CHECK CAN HOLD.** Three of those withdrawals were conclusions
-   computed correctly from an input nobody had audited -- every figure in them passed on its own terms.
-   It is a property of the ORDER OF WORK, not of any figure: before re-grading a conclusion, list the
-   inputs it is computed from and confirm each has been read at its source IN THIS PASS. A confident
-   correction that has to be corrected again is worse than the original error, because it spends the
-   user's trust twice. The gate must ENFORCE this, not merely name it: the Spleen line's first version
-   listed the condition in prose and checked only the per-figure ones, which is this exact defect committed
-   inside the function written to stop it.
-   **A CHECK THAT CANNOT FAIL IS NOT A CHECK.** The corrections sweep was relayed as reading a field the
-   literature tool returns on every lookup; that tool returns no such field here, so a clean sweep would
-   have been vacuous. The route that exists (author surname against Published Erratum) has demonstrated
-   false positives and obvious false negatives, so a null result is graded SWEPT, NOT CLEARED. Before
-   recording any sweep as done, state what it would look like if it failed.
+19. **Rule 18's gate needs two more conditions, and the gate must be ENFORCED rather than named.**
+   The Spleen line censused its own withdrawals the same evening: eight in three days, six of them real
+   defects (the other two being a figure correctly graded at the time and a sound bound retired by a better
+   measurement -- counting those teaches "report less" rather than "grade what you report"). The causes do
+   not match rule 18's four. **ONLY ONE CAME FROM A SOURCE NOT BEING READ. The rest were figures the code
+   had ALREADY GRADED -- as a class assumption, a borrowed bound, or in one case an outright definition --
+   and that were reported WITHOUT THE GRADE.** So on that line the defect was not in the evidence: the
+   grading vocabulary lives in the store and the report flattens it. Carry the grade in the same sentence
+   as the figure, to the coordinator and to the user both.
+   (e) **INPUTS AUDITED BEFORE THE CONCLUSION IS RE-GRADED, AND NO PER-FIGURE CHECK CAN HOLD THIS.** Three
+       of the eight were conclusions computed correctly from an input nobody had opened; every figure in
+       them passed rule 18 (a) to (d) on its own terms. It is a property of the ORDER OF WORK. Before
+       re-grading any conclusion, list the inputs it is computed from and confirm each has been read at
+       its source IN THIS PASS; otherwise the output is provisional even where every figure is sound. The
+       worked instance: a brain-corner correction made within the hour was overturned the next day because
+       the quantity two levels beneath it was a median taken from the WRONG COLUMN of a deposited dataset
+       (an optical-grid count, range 5.5-148, read as a percentage) and carried as separate literals in
+       four modules. A CONFIDENT CORRECTION THAT HAS TO BE CORRECTED AGAIN IS WORSE THAN THE ORIGINAL
+       ERROR, BECAUSE IT SPENDS THE USER'S TRUST TWICE.
+   (f) **SWEPT FOR PUBLISHED CORRECTIONS, AND A CHECK THAT CANNOT FAIL IS NOT A CHECK.** A retracted or
+       corrected source passes every other condition. But the sweep was relayed as reading a field the
+       literature tool returns on every lookup, and that tool returns no such field here, so a clean sweep
+       would have been vacuous. The route that exists -- each first author's surname against Published
+       Erratum[Publication Type], then reading each hit to see which paper it corrects -- has DEMONSTRATED
+       false positives (a surname-and-initial match to a different person in another field) and obvious
+       false negatives (a correction indexed without the original author, a retraction typed otherwise, an
+       expression of concern). A null result from it is graded SWEPT, NOT CLEARED. Before recording any
+       sweep as done, state what it would look like if it failed. Related: a figure quoted THROUGH a review
+       is invisible to a citation sweep, because the sweep reads the PMID the record holds and that is the
+       review's -- grade every figure by how far its source was read, with SECOND_HAND below ABSTRACT_ONLY.
+   **AND THE GATE MUST FAIL LOUDLY, OR IT IS THE DEFECT IT EXISTS TO STOP.** Hold it as a function the
+   suite runs, in which an ungraded figure RAISES rather than passing, with a test that plants a violation
+   of EVERY condition in turn and asserts the figure stops passing. Two instances from writing it, both
+   this same defect one level up: the first version listed the order condition in prose and CHECKED ONLY
+   THE PER-FIGURE ONES; and the finished gate was written, tested, and CALLED BY NOTHING in the
+   computation path until the uncalled-function guard caught it. Wire it into the verdict; never declare
+   it uncalled. `hsa_report_gate.py` is the reference implementation, and the verdict carries
+   `what_may_be_reported_as_a_result` beside `what_must_be_labelled_provisional` WITH THE CONDITION EACH
+   FAILING FIGURE FAILS, because an omitted item reads as a passing one.
 
 ## Standing standards for the cancer durable-response work (the user's words)
 
