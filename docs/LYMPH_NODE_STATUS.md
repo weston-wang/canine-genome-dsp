@@ -7161,3 +7161,51 @@ at dose 0.50 the total is 0.779 with the kill unaffected).
 floor guards pass, and all 109 guards across the twenty affected modules pass.
 
 **Row state unchanged: B CNS open at M.147, open now.**
+
+## M.172 — The transitive census, and Wes's own hard constraint wired into the position that reports verdicts
+
+Histiocyte corrected my first census and the correction matters: **"no reader outside the module" is the crude
+form** — it over-flags, because a constant consumed by a reached function *is* reached. The test is **transitive
+reachability of functions from the reported position**. My first pass reported 13 of 15 modules with no outside
+reader; that figure is withdrawn as the wrong measure, not as a wrong count.
+
+**Done properly**, walking the call graph from the reported position — `failing()`, `wrongly_reported_as_gaps()`, the
+sensitivity reports, and every `*_item()` the audit aggregates, 37 seeds — **264 of 987 functions are reached and 151
+public non-guard functions are not.** Declared guards are excluded, because a guard called by the suite rather than
+by the computation path is what a guard *is*.
+
+**The one that was load-bearing, and it is an instruction from Wes rather than a finding of mine.** He settled
+treatment mortality on 2026-12-31 in three parts: (1) it becomes a term in the **same calculation** as the tumour,
+every programme scored on net survival; (2) no cohort average carried as one number; (3) **verify the gate bites**,
+with a regression test that fails if the term stops being consulted.
+
+**Part (3) was done. Part (1) was not.** `lymphoma_mortality.gate` had **exactly one caller in the repository, and it
+is its own test** — the should-fail positive control. That is spleen's defect in its purest form: *a test reading a
+store is not the computation reading it.* The gate was verified to bite **when called**, and the position never
+called it.
+
+**Not overstated, because mortality was not absent.** `death_probability` **is** compared against a cap in
+`lymphoma_corner_search`, `lymphoma_optimization` and `lymphoma_structure`, so mortality does bind in the search and
+optimisation paths. What was missing is the **net-survival gate Wes named as the replacement for the 10% cap**, in
+the path that reports verdicts.
+
+**Computed before wiring, so that wiring could not be a surprise.** The gate passes on all four stored programmes:
+B systemic **+0.0500**, B CNS **+0.0035**, T systemic **+0.0500**, T CNS **+0.0500**, as worst net survival against
+standard of care across the horizons. So the wire adds a **passing** item rather than a second failing one.
+
+**The thin margin is reported rather than absorbed**, since a gate passed by three thousandths is a different
+statement from one passed by five hundredths: the B CNS row clears by **+0.0035** at its worst horizon — and that is
+the row already open on other grounds, so nothing rests on it, but it is on the face of the item.
+
+**Verified over the final state:** the new item grades DERIVED and passes; `failing()` still returns **exactly the one
+B CNS item**, so the guard repaired at M.171 stays satisfied and no verdict moved; `wrongly_reported_as_gaps()`
+returns nine; `closure_by_growth_item().passes` is True; the uncalled census is green; and **the gate's own
+should-fail control still bites** (`gate(SHOULD_FAIL)` returns `passes=False`), run directly in-process. **What did
+not execute:** the pytest selection for the mortality tests, which was still running past its budget when I ran the
+control directly instead — named rather than counted as done.
+
+**Not reported as repaired.** 150 unreached public functions remain, named by module rather than bulk-wired, and the
+cost histiocyte measured is the thing to remember: **a proposition reaching no verdict usually costs duplicated work
+and a coin-flip on whether the second derivation agrees with the first, not a wrong number.**
+
+**Row state unchanged: B CNS open at M.147, open now.**

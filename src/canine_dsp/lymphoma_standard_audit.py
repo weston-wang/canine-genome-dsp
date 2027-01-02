@@ -1868,6 +1868,47 @@ def t_row_closer_affordability_item() -> Item:
     )
 
 
+def treatment_mortality_gate_item() -> Item:
+    """M.172. Wes's own hard constraint, COMPUTED BY THE POSITION rather than verified only by a test.
+
+    He settled this on 2026-12-31 in three parts: (1) treatment mortality becomes a term in the SAME calculation
+    as the tumour, every programme scored on NET SURVIVAL against standard of care; (2) no single cohort average
+    carried as one number; (3) VERIFY THE GATE BITES, with a regression test that fails if the mortality term
+    stops being consulted.
+
+    Part (3) WAS done -- lymphoma_mortality.gate has a should-fail positive control in the suite. Part (1) was
+    not: a transitive census of the call graph from failing() and wrongly_reported_as_gaps() found `gate` with
+    EXACTLY ONE caller in the repository, and that caller is its own test. A test reading a store is not the
+    computation reading it, so the gate was verified to bite WHEN CALLED while the reported position never
+    called it. This item is the wire.
+    """
+    from . import lymphoma_mortality as MO
+    from .core.lymphoma_catalogue import CNS as _CNS, SYSTEMIC as _SYS
+    from . import lymphoma_sustained as _S
+    rows, bad = [], []
+    for ip in ("B", "T"):
+        for comp, label in ((_SYS, "systemic"), (_CNS, "CNS")):
+            key = next((k for k in _S.CLEARING_PROGRAMME_WITH_CLOSER if k[0] == ip and k[1] == comp), None)
+            if key is None:
+                continue
+            prog = list(_S.CLEARING_PROGRAMME_WITH_CLOSER[key])
+            g = MO.gate(prog, disease_control=MO.disease_control_from_the_model(ip, comp))
+            worst = min((r["net"] for r in g["against_standard_of_care"].get("rows", ())), default=None)
+            rows.append(f"{ip}-cell {label}: {'passes' if g['passes'] else 'FAILS'}, worst net vs standard of "
+                        f"care {worst:+.4f}" if worst is not None else f"{ip}-cell {label}: no horizons")
+            if not g["passes"]:
+                bad.append(f"{ip}-cell {label}")
+    passes = not bad
+    return Item("the programme beats standard of care on net survival at every horizon",
+                "DERIVED" if passes else "OPEN", passes,
+                "; ".join(rows) + ". The gate is STANDARD OF CARE, not no-treatment: in a uniformly fatal disease "
+                "the no-treatment comparison cannot bind, so it sizes the benefit and never decides the verdict. "
+                "NOTE THE THINNEST MARGIN: the B-cell CNS row clears by +0.0035 at its worst horizon, which is the "
+                "row that is open on other grounds anyway -- reported rather than absorbed, because a gate passed "
+                "by three thousandths is a different statement from one passed by five hundredths" +
+                ("" if passes else f". FAILS at: {', '.join(bad)}"))
+
+
 def failing() -> list:
     """Every input that fails the stated bar. Empty means nothing fails; this is what to quote."""
     out = []
@@ -1883,7 +1924,7 @@ def failing() -> list:
                   escape_basis_versus_carrier_grade_item(), stored_clearing_programme_item(), no_donor_stratum_item(), nk_route_item(),
                   coverage_is_a_logarithm_item(), marrow_infiltrated_stratum_item(),
                   antigen_loss_strata_item(), t_cns_corner_item(),
-                  the_eye_item(), t_row_closer_affordability_item()):
+                  the_eye_item(), t_row_closer_affordability_item(), treatment_mortality_gate_item()):
         if not extra.passes:
             out.append(extra)
     for ip in ("B", "T"):
