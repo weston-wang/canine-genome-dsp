@@ -10803,3 +10803,25 @@ FORWARD, on its own track: A consolidation by a living effector carries brain ti
 
 No count moves. The marks stand at 2 unresolvable / 2 by host biology / 1 by harm / 2 not deep enough / 1 by proof / 1 not reachable.
 
+## 2027-01-02, LATER: THE FIELD SPLIT SCORED, AND THE SPINE ARGUMENT CORRECTED
+
+I said every gray traded away at the brain costs the spine range it cannot buy back, and that the spine therefore decides the trade. THAT IS TRUE OF A UNIFORM CUT TO THE COURSE AND FALSE OF A FIELD SPLIT. The dose layer already carries fraction counts PER COMPARTMENT -- radiation_depth.SPINAL_COURSES holds ['10 x 4 Gy to the spine, 5 x 4 Gy to the whole brain, 10 x 4 Gy to the bed'], which gives the spine all ten sessions, the whole brain the first five and the bed all ten. So the bed's fractions can be reduced WITH THE SPINE'S HELD, and under that plan the spine pays nothing at all.
+
+
+THE DOSE LAYER HAS THE SPATIAL DIMENSION AND THE HARM LAYER DOES NOT. The finding an hour ago was that the toxicity ledger carries one number for normal brain; this says the radiation layer beside it carries spine, whole brain and bed separately. Nothing was missing from the model -- THE MAP IS IN ONE LAYER AND THE CHARGE IS IN THE OTHER, and which layer a question is asked in decides the answer. Fourth time on this branch that two layers held different pictures of one quantity.
+
+
+| share of the BED course kept | brain tissue's range | spine's range | uveal, bone, periarticular |
+| --- | --- | --- | --- |
+| 0.8 | 0.36 | 0.56 | held |
+| 0.6 | 0.04 | 0.56 | held |
+| 0.4 | 0.00 | 0.56 | held |
+
+Under the split the ONLY row that loses range is BRAIN TISSUE, because brain tissue's threshold is carried by the bed dose and the bed is the compartment sitting on its late ceiling. So the field dose that would be traded for room to give a consolidation IS the dose that closes the row the consolidation is for. THE TRADE IS INTERNAL TO ONE ROW, not a transfer between sites, which is the opposite of what the uniform-cut table made it look like. Four of the five field-carried sites are untouched by it.
+
+
+Only the rule and the forward route's own two conditions. Swapping a closer in hand for a forward one is not an upgrade under this project's rules whatever the exchange rate, and the forward route is still open by host biology on persistence and on function at arrival. NEITHER IS AN ARGUMENT FROM HARM OR FROM ANOTHER SITE ANY MORE. The adopted field stands on the rule alone, which is a weaker and more honest reason than the one I gave, and it says plainly what would change it: evidence on those two conditions, not a better plan.
+
+
+Not claimed: The split is not scored as delivered and no count moves: the per-compartment course is in the dose layer, the late-effect charge is computed at the bed, and nothing here measures what a reduced bed dose does to the whole-brain or cord late risk, which are the two quantities a planner would price next.
+

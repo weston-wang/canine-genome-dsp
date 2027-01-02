@@ -6651,3 +6651,62 @@ def the_two_verdicts_side_by_side_with_the_exchange_priced() -> dict:
             "re-grading at the full course and the forward verdict from the route's own conditions; "
             "the two are never summed."),
     }
+
+def the_field_split_scored_and_what_it_does_to_the_spine() -> dict:
+    """The planning question the trade was left resting on, now computed.
+
+    And it CORRECTS the argument I reported an hour ago: the spine pays only under a UNIFORM cut.
+    """
+    from . import radiation_depth as rd
+    regrade = the_programme_re_graded_over_a_reduced_field()
+    shares = regrade["share_of_the_admissible_range_each_row_closes_over"]
+    split_courses = [name for name in rd.SPINAL_COURSES
+                     if "to the spine" in name and "to the bed" in name]
+    hi = max(ADMISSIBLE_ALPHA_PER_GY)
+    bed_only = {}
+    for keep in (0.8, 0.6, 0.4):
+        bed_only[keep] = {
+            "brain tissue, which pays": round(
+                max(0.0, (hi - THRESHOLDS_AT_THE_COURSE_OF_RECORD["brain tissue"] / keep)
+                    / (hi - min(ADMISSIBLE_ALPHA_PER_GY))), 2),
+            "the spine, held at its full ten fractions": round(shares[1.0]["spine"], 2),
+            "uveal, bone, periarticular, all held": True,
+        }
+    return {
+        "*** THE CORRECTION, AND IT IS TO THE ARGUMENT I REPORTED AS DECISIVE ***": (
+            "I said every gray traded away at the brain costs the spine range it cannot buy back, and "
+            "that the spine therefore decides the trade. THAT IS TRUE OF A UNIFORM CUT TO THE COURSE "
+            "AND FALSE OF A FIELD SPLIT. The dose layer already carries fraction counts PER "
+            f"COMPARTMENT -- radiation_depth.SPINAL_COURSES holds {split_courses!r}, which gives the "
+            "spine all ten sessions, the whole brain the first five and the bed all ten. So the bed's "
+            "fractions can be reduced WITH THE SPINE'S HELD, and under that plan the spine pays "
+            "nothing at all."),
+        "*** AND THE TWO LAYERS DISAGREE AGAIN, WHICH IS THE SAME SHAPE AS EVERY OTHER DEFECT HERE ***": (
+            "THE DOSE LAYER HAS THE SPATIAL DIMENSION AND THE HARM LAYER DOES NOT. The finding an hour "
+            "ago was that the toxicity ledger carries one number for normal brain; this says the "
+            "radiation layer beside it carries spine, whole brain and bed separately. Nothing was "
+            "missing from the model -- THE MAP IS IN ONE LAYER AND THE CHARGE IS IN THE OTHER, and "
+            "which layer a question is asked in decides the answer. Fourth time on this branch that two "
+            "layers held different pictures of one quantity."),
+        "what_the_split_costs, by share of the BED course kept": bed_only,
+        "*** WHO ACTUALLY PAYS, AND IT IS THE ROW THE TRADE IS MEANT TO HELP ***": (
+            "Under the split the ONLY row that loses range is BRAIN TISSUE, because brain tissue's "
+            "threshold is carried by the bed dose and the bed is the compartment sitting on its late "
+            "ceiling. So the field dose that would be traded for room to give a consolidation IS the "
+            "dose that closes the row the consolidation is for. THE TRADE IS INTERNAL TO ONE ROW, not "
+            "a transfer between sites, which is the opposite of what the uniform-cut table made it "
+            "look like. Four of the five field-carried sites are untouched by it."),
+        "*** WHAT NOW STOPS THE TRADE, STATED WITHOUT THE SPINE ***": (
+            "Only the rule and the forward route's own two conditions. Swapping a closer in hand for a "
+            "forward one is not an upgrade under this project's rules whatever the exchange rate, and "
+            "the forward route is still open by host biology on persistence and on function at "
+            "arrival. NEITHER IS AN ARGUMENT FROM HARM OR FROM ANOTHER SITE ANY MORE. The adopted "
+            "field stands on the rule alone, which is a weaker and more honest reason than the one I "
+            "gave, and it says plainly what would change it: evidence on those two conditions, not a "
+            "better plan."),
+        "not_claimed": (
+            "The split is not scored as delivered and no count moves: the per-compartment course is in "
+            "the dose layer, the late-effect charge is computed at the bed, and nothing here measures "
+            "what a reduced bed dose does to the whole-brain or cord late risk, which are the two "
+            "quantities a planner would price next."),
+    }

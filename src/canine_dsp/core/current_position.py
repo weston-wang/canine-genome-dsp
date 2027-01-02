@@ -128,6 +128,7 @@ def _the_two_axes_missed_entirely() -> dict:
     spatial = thm.the_axis_has_no_spatial_dimension_and_that_is_why_my_number_moved()
     regrade = thm.the_programme_re_graded_over_a_reduced_field()
     both = thm.the_two_verdicts_side_by_side_with_the_exchange_priced()
+    split = thm.the_field_split_scored_and_what_it_does_to_the_spine()
     from . import before_it_is_reported as bir
     gate = bir.the_gate_run_over_everything_standing()
     order = bir.the_order_of_work_checked()
@@ -182,6 +183,15 @@ def _the_two_axes_missed_entirely() -> dict:
                  "REPORT ***"],
         "the_spine_is_what_decides_the_trade":
             both["*** AND THE SPINE IS WHAT DECIDES IT, NOT BRAIN TISSUE ***"],
+        "the_spine_argument_corrected_by_the_field_split":
+            split["*** THE CORRECTION, AND IT IS TO THE ARGUMENT I REPORTED AS DECISIVE ***"],
+        "the_map_is_in_one_layer_and_the_charge_in_the_other":
+            split["*** AND THE TWO LAYERS DISAGREE AGAIN, WHICH IS THE SAME SHAPE AS EVERY OTHER "
+                  "DEFECT HERE ***"],
+        "who_pays_for_the_trade_once_the_field_is_split":
+            split["*** WHO ACTUALLY PAYS, AND IT IS THE ROW THE TRADE IS MEANT TO HELP ***"],
+        "what_stops_the_trade_without_the_spine_argument":
+            split["*** WHAT NOW STOPS THE TRADE, STATED WITHOUT THE SPINE ***"],
         "what_would_make_the_trade_worth_taking":
             both["WHAT_WOULD_MAKE_THE_TRADE_WORTH_TAKING"],
         "the_question_the_harm_refusal_skipped":

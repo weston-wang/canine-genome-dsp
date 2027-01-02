@@ -3046,3 +3046,44 @@ def test_the_two_tracks_are_reported_side_by_side_and_never_summed():
         "stating a forward route's own verdict is required; adding it to the in-hand count is "
         "forbidden, and both halves have to be visible where the verdict is rendered")
     assert "never summed" in out["not_claimed"]
+
+
+def test_the_spine_argument_is_corrected_where_it_was_made_and_the_split_is_read_from_the_dose_layer():
+    """I reported the spine as decisive. It is decisive only under a uniform cut."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    from canine_dsp.core import radiation_depth as rd
+    out = thm.the_field_split_scored_and_what_it_does_to_the_spine()
+    corr = out["*** THE CORRECTION, AND IT IS TO THE ARGUMENT I REPORTED AS DECISIVE ***"]
+    assert "TRUE OF A UNIFORM CUT" in corr and "FALSE OF A FIELD SPLIT" in corr, (
+        "a withdrawal contains the words it withdraws; what must hold is that any appearance of the "
+        "spine argument says which plan it is true of")
+    named = [n for n in rd.SPINAL_COURSES if "to the spine" in n and "to the bed" in n]
+    assert named and all(n in corr for n in named), (
+        "the split must be quoted from the dose layer's own course names, not asserted, or a later "
+        "change to the field leaves this reading stale")
+    costs = out["what_the_split_costs, by share of the BED course kept"]
+    for keep, row in costs.items():
+        assert row["the spine, held at its full ten fractions"] == round(
+            thm.the_programme_re_graded_over_a_reduced_field()[
+                "share_of_the_admissible_range_each_row_closes_over"][1.0]["spine"], 2), (
+            "under the split the spine keeps exactly its full-course range, recomputed rather than "
+            "restated")
+        assert row["uveal, bone, periarticular, all held"] is True
+    assert costs[0.8]["brain tissue, which pays"] < 0.56, (
+        "brain tissue is the row that pays under the split, which is the point")
+
+
+def test_what_stops_the_trade_is_named_as_the_rule_and_not_as_harm_or_another_site():
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    out = thm.the_field_split_scored_and_what_it_does_to_the_spine()
+    stops = out["*** WHAT NOW STOPS THE TRADE, STATED WITHOUT THE SPINE ***"]
+    assert "not an upgrade" in stops.lower()
+    assert "persistence" in stops and "function at" in stops, (
+        "the forward route's two open conditions are what is left, and they are conditions on "
+        "evidence rather than on a plan")
+    assert "weaker and more honest" in stops, (
+        "a refusal that loses its strongest argument must say so rather than quietly keeping the "
+        "verdict on a new one")
+    who = out["*** WHO ACTUALLY PAYS, AND IT IS THE ROW THE TRADE IS MEANT TO HELP ***"]
+    assert "INTERNAL TO ONE ROW" in who
+    assert "not scored as delivered" in out["not_claimed"]
