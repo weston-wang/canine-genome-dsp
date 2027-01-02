@@ -31,6 +31,8 @@ from __future__ import annotations
 
 import numpy as np
 
+from .hsa_horizon import UNTREATED_MEDIAN_SURVIVAL_DAYS
+
 # -------------------------------------------------------------------------------------------------
 # WHICH SHARE THE GATE CONSUMES. Found 2026-12-31 by running the lymph node line's horizon check on
 # this line's own gate, and it is a worse fault than theirs.
@@ -281,7 +283,7 @@ DISEASE_BASELINE = {
 
 
 def _baseline_alive(horizon: float, rng: np.random.Generator, n: int) -> np.ndarray:
-    median = rng.uniform(48.0, 86.0, n)
+    median = rng.uniform(*UNTREATED_MEDIAN_SURVIVAL_DAYS, n)
     return 0.5 ** (horizon / median)
 
 
@@ -767,21 +769,49 @@ STANDARD_OF_CARE_CHOICE = {
 }
 
 
-def _comparator_curve(which: str, t: float, rng, n: int) -> np.ndarray:
-    """Share alive at day t under the comparator, with the shared splenectomy netted out."""
+#: THE SHAPE OF EVERY COMPARATOR CURVE ON THIS LINE, AND IT IS A PREMISE RATHER THAN A QUANTITY.
+#: Both comparator arms are 0.5**(t/median), i.e. an EXPONENTIAL pinned to a published median. That
+#: is one quantity read at every horizon, so this line's comparator is NOT spliced across studies --
+#: but being unspliced is bought by assuming a shape, and no sweep over stored numbers finds an
+#: assumed shape. Relayed in 2027-01-02 from another line that reached the same point independently.
+#: A published interval is a confidence interval on the MEDIAN and bounds nothing about individual
+#: survival, so nothing in the sources constrains k. Swept as a Weibull pinned to the same median:
+#: k = 1 IS the exponential exactly, k > 1 is heavier early and thinner late, k < 1 the reverse.
+COMPARATOR_CURVE_SHAPE_PRIOR = (0.5, 3.0)
+
+#: THE EXPOSURE IS ASYMMETRIC AND THE ASYMMETRY IS ARITHMETIC ON A STORED CONSTANT. The comparator
+#: carries the shape on ALL of itself; this programme carries it only on its NON-cleared fraction,
+#: 1 - SHARE_OF_DOGS_THAT_CLEAR = 0.120. So the arms are not exposed to the premise together, by a
+#: factor of 1/0.120 = 8.33, and a monotone sweep over k would read as reassurance while actually
+#: being a property of that asymmetry. Stated beside the sweep, never instead of it.
+SHAPE_EXPOSURE_ASYMMETRY = "comparator 1.000 of itself against the programme's 1 - 0.880 = 0.120"
+
+
+def _survival_from_median(t: float, median, k) -> np.ndarray:
+    """Share alive at day t for a Weibull pinned to `median`, shape k. k = 1 is the exponential."""
+    lam = median / (np.log(2.0) ** (1.0 / k))
+    return np.exp(-((t / lam) ** k))
+
+
+def _comparator_curve(which: str, t: float, rng, n: int, shape=1.0) -> np.ndarray:
+    """Share alive at day t under the comparator, with the shared splenectomy netted out.
+
+    `shape` is the Weibull k of COMPARATOR_CURVE_SHAPE_PRIOR; its default 1.0 reproduces the
+    exponential exactly, so no stored figure moves unless a caller sweeps it.
+    """
     if which == "nothing":
-        median = rng.uniform(48.0, 86.0, n)
-        return 0.5 ** (t / median)
+        median = rng.uniform(*UNTREATED_MEDIAN_SURVIVAL_DAYS, n)
+        return _survival_from_median(t, median, shape)
     if which == "standard_of_care":
         median = rng.uniform(*STANDARD_OF_CARE_MEDIAN_DAYS, n)
         # standard care also pays a doxorubicin course; its own treatment mortality in this
         # disease is not separately reported, so it is left at zero, which FAVOURS the comparator
-        return 0.5 ** (t / median)
+        return _survival_from_median(t, median, shape)
     raise ValueError(which)
 
 
 def survival_curve(programme=None, episodes=None, disease_free_share: float | None = None,
-                   n: int = 100_000, seed: int = 31) -> dict:
+                   n: int = 100_000, seed: int = 31, shape=1.0) -> dict:
     """Net survival at every point on the curve, against both comparators.
 
     The programme is a clear-and-stop path, so a dog that survives it and whose tumour it held is
@@ -798,12 +828,15 @@ def survival_curve(programme=None, episodes=None, disease_free_share: float | No
     rows = {}
     for t in CURVE_POINTS:
         paid = _mortality_paid_by(t, programme, episodes, n=n, seed=seed)
-        untreated = 0.5 ** (t / rng.uniform(48.0, 86.0, n))
+        # THE SAME SHAPE IS APPLIED TO BOTH ARMS, so a sweep exposes them together as far as they
+        # are exposable. They are NOT equally exposed and the residue is SHAPE_EXPOSURE_ASYMMETRY:
+        # this term reaches only the 1 - disease_free_share fraction, the comparator reaches all.
+        untreated = _survival_from_median(t, rng.uniform(*UNTREATED_MEDIAN_SURVIVAL_DAYS, n), shape)
         alive = (1.0 - paid) * (disease_free_share + (1.0 - disease_free_share) * untreated)
         row = {"treatment_mortality_paid_by_then": round(float(np.median(paid)), 4),
                "alive_under_the_programme": round(float(np.median(alive)), 4)}
         for c in ("nothing", "standard_of_care"):
-            base = _comparator_curve(c, t, rng, n)
+            base = _comparator_curve(c, t, rng, n, shape)
             net = alive - base
             row[c] = {"net": round(float(np.median(net)), 4),
                       "passes": bool((net > 0).mean() > 0.95)}

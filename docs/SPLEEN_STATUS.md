@@ -9676,3 +9676,90 @@ overstate it in the tidy direction. Now carried by the position with that reason
 crossing forces a re-score.
 
 **No row state changes.** The brain row stays open on delivery with one closer.
+
+## 2027-01-02 — the comparator's shape, and the survival figure named once
+
+**The whole-curve comparison is NOT spliced, and that is bought by assuming a shape.** A relayed
+finding from another line was that its standard-of-care comparator spliced two different measured
+quantities across horizons — a two-year survival point beside a thirty-day *complete-response rate*.
+Checked here: both arms of this line's comparator are one analytic curve from one quantity, a
+published median survival, evaluated at all seven horizons (`nothing` = surgery alone,
+`UNTREATED_MEDIAN_SURVIVAL_DAYS`, Wendelburg 2015 PMID 26225611; `standard_of_care` =
+`STANDARD_OF_CARE_MEDIAN_DAYS`). No horizon reads a quantity different from the rest. This line had
+already corrected exactly that class of fault on 2026-12-31, when the comparator was being scored on
+a 126-day disease-free interval instead of a 150–200 day median survival.
+
+But being unspliced is bought by being parametric, and a parametric curve carries a **shape**, which
+no sweep over stored numbers finds. Nothing in the sources constrains it: a published interval is a
+confidence interval on the **median** and bounds nothing about individual survival. Swept as a
+Weibull pinned to the same median, `COMPARATOR_CURVE_SHAPE_PRIOR = (0.5, 3.0)`, where k = 1 *is* the
+exponential (reproduced to 1.1e-16, so no stored figure moves). **Re-run from the gate at each k, not
+subtracted by hand** — a relayed instance had a by-hand subtraction give 0.079 where the re-run gave
+0.141, because the median is drawn over its interval rather than read at a point.
+
+| k | net @30 | net @90 | net @180 | net @540 | points failing |
+|---|---|---|---|---|---|
+| 0.50 | +0.0280 | 0.1445 | 0.2309 | 0.3642 | 30 |
+| 0.75 | −0.0475 | 0.0938 | 0.2248 | 0.4518 | 30, 90 |
+| 1.00 | −0.0994 | 0.0475 | 0.2197 | 0.5297 | 30, 90 |
+| 1.50 | −0.1558 | −0.0319 | 0.2146 | 0.6227 | 30, 90 |
+| 2.00 | −0.1783 | −0.0946 | 0.2146 | 0.6455 | 30, 90 |
+| 3.00 | −0.1885 | −0.1795 | 0.2216 | 0.6476 | 30, 90 |
+
+**THE VERDICT DOES NOT MOVE AND SAYING SO IS THE WHOLE REPORT.** Day 30 fails at every shape in the
+prior, k = 0.5 included (its net is positive there, +0.0280, but not positive in 95% of draws). Day
+180 is nearly shape-free across a sixfold range of k, and day 540 is strongly positive throughout. So
+the recorded reading — this programme is behind early and ahead late, because it clears and stops
+while paying two operations up front — holds at every admissible shape, and **which point decides
+never changes**. Under rule 19(a) and (c) that is the entire finding.
+
+**The exponential is neither conservative nor generous**: it sits in the middle of its own range.
+And **the monotonicity is a property of an asymmetry, not evidence of robustness** — the comparator
+carries the shape on all of itself while this programme carries it only on its non-cleared fraction,
+1 − 0.880 = 0.120, an asymmetry of 8.33×, which is the *mechanism* of the trend. Both arms are now
+driven by one shape argument so they move together as far as they are exposable; the residue is
+stored as `SHAPE_EXPOSURE_ASYMMETRY` and is irreducible, because a cleared dog has no curve to bend.
+
+### The survival figure was re-typed in seven places across five modules
+
+`UNTREATED_MEDIAN_SURVIVAL_DAYS = (48.0, 86.0)` — surgery-alone median survival, Wendelburg 2015,
+PMID 26225611 — the divisor this whole line's growth bar is derived from. It was a **bare literal in
+seven places across five modules** (`hsa_net_survival` ×3, `hsa_horizon`, `hsa_input_ledger`,
+`hsa_forward_path_simulation`, `hsa_proofs`) and named in none, so a correction in one would have
+left the other six reporting the old figure while every guard compared a module against itself. That
+is the project's denominator rule in its exact form, and the **second instance on this branch in one
+pass** — the deposit size law was the first. Now defined once in `hsa_horizon`, a true leaf that
+imports nothing from the package, so every module reads it with no cycle. **No value changed.**
+
+**Found by grepping the docstrings, not the code.** A claim that the figure was "named nowhere" would
+have been wrong: it is described in prose in five modules, twice with its citation. *Sourced in prose*
+and *named as a constant* are different properties, and only the second was missing. Relayed from
+another line that had corrected its own correction the same way an hour earlier.
+
+Also recorded: the arm labelled `nothing` is **surgery alone**, not no treatment — every arm includes
+the splenectomy, which is netted out of both sides, so this figure is the right one for it. The label
+is loose; the arithmetic is not.
+
+### Two relayed hazards checked against this line, both clean for a stated reason
+
+**The absent-cap hazard** (a field meaning "no limit identified" read as a longer limit, which turns
+running longer into a counterfeit of persistence). **Verified at the arithmetic rather than at the
+comment above it**: every multi-day agent in the recommended schedule — the activator at 504 days and
+the vaccine at 843 included — sits on the `daily` load kind, whose hazard is
+`1 − exp(−gamma(events+1, 1/exposure) · days_given · synergy)`, so days *are* charged and running
+longer is not free. The two kinds that ignore days (`course`, `unbacked`) are used only by agents
+given once. And a ten-year hold is refused outright here (inflammation 0.835 against a 0.33 budget).
+
+**One figure doing two jobs** (an evidence bound also serving as a toxicity cap). Censused: every
+chronic agent's harm rate is events over dog-days from a named cohort, and the window comes from
+`Schedule` fields that are separate figures. The windows are swept (activator 8 / 36 / 72 weeks), so
+no verdict is read at an evidence bound. What the census *does* surface is that the activator runs 72
+weeks on a rate measured over a 36-week course, which charges harm past the evidence (conservative)
+while crediting kill past it too (not conservative) — the two directions disagree, and the persistence
+axis is already the second-widest swept assumption on this line.
+
+**Not this branch**: the selinexor-to-verdinexor spinal-fluid transfer flagged cross-line. Verdinexor
+appears here once, as a pointer to the species-efflux lesson, carrying no number; selinexor nowhere.
+The bound-versus-level distinction behind that flag is already applied here — olaparib's 24-hour
+normal-brain values were below quantitation in 8 of 9 animals, and a ratio of non-detections is
+recorded as not readable as favourable.

@@ -222,6 +222,21 @@ def validate_event_kinds(live: tuple = ()) -> dict:
 LEDGER_AGENTS_NO_SCHEDULE_CAN_GIVE = frozenset({"temozolomide"})
 
 
+#: SURGERY-ALONE SURVIVAL, THE DIVISOR THIS WHOLE LINE RESTS ON, NAMED ONCE.
+#: Wendelburg 2015, PMID 26225611: median survival after splenectomy alone for this tumour.
+#: SOURCED ALL ALONG -- five modules describe it in prose, two of them with this citation -- but it
+#: was RE-TYPED AS A BARE LITERAL IN SEVEN PLACES ACROSS FIVE MODULES and named in none, so a
+#: correction in one would have left the other six reporting the old figure while every guard
+#: compared a module against itself. That is the project's denominator rule in its exact form, and
+#: it is the second instance on this branch in one pass (the deposit size law was the first).
+#: FOUND BY GREPPING THE DOCSTRINGS, not the code: a claim that it was "named nowhere" would have
+#: been wrong, because sourced-in-prose and named-as-a-constant are different properties.
+#: WHAT IT IS NOT: an untreated median. Every arm of this analysis includes the splenectomy, which
+#: is netted out of both sides, so the arm labelled "nothing" is SURGERY ALONE and this figure is
+#: the right one for it. The label is loose; the arithmetic is not.
+UNTREATED_MEDIAN_SURVIVAL_DAYS = (48.0, 86.0)
+
+
 def cumulative_toxicity(s: Schedule, n: int = 20_000, seed: int = 5) -> dict:
     """Chance of a dose-limiting event on each organ axis over the WHOLE course."""
     validate_event_kinds()          # a load with no declared event kind fails here
@@ -299,7 +314,7 @@ def draw(n: int, seed: int = 41, activator_permanent: bool = False,
     rng = np.random.default_rng(seed)
     cols = {k: np.empty(0) for k in ("days", "log_death", "log_left")}
     while cols["days"].size < n:
-        d, ld, ll = rng.uniform(48, 86, 4 * n), rng.uniform(10, 11.5, 4 * n), rng.uniform(*LOG_RESIDUAL_RANGE, 4 * n)
+        d, ld, ll = rng.uniform(*UNTREATED_MEDIAN_SURVIVAL_DAYS, 4 * n), rng.uniform(10, 11.5, 4 * n), rng.uniform(*LOG_RESIDUAL_RANGE, 4 * n)
         ok = (ld - ll) * np.log(10) / d <= 0.143
         for k, v in zip(cols, (d, ld, ll)):
             cols[k] = np.concatenate([cols[k], v[ok]])

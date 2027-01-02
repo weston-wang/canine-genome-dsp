@@ -2996,3 +2996,50 @@ def test_closure_route_3_is_carried_by_the_position():
         "the zero must stay stated as zero-to-the-verdict, not as zero outright: it does move a "
         "swept share, and calling that 'contributes zero' overstates it in the tidy direction")
 
+
+
+def test_the_comparator_shape_is_swept_and_day_thirty_binds_at_every_shape():
+    """The shape is a PREMISE, not a quantity, and the early deficit must not depend on it.
+
+    Asserts WHY the reading holds, not what it equals: day 30 fails at every admissible shape, so
+    if an edit ever makes the early deficit shape-dependent this breaks and the row is re-scored.
+    Recomputed from the gate rather than read from the store, per rule 18(c).
+    """
+    import numpy as np
+    from canine_dsp import hsa_net_survival as NS
+    from canine_dsp import hsa_verdict as V
+
+    lo, hi = NS.COMPARATOR_CURVE_SHAPE_PRIOR
+    assert lo < 1.0 < hi, "k = 1 (the exponential) must lie INSIDE the prior, not at an end"
+
+    # k = 1 reproduces the exponential exactly, so no stored figure moves unless a caller sweeps.
+    rng = np.random.default_rng(3)
+    med = rng.uniform(*NS.UNTREATED_MEDIAN_SURVIVAL_DAYS, 20_000)
+    assert np.allclose(0.5 ** (30.0 / med), NS._survival_from_median(30.0, med, 1.0), atol=1e-12)
+
+    stored = V.verdict()["the_survival_gate"]["the_comparator_shape_is_a_premise_not_a_quantity"]
+    table = stored["the_table__net_against_standard_of_care"]
+    assert len(table) >= 5, "a shape sweep over fewer than five shapes is not a sweep"
+
+    for key, row in table.items():
+        k = float(key.split("=")[1])
+        assert lo <= k <= hi
+        pts = NS.survival_curve(shape=k)["points"]
+        # THE REPORTED NUMBER IS THE COMPUTED ONE.
+        assert abs(pts[30]["standard_of_care"]["net"] - row["d30"]) < 1e-9, key
+        assert abs(pts[180]["standard_of_care"]["net"] - row["d180"]) < 1e-9, key
+        # DAY 30 BINDS AT EVERY SHAPE. This is the load-bearing claim.
+        assert not pts[30]["standard_of_care"]["passes"], (
+            "day 30 passes at k=%s, so the early deficit has become shape-dependent and the "
+            "recorded 'behind early, ahead late' reading must be re-scored rather than kept" % key)
+        assert 30 in row["fails"]
+        # Day 540 is strongly positive throughout, so the late half is not in question.
+        assert pts[540]["standard_of_care"]["net"] > 0.3, key
+
+    # Day 180 is nearly shape-free; if that stops being true the sweep means something else.
+    d180 = [r["d180"] for r in table.values()]
+    assert max(d180) - min(d180) < 0.05, "day 180 was shape-free; it no longer is"
+
+    # The asymmetry must be STATED beside the sweep, never instead of it.
+    assert "0.120" in NS.SHAPE_EXPOSURE_ASYMMETRY
+    assert "ASYMMETRY" in "".join(stored.keys()).upper()

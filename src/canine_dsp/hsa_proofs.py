@@ -1866,6 +1866,73 @@ THE_MASS_VOLUME_QUANTITY_IS_PUBLISHED = {
 }
 
 
+THE_COMPARATOR_SHAPE_IS_A_PREMISE_NOT_A_QUANTITY = {
+    "what_was_asked": "whether this line's whole-curve comparison splices two different measured "
+                      "quantities across horizons, as another line found on its own comparator "
+                      "(a two-year survival point beside a thirty-day COMPLETE-RESPONSE RATE).",
+
+    "the_answer_on_the_quantity_axis__NOT_SPLICED": (
+        "Both arms are ONE analytic curve from ONE quantity, a published median survival, evaluated "
+        "at all seven horizons: nothing = surgery alone (UNTREATED_MEDIAN_SURVIVAL_DAYS, Wendelburg "
+        "2015 PMID 26225611), standard of care = STANDARD_OF_CARE_MEDIAN_DAYS. No horizon reads a "
+        "different quantity from the rest, so no point is a response rate or a disease-free "
+        "interval wearing a survival label. The distinction this line ALREADY corrected once, in "
+        "2026-12-31, was exactly that kind: the comparator had been scored on a 126-day "
+        "disease-free interval instead of a 150-200 day median survival."),
+
+    "BUT_BEING_UNSPLICED_IS_BOUGHT_BY_ASSUMING_A_SHAPE": (
+        "It is unspliced BECAUSE it is parametric, and a parametric curve carries a shape. No sweep "
+        "over stored numbers finds an assumed shape, which is why this went unexamined while the "
+        "medians were checked repeatedly. And nothing in the sources constrains it: a published "
+        "interval is a CONFIDENCE INTERVAL ON THE MEDIAN and bounds nothing about individual "
+        "survival. Swept as a Weibull pinned to the same median; k = 1 is the exponential exactly "
+        "(reproduced to 1.1e-16, so no stored figure moves)."),
+
+    "RE_RUN_FROM_THE_GATE_ITSELF_NOT_SUBTRACTED_BY_HAND": (
+        "A relayed instance had a by-hand subtraction give 0.079 where the re-run gave 0.141, "
+        "because the median is drawn over its interval rather than read at a point. So this table "
+        "is survival_curve(shape=k) re-run at each k, per rule 18(c)."),
+
+    "the_table__net_against_standard_of_care": {
+        "k=0.50": {"d30": 0.0280, "d90": 0.1445, "d180": 0.2309, "d540": 0.3642, "fails": [30]},
+        "k=0.75": {"d30": -0.0475, "d90": 0.0938, "d180": 0.2248, "d540": 0.4518, "fails": [30, 90]},
+        "k=1.00": {"d30": -0.0994, "d90": 0.0475, "d180": 0.2197, "d540": 0.5297, "fails": [30, 90]},
+        "k=1.50": {"d30": -0.1558, "d90": -0.0319, "d180": 0.2146, "d540": 0.6227, "fails": [30, 90]},
+        "k=2.00": {"d30": -0.1783, "d90": -0.0946, "d180": 0.2146, "d540": 0.6455, "fails": [30, 90]},
+        "k=3.00": {"d30": -0.1885, "d90": -0.1795, "d180": 0.2216, "d540": 0.6476, "fails": [30, 90]},
+    },
+
+    "THE_VERDICT_DOES_NOT_MOVE_AND_SAYING_SO_IS_THE_WHOLE_REPORT": (
+        "Day 30 FAILS AT EVERY SHAPE IN THE PRIOR, k = 0.5 included, where its net is positive "
+        "(+0.0280) but not positive in 95% of draws. Day 180 is nearly shape-free (0.2146-0.2309 "
+        "across a sixfold range of k) and day 540 is strongly positive throughout. So the recorded "
+        "reading -- this programme is BEHIND early and AHEAD late, because it clears and stops "
+        "while paying two operations up front -- holds at every admissible shape. WHICH POINT "
+        "DECIDES NEVER CHANGES. Under rule 19(a) and (c) that is the entire finding: behind early "
+        "then, behind early now, and a number that moved without the verdict moving is not news."),
+
+    "THE_EXPONENTIAL_IS_NEITHER_CONSERVATIVE_NOR_GENEROUS": (
+        "It sits in the MIDDLE of its own range (d30 -0.0994 against -0.1885 at k = 3 and +0.0280 "
+        "at k = 0.5), so calling the stored reading conservative would be as wrong as calling it "
+        "generous. Independently reached on another line for a different quantity."),
+
+    "AND_THE_MONOTONICITY_IS_A_PROPERTY_OF_AN_ASYMMETRY__STATED_BESIDE_THE_SWEEP": (
+        "The trend is clean and must not read as reassurance. The arms are NOT exposed to the "
+        "premise together: the comparator carries the shape on ALL of itself, this programme only "
+        "on its non-cleared fraction, 1 - SHARE_OF_DOGS_THAT_CLEAR = 0.120, an asymmetry of 8.33x. "
+        "That asymmetry is the MECHANISM of the trend -- as k rises the comparator's early survival "
+        "rises a great deal and this programme's rises on a eighth of itself -- so the monotone "
+        "column is a statement about the exposure and not about the medicine. Both arms are now "
+        "driven by ONE shape argument so they move together as far as they are exposable; the "
+        "residue is stored as SHAPE_EXPOSURE_ASYMMETRY and is irreducible, because a cleared dog "
+        "has no survival curve to bend."),
+
+    "the_grade": "the shape is an ASSUMPTION (no source constrains it) swept over a stated prior; "
+                 "the medians under it are MEASURED; so every figure in the table inherits "
+                 "ASSUMPTION per rule 21(a) and is reported as a sensitivity, never as a verdict.",
+}
+
+
 def p76_the_cleared_share_is_a_cdf_in_closed_form(n_mc: int = 40_000, seed: int = 22) -> dict:
     """P76. The radiation term enters as a threshold, so the cleared share is a CDF in closed form.
 
@@ -7704,7 +7771,7 @@ def p66_the_residual_burden_is_no_longer_a_bare_assumption(n_mc: int = 200_000,
     # first version computed both sides at 48 days, which inflated BOTH and did not reproduce the
     # ledger's own stated 0.014-0.26 -- a contrast between my reconstruction and their figure is
     # not a contrast between the assumed and derived residual.
-    surv = r.uniform(48.0, 86.0, n_mc)
+    surv = r.uniform(*H.UNTREATED_MEDIAN_SURVIVAL_DAYS, n_mc)
     n_death = np.exp(r.uniform(np.log(1e10), np.log(3e11), n_mc))
     g_old = np.log(n_death / np.exp(r.uniform(np.log(10 ** lo_assumed),
                                              np.log(10 ** hi_assumed), n_mc))) / surv

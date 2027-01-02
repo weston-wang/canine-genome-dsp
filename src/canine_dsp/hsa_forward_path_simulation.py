@@ -23,6 +23,8 @@ from dataclasses import replace
 
 import numpy as np
 
+from .hsa_horizon import UNTREATED_MEDIAN_SURVIVAL_DAYS
+
 from .hsa_horizon import LOG_RESIDUAL_RANGE as _LOG_RESIDUAL_RANGE
 
 from . import hsa_scenarios as hs
@@ -35,7 +37,7 @@ def draw(n: int, seed: int = 31) -> dict:
     rng = np.random.default_rng(seed)
     keep = {k: np.empty(0) for k in ("growth", "burden", "detect", "one_cell")}
     while keep["growth"].size < n:
-        days = rng.uniform(48.0, 86.0, 4 * n)
+        days = rng.uniform(*UNTREATED_MEDIAN_SURVIVAL_DAYS, 4 * n)
         log_death = rng.uniform(10.0, 11.5, 4 * n)
         log_left = rng.uniform(*_LOG_RESIDUAL_RANGE, 4 * n)   # one definition, hsa_horizon
         g = (log_death - log_left) * np.log(10.0) / days

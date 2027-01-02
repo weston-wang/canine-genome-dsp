@@ -684,6 +684,14 @@ def verdict(n: int = 4000, seed: int = 41, robustness: bool = False) -> dict:
         "WHAT_WAS_RETIRED_AND_WHY": (
             "MORTALITY_CAP = 0.05 is retired as the gate, because a cap rejects a programme for the "
             "size of its trial. This is the replacement, and until now it reached no verdict."),
+        "WHICH_QUESTION_THIS_GATE_ANSWERS__AND_IT_IS_NOT_THE_BAR": (
+            "Whether the TREATMENT KILLS THE PATIENT -- 'the therapy cannot kill the patient', the "
+            "constraint Wes set on 2026-12-31. It is NOT the permanence bar and passing it is not "
+            "any kind of partial closure. A programme can pass this gate at every horizon and "
+            "remove nothing, because staying alive under treatment is holding, which earns nothing. "
+            "Stated because a survival gate sitting beside route verdicts reads like one of them."),
+        "the_comparator_shape_is_a_premise_not_a_quantity":
+            P.THE_COMPARATOR_SHAPE_IS_A_PREMISE_NOT_A_QUANTITY,
     }
 
     # THE GATE MUST REACH THE VERDICT, OR IT IS THE DEFECT IT EXISTS TO STOP. The uncalled-function
