@@ -8744,3 +8744,59 @@ an access fraction and must not be substituted for one**, which is the M.200 coi
 2016 in full (grade 3/4 rates by organ, since "no hematologic toxicity" is not a rate); Roth 2024 in full (which
 events were added, which decides the axis, and whether the null has a mechanism that would transfer to a lymphoid
 target); and the unsearched canine question -- any proteasome-inhibitor exposure in dogs, in any language.
+
+## M.207 -- MARIZOMIB READ IN FULL AND REFUSED: ITS ACCESS AND ITS HARM ARE THE SAME FACT
+
+PMID 38502052 / PMC11376448, doi 10.1093/neuonc/noae053, Roth et al., Neuro-Oncology 2024. EORTC 1709 / CCTG CE.8
+(MIRAGE), phase 3, 82 sites, 749 randomised. **Read in full, body and adverse-event table.** Stored as
+`lymphoma_marizomib_refused.py`, one guard. Row open at M.147, open now.
+
+**THE ATTRACTIVE PROPERTY IS REAL AND IS NOT WITHDRAWN.** The body states it: *"The hematological and biochemistry
+toxicity profiles were not different between the 2 treatment arms."* Table 2 bears it out -- blood and lymphatic
+grade 3/4 10.0% vs 9.4%, thrombocytopenia 4.9% vs 5.0%, platelet count decreased 3.2% vs 6.6% (**lower** in the
+marizomib arm). M.206's reason for pursuing this candidate was correct: marizomib genuinely spares MARROW, the
+axis this row carries at 1.200, and it is the only candidate this session that does.
+
+**THE REFUSAL, AND IT IS ARITHMETIC ON THE TABLE IN THE BODY.** Nervous system grade 3/4 **33.42% (124/371) vs
+20.17% (73/362)**, an excess of 0.1326 -> load **0.3977** on CNS_LOCAL. Psychiatric grade 3/4 **14.29% (53/371) vs
+2.76% (10/362)**, excess 0.1152 -> load 0.3457. Individual terms: ataxia grade 3 5.1% vs 0.3%; hallucination grade
+3/4 6.7% vs 0.3% and **grade >=1 41.0% vs 0.8%, a fiftyfold excess**; gait disturbance 27.0% vs 6.9%; confusional
+state 22.1% vs 8.8%. Eight died of adverse events against one, four of the eight neurological. Any grade 3/4 event
+67.4% vs 48.1%. **CNS_LOCAL already carries 0.700 on this row, and 0.700 + 0.3977 = 1.0977 -- it exceeds 1.0 on
+the nervous-system excess alone, before any derating and before the psychiatric excess** (both together: 1.4434).
+M.157 measured this axis 97% spent at the conservative quantile, where it refuses harder. **The refusal does not
+depend on which quantile is read**, which makes it a proof over a range rather than at a point.
+
+**THE PART THAT GENERALISES, AND THE AUTHORS SAY IT THEMSELVES, TWICE.** Results: *"exposure to marizomib was
+associated with more grade 3/4 adverse events, notably neurological and psychiatric disorders, providing further
+clinical evidence of blood-brain barrier penetration."* Discussion: *"the occurrence of CNS adverse events
+following marizomib administration suggests penetration of the drug to the brain."* **So the very measurement that
+qualified this agent for the row is the measurement that refuses it.** This is M.201's "price both or neither" in
+its strongest form yet -- not a coupling that has to be argued but one the trialists state as their own inference.
+**Cross-line consequence: on any line whose CNS_LOCAL axis is near-spent, brain penetration by a non-targeted
+small molecule is not a free property to search for. It arrives with its charge, and the stronger the evidence of
+penetration the larger the charge. Searching for "a drug that crosses" on such a row is searching for the thing
+that refuses it.**
+
+**THE NULL, AND WHY ITS STATED CAUSE TRAVELS FURTHER THAN THE NULL DOES.** 538 of 749 dead, median follow-up 29.1
+months, OS 16.5 vs 17.0 (HR 1.04, 95% CI 0.86-1.27, p=.64), PFS HR 0.97, MGMT-unmethylated HR 1.13, no subgroup
+effect, per-protocol identical. That is indirect here -- another tumour, another backbone -- **and the refusal
+above rests on the axis, not on this null.** But the authors' explanation is not tumour-specific: *"it is possible
+that the concentrations reached at the tumor site were insufficient to interfere with the enzymatic activities of
+the proteasome."* **That is penetration without target engagement at the tumour, measured at 749-patient scale**
+-- the M.200/M.201 lesson in human outcome data -- and their own prescription is rule 14's: *"phase 0 concepts in
+order to demonstrate sufficient drug delivery to the tumor site."* So Di 2016's 30% rat brain:blood and the monkey
+proteasome-inhibition figure may not be quoted as establishing kill at the tumour: the largest trial ever run on
+this compound says both held and the drug did nothing.
+
+**Rule 18(d), said rather than implied:** the adverse-event arithmetic was run; **no catalogue entry was created
+and no clearing run was done, because the axis arithmetic refuses the agent before any kill figure is reached**;
+and Di 2016 and Harrison 2016 were **not** read in full -- M.206 named both as owed, and they are no longer owed
+for this row, though the access figure would have to be read before this agent is considered on any row whose
+CNS_LOCAL axis has room.
+
+**A PROCESS DEFECT OF MINE, NOW THRICE IN ONE SESSION.** M.183, M.193 and this section each wrote a guard
+asserting a phrase that lives in the **constant's name** rather than in its value, and each failed on first run.
+The names here are deliberately long and declarative, which is what makes the phrase feel present when reading the
+module. The fix is always the same and is never to relax the guard. **A guard that reads its own variable name is
+checking the code it is written in, not the record it is meant to protect.**
