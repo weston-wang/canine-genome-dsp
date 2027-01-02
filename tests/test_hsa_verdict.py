@@ -3389,3 +3389,49 @@ def test_the_enzyme_track_carries_both_readings_and_the_conservative_one_is_zero
         "the stored column must be kept beside the conservative one; deleting it removes the "
         "comparison that shows what the premise is worth")
     assert "OPEN ON DELIVERY WITH ONE CLOSER" in settle["the_row_is_unmoved"]
+
+
+def test_no_stale_planting_artefact_is_committed_anywhere_in_the_source():
+    """P83(3). Every guard on this line is proved by planting a fault and checking it bites. That
+    discipline MUTATES SOURCE, and a run killed mid-way skips the restore -- leaving an artefact
+    indistinguishable from the defect the guard exists to find. Since this line commits with
+    `git add -A`, a stale plant would be committed and would acquire a provenance it never had.
+
+    Relayed from a line where exactly that happened: a killed run left `def summary(): return 1.0`
+    in a module, and the next run's census reported it as a genuine uncalled function.
+
+    This asserts the SHAPE rather than any particular planted value, because the values differ every
+    time: a zero-argument function whose entire body returns a bare constant, under the names this
+    line's censuses collide on. A real function of that shape would be indistinguishable from a stub
+    and should not exist either, so the check is meaningful even with no plant outstanding.
+    """
+    import ast
+    import pathlib
+
+    colliding_names = {"summary", "report", "table", "audit", "verdict", "census", "reading"}
+    constant_bodies = (ast.Constant,)
+    offenders = []
+
+    src = pathlib.Path(__file__).resolve().parents[1] / "src" / "canine_dsp"
+    for path in sorted(src.glob("*.py")):
+        tree = ast.parse(path.read_text(), filename=str(path))
+        for node in ast.walk(tree):
+            if not isinstance(node, ast.FunctionDef):
+                continue
+            if node.name not in colliding_names:
+                continue
+            takes_no_arguments = not (node.args.args or node.args.posonlyargs
+                                      or node.args.kwonlyargs or node.args.vararg
+                                      or node.args.kwarg)
+            body = node.body
+            returns_a_bare_constant = (
+                len(body) == 1
+                and isinstance(body[0], ast.Return)
+                and isinstance(body[0].value, constant_bodies))
+            if takes_no_arguments and returns_a_bare_constant:
+                offenders.append(f"{path.name}::{node.name} line {node.lineno}")
+
+    assert not offenders, (
+        "a zero-argument function returning a bare constant, under a name this line's censuses "
+        "collide on, is the signature of a planting stub left behind by an interrupted run: "
+        + "; ".join(offenders))

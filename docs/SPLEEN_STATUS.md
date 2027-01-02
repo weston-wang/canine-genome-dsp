@@ -10251,3 +10251,74 @@ passed a planted violation of the *stored* table documenting it, because nothing
 That is this line's recurring defect, a stored record graded against itself, inside a guard written
 the same hour. The guard now asserts the stored table agrees with the computation, and was re-proved
 to fail on the same plant.
+
+### P83. Three records owed, and one of them names what is *not* short on this row
+
+**1. The provenance sets the sign, not the biology.** Reached independently on two lines and confirmed
+from both, which is why it is one rule and not two results. The same question — may an oxygen-dependent
+agent be credited on top of a stored radiosensitivity? — gets **opposite** answers depending on where
+α and β were measured. From a dish under air (this line, Maeda 2016): **no**, the oxygen is already
+granted, so crediting an agent that supplies oxygen counts the same oxygen twice, and the ceiling is
+R ≤ 1; that is P36, and P79 found the agent's own clonogenic assay measures the zero directly. From an
+in vivo readout (the histiocyte line, settled 1 January across five functions): **yes, but only up to
+the zero-hypoxia reading**, because the figure already contains the oxygen state of the tumour it was
+read from. Both refusals are right and for opposite reasons, so the question to ask of any stored
+sensitivity is not whether the agent works but **what oxygen state is already inside its α and β** —
+rule 21(c)'s shape, one level down.
+
+**2. A class figure from a formulated product carries that formulation's selectivity, not the
+mechanism's.** Relayed with a worked instance: a clodronate-liposome anchor read as "depletes normal
+scavenger cells wherever they are" when its own abstract says it did *not* deplete microglia — sparing
+microglia is a property of the liposome's uptake, not of the target. Where it bites here is the half of
+the shelf **not** governed by the Kp,uu threshold: the liposomal and nanoparticle cytotoxics and the
+radioligand, because any harm or selectivity figure borrowed for those comes from a formulated product.
+The Kp,uu bounds themselves are safe, because a knockout factor measures the molecule. It adds a
+**fourth** bound to P80's counterweight, which already carried three: that "no histologic organ
+toxicity" result came from PSMA-aptamer doxorubicin *nanoparticles*, whose biodistribution is dominated
+by the reticuloendothelial system and the EPR effect rather than by the targeting ligand.
+
+**3. A self-testing check leaves artefacts if it dies halfway, and they are indistinguishable from what
+it exists to find.** Relayed after a killed run left a planted stub in a source file and the next run
+reported it as a genuine uncalled function. Every line now plants a fault to prove a guard can fail, and
+every line commits with `git add -A`, so a stale plant gets **committed** and acquires a provenance it
+never had. **Checked here and clean:** the four values planted this session are absent from the working
+tree *and* from this branch's committed history, and no bare stub exists under the names this line's
+censuses collide on. It held because every restore was verified by re-running the guard green and every
+plant was confirmed to have landed first — but that is a habit, not a check, so there is now a guard
+asserting the *shape* (a zero-argument function whose whole body returns a bare constant, under a
+colliding name). It was proved to fail on exactly the relayed case. Also adopted: **`git checkout --`
+is the right restore primitive, not `cp` from a backup** — it restores to the committed state and
+cannot itself go stale.
+
+### What is NOT short on the brain row
+
+Copied from the histiocyte line's brief, and it is the habit worth copying: **naming the terms that are
+not short so they are not searched again.** CLAUDE.md's failure mode 1 is re-raising settled work as a
+gap, and a list of non-gaps is the cheapest guard against it. Every entry is closed by a measurement, a
+derivation or a constraint, not by absence of demonstration, so none may be reported as open under any
+phrasing (rule 11).
+
+- **Mechanism differential** — measured and capped. R_mech = 1 + cycling share × 0.4, median 1.104,
+  maximum 1.221, from 31 measured cycling indices. Any replication-gated differential inherits the same
+  ceiling from the same measurements (P63(3)), which excludes that whole class by proof.
+- **The radiation ceiling** — a constraint, not a gap: kill < 240β/ln10 = 3.747 logs, fixed by brain
+  tolerance. A constraint has no missing number to find.
+- **Growth rates** — measured strata, medians 0.102 / 0.0505 / 0.0287 per day.
+- **Toxicity headroom on this row** — P62 settled it favourably: the dose-limiting organ is the organ
+  in the beam, and a whole-brain field holds no lung, oesophagus, gut or oral mucosa. This row is
+  **agent-limited, not budget-limited**, so an added agent clearing the mechanism bar is worth
+  something here, the opposite of a sibling row where an added agent makes things worse.
+- **Persistence** — swept, one day to 8.7 years, and route 2 is read in the verdict path rather than
+  merely computed (P81).
+- **Arrival of the sensitiser class** — established for the second candidate: a systemic dose moves the
+  histone mark in normal brain parenchyma with no tumour and no breach (P65, read in full).
+
+**The one short term is delivery** — the unbound partition ratio at the deposit. It has been the same
+one throughout, and the row reads open on delivery with one closer for exactly that reason.
+
+And the audit's one failing input is a **different object**: `standard_audit.failing()` returns exactly
+one item and it is not this row, but the residual burden after splenectomy, still graded
+FAILS_NO_BASIS. P70 established it *is* derivable and derived it; the stored range was never replaced,
+because five modules read it and moving it moves every stored figure. So that item is known, bounded
+work rather than a search, and keeping a graded-input failure separate from an open route is the
+distinction this entry preserves.

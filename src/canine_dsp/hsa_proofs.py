@@ -9622,3 +9622,105 @@ THE_MIRRORED_BRACKET = {
         "sampling question arises. See p76_the_cleared_share_is_a_cdf_in_closed_form."
     ),
 }
+
+
+# =============================================================================================
+# P83. THREE RECORDS OWED, AND ONE OF THEM NAMES WHAT IS *NOT* SHORT ON THIS ROW.
+# =============================================================================================
+# (1) THE PROVENANCE SETS THE SIGN, NOT THE BIOLOGY. Reached independently on two lines and
+#     confirmed from both, which is why it is a rule and not two results. The SAME question --
+#     may an oxygen-dependent agent be credited on top of a stored radiosensitivity? -- gets
+#     OPPOSITE answers depending on where alpha and beta were measured:
+#       * FROM A DISH UNDER AIR (this line, Maeda 2016): the oxygen is ALREADY GRANTED, so
+#         crediting an agent that supplies oxygen counts the same oxygen twice. Ceiling R <= 1.
+#         That is P36, and P79 showed the agent's OWN clonogenic assay measures it directly.
+#       * FROM AN IN VIVO READOUT (the histiocyte line, settled 2027-01-01 across five functions):
+#         the figure already contains the oxygen state OF THE TUMOUR IT WAS READ FROM, so a
+#         sensitiser's ceiling there is the ZERO-HYPOXIA reading -- it may be credited, but only up
+#         to removing all the hypoxia that figure already embeds.
+#     BOTH REFUSALS ARE RIGHT AND FOR OPPOSITE REASONS. So the question to ask of any stored
+#     sensitivity, on any line, is not "does this agent work" but "WHAT OXYGEN STATE IS ALREADY
+#     INSIDE MY ALPHA AND BETA". Same shape as rule 21(c): ask what a figure already contains
+#     before multiplying something onto it.
+#
+# (2) A CLASS FIGURE FROM A FORMULATED PRODUCT CARRIES THAT FORMULATION'S SELECTIVITY, NOT THE
+#     MECHANISM'S. Relayed with a worked instance: a clodronate-liposome anchor read as "depletes
+#     normal scavenger cells wherever they are" when its own abstract says it did NOT deplete
+#     microglia -- sparing microglia is a property of the LIPOSOME'S UPTAKE, not of the target.
+#     WHERE IT BITES HERE, and the relay identified the right half of the shelf: the agents NOT
+#     governed by the Kp,uu threshold -- the liposomal and nanoparticle cytotoxics and the
+#     radioligand -- because any harm or selectivity figure borrowed for those comes from a
+#     formulated product. The Kp,uu bounds themselves are safe, because a knockout factor measures
+#     the molecule. IT ADDS A FOURTH BOUND TO P80's COUNTERWEIGHT, which already carried three: the
+#     "no histologic organ toxicity" result came from PSMA-APTAMER DOXORUBICIN NANOPARTICLES, and a
+#     nanoparticle's biodistribution is dominated by the reticuloendothelial system and the EPR
+#     effect rather than by its targeting ligand, so it says little about a small-molecule or
+#     antibody radioconjugate against the same antigen. Same direction as the other three.
+#
+# (3) A SELF-TESTING CHECK LEAVES ARTEFACTS IF IT DIES HALFWAY, AND THEY ARE INDISTINGUISHABLE FROM
+#     WHAT IT EXISTS TO FIND. Relayed after a killed run left a planted stub in a source file and
+#     the next run reported it as a genuine uncalled function. Every line now plants a fault to
+#     prove a guard can fail, and every line commits with `git add -A`, so a stale plant gets
+#     COMMITTED and acquires a provenance it never had. CHECKED HERE AND CLEAN: the four values
+#     planted this session are absent from the working tree AND from this branch's committed
+#     history, and no bare stub returning a constant exists under the names this line's censuses
+#     collide on. It held because every restore was verified by RE-RUNNING THE GUARD GREEN and
+#     every plant was confirmed to have LANDED first -- but that is a habit, not a check, so the
+#     guard below makes it one.
+THE_PROVENANCE_SETS_THE_SIGN = {
+    "the_question": "may an oxygen-dependent agent be credited on top of a stored radiosensitivity?",
+    "from_a_dish_under_air": (
+        "NO, and the ceiling is R <= 1 exactly: the oxygen is already granted, so crediting an agent "
+        "that supplies oxygen counts the same oxygen twice. This line, Maeda 2016, under air. P36, "
+        "and P79 found the agent's own clonogenic assay measures the zero directly."),
+    "from_an_in_vivo_readout": (
+        "YES, but only up to the ZERO-HYPOXIA reading: the figure already contains the oxygen state "
+        "of the tumour it was read from, so that state is the ceiling. Settled on the histiocyte "
+        "line 2027-01-01 across five functions."),
+    "the_rule": (
+        "BOTH REFUSALS ARE RIGHT AND FOR OPPOSITE REASONS, so this is one rule rather than two "
+        "results. The question to ask of any stored sensitivity is not whether the agent works but "
+        "WHAT OXYGEN STATE IS ALREADY INSIDE ITS ALPHA AND BETA. Rule 21(c)'s shape: ask what a "
+        "figure already contains before multiplying something onto it."),
+}
+
+WHAT_IS_NOT_SHORT_ON_THE_BRAIN_ROW = {
+    "why_this_list_exists": (
+        "copied from the histiocyte line's brief, and it is the habit worth copying: NAMING THE "
+        "TERMS THAT ARE NOT SHORT SO THEY ARE NOT SEARCHED AGAIN. CLAUDE.md's failure mode 1 is "
+        "re-raising settled work as a gap, and a list of non-gaps is the cheapest guard against it. "
+        "Every entry below is closed by a measurement, a derivation or a constraint, NOT by absence "
+        "of demonstration, so none may be reported as open under any phrasing (rule 11)."),
+    "NOT_SHORT__mechanism_differential": (
+        "MEASURED and capped. R_mech = 1 + cycling share x 0.4, median 1.104 and maximum 1.221, from "
+        "31 measured cycling indices. Any replication-gated differential inherits this same ceiling "
+        "from the same measurements (P63(3)), which is what excludes that whole class BY PROOF."),
+    "NOT_SHORT__the_radiation_ceiling": (
+        "a CONSTRAINT, not a gap: kill < 240 beta / ln 10 = 3.747 logs, fixed by the brain's "
+        "tolerance. A constraint has no missing number to find."),
+    "NOT_SHORT__growth_rates": "MEASURED strata, medians 0.102 / 0.0505 / 0.0287 per day.",
+    "NOT_SHORT__toxicity_headroom_on_this_row": (
+        "P62 settled it and in the favourable direction: the dose-limiting organ is the organ in the "
+        "beam, and a whole-brain field holds no lung, oesophagus, gut or oral mucosa. THIS ROW IS "
+        "AGENT-LIMITED, NOT BUDGET-LIMITED, so an added agent that clears the mechanism bar is worth "
+        "something here -- the opposite of a sibling row where an added agent makes things worse."),
+    "NOT_SHORT__persistence": (
+        "SWEPT, one day to 8.7 years (0.188-0.865), the second-widest swept assumption on the line, "
+        "and route 2 is read in the verdict path rather than merely computed (P81)."),
+    "NOT_SHORT__arrival_of_the_sensitiser_class": (
+        "ESTABLISHED for the second candidate: a systemic dose moves the histone mark in NORMAL "
+        "BRAIN PARENCHYMA with no tumour and no breach (P65, read in full). Arrival is not what "
+        "holds this row."),
+    "THE_ONE_SHORT_TERM": (
+        "DELIVERY -- the unbound partition ratio at the deposit (Kp,uu). That is the single open "
+        "quantity, it has been the same one throughout, and the row's verdict is OPEN ON DELIVERY "
+        "WITH ONE CLOSER for exactly that reason."),
+    "and_the_audit_s_one_failing_input_is_a_DIFFERENT_object": (
+        "standard_audit.failing() returns exactly one item and it is NOT this row: it is the "
+        "residual burden after splenectomy (hsa_horizon.LOG_RESIDUAL_RANGE, log-uniform 6.0-9.5), "
+        "still graded FAILS_NO_BASIS. P70 established that it IS derivable and derived it; the "
+        "STORED RANGE WAS NEVER REPLACED, because five modules read it and moving it moves every "
+        "stored figure. So that item is KNOWN, BOUNDED WORK rather than a search, and keeping a "
+        "graded-input failure separate from an open ROUTE is the distinction this entry exists to "
+        "preserve."),
+}

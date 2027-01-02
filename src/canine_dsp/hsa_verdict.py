@@ -820,6 +820,10 @@ def verdict(n: int = 4000, seed: int = 41, robustness: bool = False) -> dict:
     # same computing-is-not-storing shape as the snapshot restore on the brain row. THIRD INSTANCE
     # ON THIS BRANCH. A local name that shares a proof's name is not that proof's output.
     out["corner"]["the_licensed_canine_radiosensitiser"] = P.THE_LICENSED_CANINE_RADIOSENSITISER
+    # P83, 2027-01-02. The provenance rule generalises P36 and P79 rather than repeating them, and
+    # the not-short list is the guard against CLAUDE.md failure mode 1: re-raising settled work.
+    out["corner"]["the_provenance_sets_the_sign"] = P.THE_PROVENANCE_SETS_THE_SIGN
+    out["what_is_not_short_on_the_brain_row"] = P.WHAT_IS_NOT_SHORT_ON_THE_BRAIN_ROW
     # P81, 2027-01-02. The vaccine is one of the four outcome-calibrated systemic agents, so what
     # its number is and is not reaches every stratum's closure. Surfaced here rather than left in
     # hsa_holding_and_clearing, because this session has already found three figures computed and
