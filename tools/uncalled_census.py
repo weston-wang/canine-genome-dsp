@@ -182,6 +182,7 @@ _M146_GUARD = (
 )
 
 DECLARED = {
+    "the_pointer_is_wrong_the_figure_is_conservative_and_the_tail_is_flat": _M146_GUARD,
     "the_uncharged_procedure_makes_the_threshold_an_underestimate": _M146_GUARD,
     "the_withdrawal_stands_and_the_inequality_is_not_read_as_a_closure": _M146_GUARD,
     "the_proxy_is_measured_and_is_refused_on_compartment_not_on_absence": _M146_GUARD,

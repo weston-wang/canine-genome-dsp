@@ -177,7 +177,7 @@ def universe_agents(compartment: str, immunophenotype: str) -> tuple:
             antigen_targets=(), vulnerable_to=frozenset({"antigen_presentation"}),
             evidence="DOG: 300 DLBCL dogs (148 chemotherapy-only controls), median LSS 413 vs 165 d, 3-year survival 10% vs 8% (the tail is flat), no "
                      "adverse events in 300 dogs (PMID 31174615); RCT n=19 TTP 304 vs 41 d (PMID 24300788).",
-            potency_evidence=("OUTCOME (PMID 24300788 for the ratio, PMID 31174615 for the larger cohort; section M.54 puts the "
+            potency_evidence=("OUTCOME (PMID 31174615 for the ratio 2.55 AND for the larger cohort; M.197 corrected this string, which named PMID 24300788 for the ratio -- that RCT reports 304 vs 41 d, a ratio of 7.41, so it cannot be the source of 2.55, and its control arm is compromised on its own authors' account; the smaller 300-dog figure is the conservative and correct one and must NOT be replaced by 7.41; section M.54 puts the "
                               "pointer in the field that carries the figure rather than in the neighbouring one): "
                               "k = g(1 - 1/2.55) = %.3f/day from the TTP ratio; control arms are weak "
                               "(median TTP 98 d vs ~176-244 d for contemporary CHOP) so this OVERSTATES. Treated as "

@@ -8351,3 +8351,47 @@ than a printed cap. That is where an uncharged procedure shows up. **Not checked
 for checked.
 
 **Row state: B CNS open at M.147, open now.**
+
+## M.197 — auditing the figure M.195's threshold rests on: a wrong pointer, an unwritten convention, and a finding the store already held
+
+**(a) A wrong pointer carrying a right number** — the defect class the project instructions name expressly. The
+inline comment says `APAVAC_TTP_RATIO = 2.55` is from PMID 31174615 (300 dogs, retrospective); the entry's
+`potency_evidence` said "PMID 24300788 **for the ratio**". The arithmetic settles it: the RCT reports TTP 304 vs 41
+days, a ratio of **7.41**, and the 300-dog study reports median LSS 413 vs 165, a ratio of **2.50**. The stored
+2.55 is the 300-dog figure and cannot be the RCT's, so `potency_evidence` named the wrong paper. **Corrected in the
+store, and the control requirement is unchanged at 0.14659** — which confirms it was a pointer defect, not a figure
+defect.
+
+And the figure is not merely right but the **conservative** choice: `outcome_kill(2.55)` = 0.05489/day against
+`outcome_kill(7.41)` = 0.07811/day, so the RCT's ratio would give a 42% larger kill and a lower threshold. The store
+took the smaller one, correctly, for the reason M.195 found independently — the RCT's control arm is compromised on
+its own authors' account. **The corrected string says in terms that fixing the pointer is not licence to substitute
+7.41.**
+
+**(b) M.158's saving convention is unwritten here.** M.158 found this line's CAR-T outcome rate safe *because* its
+entry records the compartment it was read in ("0.12/day … at CSF access 1.0"), and said plainly that an outcome rate
+with no compartment stated is the dangerous form. `outcome_kill()` grades itself OUTCOME and states its derivation
+but **names no compartment**. On substance it is not double-counted — the TTP ratio comes from multicentric systemic
+disease, the systemic entry takes access 1.0 and the CNS entry the brain figure, which is a genuine change of
+compartment. The substance is right and the convention is missing; recorded as such, because the convention exists
+to stop a *later* pass double-discounting.
+
+**The histiocyte line's reciprocal warning, applied to the pending fix.** Their point: where a quantity serves two
+jobs reciprocally — divided on one side, multiplied on the other — the two cannot disagree, and sweeping them as two
+unknowns double-counts one; check the *sign* of the coupling before treating a two-jobs finding as transferable.
+Access today appears in exactly one place, as a linear multiplier on the finished rate (M.161 verified
+`hcq_transfer()` passes no access argument). **So the access-inside-the-law fix must REPLACE that multiplier, not
+compose with it.** Adding access inside the derivation while leaving the outside multiplier would apply it twice,
+and the result would look like a plausible smaller number rather than an error. Named before the edit.
+
+**(c) The third thing in this stretch the record already held, and it refutes M.193's whole errand.** The agent's
+own evidence string reads: *"300 DLBCL dogs (148 chemotherapy-only controls), median LSS 413 vs 165 d, **3-year
+survival 10% vs 8% (the tail is flat)**"*. A flat survival tail is the clearing-versus-holding distinction measured
+in 300 dogs — the vaccine moves the median and barely moves the fraction alive at three years. Under rule 17 that is
+holding, and holding earns nothing. M.193 went chasing the Marconato molecular remissions as evidence of cure while
+**the larger cohort from the same group already said the cured fraction barely moves**, sitting in the agent's own
+evidence field. That is the third after M.129's question and M.131's derivation. It does not refute the class and
+does not change M.195's threshold, which is a statement about access; it removes the reason M.193 had for thinking
+a vaccine might clear.
+
+**Row state: B CNS open at M.147, open now.**
