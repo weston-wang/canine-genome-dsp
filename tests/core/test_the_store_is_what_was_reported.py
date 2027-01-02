@@ -6568,3 +6568,34 @@ def test_the_division_gate_is_a_field_default_so_gated_is_the_unwritten_state():
         "the flag would credit an in-hand row with forward arithmetic -- the same track mix "
         "the companion guard withdraws"
     )
+
+
+def test_the_lineage_axis_carries_a_ceiling_that_no_better_potency_overturns():
+    """The refusal-shaped part must rest on an ORDERING, not on any figure.
+
+    If a later session ever writes a measured potency for this agent, the ceiling still holds,
+    because it says the dose a closure needs lies above the dose the selectivity was measured
+    at. This guard pins that reasoning and the evidence state that stops it being a refusal.
+    """
+    from canine_dsp.core import the_verdicts_as_theorems as thm, catalogue as cat
+    out = thm.the_lineage_axis_selectivity_belongs_to_the_concentration_and_not_to_the_target()
+    doc = " ".join(
+        (thm.the_lineage_axis_selectivity_belongs_to_the_concentration_and_not_to_the_target.__doc__ or "").split()
+    )
+    assert "ABSTRACT ONLY" in doc, (
+        "the evidence state must stay visible: on abstracts this BOUNDS the axis and does not "
+        "rule it out, which is the difference between a ceiling and a refusal here"
+    )
+    assert "LEFT UNCHANGED" in doc, (
+        "the stored potency is not altered in either direction -- lowering it would rule an "
+        "agent out on an abstract, raising it would be tuning"
+    )
+    csf = next(a for a in cat.agents_in(cat.LOCAL) if "CSF1R" in a.name)
+    assert csf.potency == 0.2, (
+        "if this figure ever moves, the theorem's 'left unchanged' clause is false and the "
+        "whole entry must be re-read rather than kept"
+    )
+    assert "the two sources disagree" in out, (
+        "the disagreement is the finding and must not be collapsed to whichever source a later "
+        "session read first"
+    )

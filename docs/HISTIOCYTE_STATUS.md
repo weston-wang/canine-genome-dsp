@@ -13695,3 +13695,65 @@ answer with no depot at all**.
    resolve regional differences.
 
 Theorems 154, live claims 508. Brain tissue and the spine both open.
+
+## 2027-01-03 11:50 — THE LINEAGE AXIS'S SELECTIVITY BELONGS TO THE CONCENTRATION, NOT TO THE TARGET
+
+The killing half of the forward lineage route, and its ceiling turns out to be structural.
+
+**The mechanism is confirmed.** According to PubMed, PLX5622 "specifically eliminated microglia in murine
+retinae and optic nerves with high efficiency" and "eliminated virtually all microglia from the visual
+system" (PMID 28539419, [DOI](https://doi.org/10.1523/JNEUROSCI.0584-17.2017)). Microglia in an adult CNS
+are tissue-resident and largely quiescent, so **survival-signal withdrawal kills a cell that is not
+dividing** — which is what a survival dependency means, and the opposite of a division gate. Nothing moves
+on the in-hand track: that agent is `obtainable=False`.
+
+**Then the selectivity question, and two sources disagree on it.**
+
+- PMID 28539419: microglia eliminated "whereas **macrophages were spared**".
+- PMID 32475344 ([DOI](https://doi.org/10.1186/s12974-020-01832-2)): "Chronic administration of PLX5622 in
+  mice and administration of diphtheria toxin to knock-in rats **depleted microglia and peripheral tissue
+  macrophages**."
+
+**The disagreement is the finding, because it would have decided this row either way and in opposite
+directions.** If macrophages are spared, the forward agent's harm lands on the one CNS population this line
+has already recorded as irreplaceable while sparing the lineage the tumour most resembles — selectivity
+inverted, the worst available arrangement. If macrophages are depleted, the tumour lineage is reached and
+the harm is broader. A line that had read only the first paper would have refused the axis; one that had
+read only the second would have scored it.
+
+**The measured resolution is neither: selectivity in this class is a property of concentration and of the
+compound.** PMID 31029597 ([DOI](https://doi.org/10.1016/j.expneurol.2019.04.011)), titled
+"Concentration-dependent effects of CSF1R inhibitors on oligodendrocyte progenitor cells": high doses of
+PLX5622 and PLX3397 reduce OPC number in culture and ex vivo, **low doses of PLX5622 do not**, PLX3397
+causes significant OPC loss after 7 days "despite only modest microglia depletion", and the depletion
+kinetics differ between the two compounds. The two earlier reports are not in conflict — one is acute and
+in the visual system, the other chronic and oral — **and the spared population moves with dose and
+duration.**
+
+**Third appearance on this branch of one cause.** A liposome's selectivity is its formulation's rather than
+its target's; concentration decides which probe bites among lysosomotropic cations; and now a kinase
+inhibitor's lineage selectivity is its concentration's. Not a coincidence and not three facts — **one
+property of this kind of argument.**
+
+### The ceiling that follows, which is the form this project asks for first
+
+Depleting a normal, non-expanding, growth-factor-dependent population is the easiest thing this class does.
+Clearing a tumour of the same lineage at 0.02441 logs/day sustained over 278 days requires more. **So the
+dose a closure needs lies above the dose at which the selectivity was measured, and the selectivity is the
+quantity that degrades with dose.** No better potency figure overturns that, because a larger potency is
+reached by a larger dose, which is the variable that removes the sparing. It follows from an ordering
+rather than from a value. The off-target population named at the high dose is the oligodendrocyte
+progenitor, whose loss is a demyelination risk charged to CNS_LOCAL — where radiation already holds 0.80.
+
+### What is and is not concluded
+
+All three papers are **abstract only** (PMC served no full text for PMID 28539419), so under this project's
+rule **nothing here rules the axis out**, and the forward entry keeps its place with its reason. What is
+recorded is a **bound**: the axis may not be scored at a potency taken from a depletion experiment, because
+depletion of a normal dependent population and clearance of a transformed one are different quantities at
+different doses. The stored potency of 0.20/day has no measurement behind it in this disease in any
+language searched — English and Japanese, and the canine histiocytic sarcoma search returns zero — and it
+is **left unchanged**, because writing a lower one from these abstracts would rule an agent out on an
+abstract and writing a higher one would be tuning.
+
+Theorems 155, live claims 519. Brain tissue and the spine both open.

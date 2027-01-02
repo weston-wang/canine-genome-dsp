@@ -7824,8 +7824,8 @@ def the_interstitial_route_scored_against_brain_tissue() -> dict:
 #: 100 rather than 99 because the census function below is itself one of them, and it is reached.
 #: That is the only legitimate reason this number moves; every other movement means a proposition
 #: was added or lost and the census must be re-run rather than the constant edited.
-PUBLIC_THEOREMS = 154
-THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 154
+PUBLIC_THEOREMS = 155
+THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 155
 THEOREMS_STILL_OWED_A_CONSUMER = 0
 
 
@@ -11720,6 +11720,82 @@ def the_route_figure_mixed_the_two_tracks_and_the_gate_flag_is_a_dataclass_defau
         "what the ASO paper does not supply": "any kill; MALAT1 is a surrogate chosen for being everywhere",
         "the charge it adds": "lumbar catheter misplaced into the epidural space in 3 of 4 animals",
         "verdict": "OPEN -- and short by a factor, not by a margin",
+    }
+
+
+def the_lineage_axis_selectivity_belongs_to_the_concentration_and_not_to_the_target():
+    """THE KILLING HALF OF THE FORWARD LINEAGE ROUTE, AND ITS CEILING IS STRUCTURAL.
+
+    The preceding theorem established that the CSF1R inhibitor's division_gated flag is the
+    dataclass default while its own note says it removes a survival input. THE MECHANISM IS
+    CONFIRMED: PLX5622 "specifically eliminated microglia in murine retinae and optic nerves
+    with high efficiency" and "eliminated virtually all microglia from the visual system"
+    (PMID 28539419, DOI 10.1523/JNEUROSCI.0584-17.2017). Microglia in an adult CNS are
+    tissue-resident and largely quiescent, SO SURVIVAL-SIGNAL WITHDRAWAL KILLS A CELL THAT IS
+    NOT DIVIDING, which is what a survival dependency means and the opposite of a division
+    gate. Nothing moves on the in-hand track: that agent is obtainable=False.
+
+    THEN THE SELECTIVITY QUESTION, AND TWO SOURCES DISAGREE ON IT.
+      -- PMID 28539419 (above): microglia eliminated "whereas MACROPHAGES WERE SPARED".
+      -- PMID 32475344, DOI 10.1186/s12974-020-01832-2: "Chronic administration of PLX5622 in
+         mice and administration of diphtheria toxin to knock-in rats DEPLETED MICROGLIA AND
+         PERIPHERAL TISSUE MACROPHAGES."
+    *** THE DISAGREEMENT IS THE FINDING, BECAUSE IT WOULD HAVE DECIDED THIS ROW EITHER WAY AND
+    IN OPPOSITE DIRECTIONS. If macrophages are spared, the forward agent's harm lands on the
+    one CNS population this line has already recorded as IRREPLACEABLE while sparing the
+    lineage the tumour most resembles -- selectivity inverted, the worst available arrangement.
+    If macrophages are depleted, the tumour lineage is reached and the harm is broader. A line
+    that had read only the first paper would have refused the axis; one that had read only the
+    second would have scored it. ***
+
+    THE RESOLUTION IS MEASURED AND IT IS NEITHER: SELECTIVITY IN THIS CLASS IS A PROPERTY OF
+    CONCENTRATION AND OF THE COMPOUND. PMID 31029597, DOI 10.1016/j.expneurol.2019.04.011,
+    titled "Concentration-dependent effects of CSF1R inhibitors on oligodendrocyte progenitor
+    cells": high doses of PLX5622 and PLX3397 reduce OPC number in culture and ex vivo; LOW
+    doses of PLX5622 do not; PLX3397 causes significant OPC loss after 7 days "DESPITE ONLY
+    MODEST MICROGLIA DEPLETION"; and the depletion kinetics differ between the two compounds.
+    *** THE TWO REPORTS ARE NOT IN CONFLICT -- ONE IS ACUTE AND IN THE VISUAL SYSTEM, THE OTHER
+    CHRONIC AND ORAL, AND THE SPARED POPULATION MOVES WITH DOSE AND DURATION. Third appearance
+    on this branch of the same cause: a liposome's selectivity is its formulation's rather than
+    its target's; concentration decides which probe bites among lysosomotropic cations; and now
+    a kinase inhibitor's lineage selectivity is its concentration's. NOT A COINCIDENCE AND NOT
+    THREE FACTS -- ONE PROPERTY OF THIS KIND OF ARGUMENT. ***
+
+    AND THE CEILING THAT FOLLOWS IS THE FORM THIS PROJECT ASKS FOR FIRST, because it follows
+    from an ordering rather than from a value. *** DEPLETING A NORMAL, NON-EXPANDING,
+    GROWTH-FACTOR-DEPENDENT POPULATION IS THE EASIEST THING THIS CLASS DOES. CLEARING A TUMOUR
+    OF THE SAME LINEAGE AT 0.02441 LOGS/DAY SUSTAINED OVER 278 DAYS REQUIRES MORE. SO THE DOSE
+    A CLOSURE NEEDS LIES ABOVE THE DOSE AT WHICH THE SELECTIVITY WAS MEASURED, AND THE
+    SELECTIVITY IS THE QUANTITY THAT DEGRADES WITH DOSE. No better potency figure overturns
+    that, because a larger potency is reached by a larger dose, which is the variable that
+    removes the sparing. *** The off-target population named at the high dose is the
+    oligodendrocyte progenitor, whose loss is a demyelination risk charged to CNS_LOCAL, where
+    radiation already holds 0.80.
+
+    WHAT IS AND IS NOT CONCLUDED. All three papers are ABSTRACT ONLY -- PMC served no full text
+    for PMID 28539419 and the other two were read at their abstracts -- so under this project's
+    rule NOTHING HERE RULES THE AXIS OUT and the forward entry stays on the forward list with
+    its reason. What is recorded is a BOUND: the axis may not be scored at a potency taken from
+    a depletion experiment, because depletion of a normal dependent population and clearance of
+    a transformed one are different quantities at different doses. The stored potency of 0.20
+    per day has no measurement behind it in this disease in any language searched (English and
+    Japanese; the canine histiocytic sarcoma search returns zero), and it is LEFT UNCHANGED,
+    because writing a lower one from these abstracts would rule an agent out on an abstract and
+    writing a higher one would be tuning.
+    """
+    return {
+        "mechanism confirmed": "PLX5622 eliminates virtually all microglia, which are quiescent and resident",
+        "so the gate flag is wrong": "survival-signal withdrawal kills a non-dividing cell",
+        "but nothing moves": "the agent is obtainable=False and stays on the forward track",
+        "the two sources disagree": "macrophages SPARED in the acute visual-system report, DEPLETED under chronic oral dosing",
+        "why the disagreement decides the row": "sparing inverts selectivity onto the irreplaceable population",
+        "the measured resolution": "selectivity is concentration- and compound-dependent, not a property of the target",
+        "third instance of one cause": "formulation, then concentration among cations, now concentration in a kinase class",
+        "the structural ceiling": "the dose a closure needs is above the dose the sparing was measured at",
+        "the off-target at that dose": "oligodendrocyte progenitors, a demyelination risk on an axis radiation holds at 0.80",
+        "evidence state": "all three abstract only, so the axis is BOUNDED and not ruled out",
+        "the stored potency": "0.20/day, unmeasured in this disease, LEFT UNCHANGED in both directions",
+        "verdict": "OPEN -- the forward lineage route keeps its place and gains a ceiling",
     }
 
 
