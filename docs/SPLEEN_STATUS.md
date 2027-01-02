@@ -10850,3 +10850,97 @@ one again, against the programme, so it was applied at once. **The stored entry 
 rather than the correction being recorded only here, which is the computing-is-not-storing defect this
 line has hit four times. **Entry state: UNSCORED with a third refusal leg, nothing credited. Row
 state: open on delivery with one closer, open before and open now.**
+
+## PAUSED 2027-01-02 by Wes. Resume point for this line
+
+Wes: *"pause lymph and spleen. focus on histiocyte, i need this last thing resolved"*, then *"Pause this
+cleanly so I can resume later"*. Nothing is mid-edit; the working tree is clean and everything computed is
+pushed. **Row state at the pause: open on delivery with one closer — open before, open now.** Four CNS cells
+(routes 4, 8-CNS, 12b-CNS, 14) still have no closer on the current basis (P87).
+
+### What is owed before anything in P90–P93 is called final
+
+**No full suite has completed over any state containing P90.** Three runs were started and none finished: the
+P90 and P92 runs I stopped deliberately rather than grade a state I was about to supersede (Wes, earlier:
+*"I don't get what you are running everytime for the 'suite', focus on closing the escape"*), and the run over
+`0ab61c0` **reached 88% with zero failures and was then killed when the container restarted**, not by a test.
+So the evidence is "88% of 1,711 passing, no failures observed" and **not** a green suite. Targeted runs over
+the final state are green, and eleven planted violations were each verified to land and fail. **First step on
+resume: `nohup env PYTHONPATH=src python3 -m pytest tests/ -q -p no:randomly`.** Note `test_hsa_verdict.py`
+alone takes about 19 minutes, so a 15-minute cap kills it (that happened once, exit 143).
+
+### P94, reached and NOT applied. The draft exists only as prose here
+
+Reached from a relayed probe after P90 made a multiplier scorable: **the favourable half gets found first
+because a sensitiser is something you go looking for and an antagonism is something you stumble on.** Rule 1
+falsified half the probe — `hsa_optimize.WHERE_A_RICHER_MODEL_WOULD_OVERBUILD` already names this interaction
+("a brake that stops cells cycling blunts a cytotoxic that kills cycling cells") and the pairwise interaction
+**is** swept, fully redundant to fully independent. What survived is narrower and worse, and is internal
+arithmetic needing no paper:
+
+1. **The swept interval's floor is the best single agent.** The rule is
+   `k = max(kills) + rule * (sum(kills) - max(kills))` with `rule` in [0, 1], so `k` ranges over
+   `[max(kills), sum(kills)]`. An antagonism is `k < max(kills)`, which **no value of the rule can produce**.
+   "Fully redundant" means the agents *overlap*; antagonism means the second *subtracts*. **A sweep is only as
+   honest as its worst end, and a range whose floor is "no interaction helps" is not a range over
+   interactions.**
+2. **The named antagonism is implemented in its favourable half only.** In `_worst_margin` the brake enters
+   exactly once, as `growth = 1.0 - BRAKE_ARREST * min(1, (y_brake*365)/REQUIRED_DAYS)` with `BRAKE_ARREST`
+   0.59, while `kills = [act, epi, rad]` carry **no `y_brake` dependence at all**. So the brake is credited for
+   slowing the tumour and never charged for blunting the cycling-dependent kills — one interaction, favourable
+   sign kept, unfavourable dropped, inside one function. The record's *"that belongs in the model as the
+   cycling fraction"* is an **intention**: the cycling fraction appears nowhere in that function. Rule 20's
+   "writing the guard is not running the guard", one level down and inside the arithmetic.
+3. **Scoped agent by agent, because a blanket haircut would overstate it threefold.** The alpha radioligand
+   inherits nothing from a replication or repair ceiling (which is why P63(3) could not exclude it as it did
+   the other classes), and the macrophage activator is immune and separately phi-gated (P90(2)). **The
+   epigenetic term is the cycling-dependent one** — P88 established why: PARP-inhibitor lethality is executed
+   at the replication fork. One of three terms, not three.
+4. Class-level corroboration in the right direction, **deliberately not load-bearing** because the finding
+   above is internal: per PubMed, Aristizabal Prada 2018, *Neuroendocrinology* 106(1):58-73, PMID 28226315,
+   doi 10.1159/000463386 — a CDK4/6 inhibitor "exhibited antagonizing effects with 5-fluorouracil, protecting
+   NET cells from DNA-damaging chemotherapy by blocking PARP cleavage". Wrong tumour, wrong pair,
+   ABSTRACT_ONLY, so it transfers as a direction and not a value.
+
+**Not claimed:** no row re-graded, no margin restated, magnitude not asserted. Implementing it means coupling
+the cycling-dependent kill to the brake's arrest and **sweeping** the coupling, not picking a value — and
+`CYCLING_SHARE_MEASURED` is the wrong input for it, because that share is measured in **untreated** tumour and
+a brake is exactly what takes the tumour out of that state.
+
+### P95, the census behind P94, reached and NOT applied — and it amends P92
+
+Censusing every multiplicative interaction factor on this line found **roughly thirty, and essentially all of
+them are drawn from `[1.0, x]` with a floor of exactly 1.0**. That single shape has **two opposite signs**, and
+a line that finds only one half misstates which direction it needs correcting in:
+
+- On a **benefit** read as a ceiling, a floor of 1.0 means "no gain" and is the correct conservative treatment
+  — one site says so in terms ("class anchor as a CEILING; 1 = no gain"). **Not a defect.**
+- On a **physically two-sided interaction** it is a restriction. The toxicity `synergy = rng.uniform(1.0, 2.0)`
+  in `hsa_horizon.cumulative_toxicity` and `hsa_toxicity.phase_load` **cannot express a sub-additive
+  (protective) interaction**, which is routine in oncology. So **any refusal computed on it is an upper bound
+  on the harm, and a refusal may be too strict.**
+
+**This amends P92 and runs against my own framing there.** P92 reported that the optimiser prices marrow more
+cheaply than the gate, which is accurate as a *disagreement* — but P92 implied the gate is the reference the
+optimiser should match. **The gate is itself one-sided.** The honest statement is that both layers are
+one-sided in opposite directions: the selector sits at a single point (independence) with no range at all, and
+the gate's range cannot go below independence. The repair is to sweep the interaction on **both** sides in
+**both** layers, not to copy one layer's assumption into the other. P92's computed figures stand; its framing
+of which layer is wrong does not.
+
+### Queue on resume, in priority order
+
+1. Finish a full suite over `0ab61c0` (above).
+2. Apply P94 and P95, each with a planted-violation guard, and the P92 amendment alongside them.
+3. The **ABCB1/nt230(del4) stratum**, still drafted and not applied: the row's only closer is selective
+   *because* it is pumped out of normal brain, and the canine nonsense mutation abolishes that function
+   (Geyer 2005, PMID 16343287; homozygous Collie 33.0%, Australian Shepherd 6.9%, Shetland Sheepdog 5.7%).
+   **Now also linked to P93**, since olaparib is a known P-gp substrate — but no transfer is written, so
+   nothing is claimed.
+4. The wider census of adjuncts filed out for having no kill of their own. P91 did the one refusal whose
+   *stated reason* was the multiplier; the rest is not done.
+5. Check any enhancement figure for which scale it is on (a nanoscale physical dose ratio and a whole-tumour
+   biological one wear the same word, the first up to ten times the second).
+6. `LOG_RESIDUAL_RANGE` still unedited (five readers), still the only item `standard_audit.failing()` returns.
+7. Tripp 2011 (PMID 21314727) still unread — no PMC copy, publisher refused, and a fetch-permission prompt to
+   Wes went unanswered. An upload is the route.
