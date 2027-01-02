@@ -182,6 +182,7 @@ _M146_GUARD = (
 )
 
 DECLARED = {
+    "the_ceiling_is_recorded_as_belonging_to_a_different_effector": _M146_GUARD,
     "the_pointer_is_wrong_the_figure_is_conservative_and_the_tail_is_flat": _M146_GUARD,
     "the_uncharged_procedure_makes_the_threshold_an_underestimate": _M146_GUARD,
     "the_withdrawal_stands_and_the_inequality_is_not_read_as_a_closure": _M146_GUARD,

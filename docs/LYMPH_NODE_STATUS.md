@@ -8395,3 +8395,41 @@ does not change M.195's threshold, which is a statement about access; it removes
 a vaccine might clear.
 
 **Row state: B CNS open at M.147, open now.**
+
+## M.198 — the formulation-selectivity check run on my borrowed anchors, and it hits M.195's ceiling
+
+The histiocyte line's rule: **a class figure taken from a formulated product carries that formulation's
+selectivity, not the mechanism's** — sparing microglia is a property of the liposome's uptake, not of the target.
+Run here, it lands on my own most recent result, against it.
+
+**M.195 said** the 1.9× gap was a distance to a ceiling that is "genuinely unmeasured rather than absent", citing
+M.131's note that the CAR-T trafficking paper establishes the route is open. **But M.131's ceiling rests on PMID
+35167655 — 12 primary CNS lymphoma patients given tisagenlecleucel**, an infused, ex-vivo-expanded, engineered cell
+product. Its trafficking to the CNS is a property of *that product*: its dose, expansion, activation state and CAR.
+The quantity being bounded is **the brain access of endogenous, vaccine-primed T cells**. A product's trafficking
+is not an effector class's trafficking, exactly as a liposome's uptake is not a target's selectivity.
+
+**M.131 half knew and said so, which makes this a sharpening rather than a contradiction**: it writes "the cohort
+above received no infused, expanded effector product" *as its reason* for reaching for the CAR-T paper, and labels
+the ceiling unmeasured. What it did not say is that the two ends therefore **describe different effectors**, so the
+interval between them is not an admissible range for one quantity — it is a floor for endogenous patrol traffic and
+a "route is open" statement about an engineered product, with nothing in between measured for either.
+
+**The consequence, and it is unfavourable.** The 1.9× gap to the top of the *measured* range stands, because the
+35/µL is measured in the right effector. But the hopeful half — that the ceiling is unmeasured rather than absent —
+**is weakened: nothing establishes that an endogenous vaccine-primed response reaches parity, so the admissible
+range for this agent may not extend to 0.0625 at all.** Applied to the reading now. It does *not* change the
+threshold, which is computed from the clearing objective and does not depend on the ceiling; it changes what the
+distance means. And it does not refuse the class.
+
+**The rest of the census, checked rather than assumed clean.** Doxorubicin's CNS access: GBM-LIPO is *anti-EGFR
+immunoliposomal*, so its tumour:plasma ratio carries the antibody's selectivity, and the pirarubicin figure carries
+an intra-arterial route's. M.179 caught the liposomal problem on the **denominator**; their rule is about the
+**numerator** and is a second, independent reason — M.179 recorded the authors' counter-evidence as suggesting the
+numerator "may transfer better than I argued", and this cuts the other way, so **both directions are now on the
+record**. No verdict moves: M.179's conclusion was that the stored 0.05 class assumption stands, and this
+strengthens the reason not to substitute the liposomal figure. Eryaspase: already handled in the right direction —
+M.186 attributed the antibody-resistance advantage to the construct rather than the enzyme, which is what the rule
+asks. Hydroxychloroquine's brain Kp: plain drug, oral, in macaques — not exposed.
+
+**Row state: B CNS open at M.147, open now.**
