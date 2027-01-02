@@ -6106,3 +6106,58 @@ sensitivity analysis over a subset of the agents is a statement about that subse
 Stored as `lymphoma_posterior_reading.py` (four guards) with a suite test that RECOMPUTES every multiplier from
 `posterior_ratios` rather than trusting the literals, asserts the two uncovered agents really are absent, and
 asserts both conclusions as the inequalities they are.
+
+## M.149 -- THE T SYSTEMIC MARROW ROW DECIDED ACROSS ITS SOURCE'S RANGE, AND TWO OF M.148'S CLAIMS WITHDRAWN
+
+**WITHDRAWAL 1, AND IT IS THE MORE EMBARRASSING.** M.148 reported that `posterior_bound_scale` has no path into
+`two_phase_budget`, so "the line cannot apply its own harm posteriors where the verdicts are made". **Wrong.**
+`budget_ok` has read each agent's own posterior all along, via `lymphoma_unknowns_mc._tox_draws(..., "derived")` at
+its `level` quantile, and M.140 already un-floors it on the anchored axis and on every axis `ORGAN_OF_INJURY`
+copied from it. THE WIRING EXISTS AND HAS SINCE M.140. What is true is far narrower: `lymphoma_corner_search`'s
+separate 97.5th-percentile vector is not what the budget consumes, and the budget floors the posterior at the
+stored judgement on every UNANCHORED axis -- which M.140 argued for explicitly. **I read a second, parallel piece
+of machinery as the only one and reported a capability as missing.** Check for a second implementation before
+calling a capability absent.
+
+**WITHDRAWAL 2: the 0.600 is the GRAFT's, not oral cytarabine's.** Unscaled phase-2 MARROW charges are graft
+**0.600**, oral cytarabine **0.350**, dual-target CAR-T 0.292 (at dose 0.73), hydroxychloroquine 0.200,
+cyclophosphamide 0.071 (at 0.24), dTERT and T-cell add-back 0.000. M.148's figure came from a leave-one-out in
+which the graft COULD NOT BE LEFT OUT -- it is compartment-replacing, so dropping it removes the phase-2 structure
+and the call raised -- while dropping oral cytarabine moved the total by 0.600 partly through that restructuring.
+**A LEAVE-ONE-OUT DELTA AND AN UNSCALED CHARGE ARE DIFFERENT QUANTITIES, and I reported one as the other.**
+WHAT SURVIVES, AND IT IS THE PART THAT MATTERED: removing the closer still leaves **0.999** against 1.0, so a
+cheaper closer cannot fix this row. That rests on the leave-one-out, which is the right instrument for it.
+
+**THE REAL DEFECT.** `counts_for("cytarabine ocfosfate, oral continuous", "MARROW")` returns **None**, so that axis
+is floored at the stored judgement and the posterior cannot speak on it -- although the stored 0.346 IS
+(3/26)/(1/3) from PMID 31769013, as M.145 verified at source. The counts for the SAME 26-dog cohort **are** wired
+for the CRI forms, (9, 26) on MARROW and (5, 26) on GI. The oral form matches neither prefix, so one paper's
+evidence reaches two of its three formulations. That is the lookup-by-name defect this project names.
+
+**THE SWEEP, AND THE VERDICT AS AN INEQUALITY.** M.145 read the source: 3 of 26 grade III-IV thrombocytopenia
+CONFIRMED, plus nine dogs with neutropenia "grade I or II in most cases" so up to four more could be grade III-IV.
+Range 3 to 7 of 26; the paper excludes no value in it. Phase-2 worst axis and value:
+
+| k of 26 | | worst axis | value | passes |
+|---|---|---|---|---|
+| 3 | 11.5% | MARROW | 0.914 | **yes** |
+| 4 | 15.4% | MARROW | 1.007 | no |
+| 5 | 19.2% | MARROW | 1.096 | no |
+| 6 | 23.1% | GI | 1.207 | no |
+| 7 | 26.9% | GI | 1.326 | no |
+| *unwired, as it stands* | | MARROW | 1.079 | no |
+
+Above k=5 the binding axis MIGRATES to GI, which is the documented one-multiplier-per-agent behaviour rather than
+an error. **The row closes if and only if the count is EXACTLY the minimum of its admissible range**, and M.145
+established that that point UNDERCOUNTS. So the passing point is the one the evidence argues against, and the row
+is **OPEN** -- as it stands, and at every value above the extreme low end.
+
+**NO SINGLE VALUE IS WIRED, DELIBERATELY.** Writing (3, 26) would flip the row to passing on the reading M.145
+refuted; writing (7, 26) would assert the top of a range whose upper half is inferred from "most cases". Neither
+is a measurement, so the counts stay out of the verdict path and the range is carried with its swept verdict. The
+verdict does not turn on the wiring question, which is why the wiring is reported as a defect to repair rather
+than as a route to closing the row.
+
+Stored as `lymphoma_marrow_counts.py` (five guards) with a suite test that RECOMPUTES the deciding boundary --
+k=3 and k=4 -- from the budget, and asserts the axis is still unwired so the section cannot silently start
+asserting one end.

@@ -4259,3 +4259,53 @@ def test_the_two_open_rows_survive_being_read_at_each_agents_own_posterior():
 
     # And the shortfall is misattributed: removing the closer leaves a near-miss, so a cheaper closer cannot fix it.
     assert M.the_shortfall_is_misattributed_to_the_closer()
+
+
+def test_the_t_systemic_marrow_row_is_open_across_the_range_its_source_supports():
+    """M.149. Recompute the DECIDING BOUNDARY of the sweep from the budget rather than trusting the stored table.
+
+    The verdict is an inequality: the row closes only at the minimum of the admissible event range and fails
+    everywhere above it. Only the two points either side of that boundary are recomputed here, because they are
+    what decides it; the rest of the sweep is carried in the module with its source reading.
+    """
+    from canine_dsp import (lymphoma_sustained as S, lymphoma_survivability as SV,
+                            lymphoma_clearing_objective as CO, lymphoma_marrow_counts as M)
+    from canine_dsp.core.lymphoma_catalogue import SYSTEMIC
+
+    prog = dict(S.CLEARING_PROGRAMME_WITH_CLOSER[("T", SYSTEMIC)])
+    key = ("cytarabine ocfosfate", "MARROW")
+    assert key not in SV.TRIAL_COUNTS, "M.149 deliberately leaves this unwired; see WHY_NO_SINGLE_VALUE_IS_WIRED"
+    assert SV.counts_for("cytarabine ocfosfate, oral continuous", "MARROW") is None
+
+    def at(k):
+        SV.TRIAL_COUNTS[key] = (k, M.DENOMINATOR)
+        CO._BUDGET_CACHE.clear()
+        try:
+            b = CO.two_phase_budget("T", SYSTEMIC, prog)
+            p2 = b["phase_2_after_engraftment"]
+            return str(p2["worst_axis"]), round(float(p2["value"]), 3), bool(b["ok"])
+        finally:
+            SV.TRIAL_COUNTS.pop(key, None)
+            CO._BUDGET_CACHE.clear()
+
+    lo = M.ADMISSIBLE_RANGE[0]
+    got_lo, got_next = at(lo), at(lo + 1)
+    assert got_lo == M.SWEEP[lo], (got_lo, M.SWEEP[lo])
+    assert got_next == M.SWEEP[lo + 1], (got_next, M.SWEEP[lo + 1])
+
+    # THE BOUNDARY IS THE VERDICT: the only passing point is the extreme low end, and one step up already fails.
+    assert got_lo[2] is True and got_next[2] is False
+    assert got_next[1] > 1.0 >= got_lo[1]
+
+    # And the row as it stands today, with the axis floored at the stored judgement, fails too -- so the verdict
+    # does not turn on the wiring question.
+    CO._BUDGET_CACHE.clear()
+    today = CO.two_phase_budget("T", SYSTEMIC, prog)
+    assert not today["ok"]
+    assert round(float(today["phase_2_after_engraftment"]["value"]), 3) == M.UNWIRED_TODAY[1]
+
+    assert M.the_row_is_open_across_its_admissible_range()
+    assert M.the_sweep_covers_exactly_the_range_the_source_supports()
+    assert M.the_binding_axis_migrates_rather_than_simply_rising()
+    assert M.my_two_m148_claims_are_withdrawn_rather_than_edited_away()
+    assert M.the_closer_conclusion_survives_both_withdrawals()
