@@ -2257,11 +2257,18 @@ THE_SELECTIVITY_REQUIREMENT_IS_COMPUTED_AGAINST_A_TARGET_RADIATION_NEED_NOT_MEET
         "the tumour that is this drug's best canine indication and entered as a CEILING here, "
         "because the one in-disease series reached 158 days against the 150-200 doxorubicin reaches "
         "alone. "
-        "IT FAILS BY AN INEQUALITY OVER ITS WHOLE RANGE, WHICH IS THE STRONGEST FORM OF REFUSAL: at "
-        "most 0.0445/0.0912 = 0.49 OF GROWTH at the median bar, against a clearing threshold of "
-        "1.403, so THE ENTIRE PRIOR LIES BELOW GROWTH. It removes no logs at any admissible value, "
-        "because a rate below growth is not a slow kill, it is growth. No sweep is owed and no "
-        "measurement would change it: the refusal holds for every value inside the prior. "
+        "*** THIS PARAGRAPH IS WITHDRAWN -- SEE THE_ALKYLATOR_REFUSAL_REBUILT (P84). *** It said: "
+        "'IT FAILS BY AN INEQUALITY OVER ITS WHOLE RANGE ... at most 0.0445/0.0912 = 0.49 OF GROWTH "
+        "at the median bar, against a clearing threshold of 1.403, so THE ENTIRE PRIOR LIES BELOW "
+        "GROWTH. It removes no logs at any admissible value, because a rate below growth is not a "
+        "slow kill, it is growth.' WRONG TWICE. (1) WRONG IN KIND: that is a SOLO-SUFFICIENCY "
+        "refusal worded as a CONTRIBUTION refusal, and _deposit_limit sums k over agents before "
+        "subtracting from g, so a contribution enters at its own full rate. (2) WRONG IN ITS "
+        "NUMBER: 0.0445 is pharmacology.max_kill_from_emax(growth, fraction) = growth * fraction, so "
+        "dividing it BY growth returns the fraction that was put in -- '0.49 of growth' is an "
+        "IDENTITY, not a finding, and pharmacology's own caveat calls the figure an ASSUMPTION. The "
+        "kill is UNSCORED; the agent is refused on the SURVIVAL gate instead, by a measured "
+        "per-dose mortality read in full. "
         "TEMOZOLOMIDE INHERITS THE SAME CEILING BY A WRITTEN CLASS TRANSFER (both alkylators, the "
         "same repair enzyme removes the lesion, and a single methyl adduct is the less lethal of the "
         "two per lesion, so lomustine's ceiling is not exceeded), so the second CNS-penetrant "
@@ -9723,4 +9730,154 @@ WHAT_IS_NOT_SHORT_ON_THE_BRAIN_ROW = {
         "stored figure. So that item is KNOWN, BOUNDED WORK rather than a search, and keeping a "
         "graded-input failure separate from an open ROUTE is the distinction this entry exists to "
         "preserve."),
+}
+
+
+# =============================================================================================
+# P84. THE CNS-PENETRANT ALKYLATOR: THE REFUSAL WAS THE WRONG KIND, AND AUDITING THE INPUT FIRST
+#      FOUND THAT ITS LOAD-BEARING NUMBER IS AN IDENTITY.
+# =============================================================================================
+# STEP 1, THE FLAGGED DEFECT, CONFIRMED AND WITHDRAWN. My P-block said lomustine "removes no logs at
+# any admissible value, because a rate below growth is not a slow kill, it is growth". FALSE of a
+# combination member, and this package's own arithmetic says so: hsa_reapproach._deposit_limit
+# advances the burden as `ln += (g - k) * (t1 - t0)` where k is a SUM over agents, so a contribution
+# enters at its full rate whether or not it alone exceeds g. A RULE ABOUT WHETHER ONE AGENT SUFFICES
+# DOES NOT TRANSFER TO A RULE ABOUT WHETHER AN AGENT CONTRIBUTES. The store underneath was already
+# right -- hsa_agent_models says "As a sole closer this drug cannot take a population to zero at any
+# point in its range; IT CAN ONLY ADD TO ANOTHER AGENT'S KILL" -- so my write-up flattened a correct
+# solo-sufficiency statement into a false contribution claim, and I relayed the false version.
+#
+# STEP 2, AND THIS IS WHY RULE 20(e) IS AN ORDER-OF-WORK RULE RATHER THAN A PER-FIGURE ONE. Before
+# re-scoring the conclusion I listed its inputs and read each at its source in this pass. The kill
+# ceiling did not survive that.
+#   (a) THE NUMERAL COLLIDES. 0.0445 is both lomustine's "transferred" per-day kill and
+#       hsa_parallel_pathway.BAR_BEFORE_SECOND_DRUG, a cross-resistance growth bar. Two unrelated
+#       derivations agreeing to four digits is not a coincidence, and it is not one here.
+#   (b) THE MODULE THAT HOLDS IT SAYS IT IS AN ASSUMPTION, IN ITS OWN CAVEAT.
+#       pharmacology.CCNU_CANINE_HS: "No dose-response IC50 has been measured in any canine HS cell
+#       line, so TRANSLATING THE 46% RESPONSE RATE INTO A PER-DAY max_kill REMAINS AN ASSUMPTION."
+#       It is carried elsewhere as graded TRANSFERRED. The grade was upgraded in transit.
+#   (c) THE CONSTRUCTION MAKES THE HEADLINE AN IDENTITY. The figure comes from
+#       pharmacology.max_kill_from_emax(growth_rate_per_day, emax_fraction_of_growth), whose whole
+#       body is `growth * fraction`. So the kill is DEFINED in units of growth, and
+#       "at most 0.0445 / 0.0912 = 0.49 OF GROWTH" DIVIDES BY GROWTH A NUMBER BUILT AS A MULTIPLE OF
+#       GROWTH. The 0.49 is the emax fraction that was put in, read back out. It is not a finding
+#       about this drug at all, and it is also why (a) happens: both numerals are fractions of the
+#       same growth rate, which is a shared construction and not two agreeing derivations.
+# SO THE REFUSAL WAS WRONG TWICE OVER: wrong in KIND (solo-sufficiency dressed as contribution) and
+# resting on a number that could not support either reading. A CONFIDENT CORRECTION THAT HAS TO BE
+# CORRECTED AGAIN IS WORSE THAN THE ORIGINAL ERROR -- so this entry states what the drug's kill is
+# NOT known to be, and scores it nowhere.
+#
+# STEP 3, WHAT IS ACTUALLY MEASURED, READ IN FULL, AND DECISIVE ON ITS OWN. Burton 2016 (PMID
+# 26682700, DOI 10.1111/jvim.13805), Table 3: on the FDA-approved formulation at a median ACTUAL
+# dose of 71.4 mg/m2, every one of 21 dogs became neutropenic, grade 3 in 5, grade 4 in 9, and
+# GRADE 5 -- A DEATH -- IN 1. Against the standing constraint that the treatment may not kill the
+# patient, a measured per-dose treatment mortality refuses this agent ON THE SURVIVAL GATE, with no
+# reference to its depth. That is the refusal that survives, and unlike the withdrawn one it rests
+# on a figure read in the body of its paper.
+#
+# STEP 4, THE DOSE AXIS, AND WHY IT CANNOT BE USED TO BUY THE BUDGET BACK. Burton contains the only
+# CONTROLLED dose contrast in this literature, by accident: one institution, one grading scheme, one
+# nadir window, the same drug at label potency and at a compounded 50-54% of label. Grade 3+ falls
+# 71% -> 12.5%, any neutropenia 100% -> 25%. AND THE AUTHORS' OWN FRAMING FORBIDS TAKING THAT AS A
+# FREE DOSE REDUCTION: they "employed occurrence of a well-documented toxicity ... as a reflection of
+# SYSTEMIC EXPOSURE to lomustine and POTENTIAL SURROGATE OF ANTITUMOR ACTIVITY", and read the halved
+# product as raising "concerns regarding the possibility of DECREASED EFFICACY". The marrow axis IS
+# the exposure readout, so sparing marrow is evidence of less drug delivered. Rule 21(c).
+# THE CROSS-STUDY CURVE MAY NOT BE FITTED EITHER: grade 3+ runs ~21% at 57.9 mg/m2, 71% at 71.4, and
+# 41%, 42% and a 58-84% band all at 90 -- NON-MONOTONE, so between-study variation exceeds the dose
+# effect and a curve through those points would be a spurious derivation.
+#
+# STEP 5, TWO THINGS RULE 1 CAUGHT IN MY OWN FRAMING OF THIS PASS.
+#   * THE METRONOMIC SCHEDULE IS ALREADY IN THE RECORD. I was about to present it as a newly
+#     searched axis; pharmacology.CCNU_DURATION_LIMIT already cites Tripp 2011 by name. What that
+#     entry also holds is the REAL window: a cumulative cap of 350 mg/m2 and a median of 4 doses
+#     before hepatotoxicosis. At the metronomic 2.84 mg/m2/day that cap is reached in about 123
+#     days, NOT the 265-day hepatotoxicity median the abstract reports -- SO THE APPARENT WINDOW
+#     ADVANTAGE LARGELY VANISHES ONCE THE CUMULATIVE CAP IS APPLIED INSTEAD OF THE EVENT MEDIAN.
+#     And that entry says in its own words that treating the threshold as a hard stop is "a
+#     conservative reading", which is the honest grade.
+#   * THE STORED HARM FIGURE AND THE READ-IN-FULL ONE DISAGREE, and the difference is the protocol.
+#     CCNU_DURATION_LIMIT says "severe neutropenia in ~25% of dogs on a LOMUSTINE-CONTAINING
+#     PROTOCOL"; Burton measures 71% grade 3+ on lomustine as the single agent at full potency. Both
+#     are carried below rather than one being silently preferred, because a combination protocol's
+#     rate is not this drug's rate.
+THE_ALKYLATOR_REFUSAL_REBUILT = {
+    "what_was_withdrawn": (
+        "'it removes no logs at any admissible value, because a rate below growth is not a slow "
+        "kill, it is growth'. FALSE of a combination member: _deposit_limit sums k over agents and "
+        "subtracts the sum from g, so a contribution enters at its own full rate. Flagged from "
+        "another line, confirmed here against this package's own arithmetic, and relayed back."),
+    "what_auditing_the_input_then_found": {
+        "the_numeral_collision": "0.0445 is BOTH lomustine's kill ceiling AND "
+                                 "hsa_parallel_pathway.BAR_BEFORE_SECOND_DRUG, a growth bar.",
+        "its_own_module_calls_it_an_assumption": (
+            "pharmacology.CCNU_CANINE_HS: 'No dose-response IC50 has been measured in any canine HS "
+            "cell line, so translating the 46% response rate into a per-day max_kill remains an "
+            "ASSUMPTION.' It is carried elsewhere as graded TRANSFERRED -- upgraded in transit."),
+        "the_headline_is_an_identity": (
+            "the figure is pharmacology.max_kill_from_emax(growth, fraction), whose body is "
+            "`growth * fraction`. So '0.0445/0.0912 = 0.49 OF GROWTH' divides by growth a number "
+            "built as a multiple of growth, SO THE RATIO IS AN IDENTITY AND NOT A FINDING: the "
+            "0.49 is the emax fraction that was put in, read back out. This also explains the "
+            "collision -- both numerals are fractions of the same growth rate, a shared "
+            "construction rather than two agreeing derivations."),
+        "consequence": "THE KILL IS UNSCORED, NOT REFUSED. Per the standing instruction, an option "
+                       "filed out for having no measurement is not excluded, it is unscored -- so "
+                       "this agent contributes no logs to any closure here and no inequality is "
+                       "asserted against it either.",
+    },
+    "the_refusal_that_survives__ON_THE_SURVIVAL_GATE": {
+        "measured_and_read_in_full": "Burton 2016 Table 3: 21 of 21 neutropenic, grade 3 in 5, "
+                                     "grade 4 in 9, GRADE 5 (DEATH) IN 1, at 71.4 mg/m2 median "
+                                     "actual dose.",
+        "why_it_is_decisive_without_a_kill_figure": (
+            "the standing constraint is that the treatment may not kill the patient, scored over the "
+            "whole course. A measured per-dose treatment mortality refuses the agent ON THE SURVIVAL "
+            "GATE alone, and unlike the withdrawn refusal it rests on a figure read in the body."),
+        "what_the_ledger_held_before": "(None, None, 'unbacked', 'no count found; swept 0-0.5'), "
+                                       "which drew U(0, 0.5) with a mean of 0.25. THE MEASUREMENT, "
+                                       "Beta(16, 7) with a mean of 0.696, LIES ABOVE THAT PRIOR'S "
+                                       "ENTIRE SUPPORT. A flat prior on an unmeasured harm is "
+                                       "generous, not neutral -- instantiated, not argued.",
+    },
+    "why_the_dose_axis_cannot_buy_the_budget_back": {
+        "the_only_controlled_contrast": "one institution, one grading scheme, one nadir window, the "
+                                        "same drug at label potency and at a compounded 50-54%: "
+                                        "grade 3+ 71% -> 12.5%, any neutropenia 100% -> 25%.",
+        "the_authors_own_logic_forbids_the_free_lunch": (
+            "they use neutropenia as 'a reflection of SYSTEMIC EXPOSURE ... and POTENTIAL SURROGATE "
+            "OF ANTITUMOR ACTIVITY' and read the halved product as raising 'concerns regarding the "
+            "possibility of DECREASED EFFICACY'. Sparing marrow is evidence of less drug delivered."),
+        "and_no_curve_may_be_fitted": "grade 3+ is ~21% at 57.9 mg/m2, 71% at 71.4, and 41%, 42% and "
+                                      "a 58-84% band all at 90 -- NON-MONOTONE, so between-study "
+                                      "variation exceeds the dose effect.",
+    },
+    "the_schedule_axis__ALREADY_IN_THE_RECORD_NOT_NEWLY_SEARCHED": {
+        "rule_1_catch": "I was about to present metronomic dosing as a new axis. "
+                        "pharmacology.CCNU_DURATION_LIMIT already cites Tripp 2011 by name.",
+        "the_real_window_is_a_cumulative_cap": "350 mg/m2, median 4 doses before hepatotoxicosis. At "
+                                              "the metronomic 2.84 mg/m2/day that cap arrives in "
+                                              "about 123 days, NOT the 265-day event median the "
+                                              "abstract reports, SO THE APPARENT WINDOW ADVANTAGE "
+                                              "LARGELY VANISHES once the cap is applied instead of "
+                                              "the event median.",
+        "its_own_grade": "that entry says treating the threshold as a hard stop is 'a conservative "
+                         "reading', and Tripp 2011 itself is ABSTRACT_ONLY here -- no PMC copy "
+                         "exists and the publisher is refused from this environment.",
+    },
+    "the_two_harm_figures_disagree_and_both_are_carried": {
+        "stored": "'severe neutropenia in ~25% of dogs on a LOMUSTINE-CONTAINING PROTOCOL' "
+                  "(pharmacology.CCNU_DURATION_LIMIT)",
+        "read_in_full": "71% grade 3 or worse on lomustine as the SINGLE agent at full potency "
+                        "(Burton 2016)",
+        "why_neither_is_preferred_silently": "a combination protocol's rate is not this drug's rate, "
+                                             "and the denominators differ in kind rather than size.",
+    },
+    "the_row_does_not_move": (
+        "OPEN ON DELIVERY WITH ONE CLOSER, before and now. What changed is this candidate's status: "
+        "from refused by a growth inequality, which was the wrong kind of refusal resting on an "
+        "identity, to UNSCORED on kill and REFUSED on the survival gate by a measured per-dose "
+        "mortality."),
 }

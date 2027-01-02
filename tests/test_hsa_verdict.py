@@ -3435,3 +3435,82 @@ def test_no_stale_planting_artefact_is_committed_anywhere_in_the_source():
         "a zero-argument function returning a bare constant, under a name this line's censuses "
         "collide on, is the signature of a planting stub left behind by an interrupted run: "
         + "; ".join(offenders))
+
+
+def test_the_alkylator_kill_is_unscored_because_its_figure_is_an_identity():
+    """P84. The refusal of the CNS-penetrant alkylator was wrong in KIND and in its NUMBER, and this
+    asserts why each is wrong rather than what either equals.
+
+    (a) WRONG IN KIND: _deposit_limit accumulates k over agents and subtracts the SUM from g, so a
+        contribution enters at its own full rate. Checked against the source, because a solo-
+        sufficiency refusal worded as a contribution refusal is invisible in any figure.
+    (b) WRONG IN ITS NUMBER: the kill ceiling is max_kill_from_emax(growth, fraction) = growth *
+        fraction, so dividing it by growth returns the fraction. RECOMPUTED here from pharmacology
+        itself, so the identity is proved rather than asserted.
+    (c) The consequence is that the kill is UNSCORED, not refused, and the surviving refusal is on
+        the survival gate with a figure read in the body of its paper.
+    (d) The replaced harm figure: the measurement must lie ABOVE the flat prior's entire support,
+        which is what makes "a flat prior is generous, not neutral" a fact here rather than a maxim.
+    """
+    import ast
+    import inspect
+    import pathlib
+
+    from canine_dsp import hsa_horizon as H
+    from canine_dsp import hsa_proofs as P
+    from canine_dsp import hsa_reapproach as R
+    from canine_dsp import pharmacology
+    from canine_dsp import hsa_verdict as V
+
+    entry = V.verdict()["corner"]["the_alkylator_refusal_rebuilt"]
+
+    # (a) the arithmetic really does sum contributions -- read from the source, not from a number.
+    src = inspect.getsource(R._deposit_limit)
+    assert "k +=" in src and "(g - k)" in src, (
+        "the kind-of-refusal correction rests on _deposit_limit accumulating k over agents and "
+        "subtracting the sum from g; if that changes, the withdrawal must be re-argued")
+
+    # (b) the identity, recomputed from pharmacology rather than quoted.
+    for growth in (0.0287, 0.0505, 0.0912, 0.102):
+        for fraction in (0.1, 0.49, 0.9):
+            kill = pharmacology.max_kill_from_emax(growth, fraction)
+            assert abs(kill / growth - fraction) < 1e-12, (
+                "max_kill_from_emax must be growth * fraction for '0.49 of growth' to be an "
+                "identity; if it stops being so, P84's second defect does not hold")
+    assert "IDENTITY" in entry["what_auditing_the_input_then_found"]["the_headline_is_an_identity"]
+    assert "ASSUMPTION" in (
+        entry["what_auditing_the_input_then_found"]["its_own_module_calls_it_an_assumption"])
+    # the caveat must still be in pharmacology's own words, or the grade claim is second-hand.
+    assert "remains an assumption" in pharmacology.CCNU_CANINE_HS["caveat"], (
+        "P84 grades the kill ceiling an assumption by quoting pharmacology's own caveat; if that "
+        "text moves, the grade is no longer read at its source")
+
+    # (c) unscored, not refused -- and no closure may credit it with logs.
+    assert "UNSCORED, NOT REFUSED" in entry["what_auditing_the_input_then_found"]["consequence"]
+    assert "SURVIVAL GATE" in entry["the_refusal_that_survives__ON_THE_SURVIVAL_GATE"][
+        "why_it_is_decisive_without_a_kill_figure"].upper()
+
+    # (d) the measurement lies above the flat prior's entire support.
+    events, exposure, kind, _why = H.LOADS[("lomustine", "marrow")]
+    assert kind == "course" and (events, exposure) == (15, 21), (
+        "the marrow charge must be the measured count, not a flat sweep")
+    measured_mean = (events + 1) / (exposure + 2)          # Beta(events+1, exposure-events+1)
+    assert measured_mean > 0.5, (
+        f"the point of the replacement is that the measurement ({measured_mean:.3f}) sits above the "
+        "old flat prior's ENTIRE support of U(0, 0.5); if it did not, 'a flat prior is generous' "
+        "would be a maxim here rather than a fact")
+
+    # the withdrawn paragraph must be marked withdrawn where it still sits.
+    text = (pathlib.Path(P.__file__)).read_text()
+    i = text.index("AND_THE_ONE_CANDIDATE_THAT_FITS_THE_LEVER_S_SHAPE")
+    window = text[i:i + 4000]
+    assert "WITHDRAWN" in window, (
+        "the false contribution refusal must be marked withdrawn in place; leaving it unqualified is "
+        "how a withdrawn claim gets re-relayed")
+
+    # and the schedule axis must not be presented as newly searched.
+    assert "ALREADY_IN_THE_RECORD" in "".join(entry.keys()), (
+        "rule 1: metronomic dosing was already cited in pharmacology.CCNU_DURATION_LIMIT")
+    assert "350" in entry["the_schedule_axis__ALREADY_IN_THE_RECORD_NOT_NEWLY_SEARCHED"][
+        "the_real_window_is_a_cumulative_cap"]
+    assert pharmacology.CCNU_DURATION_LIMIT["cumulative_dose_cap_mg_per_m2"] == 350.0

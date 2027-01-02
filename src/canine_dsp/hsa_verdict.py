@@ -823,6 +823,10 @@ def verdict(n: int = 4000, seed: int = 41, robustness: bool = False) -> dict:
     # P83, 2027-01-02. The provenance rule generalises P36 and P79 rather than repeating them, and
     # the not-short list is the guard against CLAUDE.md failure mode 1: re-raising settled work.
     out["corner"]["the_provenance_sets_the_sign"] = P.THE_PROVENANCE_SETS_THE_SIGN
+    # P84, 2027-01-02. The withdrawn growth-inequality refusal and what replaced it. Wired here
+    # rather than onto a local dict, which is this branch's recurring computing-is-not-storing
+    # defect (three instances), and after the snapshot restore, which is the fourth shape of it.
+    out["corner"]["the_alkylator_refusal_rebuilt"] = P.THE_ALKYLATOR_REFUSAL_REBUILT
     out["what_is_not_short_on_the_brain_row"] = P.WHAT_IS_NOT_SHORT_ON_THE_BRAIN_ROW
     # P81, 2027-01-02. The vaccine is one of the four outcome-calibrated systemic agents, so what
     # its number is and is not reaches every stratum's closure. Surfaced here rather than left in

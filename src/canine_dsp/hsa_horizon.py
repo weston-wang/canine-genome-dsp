@@ -61,7 +61,20 @@ LOADS = {
                                 "Sorenmo 2004, PMID 15058772: 20 dogs with this disease, 5 doses "
                                 "two weeks apart, none hospitalised for an adverse effect"),
     ("lomustine", "liver"): (11, 179, "course", "Kristal 2004, PMID 14765735"),
-    ("lomustine", "marrow"): (None, None, "unbacked", "no count found; swept 0-0.5"),
+    # P84, 2027-01-02. WAS (None, None, "unbacked", "no count found; swept 0-0.5"), which drew
+    # U(0, 0.5) with a mean of 0.25. THE MEASURED VALUE IS 0.696 AND LIES ABOVE THAT PRIOR'S ENTIRE
+    # SUPPORT, so the flat prior was not neutral, it was generous -- the project's own warning,
+    # instantiated rather than argued. Burton 2016 (PMID 26682700, DOI 10.1111/jvim.13805), READ IN
+    # FULL: 21 dogs on the FDA-approved formulation at a median ACTUAL dose of 71.4 mg/m2 (range
+    # 61-77.8), nadir CBC at day 6-10. Every dog became neutropenic; Table 3 gives grade 3 in 5
+    # (24%), grade 4 in 9 (43%) and GRADE 5, A DEATH, IN 1 (4.8%) -- so grade 3 or worse is 15 of
+    # 21. The cohort was 62% pre-treated with other chemotherapy, which pushes the rate UP relative
+    # to a first-line dog, so this is a CEILING and is entered as one.
+    ("lomustine", "marrow"): (15, 21, "course",
+                              "Burton 2016, PMID 26682700: 15 of 21 dogs at grade 3 or worse "
+                              "neutropenia on FDA-approved lomustine at 71.4 mg/m2 median actual "
+                              "dose, READ IN FULL. Replaces a flat 0-0.5 sweep whose whole support "
+                              "lay BELOW the measurement. A CEILING: 62% were pre-treated"),
     ("cyclophosphamide tablets with furosemide", "bladder"):
         (2, 55 * 272, "daily", "Chan 2016, PMID 27901449: cystitis of any grade in 2 of 55 dogs, "
                                "median 272 days on treatment (up to 1,393)"),

@@ -10322,3 +10322,71 @@ FAILS_NO_BASIS. P70 established it *is* derivable and derived it; the stored ran
 because five modules read it and moving it moves every stored figure. So that item is known, bounded
 work rather than a search, and keeping a graded-input failure separate from an open route is the
 distinction this entry preserves.
+
+### P84. The CNS-penetrant alkylator: the refusal was the wrong kind, and its number is an identity
+
+Another line flagged that my refusal of lomustine — *"it removes no logs at any admissible value,
+because a rate below growth is not a slow kill, it is growth"* — is true of an agent expected to clear
+**alone** and false of a **combination member**, where contributions sum. Confirmed against this
+package's own arithmetic: `_deposit_limit` advances the burden as `ln += (g - k) * (t1 - t0)` with `k`
+a **sum** over agents, so a contribution enters at its own full rate. A rule about whether one agent
+suffices does not transfer to a rule about whether an agent contributes. The store underneath was
+already correct — `hsa_agent_models` says "it can only add to another agent's kill" — so my write-up
+flattened a correct solo-sufficiency statement into a false contribution claim, and I relayed the
+false version. Withdrawn in place.
+
+**Then auditing the input first found worse, which is why rule 20(e) is about the order of work.**
+Before re-scoring the conclusion I read each of its inputs at source in this pass, and the kill
+ceiling did not survive. The numeral 0.0445 is *both* lomustine's "transferred" per-day kill and
+`hsa_parallel_pathway.BAR_BEFORE_SECOND_DRUG`, a cross-resistance growth bar. `pharmacology.CCNU_CANINE_HS`
+says in its own caveat that translating the 46% response rate into a per-day kill "remains an
+**assumption**", while it is carried elsewhere as graded TRANSFERRED — upgraded in transit. And the
+figure is produced by `pharmacology.max_kill_from_emax(growth, fraction)`, whose whole body is
+`growth * fraction`, so "at most 0.0445/0.0912 = **0.49 of growth**" divides by growth a number built
+as a multiple of growth: **the ratio is an identity, not a finding**, the 0.49 being the emax fraction
+read back out. That also explains the collision — both numerals are fractions of the same growth rate,
+a shared construction rather than two agreeing derivations. So the refusal was wrong twice: wrong in
+kind, and resting on a number that could not support either reading. **The kill is unscored, not
+refused**; per the standing instruction, an option filed out for having no measurement is not
+excluded, it is unscored.
+
+**What is measured, read in full, and decisive on its own.** According to PubMed, Burton et al. 2016,
+*J Vet Intern Med* 30(1):242-6, PMID 26682700, [DOI](https://doi.org/10.1111/jvim.13805), read in
+full. Table 3, FDA-approved formulation at 71.4 mg/m² median actual dose: all 21 dogs neutropenic,
+grade 3 in 5, grade 4 in 9, and **grade 5 — a death — in 1**. Against the standing constraint that the
+treatment may not kill the patient, a measured per-dose treatment mortality refuses this agent **on the
+survival gate**, with no reference to its depth. The ledger held none of this: the marrow entry was
+`(None, None, "unbacked", "no count found; swept 0-0.5")`, drawing U(0, 0.5) with a mean of 0.25,
+while the measurement is Beta(16, 7) with a mean of **0.696 — above that prior's entire support**. A
+flat prior on an unmeasured harm is generous, not neutral; instantiated here rather than argued.
+
+**Why the dose axis cannot buy the budget back.** Burton contains the only *controlled* dose contrast
+in this literature, by accident: one institution, one grading scheme, one nadir window, the same drug
+at label potency and at a compounded 50–54% of label, with grade 3+ falling 71% → 12.5%. But the
+authors' own framing forbids reading that as a free dose reduction — they use neutropenia as "a
+reflection of **systemic exposure** … and potential surrogate of **antitumor activity**" and read the
+halved product as raising "concerns regarding the possibility of decreased efficacy". The marrow axis
+*is* the exposure readout, so sparing marrow is evidence of less drug delivered (rule 21(c)). The
+cross-study curve may not be fitted either: grade 3+ runs ~21% at 57.9 mg/m², 71% at 71.4, and 41%,
+42% and a 58–84% band all at 90 — **non-monotone**, so between-study variation exceeds the dose effect.
+
+**Two things rule 1 caught in my own framing.** The metronomic schedule is *already in the record* —
+`pharmacology.CCNU_DURATION_LIMIT` cites Tripp 2011 by name, and also holds the real window: a
+cumulative cap of 350 mg/m² and a median of 4 doses. At the metronomic 2.84 mg/m²/day that cap arrives
+in about **123 days**, not the 265-day event median the abstract reports, so the apparent window
+advantage largely vanishes once the cap is applied instead of the event median. And the stored harm
+figure ("~25% on a lomustine-**containing protocol**") disagrees with the read-in-full one (71% on the
+single agent); both are carried, because a combination protocol's rate is not this drug's rate.
+
+**The row does not move: open on delivery with one closer, before and now.**
+
+### A correction to P83(3): `git checkout --` is the WRONG restore primitive for uncommitted work
+
+P83 adopted `git checkout --` over `cp` for restoring after a planted fault, on the grounds that it
+restores to the committed state and cannot go stale. **That advice is wrong whenever the file has
+uncommitted changes, and it cost me the P84 edits within the hour** — planting a fault in
+`hsa_proofs.py`, then restoring with `git checkout --`, rewound the file to HEAD and deleted the new
+block along with the plant. The guard and the wiring survived only because they live in other files.
+The correct rule is narrower and has an order in it: **commit first, then plant, then restore** — at
+which point `git checkout --` is exactly right, because the committed state now contains the work.
+Propagated as a correction, because P83's version was relayed.
