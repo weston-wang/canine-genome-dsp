@@ -538,6 +538,18 @@ def verdict(n: int = 4000, seed: int = 41, robustness: bool = False) -> dict:
         "and_the_row_still_has_one_closer":
             _p65["WHAT_THIS_DOES_AND_DOES_NOT_DO_TO_THE_ROW"],
     }
+    # P69: the circularity census. Reported as a CORRECTION TO A CLAIM, not a change of verdict --
+    # the row requirement reads growth_tolerance(), not the bar's point value.
+    _p69 = P.p69_the_circularity_census()
+    _fwd["the_circularity_census"] = {
+        "a_passing_input_is_computed_from_the_failing_one":
+            _p69["census"]["passing_inputs_computed_from_a_failing_one"],
+        "the_audits_own_sentence": _p69["census"]["the_audits_own_sentence"],
+        "conservatism_over_the_derived_detection_range":
+            _p69["conservatism_over_the_derived_range"],
+        "the_conservatism_claim_holds_everywhere": _p69["the_claim_holds_everywhere"],
+        "what_moves": _p69["census"]["what_moves"],
+    }
 
     # THE GATE MUST REACH THE VERDICT, OR IT IS THE DEFECT IT EXISTS TO STOP. The uncalled-function
     # guard caught this: the gate was written, tested, and called by nothing in the computation
@@ -953,6 +965,16 @@ STORED["forward_track_for_the_brain_row"] = {
                                                   "R_mech at its median": 0.0},
         "share_failing_under_the_prior_it_supersedes": {"R_mech at its maximum": 0.2146,
                                                         "R_mech at its median": 0.257},
+    },
+    # P69. The circularity census: a PASSES input computed from the one FAILS input.
+    "the_circularity_census": {
+        "the_conservatism_claim_holds_everywhere": False,
+        "conservatism_over_the_derived_detection_range": {
+            "10^7.47": (0.0269, 2.05, True),
+            "10^8.47": (0.0451, 1.22, True),
+            "1e9": (0.0548, 1.0, True),
+            "10^9.13": (0.0572, 0.96, False),
+        },
     },
     # P65. The one candidate second closer, scored against ITS OWN inequality.
     "the_second_closer_scored": {

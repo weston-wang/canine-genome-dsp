@@ -8935,3 +8935,71 @@ computed from it, reproduced to the ledger's own 0.10/day centre. NOT SETTLED: i
 four orders of magnitude, and therefore not the row. **The single thing that would collapse the
 corner is the DAY of the post-resection sample in that paper's Table S2** -- not a new experiment,
 a number already measured and not retrieved here.
+
+## 2027-01-02 — P69: the circularity census, and a conservatism claim that inverts
+
+Run because the residual's floor turned out to be a scan limit and the growth rate said to replace it
+turned out to be computed from it. The instruction was to check every other figure on the line for the
+same defect before building anything on the new blood-test measurement. There is a second one and it is
+larger.
+
+**The one failing input is an input to the most load-bearing passing one.** `failing()` returns exactly
+one item, the residual burden after splenectomy. `hsa_standard_audit.growth_bar_derivation()` — the
+function that took the growth bar from "a bare literal, self-labelled illustrative" to graded PASSES —
+computes `g = ln(DETECTABLE_CELLS / N0) / t` with `N0` drawn from `RESIDUAL_RANGE`. So the derivation
+that closed the line's most load-bearing number is an arithmetic rearrangement of its only input graded
+`FAILS_NO_BASIS`. The audit already carries the sentence, inside that very function: *"The margin now
+rests on the residual-burden range, which is assumed."* It is not hidden and it is not wrong, and the
+input is graded PASSES anyway.
+
+**The defect is not a missing source. It is that a grade does not propagate along a derivation.** A
+per-input grading layer with no rule that a derived input inherits the worst grade among its inputs will
+grade a derivation PASSES while its own prose names the assumption underneath it. That is rule 20(e)
+applied to the audit itself. Ask of any audit layer: *does a grade propagate along the arithmetic that
+produced the figure?*
+
+**Its other input is the quantity P67 superseded.** `DETECTABLE_CELLS = 1e9` is the one-lesion ~1 cm³
+convention. This row's residual is disseminated by construction, which is why it is occult, so a
+one-lesion threshold does not define its detection. P67 derives detection for scattered deposits from
+the branch's own size law at log₁₀ 7.47 / 8.47 / 9.13.
+
+**And the conservatism claim inverts inside that range.** The function's stated payoff is that every kill
+margin clears a bar 1.00× to 4.26× as hard as the clinical data imply, so "a conservative bar cannot
+manufacture a closure; it can only suppress one". Recomputed with the derived detection burden:
+
+| detection burden | implied top rate | bar / top | bar conservative? |
+|---|---|---|---|
+| 10^7.47 (low) | 0.0269/day | 2.05× | yes |
+| 10^8.47 (median) | 0.0451/day | 1.22× | yes |
+| 1e9 (in use) | 0.0548/day | 1.00× | yes, by nothing |
+| 10^9.13 (high) | 0.0572/day | 0.96× | **no** |
+
+At the top of the derived range the bar is softer than the clinical data imply. The 1e9 row shows why
+this was invisible: the convention sits exactly where the factor is 1.00×, so the claim was already
+resting on its last digit before P67 touched it.
+
+**No row verdict moves, and saying so is the whole report.** Since 2026-12-30 the verdict does not read
+the bar's point value; it requires growth at or below `growth_tolerance()["closes_up_to_per_day"]` =
+0.0839/day, and 0.0572 clears that as 0.055 did. A number that moves without the verdict moving is not
+news. What is owed is the correction to a claim already in the record: the bar's conservatism was
+reported as a proved property, and it is a property of two inputs, one failing and one superseded.
+
+**Two smaller findings, recorded so they are not re-found.** The tumorgraft growth ceiling and the
+measured pair effect are graded as two inputs and are one experiment (Andersen 2015, both 0.110–0.143/day)
+— the grafts' intrinsic rate and the growth the drug pair removes, numerically identical because the pair
+arrested them. Not an error, but 2 of 17 graded inputs rest on one experiment and one of them is the only
+drug efficacy the verdict uses. And the stored ten-year figure 0.830 is graded PASSES while its own reason
+says no call regenerates it and it must not be quoted: a retired output in the graded-input list.
+
+**The figure that would settle the residual is not retrievable here.** The deciding datum is the day the
+post-resection blood sample was drawn in PMID 35428782 (doi 10.1038/s41598-022-09716-6), which sits in its
+Table S2. It is not in the paper's text, and not in the earlier preprint of the same work
+(doi 10.1101/2020.08.20.260349) either — that version's only stated post-operative days are 16 and 19, for
+one metastatic dog, plus 345 and 392 for two benign dogs. Days-to-weeks rather than same-day makes washout
+of the primary's own shed DNA unlikely, since cell-free DNA clears in hours, but that is read off a figure
+legend and a different dog, so it is not the measurement. Both hosts that serve the supplementary file are
+refused by this environment's network policy.
+
+Stored as `hsa_proofs.p69_the_circularity_census()`, wired into `hsa_verdict.forward_track_for_the_brain_row`
+with a matching `STORED` entry, five guards including one asserting that exactly the high corner fails so a
+quiet re-closure breaks the suite.

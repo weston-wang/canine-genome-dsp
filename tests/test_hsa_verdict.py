@@ -2437,3 +2437,53 @@ def test_the_gate_raises_on_a_provisional_figure_whose_reason_is_EMPTY():
         assert key in G.provisional_and_why()
     finally:
         G.LOAD_BEARING.pop(key, None)
+
+
+# --- P69: the circularity census -----------------------------------------------------------------
+
+def test_p69_the_conservatism_claim_does_not_hold_over_the_derived_range():
+    """The finding IS that the claim fails at one corner. Assert exactly that corner fails, so a
+    quiet re-closure breaks the suite rather than passing as good news."""
+    r = P.p69_the_circularity_census()
+    rows = r["conservatism_over_the_derived_range"]
+    assert r["the_claim_holds_everywhere"] is False
+    assert rows["10^9.13"][2] is False, "the high end of P67's derived detection burden must leave the bar NOT conservative"
+    assert all(rows[k][2] for k in ("10^7.47", "10^8.47", "1e9")), "only the high end fails; if another row flips, re-score"
+    # and it is a genuine inversion, not a rounding artefact of a table with one value in it
+    assert len({v[0] for v in rows.values()}) == len(rows), "a saturated table cannot show an inversion"
+
+
+def test_p69_is_recomputed_from_the_store_and_reproduces_the_stored_derivation():
+    r = P.p69_the_circularity_census()
+    assert r["stored_derivation_reproduces"] is True, (
+        "the 1e9 row must equal hsa_standard_audit.growth_bar_derivation()'s own implied top, or "
+        "this is a scratch computation rather than a reading of the store")
+
+
+def test_p69_the_dependency_is_in_the_code_not_in_the_prose():
+    """The claim is that the growth bar's derivation CONSUMES the failing input. Check the source,
+    because a census that only reads its own description is the self-match defect again."""
+    import inspect
+    from canine_dsp import hsa_standard_audit as A
+    src = inspect.getsource(A.growth_bar_derivation)
+    assert "RESIDUAL_RANGE" in src and "DETECTABLE_CELLS" in src, (
+        "growth_bar_derivation must actually read both inputs the census names")
+
+
+def test_p69_the_grades_it_reports_are_the_grades_in_the_audit():
+    from canine_dsp import hsa_standard_audit as A
+    failing = [g.name for g in A.failing()]
+    assert len(failing) == 1 and "residual burden after splenectomy" in failing[0]
+    bar = [g for g in A.GRADES if g.name.startswith("the growth bar")]
+    assert len(bar) == 1 and bar[0].verdict is A.Verdict.PASSES, (
+        "the census's point is that a PASSES input is computed from the FAILS one; if the grade "
+        "changes the census must be rewritten, not left standing")
+
+
+def test_p69_no_row_verdict_moves_and_that_is_asserted_not_trusted():
+    from canine_dsp import hsa_input_ledger as L
+    tol = L.growth_tolerance()["closes_up_to_per_day"]
+    rows = P.p69_the_circularity_census()["conservatism_over_the_derived_range"]
+    assert all(v[0] <= tol for v in rows.values()), (
+        "every implied rate in the table must clear the growth tolerance, which is what makes this "
+        "a correction to a claim rather than a change of verdict")

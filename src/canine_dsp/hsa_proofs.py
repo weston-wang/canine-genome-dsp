@@ -7599,3 +7599,160 @@ def p68_three_routes_to_the_residual_disagree_by_four_logs(n_mc: int = 60_000,
             "one of the three whose load-bearing timepoint is unverified. Reported as a correction "
             "in the same breath as the finding, not in a later message."),
     }
+
+
+# =================================================================================================
+# P69. THE CIRCULARITY CENSUS: THE ONE FAILING INPUT IS AN INPUT TO THE MOST LOAD-BEARING PASSING
+# ONE, AND THE AUDIT'S OWN PROSE SAYS SO WHILE GRADING IT PASSES.
+# =================================================================================================
+#
+# Asked for before building anything on the new blood-test measurement: check every other figure on
+# the line for the same circularity found at the residual. "A quantity that decides everything and
+# had no source is exactly where a second one hides." It does, and it is bigger than the first.
+#
+# THE CENSUS. 17 graded inputs; failing() returns exactly one, the residual burden after
+# splenectomy. Three defects found, in descending order of what they cost.
+#
+# (1) THE GROWTH BAR IS COMPUTED FROM THE FAILING ITEM. hsa_standard_audit.growth_bar_derivation()
+#     is what took the growth bar from "a bare literal self-labelled illustrative" to graded PASSES,
+#     and it computes g = ln(DETECTABLE_CELLS / N0) / t with N0 drawn from RESIDUAL_RANGE. So the
+#     derivation that CLOSED the line's most load-bearing number is an arithmetic rearrangement of
+#     the line's only input graded FAILS_NO_BASIS. The audit already carries the sentence, inside
+#     that very function:
+#         "The margin now rests on the residual-burden range, which is assumed."
+#     It is not hidden, it is not wrong, and it is graded PASSES anyway. THE DEFECT IS NOT A MISSING
+#     SOURCE, IT IS A GRADE THAT DOES NOT PROPAGATE ALONG THE DERIVATION: an input computed from a
+#     FAILS input cannot be graded PASSES on the strength of the computation.
+#
+# (2) ITS OTHER INPUT IS THE QUANTITY P67 SUPERSEDED. DETECTABLE_CELLS = 1e9 is the conventional
+#     ~1 cm3 ONE-LESION threshold, and its comment defends the choice as the harder endpoint against
+#     the 1e10 lethal burden. P67 derived the detection burden for SCATTERED deposits from the
+#     branch's own Pareto size law -- a burden spread over 3-100 deposits is detected when its
+#     LARGEST crosses a nodule threshold, which happens at a TOTAL burden of 10^7.47 / 10^8.47 /
+#     10^9.13. The 1e9 convention is 0.53 logs above the derived centre, and it is the wrong
+#     quantity in KIND for this row, not merely the wrong value: the row's residual is disseminated
+#     by construction (that is why it is occult), so a one-lesion threshold does not define its
+#     detection.
+#
+# (3) AND THE CONSERVATISM CLAIM INVERTS INSIDE THE DERIVED RANGE. The function's stated payoff is
+#     that "every kill margin in this analysis is being asked to clear a bar 1.00x to 4.26x as hard
+#     as the clinical disease-free intervals imply. A conservative bar cannot manufacture a closure;
+#     it can only suppress one." Recomputed with P67's derived detection burden in place of 1e9:
+#
+#         detection burden        implied top rate      bar / top      bar conservative?
+#         10^7.47 (low)              0.0269/day           2.05x              yes
+#         10^8.47 (median)           0.0451/day           1.22x              yes
+#         1e9     (in use)           0.0548/day           1.00x              yes, by nothing
+#         10^9.13 (high)             0.0572/day           0.96x              *** NO ***
+#
+#     At the top of the derived range THE BAR IS SOFTER THAN THE CLINICAL DATA IMPLY, so the
+#     sentence that no closure can have been manufactured by it does not hold over that range. The
+#     1e9 row shows why this was invisible: the convention sits exactly at the point where the
+#     factor is 1.00x, i.e. the claim was already resting on its last digit before P67 touched it.
+#
+# WHAT THIS DOES *NOT* DO, AND THE RULE IS EXPLICIT THAT SAYING SO IS THE WHOLE REPORT. NO ROW
+# VERDICT MOVES. Since 2026-12-30 the verdict does not read the bar's point value; it requires growth
+# at or below hsa_input_ledger.growth_tolerance() = 0.0839/day, and 0.0572 clears that as 0.055 did.
+# A number that moves without the verdict moving is not news. What IS owed is the correction to a
+# claim already in the record, which is the one thing that goes up immediately: the bar's
+# conservatism was reported as a proved property and it is a property of two inputs, one failing and
+# one superseded.
+#
+# (4) TWO SMALLER ONES, RECORDED SO THEY ARE NOT RE-FOUND. The tumorgraft growth ceiling and the
+#     measured pair effect are graded as two inputs and are ONE EXPERIMENT (Andersen 2015, both
+#     0.110-0.143/day): the grafts' intrinsic rate, and the growth the drug pair removes, which are
+#     numerically identical BECAUSE the pair arrested them. Not an error -- the two quantities are
+#     genuinely different -- but 2 of 17 graded inputs rest on one experiment, and one of them is
+#     the only drug efficacy the verdict uses. And the stored ten-year figure 0.830 is graded PASSES
+#     while its own reason says "no call in the repository regenerates it ... Do not quote it": a
+#     retired output sitting in the graded-INPUT list, inert but miscategorised.
+#
+# THE REUSABLE SHAPE, AND IT IS THE ORDER-OF-WORK CONDITION ONE LEVEL UP. Rule 20(e) says to audit a
+# conclusion's inputs before re-grading it. This is the same demand applied to the AUDIT ITSELF: a
+# grading layer that assigns verdicts per input, with no rule that a derived input inherits the worst
+# grade among its inputs, will grade a derivation PASSES while its own prose names the assumption it
+# rests on. ASK OF ANY AUDIT: DOES A GRADE PROPAGATE ALONG THE ARITHMETIC THAT PRODUCED THE FIGURE?
+
+THE_CIRCULARITY_CENSUS = {
+    "graded_inputs": 17,
+    "failing": ("residual burden after splenectomy, log-uniform 6.0-9.5",),
+    "passing_inputs_computed_from_a_failing_one": (
+        "the growth bar (net growth of the fastest clone) -- hsa_standard_audit."
+        "growth_bar_derivation() computes it as ln(DETECTABLE_CELLS / N0)/t over RESIDUAL_RANGE",
+    ),
+    "the_audits_own_sentence": (
+        "The margin now rests on the residual-burden range, which is assumed."
+    ),
+    "the_second_input_superseded_by_p67": {
+        "name": "DETECTABLE_CELLS",
+        "in_use": 1e9,
+        "why_it_is_the_wrong_quantity_in_kind": (
+            "1e9 is the one-lesion ~1 cm3 convention. This row's residual is DISSEMINATED by "
+            "construction, and P67 derives detection for scattered deposits from the branch's own "
+            "size law: detected when the LARGEST deposit crosses a nodule threshold."
+        ),
+        "p67_derived_log10": (7.47, 8.47, 9.13),
+    },
+    "conservatism_recomputed": {
+        # detection burden -> (implied top rate/day, bar/top, bar is conservative)
+        "10^7.47": (0.0269, 2.05, True),
+        "10^8.47": (0.0451, 1.22, True),
+        "1e9": (0.0548, 1.00, True),
+        "10^9.13": (0.0572, 0.96, False),
+    },
+    "what_moves": (
+        "NO ROW VERDICT. The verdict requires growth <= growth_tolerance() = 0.0839/day and 0.0572 "
+        "clears it as 0.055 did. What is corrected is a CLAIM ALREADY REPORTED -- that the bar is "
+        "1.00x to 4.26x conservative and so cannot have manufactured a closure. Over the derived "
+        "detection range that runs 2.05x to 0.96x, and at 0.96x the claim is false."
+    ),
+    "two_graded_inputs_are_one_experiment": (
+        "the tumorgraft growth ceiling and the measured pair effect, both 0.110-0.143/day from "
+        "Andersen 2015 -- the grafts' intrinsic rate and the growth the pair removes, identical "
+        "BECAUSE the pair arrested them. 2 of 17 inputs, one experiment, and one of the two is the "
+        "only drug efficacy the verdict uses."
+    ),
+    "a_retired_output_in_the_input_list": (
+        "stored ten-year figure 0.830, graded PASSES while its reason says no call regenerates it "
+        "and it must not be quoted. Inert, but it is not an input."
+    ),
+    "the_general_question": (
+        "DOES A GRADE PROPAGATE ALONG THE ARITHMETIC THAT PRODUCED THE FIGURE? A per-input grading "
+        "layer with no such rule grades a derivation PASSES while its prose names the assumption "
+        "underneath it."
+    ),
+}
+
+
+def p69_the_circularity_census() -> dict:
+    """Recompute the growth bar's conservatism over P67's DERIVED detection burden, from the store.
+
+    Reported as a correction to a claim, not as a change of verdict: the row requirement reads
+    growth_tolerance(), not the bar's point value, so nothing in the route table moves.
+    """
+    import math
+    from . import hsa_standard_audit as A
+
+    rows: dict[str, tuple[float, float, bool]] = {}
+    for label, d in (
+        ("10^7.47", 10 ** 7.47), ("10^8.47", 10 ** 8.47),
+        ("1e9", 1e9), ("10^9.13", 10 ** 9.13),
+    ):
+        top = max(
+            math.log(d / n0) / t
+            for n0 in A.RESIDUAL_RANGE
+            for t in (A.DFI_DOXORUBICIN_DAYS, A.DFI_METRONOMIC_DAYS)
+        )
+        rows[label] = (round(top, 4), round(A.BAR_IN_USE / top, 2), A.BAR_IN_USE > top)
+
+    stored = A.growth_bar_derivation()
+    return {
+        "census": THE_CIRCULARITY_CENSUS,
+        "conservatism_over_the_derived_range": rows,
+        "the_claim_holds_everywhere": all(v[2] for v in rows.values()),
+        "stored_derivation_reproduces": stored["implied_range"][1] == rows["1e9"][0],
+        "verdict_requirement_is_not_the_bar": (
+            "hsa_input_ledger.growth_tolerance() = 0.0839/day; every value in the table clears it, "
+            "so the row verdicts are unchanged and are reported as unchanged."
+        ),
+    }
