@@ -182,6 +182,41 @@ _M146_GUARD = (
 )
 
 DECLARED = {
+    # M.153: the census was RED for every guard written at M.147-M.152 -- they were added without being
+    # declared, and only a run caught it. Declared here in one pass; `decompose` is M.150's exact budget
+    # attribution, which the suite calls to reproduce the total rather than the verdict path calling it.
+    'decompose': _M146_GUARD,
+    'my_two_m148_claims_are_withdrawn_rather_than_edited_away': _M146_GUARD,
+    'no_row_is_re_reported_as_closed_on_this': _M146_GUARD,
+    'the_agent_carrying_the_axis_was_backed_off_rather_than_replaced': _M146_GUARD,
+    'the_binding_axis_migrates_rather_than_simply_rising': _M146_GUARD,
+    'the_closer_conclusion_survives_both_withdrawals': _M146_GUARD,
+    'the_corner_is_two_disjoint_intervals': _M146_GUARD,
+    'the_corner_widens_rather_than_closes_at_the_posterior': _M146_GUARD,
+    'the_counts_lookup_must_not_be_made_to_raise': _M146_GUARD,
+    'the_counts_question_no_longer_decides_the_row': _M146_GUARD,
+    'the_decomposition_reproduces_the_budget_total': _M146_GUARD,
+    'the_flip_is_explained_rather_than_called_an_artefact': _M146_GUARD,
+    'the_frontier_is_swept_in_both_directions': _M146_GUARD,
+    'the_graft_carries_none_of_the_phase_two_axis': _M146_GUARD,
+    'the_load_does_not_move_when_the_systemic_dose_does': _M146_GUARD,
+    'the_m149_withdrawal_is_itself_withdrawn': _M146_GUARD,
+    'the_posterior_reading_does_not_cover_the_whole_programme': _M146_GUARD,
+    'the_row_is_open': _M146_GUARD,
+    'the_row_was_open_across_its_admissible_range_at_the_old_dose': _M146_GUARD,
+    'the_schedule_axis_is_not_the_wrong_axis': _M146_GUARD,
+    'the_shortfall_is_misattributed_to_the_closer': _M146_GUARD,
+    'the_sweep_covers_exactly_the_range_the_source_supports': _M146_GUARD,
+    'the_t_row_cannot_be_closed_by_the_posterior_reading': _M146_GUARD,
+    'the_two_paths_disagree_and_the_direction_is_stated': _M146_GUARD,
+    'the_window_defect_is_applied_before_the_search': _M146_GUARD,
+    # M.153: the panobinostat access refutation. Guards, called by the suite rather than by the verdict path.
+    'the_access_is_a_measurement_in_the_compartment_not_a_rodent_ratio': _M146_GUARD,
+    'the_ceiling_is_arithmetic_on_the_measurement': _M146_GUARD,
+    'the_candidate_needed_an_access_the_measurement_excludes': _M146_GUARD,
+    'an_agent_that_cannot_reach_the_compartment_makes_the_row_worse': _M146_GUARD,
+    'the_programme_now_has_a_single_cns_closer': _M146_GUARD,
+    'the_row_state_did_not_change': _M146_GUARD,
     'clear_then_hold_was_never_refused': _M146_GUARD,
     'every_ratio_derived_potency_is_below_growth': _M146_GUARD,
     'five_are_open_and_one_stays_gated_for_a_mechanism': _M146_GUARD,

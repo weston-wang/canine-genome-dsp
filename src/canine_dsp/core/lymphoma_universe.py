@@ -191,14 +191,41 @@ def universe_agents(compartment: str, immunophenotype: str) -> tuple:
     # Division-gating is assumed True for all three (cycle-independence is not shown) and brain access is 0 unless a
     # transferred value exists, both conservative. Substrate status from the label / mouse studies.
     out += [
-        Agent("panobinostat (HDAC inhibitor)", Axis.APOPTOSIS, Layer.RECEPTOR, 0.115, 0.25 if not sys_ else 1.0, 1.0,
+        # M.153: BRAIN ACCESS WAS 0.25, A MOUSE UNBOUND Kp,uu, AND IT IS CONTRADICTED BY MEASUREMENT IN THE
+        # COMPARTMENT AT ISSUE. Under rule 14 a measurement in the compartment outranks any inference into it, and
+        # two independent human cohorts measured this drug there and did not find it:
+        #   - 11 adults, oral panobinostat 20 mg 3x/week (THE SAME REGIMEN THIS ENTRY CITES), CSF sampled ~8 h after
+        #     the final dose in 10 of 11, validated LC-MS/MS, LIMIT OF QUANTIFICATION 0.1 ng/mL = 0.3 nM. Below the
+        #     limit in ALL samples (PMID 26034779, DOI 10.1093/ofid/ofv037, Aarhus).
+        #   - A brain-tumour patient on the same adult regimen, CSF via Ommaya reservoir, HPLC-MS, LOD well under
+        #     1 ug/L: not detected, while vorinostat (75.4 nM), ribociclib (44.1 nM), imatinib (77.7 nM), regorafenib
+        #     and dasatinib WERE detected in the same assay and cohort (PMID 32493453, DOI 10.1186/s40478-020-00953-2,
+        #     Vienna). The authors report the drug is HIGHLY TRANSPORTED BY ABCB1 in their own isogenic KB-3-1/KB-C1
+        #     assay and name that as the cause; its low MW and moderate protein binding were FAVOURABLE, so the
+        #     physicochemistry predicted penetration and the efflux overrode it. SwissADME predicted it would cross.
+        # NOT A DOSE ARTEFACT: the Vienna authors state panobinostat "levels were also below the detection limit in a
+        # recently published study in children using HIGHER panobinostat doses".
+        # THE CEILING IS STATED AGAINST THE IC50, NOT AS A RATIO TO PLASMA, because neither paper reports matched
+        # plasma and this entry's potency derivation does not record the free concentration it used -- so a ratio
+        # cannot be computed without inventing its denominator. What IS measured is absolute: < 0.3 nM in the
+        # compartment against this agent's own canine CLBL-1 IC50 of 5.4-18.32 nM (geometric mean 9.95), i.e. AT MOST
+        # 3.0% of its geometric-mean IC50 and at most 5.6% of its most sensitive value. Access set to that ceiling.
+        # Graded MEASURED CEILING (human CSF, two cohorts), replacing a mouse Kp,uu. The direction is unfavourable.
+        Agent("panobinostat (HDAC inhibitor)", Axis.APOPTOSIS, Layer.RECEPTOR, 0.115, 0.030 if not sys_ else 1.0, 1.0,
               True, division_gated=False, efflux_substrate=True,  # M.136, see lymphoma_gating_reasons.py
               evidence="IN VITRO canine CLBL-1 IC50 5.4 nM (PMID 29983882) and 18.32 nM (PMID 37711439), both 24 h; "
-                       "human label exposure 20 mg three times weekly; P-gp and BCRP substrate (label; mouse, PMID 37827699).",
+                       "human label exposure 20 mg three times weekly; P-gp and BCRP substrate (label; mouse, PMID 37827699); "
+                       "NOT DETECTED in human CSF in two independent cohorts at that same regimen (PMID 26034779, LOQ 0.3 nM, "
+                       "11 adults; PMID 32493453, brain-tumour patient via Ommaya, drug highly transported by ABCB1 in the "
+                       "authors' own isogenic assay).",
               potency_evidence="TRANSFER: 0.115 /day central (range 0.017-0.38) from the geometric-mean IC50 9.95 nM "
-                               "against a time-averaged free human concentration; no dog PK found. Brain access 0.25 "
-                               "= mouse unbound Kp,uu 0.2-0.3 (PMID 37827699).",
-              note="A pump substrate, so it does not reach the quiescent efflux-high progenitor (E5)."),
+                               "against a time-averaged free human concentration; no dog PK found. Brain access 0.030 "
+                               "= MEASURED CEILING: < 0.3 nM in human CSF (PMID 26034779 limit of quantification) "
+                               "against the 9.95 nM geometric-mean IC50, so at most 3.0% of it. SUPERSEDES the mouse "
+                               "unbound Kp,uu 0.2-0.3 (PMID 37827699) at M.153, per rule 14: a measurement in the "
+                               "compartment at issue outranks an inference into it.",
+              note="A pump substrate, so it does not reach the quiescent efflux-high progenitor (E5) -- and the same "
+                   "efflux is now measured to keep it out of the CSF altogether."),
         # M.138: brain access was 0.0 with the reason "no figure found". THE FIGURE WAS IN THE PAPER THIS ENTRY
         # ALREADY CITES. PMID 39893010 (Zhang/Elmquist, J Pharmacol Exp Ther 2025, DOI 10.1124/jpet.124.002170,
         # Brain Barriers Research Center, Minnesota) is cited below for "not limited by P-gp/BCRP in mouse", and the

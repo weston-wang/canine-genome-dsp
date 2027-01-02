@@ -6302,3 +6302,61 @@ store adds it to systemic rows only -- delivers 0.0852/day at its stored brain a
 IMMUNE_MEDIATED 0.969. Adding **panobinostat** (marker-free, not division-gated, 0.0288/day) on top reaches
 **0.11 at access 0.11** with the budget still passing. That is a candidate closure at the unfavourable end and it
 is NOT claimed as one.
+
+## M.153 -- THE MARKER-FREE BRAIN CANDIDATE IS REFUTED BY MEASUREMENT, AND THE B PROGRAMME LOSES ITS CNS BACKUP
+
+**The row's state is unchanged: open at M.147, open now.** What follows is how the number behind it became exact
+and what the input audit cost elsewhere.
+
+Searching for a B CNS kill that does not strip normal B cells, **panobinostat** appeared to close the row: with
+hydroxychloroquine also added, the requirement reached 0.11/day against the 0.119 floor with the budget passing.
+It was not reported, because its access figure had not been read at source. **The input audit killed it**, which
+is rule 20(e) working as intended. The stored brain access of 0.25 was a **mouse unbound Kp,uu** (PMID 37827699)
+-- the rodent-ratio inference rule 14 says to replace with the measurable proxy. The proxy is the drug's CSF
+concentration, and two independent human cohorts have measured it:
+
+- **PMID 26034779** ([DOI](https://doi.org/10.1093/ofid/ofv037), Aarhus). 11 adults, oral panobinostat 20 mg
+  three times weekly -- **the same regimen this entry's potency is derived against**. CSF ~8 h after the final
+  dose in 10 of 11; validated LC-MS/MS, **limit of quantification 0.1 ng/mL = 0.3 nM**. Below the limit in every
+  sample. The authors: panobinostat "either does not penetrate the CNS or only reaches very low concentrations".
+- **PMID 32493453** ([DOI](https://doi.org/10.1186/s40478-020-00953-2), Vienna). CSF via Ommaya reservoir in
+  brain-tumour patients, HPLC-MS, LOD well under 1 ug/L. Panobinostat **not detected**, while in the same assay
+  and cohort vorinostat (75.4 nM), ribociclib (44.1), imatinib (77.7), regorafenib (6.7) and dasatinib (1.2) all
+  were. The cause is measured: in the authors' own isogenic KB-3-1/KB-C1 pair the drug is **highly transported by
+  ABCB1**, and they name that as the explanation. Low MW and moderate protein binding were **favourable** and
+  SwissADME predicted it would cross -- the physicochemistry said yes and the efflux overrode it, which is why no
+  in-silico screen would have caught this. (One patient, two samples, so (1) carries the weight.)
+
+**Not a dose artefact**, the only direction that could have rescued it: PMID 32493453 states panobinostat "levels
+were also below the detection limit in a recently published study in children using HIGHER doses".
+
+**The ceiling is stated against the IC50, not as a ratio to plasma.** Neither paper reports matched plasma and
+the potency derivation records only "a time-averaged free human concentration" without its value, so a ratio
+cannot be formed without inventing its denominator. What is measured is absolute: **< 0.3 nM against this agent's
+own canine CLBL-1 IC50 of 5.4-18.32 nM** (geometric mean 9.95), i.e. at most **3.0%** of it. Access set to that
+ceiling, **0.030**, graded MEASURED CEILING, superseding the mouse ratio. Unfavourable direction, applied at once.
+
+**The candidate dies by a factor of seven, swept rather than asserted.** Requirement by panobinostat's CNS access,
+with HCQ in at its admissible unfavourable 0.11: 0.25 -> 0.110 **closes** | 0.20 -> 0.110 **closes** | 0.15 ->
+0.120 | 0.10 -> 0.120 | 0.05 -> 0.130 | 0.02 -> 0.140 | 0.00 -> 0.140. Closure needs access >= ~0.20; the
+measurement caps it at 0.030. **Note the tail**, which is M.152's finding appearing in the medicine: at access
+0.00-0.02 the requirement is 0.140, **worse than the 0.120 without the drug at all** -- an agent that cannot reach
+the compartment still occupies organ budget and de-rates everything that does.
+
+**The row's exact requirement, bisected to 1e-4 against the live model** rather than read off a 0.01 grid:
+**0.11933/day against the 0.11900 floor -- open by 0.00033, a miss of 0.28%.** The earlier 0.12 was the sweep's
+resolution, not a figure.
+
+**THE UNFAVOURABLE CONSEQUENCE, which is the part that changes another answer.** The seven-agent B programme
+(`lymphoma_joint.B_PROGRAMS`) was recorded as fault-tolerant at the central inputs -- any single agent removable.
+**That is no longer true.** With panobinostat's brain access at 0.030 the CNS compartment loses a covering agent,
+and removing the **continuous intrathecal cytarabine pump** now breaks the programme. Verified in both directions
+against the same function: before the change `removal_breaks` was empty, after it is exactly that one agent. The
+programme still clears centrally and still survives halving, but **its brain side now has a single point of
+failure**, stated here rather than left inside a passing test. Panobinostat itself was never load-bearing there.
+
+Stored as `lymphoma_panobinostat_access.py` (6 guards). The guard that asserted fault tolerance **fired and was
+replaced, not relaxed**: it now asserts the single point of failure by name, so restoring redundancy breaks it.
+Contradicting guards run: the catalogue-literal grade guard, the derived-access guard, the full audit (302 s), the
+sourced-rate guard (262 s), and the uncalled census -- **which was red for all 25 guards written at M.147-M.152**,
+added without being declared and caught only by a run. Declared in one pass; the census is green.

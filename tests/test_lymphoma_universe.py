@@ -366,13 +366,48 @@ def test_thiotepa_is_gated_but_not_a_pump_substrate_by_default():
     assert "high-dose thiotepa-based consolidation with autologous stem-cell rescue [human regimen]" in G.COURSE_AGENTS
 
 
-def test_joint_b_cell_program_is_model_robust_only_at_the_human_grounded_central_inputs():
+def test_joint_b_cell_program_clears_centrally_but_its_brain_side_now_has_one_closer():
+    """M.153. This guard ASSERTED fault tolerance at the central inputs and FIRED when panobinostat's brain access
+    was corrected from a mouse Kp,uu to a measured ceiling. The assertion is REPLACED, not relaxed: the programme
+    still clears and still survives halving, but removing the intrathecal pump now breaks it, because correcting
+    the access took a covering agent out of the CNS compartment. The single point of failure is asserted BY NAME,
+    so a later edit that restores redundancy breaks this test and has to earn the claim again.
+    """
     from canine_dsp.lymphoma_joint import B_PROGRAMS, CENTRAL, LOW, joint_report
+    from canine_dsp import lymphoma_panobinostat_access as M
     names = B_PROGRAMS["B-cell, 7 agents"]
     central = joint_report("B", names, **CENTRAL)
-    assert central["clears"] and central["halved_clears"] and central["any_one_removed_clears"]
+    assert central["clears"] and central["halved_clears"]
+    assert not central["any_one_removed_clears"], "M.153 recorded the loss of CNS redundancy; it is back"
+    assert tuple(central["removal_breaks"]) == M.THE_PROGRAMME_LOSES_ITS_CNS_REDUNDANCY["after"]["removal_breaks"], (
+        "the single point of failure moved", central["removal_breaks"])
+    assert M.the_programme_now_has_a_single_cns_closer()
     low = joint_report("B", names, **LOW)
     assert not low["any_one_removed_clears"], "at the low kill and duty the program is not fault tolerant"
+
+
+def test_the_marker_free_brain_candidate_is_refuted_by_measurement_in_the_compartment():
+    """M.153. Recompute the refutation from the store rather than quoting it, and assert WHY it holds.
+
+    Three things must hold together: the access ceiling is ARITHMETIC on the measured upper bound (so it cannot be
+    tuned), the closure needed an access several times that ceiling (so the refutation is a sweep and not an
+    assertion), and the row's state is UNCHANGED -- open at M.147 and open now, by a margin finer than the grid
+    the earlier figure was read off.
+    """
+    from canine_dsp import lymphoma_panobinostat_access as M
+    from canine_dsp.core import lymphoma_universe as U
+    from canine_dsp.core.lymphoma_grounded import CNS
+
+    entry = next(a for a in U.universe_agents(CNS, "B") if "panobinostat" in a.name.lower())
+    assert abs(entry.access - M.STORED_ACCESS_AFTER) < 1e-9, (
+        "the store must carry the corrected access, not the mouse ratio", entry.access)
+    assert "MEASURED CEILING" in (entry.potency_evidence or ""), "the grade must travel with the figure"
+    assert "26034779" in (entry.evidence or ""), "the measurement must be cited on the entry itself"
+    assert M.the_ceiling_is_arithmetic_on_the_measurement()
+    assert M.the_candidate_needed_an_access_the_measurement_excludes()
+    assert M.an_agent_that_cannot_reach_the_compartment_makes_the_row_worse()
+    assert M.the_row_state_did_not_change()
+    assert M.the_access_is_a_measurement_in_the_compartment_not_a_rodent_ratio()
 
 
 def test_escape_confirmation_matrix_every_row_closed_with_three_covering_agents():
