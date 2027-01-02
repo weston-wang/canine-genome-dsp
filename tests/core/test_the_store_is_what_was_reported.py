@@ -4502,13 +4502,24 @@ def test_no_intracellular_antigen_is_carried_as_a_candidate_surface_target():
 
     out = thm.why_an_immunohistochemistry_panel_is_the_wrong_place_to_shop_for_a_target()
 
-    refusal = next(v for k, v in out.items() if "INTRACELLULAR" in k)
-    assert "LYSOSOME-ASSOCIATED MEMBRANE PROTEIN" in refusal and "CYTOPLASMIC" in refusal, (
-        "each refusal must name where the antigen actually sits; a refusal phrased as low expression "
-        "would reopen the moment somebody stained more cells")
+    # RE-POINTED 2027-01-02. This guard was written to stop the refusal WEAKENING into an expression
+    # argument, which was the right worry about the wrong half: the LOCATION PREMISE ITSELF WAS FALSE
+    # for CD208, which is reported at the surface of live cells. The guard hardened the part that was
+    # wrong and defended against a weakening that never came. What it now asserts is that each
+    # candidate carries a refusal of its own KIND -- location for the cytoplasmic one, regulation and
+    # density for the one that does reach the surface -- and that the withdrawn half stays marked.
+    refusal = next(v for k, v in out.items() if "the_intracellular_refusal_AS_WITHDRAWN_FOR_CD208" == k)
+    assert "CYTOPLASMIC" in refusal, (
+        "the S100 refusal still rests on location and must name where the antigen sits; a refusal "
+        "phrased as low expression would reopen the moment somebody stained more cells")
     assert "9 of 23" not in refusal, (
         "the prevalence is beside the point and quoting it invites a stratum argument for a target that "
         "cannot be bound at any prevalence")
+    withdrawal = next(v for k, v in out.items() if "WITHDRAWN 2027-01-02" in k)
+    assert "DIRECTION OF ITS REGULATION" in withdrawal, (
+        "CD208 is no longer refused by location, so the replacement refusal must be stated where the "
+        "old one was read, not only in the theorem that found it -- otherwise the next reader finds a "
+        "withdrawal with no verdict behind it")
 
     both = next(v for k, v in out.items() if "SECOND STRUCTURAL REASON" in k)
     assert "PERMEABILISED" in both and "LINEAGE FIDELITY" in both, (
@@ -5133,4 +5144,31 @@ def test_the_metabolic_pairs_in_vivo_evidence_names_the_host_it_was_measured_in(
     assert any("NOTHING PUTS IT ABOVE GROWTH IN AN IMMUNE-COMPETENT ANIMAL" in v
                for v in said.values() if isinstance(v, str)), (
         "The withdrawal must state what is no longer established, not merely that something changed."
+    )
+
+
+def test_the_cd208_surface_refusal_is_marked_withdrawn_wherever_it_appears():
+    """Why: the refusal was derived from the protein's name rather than from a measurement, and CD208
+    is reported at the surface of live cells. A withdrawal quotes what it withdraws, so the guard must
+    check that every appearance is MARKED, never that the old text is absent. It also pins the reason
+    that replaces it, because an exclusion with no reason reads as awaiting a measurement."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    panel = thm.why_an_immunohistochemistry_panel_is_the_wrong_place_to_shop_for_a_target()
+    assert any("WITHDRAWN" in k and "CD208" in k for k in panel), (
+        "The intracellular refusal of CD208 must stay marked as withdrawn. If this mark is gone, check "
+        "whether a surface measurement was overturned or whether the withdrawal was simply lost."
+    )
+    preserved = [k for k in panel if "AS_WITHDRAWN_FOR_CD208" in k]
+    assert preserved, "A withdrawal quotes what it withdraws; the original reading must stay readable."
+
+    said = thm.the_refusal_that_stopped_the_target_search_was_a_statement_about_the_resting_cell()
+    joined = " ".join(v for v in said.values() if isinstance(v, str))
+    assert "WHOSE CELLS THE INDUCER" in joined, (
+        "An induced state can rescue an exclusion or deepen it; without the question that sets the "
+        "sign, a line learning this rule reopens every exclusion it has."
+    )
+    assert "MATURATION MARKER INDUCED BY INFLAMMATION" in joined, (
+        "The replacement refusal must name WHY it cannot be engineered away at that target: the "
+        "programme's own killing is the inducer, on normal cells."
     )

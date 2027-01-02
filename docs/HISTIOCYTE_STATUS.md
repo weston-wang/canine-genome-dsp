@@ -12384,3 +12384,32 @@ BCL-xL's own function in platelets.
 chloroquine pairing is from immune-deficient nude mice. A syngeneic host resupplies arginine through
 macropinocytosis of stromal vesicles, and the syngeneic experiment reports growth reduced rather than
 volume reduced. A dog is a syngeneic host. I took the stronger verb from the weaker model.
+
+## 2027-01-02 19:20 — THE REFUSAL THAT STOPPED THE TARGET SEARCH WAS WRONG
+
+The spleen line asked of every excluded axis whether its refusal is a property of the **parent state**.
+Run against this line's own target search, which I stopped on the molecules' identity.
+
+**CD208 is found at the surface.** Flow cytometry on live cells, propidium-iodide gated so this is not a
+permeabilisation artefact, MFI 15 (SEM 4) over five experiments, absent on monocytes given TNFα alone and
+present once they mature, confirmed ex vivo in rheumatoid synovial fluid, with the authors closing by
+naming surface DC-LAMP as an opportunity for targeting (PMID 34359833, DOI 10.3390/cells10071663, read in
+full, via PubMed). A second group reports LAMP-3 shifting its localisation *from* the cell surface on
+infection. I read a compartment label as an exclusion and derived a refusal from a protein's name.
+
+**The axis still does not open, and the replacement reason is worse for it.** CD208 is an
+inflammation-induced maturation marker, and this row's own coupling is that killing inside parenchyma
+releases cytokines into parenchyma as the mechanism — so the treatment would induce the target on normal
+myeloid cells recruited into the irradiated brain. Positive feedback onto on-target harm, and the agent's
+own mechanism rather than an off-target effect, so it cannot be engineered away at that target. Worse
+than CD204's constitutive lineage expression, which at least does not grow as the programme works. Its
+surface density is also 27-fold below the markers beside it in the same panel, and no canine surface
+measurement exists.
+
+**The general form, which both other lines need:** an induced state can rescue an exclusion or deepen it,
+and the sign is set by **who induces it**. On the spleen's line the treatment induces the defect in the
+tumour and the exclusion falls. Here the treatment induces the target on normal tissue and the exclusion
+gets stronger. A line that learns only the favourable half of this rule will reopen every exclusion it has.
+
+The guard defending the old refusal had been hardened against the wrong failure mode: it was written to
+stop the refusal weakening into an expression argument, and what failed was the location premise itself.

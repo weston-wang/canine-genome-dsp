@@ -7824,8 +7824,8 @@ def the_interstitial_route_scored_against_brain_tissue() -> dict:
 #: 100 rather than 99 because the census function below is itself one of them, and it is reached.
 #: That is the only legitimate reason this number moves; every other movement means a proposition
 #: was added or lost and the census must be re-run rather than the constant edited.
-PUBLIC_THEOREMS = 128
-THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 128
+PUBLIC_THEOREMS = 129
+THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 129
 THEOREMS_STILL_OWED_A_CONSUMER = 0
 
 
@@ -8649,8 +8649,18 @@ def why_an_immunohistochemistry_panel_is_the_wrong_place_to_shop_for_a_target() 
     objection to this whole source of targets.
     """
     return {
-        "*** BOTH NON-MACROPHAGE MARKERS IN THAT PANEL ARE INTRACELLULAR, SO NEITHER CAN BE A "
-        "RADIOLIGAND TARGET AT ALL ***": (
+        "*** THE CD208 HALF OF THE READING BELOW IS WITHDRAWN 2027-01-02: IT IS WRONG ***": (
+            "CD208 IS FOUND AT THE SURFACE -- flow cytometry on live cells, MFI 15 (SEM 4), absent on "
+            "monocytes given TNFa alone and present once they mature, confirmed ex vivo (PMID 34359833, "
+            "DOI 10.3390/cells10071663, read in full). I READ A COMPARTMENT LABEL AS AN EXCLUSION AND "
+            "DERIVED A REFUSAL FROM A PROTEIN'S NAME. The S100 half stands: it is cytoplasmic with no "
+            "reported surface pool. What now refuses CD208 is the DIRECTION OF ITS REGULATION -- it is "
+            "an inflammation-induced maturation marker, and this row's own coupling makes the treatment "
+            "the inducer, on normal myeloid cells -- plus a surface density 27-fold below the markers "
+            "beside it in the same panel. See the_refusal_that_stopped_the_target_search_was_a_statement"
+            "_about_the_resting_cell."),
+
+        "the_intracellular_refusal_AS_WITHDRAWN_FOR_CD208": (
             "CD208 is DC-LAMP -- LAMP3, a LYSOSOME-ASSOCIATED MEMBRANE PROTEIN, which is where the name "
             "comes from. S100 is a CYTOPLASMIC calcium-binding protein. A radioligand must BIND THE "
             "OUTSIDE OF A LIVING CELL, and neither antigen is there. No better isotope, carrier or "
@@ -8840,7 +8850,11 @@ def the_search_brief_for_the_two_open_rows() -> dict:
                 "it. NOTE THE SIGN DIFFERS FROM THE OTHER TWO LINES, whose figures come from an "
                 "air-saturated dish -- the provenance sets the sign, not the biology."),
             "if targeted: on the cell surface, and not carried by microglia": (
-                "The surface condition refused CD208 and S100, which are lysosomal and cytoplasmic. The "
+                "CORRECTED 2027-01-02: the surface condition refused CD208 WRONGLY -- it reaches the "
+                "surface on maturation and is refused instead because the programme itself induces it on "
+                "normal myeloid cells, and because its surface density is at the floor of its own panel. "
+                "S100 stays refused as cytoplasmic. The condition is unchanged; what changed is that one "
+                "candidate was excluded for the wrong reason and is now excluded for a mechanism one. The "
                 "microglial condition is the population the priced on-target charge does NOT cover, "
                 "because both class anchors behind that charge are liposome depletions that spared "
                 "microglia. Peripheral macrophage binding is a CHARGE and is priced; microglial "
@@ -9673,6 +9687,76 @@ def the_full_programme_marrow_regrading_that_was_named_as_owed() -> dict:
         "closes_nothing": (
             "Two of my own figures corrected against me, one claim withdrawn, and one finding that cuts "
             "the pair's cost of entry in half -- its second member is already being given."),
+    }
+
+
+def the_refusal_that_stopped_the_target_search_was_a_statement_about_the_resting_cell() -> dict:
+    """The spleen line asked of every excluded axis whether its refusal is a property of the PARENT
+    STATE. Run against this line's own target search, which I stopped on the molecules' identity.
+
+    According to PubMed: PMID 34359833, DOI 10.3390/cells10071663 (Coutant, Pin and Miossec, Cells
+    2021, PMC8307578, READ IN FULL); PMID 27329040, DOI 10.14348/molcells.2016.0112; PMID 19335688,
+    DOI 10.1111/j.1346-8138.2009.00609.x.
+    """
+    return {
+        "*** MY REFUSAL IS FACTUALLY WRONG AND IT WAS DERIVED FROM THE PROTEIN'S NAME ***": (
+            "I wrote that CD208 is LAMP3, a LYSOSOME-associated membrane protein, that a radioligand "
+            "must bind the outside of a living cell, and that 'no better isotope, carrier or construct "
+            "reaches an antigen that is not on the surface'. CD208 IS FOUND AT THE SURFACE. Flow "
+            "cytometry on LIVE cells -- propidium iodide gating excludes dead cells, so this is not a "
+            "permeabilisation artefact -- gives a positive surface stain on inflammatory monocyte-derived "
+            "dendritic cells, MFI 15 (SEM 4) over five experiments, absent on monocytes given TNFa "
+            "alone, confirmed ex vivo on cells from rheumatoid synovial fluid, and the authors close by "
+            "naming surface DC-LAMP as 'an interesting opportunity for ... targeting strategies'. A "
+            "second group reports LAMP-3 shifting ITS LOCALISATION FROM THE CELL SURFACE on Salmonella "
+            "infection, so the surface pool is its baseline there rather than an induced exception. "
+            "THE NAME DESCRIBES WHERE THE PROTEIN MOSTLY SITS, NOT WHERE IT ONLY SITS, AND I READ A "
+            "COMPARTMENT LABEL AS AN EXCLUSION."),
+
+        "*** AND THE RULE THAT CAUGHT IT IS THE PROJECT'S OWN, APPLIED ONE LEVEL UP ***": (
+            "This project already holds that a non-expression measurement on the PARENT state does not "
+            "bound an INDUCED state. The spleen line's contribution is to ask it of an EXCLUSION rather "
+            "than of a figure: my refusal described the resting cell, and CD208 reaches the surface on "
+            "MATURATION. An exclusion carries the state it was derived in exactly as a measurement does. "
+            "ASK OF EVERY EXCLUDED AXIS WHICH STATE ITS REFUSAL WAS DERIVED IN."),
+
+        "*** THE AXIS STILL DOES NOT OPEN, AND THE REASON THAT REPLACES MINE IS WORSE FOR IT ***": (
+            "CD208 is a DC MATURATION MARKER INDUCED BY INFLAMMATION -- absent on monocytes with TNFa, "
+            "present once they differentiate in an inflammatory cocktail. *** AND THIS ROW'S OWN "
+            "COUPLING IS THAT KILLING INSIDE PARENCHYMA RELEASES CYTOKINES INTO PARENCHYMA AS THE "
+            "MECHANISM RATHER THAN AS A SIDE EFFECT. So the treatment would INDUCE THE TARGET ON THE "
+            "NORMAL MYELOID CELLS RECRUITED INTO THE IRRADIATED, INFLAMED BRAIN -- positive feedback "
+            "onto on-target harm, and a harm that is the agent's own mechanism rather than an off-target "
+            "effect, so it cannot be engineered away at that target. *** That is a WORSE shape than "
+            "CD204's constitutive lineage expression, which at least does not grow as the programme "
+            "works. A third lineage confirms the inducibility from outside myeloid cells entirely: "
+            "CD208 appears in epidermal keratinocytes in psoriatic skin."),
+
+        "*** THE GENERAL FORM, AND IT IS THE HALF WORTH CARRYING TO THE OTHER LINES ***": (
+            "AN INDUCED STATE CAN RESCUE AN EXCLUSION OR DEEPEN IT, AND THE SIGN IS SET BY WHO INDUCES "
+            "IT. On the spleen's line the treatment induces the defect IN THE TUMOUR, so prevalence "
+            "becomes 1 by construction and the exclusion falls. Here the treatment induces the target ON "
+            "NORMAL TISSUE, so the exclusion gets stronger. Same rule, opposite sign, and the question "
+            "that separates them is not whether the state is induced but WHOSE CELLS THE INDUCER "
+            "REACHES. A line that learns only the favourable half of this rule will reopen every "
+            "exclusion it has."),
+
+        "what_the_expression_figure_is_and_is_not": (
+            "The 9 of 23 dogs carrying CD208 in the primary intracranial series is an IMMUNOHISTOCHEMISTRY "
+            "figure on fixed permeabilised tissue, so it counts TOTAL protein. The surface fraction is a "
+            "DIFFERENT QUANTITY and is unmeasured in any species, which makes 9 of 23 an upper bound on "
+            "something else rather than a prevalence for this purpose. AND THE MAGNITUDE RUNS THE WRONG "
+            "WAY WHERE IT IS MEASURED: surface CD208 at MFI 15 sits against CD209-like at 413 and CD206 "
+            "at 406 in the same panel and the same cells -- TWENTY-SEVEN FOLD LOWER, near the floor of "
+            "the panel, below CD40 at 139 and MHC-II at 132. An alpha emitter needs a high per-cell site "
+            "density over at least 30% of cells at two cell lengths, or 94.9% at one. A marker at the "
+            "detection floor is the wrong end of that requirement, and no canine surface measurement "
+            "exists at all."),
+
+        "closes_nothing_and_corrects_me": (
+            "The molecular-identity refusal is WITHDRAWN as wrong. The axis stays shut on the direction "
+            "of the target's regulation and on its surface density, both of which are mechanism-level "
+            "and neither of which a better construct answers. The brain row does not move."),
     }
 
 
