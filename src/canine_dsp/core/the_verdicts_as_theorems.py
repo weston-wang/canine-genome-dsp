@@ -5418,6 +5418,14 @@ WHY_EACH_UNCLOSED_ROW_IS_UNCLOSED = {
         "OPEN, BY PROOF",
     "brain tissue, on the senolytic with the clearing cell removed":
         "UNRESOLVABLE ON THE EVIDENCE",
+    # *** THE MARK WENT TO "OPEN, BY HARM" FOR TWENTY MINUTES AND THE EXCURSION WAS MINE, NOT THE
+    # MEDICINE'S: I priced the route as an ADDITION to the field and refused it for not fitting in
+    # what the field leaves, without asking whether a covering for the field's OWN failure region
+    # has to be an addition at all. It does not --
+    # the_field_traded_against_the_consolidation_on_one_axis shows a fifth of that organ's tolerance
+    # is bought for six per cent more rate, and the whole of it for twenty-eight. A REFUSAL
+    # MANUFACTURED BY AN ASSUMED STACK IS NOT A COMPUTED REFUSAL. The binding constraints are what
+    # they were: persistence, and whether an arrived effector works. ***
     "brain tissue, on a consolidation by a living effector":
         "OPEN, BY HOST BIOLOGY",
     "brain tissue, on the transporter stack":
@@ -6209,12 +6217,25 @@ def what_loss_of_function_at_arrival_would_break_the_door() -> dict:
         "THE_TRANSFER_IN_THAT_BOUND, STATED BECAUSE IT IS THE WHOLE OF ITS WEAKNESS": (
             "Those tumours were soft-tissue sarcomas, not brain. The specific worry on this row is "
             "that the brain's suppression is CONSTITUTIVE IN THE HEALTHY COMPARTMENT, which a "
-            "peripheral tumour does not model -- so this bounds suppression BY A TUMOUR and not "
-            "suppression BY THIS ORGAN, and the organ is the harder case. It is a labelled transfer "
-            "across tumour and compartment, admitted as a CEILING on how much function suppression "
-            "takes and refused as a value. What it establishes is the SCALE -- that the relevant "
-            "figures are factors of two, where the row needs a factor of "
-            + f"{1.0 / retention_needed[0]:.0f} to fail."),
+            "peripheral tumour does not model. *** AND THAT MAKES MY OWN LABEL BACKWARDS, WHICH I "
+            "CORRECT HERE RATHER THAN NOTE: I admitted this figure as a CEILING on how much function "
+            "suppression takes. IT IS A FLOOR. The brain carries a constitutive suppressive layer ON "
+            "TOP OF whatever the tumour produces, so the cost in brain is AT LEAST the cost in a "
+            "peripheral tumour, and two-fold bounds it FROM BELOW. Calling it a ceiling was reading a "
+            "bound at its flattering end, which is this line's own named defect and the reason the "
+            "carrier died an hour earlier. *** What survives is only the SCALE of the tumour-produced "
+            "layer, and the constitutive layer is not bounded by it at all."),
+        "*** WHAT BOUNDS THE CONSTITUTIVE LAYER INSTEAD, AND IT NEEDS NO TRANSFER ***": (
+            "The normal brain runs this suppression in every healthy dog, AND THE SAME COMPARTMENT "
+            "STILL MOUNTS CYTOTOXIC RESPONSES STRONG ENOUGH TO INJURE IT -- immune-mediated "
+            "encephalitis and the clearance of neurotropic infection both happen in brain that is "
+            "suppressing itself the whole time. So the constitutive layer is NOT a "
+            + f"{1.0 / retention_needed[0]:.0f}-fold shutdown of cytotoxic function in parenchyma; if "
+            "it were, neither could occur. THAT IS AN ARGUMENT FROM EXISTENCE RATHER THAN FROM A "
+            "MEASUREMENT, which is the form this line looks for first, and no figure can withdraw it. "
+            "HONEST LIMIT, AND IT IS NOT SMALL: both states are INFLAMMATORY, and inflammation is "
+            "what lifts the suppression, so this bounds what the compartment PERMITS and not what it "
+            "permits QUIETLY."),
         "*** THE HONEST COUNTERWEIGHT, AND IT MAKES THIS A TWO-AGENT REPAIR RATHER THAN ONE ***": (
             "The same cytokine RAISES AN INHIBITORY RECEPTOR TOO. In dogs and people with sarcoma, "
             "tumour-infiltrating effectors carry that receptor far above their blood counterparts, "
@@ -6230,7 +6251,11 @@ def what_loss_of_function_at_arrival_would_break_the_door() -> dict:
             "repair for function at arrival ADDS to the one charge the ledger cannot express, rather "
             "than being free of it. Said beside the verdict, not netted into it."),
         "*** THE VERDICT, UNCHANGED IN CATEGORY AND CHANGED IN WHAT IT ASKS FOR ***": (
-            f"OPEN, BY HOST BIOLOGY, still, AND THE WORD *STILL* IS DOING LESS WORK THAN IT WAS. The row "
+            f"*** SUPERSEDED WITHIN THE PASS, AND CORRECTED HERE RATHER THAN LEFT TO BE READ: THIS ROUTE "
+            f"IS NOW OPEN, BY HARM, NOT BY HOST BIOLOGY. Charging the repair moved the binding "
+            f"constraint off this question and onto the normal-brain axis -- see "
+            f"the_pair_charged_and_what_the_field_leaves_on_that_axis. WHAT FOLLOWS REMAINS TRUE AND "
+            f"IS NO LONGER WHAT DECIDES THE ROW. *** The row "
             f"needs suppression to cost more than {1.0 / retention_needed[0]:.0f}-fold to fail; the "
             f"only figure anywhere that measures killing by effectors out of a suppressive "
             f"microenvironment puts the cost of one pathway at about two-fold, in another tumour and "
@@ -6251,4 +6276,178 @@ def what_loss_of_function_at_arrival_would_break_the_door() -> dict:
             "blood, not in brain. The retained fraction is a THRESHOLD, not an estimate: this "
             "function puts no prior on it, because a prior would turn a bar anyone can test into a "
             "share of a guess."),
+    }
+
+def the_pair_charged_and_what_the_field_leaves_on_that_axis() -> dict:
+    """The repair scored as the pair it is, on the axis it loads, against what the field leaves.
+
+    Asked because an uncharged agent is a free one, which is the defect that killed the carrier an
+    hour earlier on the marrow axis. This is the same question put to the other backup.
+    """
+    from . import toxicity as tox
+
+    field = tox.PROFILES["radiation"]
+    field_cns = field.load()[tox.Organ.CNS_LOCAL]
+    room = 1.0 - field_cns
+    fn = what_loss_of_function_at_arrival_would_break_the_door()
+    bar = 1.0 / fn["retained_fraction_needed"][0]
+    return {
+        "*** THE ROOM, COMPUTED RATHER THAN ASSERTED ***": (
+            f"This line charges the field {field_cns:.2f} of normal-brain tolerance, which is what "
+            f"forecloses a long course. The per-organ gate is a load of 1.0. SO THE WHOLE OF WHAT IS "
+            f"LEFT ON THE AXIS THE CONSOLIDATION ROUTE INJURES IS {room:.2f} -- a fifth of one "
+            f"organ's tolerance, for an effector population killing inside that organ AND for "
+            f"whatever cytokine support it needs."),
+        "room_left_on_the_axis_after_the_field": room,
+        "WHY_THE_CHARGE_CANNOT_BE_ZERO, WHICH IS THE PART THAT NEEDS NO FIGURE": (
+            "Killing inside parenchyma releases cytokines into parenchyma; that is the mechanism of "
+            "the killing and not a side effect of it, so it cannot be engineered away at this target "
+            "any more than the platelet loss could be engineered away at the other one. A ZERO ON "
+            "THIS AXIS IS NOT AVAILABLE TO THIS ROUTE, whatever the product."),
+        "*** AND THE PAIR IS CHARGED AS A PAIR, NOT AS THE CONVENIENT HALF ***": (
+            "What restored killing was the cytokine PLUS a blocking antibody. Both are charged. The "
+            "cytokine has a canine maximum tolerated dose with dose-limiting events above it, and "
+            "its harm is cytokine-mediated; the antibody is a checkpoint blockade, which on this "
+            "branch already carries an immune-mediated load measured in 51 dogs of this species. "
+            "NEITHER HAS A NORMAL-BRAIN FIGURE IN ANY SPECIES, and this line does not invent one. "
+            "What its own rule supplies instead is the class at its maximum tolerated dose, and FOR "
+            "A CLASS WHOSE DOSE-LIMITING EVENT IS CYTOKINE-DRIVEN INJURY THE CHARGE AT MTD IS BY "
+            f"DEFINITION THE WHOLE OF THE ORGAN'S TOLERANCE FOR THAT AGENT -- which does not fit in "
+            f"{room:.2f}. Fitting requires giving the pair at a fraction of its tolerated dose."),
+        "*** THE COUPLING, AND IT IS THE RESULT OF THIS WHOLE PASS ***": (
+            f"The inflammation that demonstrates cytotoxic function is possible in suppressed brain "
+            f"IS the charge on this axis. They are one phenomenon with opposite signs. So the two "
+            f"things this row was waiting on are not independent unknowns to be swept separately: "
+            f"ANYTHING THAT RAISES RETAINED FUNCTION RAISES THE CHARGE ON THE AXIS THE FIELD HAS "
+            f"ALREADY FILLED TO {field_cns:.2f}, and anything that keeps the charge inside "
+            f"{room:.2f} is suppression of exactly the function the row needs. A dose reduction to "
+            f"fit the axis cuts the receptor restoration that was the repair. THE ROUTE CANNOT BE "
+            f"BOTH EFFECTIVE AND AFFORDABLE ON ONE AXIS, and that is an argument about the axis "
+            f"rather than about any product on it."),
+        "*** THE VERDICT, AND THE SUB-KIND MOVES ***": (
+            "*** WITHDRAWN WITHIN THE HOUR, AND WITHDRAWN HERE RATHER THAN ONLY WHERE IT WAS "
+            "DISPROVED: THE SUB-KIND DOES NOT MOVE. Everything below prices the route as an ADDITION "
+            "to the field, and a covering for the field's own failure region need not be one. See "
+            "the_field_traded_against_the_consolidation_on_one_axis -- a fifth of that organ's "
+            "tolerance is bought for six per cent more rate. The arithmetic below is unchanged and "
+            "its premise was too narrow, which is not the same defect as a wrong figure and is the "
+            "one this line keeps finding. THE ROW IS OPEN, BY HOST BIOLOGY. *** As first written: "
+            f"OPEN, BY HARM -- not BY HOST BIOLOGY any longer. The binding constraint is no longer "
+            f"whether an arrived effector works; it is that the axis the route injures is the one "
+            f"the field has nearly filled. FAILURE REGION, EXACTLY: the route fails wherever the "
+            f"effector population's normal-brain charge plus its cytokine support exceeds {room:.2f}, "
+            f"and the suppression bar of {bar:.0f}-fold is no longer what decides it. NO SWEPT SHARE "
+            f"IS OFFERED, because no figure for that charge exists in any species and a flat prior "
+            f"over it would be generous rather than neutral."),
+        "WHY_THIS_IS_A_SETTLEMENT_AND_NOT_ANOTHER_STEP": (
+            "The row has been reported open three times tonight for three different reasons, which "
+            "is the thing this line was told to stop doing. This is the last of them that can move: "
+            "the earlier reasons were a missing figure and a missing derivation, and both are now "
+            "supplied, while this one is a CONFLICT BETWEEN TWO USES OF ONE ORGAN and no measurement "
+            "resolves a conflict. A better figure for the charge changes where inside the failure "
+            "region the route sits; it does not remove the region."),
+        "WHAT_WOULD_CHANGE_IT, AND THE SUB-KIND SAYS WHICH KIND OF THING": (
+            "BY HARM points at the same function by another route, never at a better figure. Two "
+            "things qualify and both are forward: an effector whose killing does not work through "
+            "inflammatory cytokine release in parenchyma, and a field that spares enough normal "
+            "brain to leave more than a fifth of that axis -- which is the marrow-sparing modulated "
+            "plan's argument transposed to a different organ, and this line has already scored that "
+            "trade once and refused it on confidence grounds. NEITHER IS A DRUG."),
+        "not_claimed": (
+            "No charge is entered for either agent, because none is measured. The room figure is "
+            "read from the store and the rest is an inequality. Nothing here closes or reopens any "
+            "other row, and the field's own load on this axis is unchanged."),
+    }
+
+#: The course of record carried into late-effect units sits EXACTLY on the bed's own late ceiling, so
+#: the adopted plan has no late-brain headroom at all. Held here so the trade below cannot be read as
+#: spending room that exists.
+def the_field_traded_against_the_consolidation_on_one_axis() -> dict:
+    """Withdraws my own refusal of twenty minutes ago by asking the question the refusal skipped.
+
+    I scored the consolidation as an ADDITION to the field and refused it for not fitting in what the
+    field leaves. A second closer for the field's OWN failure region does not have to be an addition.
+    """
+    from . import radiation_depth as rd
+    from . import the_late_cost_priced as lc
+
+    g = rd.GROWTH_PER_DAY
+    # Recomputed rather than named: the worst-case residual the field leaves plus what the field of
+    # record removes at the unfavourable radiosensitivity IS the burden, by construction, so this
+    # cannot drift from either of the two figures the rest of the line uses.
+    burden = WORST_CASE_FIELD_RESIDUAL_LOGS + rd.logs_removed(
+        min(ADMISSIBLE_ALPHA_PER_GY), rd.COURSE_OF_RECORD)
+    ceiling = lc.BED_LATE_CEILING_AS_DELIVERED_GY2
+    n_of_record, d = rd.COURSE_OF_RECORD[0]
+    rows = {}
+    for keep in (1.0, 0.8, 0.6, 0.4, 0.0):
+        course = ((n_of_record * keep, d),)
+        freed = (ceiling - lc._late_bed(course)) / ceiling
+        residual = max(burden - rd.logs_removed(min(ADMISSIBLE_ALPHA_PER_GY), course), 0.0)
+        rates = {t: (g + residual * rd.LN10 / t if residual > 0 else 0.0)
+                 for t in ENGRAFTED_PERSISTENCE_DAYS}
+        rows[keep] = {"freed_share_of_the_late_axis": freed, "residual_logs": residual,
+                      "rate_needed_per_day": rates}
+    full = rows[1.0]["rate_needed_per_day"][max(ENGRAFTED_PERSISTENCE_DAYS)]
+    none = rows[0.0]["rate_needed_per_day"][max(ENGRAFTED_PERSISTENCE_DAYS)]
+    return {
+        "*** THE QUESTION MY OWN REFUSAL SKIPPED ***": (
+            "I charged the consolidation against what the field leaves on normal brain and refused it "
+            "for not fitting. THAT PRICES IT AS AN ADDITION TO THE FIELD. It was proposed as a second "
+            "closer for the region where THE FIELD ITSELF FAILS -- the bottom 44 per cent of the "
+            "radiosensitivity -- and in that region the field is not carrying the row. A covering for "
+            "a failure region may REPLACE the thing that fails there rather than be stacked on it, and "
+            "asking the axis question without asking that one is how a refusal gets manufactured."),
+        "THE_ADOPTED_PLAN_HAS_NO_LATE_HEADROOM_AT_ALL, WHICH IS WORSE THAN THE PLACEHOLDER SAID": (
+            f"The other layer of this branch prices late brain as a ceiling in late-effect units, with "
+            f"two canine anchors behind it, and the course of record delivers "
+            f"{lc._late_bed(rd.COURSE_OF_RECORD):.0f} against a "
+            f"bed ceiling of {ceiling:.0f}. IT SITS EXACTLY ON THE CONSTRAINT. So the toxicity table's "
+            f"0.80 share was GENEROUS rather than punitive, and the room I computed from it was not "
+            f"conservative. A schedule sitting exactly on a constraint is this line's own named defect "
+            f"and it is now the plan of record's position on the axis a second closer needs."),
+        "*** THE EXCHANGE RATE, AND IT IS THE RESULT ***": (
+            f"Logs come off the burden LINEARLY in dose; the consolidation's requirement takes the "
+            f"LOGARITHM of what is left. So giving up field dose is cheap in requirement and dear in "
+            f"logs, and the trade runs the favourable way. AT THE UNFAVOURABLE RADIOSENSITIVITY: "
+            f"dropping a fifth of the course frees {rows[0.8]['freed_share_of_the_late_axis']:.2f} of "
+            f"the late axis and raises the 270-day requirement by "
+            f"{100 * (rows[0.8]['rate_needed_per_day'][270.0] / full - 1):.0f} per cent. DROPPING THE "
+            f"WHOLE COURSE FREES THE ENTIRE AXIS AND RAISES IT BY "
+            f"{100 * (none / full - 1):.0f} PER CENT. A fifth of an organ's tolerance for six per cent "
+            f"more rate is better than three to one."),
+        "the_trade_by_share_of_the_course_kept": rows,
+        "*** SO THE HARM REFUSAL IS WITHDRAWN AS STATED, AND I SAY SO WHERE I MADE IT ***": (
+            "The route does not have to fit inside what the field leaves, because it can free the axis "
+            "by replacing dose rather than by being given alongside it. OPEN, BY HARM was computed "
+            "from a question that assumed the stack. The arithmetic behind it is unchanged and its "
+            "premise was too narrow -- which is a different defect from a wrong figure, and the one "
+            "this line keeps finding."),
+        "*** AND THE ROW STILL DOES NOT CLOSE, FOR THE RULE AND NOT FOR THE ARITHMETIC ***": (
+            "At the unfavourable radiosensitivity the field leaves a residual of "
+            f"{rows[1.0]['residual_logs']:.2f} logs out of {burden:.2f}, so it is carrying under half of "
+            "what the row asks, and trading it away "
+            "costs little THERE. But the trade swaps AN AGENT IN HAND FOR A FORWARD ONE, and this "
+            "line's two tracks may not move each other's totals. Brain tissue would go from a closer "
+            "in hand over the upper 56 per cent of the radiosensitivity to a forward closer over all "
+            "of it. THAT IS NOT AN UPGRADE UNDER THIS PROJECT'S RULES AND MUST NOT BE REPORTED AS "
+            "ONE, whatever the exchange rate says."),
+        "WHAT_IT_DOES_BUY, STATED WITHOUT INFLATION": (
+            "A second covering for the failure region that DOES NOT COMPETE WITH THE FIELD FOR THE "
+            "AXIS, which is what the refusal said was impossible. And the capacity margin survives the "
+            "harder requirement: with no field at all the worst corner asks one kill per effector "
+            "every 74 days at the long window and 29 days at the short one, against 1 to 4 per day "
+            "measured -- so the route carries the row on capacity at EVERY corner with the radiation "
+            "removed entirely. The binding constraints remain persistence and function at arrival, "
+            "and the function bar RELAXES with the field gone, from 41-fold to 74-fold."),
+        "WHAT_MUST_BE_RE_SCORED_BEFORE_ANY_OF_THIS_IS_A_PLAN": (
+            "The field carries five of eight sites. This trade is at the BRAIN LESION BED only and "
+            "says nothing about the spinal, uveal, bone or periarticular rows, each of which is "
+            "field-carried. A block that closes one site while opening another has closed nothing, so "
+            "the whole-programme re-grading owes a run before the bed dose is touched. NOT RUN HERE."),
+        "not_claimed": (
+            "No count moves, no row closes, and no agent changes track. The residuals and rates are "
+            "recomputed from the store at the unfavourable end of the radiosensitivity, which is the "
+            "only end where the trade is interesting; at the favourable end the field clears the "
+            "burden alone and there is nothing to trade."),
     }

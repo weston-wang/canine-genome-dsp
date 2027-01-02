@@ -123,6 +123,8 @@ def _the_two_axes_missed_entirely() -> dict:
     derived = thm.the_realised_fraction_derived_here_rather_than_borrowed()
     target = thm.what_each_carrier_parameter_must_reach()
     fn = thm.what_loss_of_function_at_arrival_would_break_the_door()
+    pair = thm.the_pair_charged_and_what_the_field_leaves_on_that_axis()
+    trade = thm.the_field_traded_against_the_consolidation_on_one_axis()
     from . import before_it_is_reported as bir
     gate = bir.the_gate_run_over_everything_standing()
     order = bir.the_order_of_work_checked()
@@ -151,6 +153,36 @@ def _the_two_axes_missed_entirely() -> dict:
             derived["WHAT_THE_ROUTE_THEREFORE_TURNS_ON, AND IT IS NOT POTENCY OR DELIVERY"],
         "the_consolidation_routes_verdict_and_its_sub_kind":
             derived["*** THE VERDICT, AND ITS SUB-KIND IS THE POINT ***"],
+        "the_question_the_harm_refusal_skipped":
+            trade["*** THE QUESTION MY OWN REFUSAL SKIPPED ***"],
+        "the_adopted_plan_sits_exactly_on_its_late_brain_ceiling":
+            trade["THE_ADOPTED_PLAN_HAS_NO_LATE_HEADROOM_AT_ALL, WHICH IS WORSE THAN THE "
+                  "PLACEHOLDER SAID"],
+        "the_exchange_rate_between_field_dose_and_the_consolidations_rate":
+            trade["*** THE EXCHANGE RATE, AND IT IS THE RESULT ***"],
+        "the_harm_refusal_withdrawn_as_stated":
+            trade["*** SO THE HARM REFUSAL IS WITHDRAWN AS STATED, AND I SAY SO WHERE I MADE IT ***"],
+        "why_the_trade_still_does_not_close_the_row":
+            trade["*** AND THE ROW STILL DOES NOT CLOSE, FOR THE RULE AND NOT FOR THE "
+                  "ARITHMETIC ***"],
+        "what_the_trade_buys_without_inflation":
+            trade["WHAT_IT_DOES_BUY, STATED WITHOUT INFLATION"],
+        "what_must_be_re_scored_before_the_trade_is_a_plan":
+            trade["WHAT_MUST_BE_RE_SCORED_BEFORE_ANY_OF_THIS_IS_A_PLAN"],
+        "the_room_the_field_leaves_on_the_normal_brain_axis":
+            pair["*** THE ROOM, COMPUTED RATHER THAN ASSERTED ***"],
+        "why_the_consolidation_routes_cns_charge_cannot_be_zero":
+            pair["WHY_THE_CHARGE_CANNOT_BE_ZERO, WHICH IS THE PART THAT NEEDS NO FIGURE"],
+        "the_repair_charged_as_a_pair":
+            pair["*** AND THE PAIR IS CHARGED AS A PAIR, NOT AS THE CONVENIENT HALF ***"],
+        "the_coupling_between_function_at_arrival_and_the_charge":
+            pair["*** THE COUPLING, AND IT IS THE RESULT OF THIS WHOLE PASS ***"],
+        "the_consolidation_routes_verdict_moves_to_open_by_harm":
+            pair["*** THE VERDICT, AND THE SUB-KIND MOVES ***"],
+        "why_the_consolidation_row_is_settled_rather_than_stepped":
+            pair["WHY_THIS_IS_A_SETTLEMENT_AND_NOT_ANOTHER_STEP"],
+        "what_would_change_the_consolidation_row":
+            pair["WHAT_WOULD_CHANGE_IT, AND THE SUB-KIND SAYS WHICH KIND OF THING"],
         "what_loss_of_function_at_arrival_would_break_the_door":
             fn["THE_QUANTITY_AND_ITS_THRESHOLD"],
         "the_suppression_evidence_is_a_phenotype_not_a_function":

@@ -10633,3 +10633,124 @@ Languages: English throughout. The canine cytokine work is Korean in origin (Kon
 and the brain-tumour immunosuppression reviews Chinese, both published in English; a CJK-character query
 is not counted as a non-English search here, because this session's index silently drops those
 characters.
+
+## 2027-01-02 LATEST — THE CONSOLIDATION ROW SETTLED: OPEN, BY HARM
+
+Three things were owed on the repair, and the first of them moves the verdict.
+
+**My own label on the transferred bound was backwards, and it is corrected where it is rendered.** I
+admitted the sarcoma figure as a **ceiling** on how much function suppression takes. **It is a floor.**
+The brain carries a constitutive suppressive layer *on top of* whatever the tumour produces, so the cost
+in brain is at least the cost in a peripheral tumour, and two-fold bounds it from below. Calling it a
+ceiling was reading a bound at its flattering end — this line's own named defect, and the same one that
+killed the carrier an hour earlier.
+
+**What bounds the constitutive layer instead needs no transfer at all.** The normal brain runs this
+suppression in every healthy dog, and the same compartment still mounts cytotoxic responses strong enough
+to injure it — immune-mediated encephalitis and the clearance of neurotropic infection both happen in
+brain that is suppressing itself throughout. So the constitutive layer is not a 41-fold shutdown of
+cytotoxic function in parenchyma; if it were, neither could occur. That is an argument from existence
+rather than from a measurement, and no figure withdraws it. **Honest limit:** both bounding states are
+inflammatory, and inflammation is what lifts the suppression, so this bounds what the compartment
+*permits* and not what it permits *quietly*.
+
+**The room, computed from the store.** This line charges the field **0.80** of normal-brain tolerance,
+which is what forecloses a long course. The per-organ gate is 1.0. **So the whole of what is left on the
+axis this route injures is 0.20** — a fifth of one organ's tolerance, for an effector population killing
+inside that organ and for whatever cytokine support it needs.
+
+**The charge cannot be zero, and that part needs no figure.** Killing inside parenchyma releases cytokines
+into parenchyma; that is the mechanism of the killing, not a side effect, so it cannot be engineered away
+at this target any more than the platelet loss could be at the other one.
+
+**The pair is charged as a pair.** The cytokine has a canine MTD with dose-limiting events above it and
+cytokine-mediated harm; the blocking antibody is a checkpoint blockade, which this branch already charges
+an immune-mediated load for, measured in 51 dogs of this species. **Neither has a normal-brain figure in
+any species and none is invented.** The rule supplies the class at its MTD, and for a class whose
+dose-limiting event is cytokine-driven injury the charge at MTD is by definition the whole of the organ's
+tolerance for that agent — which does not fit in 0.20.
+
+**The coupling, which is the result.** The inflammation that demonstrates cytotoxic function is possible
+in suppressed brain *is* the charge on this axis. They are one phenomenon with opposite signs, not two
+unknowns to sweep apart. Anything that raises retained function raises the charge on the axis the field
+has already filled to 0.80; anything that keeps the charge inside 0.20 is suppression of exactly the
+function the row needs. A dose reduction to fit the axis cuts the receptor restoration that was the
+repair. **The route cannot be both effective and affordable on one axis.**
+
+**Verdict: OPEN, BY HARM** — no longer BY HOST BIOLOGY. Failure region exactly: the route fails wherever
+the effector population's normal-brain charge plus its cytokine support exceeds **0.20**. The 41-fold
+suppression bar is no longer what decides it. No swept share is offered, because no figure for that
+charge exists in any species and a flat prior over it would be generous rather than neutral.
+
+**Why this is a settlement rather than another step.** The earlier reasons this row was open were a
+missing figure and a missing derivation, and both are now supplied. This one is a conflict between two
+uses of one organ, and no measurement resolves a conflict: a better figure for the charge changes where
+inside the failure region the route sits, not whether the region exists.
+
+**What would change it.** BY HARM points at the same function by another route, never at a better figure.
+Two things qualify, both forward: an effector whose killing does not work through inflammatory cytokine
+release in parenchyma, and a field that spares enough normal brain to leave more than a fifth of that
+axis — the marrow-sparing modulated plan's argument transposed to another organ, a trade this line has
+already scored once and refused on confidence grounds. Neither is a drug.
+
+Three guards written an hour earlier were pinned to the superseded sub-kind and to my own withdrawn
+"ceiling" label; all three are re-pointed at the reasons they defend rather than at the verdicts.
+
+## 2027-01-02 — THE HARM REFUSAL WITHDRAWN, AND THE TRADE THAT REPLACES IT
+
+**The question my own refusal skipped.** I charged the consolidation against what the field leaves on
+normal brain and refused it for not fitting. That prices it as an **addition** to the field. It was
+proposed as a second closer for the region where **the field itself fails** — the bottom 44% of the
+radiosensitivity — and in that region the field is not carrying the row. A covering for a failure region
+may replace the thing that fails there. Asking the axis question without asking that one is how a
+refusal gets manufactured.
+
+**First, the figure the refusal rested on, audited.** The toxicity table charges the field 0.80 of
+normal-brain tolerance and its source field says only that the course length which would work cannot be
+given — not a rate. The other layer of this branch prices late brain as a ceiling in late-effect units,
+with two canine anchors, and **the course of record delivers 120 Gy₂ against a bed ceiling of 120. It
+sits exactly on the constraint.** So the 0.80 was generous rather than punitive, and the 0.20 of room I
+computed from it was not conservative. A schedule sitting exactly on a constraint is this line's own
+named defect, and it is now the plan of record's position on the axis a second closer needs.
+
+**The exchange rate, which is the result.** Logs come off the burden **linearly** in dose; the
+consolidation's requirement takes the **logarithm** of what is left. At the unfavourable radiosensitivity:
+
+| course kept | late axis freed | residual | rate needed at 270 d |
+|---|---|---|---|
+| 10 × 4 Gy | 0.00 | 3.87 | 0.0880 (1.60× growth) |
+| 8 × 4 Gy | 0.20 | 4.45 | 0.0930 (+6%) |
+| 6 × 4 Gy | 0.40 | 5.04 | 0.0979 (+11%) |
+| 4 × 4 Gy | 0.60 | 5.62 | 0.1029 (+17%) |
+| none | 1.00 | 6.79 | 0.1129 (+28%) |
+
+**A fifth of that organ's tolerance is bought for six per cent more rate, and the whole of it for
+twenty-eight.** Better than three to one throughout.
+
+**So the harm refusal is withdrawn as stated, and it is withdrawn where it was made.** The route does not
+have to fit inside what the field leaves; it can free the axis by replacing dose rather than being given
+alongside it. The arithmetic behind OPEN, BY HARM is unchanged and its premise was too narrow — a
+different defect from a wrong figure, and the one this line keeps finding. **The row's reason returns to
+OPEN, BY HOST BIOLOGY**: persistence, and whether an arrived effector works.
+
+**And the row still does not close, for the rule rather than the arithmetic.** At the unfavourable
+radiosensitivity the field leaves 3.87 of 6.79 logs, so it is carrying under half of what the row asks
+and trading it away costs little there. But the trade swaps **an agent in hand for a forward one**, and
+this line's two tracks may not move each other's totals. Brain tissue would go from a closer in hand over
+the upper 56% of the radiosensitivity to a forward closer over all of it. That is not an upgrade under
+this project's rules and must not be reported as one, whatever the exchange rate says.
+
+**What it does buy, without inflation.** A second covering for the failure region that does not compete
+with the field for the axis — which is exactly what the refusal said was impossible. The capacity margin
+survives the harder requirement: with no field at all the worst corner asks one kill per effector every
+74 days at the long window and 29 days at the short one, against 1–4 per day measured. **The route carries
+the row on capacity at every corner with the radiation removed entirely**, and the function bar relaxes
+from 41-fold to 74-fold.
+
+**What must be re-scored before any of this is a plan.** The field carries five of eight sites. This trade
+is at the brain lesion bed only and says nothing about the spinal, uveal, bone or periarticular rows, each
+field-carried. A block that closes one site while opening another has closed nothing, so the
+whole-programme re-grading owes a run before the bed dose is touched. **Not run here.**
+
+Guards that could contradict this were run: 200 passed, including the three re-pointed off the withdrawn
+sub-kind and off my withdrawn "ceiling" label.

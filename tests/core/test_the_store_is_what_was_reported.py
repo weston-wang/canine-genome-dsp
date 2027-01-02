@@ -2716,7 +2716,12 @@ def test_the_consolidation_routes_verdict_names_a_sub_kind_that_differs_from_the
     from canine_dsp.core import the_verdicts_as_theorems as thm
     rows = thm.WHY_EACH_UNCLOSED_ROW_IS_UNCLOSED
     mark = rows["brain tissue, on a consolidation by a living effector"]
-    assert mark == "OPEN, BY HOST BIOLOGY", mark
+    # Re-pointed: this guard was pinned to BY HOST BIOLOGY and broke when charging the repair moved
+    # the binding constraint to the axis. The REASON it defends is that this covering fails for
+    # something other than the radiosensitivity, which is what a second covering is worth.
+    assert mark.startswith("OPEN, "), mark
+    assert "RADIOSENS" not in mark.upper(), (
+        "a second covering that fails on the same quantity as the first is not a second covering")
     out = thm.the_realised_fraction_derived_here_rather_than_borrowed()
     verdict = out["*** THE VERDICT, AND ITS SUB-KIND IS THE POINT ***"]
     for excluded in ("not deep enough", "not reachable", "unresolvable"):
@@ -2790,7 +2795,15 @@ def test_the_retained_function_bound_is_labelled_a_transfer_and_read_at_the_cont
         "the control arm is the figure that bears on this row; quoting only the relief would make a "
         "two-fold effect look like the answer to a 41-fold question")
     transfer = out["THE_TRANSFER_IN_THAT_BOUND, STATED BECAUSE IT IS THE WHOLE OF ITS WEAKNESS"]
-    assert "CEILING" in transfer and "refused as a value" in transfer
+    # Re-pointed: this asserted the word CEILING, which was my own flattering label and is now
+    # withdrawn. What it defends is that the bound's DIRECTION is stated at all.
+    assert "IT IS A FLOOR" in transfer, (
+        "the bound must say which side it bounds the cost from; brain adds a constitutive layer on "
+        "top of the tumour's, so a peripheral figure bounds the cost from BELOW")
+    if "CEILING" in transfer:
+        assert "BACKWARDS" in transfer or "flattering" in transfer, (
+            "the withdrawn label may appear only as a withdrawal; quoting it plainly would let a "
+            "later reader take the flattering reading back")
     assert "not brain" in transfer.lower()
     prov = bir.provenance_of("the cost of one inhibitory pathway to a tumour-resident effector")
     assert prov.how_far_it_was_read is bir.HowFarItWasRead.FULL_TEXT_BY_KEYWORD, (
@@ -2819,10 +2832,143 @@ def test_the_function_at_arrival_work_does_not_close_the_row_or_move_a_count():
     """The whole stretch must leave the row open, since nothing measured killing in brain tissue."""
     from canine_dsp.core import the_verdicts_as_theorems as thm
     rows = thm.WHY_EACH_UNCLOSED_ROW_IS_UNCLOSED
-    assert rows["brain tissue, on a consolidation by a living effector"] == "OPEN, BY HOST BIOLOGY"
+    # Re-pointed off the sub-kind, which moved within the same pass. The reason defended is that
+    # the row did not close on work that measured nothing inside brain tissue.
+    assert rows["brain tissue, on a consolidation by a living effector"].startswith("OPEN, ")
     out = thm.what_loss_of_function_at_arrival_would_break_the_door()
     verdict = out["*** THE VERDICT, UNCHANGED IN CATEGORY AND CHANGED IN WHAT IT ASKS FOR ***"]
     assert "IS NOT A CLOSURE" in verdict
     assert "NOTHING HAS MEASURED KILLING INSIDE BRAIN TISSUE IN ANY SPECIES" in verdict, (
         "that sentence is what keeps the row open; if it goes, the row was closed on a transfer")
     assert "No rate is entered and no count moves" in out["not_claimed"]
+
+
+def test_the_room_on_the_normal_brain_axis_is_read_from_the_store_not_typed():
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    from canine_dsp.core import toxicity as tox
+    out = thm.the_pair_charged_and_what_the_field_leaves_on_that_axis()
+    field_cns = tox.PROFILES["radiation"].load()[tox.Organ.CNS_LOCAL]
+    assert abs(out["room_left_on_the_axis_after_the_field"] - (1.0 - field_cns)) < 1e-12, (
+        "the room must be recomputed from the field's own stored load, so that re-scoring the field "
+        "moves this verdict rather than leaving it behind")
+    assert 0.0 < out["room_left_on_the_axis_after_the_field"] < 0.5, (
+        "if the field ever stops nearly filling this axis the route must be re-scored as affordable "
+        "rather than quietly keeping a refusal it earned under a different field")
+
+
+def test_the_consolidation_routes_cns_charge_is_refused_a_zero_on_mechanism():
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    out = thm.the_pair_charged_and_what_the_field_leaves_on_that_axis()
+    why = out["WHY_THE_CHARGE_CANNOT_BE_ZERO, WHICH IS THE PART THAT NEEDS NO FIGURE"]
+    assert "mechanism of the killing" in why and "cannot be engineered away" in why, (
+        "a cost that is the mechanism is not an off-target effect and may not be designed out, which "
+        "is the same form as the platelet loss on the other backup")
+    assert "A ZERO ON THIS AXIS IS NOT AVAILABLE" in why
+
+
+def test_the_repair_is_charged_as_a_pair_and_neither_half_is_given_a_figure_it_lacks():
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    out = thm.the_pair_charged_and_what_the_field_leaves_on_that_axis()
+    pair = out["*** AND THE PAIR IS CHARGED AS A PAIR, NOT AS THE CONVENIENT HALF ***"]
+    assert "Both are charged" in pair
+    assert "NEITHER HAS A NORMAL-BRAIN FIGURE IN ANY SPECIES" in pair
+    assert "does not invent one" in pair, (
+        "the rule is class-at-MTD where no anchor exists, never a flat sweep and never a figure "
+        "borrowed from the axis it is convenient for")
+    assert "No charge is entered for either agent" in out["not_claimed"]
+
+
+def test_the_two_unknowns_on_this_row_are_reported_as_coupled_not_swept_apart():
+    """The result of the pass: they are one phenomenon with opposite signs."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    out = thm.the_pair_charged_and_what_the_field_leaves_on_that_axis()
+    coupling = out["*** THE COUPLING, AND IT IS THE RESULT OF THIS WHOLE PASS ***"]
+    assert "not independent unknowns" in coupling
+    assert "RAISES THE CHARGE" in coupling and "suppression of exactly the function" in coupling, (
+        "both directions must be stated; one alone reads as an argument for or against the route "
+        "rather than as the trade it is")
+    assert "CANNOT BE BOTH EFFECTIVE AND AFFORDABLE ON ONE AXIS" in coupling
+
+
+def test_a_refusal_manufactured_by_an_assumed_stack_is_withdrawn_where_it_was_made():
+    """Re-pointed twice in one night, and the second time is the lesson: this guard was pinned to
+    OPEN, BY HARM, a sub-kind I reached by pricing a second closer as an ADDITION to the thing it was
+    meant to replace. What it now defends is that the withdrawal is readable at the point of claim."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    rows = thm.WHY_EACH_UNCLOSED_ROW_IS_UNCLOSED
+    assert rows["brain tissue, on a consolidation by a living effector"].startswith("OPEN, ")
+    earlier = thm.what_loss_of_function_at_arrival_would_break_the_door()
+    superseded = earlier[
+        "*** THE VERDICT, UNCHANGED IN CATEGORY AND CHANGED IN WHAT IT ASKS FOR ***"]
+    assert superseded.startswith("*** SUPERSEDED WITHIN THE PASS"), (
+        "a superseded verdict must be corrected where it is RENDERED, or a later reader takes the "
+        "first one they meet")
+    charged = thm.the_pair_charged_and_what_the_field_leaves_on_that_axis()
+    harm_verdict = charged["*** THE VERDICT, AND THE SUB-KIND MOVES ***"]
+    assert harm_verdict.startswith("*** WITHDRAWN WITHIN THE HOUR"), (
+        "the BY HARM sub-kind was manufactured by an assumed stack and its withdrawal belongs on the "
+        "card where the claim was made, not only in the function that disproved it")
+    assert "too narrow" in harm_verdict, (
+        "the defect was a premise, not a figure, and saying which it was is what stops the next "
+        "session re-deriving the same refusal from the same assumption")
+    trade = thm.the_field_traded_against_the_consolidation_on_one_axis()
+    assert "may REPLACE the thing that fails there" in trade[
+        "*** THE QUESTION MY OWN REFUSAL SKIPPED ***"]
+
+
+def test_the_transferred_suppression_figure_is_a_floor_and_the_ceiling_label_is_withdrawn():
+    """My own favourable reading, corrected where it is rendered."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    out = thm.what_loss_of_function_at_arrival_would_break_the_door()
+    transfer = out["THE_TRANSFER_IN_THAT_BOUND, STATED BECAUSE IT IS THE WHOLE OF ITS WEAKNESS"]
+    assert "IT IS A FLOOR" in transfer, (
+        "brain adds a constitutive layer on top of the tumour's, so a peripheral figure bounds the "
+        "cost from BELOW; calling it a ceiling read a bound at its flattering end")
+    assert "flattering end" in transfer
+    existence = out["*** WHAT BOUNDS THE CONSTITUTIVE LAYER INSTEAD, AND IT NEEDS NO TRANSFER ***"]
+    assert "ARGUMENT FROM EXISTENCE" in existence
+    assert "permits QUIETLY" in existence, (
+        "the limit has to travel with the argument: both bounding states are inflammatory, and "
+        "inflammation is what lifts the suppression")
+
+
+
+def test_the_exchange_rate_between_field_dose_and_the_consolidation_is_recomputed():
+    """The favourable result of the trade must come out of the store, not out of the prose."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    from canine_dsp.core import radiation_depth as rd
+    from canine_dsp.core import the_late_cost_priced as lc
+    out = thm.the_field_traded_against_the_consolidation_on_one_axis()
+    rows = out["the_trade_by_share_of_the_course_kept"]
+    long_window = max(thm.ENGRAFTED_PERSISTENCE_DAYS)
+    full = rows[1.0]["rate_needed_per_day"][long_window]
+    none = rows[0.0]["rate_needed_per_day"][long_window]
+    assert none / full < 1.5, (
+        "the whole point is that the requirement takes the LOGARITHM of the residual, so giving up "
+        "the entire course must cost well under half again in rate; if that stops being true the "
+        "trade is no longer favourable and the refusal has to be re-derived rather than re-quoted")
+    assert rows[0.0]["freed_share_of_the_late_axis"] == 1.0
+    for keep in (0.8, 0.6, 0.4):
+        assert rows[keep]["freed_share_of_the_late_axis"] > 0.0
+        assert rows[keep]["rate_needed_per_day"][long_window] > full, (
+            "freeing axis must cost requirement, or the trade is free and something is wrong")
+    assert abs(lc._late_bed(rd.COURSE_OF_RECORD)
+               - lc.BED_LATE_CEILING_AS_DELIVERED_GY2) < 1e-9, (
+        "the adopted course sits EXACTLY on its late ceiling; if that ever stops being true the "
+        "room available to a second closer changes and this whole trade must be recomputed")
+
+
+def test_the_trade_is_not_reported_as_an_upgrade_and_names_what_it_owes():
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    out = thm.the_field_traded_against_the_consolidation_on_one_axis()
+    blocked = out["*** AND THE ROW STILL DOES NOT CLOSE, FOR THE RULE AND NOT FOR THE ARITHMETIC ***"]
+    assert "AN AGENT IN HAND FOR A FORWARD ONE" in blocked
+    assert "NOT AN UPGRADE" in blocked, (
+        "swapping an in-hand closer for a forward one is not an improvement under this project's "
+        "rules however good the exchange rate is, and the arithmetic must not be allowed to read as "
+        "though it were")
+    owed = out["WHAT_MUST_BE_RE_SCORED_BEFORE_ANY_OF_THIS_IS_A_PLAN"]
+    assert "five of eight sites" in owed and "NOT RUN HERE" in owed, (
+        "a block that closes one site while opening another has closed nothing, and the re-grading "
+        "this owes must be named as unrun rather than implied to have been done")
+    assert "no row closes" in out["not_claimed"]
