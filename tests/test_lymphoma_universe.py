@@ -4208,3 +4208,54 @@ def test_the_b_cns_row_stays_open_as_two_disjoint_intervals_and_the_window_defec
     # The unfavourable window correction is applied before the search, not filed after it.
     assert M.the_window_defect_is_applied_before_the_search()
     assert M.the_corner_is_two_disjoint_intervals() and M.the_frontier_is_swept_in_both_directions()
+
+
+def test_the_two_open_rows_survive_being_read_at_each_agents_own_posterior():
+    """M.148. The stored multipliers are RECOMPUTED from lymphoma_corner_search, not trusted, and the two
+    conclusions are asserted as the inequalities they are.
+
+    Wes's standing rule is that where an answer would rest on a missing measurement the model gets upgraded and
+    run. The upgrade is each agent's own posterior in place of the flat 90th-percentile reading. Both open rows
+    survive it, and the B CNS corner widens -- which is the direction that makes it a verdict about the
+    programme rather than about the reading.
+    """
+    from canine_dsp import (lymphoma_corner_search as C, lymphoma_posterior_reading as M,
+                            lymphoma_b_cns_redosing as R)
+    from canine_dsp.core.lymphoma_catalogue import SYSTEMIC, CNS
+
+    b_ratios = C.posterior_ratios("B", site=CNS)
+    t_ratios = C.posterior_ratios("T", site=SYSTEMIC)
+
+    # Every stored multiplier must reproduce from the computation that derives it.
+    for name, stored in M.B_CNS_POSTERIOR_MULTIPLIERS.items():
+        assert name in b_ratios, name
+        assert abs(b_ratios[name] - stored) < 0.01, (name, stored, b_ratios[name])
+    for name, stored in M.T_SYSTEMIC_POSTERIOR_MULTIPLIERS.items():
+        assert name in t_ratios, name
+        assert abs(t_ratios[name] - stored) < 0.01, (name, stored, t_ratios[name])
+
+    # The two agents the posterior machinery does not cover are named and really are absent, so the scope of
+    # this sensitivity analysis is explicit rather than implied.
+    for name in M.AGENTS_WITH_NO_POSTERIOR_ENTRY:
+        assert name not in b_ratios, ("now covered -- re-scope M.148", name)
+    assert M.the_posterior_reading_does_not_cover_the_whole_programme()
+
+    # THE B CNS CORNER WIDENS: the construct carrying the load is UNDERcharged at its own posterior, so the
+    # evidential direction is the unfavourable one and no revision toward the evidence rescues the row.
+    carrier = "tandem CD19/CD20 CAR-T, intraventricular/intrathecal [buildable]"
+    assert b_ratios[carrier] > 1.0, b_ratios[carrier]
+    assert M.the_corner_widens_rather_than_closes_at_the_posterior()
+    assert R.the_row_is_open() and R.the_corner_is_two_disjoint_intervals()
+
+    # THE T SYSTEMIC ROW CANNOT BE CLOSED BY THE POSTERIOR READING, as an inequality computed from the recomputed
+    # multipliers rather than from the stored ones: the relief the two overcharged agents can give back is
+    # strictly less than the shortfall, at the 97.5th percentile of their own posteriors.
+    w = M.WHERE_THE_SHORTFALL_ACTUALLY_SITS
+    relief = sum(w[k] * (1.0 - t_ratios[n]) for k, n in
+                 (("hydroxychloroquine (the closer)", "hydroxychloroquine (autophagy)"),
+                  ("dual-target CAR-T", "CD5 + CD7 dual-target CAR-T (canine binder) [buildable]")))
+    assert relief < M.T_SYSTEMIC_SHORTFALL, (relief, M.T_SYSTEMIC_SHORTFALL)
+    assert M.the_t_row_cannot_be_closed_by_the_posterior_reading()
+
+    # And the shortfall is misattributed: removing the closer leaves a near-miss, so a cheaper closer cannot fix it.
+    assert M.the_shortfall_is_misattributed_to_the_closer()

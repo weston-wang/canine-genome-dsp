@@ -6057,3 +6057,52 @@ is re-scored as closed rather than kept as a corner -- the M.118 discipline, whi
 
 **NOT REVISITED:** the 1.5x multiplier on the measured canine antibody depletion rate that M.143 found would close
 this row stays refused, now on evidence as well as principle (M.145 re-graded that figure downward at source).
+
+## M.148 -- BOTH OPEN ROWS RE-READ AT EACH AGENT'S OWN POSTERIOR. BOTH SURVIVE; ONE GETS WORSE.
+
+Wes's standing rule is that where an answer would rest on a measurement that does not exist, the model gets
+UPGRADED AND RUN rather than the assay named. The upgrade was already in the repo:
+`lymphoma_corner_search.posterior_bound_scale` derives, per agent, the load multiplier supported at the 97.5th
+percentile of that agent's OWN posterior, in place of the flat 90th-percentile reading `two_phase_budget` uses.
+An anchored agent gets what its trial supports (often BELOW 1, since linear de-rating and the stored ordinal
+judgement both overcharge); an agent with only a class assumption gets the TOP of its class range.
+
+**THE B CNS CORNER WIDENS AT THE POSTERIOR, WHICH IS WHAT MAKES IT A VERDICT.** The construct carrying the load is
+**UNDERCHARGED by 3.333x** at the 97.5th percentile of its own posterior (the systemic one by 2.857x; the two
+cytarabine CRI arms by ~1.93x). So reading the harm at the agents' own evidence makes the affordable
+intraventricular dose SMALLER and M.147's two intervals separate further. The row is open under both readings and
+the evidential direction is the unfavourable one, so no revision toward the evidence rescues it.
+
+**THE T SYSTEMIC SHORTFALL CANNOT BE CLOSED BY THE POSTERIOR READING, AND THAT IS AN INEQUALITY.** Only two
+contributors come down at their own posteriors -- hydroxychloroquine to 0.793 and the dual-target CAR-T to 0.712;
+oral cytarabine reproduces at 1.000. The relief they can give back is bounded above by
+`0.080 x (1-0.793) + 0.018 x (1-0.712) = 0.0218`, strictly less than the **0.079** shortfall. Read at the 97.5th
+percentile already, so it holds for every value inside those posteriors.
+
+**THE MISATTRIBUTION, AND IT IS THE MOST USEFUL THING HERE.** Since M.119 this row has been recorded as "the closer
+is not affordable on the T row". The leave-one-out decomposition of the phase-2 MARROW charge says otherwise:
+**oral cytarabine 0.600, hydroxychloroquine 0.080, dual-target CAR-T 0.018, cyclophosphamide 0.018** (dropping it
+makes GI bind instead), T-cell add-back **-0.003** and dTERT **-0.002**. Removing the closer leaves **0.999**, a
+near-miss rather than slack. So sixty per cent of the axis is ONE AGENT and a cheaper closer cannot fix the row --
+it would have to cost <= 0.001. Ranking the three routes by what each must deliver:
+1. **Replace oral cytarabine** -- the only route with room in it. A substitute must carry its kill within the 0.521
+   of marrow that removing it frees. Largest lever, and the one whose own figure is least flattering to us, since
+   M.145 found its charge UNDERSTATED (grade III-IV neutropenia uncharged; grade >=3 marrow could reach 7 of 26, a
+   charge up to 0.808 against the stored 0.346).
+2. **A different schedule** -- phase 1 runs at 0.600, so there is headroom in the other phase; untested here.
+3. **A cheaper closer** -- REFUTED by the arithmetic above. Not worth searching.
+
+**A STRUCTURAL GAP FOUND WHILE DOING THIS, worth more than either row.** `posterior_bound_scale` HAS NO PATH INTO
+`two_phase_budget`. The budget that decides every row verdict takes only a flat `level` quantile; the per-agent
+posterior vector is consumed by `lymphoma_corner_search.search`, a different computation on a different object. So
+this line derives the right reading of its own harm evidence and **cannot apply it where the verdicts are made** --
+the cap-in-one-module-and-the-quantity-it-caps-in-another defect, on the harm side. Recorded rather than worked
+around, which is why the T systemic result above is framed as a BOUND on what the posterior could give back rather
+than as a budget re-run. **And deeper than that**: two agents the B CNS programme actually gives -- the
+intraventricular anti-CD20 antibody and the thiotepa consolidation -- have **no posterior entry at all**, so the
+vector is not even defined over the whole programme. Both named in `AGENTS_WITH_NO_POSTERIOR_ENTRY`, because a
+sensitivity analysis over a subset of the agents is a statement about that subset.
+
+Stored as `lymphoma_posterior_reading.py` (four guards) with a suite test that RECOMPUTES every multiplier from
+`posterior_ratios` rather than trusting the literals, asserts the two uncovered agents really are absent, and
+asserts both conclusions as the inequalities they are.
