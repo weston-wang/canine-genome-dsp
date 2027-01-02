@@ -2245,3 +2245,195 @@ def test_no_row_in_this_pass_stops_at_naming_a_measurement():
     # and the language sweep must be recorded with what it found, not left as a claim
     assert "Japanese" in P.THE_LANGUAGE_SWEEP_FOR_THIS_PASS["searched"]
     assert P.THE_LANGUAGE_SWEEP_FOR_THIS_PASS["why_it_carries_nothing"]
+
+
+# ---------------------------------------------------------------------------------------------
+# P64/P65 guards. Each asserts WHY the figure holds, not what it equals.
+# ---------------------------------------------------------------------------------------------
+
+def test_the_derived_binding_prior_closes_at_both_ends_as_arithmetic():
+    """Not 'the stored share is 0.0' -- recompute the two endpoints from the store. If either end
+    stops closing, the row is not settled and must be re-scored rather than kept as closed."""
+    d = P.p64_the_binding_ratio_derived_rather_than_swept()
+    t, b = P.OLAPARIB_MEASURED[
+        "tumour vs contralateral normal brain, orthotopic glioblastoma, 2 h, ng/g"]
+    r_total = t / b
+    rmech_med = 1 + P.CYCLING_SHARE_MEASURED["median"] * 0.4
+    worst = max(P.differential_needed(g, 5) for g in P.STRATUM_GROWTH.values())
+    lo, hi = 0.5, 2.0
+    assert r_total * lo >= worst / rmech_med, "the UNFAVOURABLE end must close, or the ends disagree"
+    assert r_total * hi >= worst / rmech_med
+    assert d["THE_DERIVED_PRIOR"]["DO_THE_ENDS_AGREE"] is True
+    assert max(d["THE_DERIVED_PRIOR"]["share failing under the derived prior"].values()) == 0.0
+
+
+def test_the_superseded_prior_is_kept_and_still_reports_a_real_failing_share():
+    """Deleting the prior P64 supersedes would remove the comparison that shows what the derivation
+    changed, which is the defect the lymph node line records as overwriting the first store."""
+    d = P.p64_the_binding_ratio_derived_rather_than_swept()
+    sup = d["THE_PRIOR_IT_SUPERSEDES, AND WHY"]["share failing"]
+    assert min(sup.values()) > 0.15, "the superseded prior must still report that it FAILED in part"
+    assert "not because the arithmetic failed" in \
+        d["THE_PRIOR_IT_SUPERSEDES, AND WHY"]["what_is_NOT_claimed"]
+
+
+def test_the_derived_width_does_not_come_from_the_abstract_only_cross_matrix_paper():
+    """P61's first version took its width from a paper comparing tumour to tumour and tumour to
+    LIVER. The numeral is the same twofold; the provenance must not be."""
+    d = P.p64_the_binding_ratio_derived_rather_than_swept()
+    where = d["THE_DERIVED_PRIOR"]["where_the_WIDTH_comes_from"]
+    assert "measured THIS PAIR" in where
+    assert P.CROSS_MATRIX_TUMOUR_BINDING["HOW_FAR_IT_WAS_READ"].startswith("ABSTRACT ONLY")
+    assert "liver" in P.CROSS_MATRIX_TUMOUR_BINDING["AND_WHAT_IT_DOES_NOT_COMPARE"].lower()
+
+
+def test_the_binding_ratio_orientation_matches_the_arithmetic():
+    """C_unbound = C_total x fu, so the unbound ratio is the total ratio times fu_tumour/fu_normal.
+    The label said fu_normal/fu_tumour for a whole pass while the arithmetic used the other. A
+    definition error in a label is still a definition error."""
+    s = pathlib.Path(P.__file__).read_text()
+    assert 'rho = fu_tumour/fu_normal <' in s
+    assert 'rho = fu_normal/fu_tumour <' not in s
+    d = P.p64_the_binding_ratio_derived_rather_than_swept()
+    assert "fu_tumour / fu_normal-brain" in d["the_quantity"]
+
+
+def test_no_per_matrix_unbound_fraction_is_quoted_from_a_figure():
+    """The paper plots the per-matrix fractions and states the relation in words. Reading numbers
+    off the plot would repeat exactly the defect P61 caught in itself."""
+    e = P.ABEMACICLIB_CROSS_MATRIX_BINDING
+    assert "not given as numerals in the text" in e[
+        "WHY_THE_PER_MATRIX_VALUES_ARE_NOT_QUOTED_AS_NUMBERS"].lower()
+    # the only numerals taken are the four the text carries, and none of them is a tumour fraction
+    for k in e["the_numeric_anchors_in_the_TEXT"]:
+        assert "tumour" not in k.lower() and "tumor" not in k.lower()
+
+
+def test_the_second_closer_is_no_longer_graded_against_the_first_candidates_inequality():
+    """P60 gave this agent the PARP inhibitor's Kp,uu thresholds. Recompute both and assert the
+    agent's own is LOOSER, so the correction is in the direction claimed."""
+    d = P.p65_the_second_closer_scored()
+    worst = max(P.differential_needed(g, 5) for g in P.STRATUM_GROWTH.values())
+    psi = P.PSI_AT_THE_UNFAVOURABLE_END
+
+    def ceil(rm):
+        return psi / (worst / rm - 1.0 + psi)
+
+    parp_max = ceil(1 + P.CYCLING_SHARE_MEASURED["max"] * 0.4)
+    own_max = ceil(1.4)
+    assert own_max > parp_max, "the correction must loosen the requirement, not tighten it"
+    corr = d["REQUIREMENT_1_DELIVERY, AS AN INEQUALITY"]["the_correction_to_P60"]
+    assert "FAVOURABLE" in corr["the_direction"]
+    assert "CORRECTION TO A BOUND" in corr["the_direction"]
+    # and the floor case must be stated, because at a sensitisation of 1.0 there is no mechanism
+    # differential at all and delivery has to carry the whole requirement
+    assert any("1.00" in k for k in corr["its_own_requirement"])
+
+
+def test_the_second_closers_retention_route_is_closed_by_the_branchs_own_theorem():
+    """The prodrug is trapped as a cell-impermeable acid, which is P15's first retention route. It
+    is bounded by the target-density ratio, and the target is present in normal brain -- which is
+    the premise of the very papers that show the agent engaging it there."""
+    d = P.p65_the_second_closer_scored()
+    r2 = d["REQUIREMENT_2_THE_RETENTION_ROUTE_IS_CLOSED_BY_PROOF"]
+    assert "target-density ratio" in r2["the_proof"] or "TARGET-DENSITY" in r2["the_proof"]
+    assert "impossibility floor" in r2["the_proof"]
+    eng = P.DEMETHYLASE_NORMAL_BRAIN_ENGAGEMENT
+    assert "NORMAL BRAIN PARENCHYMA" in eng["the_systemic_one, READ IN FULL"][
+        "the_state_it_was_measured_in"]
+
+
+def test_the_two_candidates_binding_organs_differ():
+    """The whole value of a second closer is that it fails for an UNRELATED reason. If both land on
+    one organ, the second is the first one renamed on the harm axis."""
+    d = P.p65_the_second_closer_scored()
+    r3 = d["REQUIREMENT_3_ITS_BINDING_ORGAN_DIFFERS_FROM_THE_FIRST_CANDIDATE'S"]
+    first = r3["the_first_candidate's"].lower()
+    second = r3["this_one's"].lower()
+    assert "gut" in first and "mouth" in first
+    assert "marrow" in second
+    assert "marrow" not in first and "gut" not in second
+
+
+def test_the_second_closer_is_refused_on_marrow_at_the_maximum_tolerated_dose():
+    """A favourable dose-reduction result must not be allowed to read as affordability at full
+    dose. At the maximum tolerated dose this agent's marrow charge is outside the gate."""
+    d = P.p65_the_second_closer_scored()
+    rows = d["REQUIREMENT_3_ITS_BINDING_ORGAN_DIFFERS_FROM_THE_FIRST_CANDIDATE'S"][
+        "charged_to_the_organ_and_not_the_mechanism"]
+    full = rows["dose 1 of the maximum tolerated"]
+    assert full["share inside the 0.33 gate on marrow alone"] == 0.0
+    assert full["marrow charge, median"] > 0.33
+    # and reducing the dose must TIGHTEN its delivery requirement, never loosen it
+    reqs = [v["its Kp,uu requirement at that sensitisation"] for v in rows.values()]
+    assert reqs == sorted(reqs, reverse=True), \
+        "a lower dose retains less sensitisation, so its Kp,uu requirement must get HARDER"
+
+
+def test_scoring_the_second_closer_does_not_add_a_closer_to_the_row():
+    """A row with one closer is one correction from opening, and this pass made two corrections to
+    that closer's inputs. Scoring the candidate must not be allowed to read as closing anything."""
+    d = P.p65_the_second_closer_scored()
+    assert "UNDECIDED ON DELIVERY" in d["THE_VERDICT_ON_THE_SECOND_CLOSER"]
+    assert "it is not a closer" in d["THE_VERDICT_ON_THE_SECOND_CLOSER"]
+    assert d["WHAT_THIS_DOES_AND_DOES_NOT_DO_TO_THE_ROW"].startswith("IT DOES NOT ADD A CLOSER")
+    p63 = P.p63_what_a_second_candidate_for_this_row_would_have_to_be()
+    assert p63["THE_HONEST_STATE_OF_THE_ROW"]["closers_with_a_measurement_behind_them"] == 1
+
+
+def test_the_second_closers_dominant_unknown_is_computed_not_named():
+    """Same guard shape as P61's: the naming must fall out of the sweep, so a change of ordering
+    forces a re-report instead of leaving a stale sentence behind."""
+    d = P.p65_the_second_closer_scored()["REQUIREMENT_1_DELIVERY, AS AN INEQUALITY"]
+    seps = d["the_standardised_separations"]
+    assert len(seps) == 3
+    assert d["the_dominant_unknown"] == max(seps, key=seps.get)
+    assert d["the_dominant_unknown"] in d["WHAT_THE_DOMINANT_UNKNOWN_BEING_THIS_ONE_MEANS"]
+
+
+def test_the_abstract_that_would_have_misled_is_recorded_with_its_route():
+    """Read from its abstract this paper is the strongest evidence that the agent crosses the
+    barrier; read in full it gave the drug by stereotaxic injection and carries none."""
+    e = P.DEMETHYLASE_NORMAL_BRAIN_ENGAGEMENT["the_one_whose_ABSTRACT_WOULD_HAVE_MISLED_ME, READ IN FULL"]
+    assert "ABILITY TO CROSS BLOOD BRAIN BARRIER" in e["what_the_abstract_says"]
+    assert "STEREOTAXIC" in e["WHAT_THE_BODY_SHOWS"]
+    assert "BYPASSES" in e["WHAT_THE_BODY_SHOWS"]
+    # and the unread third paper must carry nothing
+    third = P.DEMETHYLASE_NORMAL_BRAIN_ENGAGEMENT["the_third, NOT READ"]
+    assert "ABSTRACT ONLY" in third["HOW_FAR_IT_WAS_READ"]
+    assert "NOT STATED" in third["HOW_FAR_IT_WAS_READ"]
+
+
+def test_the_engagement_evidence_is_not_read_as_a_value_for_the_partition():
+    """Target engagement puts a floor on free drug against cellular potency. It is not a Kp,uu, and
+    the sweep must still be reported at both ends of the prior."""
+    e = P.DEMETHYLASE_NORMAL_BRAIN_ENGAGEMENT["WHAT_THE_THREE_TOGETHER_ESTABLISH_AND_WHAT_THEY_DO_NOT"]
+    assert "DO NOT ESTABLISH: a value for Kp,uu" in e
+    assert "does not replace the prior" in e
+    rows = P.p65_the_second_closer_scored()["REQUIREMENT_1_DELIVERY, AS AN INEQUALITY"]["the_sweep"]
+    assert len(rows) == 2, "both the stored prior and the truncated one must be reported"
+    for v in rows.values():
+        assert any("OPEN" in str(x) for x in v.values()), \
+            "a sweep in which no corner is open is not a sweep over an undecided quantity"
+
+
+def test_the_gate_raises_on_a_provisional_figure_whose_reason_is_EMPTY():
+    """The gate already raised where no reason was FOUND, and accepted the empty string, which is
+    what it substitutes when the key is absent. Caught when P65's marrow charge was added without
+    one: a figure listed as provisional with nothing beside it reads as a clerical entry."""
+    from canine_dsp import hsa_report_gate as G
+    key = "planted_provisional_with_no_reason"
+    G.LOAD_BEARING[key] = {
+        "cross_compound_transfer_is_written_and_directed": True,
+        "read_in_full": False, "which_end": "planted", "which_state_or_species": "planted",
+        "reaches_the_verdict": True, "contradicting_guards_run": True,
+        "inputs_audited_before_the_conclusion": True, "swept_for_corrections": True,
+        "why_it_is_still_here": "   ",
+    }
+    try:
+        with pytest.raises(AssertionError, match="no reason"):
+            G.provisional_and_why()
+        G.LOAD_BEARING[key]["why_it_is_still_here"] = "a reason"
+        assert key in G.provisional_and_why()
+    finally:
+        G.LOAD_BEARING.pop(key, None)

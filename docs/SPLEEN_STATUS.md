@@ -8605,3 +8605,272 @@ consumers, and this line has now learned that twice in two days from the same ca
 
 Re-ran the affected files only (153 tests, green) rather than the whole suite, per the project's
 re-run rule: 1 of 1,638 is far under a fifth and nothing else reads the changed constant.
+
+## 2027-01-02, third pass: the dominant unknown derived, and the second closer scored (P64-P65)
+
+The relay after P61-P63 asked for two things: derive the tissue-binding ratio rather than sweeping
+it wide, because P61's joint sweep named it the dominant unknown by about twentyfold; and score the
+one remaining candidate second closer, with its delivery requirement as an inequality and its harm
+charged to the organ it injures.
+
+### P64. The ratio is measured in the compartment pair, for four molecules at once
+
+P61 put a log-uniform prior on rho over (0.185, 2.0) and reported that **the ends disagree**. That
+prior was an INFERENCE INTO the compartment pair: it divided a five-patient ribociclib
+*concentration* ratio by the mouse total ratio and backed rho out, so its lower corner carried the
+between-patient spread of that concentration ratio as well as any binding difference.
+
+The two unbound **fractions** have since been found measured in that pair directly. Margaryan,
+Elliott, Sanai and Tovmasyan, *J Pharm Anal* 12:796-804, PMID 36105156, PMC9463526,
+doi 10.1016/j.jpha.2022.05.003, **read in full including the equilibrium-dialysis method**, measured
+fu in pooled human **normal brain homogenate** and in resected **brain tumour** tissue from the
+gadolinium-enhancing and non-enhancing regions of the same five patients, for **four molecules**:
+LY3214996, abemaciclib, and abemaciclib's two equipotent metabolites M2 and M20. The body states:
+
+> 'The fu,brain values for LY3214996 and abemaciclib as well as the metabolites determined with the
+> spiked human brain homogenate were BETWEEN the fu,tumor values in gadolinium-contrast enhancing
+> and non-enhancing brain tumor regions and were NOT SIGNIFICANTLY DIFFERENT.'
+
+**A MEASUREMENT IN THE COMPARTMENT PAIR OUTRANKS AN INFERENCE INTO IT**, so P61's band is superseded
+as a prior on rho. It is KEPT in the store reporting 0.215/0.257 beside the new one, because
+deleting it would remove the comparison that shows what the derivation changed. What is NOT claimed:
+that P61's corner was wrong. One standard deviation down on the numerator against one up on the
+denominator of a five-patient series is a legitimate statement about that series. It is superseded
+because rho is now measured, not because the arithmetic failed.
+
+**Verdict: CLOSES AT BOTH ENDS of the derived prior, share failing 0.0 and 0.0.** The failure region
+is unchanged and exact: the row fails only if the tumour binds the drug **more avidly than normal
+brain by more than 2.94-fold**. The measurement of that pair finds the difference not significant
+and bracketing; the indirect point estimate is 1.057.
+
+*Rule 15, written before use.* What transfers is **not a compound property**. The invariant is a
+property of the TISSUE PAIR, tested across CLogP 2.53 to 4.42 including two metabolites whose
+binding was deliberately altered in opposite directions (de-ethylation raised M2's brain-tissue
+binding, hydroxylation lowered M20's), and the bracketing held for all four. Olaparib's CLogP of
+about 1.55 sits BELOW the whole tested span, so it binds tissue less than every molecule in the set,
+and as binding weakens both fractions rise toward 1 and their ratio is driven TOWARD unity, away
+from the failure region. That is an argument from the definition of a fraction, not from a
+correlation. Second favourable direction, stated because two are a reason for suspicion: this row's
+deposit grows by vascular co-option within brain parenchyma (P49), so its lipid composition should
+resemble parenchyma more closely than a glioma's does. Honest limits: normal-brain fu is POOLED
+DONOR brain and the tumour fu is the patients' own, so this is a cross-subject comparison of a
+tissue-composition property; the disease is glioma and the species is human; and olaparib's own
+tumour fu is still unmeasured in any species.
+
+**The width's provenance is the point.** P61's first version took a twofold width from Jordan's
+abstract, which compares tumour to tumour and tumour to LIVER and never to brain. The derived band
+is the same numeral with a different and now correct provenance -- a series that measured THIS PAIR.
+A guard asserts the derived width does not cite the abstract-only paper.
+
+**A LABEL WAS INVERTED FOR A WHOLE PASS.** P61's comment read `rho = fu_normal/fu_tumour` while its
+arithmetic used `fu_tumour/fu_normal`. Since C_unbound = C_total x fu, the unbound ratio is the
+total ratio times fu_tumour/fu_normal, so the arithmetic was right and the label was wrong. No
+number moved. Recorded because a borrowed figure can be wrong **in its definition rather than in its
+value**, and the report-vs-store guard caught the correction within a minute of its being made.
+
+### P65. The second closer scored against ITS OWN inequality, and P60 had the wrong one
+
+The candidate is the histone demethylase inhibitor (KDM6/JMJD3; GSK-J4 as the molecule), the only
+class on the shelf whose differential is not replication-gated -- which is why it survived P63's
+requirement (3), since any replication-based differential inherits the same ceiling from the same 31
+measured cycling indices and is the first candidate under another name.
+
+**THE CORRECTION, AND IT IS FAVOURABLE.** P60 required of this agent `Kp,uu <= 0.1663` (R_mech max)
+and `0.1155` (median). **Those are the PARP inhibitor's thresholds.** They are computed at R_mech
+1.221 and 1.104, which come from the occult deposit's measured cycling share, because a
+replication-gated differential cannot exceed the cycling fraction. This agent's is not
+replication-gated, so it does not inherit that cap. Its own measured range is the sensitisation
+ratio, U(1.0, 1.4) from Rath and Katagi, and its own requirement at the unfavourable end of the psi
+prior is:
+
+| sensitisation | its Kp,uu requirement |
+|---|---|
+| 1.40 (its maximum) | <= 0.3558 |
+| 1.20 (median) | <= 0.1552 |
+| 1.00 (floor) | <= 0.0867 -- at exactly 1.0 there is no mechanism differential and delivery carries all of R* |
+
+Looser by 2.14-fold at the agent's maximum. **This is P35's defect in a new place and P53 wrote the
+warning for it in this very module** -- 'DO NOT let a future pass apply one requirement to both'.
+P53 split the shelf into governed and not-governed; P60 then applied one GOVERNED agent's threshold
+to the other GOVERNED agent. The split was one level too coarse: inside the governed half each agent
+carries its own R_mech ceiling. Applied at once and labelled **a correction to a BOUND**, not
+reported as progress in the medicine: nothing about the agent changed, only which inequality it is
+graded against.
+
+**RULE 14 APPLIED TO THE DELIVERY QUESTION.** P60 said no brain-efflux figure exists for this agent
+in any species, which is true. The measurable proxy for 'does it reach normal brain' is not a
+partition coefficient -- it is whether a systemic dose moves the histone mark the drug protects, in
+normal brain tissue. Searched, and:
+
+- **Li et al., *Neuropharmacology* 141:113-125, PMID 30165076, PMC6170674,
+  doi 10.1016/j.neuropharm.2018.08.030, READ IN FULL.** GSK-J4 **0.5 mg/kg intraperitoneally**,
+  daily, mice. H3K27me3 measured by western blot on dissected medial prefrontal cortex: systemic
+  GSK-J4 blocked the cocaine-withdrawal-induced fall in the mark, and blocked the NR2A rise and the
+  NR2A-mediated current in the same region. **Normal brain parenchyma, no tumour, no breach.** The
+  same body also reports that *chronic injection did not alter basal H3K27me3 in saline-treated
+  mice*, carried beside it.
+- **Lin et al., *Cell Death Dis* 11:921, PMID 33116116, PMC7595123,
+  doi 10.1038/s41419-020-03105-5, READ IN FULL. THE ABSTRACT WOULD HAVE MISLED ME.** It calls
+  GSK-J4 'a histone demethylase inhibitor with the ability to cross blood brain barrier'. The body
+  shows the in-vivo work gave the drug as a **stereotaxic micro-injection of 1 ug in 1 uL directly
+  into the medial forebrain bundle**. The route bypasses the barrier, so the paper carries no
+  evidence about crossing it. **Rule 18(a) exactly**: read from the abstract this was the strongest
+  line of evidence; read in full it is none. It does carry the molecular fact that GSK-J4 is a
+  cell-permeable prodrug hydrolysed by esterase to GSK-J1.
+- **Wang et al., PMID 33865886, ABSTRACT ONLY, no PMC. THE ROUTE IS NOT STATED IN THE ABSTRACT**,
+  and the paper above is why that matters. Carries nothing; no figure is taken from it.
+
+What the three establish: one systemic experiment, read in full, in which the agent engaged its
+target in normal brain. What they do NOT establish: **a value for Kp,uu**. Engagement puts a floor on
+free drug against cellular potency and says nothing about what fraction of unbound plasma that is.
+So it **moves the prior's mass off its bottom decade and does not replace the prior**. Swept both
+ways: share inside the requirement 0.881 on the stored log-uniform (0.01, 1.0), and 0.763 with the
+bottom decade removed. **Dominant unknown, computed: Kp,uu**, separation 1.617 against 0.588 (psi)
+and 0.377 (sensitisation) -- so the next work on this agent is its partition coefficient, and that
+is not the quantity P60 named.
+
+**THE RETENTION ROUTE IS CLOSED BY PROOF.** The prodrug is hydrolysed inside cells to GSK-J1, which
+is itself cell-impermeable and therefore trapped -- an active species held at the target, which is
+P15's first retention route, so it looked like a way to buy a differential without exclusion from
+normal brain. P15 bounds that route by the target-density ratio, and the target is a demethylase
+present and functional in normal brain -- **the premise of every one of the three engagement
+papers, which inhibit it IN normal brain**. So the ratio is about 1, below the 1.2654 impossibility
+floor, and the trapping multiplies both compartments by the same esterase factor. The route gives
+this agent nothing, by the same theorem that closed it for the repair kinase and the end-joining
+inhibitors.
+
+**ITS HARM IS CHARGED TO MARROW, NOT TO THE MECHANISM AND NOT TO THE BRAIN.** Two first-in-human
+trials took chromatin-directed inhibitors to their maximum tolerated dose and in both the limiting
+toxicity was PLATELETS: OTX015, grade 3-4 thrombocytopenia 26 of 45 (PMID 27063978); ODM-207,
+platelet count falling with exposure (PMID 32989226). Rule 15: a bromodomain READER is a different
+subclass from a demethylase inhibitor, sharing only that proliferating marrow depends most on the
+programme both disturb, so marrow is the MOST LIKELY limiting organ and a CEILING on the rate, not a
+measurement for this molecule. **PROVISIONAL on read-in-full** (both abstracts only), with the
+condition named.
+
+| dose of MTD | marrow charge, median | inside the 0.33 gate | inside once the radioligand's 0.203 is there | its Kp,uu requirement |
+|---|---|---|---|---|
+| 1.0 | 0.576 | 0.000 | 0.000 | <= 0.1555 |
+| 0.8 | 0.366 | 0.292 | 0.000 | <= 0.1478 |
+| 0.6 | 0.205 | 0.929 | 0.065 | <= 0.1382 |
+| 0.5 | 0.142 | 0.996 | 0.417 | <= 0.1325 |
+| 0.4 | 0.091 | 1.000 | 0.680 | <= 0.1260 |
+
+**REFUSED AT THE MAXIMUM TOLERATED DOSE** on marrow alone, affordable from about 0.6 of MTD, and
+guarded so a favourable dose-reduction result cannot read as affordability at full dose. A second
+guard asserts that reducing dose TIGHTENS its delivery requirement, because less sensitisation is
+retained -- the two axes pull against each other and that coupling is the agent's real problem.
+
+**REQUIREMENT (4) IS MET: the two candidates' binding organs DIFFER** -- gut and mouth for the
+first, marrow for this one. That is the entire value of a second closer: the second failing does not
+tell you the first will. P63 made this checkable before any potency figure existed.
+
+**VERDICT ON THE SECOND CLOSER: UNDECIDED ON DELIVERY**, with the region now stated correctly and
+wider than P60 said, and affordable on marrow at a reduced dose. **IT DOES NOT ADD A CLOSER.** The
+row's count of agents with a measurement behind them is unchanged at one. What changed is that the
+one candidate is no longer carrying a requirement that belongs to the first candidate, and its harm
+now sits on an organ the brain programme has not already spent.
+
+### The gate gained nothing and lost a loophole
+
+`provisional_and_why()` already raised where no failing condition was FOUND. It **accepted the empty
+string** for the reason a provisional figure is still carried -- which is exactly what it substitutes
+when the key is absent. Caught when P65's marrow charge was added without one: a figure listed as
+provisional with nothing beside it reads as a clerical entry rather than a failing one. Now raises
+on an empty or whitespace reason, with a planted violation asserted. **A CONSTRAINT THE GATE DOES
+NOT CHECK IS NOT A CONSTRAINT**, for the fourth time on this line and now inside the gate's own
+reporting half. Gate state: **11 reportable, 6 provisional**, every one with its failing condition
+and its reason named.
+
+### Languages
+
+English only this pass. The two asks were about a binding ratio and a named molecule's partition
+coefficient, and the Japanese, Chinese and Korean sweeps for this row were run in the previous pass
+and recorded in `THE_LANGUAGE_SWEEP_FOR_THIS_PASS`; nothing in the asks reopened them.
+
+## 2027-01-02: the one item `failing()` returns, and it is not the brain row (P66)
+
+Wes, 2027-01-02: *"focus on closing the escape. Keep looking"*. Run rather than assumed:
+`standard_audit.failing()` returns **exactly one item**, and it is the **residual burden after
+splenectomy** (`hsa_horizon.LOG_RESIDUAL_RANGE`, log-uniform 6.0 to 9.5), graded
+`FAILS_NO_BASIS`, load-bearing. Not the brain row.
+
+**FINDING 1: ITS LOWER END IS A SCAN LIMIT.** The record's justification is *"1e6 to 3e9 cells:
+below one imaged lesion of 1 cm3, allowing several sub-centimetre ones, since 22% of liver lesions
+are missed on the scan"*. That is a statement about what a scan can SEE. **P49 found the identical
+defect at the brain deposit**, where a 1e6 "occult" ceiling was also a scan limit, and the repair
+was to search the measurable proxy. The same defect sat in the BODY row's divisor and was never
+re-checked after P49.
+
+**FINDING 2: THE GROWTH PRIOR THAT WAS SUPPOSED TO HAVE REPLACED IT IS COMPUTED FROM IT.** The
+audit's own note says the bare assumption was *"since replaced by an evidence-based prior from
+surgery-alone survival"*. That extrapolation is `growth = ln(burden at death / BURDEN LEFT AT
+SURGERY) / time` -- and burden left at surgery **is this very range**. So the independent evidence
+is not independent, and the 0.091/day median and the "40% of the space exceeds tolerance" figure
+both inherit the unsupported number. This is the line's own recorded defect -- *a correction
+inherits every error in the figure it is computed from* -- never applied to this item.
+
+Reconstructed and it **reproduces**: on the assumed residual, swept over the ledger's own 48-86 day
+survival range, implied growth median **0.1027/day** against the ledger's stated *"centre about
+0.10"*. My first version computed both sides at 48 days alone and gave 0.143, which did NOT
+reproduce it -- and a contrast between my reconstruction and their figure is not a contrast between
+the two residuals. Fixed before any of it was read.
+
+**FINDING 3: THE PROXY WAS NEVER SEARCHED, AND IT IS MEASURED PAIRED THROUGH THIS OPERATION.**
+"Residual burden after splenectomy" is operationally **"circulating tumour DNA fraction after
+splenectomy"**. Favaro, Stewart, McDonald, Cawley, ... Khanna, Murtaza, *Sci Rep* 12:6337,
+PMID 35428782, PMC9012871, doi 10.1038/s41598-022-09716-6, **open access, READ IN FULL**: shallow
+whole-genome sequencing of plasma cell-free DNA in 39 dogs with splenic lesions (25 malignant, 23 of
+them hemangiosarcoma) plus 9 healthy dogs. **Paired, same dogs, through splenectomy: ctDNA fraction
+11.0% before resection to 7.9% after, p = 0.047.** The authors' own reading: it *"decreased but did
+not become undetectable ... the high residual levels of ctDNA may be due to unidentified metastatic
+disease sites"*, against a 3% limit of detection -- so the residual is 2.6-fold above the limit.
+Corroborated inside the same paper: 9 of 21 had metastasis at surgery and **7 of the 12 who appeared
+localized were diagnosed with metastasis 36-203 days later**.
+
+The conversion uses the paper's **ratio**, not its level, because the authors state plainly that
+they did not compare ctDNA with tumour volume. Tumour cell-free DNA is `T = f x C`, so the residual
+as a share of the pre-operative burden is `(f_post/f_pre) x (C_post/C_pre)`. The fraction ratio is
+measured (0.718); **C_post is the one unknown and it is bounded** -- below by the healthy-dog value
+the paper measured (0.39 ng/ml, since the non-tumour pool cannot fall below a healthy dog's) and
+above by C_pre (20.3 ng/ml; it fell significantly, p = 0.017). Swept log-uniform between them. The
+pre-operative burden comes from the mass volume at 1e9 cells/cm3 **times this cohort's own measured
+viable cellularity of 10.1%** -- the mean tumour fraction of the matched biopsies, which the authors
+report while noting how hard high-cellularity splenic biopsies are to get. A ruptured mass is mostly
+clot and necrosis and that fraction is measured here rather than assumed.
+
+**Derived residual: log10 cells 7.56 (5th) / 8.83 (median) / 10.11 (95th).** **ZERO of the derived
+mass falls below the assumed range's lower end of 6.0**, and 20.7% sits above its upper end of 9.5.
+So the assumed range was too LOW, and its bottom third is **contradicted by a measurement** rather
+than merely unsupported.
+
+**THE DIRECTION, STATED BEFORE THE NUMBERS WERE READ:** a larger residual needs less growth to reach
+clinical detection in the observed interval, so larger is FAVOURABLE and the ceiling is the
+flattering end. Read at both.
+
+**THE DECIDABLE COMPARISON.** Share of the space inside the growth tolerance of 0.0839/day:
+**0.343 on the assumed residual, 0.703 on the derived one**, with the median implied growth falling
+from 0.1027/day (above tolerance) to **0.0655/day (below it)**.
+
+**WHAT IS AND IS NOT SETTLED.** SETTLED: the item's **grade**. It is no longer "no basis at all" --
+there is a paired measurement of its operational proxy in the right species, the right disease and
+the right operation, and its lower end is contradicted by that measurement. NOT SETTLED: the
+**value**, and therefore not the row. Three reasons, each recorded rather than smoothed over:
+
+1. **The cohort is RUPTURED spleens.** Every dog presented with haemoabdomen. This project's
+   standing assumption is EARLY DETECTION and this line already separates the two strata by
+   operative mortality (13.6% against 0.7%). So this is a **ceiling** on the residual under early
+   detection, not a value for it.
+2. **Post-operative total cell-free DNA is in Table S2, which was not retrieved**, so the link from
+   the measured fraction ratio to the burden ratio is swept rather than read.
+3. **The detection threshold this needs is not 1e9, and that is a finding rather than a choice.**
+   1e9 cells is one cubic centimetre in ONE lesion. At the derived residual's median the burden is
+   already near 1e9, so a fixed 1e9 threshold would say the dog was detectable at surgery, which
+   contradicts the presentation. The burden at which **disseminated** deposits become clinically
+   apparent is a different quantity and is higher -- this line's own record says 22% of liver
+   lesions are missed. Swept 1e9 to 1e11 and the row read as UNDECIDED on it.
+
+**`LOG_RESIDUAL_RANGE` IS DELIBERATELY NOT YET CHANGED.** It is read by `hsa_horizon`,
+`hsa_forward_path_simulation`, `hsa_input_ledger` and two places in `hsa_proofs`, so moving it moves
+every stored figure that depends on it -- the P59 situation, where ten figures moved at once. It is
+changed in one pass with the full suite behind it, not in the middle of a search.

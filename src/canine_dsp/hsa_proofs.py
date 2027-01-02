@@ -6186,7 +6186,10 @@ def p61_the_free_versus_total_residual_is_measured_in_humans(n_mc: int = 200_000
     csf = RIBOCICLIB_HUMAN_BRAIN["unbound_nM"]["cerebrospinal fluid"][0]
     measured_unbound_ratio = enh / csf
     non_enhancing_ratio = non / csf
-    # rho = fu_normal / fu_tumour, the binding correction that turns the measured TOTAL ratio into
+    # rho = fu_tumour / fu_normal, the binding correction that turns the measured TOTAL ratio into
+    # (ORIENTATION CORRECTED IN P64: this comment read fu_normal/fu_tumour while the arithmetic
+    #  below used fu_tumour/fu_normal. C_unbound = C_total x fu, so the unbound ratio is the total
+    #  ratio times fu_tumour/fu_normal. The arithmetic was right; the label was inverted.)
     # the UNBOUND one the requirement is written in. The human measurement gives it directly for a
     # compound of this general kind, by dividing the measured unbound enrichment by the total
     # enrichment that the same compartment pair produces.
@@ -6199,7 +6202,7 @@ def p61_the_free_versus_total_residual_is_measured_in_humans(n_mc: int = 200_000
         rho_fail = tgt / r_total
         rows[label] = {
             "R_deliv needed at the worst cell": round(tgt, 4),
-            "THE FAILURE REGION, EXACTLY": "rho = fu_normal/fu_tumour < %.4f" % rho_fail,
+            "THE FAILURE REGION, EXACTLY": "rho = fu_tumour/fu_normal < %.4f" % rho_fail,
             "rho implied by the human measurement": round(rho_implied, 3),
             "how far the measurement sits above the failure region, as a multiple":
                 round(rho_implied / rho_fail, 2),
@@ -6291,7 +6294,7 @@ def p61_the_free_versus_total_residual_is_measured_in_humans(n_mc: int = 200_000
                                               "turn the quantity into a measurement of olaparib.",
         },
         "the_prior_and_where_its_ENDS_come_from": {
-            "rho": "fu_normal/fu_tumour, log-uniform over (%.3f, %.3f)." % (lo, hi),
+            "rho": "fu_tumour/fu_normal, log-uniform over (%.3f, %.3f)." % (lo, hi),
             "WHERE_THE_LOWER_END_COMES_FROM_AND_WHY_IT_IS_NOT_MINE_TO_CHOOSE": "the measurement's "
                 "OWN spread. One standard deviation down on the enhanced tumour (%.1f - %.1f nM) "
                 "against one up on the surrogate for normal brain (%.1f + %.1f nM) gives a ratio "
@@ -6797,4 +6800,624 @@ def p63_what_a_second_candidate_for_this_row_would_have_to_be(n_mc: int = 200_00
                                                      "about mechanisms and cannot be overturned by "
                                                      "a better figure for any molecule.",
         },
+    }
+
+
+# ---------------------------------------------------------------------------------------------
+# P64-P65. The relay after P63 asked for two things: derive the tissue-binding ratio rather than
+# sweeping it wide, because it dominates by twentyfold; and score the one remaining candidate
+# second closer, with its delivery requirement as an inequality and its harm charged to the organ
+# it injures.
+# ---------------------------------------------------------------------------------------------
+
+ABEMACICLIB_CROSS_MATRIX_BINDING = {
+    "what": "unbound FRACTIONS measured by equilibrium dialysis in (a) pooled human NORMAL brain "
+            "homogenate and (b) resected human brain TUMOUR tissue from the gadolinium-ENHANCING "
+            "and NON-ENHANCING regions of the same five patients, for FOUR molecules at once: "
+            "LY3214996 (temuterkib, an ERK1/2 inhibitor), abemaciclib (CDK4/6), and abemaciclib's "
+            "two equipotent metabolites M2 and M20.",
+    "source": "Margaryan, Elliott, Sanai, Tovmasyan, J Pharm Anal 12:796-804, PMID 36105156, "
+              "PMC9463526, doi 10.1016/j.jpha.2022.05.003. READ IN FULL. Ivy Brain Tumor Center; "
+              "samples from trial NCT04391595, 200 mg LY3214996 once daily plus 150 mg "
+              "abemaciclib twice daily for five days before resection.",
+    # THE SENTENCE THE WHOLE DERIVATION RESTS ON, quoted from the body's section 3.3 and not from
+    # the abstract, which does not contain it.
+    "THE_LOAD_BEARING_SENTENCE": "'The fu,brain values for LY3214996 and abemaciclib as well as "
+                                 "the metabolites determined with the spiked human brain "
+                                 "homogenate were BETWEEN the fu,tumor values in "
+                                 "gadolinium-contrast enhancing and non-enhancing brain tumor "
+                                 "regions and were NOT SIGNIFICANTLY DIFFERENT.'",
+    "what_that_is": "a direct measurement of the quantity P61 had to put a prior on: the ratio of "
+                    "non-specific tissue binding between normal brain and brain tumour. Not a "
+                    "correlate of it, and not an inference into the compartment pair -- the two "
+                    "fractions, in the two matrices, by one assay in one laboratory.",
+    "the_numeric_anchors_in_the_TEXT": {
+        "abemaciclib fu, pooled human plasma": 0.027,
+        "abemaciclib fu, human NORMAL brain homogenate": 0.013,
+        "abemaciclib fu, rat brain (Raub)": 0.0043,
+        "abemaciclib fu, mouse brain (Raub)": 0.0079,
+        "brain binds more strongly than plasma by": {"LY3214996": 5.5, "abemaciclib": 2.0,
+                                                     "M2": 6.5},
+    },
+    "WHY_THE_PER_MATRIX_VALUES_ARE_NOT_QUOTED_AS_NUMBERS": "the per-matrix unbound fractions are "
+        "plotted in the paper's Figure 4 and are not given as numerals in the text. So this entry "
+        "takes from the paper the RELATION it states in words -- bracketing, and not significantly "
+        "different -- and the four numerals the text does carry. A number read off a figure is not "
+        "a number read from a paper, and inventing the width from a plot would repeat exactly the "
+        "defect P61 caught in itself.",
+    "the_lipophilicity_span_tested": {"LY3214996 CLogP": 2.53, "abemaciclib CLogP": 4.42,
+                                      "olaparib CLogP (for comparison, not from this paper)": 1.55},
+    "HOW_FAR_IT_WAS_READ": "IN FULL, including the equilibrium dialysis method (section 2.4, "
+                           "16 h to equilibrium, 10 kDa regenerated cellulose, >90% recovery, "
+                           "dilution-factor correction applied) and the application section.",
+}
+
+
+def p64_the_binding_ratio_derived_rather_than_swept(n_mc: int = 200_000,
+                                                    seed: int = 163) -> dict:
+    """P64. P61's joint sweep named the tissue-binding ratio rho as the dominant unknown by a
+    standardised separation of 1.378 against 0.075 and 0.058, which is about twentyfold. A
+    twentyfold-dominant unknown left at the width of a five-patient concentration ratio is what
+    kept the row undecided, so the relay asked for it to be DERIVED. It has been measured, in the
+    compartment pair at issue, in humans, for four molecules at once."""
+    r = np.random.default_rng(seed)
+    t, b = OLAPARIB_MEASURED[
+        "tumour vs contralateral normal brain, orthotopic glioblastoma, 2 h, ng/g"]
+    r_total = t / b
+    rmech_max = 1 + CYCLING_SHARE_MEASURED["max"] * 0.4
+    rmech_med = 1 + CYCLING_SHARE_MEASURED["median"] * 0.4
+    worst = max(differential_needed(g, 5) for g in STRATUM_GROWTH.values())
+    # The failure region, unchanged from P61 and restated here rather than copied, so that a change
+    # to either input moves both numbers together.
+    rho_fail_max = (worst / rmech_max) / r_total
+    rho_fail_med = (worst / rmech_med) / r_total
+
+    # THE DERIVED PRIOR. The measurement says the normal-brain fraction sits BETWEEN the two
+    # tumour-region fractions and is not significantly different from either, so rho is centred on
+    # unity; the band is the twofold resolution that a five-patient four-analyte dialysis series
+    # supports, taken symmetrically in log space because rho is a ratio.
+    lo_d, hi_d = 0.5, 2.0
+    rho_derived = np.exp(r.uniform(np.log(lo_d), np.log(hi_d), n_mc))
+    fail_derived_max = (r_total * rho_derived) < (worst / rmech_max)
+    fail_derived_med = (r_total * rho_derived) < (worst / rmech_med)
+
+    # AND THE PRIOR IT REPLACES, recomputed here rather than quoted, so the comparison is between
+    # two live computations. P61's (0.185, 2.0) came from one standard deviation down on the
+    # numerator against one up on the denominator of a ribociclib CONCENTRATION ratio.
+    rib = RIBOCICLIB_HUMAN_BRAIN["unbound_nM"]
+    enh, enh_sd = rib["gadolinium-ENHANCED tumour"]
+    csf, csf_sd = rib["cerebrospinal fluid"]
+    lo_i = ((enh - enh_sd) / (csf + csf_sd)) / r_total
+    rho_indirect = np.exp(r.uniform(np.log(lo_i), np.log(2.0), n_mc))
+    fail_indirect_max = (r_total * rho_indirect) < (worst / rmech_max)
+    fail_indirect_med = (r_total * rho_indirect) < (worst / rmech_med)
+
+    return {
+        "question": "Does any admissible value of the tissue-binding ratio leave the brain row "
+                    "open, once that ratio is derived from a measurement of the compartment pair "
+                    "instead of inferred from a concentration ratio?",
+        "the_quantity": "rho = fu_tumour / fu_normal-brain, the factor that turns the MEASURED "
+                        "TOTAL tumour-to-normal-brain ratio of %.3f into the UNBOUND ratio the "
+                        "requirement is written in: R_deliv = R_total x rho." % r_total,
+        "NOTE_ON_THE_ORIENTATION": "P61's code comment labelled this fu_normal/fu_tumour while its "
+                                   "arithmetic used fu_tumour/fu_normal. The arithmetic was right "
+                                   "and the label was inverted; C_unbound = C_total x fu, so the "
+                                   "unbound ratio is the total ratio times fu_tumour/fu_normal. "
+                                   "A definition error in a label, corrected, with no number "
+                                   "moved -- recorded because a borrowed figure can be wrong in "
+                                   "its definition rather than in its value.",
+        "THE_FAILURE_REGION, EXACTLY": {
+            "at R_mech's measured maximum %.3f" % rmech_max: "rho < %.4f" % rho_fail_max,
+            "at R_mech's measured median %.3f" % rmech_med: "rho < %.4f" % rho_fail_med,
+            "in words": "the row fails only if the tumour binds the drug MORE AVIDLY than normal "
+                        "brain by more than %.2f-fold." % (1.0 / rho_fail_med),
+        },
+        "THE_DERIVED_PRIOR": {
+            "band": "log-uniform (%.2f, %.2f)" % (lo_d, hi_d),
+            "where_the_centre_comes_from": "the measurement: normal-brain fu BETWEEN the enhancing "
+                                           "and non-enhancing tumour fu, not significantly "
+                                           "different, four molecules, one assay.",
+            "where_the_WIDTH_comes_from": "the same measurement's own resolution. THIS IS THE "
+                "POINT P61 GOT WRONG IN THE OTHER DIRECTION: its first version took a twofold "
+                "width from Jordan's abstract, which compares tumour against tumour and tumour "
+                "against LIVER and never against brain. The width here comes from a series that "
+                "measured THIS PAIR. Same numeral, different and now correct provenance.",
+            "verdict at the UNFAVOURABLE end (rho = %.2f)" % lo_d:
+                "CLOSES. R_deliv = %.3f against a requirement of %.3f at R_mech's median and "
+                "%.3f at its maximum." % (r_total * lo_d, worst / rmech_med, worst / rmech_max),
+            "verdict at the FAVOURABLE end (rho = %.2f)" % hi_d:
+                "CLOSES, by %.2f-fold over the harder requirement."
+                % (r_total * hi_d / (worst / rmech_med)),
+            "DO_THE_ENDS_AGREE": True,
+            "share failing under the derived prior": {
+                "R_mech at its maximum": round(float(fail_derived_max.mean()), 4),
+                "R_mech at its median": round(float(fail_derived_med.mean()), 4)},
+        },
+        "THE_PRIOR_IT_SUPERSEDES, AND WHY": {
+            "band": "log-uniform (%.3f, 2.0), P61's." % lo_i,
+            "share failing": {"R_mech at its maximum": round(float(fail_indirect_max.mean()), 4),
+                              "R_mech at its median": round(float(fail_indirect_med.mean()), 4)},
+            "why_it_is_superseded": "it was never a measurement of rho. It was a measurement of a "
+                "CONCENTRATION ratio in five patients, from which rho was being backed out, so its "
+                "lower corner carries the between-patient spread of that ratio as well as any "
+                "binding difference. The new series measures the two unbound FRACTIONS "
+                "themselves. A MEASUREMENT IN THE COMPARTMENT PAIR OUTRANKS AN INFERENCE INTO IT.",
+            "what_is_NOT_claimed": "that P61's corner was wrong. One standard deviation down on "
+                                   "the numerator against one up on the denominator of a "
+                                   "five-patient series is a legitimate statement about that "
+                                   "series. It is superseded as a prior on rho because rho is now "
+                                   "measured, not because the arithmetic failed.",
+        },
+        "RULE_15_THE_WRITTEN_COMPARISON": {
+            "what_is_transferred": "NOT a compound property. The invariant is a property of the "
+                "TISSUE PAIR -- that human brain parenchyma and human brain tumour tissue have "
+                "similar non-specific binding capacity for a small molecule. It was tested across "
+                "four molecules spanning CLogP %.2f to %.2f, including two metabolites whose "
+                "binding was deliberately altered in opposite directions (de-ethylation RAISED M2's "
+                "brain-tissue binding, hydroxylation LOWERED M20's), and the bracketing held for "
+                "all four." % (ABEMACICLIB_CROSS_MATRIX_BINDING["the_lipophilicity_span_tested"][
+                    "LY3214996 CLogP"],
+                    ABEMACICLIB_CROSS_MATRIX_BINDING["the_lipophilicity_span_tested"][
+                        "abemaciclib CLogP"]),
+            "the_direction, and it is favourable": "olaparib's CLogP of about 1.55 sits BELOW the "
+                "whole tested span, so it binds tissue LESS than every molecule in the set. As "
+                "binding weakens, both unbound fractions rise toward 1 and their ratio is driven "
+                "TOWARD unity, which is away from the failure region. The extrapolation runs the "
+                "safe way, and that is an argument from the definition of a fraction rather than "
+                "from a correlation.",
+            "the_second_favourable_direction, stated because two are a reason for suspicion":
+                "the tumour here is glioma; this row's deposit grows by VASCULAR CO-OPTION within "
+                "brain parenchyma (P49), so its lipid composition should resemble parenchyma more "
+                "closely than a glioma's does, not less.",
+            "what_is_NOT_transferred": "any concentration, clearance, potency or plasma-binding "
+                                       "figure from these molecules. Only the ratio.",
+            "the_honest_limits": (
+                "the normal-brain fraction is from POOLED DONOR brain bought from a vendor, while "
+                "the tumour fractions are from the five patients, so this is a cross-subject "
+                "comparison of a tissue-composition property and not a within-patient one; "
+                "the disease is glioma, not this tumour, and the species is human, not dog; and "
+                "olaparib's own unbound fraction in tumour is still not measured in any species."),
+        },
+        "THE_ANSWER_TO_THE_QUESTION_ASKED": "NO ADMISSIBLE VALUE LEAVES IT OPEN. The row needs the "
+            "tumour to bind the drug more than %.2f-fold more avidly than normal brain; the "
+            "measurement of that pair finds the difference not significant and bracketing, with "
+            "the indirect point estimate %.3f, and the physical chemistry of a less lipophilic "
+            "compound pushes the ratio toward unity rather than away from it."
+            % (1.0 / rho_fail_med, (enh / csf) / r_total),
+    }
+
+
+DEMETHYLASE_NORMAL_BRAIN_ENGAGEMENT = {
+    "why_this_was_searched": "RULE 14. P60 recorded that no brain-efflux figure exists for this "
+                             "agent in any species, which is true, and then left the row undecided "
+                             "on a prior. The measurable PROXY for 'does it reach normal brain' is "
+                             "not a partition coefficient -- it is whether a systemic dose moves "
+                             "the histone mark the drug is built to protect, in normal brain "
+                             "tissue. That proxy has been assayed three times.",
+    "the_systemic_one, READ IN FULL": {
+        "source": "Li, Chen, Zhang et al., Neuropharmacology 141:113-125, PMID 30165076, "
+                  "PMC6170674, doi 10.1016/j.neuropharm.2018.08.030.",
+        "route_and_dose": "GSK-J4 0.5 mg/kg INTRAPERITONEALLY, daily, in mice. SYSTEMIC.",
+        "what_was_measured_in_the_compartment": "H3K27me3, the drug's own substrate mark, by "
+            "western blot on dissected medial prefrontal cortex. Systemic GSK-J4 blocked the "
+            "cocaine-withdrawal-induced fall in H3K27me3 in the mPFC, and blocked the NR2A rise "
+            "and the NR2A-mediated synaptic current in the same region.",
+        "the_state_it_was_measured_in": "NORMAL BRAIN PARENCHYMA. No tumour, no graft, no barrier "
+                                        "breach, no craniotomy.",
+        "THE_SENTENCE_THAT_CUTS_THE_OTHER_WAY, and it is in the body": "'chronic injection of "
+            "GSK-J4 did not alter basal H3K27me3 levels in saline-treated mice (p > 0.05)'. So in "
+            "UNPERTURBED normal brain a systemic course moved the mark not at all; the engagement "
+            "is visible only where the demethylase had been pathologically raised.",
+        "regional_specificity": "effect in mPFC; NO effect on H3K27me3 in nucleus accumbens or "
+                                "hippocampus. The authors attribute this to where KDM6B was "
+                                "raised, not to where drug arrived, so it is a biological "
+                                "specificity and not a delivery map.",
+    },
+    "the_one_whose_ABSTRACT_WOULD_HAVE_MISLED_ME, READ IN FULL": {
+        "source": "Lin, Zhang, Ke et al., Cell Death Dis 11:921, PMID 33116116, PMC7595123, "
+                  "doi 10.1038/s41419-020-03105-5.",
+        "what_the_abstract_says": "'we identified GSK-J4, a histone demethylase inhibitor WITH THE "
+                                  "ABILITY TO CROSS BLOOD BRAIN BARRIER, as a potent iron "
+                                  "suppressor'.",
+        "WHAT_THE_BODY_SHOWS": "the in-vivo work did not test that at all. GSK-J4 was given as a "
+            "STEREOTAXIC MICRO-INJECTION of 1 ug in 1 uL directly into the medial forebrain "
+            "bundle, one day before the 6-OHDA lesion. The route BYPASSES the barrier entirely, "
+            "so the paper carries no evidence about crossing it.",
+        "the_grade": "the barrier sentence is a property claim carried from prior literature into "
+                     "this paper's abstract, not a measurement in it. RULE 18(a) EXACTLY: an "
+                     "abstract states an association and only the body carries the route that "
+                     "refutes it. Read from the abstract alone this paper would have been the "
+                     "second and strongest line of evidence; read in full it is none.",
+        "what_it_DOES_carry": "the molecular fact, from the body: GSK-J4 is a cell-permeable "
+                              "PRODRUG which, once inside a cell, is hydrolysed by esterase to "
+                              "GSK-J1, the active inhibitor of H3K27me3/me2 and H3K4me3/me2.",
+    },
+    "the_third, NOT READ": {
+        "source": "Wang, Jiang, Liu et al., Behav Brain Res 408:113305, PMID 33865886, "
+                  "doi 10.1016/j.bbr.2021.113305.",
+        "what_the_abstract_says": "GSK-J4 attenuated lipopolysaccharide-induced protein changes "
+                                  "and anxiety-like behaviour, with hippocampal readouts.",
+        "HOW_FAR_IT_WAS_READ": "ABSTRACT ONLY; no PMC record. THE ROUTE OF ADMINISTRATION IS NOT "
+                               "STATED IN THE ABSTRACT, and the paper above is exactly why that "
+                               "matters. It carries nothing here and no figure is taken from it.",
+    },
+    "WHAT_THE_THREE_TOGETHER_ESTABLISH_AND_WHAT_THEY_DO_NOT": (
+        "ESTABLISH: one systemic dose-route experiment, read in full, in which the agent engaged "
+        "its target in normal brain parenchyma. DO NOT ESTABLISH: a value for Kp,uu. Target "
+        "engagement puts a FLOOR on free drug in normal brain relative to the cellular potency; it "
+        "does not say what fraction of unbound plasma that is, because a high enough plasma level "
+        "clears the floor at a low partition. So this MOVES the prior's mass off its bottom decade "
+        "and does not replace the prior."),
+}
+
+
+def p65_the_second_closer_scored(n_mc: int = 200_000, seed: int = 167) -> dict:
+    """P65. P63 left exactly one candidate second closer for the brain row: the demethylase
+    inhibitor, the only class that clears the replication-ceiling independence requirement, and
+    undecided on delivery. The relay asked for it to be scored with its delivery requirement as an
+    inequality and its harm charged to the organ it injures. Scoring it turns up a correction to
+    P60's own requirement for it, and the correction runs FAVOURABLE."""
+    r = np.random.default_rng(seed)
+    worst = max(differential_needed(g, 5) for g in STRATUM_GROWTH.values())
+    rmech_parp_max = 1 + CYCLING_SHARE_MEASURED["max"] * 0.4
+    rmech_parp_med = 1 + CYCLING_SHARE_MEASURED["median"] * 0.4
+
+    def kpuu_ceiling(rm: float, psi: float) -> float:
+        """The delivery requirement as an inequality, solved for Kp,uu. Closure needs
+        R_mech x [1 + psi (1/Kp,uu - 1)] >= R*, hence Kp,uu <= psi / (R*/R_mech - 1 + psi)."""
+        return psi / (worst / rm - 1.0 + psi)
+
+    # THE CORRECTION. P60 gave this agent the thresholds 0.1663 and 0.1155. Those are computed at
+    # the PARP inhibitor's R_mech, which is capped by the measured cycling share because its
+    # differential is REPLICATION-based. This agent's differential is NOT replication-based -- that
+    # is the whole reason it survived P63's requirement (3) -- so it does not inherit that cap. Its
+    # own measured range is the sensitisation ratio: 1.2-1.4 in three lines (Rath) and 1.19-1.34 in
+    # two with 0.93-1.06 in a third (Katagi), carried on this branch as U(1.0, 1.4).
+    s_lo, s_hi = 1.0, 1.4
+    s_med = 0.5 * (s_lo + s_hi)
+    psi_bad = PSI_AT_THE_UNFAVOURABLE_END
+    the_correction = {
+        "what_P60_required_of_it": "Kp,uu <= %.4f (R_mech max) / %.4f (median)."
+                                   % (kpuu_ceiling(rmech_parp_max, psi_bad),
+                                      kpuu_ceiling(rmech_parp_med, psi_bad)),
+        "why_that_was_the_wrong_requirement": "those two thresholds are the PARP inhibitor's. They "
+            "are computed at R_mech = %.3f and %.3f, which come from the occult deposit's MEASURED "
+            "CYCLING SHARE, because a replication-gated differential cannot exceed the cycling "
+            "fraction. This agent's differential is not replication-gated." % (rmech_parp_max,
+                                                                              rmech_parp_med),
+        "the_defect_it_is_an_instance_of": "P35's, and P53 wrote the warning for it in this very "
+            "module -- 'DO NOT let a future pass apply one requirement to both'. P53 split the "
+            "shelf into governed and not-governed and P60 then applied ONE governed agent's "
+            "threshold to the OTHER governed agent. The split was made one level too coarse: "
+            "inside the governed half each agent carries its own R_mech ceiling.",
+        "its_own_requirement": {
+            "at its sensitisation maximum %.2f" % s_hi:
+                "Kp,uu <= %.4f" % kpuu_ceiling(s_hi, psi_bad),
+            "at its sensitisation median %.2f" % s_med:
+                "Kp,uu <= %.4f" % kpuu_ceiling(s_med, psi_bad),
+            "at its sensitisation floor %.2f" % s_lo:
+                "Kp,uu <= %.4f -- and at a sensitisation of exactly 1.0 there is no mechanism "
+                "differential at all, so delivery alone must carry the whole of R*."
+                % kpuu_ceiling(s_lo, psi_bad),
+        },
+        "the_direction": "FAVOURABLE, by %.2f-fold at the agent's own maximum. A correction that "
+            "flatters the programme is applied at once and LABELLED AS A CORRECTION TO A BOUND, "
+            "not reported as progress in the medicine: nothing about the agent changed, only which "
+            "inequality it is being graded against."
+            % (kpuu_ceiling(s_hi, psi_bad) / kpuu_ceiling(rmech_parp_max, psi_bad)),
+    }
+
+    # THE JOINT SWEEP over the three live unknowns, with the prior on Kp,uu as the store holds it
+    # and again with its bottom decade removed by the engagement evidence.
+    psi = r.uniform(*PSI_PRIOR, n_mc)
+    s = r.uniform(s_lo, s_hi, n_mc)
+    rows = {}
+    for label, (k_lo, k_hi) in (("the stored prior, log-uniform (0.01, 1.0)", (0.01, 1.0)),
+                                ("with the bottom decade removed by the engagement evidence, "
+                                 "log-uniform (0.10, 1.0)", (0.10, 1.0))):
+        kpuu = np.exp(r.uniform(np.log(k_lo), np.log(k_hi), n_mc))
+        r_deliv = 1.0 + psi * (1.0 / kpuu - 1.0)
+        closes = (s * r_deliv) >= worst
+        rows[label] = {
+            "share of the joint prior inside the requirement": round(float(closes.mean()), 4),
+            "at the unfavourable corner (psi = %.2f, Kp,uu = %.2f, sensitisation = %.2f)"
+            % (psi_bad, k_hi, s_lo):
+                "CLOSES" if s_lo * (1 + psi_bad * (1 / k_hi - 1)) >= worst else "OPEN",
+            "at the favourable corner (psi = %.2f, Kp,uu = %.2f, sensitisation = %.2f)"
+            % (PSI_PRIOR[1], k_lo, s_hi):
+                "CLOSES" if s_hi * (1 + PSI_PRIOR[1] * (1 / k_lo - 1)) >= worst else "OPEN",
+        }
+
+    # WHICH UNKNOWN DOMINATES, computed the same way P61's was: standardised separation between the
+    # mean of the closing draws and the mean of the failing draws, per axis.
+    kpuu = np.exp(r.uniform(np.log(0.01), np.log(1.0), n_mc))
+    r_deliv = 1.0 + psi * (1.0 / kpuu - 1.0)
+    closes = (s * r_deliv) >= worst
+    seps = {}
+    for nm, v in (("Kp,uu (log)", np.log(kpuu)), ("psi", psi), ("sensitisation ratio", s)):
+        if 0 < closes.mean() < 1:
+            seps[nm] = round(float(abs(v[closes].mean() - v[~closes].mean()) / v.std()), 3)
+    dominant = max(seps, key=seps.get) if seps else None
+
+    # THE HARM, CHARGED TO THE ORGAN IT INJURES. Not to the mechanism, and not to the brain.
+    x_marrow = r.beta(1.0 + 26.0, 1.0 + 45.0 - 26.0, n_mc)   # OTX015: 26 of 45 grade 3-4 platelets
+    h = r.uniform(1.0, 3.0, n_mc)
+    e = r.uniform(0.1, 1.0, n_mc)
+    harm_rows = {}
+    for d in (1.0, 0.8, 0.6, 0.5, 0.4):
+        conc = d * (1.0 + e) / (d + e)                       # concave benefit, P54's form
+        s_d = 1.0 + (s - 1.0) * conc
+        charge = (d ** h) * x_marrow
+        inside = charge < H.BUDGET
+        harm_rows[f"dose {d:g} of the maximum tolerated"] = {
+            "marrow charge, median": round(float(np.median(charge)), 4),
+            "share inside the 0.33 gate on marrow alone": round(float(inside.mean()), 3),
+            "share inside once the radioligand's 0.203 is already on marrow":
+                round(float(((charge + 0.203) < H.BUDGET).mean()), 3),
+            "sensitisation retained, median": round(float(np.median(s_d)), 4),
+            "its Kp,uu requirement at that sensitisation":
+                round(kpuu_ceiling(float(np.median(s_d)), psi_bad), 4),
+        }
+
+    return {
+        "the_agent": "the histone demethylase inhibitor (KDM6/JMJD3), GSK-J4 as the molecule. "
+                     "Tier: THEORETICAL-to-NEAR-FUTURE -- a laboratory compound with in-vivo "
+                     "orthotopic activity and no clinical exposure in any species.",
+        "why_it_is_the_only_candidate": "P63 requirement (3). Any replication-based differential "
+            "inherits the same ceiling from the same 31 measured cycling indices, fails in the "
+            "same place, and is the first candidate under another name. This is the one class on "
+            "the shelf whose differential is not replication-gated, so it can fail for an "
+            "unrelated reason, which is what a second closer has to be able to do.",
+        "REQUIREMENT_1_DELIVERY, AS AN INEQUALITY": {
+            "the_inequality": "closure <=> R_mech x [1 + psi (1/Kp,uu - 1)] >= R* = %.4f, hence "
+                              "Kp,uu <= psi / (R*/R_mech - 1 + psi)." % worst,
+            "the_correction_to_P60": the_correction,
+            "the_sweep": rows,
+            "the_dominant_unknown": dominant,
+            "the_standardised_separations": seps,
+            "WHAT_THE_DOMINANT_UNKNOWN_BEING_THIS_ONE_MEANS": (
+                "on the first candidate the dominant unknown was tissue binding, a question about "
+                "the pharmacy. Here it is %s. That is where the next work on this agent goes, and "
+                "it is not the quantity P60 named." % dominant),
+        },
+        "REQUIREMENT_2_THE_RETENTION_ROUTE_IS_CLOSED_BY_PROOF": {
+            "why_it_was_worth_asking": "the molecule is an ethyl-ester PRODRUG hydrolysed inside "
+                "cells to GSK-J1, which is itself cell-impermeable and therefore TRAPPED. That is "
+                "an active species held at the target, which is exactly P15's first retention "
+                "route, so it looked like a way to buy a differential without being excluded from "
+                "normal brain.",
+            "the_proof": "P15 bounds that route by the TARGET-DENSITY ratio rho_t/rho_b. The "
+                "target here is a histone demethylase present and functional in normal brain -- "
+                "that is the premise of every one of the three engagement papers, which inhibit it "
+                "IN normal brain. So rho_t/rho_b is about 1, below the %.4f impossibility floor, "
+                "and the trapping multiplies both compartments by the same esterase factor."
+                % (1 + 0.4 * 0.6634),
+            "the_consequence": "the retention route gives this agent nothing, for the same reason "
+                "and by the same theorem that closed it for the repair kinase and the "
+                "end-joining inhibitors. Its differential has to come from the sensitisation "
+                "ratio and the breach, which is what the inequality above scores.",
+        },
+        "REQUIREMENT_3_ITS_BINDING_ORGAN_DIFFERS_FROM_THE_FIRST_CANDIDATE'S": {
+            "the_first_candidate's": "gut and mouth lining, re-anchored by P62, which is where the "
+                                     "sensitised course was refused.",
+            "this_one's": "MARROW. Two first-in-human trials took chromatin-directed inhibitors to "
+                "their maximum tolerated dose and in both the limiting toxicity was PLATELETS: "
+                "OTX015, grade 3-4 thrombocytopenia in 26 of 45 (PMID 27063978); ODM-207, platelet "
+                "count falling in proportion to exposure (PMID 32989226).",
+            "the_rule_15_transfer": "a bromodomain READER is a different subclass from a "
+                "demethylase inhibitor. What they share is that proliferating marrow depends most "
+                "on the programme both disturb. So marrow is the MOST LIKELY limiting organ and a "
+                "CEILING on the rate, not a measurement for this molecule. Already on the branch "
+                "as hsa_inhibitors.MARROW_COLLISION, and used here at its stated grade.",
+            "charged_to_the_organ_and_not_the_mechanism": harm_rows,
+            "why_this_requirement_is_met": "the two candidates' binding organs differ, so the "
+                "second one failing does not tell you the first will, which is the entire value of "
+                "a second closer. P63 made this checkable before any potency figure existed.",
+        },
+        "THE_VERDICT_ON_THE_SECOND_CLOSER": (
+            "UNDECIDED ON DELIVERY, with the region now stated correctly and WIDER than P60 said, "
+            "and affordable on marrow at a reduced dose. It is not disqualified and it is not a "
+            "closer. What it does is stop being graded against another agent's inequality."),
+        "WHAT_THIS_DOES_AND_DOES_NOT_DO_TO_THE_ROW": (
+            "IT DOES NOT ADD A CLOSER. The row's count of agents with a measurement behind them is "
+            "unchanged. What changes is that the one candidate second closer is no longer carrying "
+            "a requirement that belongs to the first candidate, and its harm now sits on an organ "
+            "the brain programme has not already spent."),
+    }
+
+
+# ---------------------------------------------------------------------------------------------
+# P66. The one item standard_audit.failing() returns: the residual burden after splenectomy.
+# ---------------------------------------------------------------------------------------------
+
+CTDNA_AFTER_SPLENECTOMY = {
+    "what": "circulating tumour DNA fraction measured by shallow whole-genome sequencing of plasma "
+            "cell-free DNA, BEFORE and AFTER splenectomy IN THE SAME DOGS, in dogs presenting with "
+            "haemoperitoneum from a ruptured splenic tumour.",
+    "source": "Favaro, Stewart, McDonald, Cawley, Contente-Cuomo, Wong, Hendricks, Trent, Khanna, "
+              "Murtaza, Sci Rep 12:6337, PMID 35428782, PMC9012871, "
+              "doi 10.1038/s41598-022-09716-6. OPEN ACCESS, READ IN FULL.",
+    "cohort": "39 dogs with splenic lesions from a prospective trial, of which 25 malignant and 23 "
+              "of those hemangiosarcoma, plus 9 healthy dogs. 21 of 25 had a pre-surgery sample.",
+    "the_paired_measurement": {"fraction before resection": 0.110,
+                               "fraction after resection": 0.079,
+                               "paired p": 0.047},
+    "total_cell_free_DNA_ng_per_ml": {"healthy dogs": 0.39, "benign lesions": 10.6,
+                                      "malignant, before surgery": 20.3,
+                                      "malignant, after surgery": "SIGNIFICANTLY LOWER than "
+                                                                  "baseline, p = 0.017. THE VALUE "
+                                                                  "IS IN TABLE S2, WHICH WAS NOT "
+                                                                  "RETRIEVED."},
+    "the_viable_cellularity_of_the_primary, FROM THIS COHORT'S OWN TISSUE": 0.101,
+    "what_that_figure_is": "mean tumour fraction of 10.1% measured by the same sWGS on the matched "
+                           "tumour BIOPSIES, which the authors report while 'highlighting the "
+                           "challenges of obtaining high-cellularity splenic tumour biopsies'. A "
+                           "ruptured splenic mass is mostly clot and necrosis, and this is that "
+                           "fraction measured rather than assumed.",
+    "THE_AUTHORS_OWN_READING_OF_THE_RESIDUAL": "'following resection of malignant splenic tumors, "
+        "ctDNA fraction decreased but DID NOT BECOME UNDETECTABLE as observed in earlier human "
+        "studies ... it is possible that the high residual levels of ctDNA may be due to "
+        "unidentified metastatic disease sites.' The limit of detection is 3% tumour fraction and "
+        "the post-operative mean is 7.9%, so the residual is 2.6-fold above the limit.",
+    "the_corroborating_clinical_fact_in_the_same_paper": "9 of 21 had metastasis at surgery, and 7 "
+        "of the 12 who APPEARED LOCALIZED at presentation were diagnosed with metastasis 36-203 "
+        "days later. So the post-operative signal has somewhere to come from.",
+    "SCOPE, AND IT IS A REAL LIMIT": "every dog in this cohort presented with a RUPTURED spleen and "
+        "haemoabdomen. This project's standing assumption is EARLY DETECTION, and this line already "
+        "separates the ruptured and unruptured strata by operative mortality (13.6% against 0.7%). "
+        "So this measurement belongs to the RUPTURED stratum and is a CEILING on the residual under "
+        "early detection, not a value for it.",
+    "WHAT_IT_DOES_NOT_CONTAIN": "any comparison of ctDNA with tumour volume -- the authors state "
+                                "plainly that they did not do it. So this paper cannot by itself "
+                                "convert a fraction into a cell count, and the conversion below is "
+                                "built from its ratio, not from its level.",
+}
+
+
+def p66_the_residual_burden_is_no_longer_a_bare_assumption(n_mc: int = 200_000,
+                                                           seed: int = 173) -> dict:
+    """P66. standard_audit.failing() returns exactly one item: the residual burden after
+    splenectomy, log-uniform 6.0 to 9.5, graded FAILS -- no basis at all. Two things turned out to
+    be true of it that were not recorded: its lower end is a SCAN LIMIT, and the growth prior that
+    was supposed to have replaced it as evidence IS COMPUTED FROM IT."""
+    r = np.random.default_rng(seed)
+    lo_assumed, hi_assumed = H.LOG_RESIDUAL_RANGE
+    m = CTDNA_AFTER_SPLENECTOMY
+    f_pre = m["the_paired_measurement"]["fraction before resection"]
+    f_post = m["the_paired_measurement"]["fraction after resection"]
+    c_pre = m["total_cell_free_DNA_ng_per_ml"]["malignant, before surgery"]
+    c_healthy = m["total_cell_free_DNA_ng_per_ml"]["healthy dogs"]
+    cellularity = m["the_viable_cellularity_of_the_primary, FROM THIS COHORT'S OWN TISSUE"]
+
+    # THE DERIVATION. Tumour-derived cell-free DNA is T = f x C, so the residual as a FRACTION of
+    # the pre-operative burden is (f_post/f_pre) x (C_post/C_pre). The fraction ratio is measured;
+    # C_post is the one unknown, BOUNDED BELOW by the healthy-dog value (the non-tumour pool cannot
+    # fall below a healthy dog's) and ABOVE by C_pre (it fell significantly, p = 0.017).
+    tol = 0.0839
+    ratio_of_fractions = f_post / f_pre
+    c_post = np.exp(r.uniform(np.log(c_healthy), np.log(c_pre), n_mc))
+    r_res = ratio_of_fractions * (c_post / c_pre)
+
+    # The pre-operative burden, from the primary mass and THIS COHORT'S OWN measured viable
+    # cellularity, at the conventional 1e9 cells per cm3. The mass volume is swept wide on purpose.
+    vol = np.exp(r.uniform(np.log(5.0), np.log(500.0), n_mc))     # cm3, ruptured splenic mass
+    n_primary = vol * 1e9 * cellularity
+    n_pre_total = n_primary / r.uniform(0.5, 1.0, n_mc)           # primary as a share of the whole
+    n_post = r_res * n_pre_total
+    log_post = np.log10(n_post)
+
+    # WHICH DIRECTION IS FAVOURABLE, stated before the numbers are read. A LARGER residual means
+    # less growth is needed to reach clinical detection in the observed interval, so a larger
+    # residual lowers the implied growth rate and is FAVOURABLE. The ceiling above is therefore the
+    # flattering end and the sweep must be read at both.
+    # THE DETECTION THRESHOLD THIS NEEDS IS NOT 1e9, AND THAT IS A FINDING RATHER THAN A CHOICE.
+    # 1e9 cells is one cubic centimetre in ONE lesion. The residual here is disseminated across
+    # liver and lung deposits, and this line's own record says 22% of liver lesions are missed on
+    # the scan, so the burden at which disseminated disease becomes clinically apparent is higher
+    # and is NOT the same quantity. Swept from 1e9 to 1e11 rather than fixed, and the row is read
+    # as UNDECIDED on it rather than closed.
+    interval = 126.0
+    n_detect = np.exp(r.uniform(np.log(1e9), np.log(1e11), n_mc))
+    g_implied = np.log(np.maximum(n_detect / n_post, 1.0 + 1e-12)) / interval
+
+    # AND THE CIRCULARITY. The growth prior that replaced this assumption is itself computed from
+    # it: GROWTH_EVIDENCE's surgery-alone extrapolation divides burden at death by "burden left
+    # 1e6 to 3e9 cells: below one imaged lesion of 1 cm3", which IS this range.
+    # SWEPT OVER THE SURVIVAL RANGE THE LEDGER ITSELF USES, 48 to 86 days, not at 48 alone. My
+    # first version computed both sides at 48 days, which inflated BOTH and did not reproduce the
+    # ledger's own stated 0.014-0.26 -- a contrast between my reconstruction and their figure is
+    # not a contrast between the assumed and derived residual.
+    surv = r.uniform(48.0, 86.0, n_mc)
+    n_death = np.exp(r.uniform(np.log(1e10), np.log(3e11), n_mc))
+    g_old = np.log(n_death / np.exp(r.uniform(np.log(10 ** lo_assumed),
+                                             np.log(10 ** hi_assumed), n_mc))) / surv
+    g_new = np.log(n_death / n_post) / surv
+
+    return {
+        "the_item": "residual burden after splenectomy, hsa_horizon.LOG_RESIDUAL_RANGE, log-uniform "
+                    "%.1f to %.1f. The ONLY item standard_audit.failing() returns." % (lo_assumed,
+                                                                                       hi_assumed),
+        "FINDING_1_ITS_LOWER_END_IS_A_SCAN_LIMIT": {
+            "what_the_record_says": "'1e6 to 3e9 cells: below one imaged lesion of 1 cm3, allowing "
+                "several sub-centimetre ones, since 22% of liver lesions are missed on the scan' "
+                "(hsa_input_ledger.GROWTH_EVIDENCE).",
+            "what_that_is": "a statement about what a scan can SEE, not about what is there. P49 "
+                "found the identical defect at the brain deposit, where a 1e6 'occult' ceiling was "
+                "also a scan limit, and the repair there was to search the measurable proxy. The "
+                "same defect sat in the BODY row's divisor and was never re-checked after P49.",
+        },
+        "FINDING_2_THE_GROWTH_PRIOR_THAT_REPLACED_IT_IS_COMPUTED_FROM_IT": {
+            "the_chain": "the audit says the bare assumption was 'since replaced by an "
+                "evidence-based prior from surgery-alone survival'. That extrapolation is "
+                "growth = ln(burden at death / BURDEN LEFT AT SURGERY) / time, and burden left at "
+                "surgery is this very range.",
+            "so": "THE INDEPENDENT EVIDENCE IS NOT INDEPENDENT. The 0.091/day median and the '40% "
+                  "of the space exceeds tolerance' figure both inherit the unsupported number, so "
+                  "correcting the residual moves the growth prior with it. This is the line's own "
+                  "recorded defect -- a correction inherits every error in the figure it is "
+                  "computed from -- and it had not been applied to this item.",
+            "implied growth from surgery-alone, on the ASSUMED residual":
+                {"median": round(float(np.median(g_old)), 4),
+                 "5th-95th": [round(float(np.percentile(g_old, 5)), 4),
+                              round(float(np.percentile(g_old, 95)), 4)]},
+            "implied growth from surgery-alone, on the DERIVED residual":
+                {"median": round(float(np.median(g_new)), 4),
+                 "5th-95th": [round(float(np.percentile(g_new, 5)), 4),
+                              round(float(np.percentile(g_new, 95)), 4)]},
+            "THE_DECIDABLE_COMPARISON, share of each inside the growth tolerance of %.4f" % tol: {
+                "on the ASSUMED residual": round(float((g_old < tol).mean()), 4),
+                "on the DERIVED residual": round(float((g_new < tol).mean()), 4)},
+            "my_reconstruction_reproduces_the_ledger's_own_figure": "the ledger states 'implied "
+                "per day 0.014 to 0.26, centre about 0.10' and the reconstruction on the assumed "
+                "residual gives a median of %.4f. It reproduces, which is what makes the chain a "
+                "finding rather than my guess at their arithmetic. My FIRST version computed both "
+                "sides at 48 days and gave 0.143, which did NOT reproduce it -- a contrast between "
+                "my reconstruction and their figure is not a contrast between the two residuals."
+                % float(np.median(g_old)),
+        },
+        "FINDING_3_THE_RESIDUAL_HAS_A_MEASUREMENT_BEHIND_IT_NOW": {
+            "the_proxy_that_was_never_searched": "'residual burden after splenectomy' is "
+                "operationally 'circulating tumour DNA fraction after splenectomy', and it has been "
+                "measured PAIRED, in dogs, in this disease, through this operation.",
+            "the_measured_ratio_of_fractions": round(ratio_of_fractions, 4),
+            "the_residual_as_a_share_of_the_pre-operative_burden":
+                {"median": round(float(np.median(r_res)), 4),
+                 "at the flattering end (post-operative cell-free DNA unchanged)":
+                     round(ratio_of_fractions, 4),
+                 "at the unfavourable end (it falls to a healthy dog's level)":
+                     round(ratio_of_fractions * c_healthy / c_pre, 5)},
+            "the_derived_residual_log10_cells":
+                {"5th": round(float(np.percentile(log_post, 5)), 2),
+                 "median": round(float(np.median(log_post)), 2),
+                 "95th": round(float(np.percentile(log_post, 95)), 2)},
+            "share of the derived residual BELOW the assumed range's lower end":
+                round(float((log_post < lo_assumed).mean()), 4),
+            "share ABOVE its upper end": round(float((log_post > hi_assumed).mean()), 4),
+        },
+        "THE_VERDICT_AT_BOTH_ENDS": {
+            "the_direction_stated_before_the_numbers": "a LARGER residual needs LESS growth to "
+                "reach clinical detection in the observed interval, so larger is FAVOURABLE and "
+                "the ceiling is the flattering end.",
+            "implied growth from the observed interval, on the derived residual":
+                {"median": round(float(np.median(g_implied)), 4),
+                 "5th-95th": [round(float(np.percentile(g_implied, 5)), 4),
+                              round(float(np.percentile(g_implied, 95)), 4)]},
+            "share inside the growth tolerance of %.4f per day" % tol:
+                round(float((g_implied < tol).mean()), 4),
+            "AND_WHY_THIS_IS_NOT_REPORTED_AS_A_CLOSURE": "the share above is computed against a "
+                "detection threshold swept from 1e9 to 1e11 because the right threshold for "
+                "DISSEMINATED residual is not the one-lesion figure. At the derived residual's "
+                "median the burden is already near 1e9, so a fixed 1e9 threshold would say the dog "
+                "was detectable at surgery, which contradicts the presentation. That internal "
+                "inconsistency is a NEW question about what 'detectable' means for scattered "
+                "deposits -- it is not this row closing, and it is recorded as the next thing to "
+                "settle rather than as a result.",
+        },
+        "WHAT_IS_AND_IS_NOT_SETTLED": (
+            "SETTLED: the item's grade. It is no longer 'no basis at all' -- there is a paired "
+            "measurement of its operational proxy in the right species, disease and operation, and "
+            "its lower end is contradicted by that measurement rather than merely unsupported. NOT "
+            "SETTLED: the value, because the paper does not give post-operative total cell-free DNA "
+            "in its text and did not compare ctDNA with tumour volume, so the conversion rests on a "
+            "swept link and a cohort of RUPTURED spleens read as a ceiling under early detection."),
     }

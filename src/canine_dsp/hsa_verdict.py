@@ -496,6 +496,49 @@ def verdict(n: int = 4000, seed: int = 41, robustness: bool = False) -> dict:
     _fwd["the_row_still_has_one_closer"] = \
         _p63["THE_HONEST_STATE_OF_THE_ROW"]["closers_with_a_measurement_behind_them"]
 
+    # P64: the dominant unknown DERIVED rather than swept. P61's rho prior was an inference INTO
+    # the compartment pair from a five-patient concentration ratio; the ratio of the two unbound
+    # FRACTIONS has since been found measured in that pair, in humans, for four molecules at once.
+    # A measurement in the compartment pair outranks an inference into it, so P61's band is
+    # SUPERSEDED as a prior on rho -- and it is kept in the store beside this one, because deleting
+    # it would remove the comparison that shows what the derivation changed.
+    _p64 = P.p64_the_binding_ratio_derived_rather_than_swept()
+    _fwd["the_binding_residual_verdict_at_both_ends"]["SUPERSEDED_BY_P64"] = (
+        "this row was computed on a prior whose lower end carried the between-patient spread of a "
+        "concentration ratio. Read the derived verdict below for the row's state.")
+    _fwd["the_binding_ratio_DERIVED"] = {
+        "the_failure_region": _p64["THE_FAILURE_REGION, EXACTLY"]["in words"],
+        "do_the_ends_agree": _p64["THE_DERIVED_PRIOR"]["DO_THE_ENDS_AGREE"],
+        "share_failing_under_the_derived_prior":
+            _p64["THE_DERIVED_PRIOR"]["share failing under the derived prior"],
+        "share_failing_under_the_prior_it_supersedes":
+            _p64["THE_PRIOR_IT_SUPERSEDES, AND WHY"]["share failing"],
+        "the_answer": _p64["THE_ANSWER_TO_THE_QUESTION_ASKED"],
+        "what_is_NOT_claimed": _p64["THE_PRIOR_IT_SUPERSEDES, AND WHY"]["what_is_NOT_claimed"],
+    }
+    # P65: the one candidate second closer, scored. It does NOT become a closer; what changes is
+    # that it stops being graded against the FIRST candidate's inequality.
+    _p65 = P.p65_the_second_closer_scored()
+    _fwd["the_second_closer_scored"] = {
+        "verdict": _p65["THE_VERDICT_ON_THE_SECOND_CLOSER"],
+        "its_own_delivery_requirement":
+            _p65["REQUIREMENT_1_DELIVERY, AS AN INEQUALITY"]["the_correction_to_P60"][
+                "its_own_requirement"],
+        "the_requirement_it_had_been_graded_against":
+            _p65["REQUIREMENT_1_DELIVERY, AS AN INEQUALITY"]["the_correction_to_P60"][
+                "what_P60_required_of_it"],
+        "its_dominant_unknown":
+            _p65["REQUIREMENT_1_DELIVERY, AS AN INEQUALITY"]["the_dominant_unknown"],
+        "the_retention_route_is_closed_by_proof":
+            _p65["REQUIREMENT_2_THE_RETENTION_ROUTE_IS_CLOSED_BY_PROOF"]["the_consequence"],
+        "harm_charged_to_marrow_not_the_mechanism":
+            {k: v["share inside the 0.33 gate on marrow alone"] for k, v in
+             _p65["REQUIREMENT_3_ITS_BINDING_ORGAN_DIFFERS_FROM_THE_FIRST_CANDIDATE'S"][
+                 "charged_to_the_organ_and_not_the_mechanism"].items()},
+        "and_the_row_still_has_one_closer":
+            _p65["WHAT_THIS_DOES_AND_DOES_NOT_DO_TO_THE_ROW"],
+    }
+
     # THE GATE MUST REACH THE VERDICT, OR IT IS THE DEFECT IT EXISTS TO STOP. The uncalled-function
     # guard caught this: the gate was written, tested, and called by nothing in the computation
     # path -- a function that grades what may be reported, which no report read. Wired here rather
@@ -898,7 +941,39 @@ STORED["forward_track_for_the_brain_row"] = {
         "the ends disagree": True,
         "share failing under the admissible prior": {
             "R_mech at its maximum": 0.2135, "R_mech at its median": 0.2556}},
-    "the_binding_residual_failure_region": "rho = fu_normal/fu_tumour < 0.3076",
+    "the_binding_residual_failure_region": "rho = fu_tumour/fu_normal < 0.3076",
+    # P64. The dominant unknown DERIVED. These two rows are kept together on purpose: the second
+    # is what the indirect route gave, and deleting it would remove the comparison that shows what
+    # the derivation changed.
+    "the_binding_ratio_DERIVED": {
+        "the_failure_region": "the row fails only if the tumour binds the drug MORE AVIDLY than "
+                              "normal brain by more than 2.94-fold.",
+        "do_the_ends_agree": True,
+        "share_failing_under_the_derived_prior": {"R_mech at its maximum": 0.0,
+                                                  "R_mech at its median": 0.0},
+        "share_failing_under_the_prior_it_supersedes": {"R_mech at its maximum": 0.2146,
+                                                        "R_mech at its median": 0.257},
+    },
+    # P65. The one candidate second closer, scored against ITS OWN inequality.
+    "the_second_closer_scored": {
+        "its_own_delivery_requirement": {
+            "at its sensitisation maximum 1.40": "Kp,uu <= 0.3558",
+            "at its sensitisation median 1.20": "Kp,uu <= 0.1552",
+            "at its sensitisation floor 1.00": "Kp,uu <= 0.0867 -- and at a sensitisation of "
+                "exactly 1.0 there is no mechanism differential at all, so delivery alone must "
+                "carry the whole of R*.",
+        },
+        "the_requirement_it_had_been_graded_against": "Kp,uu <= 0.1663 (R_mech max) / 0.1155 "
+                                                     "(median).",
+        "its_dominant_unknown": "Kp,uu (log)",
+        "harm_charged_to_marrow_not_the_mechanism": {
+            "dose 1 of the maximum tolerated": 0.0,
+            "dose 0.8 of the maximum tolerated": 0.292,
+            "dose 0.6 of the maximum tolerated": 0.929,
+            "dose 0.5 of the maximum tolerated": 0.996,
+            "dose 0.4 of the maximum tolerated": 1.0,
+        },
+    },
     "the_row_still_has_one_closer": 1,
     "the_gut_charge_anchored_to_the_combination_rather_than_the_class": {
         "dose 1.00 of MTD, class assumption at monotherapy MTD": 0.7304,

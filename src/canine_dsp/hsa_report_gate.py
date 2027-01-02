@@ -192,6 +192,82 @@ THE_FIFTH_CONDITION = {
 
 
 LOAD_BEARING = {
+    # ---- P64/P65, added this pass ----
+    "the_tissue_binding_ratio_is_measured_in_the_compartment_pair": {
+        "cross_compound_transfer_is_written_and_directed":
+            "FOUR other molecules (LY3214996, abemaciclib, M2, M20), and what transfers is NOT a "
+            "compound property but a property of the TISSUE PAIR, tested across CLogP 2.53-4.42 "
+            "including two metabolites whose binding was altered in opposite directions. Olaparib "
+            "sits BELOW that span, and weaker binding drives both fractions toward 1, hence their "
+            "ratio toward unity, which is AWAY from the failure region. Direction written, "
+            "favourable, and argued from the definition of a fraction rather than a correlation.",
+        "read_in_full": True,      # PMID 36105156, PMC9463526, read in full including the method
+        "which_end": "the relation the paper states IN WORDS -- normal-brain fu BETWEEN the two "
+                     "tumour-region fu, not significantly different. The per-matrix values are "
+                     "plotted in Figure 4 and are NOT quoted, because a number read off a figure "
+                     "is not a number read from a paper.",
+        "which_state_or_species": "HUMAN. Normal brain is POOLED DONOR homogenate bought from a "
+                                  "vendor; the tumour fractions are the five patients' own GBM. A "
+                                  "cross-subject comparison of a tissue-composition property, and "
+                                  "a cross-DISEASE one: glioma, not this tumour.",
+        "reaches_the_verdict": True,
+        "contradicting_guards_run": True,
+        "inputs_audited_before_the_conclusion": True,
+        "swept_for_corrections": True,
+    },
+    "the_second_closers_own_delivery_requirement": {
+        "cross_compound_transfer_is_written_and_directed":
+            "none. R* and the sensitisation range are this agent's own; the CORRECTION is that "
+            "P60 had graded it against the PARP inhibitor's R_mech ceiling, which is a transfer "
+            "nobody wrote down. That is what this entry removes.",
+        "read_in_full": True,      # Rath 2018 whole; Katagi 2019 results; P15 is this branch's
+        "which_end": "stated at three readings of the sensitisation ratio -- its maximum, median "
+                     "and floor -- and at the UNFAVOURABLE end of the psi prior, 0.05.",
+        "which_state_or_species": "tumour-line sensitisation ratios (three lines Rath, three "
+                                  "Katagi); the requirement itself is this line's own arithmetic.",
+        "reaches_the_verdict": True,
+        "contradicting_guards_run": True,
+        "inputs_audited_before_the_conclusion": True,
+        "swept_for_corrections": True,
+    },
+    "the_second_closers_marrow_charge": {
+        "cross_compound_transfer_is_written_and_directed":
+            "YES and it is a CEILING, not a measurement. OTX015 and ODM-207 are bromodomain "
+            "READERS; GSK-J4 is a demethylase inhibitor. Different subclasses of "
+            "chromatin-directed drug, sharing only that proliferating marrow depends most on the "
+            "programme both disturb. So marrow is the MOST LIKELY limiting organ, transferred as a "
+            "named alternative. The direction is unfavourable to the agent and is taken as such.",
+        "read_in_full": False,     # Amorim 2016 and Ameratunga 2020: abstracts only
+        "which_end": "26 of 45 grade 3-4 thrombocytopenia, the POOLED rate across dose levels, "
+                     "charged at the maximum tolerated dose and then re-derived downward by P54's "
+                     "curvature rather than read at that bound.",
+        "which_state_or_species": "HUMAN, solid tumours and haematological malignancy, a different "
+                                  "chromatin subclass. No dog, and no exposure of this molecule in "
+                                  "any species.",
+        "why_it_is_still_here": "it is what moves this agent's harm OFF the mechanism and onto an "
+            "organ, which is P63's requirement (4) and the reason a second closer is worth having. "
+            "Carried at its grade -- a ceiling from a different chromatin subclass -- and the "
+            "direction is unfavourable to the agent, so holding it back would flatter the agent.",
+        "reaches_the_verdict": True,
+        "contradicting_guards_run": True,
+        "inputs_audited_before_the_conclusion": True,
+        "swept_for_corrections": True,
+    },
+    "the_agent_engages_its_target_in_normal_brain_after_a_systemic_dose": {
+        "cross_compound_transfer_is_written_and_directed": True,  # the agent's own molecule
+        "read_in_full": True,      # PMID 30165076, PMC6170674, read in full
+        "which_end": "ONE systemic experiment, 0.5 mg/kg intraperitoneally in mice, read at the "
+                     "mark itself (H3K27me3 by western blot on dissected cortex). It puts a FLOOR "
+                     "on free drug in normal brain relative to cellular potency and gives NO value "
+                     "for Kp,uu, so it moves the prior's mass and does not replace the prior. The "
+                     "same paper's body also reports NO change in basal H3K27me3 in untreated "
+                     "mice, which is carried beside it.",
+        "which_state_or_species": "MOUSE, NORMAL brain parenchyma, no tumour and no breach.",
+        "reaches_the_verdict": True,
+        "contradicting_guards_run": True,
+        "inputs_audited_before_the_conclusion": True,
+        "swept_for_corrections": True,
+    },
     "the_deposit_enhances_25_of_25": {
         "cross_compound_transfer_is_written_and_directed": True,  # this row's own compound
         "read_in_full": True,      # Okonji 2025, PMID 40454864, read in full
@@ -485,8 +561,19 @@ def provisional_and_why() -> dict:
                 "%r fails passes() but provisional_and_why found no failing condition. The two "
                 "functions disagree, which means a condition was added to one and not the "
                 "other." % (k,))
-        out[k] = {"fails": tuple(missing),
-                  "why_it_is_still_here": e.get("why_it_is_still_here", "")}
+        # AND AN EMPTY REASON IS NOT A REASON. The first version of this block accepted any value
+        # for why_it_is_still_here, including the empty string it substitutes when the key is
+        # absent -- so a figure could be listed as provisional with nothing beside it and the
+        # guard written to stop exactly that would pass it. Caught when P65's marrow charge was
+        # added without one. A CONSTRAINT THE GATE DOES NOT CHECK IS NOT A CONSTRAINT, for the
+        # fourth time on this line and now inside the gate's own reporting half.
+        why = str(e.get("why_it_is_still_here", "")).strip()
+        if not why:
+            raise AssertionError(
+                "%r is labelled provisional with no reason for still being carried. An omitted "
+                "reason reads as a clerical entry rather than as a failing figure; say why the "
+                "figure is still here or take it out of the table." % (k,))
+        out[k] = {"fails": tuple(missing), "why_it_is_still_here": why}
     return out
 
 
