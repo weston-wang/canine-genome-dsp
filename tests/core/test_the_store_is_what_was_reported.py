@@ -2739,3 +2739,90 @@ def test_each_carrier_parameter_has_a_value_to_reach_and_the_honest_word_is_targ
         "WHETHER_ANY_DEMONSTRATED_FORMULATION_REACHES_IT"]
     assert "IT IS A TARGET" in out[
         "*** SO THE CARRIER IS A TARGET AND NOT YET A CANDIDATE, AND THAT IS THE HONEST WORD ***"]
+
+
+def test_the_function_at_arrival_threshold_is_recomputed_and_stated_as_a_bar():
+    """The row's last unknown must be a threshold anyone can test, not a prior anyone can tune."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    from canine_dsp.core import radiation_depth as rd
+    out = thm.what_loss_of_function_at_arrival_would_break_the_door()
+    lo_needed, hi_needed = out["retained_fraction_needed"]
+    door = thm.the_consolidation_door_and_what_fits_through_it()
+    ratio = door["effector_to_target_at_the_unfavourable_corner"]
+    k = rd.GROWTH_PER_DAY + thm.WORST_CASE_FIELD_RESIDUAL_LOGS * rd.LN10 / min(
+        thm.ENGRAFTED_PERSISTENCE_DAYS)
+    expected = (1.0 - 10.0 ** (-k)) / ratio / thm.SERIAL_KILLING_TARGETS_PER_EFFECTOR_PER_DAY[0]
+    assert abs(lo_needed - expected) < 1e-12, (
+        "the bar must be recomputed from the persistence, the residual and the measured serial "
+        "killing, so that moving any of them moves the bar")
+    assert hi_needed < lo_needed
+    assert lo_needed < 0.05, (
+        "if the retained fraction needed ever rises above a twentieth the row stops being decided by "
+        "a large bar and must be re-argued rather than re-quoted")
+    assert "THRESHOLD, not an estimate" in out["not_claimed"], (
+        "putting a prior on this quantity would turn a bar anyone can test into a share of a guess")
+
+
+def test_the_suppression_evidence_is_labelled_phenotype_not_function():
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    from canine_dsp.core import before_it_is_reported as bir
+    out = thm.what_loss_of_function_at_arrival_would_break_the_door()
+    key = "*** AND WHAT IS MEASURED IS A PHENOTYPE, NOT A FUNCTION, WHICH IS WHY NO FOLD EXISTS ***"
+    assert "NOBODY MEASURED KILLING BY THOSE CELLS" in out[key]
+    prov = bir.provenance_of("the suppression at the site is a phenotype not a function")
+    assert prov.how_far_it_was_read in bir.DEPTHS_THAT_PASS
+    assert "NOT A RATE" in prov.which_end_of_its_range, (
+        "a receptor-level comparison has no end of a range to be read at, and saying so is what "
+        "stops it being quoted as a magnitude later")
+    assert "without tumour" in prov.which_state_it_was_measured_in.lower(), (
+        "the load-bearing half is the normal-brain panel, because that is what makes the "
+        "suppression a property of the compartment rather than of the tumour")
+
+
+def test_the_retained_function_bound_is_labelled_a_transfer_and_read_at_the_control_arm():
+    """The favourable reading of this paper is its effect size; the useful reading is its control."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    from canine_dsp.core import before_it_is_reported as bir
+    out = thm.what_loss_of_function_at_arrival_would_break_the_door()
+    bound = out["*** AND THE RETAINED FRACTION IS BOUNDED BY A MEASUREMENT AFTER ALL, TWO ORDERS "
+                "FROM THE THRESHOLD ***"]
+    assert "22 per cent" in bound and "before it was lifted" in bound.lower(), (
+        "the control arm is the figure that bears on this row; quoting only the relief would make a "
+        "two-fold effect look like the answer to a 41-fold question")
+    transfer = out["THE_TRANSFER_IN_THAT_BOUND, STATED BECAUSE IT IS THE WHOLE OF ITS WEAKNESS"]
+    assert "CEILING" in transfer and "refused as a value" in transfer
+    assert "not brain" in transfer.lower()
+    prov = bir.provenance_of("the cost of one inhibitory pathway to a tumour-resident effector")
+    assert prov.how_far_it_was_read is bir.HowFarItWasRead.FULL_TEXT_BY_KEYWORD, (
+        "read at its results rather than whole; recording the weaker kind is the point of the grades")
+
+
+def test_the_repair_for_function_at_arrival_is_two_agents_and_carries_its_charge():
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    out = thm.what_loss_of_function_at_arrival_would_break_the_door()
+    repair = out["*** THE REPAIR IS NAMED, IT IS DEMONSTRATED IN THIS SPECIES, AND IT IS THE SAME "
+                 "STRUCTURE THAT VINDICATED THE RNA PARTICLE ***"]
+    counter = out["*** THE HONEST COUNTERWEIGHT, AND IT MAKES THIS A TWO-AGENT REPAIR RATHER THAN "
+                  "ONE ***"]
+    assert "WITHOUT EXPANDING REGULATORY T CELLS" in repair
+    assert "BLOCKING ANTIBODY" in counter and "not IL-15 alone" in counter, (
+        "the same paper that supplies the cytokine shows it raising an inhibitory receptor; "
+        "reporting the cytokine alone would be taking the flattering half")
+    charge = out["THE_CHARGE, WHICH RUNS AGAINST THE ROUTE AND ONTO THE AXIS I JUST SAID NOTHING "
+                 "CARRIED"]
+    assert "not netted into it" in charge and "CNS_LOCAL" in charge, (
+        "the repair adds to the one charge the ledger cannot express, which runs against the route "
+        "and must not be left out of the same breath as the repair")
+
+
+def test_the_function_at_arrival_work_does_not_close_the_row_or_move_a_count():
+    """The whole stretch must leave the row open, since nothing measured killing in brain tissue."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    rows = thm.WHY_EACH_UNCLOSED_ROW_IS_UNCLOSED
+    assert rows["brain tissue, on a consolidation by a living effector"] == "OPEN, BY HOST BIOLOGY"
+    out = thm.what_loss_of_function_at_arrival_would_break_the_door()
+    verdict = out["*** THE VERDICT, UNCHANGED IN CATEGORY AND CHANGED IN WHAT IT ASKS FOR ***"]
+    assert "IS NOT A CLOSURE" in verdict
+    assert "NOTHING HAS MEASURED KILLING INSIDE BRAIN TISSUE IN ANY SPECIES" in verdict, (
+        "that sentence is what keeps the row open; if it goes, the row was closed on a transfer")
+    assert "No rate is entered and no count moves" in out["not_claimed"]

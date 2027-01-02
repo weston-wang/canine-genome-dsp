@@ -291,6 +291,46 @@ THE_FIGURES_REPORTED_TONIGHT = {
                 "quoted"),
         guards_have_been_run=True,
     ),
+    "the suppression at the site is a phenotype not a function": Provenance(
+        figure="tumour-resident effectors in human brain tumours carry REDUCED surface NKp30, NKG2D, "
+               "DNAM-1, CD2 and tetherin and RAISED CD9, against matched blood; and several of these "
+               "suppressive pathways are constitutive in non-tumour-bearing brain",
+        source="PubMed 31784984, DOI 10.1111/cei.13403, PMC7066386",
+        how_far_it_was_read=HowFarItWasRead.FULL_TEXT_WHOLE,
+        which_end_of_its_range=(
+            "NEITHER END, BECAUSE IT IS NOT A RATE. It is a set of receptor-level comparisons with no "
+            "killing measured by those cells, which is exactly why this row has a threshold and no "
+            "estimate. Reporting it as a magnitude would be the error."),
+        which_state_it_was_measured_in=(
+            "HUMAN, resected glioblastoma tissue against matched peripheral blood, flow cytometry on "
+            "freshly dissociated tumour. The load-bearing half for this line is the NORMAL-BRAIN "
+            "panel: resident macrophages in tissue WITHOUT tumour express the checkpoint molecules, "
+            "their ligands and the suppressive cytokines, so the state that matters is the healthy "
+            "compartment and not the tumour bulk."),
+        read_from_the_store_by="what_loss_of_function_at_arrival_would_break_the_door",
+        guards=("test_the_function_at_arrival_threshold_is_recomputed_and_stated_as_a_bar",
+                "test_the_suppression_evidence_is_labelled_phenotype_not_function"),
+        guards_have_been_run=True,
+    ),
+    "the cost of one inhibitory pathway to a tumour-resident effector": Provenance(
+        figure="43% +/- 1.0 of targets killed with the receptor blocked against 22% +/- 2.6 without, "
+               "at 10:1 over four hours by effectors freshly taken from resected tumour (p=0.002); "
+               "degranulation 42->58% and 30->45% on two target lines",
+        source="PubMed 33158916, DOI 10.1136/jitc-2020-001355, PMC7651745",
+        how_far_it_was_read=HowFarItWasRead.FULL_TEXT_BY_KEYWORD,
+        which_end_of_its_range=(
+            "BOTH, AND THE READING THAT MATTERS IS THE CONTROL ARM RATHER THAN THE EFFECT. The "
+            "relief is about two-fold; the figure this row needs is that the UNRELIEVED cells were "
+            "already killing 22 per cent, so suppression had not taken their function away."),
+        which_state_it_was_measured_in=(
+            "HUMAN AND CANINE soft-tissue sarcoma, effectors taken from freshly resected tumour and "
+            "from dogs on inhaled IL-15. NOT BRAIN -- so it bounds suppression BY A TUMOUR and not "
+            "by this organ, whose suppression is constitutive, and the organ is the harder case. "
+            "Admitted as a CEILING on how much function suppression takes, refused as a value."),
+        read_from_the_store_by="what_loss_of_function_at_arrival_would_break_the_door",
+        guards=("test_the_retained_function_bound_is_labelled_a_transfer_and_read_at_the_control_arm",),
+        guards_have_been_run=True,
+    ),
     "the platelet clearance mechanism": Provenance(
         figure="platelet loss is an apoptosis-like change distinct from activation, causing "
                "clearance by the reticuloendothelial system, primarily the liver",
@@ -447,6 +487,12 @@ CONCLUSIONS_REGRADED_TONIGHT = {
 #: correction for one paper below, so the field exists here. Neither session's tooling bounds the
 #: other's, and the weaker claim is the one to carry.
 CORRECTIONS_SWEEP = {
+    # Swept 2027-01-02 with the function-at-arrival work. A null bounds nothing: see the grade note
+    # below. The canine cytokine paper (34103211) has no PMC id and is registered nowhere, because
+    # nothing is reported from it beyond a direction already stated in its own abstract.
+    "31784984": None,
+    "33158916": None,
+    "35680383": None,
     "16126736": None,
     "25711602": None,
     "11275358": None,
@@ -553,6 +599,16 @@ WHETHER_EACH_PASSING_FIGURE_HAS_PER_CASE_DATA_TO_READ = {
         "COHORT MEANS, exactly the shape a deposited table can disagree with, and it is the one "
         "number two rows turn on. The summary DOES carry its own 95% intervals, which is more than "
         "the spleen line's anchor had, but the per-case values are still unread. ***",
+    "the suppression at the site is a phenotype not a function":
+        "NO DEPOSIT FOUND, and the defect this check is for cannot occur here: the figure is a set "
+        "of paired receptor-level comparisons rather than a summary statistic over a cohort, so "
+        "there is no second column to be the wrong one of. Swept, not cleared.",
+    "the cost of one inhibitory pathway to a tumour-resident effector":
+        "NO DEPOSIT FOUND, AND THIS ONE DOES FIT THE SHAPE -- a pair of cohort means with standard "
+        "errors, from three surgical specimens, which is exactly what a deposited per-case table "
+        "can disagree with. The paper states replicate counts per patient in its figure legends and "
+        "deposits no per-case values reachable here. SWEPT, NOT CLEARED, and it is the weaker of "
+        "the two new figures for that reason as well as for being a cross-compartment transfer.",
     "the half-life theorem": "DERIVED HERE. No external figure to check.",
     "the engulfment agent's depletion share": "DERIVED HERE, a labelled class transfer, swept.",
     "the twelve per cent factor": "DERIVED HERE from two stored figures, both registered above.",

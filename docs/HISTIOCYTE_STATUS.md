@@ -10573,3 +10573,63 @@ the problem — carriers of this class release a fifth to three fifths of a lipo
 for a molecule of this lipophilicity straddles what is needed. So it has a threshold, a unit, and a
 measurement anyone can make in brain homogenate without a dog — **and no demonstration. It is a target,
 not a candidate**, and it fails the budget check regardless.
+
+## 2027-01-02 LATER — FUNCTION AT ARRIVAL TURNED INTO A THRESHOLD, AND IT IS A LARGE ONE
+
+The consolidation route's verdict was OPEN, BY HOST BIOLOGY on whether an effector that has arrived in
+brain tissue still works. That named a quantity without bounding it, which is not a stopping point on
+this line.
+
+**The threshold.** Let the retained fraction be what a delivered effector kills in suppressed brain
+tissue as a share of what the same cell kills unsuppressed. At the unfavourable corner of every other
+prior at once the route survives any suppression leaving more than **2.4 per cent** of measured per-cell
+killing intact (0.61 per cent against the top of the measured rate). **Suppression must cost more than
+41-fold to break this row.** That is the verdict; a share of a prior would not have been, and this
+function deliberately puts no prior on the quantity.
+
+**What is measured is a phenotype, not a function.** PubMed 31784984,
+[DOI](https://doi.org/10.1111/cei.13403), read in full: tumour-resident effectors in human brain tumours
+show reduced surface NKp30, NKG2D, DNAM-1, CD2 and tetherin with CD9 raised, against matched blood.
+Nobody measured killing by those cells. So the literature gives a direction and no magnitude.
+
+**Why it is host biology and not a tumour measurement.** The same paper reports these pathways
+constitutive in non-tumour-bearing brain — resident macrophages in healthy tissue express the checkpoint
+molecules, their ligands and the suppressive cytokines, where they exist to stop inflammation damaging
+neurons. **The suppression is a property of the compartment, not of the tumour bulk**, so a clearing
+course that removes the bulk leaves it in place, and debulking buys nothing here.
+
+**And the retained fraction is bounded after all, two orders from the threshold.** PubMed 33158916,
+[DOI](https://doi.org/10.1136/jitc-2020-001355), read at its results: effectors taken fresh from
+resected human tumour killed **22% ± 2.6 of targets in four hours at 10:1 in the control condition**,
+rising to 43% ± 1.0 with one inhibitory receptor blocked (p=0.002). So the measured cost of that pathway
+is about **two-fold, and the suppressed cells were killing before it was lifted at all.** Against a
+41-fold bar that is more than an order of magnitude of room, and it is the first figure on this row that
+speaks to function rather than phenotype. **The transfer is the whole of its weakness**: soft-tissue
+sarcoma, not brain, so it bounds suppression by a tumour and not by this organ, and the organ is the
+harder case. Admitted as a ceiling, refused as a value.
+
+**The repair is named and demonstrated in this species.** The suppression acts by stripping activating
+receptors; recombinant canine IL-15 in healthy dogs at 20 µg/kg daily for eight days raises exactly
+those receptors with perforin and granzyme B, and expands cytotoxic effectors **without expanding
+regulatory T cells**, which is the other half of the named corner (PubMed 34103211,
+[DOI](https://doi.org/10.1016/j.cyto.2021.155599)). Third time on this line that a candidate survives
+because it does not take the step that failed. Corroborated by outcome rather than phenotype: in 21 dogs
+on inhaled IL-15, peak cytotoxicity of their own effectors rose and correlated with survival (PubMed
+35680383, [DOI](https://doi.org/10.1136/jitc-2022-004493)).
+
+**The counterweight, which makes it a two-agent repair.** The same cytokine raises TIGIT in dog and human
+tumour-infiltrating effectors, and dogs on inhaled IL-15 upregulated it in vivo; what restored killing ex
+vivo was IL-15 **plus** a blocking antibody, not IL-15 alone. Both halves have canine evidence.
+
+**The charge, which runs against the route.** Inhaled IL-15 has a dog MTD with two dose-limiting events
+above it, and its harm is cytokine-mediated and immune — the same family as the uncharged CNS_LOCAL
+oedema term this route already carries. The repair adds to the one charge the ledger cannot express.
+
+**Verdict: OPEN, BY HOST BIOLOGY, still.** What keeps it open is that nothing has measured killing inside
+brain tissue in any species. A threshold, a ceiling two orders away from it and a candidate repair is not
+a closure — and it is not the blank it replaced. No rate entered, no count moved.
+
+Languages: English throughout. The canine cytokine work is Korean in origin (Kongju National University)
+and the brain-tumour immunosuppression reviews Chinese, both published in English; a CJK-character query
+is not counted as a non-English search here, because this session's index silently drops those
+characters.

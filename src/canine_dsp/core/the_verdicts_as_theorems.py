@@ -6128,3 +6128,127 @@ def what_each_carrier_parameter_must_reach() -> dict:
             "TARGET. And because it fails the budget check while the spine is in the field, even "
             "reaching the threshold would not make it a second closer by itself."),
     }
+
+def what_loss_of_function_at_arrival_would_break_the_door() -> dict:
+    """The door's last question, turned from a blank into a threshold and then searched.
+
+    Asked because "function at arrival is not established" names a quantity without bounding it, and
+    this line does not stop at naming the experiment.
+    """
+    from . import radiation_depth as rd
+
+    derived = the_realised_fraction_derived_here_rather_than_borrowed()
+    door = the_consolidation_door_and_what_fits_through_it()
+    worst_ratio = door["effector_to_target_at_the_unfavourable_corner"]
+    g = rd.GROWTH_PER_DAY
+    k = g + WORST_CASE_FIELD_RESIDUAL_LOGS * rd.LN10 / min(ENGRAFTED_PERSISTENCE_DAYS)
+    required_per_effector = (1.0 - 10.0 ** (-k)) / worst_ratio
+    lo, hi = SERIAL_KILLING_TARGETS_PER_EFFECTOR_PER_DAY
+    retention_needed = (required_per_effector / lo, required_per_effector / hi)
+    return {
+        "THE_QUANTITY_AND_ITS_THRESHOLD": (
+            f"Let the retained fraction be what a delivered effector still kills in suppressed brain "
+            f"tissue as a share of what the same cell kills unsuppressed. The door closes iff that "
+            f"fraction is at least {required_per_effector:.4f} kills per day divided by the measured "
+            f"rate -- so AT THE UNFAVOURABLE CORNER OF EVERY OTHER PRIOR AT ONCE the route survives "
+            f"any suppression leaving more than {100 * retention_needed[0]:.1f} PER CENT of measured "
+            f"per-cell killing intact, and {100 * retention_needed[1]:.2f} per cent against the top "
+            f"of the measured rate. EQUIVALENTLY, SUPPRESSION MUST COST MORE THAN "
+            f"{1.0 / retention_needed[0]:.0f}-FOLD TO BREAK THIS ROW. A bar of that size is the "
+            f"verdict; a share of a prior would not have been."),
+        "retained_fraction_needed": retention_needed,
+        "*** AND WHAT IS MEASURED IS A PHENOTYPE, NOT A FUNCTION, WHICH IS WHY NO FOLD EXISTS ***": (
+            "PubMed 31784984, DOI 10.1111/cei.13403, read in full: tumour-resident effectors in human "
+            "brain tumours show REDUCED SURFACE EXPRESSION of three tumour-sensing activating "
+            "receptors and of two adhesion molecules, with a marker of the suppressive cytokine "
+            "RAISED -- partial reductions in receptor level, measured by flow cytometry. NOBODY "
+            "MEASURED KILLING BY THOSE CELLS. So the literature supplies a DIRECTION and no "
+            f"magnitude, and the row turns on whether that direction reaches "
+            f"{1.0 / retention_needed[0]:.0f}-fold, which nothing in it addresses."),
+        "WHAT_RUNS_FOR_THE_ROW_IN_THE_SAME_PAPER": (
+            "Every ligand the killing needs is present on the target: the activating-receptor "
+            "ligands and both adhesion ligands required for cytotoxicity were found on the tumour "
+            "cell surface. And in the same study activated effectors killed the tumour cells IN "
+            "PREFERENCE TO NORMAL NEURAL PROGENITORS from a mixed population -- selectivity at the "
+            "site, not merely potency. HELD TO WHAT IT IS: that assay ran for five hours with no "
+            "suppressive milieu in it, so it bounds CAPACITY, which this row already has in "
+            "abundance, and says nothing about function at arrival. Reading it as the answer would "
+            "be this line's own wrong-state defect."),
+        "*** WHY THE COURSE AND THE FIELD DO NOT REMOVE THE SUPPRESSION, WHICH IS WHAT MAKES IT HOST "
+        "BIOLOGY ***": (
+            "The same paper reports that several of these pathways are CONSTITUTIVE IN "
+            "NON-TUMOUR-BEARING BRAIN -- the resident macrophage expresses the checkpoint molecules, "
+            "their ligands and the suppressive cytokines in healthy tissue, where they exist to stop "
+            "inflammation damaging neurons. SO THE SUPPRESSION IS A PROPERTY OF THE COMPARTMENT AND "
+            "NOT OF THE TUMOUR BULK, and a clearing course that removes the bulk leaves it in place. "
+            "That is the difference between a row waiting on a tumour measurement and a row decided "
+            "by the host, and it is why debulking buys nothing here."),
+        "*** THE REPAIR IS NAMED, IT IS DEMONSTRATED IN THIS SPECIES, AND IT IS THE SAME STRUCTURE "
+        "THAT VINDICATED THE RNA PARTICLE ***": (
+            "The suppression acts by STRIPPING ACTIVATING RECEPTORS. Recombinant CANINE IL-15, given "
+            "to healthy dogs at 20 ug/kg daily for eight days, RAISES EXACTLY THOSE RECEPTORS -- "
+            "NKG2D and NKp30 among them, with perforin and granzyme B -- and expands cytotoxic "
+            "effectors WITHOUT EXPANDING REGULATORY T CELLS, which is the other half of the named "
+            "corner (PubMed 34103211, DOI 10.1016/j.cyto.2021.155599). THE STEP THAT IS SUPPRESSED IS "
+            "THE STEP THIS AGENT ACTS ON, which is the third time on this line that a candidate "
+            "survives because it does not take the step that failed. Corroborated by outcome rather "
+            "than by phenotype alone: in 21 dogs given inhaled IL-15 for metastatic disease, peak "
+            "cytotoxicity of their own blood effectors against canine targets ROSE SIGNIFICANTLY AND "
+            "CORRELATED WITH SURVIVAL (PubMed 35680383, DOI 10.1136/jitc-2022-004493)."),
+        "*** AND THE RETAINED FRACTION IS BOUNDED BY A MEASUREMENT AFTER ALL, TWO ORDERS FROM THE "
+        "THRESHOLD ***": (
+            "PubMed 33158916, DOI 10.1136/jitc-2020-001355, read at its results: effectors taken "
+            "FRESH FROM RESECTED HUMAN TUMOUR -- cells that had been sitting in a suppressive "
+            "microenvironment -- killed 22 per cent of targets in a four-hour assay at ten to one in "
+            "the control condition, rising to 43 per cent when one inhibitory receptor was blocked "
+            "(p=0.002); degranulation 42 to 58 and 30 to 45 per cent on two target lines. SO THE "
+            "MEASURED COST OF THAT PATHWAY IS ABOUT TWO-FOLD AND THE SUPPRESSED CELLS WERE KILLING "
+            "BEFORE IT WAS LIFTED AT ALL. Against a bar of "
+            + f"{1.0 / retention_needed[0]:.0f}-fold that is more than an order of magnitude of room, "
+            "and it is the first figure on this row that speaks to function rather than phenotype."),
+        "THE_TRANSFER_IN_THAT_BOUND, STATED BECAUSE IT IS THE WHOLE OF ITS WEAKNESS": (
+            "Those tumours were soft-tissue sarcomas, not brain. The specific worry on this row is "
+            "that the brain's suppression is CONSTITUTIVE IN THE HEALTHY COMPARTMENT, which a "
+            "peripheral tumour does not model -- so this bounds suppression BY A TUMOUR and not "
+            "suppression BY THIS ORGAN, and the organ is the harder case. It is a labelled transfer "
+            "across tumour and compartment, admitted as a CEILING on how much function suppression "
+            "takes and refused as a value. What it establishes is the SCALE -- that the relevant "
+            "figures are factors of two, where the row needs a factor of "
+            + f"{1.0 / retention_needed[0]:.0f} to fail."),
+        "*** THE HONEST COUNTERWEIGHT, AND IT MAKES THIS A TWO-AGENT REPAIR RATHER THAN ONE ***": (
+            "The same cytokine RAISES AN INHIBITORY RECEPTOR TOO. In dogs and people with sarcoma, "
+            "tumour-infiltrating effectors carry that receptor far above their blood counterparts, "
+            "IL-15 pushes it higher, and dogs on inhaled IL-15 upregulated it in vivo; what restored "
+            "killing ex vivo was IL-15 PLUS A BLOCKING ANTIBODY AGAINST IT, not IL-15 alone (PubMed "
+            "33158916, DOI 10.1136/jitc-2020-001355). SO THE REPAIR HAS TWO PARTS AND BOTH HAVE "
+            "CANINE EVIDENCE, and reporting the cytokine alone would be taking the flattering half of "
+            "a paper that states both."),
+        "THE_CHARGE, WHICH RUNS AGAINST THE ROUTE AND ONTO THE AXIS I JUST SAID NOTHING CARRIED": (
+            "The cytokine is not free. Inhaled in dogs it has a maximum tolerated dose with two "
+            "dose-limiting events above it; its harm is cytokine-mediated and immune, WHICH IS THE "
+            "SAME FAMILY AS THE UNCHARGED CNS_LOCAL OEDEMA TERM THIS ROUTE ALREADY CARRIES. So the "
+            "repair for function at arrival ADDS to the one charge the ledger cannot express, rather "
+            "than being free of it. Said beside the verdict, not netted into it."),
+        "*** THE VERDICT, UNCHANGED IN CATEGORY AND CHANGED IN WHAT IT ASKS FOR ***": (
+            f"OPEN, BY HOST BIOLOGY, still, AND THE WORD *STILL* IS DOING LESS WORK THAN IT WAS. The row "
+            f"needs suppression to cost more than {1.0 / retention_needed[0]:.0f}-fold to fail; the "
+            f"only figure anywhere that measures killing by effectors out of a suppressive "
+            f"microenvironment puts the cost of one pathway at about two-fold, in another tumour and "
+            f"another compartment; and a two-part repair has canine evidence for each part. WHAT KEEPS "
+            f"IT OPEN IS THAT NOTHING HAS MEASURED KILLING INSIDE BRAIN TISSUE IN ANY SPECIES, and the "
+            f"brain is the compartment whose suppression does not come from the tumour and therefore "
+            f"does not leave with it. A THRESHOLD, A CEILING TWO ORDERS AWAY FROM IT AND A CANDIDATE "
+            f"REPAIR IS NOT A CLOSURE -- AND IT IS NOT THE BLANK IT REPLACED."),
+        "languages": (
+            "English throughout. The canine cytokine work is Korean in origin (Kongju National "
+            "University) and the brain-tumour immunosuppression reviews Chinese, both published in "
+            "English. A CJK-character query is not counted as a non-English search on this line, "
+            "because this session's index silently drops those characters and returns the English "
+            "translation of the query."),
+        "not_claimed": (
+            "No rate is entered and no count moves. Nothing here measures killing by an effector "
+            "inside brain tissue in any species, and the cytokine's receptor effects were measured in "
+            "blood, not in brain. The retained fraction is a THRESHOLD, not an estimate: this "
+            "function puts no prior on it, because a prior would turn a bar anyone can test into a "
+            "share of a guess."),
+    }

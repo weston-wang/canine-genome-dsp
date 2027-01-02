@@ -122,6 +122,7 @@ def _the_two_axes_missed_entirely() -> dict:
     budget = thm.does_the_independence_carry_to_the_toxicity_budget()
     derived = thm.the_realised_fraction_derived_here_rather_than_borrowed()
     target = thm.what_each_carrier_parameter_must_reach()
+    fn = thm.what_loss_of_function_at_arrival_would_break_the_door()
     from . import before_it_is_reported as bir
     gate = bir.the_gate_run_over_everything_standing()
     order = bir.the_order_of_work_checked()
@@ -150,6 +151,28 @@ def _the_two_axes_missed_entirely() -> dict:
             derived["WHAT_THE_ROUTE_THEREFORE_TURNS_ON, AND IT IS NOT POTENCY OR DELIVERY"],
         "the_consolidation_routes_verdict_and_its_sub_kind":
             derived["*** THE VERDICT, AND ITS SUB-KIND IS THE POINT ***"],
+        "what_loss_of_function_at_arrival_would_break_the_door":
+            fn["THE_QUANTITY_AND_ITS_THRESHOLD"],
+        "the_suppression_evidence_is_a_phenotype_not_a_function":
+            fn["*** AND WHAT IS MEASURED IS A PHENOTYPE, NOT A FUNCTION, WHICH IS WHY NO FOLD "
+               "EXISTS ***"],
+        "why_the_course_and_the_field_do_not_remove_the_suppression":
+            fn["*** WHY THE COURSE AND THE FIELD DO NOT REMOVE THE SUPPRESSION, WHICH IS WHAT MAKES "
+               "IT HOST BIOLOGY ***"],
+        "the_retained_function_bound_and_its_transfer":
+            fn["*** AND THE RETAINED FRACTION IS BOUNDED BY A MEASUREMENT AFTER ALL, TWO ORDERS "
+               "FROM THE THRESHOLD ***"],
+        "the_named_repair_for_function_at_arrival":
+            fn["*** THE REPAIR IS NAMED, IT IS DEMONSTRATED IN THIS SPECIES, AND IT IS THE SAME "
+               "STRUCTURE THAT VINDICATED THE RNA PARTICLE ***"],
+        "the_repair_has_two_parts_not_one":
+            fn["*** THE HONEST COUNTERWEIGHT, AND IT MAKES THIS A TWO-AGENT REPAIR RATHER THAN "
+               "ONE ***"],
+        "the_repairs_charge_lands_on_the_uncharged_axis":
+            fn["THE_CHARGE, WHICH RUNS AGAINST THE ROUTE AND ONTO THE AXIS I JUST SAID NOTHING "
+               "CARRIED"],
+        "the_function_at_arrival_verdict":
+            fn["*** THE VERDICT, UNCHANGED IN CATEGORY AND CHANGED IN WHAT IT ASKS FOR ***"],
         "what_each_carrier_parameter_must_reach":
             target["*** WHAT EACH PARAMETER MUST REACH, STATED AS A VALUE ***"],
         "whether_any_demonstrated_formulation_reaches_it":
