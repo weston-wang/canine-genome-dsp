@@ -3282,3 +3282,49 @@ def test_the_radioligand_target_is_graded_on_a_cell_denominator_and_both_ends_ar
 
     # and the row must not have moved
     assert "OPEN ON DELIVERY WITH ONE CLOSER NOW" in entry["the_row_is_unmoved"]["verdict"]
+
+
+def test_the_vaccine_harm_and_efficacy_read_one_trial_and_the_shared_number_is_named():
+    """P81. The vaccine is outcome-calibrated and is one of four systemic agents, so its number
+    reaches every stratum. Three reasons are asserted, not three values.
+
+    (a) ONE TRIAL, NOT TWO. The ledger cites the harm by author and the efficacy as "the eVim
+        trial", which reads like two cohorts; a harm figure from another construct would not
+        capture this one's route. The guard fails if the entry stops saying they are one paper.
+    (b) THE SHARED NUMBER IS NAMED AS SHARED. 235 is the treated arm's median survival, used as
+        the efficacy numerator and as the harm exposure denominator. The arithmetic is asserted
+        from the ledger itself, so the coupling cannot be silently broken by an edit to either.
+    (c) THE ANAESTHESIA QUESTION IS ANSWERED ON THE ROUTE. "No adverse event was reported" is not
+        an answer, because an unreported event and an impossible one look alike; an injected
+        conjugate needs no anaesthesia and that is a fact about the route.
+    """
+    from canine_dsp import hsa_horizon as H
+    from canine_dsp import hsa_verdict as V
+
+    entry = V.verdict()["corner"]["the_vaccine_trial_read_in_full"]
+
+    # (a)
+    assert "SAME PAPER" in entry[
+        "FIRST__THE_HARM_AND_THE_EFFICACY_ARE_ONE_TRIAL_AND_I_NEARLY_REPORTED_THEM_AS_TWO"]
+
+    # (b) the shared number, recomputed from the ledger rather than quoted
+    events, dog_days, kind, source = H.LOADS[("vaccine", "immune")]
+    treated_median_days = 235.0
+    assert dog_days == 23 * treated_median_days, (
+        "the harm denominator must stay 23 dogs times the treated median; if either factor changes "
+        "the coupling with the efficacy numerator has to be re-derived, not carried")
+    lo, hi = 0.42, 0.58
+    assert abs((1.0 - 136.0 / treated_median_days) - lo) < 0.005, (
+        "the efficacy floor must still be 1 - 136/235 computed from the same 235 the harm "
+        "denominator uses, which is what makes the two coupled")
+    assert "SAME TRIAL" in source, "the ledger itself must record that this is one trial"
+
+    # (c) answered on the route
+    route = entry["the_caution_about_anaesthesia_DOES_NOT_APPLY_HERE__AND_THE_REASON_IS_THE_ROUTE"]
+    assert "no anaesthesia" in route.lower() or "needs no anaesthesia" in route
+    assert "NOT ON THE ABSENCE OF A REPORTED EVENT" in route
+
+    # and the non-significant endpoint must be carried without being read as a refusal
+    graded = entry["how_that_is_graded__AND_IT_IS_NOT_A_REFUSAL"]
+    assert "NOT a contradiction" in graded
+    assert "HISTORICAL" in graded

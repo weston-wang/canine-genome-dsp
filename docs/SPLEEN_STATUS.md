@@ -10150,3 +10150,57 @@ direction and the reason are recorded instead.
 two closing shares and **not** the 5th percentile — rule 18(b) built into the report rather than into a
 number. Since the median is above the lever and the p5 below it, which end is read decided whether this
 class looked like the row's answer. Both ends now reach the verdict.
+
+### P81. The vaccine trial read in full: one caution answered, two findings of my own
+
+Relayed from the line that found the vaccine class invisible to its own scoring: a vaccine's DNA
+boost can need **general anaesthesia at every dose**, so a vaccine is not automatically free on the
+toxicity budget; and a vaccine's own authors may state it does not work without chemotherapy.
+
+According to PubMed, Engbersen et al., *Int J Mol Sci* 26(18):9096, PMID 41009669, PMC12471246,
+[DOI](https://doi.org/10.3390/ijms26189096), read in full.
+
+**First, the harm and the efficacy are one trial, and I nearly reported them as two.** The ledger
+cites the harm as "Engbersen 2025: 23 dogs" and the efficacy as "1 − 136/235 from the eVim trial",
+which reads like two cohorts — and a harm figure from a different construct would not capture this
+one's route. **It is the same paper.** Checked before reporting it.
+
+**The anaesthesia caution does not apply here, and the reason is the route.** iBoost is a *conjugate*
+vaccine, four doses every other week with maintenance every two months, alongside six cycles of
+doxorubicin after splenectomy. An injected conjugate needs no anaesthesia, unlike a DNA boost
+delivered by electroporation. Answered on the route, **not** on the absence of a reported event — an
+unreported event and an impossible one look alike.
+
+**Second, and this is the finding: 235 is doing two jobs, and they are positively coupled.** The
+efficacy is 1 − 136/235, where 136 and 235 are the two median overall survival times in days
+(historical controls on doxorubicin alone, against doxorubicin plus vaccine). The harm denominator is
+written `23 * 235` dog-days — 23 dogs times **the same 235**. So one number is the efficacy numerator
+and the harm exposure denominator at once. Reusing the treated median as the exposure window is
+defensible, but the two are not independent: a shorter true survival lowers the efficacy *and*
+shrinks the dog-days, raising harm per dog-day. **Both move unfavourably together**, so sweeping them
+independently understates the joint uncertainty. My earlier one-figure-two-jobs census passed this
+because it checked that every harm rate had a named cohort; it never checked whether a *denominator*
+was also serving as a *numerator* somewhere else.
+
+**Third, the endpoint the number comes from is the trial's non-significant one.** The paper's own
+words: median overall survival "increased from 136 to 235 days (NS)". Its significant endpoints are
+restricted mean survival at one year, +81 days (p = 0.02), and one-year survival, 44% against 14%
+(p = 0.0344). **This is not a refusal and must not be reported as one:** Wes disclaimed demonstration
+as the test, and a non-significant median difference in 23 dogs is a wide interval rather than an
+absent effect, with two other endpoints in the same trial supporting the same direction. What is owed
+is that the entry say so — the point estimate stands, its precision is poor, and the comparison is
+against historical controls rather than a randomised arm. Recorded, not re-parameterised, because
+moving the prior on the strength of a significance label would be tuning in the other direction.
+
+The relayed caution about monotherapy does not transfer: these authors do not say the vaccine fails
+without chemotherapy. They did not test it alone — every dog received doxorubicin — so 1 − 136/235 is
+an **increment over doxorubicin**, which is the right form for an add-on and is how this branch uses
+it. An untested arm is not a negative one.
+
+**And route 2 is read in the verdict path here, not merely computed.** Checked because the relay
+asked. The activator's effect after its last dose enters the kill arithmetic as
+`exp(-(t - act_end) / tau)` in `hsa_horizon`, which `hsa_verdict` imports, with tau swept log-uniform
+from one day to the persistence maximum. Three of the four modules named for this route are *declared*
+in `hsa_uncalled_census`, and the fourth, `hsa_persister_evidence`, is reached through
+`hsa_route8_alternatives` and `hsa_standard_audit`. So the class is not invisible here, and the reason
+is stated rather than assumed.

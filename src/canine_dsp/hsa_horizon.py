@@ -92,9 +92,19 @@ LOADS = {
     # hsa_no_gates.refile_by_injured_organ (marrow room 0.330 -> 0.183); the KEY here is left as
     # it is so the stored schedule stays reproducible, and it is marked rather than silently kept.
     ("checkpoint antibody", "immune"): (3, 4284, "daily", "Chon 2026, PMID 42247661"),
+    # 235 HERE IS THE TREATED ARM'S MEDIAN OVERALL SURVIVAL, AND IT IS ALSO THE EFFICACY
+    # NUMERATOR (p["vaccine"] = 1 - 136/235). So one number is this harm entry's EXPOSURE
+    # DENOMINATOR and that input's NUMERATOR at once, and they are POSITIVELY COUPLED: a shorter
+    # true survival lowers the efficacy AND shrinks the dog-days, raising harm per dog-day. Swept
+    # independently they understate the joint uncertainty. See
+    # hsa_holding_and_clearing.THE_VACCINE_TRIAL_READ_IN_FULL. Left as the measured pairing rather
+    # than re-parameterised, because inventing a correlation would be tuning; the coupling and its
+    # direction are recorded, and the guard asserts the two keep reading one trial.
     ("vaccine", "immune"): (0, 23 * 235, "daily",
                             "Engbersen 2025, PMID 41009669: 23 dogs, no systemic vaccine-related "
-                            "toxicity, boosters every two months"),
+                            "toxicity, boosters every two months. SAME TRIAL as the efficacy "
+                            "figure (eVim); an injected conjugate, so NO anaesthesia charge is "
+                            "owed, and that is answered on the ROUTE not on an unreported event"),
     # ADDED 2026-12-31, AND IT IS MY OWN DEFECT OF THE CLASS THE MAST CELL LINE RELAYED. I made
     # temozolomide a closer at routes 4, 8, 12b and 14 earlier tonight, to repair a brain closure,
     # and charged it NOTHING, because no harm figure was ever sought. An absent harm reads as a

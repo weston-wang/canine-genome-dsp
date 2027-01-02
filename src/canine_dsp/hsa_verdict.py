@@ -814,6 +814,12 @@ def verdict(n: int = 4000, seed: int = 41, robustness: bool = False) -> dict:
     # same computing-is-not-storing shape as the snapshot restore on the brain row. THIRD INSTANCE
     # ON THIS BRANCH. A local name that shares a proof's name is not that proof's output.
     out["corner"]["the_licensed_canine_radiosensitiser"] = P.THE_LICENSED_CANINE_RADIOSENSITISER
+    # P81, 2027-01-02. The vaccine is one of the four outcome-calibrated systemic agents, so what
+    # its number is and is not reaches every stratum's closure. Surfaced here rather than left in
+    # hsa_holding_and_clearing, because this session has already found three figures computed and
+    # not stored.
+    from canine_dsp import hsa_holding_and_clearing as _HC
+    out["corner"]["the_vaccine_trial_read_in_full"] = _HC.THE_VACCINE_TRIAL_READ_IN_FULL
     out["corner"]["what_would_overturn_the_sensitiser_closure"] = {
         "1": "a MEASURED enhancement above 1.53 in a p53-intact clone of THIS tumour",
         "2": "a cycling share above 0.40 in an occult deposit of THIS tumour",

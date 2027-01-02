@@ -787,7 +787,9 @@ THE_CLINICAL_OUTCOME_EXEMPTION = {
                                 "(Vail 1995, PMID 9815908). Those dogs were the predisposed large "
                                 "breeds at about ten years old -- the same population and the same "
                                 "age as the dog modelled. Their immunosenescence is priced in once.",
-        "vaccine": "1 - 136/235 from a canine trial in this disease. Same argument.",
+        "vaccine": "1 - 136/235 from a canine trial in this disease. Same argument. *** SEE "
+               "THE_VACCINE_TRIAL_READ_IN_FULL BELOW: the harm and the efficacy are ONE trial, not "
+               "two, and 235 does TWO JOBS. ***",
     },
     "the_one_input_the_penalty_WOULD_have_been_right_for": (
         "the checkpoint lever, whose 0.012/day increment is a DERIVED figure rather than a canine "
@@ -1012,4 +1014,71 @@ WHY_A_HOLD_CANNOT_REACH_TEN_YEARS_HERE_EITHER = {
             "every kill small. That is not a reason to abandon early detection -- it is the reason "
             "the figure is reported as a range across growth strata rather than as one number."),
     },
+}
+
+
+# ---------------------------------------------------------------------------------------------
+# P81. THE VACCINE TRIAL READ IN FULL. ONE CAUTION ANSWERED, TWO FINDINGS OF MY OWN.
+# ---------------------------------------------------------------------------------------------
+# Relayed 2027-01-02 from the line that found the vaccine class invisible to its own scoring: two
+# cautions, both worth running here. (a) a vaccine's DNA boost can need GENERAL ANAESTHESIA at every
+# dose, so a vaccine is not automatically free on the toxicity budget -- charge the procedure.
+# (b) a vaccine's own authors may state that it does not work without chemotherapy, which refuses
+# the persistence route on their statement rather than on absent canine data.
+#
+# According to PubMed, Engbersen, van Bergen, Bos, Hansen, Roos, Huijbers, Faulhaber, Hogendoorn,
+# Thamm & Griffioen, Int J Mol Sci 26(18):9096, PMID 41009669, PMC12471246,
+# doi 10.3390/ijms26189096, READ IN FULL.
+THE_VACCINE_TRIAL_READ_IN_FULL = {
+    "FIRST__THE_HARM_AND_THE_EFFICACY_ARE_ONE_TRIAL_AND_I_NEARLY_REPORTED_THEM_AS_TWO": (
+        "the ledger cites the harm as 'Engbersen 2025, PMID 41009669: 23 dogs' and the efficacy as "
+        "'1 - 136/235 from the eVim trial', which reads like two cohorts -- and a harm figure from a "
+        "DIFFERENT trial of a DIFFERENT construct would not capture the efficacy construct's route. "
+        "IT IS THE SAME PAPER. Engbersen 2025 IS the eVim trial. Checked before reporting it."),
+    "the_caution_about_anaesthesia_DOES_NOT_APPLY_HERE__AND_THE_REASON_IS_THE_ROUTE": (
+        "iBoost is a CONJUGATE vaccine given as four doses every other week with maintenance every "
+        "two months, alongside six cycles of doxorubicin every two weeks after splenectomy. An "
+        "injected conjugate needs no anaesthesia, unlike a DNA boost delivered by electroporation. "
+        "So no procedure charge is owed, and the trial reports 'no systemic vaccine-related "
+        "toxicity'. ANSWERED ON THE ROUTE, NOT ON THE ABSENCE OF A REPORTED EVENT."),
+    "SECOND__235_IS_DOING_TWO_JOBS_AND_THEY_ARE_POSITIVELY_COUPLED": (
+        "*** THIS IS THE FINDING, AND MY OWN ONE-FIGURE-TWO-JOBS CENSUS PASSED IT. *** The efficacy "
+        "is 1 - 136/235, where 136 and 235 are the two MEDIAN OVERALL SURVIVAL TIMES in days "
+        "(historical controls on doxorubicin alone, against doxorubicin plus the vaccine). The harm "
+        "denominator in hsa_horizon is written 23 * 235 dog-days -- 23 dogs times THE SAME 235. So "
+        "one number is the EFFICACY NUMERATOR and the HARM EXPOSURE DENOMINATOR at once. Reusing "
+        "the treated median as the exposure window is defensible on its own terms, but it means the "
+        "two are not independent: if the true survival is shorter, the efficacy falls AND the "
+        "dog-days shrink, so the harm PER DOG-DAY rises. BOTH MOVE UNFAVOURABLY TOGETHER, and "
+        "sweeping them independently understates the joint uncertainty. My earlier census concluded "
+        "this axis was clean because it checked that each harm rate had a named cohort; it did not "
+        "check whether a DENOMINATOR was also serving as a NUMERATOR somewhere else."),
+    "THIRD__THE_ENDPOINT_THE_NUMBER_COMES_FROM_IS_THE_TRIAL_S_NON_SIGNIFICANT_ONE": (
+        "the paper's own words: median overall survival 'increased from 136 to 235 days (NS)'. Its "
+        "SIGNIFICANT endpoints are restricted mean survival at one year, +81 days (p = 0.02), and "
+        "one-year survival, 44% against 14% (p = 0.0344). So the branch's vaccine input is derived "
+        "from the comparison the authors label NOT SIGNIFICANT, while two other endpoints in the "
+        "same trial support the same direction."),
+    "how_that_is_graded__AND_IT_IS_NOT_A_REFUSAL": (
+        "under the stated bar this is NOT a contradiction and must not be reported as one. Wes "
+        "disclaimed demonstration as the test twice, and a non-significant median difference in 23 "
+        "dogs is a WIDE INTERVAL, not an absent effect -- and the same trial's RMST and one-year "
+        "endpoints are significant in the same direction. What is owed is that the entry SAY SO: "
+        "the point estimate stands, its precision is poor, and the comparison is against HISTORICAL "
+        "CONTROLS rather than a randomised arm. Recorded, not re-parameterised, because moving the "
+        "prior on the strength of a significance label would be tuning in the other direction."),
+    "what_it_does_NOT_refuse": (
+        "the relayed caution (b) does not transfer: these authors do not say the vaccine fails "
+        "without chemotherapy. They did not test it alone -- every dog received doxorubicin -- so "
+        "1 - 136/235 is an INCREMENT OVER DOXORUBICIN, which is the right form for an add-on and is "
+        "how this branch uses it. No statement about vaccine monotherapy exists either way, and an "
+        "untested arm is not a negative one."),
+    "and_the_persistence_route_is_read_in_the_verdict_path_here": (
+        "checked because the relay asked: route 2 is not merely computed on this branch. The "
+        "activator's effect after its last dose enters the kill arithmetic as "
+        "exp(-(t - act_end) / tau) in hsa_horizon, which hsa_verdict imports, with tau swept "
+        "log-uniform from one day to the persistence maximum. Three of the four modules named for "
+        "this route are DECLARED in hsa_uncalled_census, and the fourth, hsa_persister_evidence, is "
+        "reached through hsa_route8_alternatives and hsa_standard_audit. So the class is not "
+        "invisible here, and the reason is stated rather than assumed."),
 }
