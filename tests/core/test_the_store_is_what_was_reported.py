@@ -5713,3 +5713,50 @@ def test_the_neutron_capture_refusal_rests_on_variability_and_is_marked_provisio
         "the localisation cause was found from two unrelated literatures with different physics, "
         "which is what makes it a property of the axis and tells the next search what to require"
     )
+
+
+def test_the_division_gated_sensitiser_is_refused_by_a_ceiling_and_not_by_a_missing_figure():
+    """Why: this class has the best localisation and the best selectivity argument of anything found,
+    so the temptation is to leave it open pending a figure. It is refused by PROOF: uptake requires
+    division, so the quiescent share never leaves the bare field and no enhancement closes the row.
+    The guard recomputes the ceiling from the store so a later cycling-fraction change re-derives it."""
+    from canine_dsp.core import radiation_depth as rd, catalogue as cat, dormancy as dm
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    bed = rd.biologically_effective_dose(rd.COURSE_OF_RECORD)
+    req = 6.5 + cat.GROWTH_PER_DAY * rd.COURSE_DAYS / rd.LN10
+    lo = thm.ADMISSIBLE_ALPHA_PER_GY[0]
+    cyc = dm.CYCLING_FRACTION_DEFAULT
+
+    # the limit as the enhancement goes to infinity is the quiescent share on the bare field
+    quiescent_only = lo * (1.0 - cyc) * bed / rd.LN10
+    assert quiescent_only < req, (
+        "the refusal IS that the unsensitised share cannot reach the requirement alone; if it ever "
+        "could, the division gate would stop being the binding constraint and this must be re-derived"
+    )
+    # and it must stay short across the whole stored prior, not only at the default
+    for c in thm.CYCLING_FRACTION_PRIOR:
+        assert lo * (1.0 - c) * bed / rd.LN10 < req, (
+            f"at cycling fraction {c} the quiescent share alone must still fall short, or the "
+            f"verdict holds only at one end of the prior rather than across it"
+        )
+
+    said = thm.a_division_gated_sensitiser_trades_selectivity_against_coverage_one_for_one()
+    joined = " ".join(v for v in said.values() if isinstance(v, str))
+    assert "SELECTIVITY AND COVERAGE ARE THE SAME PARAMETER" in joined, (
+        "the trade-off is the transferable finding: the tissue is spared because it does not divide "
+        "and the quiescent tumour cell is missed for the identical reason, so no better compound in "
+        "the class escapes it"
+    )
+    assert "NO VALUE OF THE ENHANCEMENT CLOSES" in joined, (
+        "this must read as a ceiling from the mechanism rather than as an unscored option awaiting "
+        "a measurement, which is how a refused class gets silently reopened here"
+    )
+    assert "NOTHING FOUND SAYS THE MECHANISM FAILED" in joined, (
+        "the literature stopping in 1994 is not evidence against the mechanism, and this line must "
+        "distinguish an ending that bounds the drug from one that bounds the evidence"
+    )
+    assert "RECORDED AS UNRESOLVED RATHER THAN ASSUMED" in joined, (
+        "I did not read those trials in full, so no conclusion about why the programme stopped may "
+        "stand in the record as though it had been established"
+    )

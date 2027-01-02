@@ -7824,8 +7824,8 @@ def the_interstitial_route_scored_against_brain_tissue() -> dict:
 #: 100 rather than 99 because the census function below is itself one of them, and it is reached.
 #: That is the only legitimate reason this number moves; every other movement means a proposition
 #: was added or lost and the census must be re-run rather than the constant edited.
-PUBLIC_THEOREMS = 137
-THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 137
+PUBLIC_THEOREMS = 138
+THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 138
 THEOREMS_STILL_OWED_A_CONSUMER = 0
 
 
@@ -10476,6 +10476,87 @@ def neutron_capture_is_the_axis_in_its_purest_form_and_it_fails_on_one_quantity(
             "spectroscopy itself is that measurement taken DURING treatment, which is why the authors "
             "recommend it -- real-time dosimetry converts an unpredictable dose into a measured one, "
             "and that is a different kind of answer from a better compound."),
+    }
+
+
+def a_division_gated_sensitiser_trades_selectivity_against_coverage_one_for_one() -> dict:
+    """The class that fits the intracellular specification PERFECTLY and is refused by proof.
+
+    Halogenated pyrimidines are not merely intracellular or perinuclear -- they are INCORPORATED INTO
+    THE DNA ITSELF, which is the maximal localisation, so the cause that defeated the nanoparticles
+    and the gadolinium agent cannot occur here by construction. They are refused anyway, and the
+    refusal is a ceiling that follows from the mechanism whatever the dose.
+    """
+    from canine_dsp.core import radiation_depth as rd, catalogue as cat, dormancy as dm
+
+    bed = rd.biologically_effective_dose(rd.COURSE_OF_RECORD)
+    req = 6.5 + cat.GROWTH_PER_DAY * rd.COURSE_DAYS / rd.LN10
+    lo = ADMISSIBLE_ALPHA_PER_GY[0]
+    cyc = dm.CYCLING_FRACTION_DEFAULT
+    quiescent_only = lo * (1.0 - cyc) * bed / rd.LN10
+
+    def weighted(fold, c=cyc):
+        return lo * (c * fold + (1.0 - c)) * bed / rd.LN10
+
+    return {
+        "*** WHY THIS CLASS FITS THE SPECIFICATION BETTER THAN ANYTHING ELSE FOUND ***": (
+            "The convergent failure of two unrelated sensitiser literatures was LOCALISATION -- the "
+            "agent sitting outside the cell or at the tumour periphery rather than where the DNA is. "
+            "A halogenated pyrimidine is a thymidine analogue INCORPORATED INTO THE DNA STRAND. There "
+            "is no closer localisation available, so that failure mode is impossible here. It is also "
+            "described by its own trialists as 'a NONHYPOXIC radiosensitizing drug', so it survives "
+            "this line's structural exclusion of anything working through oxygen. And its delivery "
+            "route is one this branch already carries: CAROTID INTRA-ARTERIAL infusion, 62 patients "
+            "with grade III/IV glioma, MTD 400 mg/m2/d over eight and a half weeks alongside 59.4 Gy "
+            "focal conformal radiotherapy (PMID 7936303, DOI 10.1212/wnl.44.9.1715)."),
+
+        "*** AND THE SELECTIVITY IS STATED BY THE TRIALISTS FOR BRAIN SPECIFICALLY ***": (
+            "'Neurons and glial cells have a very low mitotic rate; THEY WILL NOT INCORPORATE BUdR AND "
+            "WILL NOT BE SENSITIZED.' That is not a margin, a ratio or a formulation property -- the "
+            "spared tissue DOES NOT TAKE THE DRUG UP AT ALL, because uptake requires DNA synthesis. "
+            "The strongest form of the selectivity this axis needs, in the exact compartment this row "
+            "is about. A second agent sharpens it further: 5-fluorouracil inhibits endogenous "
+            "thymidine synthesis and so RAISES incorporation -- a sensitiser for the sensitiser, which "
+            "is itself another instance of the multiplier axis this model could not represent."),
+
+        f"*** THE REFUSAL, AND IT IS A CEILING FROM THE MECHANISM RATHER THAN A DOSE QUESTION ***": (
+            f"UPTAKE REQUIRES DIVISION, SO ONLY THE CYCLING FRACTION IS SENSITISED AND THE REST "
+            f"RECEIVES THE BARE FIELD. At the stored cycling fraction of {cyc:.2f} the weighted kill "
+            f"is {weighted(1.5):.3f} logs at a 1.5-fold enhancement, {weighted(2.0):.3f} at 2-fold and "
+            f"{weighted(3.0):.3f} at 3-fold, against {req:.4f} required. *** AND THE CEILING: EVEN AN "
+            f"INFINITE FOLD LEAVES THE QUIESCENT SHARE AT THE BARE FIELD, which delivers "
+            f"{quiescent_only:.3f} logs on its own, so {req-quiescent_only:.3f} logs must come from "
+            f"the cycling share or from somewhere else entirely. NO VALUE OF THE ENHANCEMENT CLOSES "
+            f"THIS ROW. An argument whose ceiling follows from a mechanism whatever the dose cannot be "
+            f"overturned by a later revision, which is the form this project asks for first. ***"),
+
+        "*** THE FINDING THAT GENERALISES, AND IT IS A TRADE-OFF RATHER THAN A GAP ***": (
+            "*** FOR A DIVISION-GATED SENSITISER, SELECTIVITY AND COVERAGE ARE THE SAME PARAMETER "
+            "WITH OPPOSITE SIGNS. The spared tissue is spared BECAUSE it does not divide; the "
+            "quiescent tumour cell is missed for the identical reason. You cannot improve one without "
+            "degrading the other, and no better compound in the class escapes it -- the trade is in "
+            "the mechanism of uptake, not in the molecule. *** So this is not an evidence gap waiting "
+            "on a measurement, and the class is refused on this row rather than left unscored."),
+
+        "*** WHICH RANKS THE CLASSES, AND THE COMPARISON FALLS STRAIGHT OUT ***": (
+            "A PHYSICAL dose enhancer is NOT division-gated: a quiescent cell with a high-Z particle "
+            "beside it still receives the enhanced dose, because the enhancement is photon physics "
+            "rather than metabolism. So on a row whose binding population is quiescent, the physical "
+            "enhancer is STRICTLY BETTER PLACED than the biochemical one, even though the biochemical "
+            "one has the better localisation and the better selectivity argument. THE TWO LEADING "
+            "CANDIDATES FAIL ON OPPOSITE PROPERTIES -- one on where it sits, one on which cells take "
+            "it up -- and nothing here reaches both at once."),
+
+        "*** WHAT ENDED THIS LINE OF WORK, WHICH IS NOT THE SAME AS WHAT REFUTES IT ***": (
+            "The literature is 1987-1994 and stops. NOTHING FOUND SAYS THE MECHANISM FAILED. The "
+            "trials report a Kaplan-Meier median survival of 20 months for BUdR alone and 17 with "
+            "5-FU in grade III/IV glioma, which is not a collapse. The delivery is the obvious "
+            "candidate -- an implanted pump with a catheter threaded retrograde through the external "
+            "carotid, infusing for eight and a half weeks -- and this project classes an ending "
+            "'having nothing to do with the drug' separately from a dose ceiling or documented harm. "
+            "RECORDED AS UNRESOLVED RATHER THAN ASSUMED: I have not read these trials in full and do "
+            "not know why the programme stopped, so no conclusion about abandonment is entered. It "
+            "does not change the verdict, which rests on the division gate and not on the history."),
     }
 
 

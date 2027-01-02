@@ -12839,3 +12839,48 @@ any pre-treatment measurement correlating with delivered capture. Real-time spec
 measurement taken during treatment, which is a different kind of answer from a better compound.
 
 Theorems 137, live claims 473. Brain tissue and the spine both open.
+
+## 2027-01-03 02:05 — THE CLASS THAT FITS THE SPECIFICATION EXACTLY, REFUSED BY A CEILING
+
+The convergent failure of two unrelated sensitiser literatures was **localisation**. A halogenated
+pyrimidine is a thymidine analogue **incorporated into the DNA strand** — there is no closer localisation
+available, so that failure mode is impossible here. It is also described by its own trialists as "a
+nonhypoxic radiosensitizing drug", so it survives this line's exclusion of anything working through oxygen.
+Its delivery route is already in this branch's table: carotid intra-arterial infusion, 62 patients with
+grade III/IV glioma, MTD 400 mg/m²/d over eight and a half weeks alongside 59.4 Gy focal conformal
+radiotherapy (PubMed PMID 7936303, DOI 10.1212/wnl.44.9.1715).
+
+**And the selectivity is stated by the trialists for brain specifically**: "Neurons and glial cells have a
+very low mitotic rate; they will not incorporate BUdR and will not be sensitized." Not a margin, a ratio or
+a formulation property — the spared tissue does not take the drug up at all, because uptake requires DNA
+synthesis. A second agent sharpens it: 5-fluorouracil inhibits endogenous thymidine synthesis and so raises
+incorporation, which is itself another instance of the multiplier axis.
+
+**The refusal, and it is a ceiling from the mechanism rather than a dose question.** Uptake requires
+division, so only the cycling fraction is sensitised and the rest receives the bare field. At the stored
+cycling fraction of 0.20 the weighted kill is 3.210 logs at 1.5-fold, 3.502 at 2-fold and 4.086 at 3-fold,
+against 6.7866 required. **Even an infinite fold leaves the quiescent share at the bare field**, which
+delivers 2.335 logs alone, so 4.452 logs must come from the cycling share or elsewhere. No value of the
+enhancement closes this row, at any point in the stored cycling prior.
+
+**The finding that generalises is a trade-off rather than a gap.** For a division-gated sensitiser,
+**selectivity and coverage are the same parameter with opposite signs**. The spared tissue is spared because
+it does not divide; the quiescent tumour cell is missed for the identical reason. No better compound in the
+class escapes it, because the trade is in the mechanism of uptake rather than in the molecule.
+
+**Which ranks the classes, and the comparison falls straight out.** A physical dose enhancer is *not*
+division-gated — a quiescent cell with a high-Z particle beside it still receives the enhanced dose,
+because the enhancement is photon physics rather than metabolism. So on a row whose binding population is
+quiescent, the physical enhancer is strictly better placed than the biochemical one, even though the
+biochemical one has the better localisation and the better selectivity argument. **The two leading
+candidates fail on opposite properties** — one on where it sits, one on which cells take it up — and
+nothing found reaches both at once.
+
+**What ended this line of work is not what refutes it.** The literature is 1987–1994 and stops, and nothing
+found says the mechanism failed; median survival was 20 months for BUdR alone and 17 with 5-FU in grade
+III/IV glioma. Delivery is the obvious suspect — an implanted pump with a catheter threaded retrograde
+through the external carotid, infusing for eight and a half weeks. Recorded as unresolved rather than
+assumed: I have not read those trials in full. It does not change the verdict, which rests on the division
+gate.
+
+Theorems 138, live claims 474. Brain tissue and the spine both open.
