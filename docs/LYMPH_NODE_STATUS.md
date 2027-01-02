@@ -10111,3 +10111,46 @@ Not claimed: that the row closes; all four stored rows re-score to identical cle
 selective immune-effector sensitiser exists — control 1 is a statement about the model, and finding a real one whose
 selectivity claim survives is the next job and is not begun. Selectivity is not cheap to evidence, which is exactly
 why the default is false.
+
+## M.232 -- a real agent for the new field, and the fold is the whole question
+
+Row open at M.147, open now. Not scored, not in the catalogue. M.231 showed what the model would do with a selective
+immune-effector sensitiser; that is a statement about the model. This is the search for a real one.
+
+**The candidate is lenalidomide** — oral, licensed in humans, and the right *shape*: its documented contribution is
+raising the per-cell killing of the NK cells and monocytes that execute antibody-dependent cytotoxicity, rather than
+adding a kill of its own. According to PubMed it enhanced NK- and monocyte-mediated ADCC of rituximab-treated CD20+
+NHL lines and of **primary B-CLL cells from three patients**, with the mechanism traced to raised granzyme B and Fas
+ligand, blocked by a granzyme B inhibitor, via phospho-ERK downstream of Fc-gamma receptor signalling
+([DOI](https://doi.org/10.1158/1078-0432.CCR-07-4405)). In a human-lymphoma xenograft it raised NK recruitment to
+tumour sites and changed the cytokine milieu ([DOI](https://doi.org/10.1111/j.1365-2141.2007.06841.x)). Same antigen
+and same effector this row's anti-CD20 antibody and CD20-directed constructs use.
+
+**Depth, which bounds everything below: all abstract-only.** Neither paper has a PMC record — checked by ID
+conversion rather than assumed — so the bodies are not reachable from here, and **no fold figure has been read.**
+
+**The conditional, in the abstract's own words, and it is the load-bearing item.** The enhancement was "an effect
+that was dependent on the presence of antibody and either interleukin-2 or interleukin-12." The antibody half is met
+by construction. The cytokine half may be fatal and is decidable rather than a worry: a cytokine's harm lands on
+IMMUNE_MEDIATED, which M.229 measured as this row's binding axis, already at 0.9560 with a 4.0–5.0% bar, and M.203
+already refused IL-12 on exactly that filter. So the conditional points the candidate at the one axis that cannot
+pay. **The counter-reading is recorded and not adopted:** the cytokine requirement may be an artefact of a dish with
+no dendritic cells to make its own, and the xenograft paper is evidence for that — in a live animal the drug itself
+raised IFN-gamma, the cytokine the other paper says it induces through Fc-gamma signalling. Plausible and unproven;
+it rests on two abstracts and a mouse.
+
+**Selectivity is doubtful, so under M.231's default it charges.** Lenalidomide activates NK cells, monocytes and
+dendritic cells systemically and neither source restricts the effect to effectors engaging tumour. But the window is
+already measured: M.231's control 2 priced a **non-selective** immune-effector enhancement at ×2.0 as passing (0.9550)
+and ×3.0 as refused (1.0395). **So the agent does not need to be selective; it needs its fold to be under two- to
+three-fold** — a wider window than the 4–5% bar led me to expect. The question is now a number, and the number is
+unread.
+
+Provenance: the mechanism paper's authors are at the company developing the drug, recorded as the M.222 item was, not
+as a disqualification. The orienting source (Gribben, JCO 2015) is a **review** — second-hand under rule 20(f), below
+abstract-only, used for orientation with no number taken from it. It does flag one thing worth checking: cereblon loss
+both attenuates the effect and confers resistance, which would be a resistance mechanism attached to the *sensitiser*
+— an escape against a multiplier, which this ledger has no entry for and M.231's field does not model.
+
+Not claimed: that a 2-fold enhancement exists. M.231's window says what would be affordable and nothing about what is
+deliverable; confusing the two would be reading a trade-off at its free end, the M.221 defect.
