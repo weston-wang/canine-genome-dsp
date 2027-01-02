@@ -185,6 +185,8 @@ def the_censored_remissions_are_not_read_as_cures() -> bool:
     bl = b.lower()
     if "right-censored" not in bl or "not say" not in bl or "the study stopped" not in bl:
         return False
-    if "nothing above is about the CNS" not in d["WHAT_IS_NOT_ESTABLISHED_BY_ANY_OF_THIS"]:
+    n = d["WHAT_IS_NOT_ESTABLISHED_BY_ANY_OF_THIS"].lower()
+    if "about the cns" not in n or "read past its abstract" not in n:
         return False
-    return "failed" in d["retrieval_of_the_randomised_trial_failed"].lower() or True
+    # the retrieval failure must stay recorded, so the same publisher route is not tried again
+    return "client error" in d["retrieval_of_the_randomised_trial_failed"].lower()
