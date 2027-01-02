@@ -7581,3 +7581,42 @@ bound -- and this bracket is currently read at its unfavourable bound. The hones
 because ANY CHOSEN PRIOR ON THIS EXPONENT DECIDES THE VERDICT and choosing one to close the row is the tuning the
 standing rules forbid. The decidable statement stands in its place: **the row closes if and only if the exponent is
 below 1.1029 at the stored access.**
+
+## M.181 -- a second closer sought where its value CANNOT depend on the unpublished curve
+
+ROW STATE: B CNS open at M.147, open now. Stored as `lymphoma_second_closer.py`, 2 guards.
+
+The project instruction says a second closer failing for an UNRELATED reason is worth more than a better figure
+for the first. So the filter was not "a stronger agent" but **an agent whose kill carries no exponent at all** --
+and because only four (compartment, agent) entries on this line are IC50-derived (M.161), every other agent in the
+pool is shape-free by construction, making this a decidable enumeration rather than a search.
+
+**THE ENUMERATION.** Pool 30, programme 4. Shape-free + marker-free + not division-gated + reaches the CNS + not
+already given leaves FIVE: total body irradiation + transplant (0.1451), craniospinal radiotherapy (0.0951),
+half-body irradiation (0.0522), **zanubrutinib (0.0870 x 0.43 = 0.0374)** and vorinostat (0.0016). Three are
+radiation and were refused at M.157 on CNS_LOCAL; vorinostat's class closed at M.156. **Zanubrutinib was the only
+one never tested, and it was the right one to test** -- an oral systemic agent, so its harm avoids the CNS_LOCAL
+axis M.157 showed 97% spent, with CNS access 0.43 rather than the 0.05 small-molecule throttle.
+
+**REFUTED ON TWO INDEPENDENT GROUNDS.** Requirement by dose 0.19545 / 0.18655 / 0.17908 / 0.16876 at 0.25 / 0.50 /
+0.75 / 1.00 against a control of 0.18128 and a floor of 0.11900 -- never close, and **at low dose it makes the row
+WORSE**, which is the M.152/M.153 tail (a present agent occupies budget and de-rates the rest). Independently, the
+budget refuses at every dose: MARROW 1.067 / 1.154 / 1.240 / 1.327. The control reproduced M.163's 0.18128 exactly
+before any new point was believed.
+
+**THE STRUCTURAL RESULT IS WORTH MORE THAN THE CANDIDATE, AND IT EXTENDS M.157.** At the conservative reading this
+programme already sits at **phase-1 MARROW 0.990 and phase-2 IMMUNE_MEDIATED 0.956**, with CNS_LOCAL 97% spent.
+Central loads are far lower (MARROW 0.571, IMMUNE_MEDIATED 0.346, GI 0.171, CNS_LOCAL 0.157). So: **THE ROW IS NOT
+SHORT OF CANDIDATE AGENTS, IT IS OUT OF TOXICITY BUDGET ON EVERY AXIS A LYMPHOMA AGENT NORMALLY LOADS.** Any second
+closer must be non-myelosuppressive AND non-immune-mediated AND non-CNS-local -- a far more specific brief than
+"find a stronger drug", and it is why hydroxychloroquine (GI and immune-mediated) is the only addition that has
+ever helped this row.
+
+**THE QUANTILE GAP IS NOT A LEVER AND IS NOT RE-RAISED AS OPEN.** Nearly half the marrow charge is uncertainty
+rather than expected harm, which looks like headroom. M.148 already read the row at each agent's OWN posterior
+instead of the flat quantile and found the carrier UNDERCHARGED 3.333x, so the corner WIDENS -- the evidential
+direction is the unfavourable one, which is what makes the verdict about the programme and not about the reading.
+
+**WHAT TO SEARCH NEXT, NAMED:** an agent whose dose-limiting harm is GI, hepatic, renal or cardiac -- axes this
+programme barely touches -- and which is marker-free, not division-gated, shape-free, and reaches the CNS. Outside
+the 30-agent pool, which this enumeration exhausts.

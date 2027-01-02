@@ -182,6 +182,8 @@ _M146_GUARD = (
 )
 
 DECLARED = {
+    "the_row_is_out_of_budget_rather_than_short_of_agents": _M146_GUARD,
+    "the_shape_free_enumeration_is_complete_and_every_candidate_has_a_reason": _M146_GUARD,
     "the_quotient_is_not_a_residual_blood_artefact": _M146_GUARD,
     "the_shape_is_sufficient_alone_and_the_access_is_not": _M146_GUARD,
     "the_resected_tissue_reading_is_used_for_geometry_and_not_as_an_access_ratio": _M146_GUARD,
