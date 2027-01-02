@@ -7824,8 +7824,8 @@ def the_interstitial_route_scored_against_brain_tissue() -> dict:
 #: 100 rather than 99 because the census function below is itself one of them, and it is reached.
 #: That is the only legitimate reason this number moves; every other movement means a proposition
 #: was added or lost and the census must be re-run rather than the constant edited.
-PUBLIC_THEOREMS = 141
-THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 141
+PUBLIC_THEOREMS = 142
+THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 142
 THEOREMS_STILL_OWED_A_CONSUMER = 0
 
 
@@ -10753,6 +10753,77 @@ def the_non_gated_agents_are_access_limited_and_the_crossover_is_one_number() ->
             "allows, against a continuous requirement. That is a bounded, measurable quantity with an "
             "existing literature, and it replaces 'find something that kills a resting cell' as this "
             "row's open question."),
+    }
+
+
+def the_duty_cycle_refuses_barrier_opening_and_names_what_would_work_instead() -> dict:
+    """The computation that turns the access crossover into a verdict. It refuses the route this
+    branch already holds, and the refusal is arithmetic rather than a judgement about the route."""
+    from canine_dsp.core import catalogue as cat, radiation_depth as rd
+
+    comp = cat.COMPARTMENTS[0]
+    free = [a for a in cat.agents_in(comp)
+            if not a.division_gated and "cell therapy" not in a.name]
+    base = sum(a.effective_kill for a in free)
+    req = 6.5 + cat.GROWTH_PER_DAY * rd.COURSE_DAYS / rd.LN10
+    window = 278.0
+    carried = base * window
+    short = req - carried
+    per_full_day = sum(a.potency * min(a.access * 4.95, 1.0) * a.duty - a.effective_kill
+                       for a in free)
+    at_6h_6sessions = per_full_day * (6.0 / 24.0) * 6
+
+    return {
+        "*** FIRST, A FAVOURABLE CORRECTION THAT NOBODY HAD BANKED, APPLIED AT ONCE ***": (
+            f"Over the {window:.0f}-day window at STORED access the non-gated agents deliver "
+            f"{carried:.3f} logs of the {req:.3f} required -- *** {carried/req:.1%} OF THE "
+            f"REQUIREMENT, CARRIED BY AGENTS THIS ROW HAS NEVER COUNTED ON. *** Every previous "
+            f"reading of this row treated the field and the effector product as the whole story. The "
+            f"shortfall on the non-gated side is therefore {short:.3f} logs and not the full "
+            f"requirement. Applied and labelled as a correction to a bound rather than reported as "
+            f"progress in the medicine, per the standing rule on favourable corrections."),
+
+        f"*** AND THEN THE DUTY CYCLE REFUSES THE ROUTE, BY ARITHMETIC ***": (
+            f"Barrier opening is transient. Priced as LOGS ACTUALLY DELIVERED rather than as a "
+            f"multiplier on a continuous rate: a 4.95-fold opening held for six hours across six "
+            f"sessions adds {at_6h_6sessions:.4f} logs, which is {at_6h_6sessions/short:.2%} of the "
+            f"shortfall. Twenty sessions of a FULL TWENTY-FOUR-HOUR opening still reach only 15.7%. "
+            f"*** COVERING THE SHORTFALL WOULD TAKE ABOUT {short/per_full_day:.0f} FULL-DAY OPENINGS. "
+            f"A PER-SESSION ROUTE CANNOT SUPPLY A CONTINUOUS REQUIREMENT: the gain is diluted by the "
+            f"ratio of open hours to total hours, which is about a hundredfold here, and no session "
+            f"count a harm budget permits recovers it. *** This is the same defect the project names "
+            f"as counting a gain for more hours than it lasts -- found by pricing it rather than by "
+            f"asserting it, and it lands against the route I had just called the right door."),
+
+        "*** WHICH LEAVES A BRIEF THAT IS A SINGLE NUMBER ON A SINGLE PROPERTY ***": (
+            "*** A NON-GATED AGENT WITH INTRINSIC PARENCHYMAL ACCESS OF 0.0591 OR BETTER, AGAINST THE "
+            "0.0210 THE CURRENT SET CARRIES. *** Not a better potency -- theirs are already the right "
+            "order. Not a sensitiser -- it inherits the gating of what it multiplies. Not barrier "
+            "opening -- the duty cycle defeats it. CONTINUOUS ACCESS, roughly threefold better, in an "
+            "agent that kills without requiring division. Alternatively a CONTINUOUS delivery route "
+            "rather than a per-session one, which is a different class from barrier opening and is "
+            "where convection-enhanced delivery and an intrathecal pump belong -- both already in "
+            "this branch's delivery module and neither yet priced against this requirement."),
+
+        "*** AND THE AWKWARD PART OF THAT BRIEF, STATED BECAUSE IT IS THE LIKELY ANSWER ***": (
+            "The agents in this model WITH high parenchymal access are largely the ones that are "
+            "DIVISION-GATED -- lomustine is a nitrosourea and crosses freely, and radiation has "
+            "access by construction. *** THE TWO PROPERTIES THIS ROW NEEDS MAY BE NEGATIVELY "
+            "CORRELATED ACROSS THE AVAILABLE AGENTS: what crosses tends to be a DNA-damaging agent "
+            "whose kill needs mitosis, and what kills a resting cell tends to be a signalling or "
+            "metabolic agent that does not cross. *** That is a hypothesis about the catalogue and "
+            "not a finding -- it has not been tested across the whole set and is recorded so the "
+            "next session tests it rather than rediscovering it. If it holds, it is a structural "
+            "statement about why this row has stayed open rather than one more missing figure."),
+
+        "*** A SLIP IN MY OWN SCRATCH ARITHMETIC, RECORDED SO IT DOES NOT TRAVEL ***": (
+            "While computing the required continuous access I indexed the first element of the "
+            "non-gated list and read its access as the group's, but that element is anti-PD-1 at "
+            "0.0010, not the four-agent group at 0.0210 (parthenolide, sulfasalazine, "
+            "hydroxychloroquine, the lipophilic statin). The figure that stands is the one derived "
+            "from the group: 0.0210 to 0.0591. NOTHING WAS REPORTED FROM THE WRONG VALUE, but a "
+            "positional index into an unsorted agent list is a defect worth naming -- this line has "
+            "been bitten by reading a collection's first element as representative before."),
     }
 
 

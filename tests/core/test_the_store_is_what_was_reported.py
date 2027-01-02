@@ -5892,3 +5892,51 @@ def test_the_access_crossover_is_recomputed_and_no_enhanced_access_is_stored():
         "the enhancement is an imaging proxy rather than a drug concentration; reading one as the "
         "other is the error this line has made before"
     )
+
+
+def test_the_duty_cycle_refusal_is_priced_in_logs_and_not_asserted():
+    """Why: the route was called the right door one theorem earlier, and the refusal that follows has
+    to be arithmetic rather than a reversal of opinion. Recomputed in logs delivered, which is the
+    only unit that exposes a per-session gain against a continuous requirement."""
+    from canine_dsp.core import catalogue as cat, radiation_depth as rd
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    comp = cat.COMPARTMENTS[0]
+    free = [a for a in cat.agents_in(comp)
+            if not a.division_gated and "cell therapy" not in a.name]
+    base = sum(a.effective_kill for a in free)
+    req = 6.5 + cat.GROWTH_PER_DAY * rd.COURSE_DAYS / rd.LN10
+    carried = base * 278.0
+    short = req - carried
+    per_full_day = sum(a.potency * min(a.access * 4.95, 1.0) * a.duty - a.effective_kill
+                       for a in free)
+
+    assert 0.0 < carried < req, (
+        "the non-gated agents must carry a real but insufficient share; if they carried none the "
+        "favourable correction is wrong, and if they carried all of it the row would be closed"
+    )
+    # a realistic opening must fall far short, which is the refusal
+    assert per_full_day * (6.0 / 24.0) * 6 < 0.05 * short, (
+        "six six-hour openings must cover well under a twentieth of the shortfall, or the duty-cycle "
+        "refusal does not hold and barrier opening has to be scored as a live route again"
+    )
+    # and even a generous opening must fall short, so the refusal is not an artefact of one setting
+    assert per_full_day * 1.0 * 20 < short, (
+        "twenty full-day openings must still fall short; a refusal that only holds at pessimistic "
+        "settings is a reading at one end of a range rather than a verdict"
+    )
+
+    said = thm.the_duty_cycle_refuses_barrier_opening_and_names_what_would_work_instead()
+    joined = " ".join(v for v in said.values() if isinstance(v, str))
+    assert "A PER-SESSION ROUTE CANNOT SUPPLY A CONTINUOUS REQUIREMENT" in joined, (
+        "the general form is what transfers; without it this reads as one route failing rather than "
+        "as a property of per-session delivery against a continuous bar"
+    )
+    assert "NEGATIVELY CORRELATED" in joined and "not a finding" in joined, (
+        "the suggestion that crossing and cycle-independence trade off across the catalogue is a "
+        "hypothesis recorded for testing, and must not harden into a conclusion unexamined"
+    )
+    assert "NOTHING WAS REPORTED FROM THE WRONG VALUE" in joined, (
+        "the positional-index slip is recorded so it does not travel, and the record must say "
+        "plainly that it reached no report"
+    )

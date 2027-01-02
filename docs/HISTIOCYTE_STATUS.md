@@ -13008,3 +13008,50 @@ the duty cycle accounted for — hours of raised access per session, times sessi
 against a continuous requirement.
 
 Theorems 141, live claims 477. Brain tissue and the spine both open.
+
+## 2027-01-03 04:05 — THE DUTY CYCLE REFUSES THE ROUTE I HAD JUST CALLED THE RIGHT DOOR
+
+**First, a favourable correction nobody had banked, applied at once.** Over the 278-day window at stored
+access the non-gated agents deliver **2.413 logs of the 6.787 required — 35.6% of the requirement, carried
+by agents this row has never counted on.** Every previous reading treated the field and the effector
+product as the whole story. The shortfall on the non-gated side is therefore 4.374 logs, not the full
+requirement.
+
+**And then the duty cycle refuses the route, by arithmetic.** Priced as logs actually delivered rather than
+as a multiplier on a continuous rate:
+
+| barrier open | sessions | extra logs | share of shortfall |
+|---|---|---|---|
+| 6 h | 6 | 0.0514 | 1.18% |
+| 12 h | 12 | 0.2057 | 4.70% |
+| 24 h | 20 | 0.6857 | 15.68% |
+
+**Covering the shortfall would take about 128 full-day openings.** A per-session route cannot supply a
+continuous requirement: the gain is diluted by the ratio of open hours to total hours, about a hundredfold
+here, and no session count a harm budget permits recovers it. This is the same defect the project names as
+counting a gain for more hours than it lasts — found by pricing it rather than asserting it, and it lands
+against the route I had called the right door one section earlier.
+
+**Which leaves a brief that is a single number on a single property.** A non-gated agent with **intrinsic
+parenchymal access of 0.0591 or better**, against the 0.0210 the current set carries. Not a better potency
+— theirs are already the right order. Not a sensitiser — it inherits the gating of what it multiplies. Not
+barrier opening — the duty cycle defeats it. Continuous access, roughly threefold better, in an agent that
+kills without requiring division. Alternatively a **continuous** delivery route rather than a per-session
+one, which is where convection-enhanced delivery and an intrathecal pump belong; both are already in this
+branch's delivery module and neither is yet priced against this requirement.
+
+**And the awkward part of that brief, stated because it is the likely answer.** The agents in this model
+with high parenchymal access are largely the ones that are division-gated — lomustine is a nitrosourea and
+crosses freely, and radiation has access by construction. **The two properties this row needs may be
+negatively correlated across the available agents**: what crosses tends to be a DNA-damaging agent whose
+kill needs mitosis, and what kills a resting cell tends to be a signalling or metabolic agent that does not
+cross. That is a hypothesis about the catalogue, not a finding — untested across the whole set, recorded so
+the next session tests it. If it holds, it is a structural statement about why this row has stayed open
+rather than one more missing figure.
+
+**A slip in my own scratch arithmetic, recorded so it does not travel.** Computing the required continuous
+access I indexed the first element of the non-gated list and read its access as the group's; that element
+is anti-PD-1 at 0.0010, not the four-agent group at 0.0210. The figure that stands is the one derived from
+the group, 0.0210 to 0.0591. Nothing was reported from the wrong value.
+
+Theorems 142, live claims 478. Brain tissue and the spine both open.
