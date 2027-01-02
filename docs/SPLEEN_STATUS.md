@@ -9991,3 +9991,29 @@ field holds no lung, oesophagus, gut or oral mucosa, so the thoracic trial's har
 and does not bind here. P62's own summary is *"buys budget, not depth"*. So here a candidate clearing
 the mechanism bar **is** worth something, and the search is for depth at the deposit rather than for
 an unused harm axis.
+
+### The one candidate that fits the lever's shape is already assessed and already refused
+
+The lever's specification — an agent whose rate is **derived** rather than outcome-calibrated,
+delivering ≥1.93 logs at a disrupted deposit — fits lomustine almost exactly, which made it the
+obvious next candidate: `hsa_agent_tiers` calls it a *"CNS-penetrant finite-course log-remover for
+routes 8 and 12b in the brain"*, it is licensed, it has a canine trial in **this** disease (Moore
+2017, PMID 28828962, 30 stage II dogs), and the recommended programme **drops** it, so it looked like
+stored-but-unused capacity of the kind this session keeps finding.
+
+**It is not.** `hsa_agent_models` already carries it with a prior built the way rule 15 requires:
+kill ~ U(0, 0.0445)/day, graded TRANSFERRED, taken from a responder in the tumour that is this drug's
+best canine indication and entered as a **ceiling** here, because the one in-disease series reached
+158 days against the 150–200 doxorubicin reaches alone.
+
+**It fails by an inequality over its whole range, which is the strongest form of refusal:** at most
+0.0445 / 0.0912 = **0.49 of growth** at the median bar, against a clearing threshold of 1.403, so the
+entire prior lies below growth. It removes no logs at any admissible value, because a rate below
+growth is not a slow kill, it is growth. No sweep is owed and no measurement would change it.
+Temozolomide inherits the same ceiling by a written class transfer, so the second CNS-penetrant
+alkylator does not rescue the first.
+
+Worth checking anyway because the record had corrected itself here once, having first called
+lomustine's depth settled on commit 99cb75a — which is on the histiocyte line and derives its figure
+in another tumour, reached because `git log --all` spans every branch. Already caught, already
+repaired, and it is why the figure is a ceiling rather than a central value.

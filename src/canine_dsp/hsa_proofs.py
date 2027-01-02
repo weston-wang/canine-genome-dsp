@@ -2245,6 +2245,33 @@ THE_SELECTIVITY_REQUIREMENT_IS_COMPUTED_AGAINST_A_TARGET_RADIATION_NEED_NOT_MEET
         "readable deposit and nothing else', so it depends on antigen presentation, which is a named "
         "escape. The class is assessed and bounded, not unscored and not excluded for access."),
 
+    "AND_THE_ONE_CANDIDATE_THAT_FITS_THE_LEVER_S_SHAPE_IS_ALREADY_ASSESSED_AND_ALREADY_REFUSED": (
+        "The lever's specification -- an agent whose rate is DERIVED rather than outcome-calibrated, "
+        "delivering >= 1.93 logs at a disrupted deposit -- fits lomustine almost exactly, and that "
+        "made it the obvious next candidate: hsa_agent_tiers calls it a 'CNS-penetrant finite-course "
+        "log-remover for routes 8 and 12b in the brain', it is LICENSED, it has a canine trial in "
+        "THIS disease (Moore 2017, PMID 28828962, 30 stage II dogs), and the recommended programme "
+        "DROPS it, so it looked like stored-but-unused capacity of the kind this session keeps "
+        "finding. IT IS NOT. hsa_agent_models already carries it with a prior built the way rule 15 "
+        "requires: kill ~ U(0, 0.0445)/day, graded TRANSFERRED, the figure taken from a RESPONDER in "
+        "the tumour that is this drug's best canine indication and entered as a CEILING here, "
+        "because the one in-disease series reached 158 days against the 150-200 doxorubicin reaches "
+        "alone. "
+        "IT FAILS BY AN INEQUALITY OVER ITS WHOLE RANGE, WHICH IS THE STRONGEST FORM OF REFUSAL: at "
+        "most 0.0445/0.0912 = 0.49 OF GROWTH at the median bar, against a clearing threshold of "
+        "1.403, so THE ENTIRE PRIOR LIES BELOW GROWTH. It removes no logs at any admissible value, "
+        "because a rate below growth is not a slow kill, it is growth. No sweep is owed and no "
+        "measurement would change it: the refusal holds for every value inside the prior. "
+        "TEMOZOLOMIDE INHERITS THE SAME CEILING BY A WRITTEN CLASS TRANSFER (both alkylators, the "
+        "same repair enzyme removes the lesion, and a single methyl adduct is the less lethal of the "
+        "two per lesion, so lomustine's ceiling is not exceeded), so the second CNS-penetrant "
+        "alkylator does not rescue the first. "
+        "WHY IT WAS WORTH CHECKING ANYWAY: the record already corrected itself here once, having "
+        "first called lomustine's depth SETTLED on commit 99cb75a, which is on the histiocyte line "
+        "and derives its figure in another tumour -- reached because `git log --all` spans every "
+        "branch. That is this project's inherit-the-machinery-never-the-numbers rule, already caught "
+        "and already repaired, and it is why the figure is a ceiling rather than a central value."),
+
     "IS_THIS_ROW_AGENT_LIMITED_OR_BUDGET_LIMITED__BECAUSE_THE_TWO_CALL_FOR_OPPOSITE_SEARCHES": (
         "Relayed from a row that is BUDGET-limited (0.990 on marrow, 0.956 on the immune axis, local "
         "97% spent), where an added agent at low dose makes the row WORSE because a present agent "
