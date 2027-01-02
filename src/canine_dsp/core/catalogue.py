@@ -33,6 +33,16 @@ from __future__ import annotations
 
 from .regimen import Agent, Axis, Escape, Layer
 
+#: THE GROWTH BAR, DECLARED ONCE FOR THE WHOLE LINE. Relayed from the lymph node line, which found its
+#: own kill floor written as ELEVEN SEPARATE LITERALS IN ELEVEN MODULES -- every guard comparing a
+#: module against its own copy, all eleven equal, so nothing had broken and a correction in one would
+#: have left ten stale. THE SAME DEFECT WAS HERE AND IN ITS SHARPEST FORM: FOUR MODULES EACH DECLARED
+#: THIS NUMBER AND THREE OF THEM SAID IN THEIR OWN COMMENT THAT THEY WERE THE ONE PLACE -- "Named here
+#: so the multiplier is applied to one place" and "The brain growth bar this line derives everything
+#: else from". A comment asserting singularity is not singularity, and four such comments are worse
+#: than none, because each one stops the next reader looking. It lives HERE because catalogue is the
+#: leaf: radiation_depth reaches catalogue through escape_by_escape already, so the arrow only runs
+#: this way and putting it in radiation_depth would be a cycle. Sources: PMID 36136714 / PMID 31919895.
 GROWTH_PER_DAY = 0.055
 
 PARENCHYMA = "invaded parenchyma, intact barrier"

@@ -29,8 +29,8 @@ from __future__ import annotations
 
 SYSTEMIC_ROUTE = "oral, systemic (the current best programme)"
 
-#: The brain growth bar this line derives everything else from (PMID 36136714 / PMID 31919895).
-BRAIN_BAR_PER_DAY = 0.055
+#: The brain growth bar this line derives everything else from. READ, NOT RE-DECLARED; see catalogue.
+from .catalogue import GROWTH_PER_DAY as BRAIN_BAR_PER_DAY
 
 
 def margins_without_the_beam(folds: tuple[float, ...] = (1.0, 4.0, 20.0)) -> dict:

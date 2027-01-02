@@ -145,15 +145,25 @@ MEDIAN_SURVIVAL_DEFINITIVE = Measurement(
     value=44,
     quantity=Quantity.MEDIAN_SURVIVAL_DAYS,
     population=Population(Species.DOG, Disease.HISTIOCYTIC_SARCOMA_CNS),
-    source="Toyoda 2020, PMC7096655, n=102 -- definitive therapy, 95% CI 17-97",
-    n=102,
+    source=("Toyoda 2020, PMC7096655 / PMID 31919895 -- DEFINITIVE therapy arm, median 44 days, "
+            "95% CI 17-97. THE ARM'S OWN n IS 27, NOT THE COHORT'S 102: the study enrolled 102 dogs "
+            "with HS (its ANIMALS line) and this median belongs to the subgroup given definitive "
+            "treatment, which net_survival.STANDARD_OF_CARE_SOURCE records from the full text as 27. "
+            "Attaching the cohort's n to a per-arm median overstates the denominator FOURFOLD and "
+            "runs in the flattering direction, because it makes the comparator look better supported "
+            "than it is. Found by checking a docstring's claim that a figure lives in one place."),
+    n=27,
 )
 
 MEDIAN_SURVIVAL_PALLIATIVE = Measurement(
     value=5,
     quantity=Quantity.MEDIAN_SURVIVAL_DAYS,
     population=Population(Species.DOG, Disease.HISTIOCYTIC_SARCOMA_CNS),
-    source="Toyoda 2020, PMC7096655 -- palliative, 95% CI 3-22",
+    source=("Toyoda 2020, PMC7096655 / PMID 31919895 -- PALLIATIVE arm, median 5 days, 95% CI 3-22. "
+            "THE ARM'S OWN n IS NOT SEPARATELY RECORDED ON THIS BRANCH and is not invented here: 102 "
+            "is the whole HS cohort, and the residual after the 27-dog definitive arm is not stated "
+            "to be the palliative arm. Carried as the cohort's n WITH THAT SAID, rather than as a "
+            "per-arm figure, so nothing reads it as one."),
     n=102,
 )
 

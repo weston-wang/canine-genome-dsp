@@ -55,8 +55,10 @@ import random
 from . import log_kill as lk
 from . import sites
 
-#: The bar every site is scaled from. Named here so the multiplier is applied to one place.
-BRAIN_BAR_PER_DAY = 0.055
+#: The bar every site is scaled from. READ, NOT RE-DECLARED: the comment that used to sit here said it
+#: was "named here so the multiplier is applied to one place", and three other modules said the same of
+#: themselves. See the note in catalogue, which is now the one place.
+from .catalogue import GROWTH_PER_DAY as BRAIN_BAR_PER_DAY
 
 
 def bar_under_arrest(bar: float, arrest_fraction: float) -> float:

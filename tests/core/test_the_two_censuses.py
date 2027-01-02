@@ -617,3 +617,56 @@ def test_a_planted_fault_rigs_in_the_direction_that_must_flip_the_verdict():
         "test_the_condition_is_not_prose.py", "test_the_store_is_what_was_reported.py"], (
         "a new guard rigs a constant; check it rigs in the direction that must flip the verdict, then "
         f"add it here: {[p.name for p in rigs]}")
+
+
+def test_the_growth_bar_is_declared_once_and_no_module_re_declares_it():
+    """Relayed from the lymph node line, whose kill floor was eleven literals in eleven modules -- all
+    equal, so nothing had broken, and the failure mode is that a correction in one leaves ten stale.
+
+    THE SAME DEFECT WAS HERE IN ITS SHARPEST FORM: four modules declared the growth bar and three said
+    in their own comments that they were the one place. A comment asserting singularity is not
+    singularity, and four such comments are worse than none because each stops the next reader looking.
+
+    AST-KEYED, NOT TEXT-KEYED, which is this branch's own rule after a guard of its own matched its own
+    source twice in one night. It also catches the sub-kind a module-constant census would have buried:
+    a DEFAULT ARGUMENT holding the bar is a worse copy than a constant, because it is invisible at every
+    call site and a stale one supplies the old number silently.
+    """
+    import ast
+    import pathlib
+
+    from canine_dsp.core import catalogue as cat
+
+    bar = cat.GROWTH_PER_DAY
+    root = pathlib.Path(cat.__file__).parent
+    offenders: list[str] = []
+    for path in sorted(root.glob("*.py")):
+        if path.name == "catalogue.py":
+            continue  # the one place, by design
+        tree = ast.parse(path.read_text())
+        for node in ast.walk(tree):
+            # A module-level or class-level constant holding the bar.
+            if isinstance(node, ast.Assign):
+                for value in ([node.value] if not isinstance(node.value, ast.Tuple)
+                              else list(node.value.elts)):
+                    if isinstance(value, ast.Constant) and value.value == bar:
+                        names = [t.id for t in node.targets if isinstance(t, ast.Name)]
+                        if names:
+                            offenders.append(f"{path.name}: {names[0]} = {bar}")
+            # A default argument holding the bar.
+            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                for default in list(node.args.defaults) + list(node.args.kw_defaults):
+                    if isinstance(default, ast.Constant) and default.value == bar:
+                        offenders.append(f"{path.name}: {node.name}(... = {bar})")
+
+    assert not offenders, (
+        "the growth bar is declared once, in catalogue, and read everywhere else; each of these is a "
+        "copy that a correction to the bar would leave stale while every guard compared a module "
+        f"against its own copy: {offenders}")
+
+    # And the reading still agrees everywhere, which is what makes this a latent defect rather than a
+    # live one -- stated so that a future pass does not read a clean guard as "nothing was wrong".
+    from canine_dsp.core import adjuvant_route as ar
+    from canine_dsp.core import arrest_not_kill as ak
+    from canine_dsp.core import radiation_depth as rd
+    assert rd.GROWTH_PER_DAY == ak.BRAIN_BAR_PER_DAY == ar.BRAIN_BAR_PER_DAY == bar

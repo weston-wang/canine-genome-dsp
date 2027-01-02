@@ -69,6 +69,22 @@ from __future__ import annotations
 
 import math
 import random
+import re
+
+from . import presentation
+
+
+def _ci_from(measurement, fallback: tuple[float, float]) -> tuple[float, float]:
+    """Read the confidence interval out of the anchor's own source string, so the interval and the
+    median cannot drift apart. The fallback is asserted equal, never silently substituted: a default
+    that quietly replaces a read is how a figure stops being read while every guard still passes."""
+    found = re.search(r"95% CI (\d+)-(\d+)", measurement.source)
+    assert found, f"the anchor's source must carry its interval: {measurement.source!r}"
+    interval = (float(found.group(1)), float(found.group(2)))
+    assert interval == fallback, (
+        f"the anchor's interval {interval} disagrees with the one this module used {fallback}; "
+        "that is a real disagreement between two copies and must be resolved at the anchor")
+    return interval
 from dataclasses import dataclass, field
 
 HORIZON_DAYS = 365.0
@@ -98,14 +114,19 @@ HELD_ONLY_SURVIVAL_DAYS = 8.14 * 365.0
 WITHIN_A_YEAR_GRID: tuple[float, ...] = (30.0, 60.0, 90.0, 180.0, 365.0)
 
 #: Median survival with PALLIATIVE care only, days: the magnitude comparator, not the gate.
-#: Log-uniform over the published confidence interval of the palliative arm (PMID 31919895).
-UNTREATED_MEDIAN_DAYS = (3.0, 22.0)
+#: READ FROM presentation, NOT RE-STATED. presentation's own docstring says the presentation "is
+#: defined ONCE, here, and everything else in the restructured package reads it from here rather than
+#: restating it" -- AND THESE TWO COMPARATORS WERE RESTATED HERE, while presentation's copies were
+#: read by nothing but their own test. A docstring asserting singularity is not singularity, and this
+#: is the second place on the branch where one was wrong tonight. Checking it also found that
+#: presentation attached the COHORT's n (102) to the DEFINITIVE ARM's median, whose own n is 27.
+UNTREATED_MEDIAN_DAYS = _ci_from(presentation.MEDIAN_SURVIVAL_PALLIATIVE, (3.0, 22.0))
 
 #: Median survival under STANDARD OF CARE, days: the pass/fail comparator. Log-uniform over the
 #: published confidence interval of the definitive arm, same cohort, same site, same disease. That
 #: arm's own surgical and anaesthetic deaths are already inside its survival curve, so charging this
 #: programme's mortality against it is not a double charge.
-STANDARD_OF_CARE_MEDIAN_DAYS = (17.0, 97.0)
+STANDARD_OF_CARE_MEDIAN_DAYS = _ci_from(presentation.MEDIAN_SURVIVAL_DEFINITIVE, (17.0, 97.0))
 STANDARD_OF_CARE_SOURCE = (
     "27 dogs with central-nervous-system histiocytic sarcoma given definitive treatment (surgery, "
     "radiation or lomustine in any combination), median 44 days, 95% CI 17-97 (PMID 31919895)"

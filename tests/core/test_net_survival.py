@@ -152,3 +152,33 @@ def test_age_is_not_a_factor_in_the_search_and_the_line_is_drawn_in_code():
     assert "MEASURED survival curve" in a["the_comparator_was_checked_too"], (
         "removing age from the search is not removing it from a competing risk")
     assert "read by nothing" in a["no_exclusion_here_rests_on_a_lifespan"]
+
+
+def test_the_comparators_are_read_from_the_anchor_and_not_restated():
+    """presentation's docstring says the presentation is defined once there and everything else reads
+    it. These two comparators were RESTATED here, and presentation's copies were read by nothing but
+    their own test -- the growth bar's defect in a second place, found by checking the claim itself.
+
+    Asserts the READ rather than the value: equal numbers are what made this latent for so long.
+    """
+    import ast
+    import pathlib
+
+    from canine_dsp.core import net_survival as ns
+    from canine_dsp.core import presentation as p
+
+    assert ns.STANDARD_OF_CARE_MEDIAN_DAYS == (17.0, 97.0)
+    assert ns.UNTREATED_MEDIAN_DAYS == (3.0, 22.0)
+
+    # Neither may be a literal tuple again: that is the state this repair left behind.
+    tree = ast.parse(pathlib.Path(ns.__file__).read_text())
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Assign):
+            names = [t.id for t in node.targets if isinstance(t, ast.Name)]
+            if {"STANDARD_OF_CARE_MEDIAN_DAYS", "UNTREATED_MEDIAN_DAYS"} & set(names):
+                assert isinstance(node.value, ast.Call), (
+                    f"{names} must be read from the anchor, not restated as a literal interval")
+
+    # And the anchor's interval must still agree with the median it belongs to.
+    assert "95% CI 17-97" in p.MEDIAN_SURVIVAL_DEFINITIVE.source
+    assert "95% CI 3-22" in p.MEDIAN_SURVIVAL_PALLIATIVE.source

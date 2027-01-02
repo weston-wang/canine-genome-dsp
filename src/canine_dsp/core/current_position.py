@@ -154,6 +154,17 @@ def _the_two_axes_missed_entirely() -> dict:
     portedcell = thm.the_ported_cell_for_the_margin()
     outeraxes = thm.the_axes_enumerated_for_the_outer_parenchyma()
     senoreach = thm.the_senolytics_brain_reach_derived()
+    mortgate = thm.the_mortality_gate_checked_for_the_shape_that_hid_it_elsewhere()
+    hidstate = thm.are_the_hidden_rows_closed_in_the_wrong_state()
+    fluidcell = thm.can_a_cell_in_the_fluid_reach_a_deposit_in_tissue()
+    localbot = thm.can_the_local_route_close_the_bottom_of_the_brain_tissue_range()
+    clamps = thm.every_clamp_in_the_path_and_how_often_it_binds()
+    shortfall = thm.is_the_shortfall_depth_or_harm()
+    catderiv = thm.the_catalogue_against_what_the_branch_has_derived()
+    homeprod = thm.the_compartment_homing_product_scored()
+    doserescore = thm.the_dose_choice_rescored_now_that_the_fluid_rows_are_calculated()
+    trioargmax = thm.the_trio_requirement_as_an_argmax_rather_than_a_table()
+    wrongstate = thm.the_wrong_state_finding_retracted()
     ends = thm.what_each_end_of_the_radiosensitivity_range_actually_bounds()
     noradn = thm.what_closes_interstitium_without_radiation()
     cellprop = thm.the_cell_product_as_a_proposition()
@@ -242,6 +253,28 @@ def _the_two_axes_missed_entirely() -> dict:
             {k: v for k, v in outeraxes.items() if isinstance(v, str)},
         "the_senolytics_brain_reach_derived":
             {k: v for k, v in senoreach.items() if isinstance(v, str)},
+        "are_the_hidden_rows_closed_in_the_wrong_state":
+            {k: v for k, v in hidstate.items() if isinstance(v, str)},
+        "can_a_cell_in_the_fluid_reach_a_deposit_in_tissue":
+            {k: v for k, v in fluidcell.items() if isinstance(v, str)},
+        "can_the_local_route_close_the_bottom_of_the_brain_tissue_range":
+            {k: v for k, v in localbot.items() if isinstance(v, str)},
+        "every_clamp_in_the_path_and_how_often_it_binds":
+            {k: v for k, v in clamps.items() if isinstance(v, str)},
+        "is_the_shortfall_depth_or_harm":
+            {k: v for k, v in shortfall.items() if isinstance(v, str)},
+        "the_catalogue_against_what_the_branch_has_derived":
+            {k: v for k, v in catderiv.items() if isinstance(v, str)},
+        "the_compartment_homing_product_scored":
+            {k: v for k, v in homeprod.items() if isinstance(v, str)},
+        "the_dose_choice_rescored_now_that_the_fluid_rows_are_calculated":
+            {k: v for k, v in doserescore.items() if isinstance(v, str)},
+        "the_trio_requirement_as_an_argmax_rather_than_a_table":
+            {k: v for k, v in trioargmax.items() if isinstance(v, str)},
+        "the_wrong_state_finding_retracted":
+            {k: v for k, v in wrongstate.items() if isinstance(v, str)},
+        "the_mortality_gate_checked_for_the_shape_that_hid_it_elsewhere":
+            {k: v for k, v in mortgate.items() if isinstance(v, str)},
         "which_propositions_reached_no_verdict_and_what_is_still_owed":
             {k: v for k, v in reach.items() if isinstance(v, str)},
         "what_each_end_of_the_radiosensitivity_range_bounds":

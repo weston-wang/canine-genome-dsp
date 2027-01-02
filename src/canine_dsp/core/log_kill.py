@@ -56,6 +56,10 @@ import math
 
 from . import response_duration as rd
 from . import sites
+#: READ, NOT RE-DECLARED -- these were DEFAULT ARGUMENTS holding the growth bar, which is a worse
+#: copy than a module constant: it is invisible at every call site, so a stale one supplies the old
+#: number silently. See the note in catalogue, which is the one place.
+from .catalogue import GROWTH_PER_DAY
 
 LN10 = math.log(10.0)
 
@@ -338,7 +342,7 @@ def _median(values: list[float]) -> float:
     return v[len(v) // 2] if v else float("nan")
 
 
-def _implied_kill(residual: float, days: float, bar: float = 0.055) -> float:
+def _implied_kill(residual: float, days: float, bar: float = GROWTH_PER_DAY) -> float:
     """The kill the standard drug is implied to deliver, from the same regrowth data as the bar.
 
     A KILL DERIVED FROM A GROWTH RATE MUST BE SPENT AGAINST THE SAME GROWTH RATE, a sampling rule
@@ -604,7 +608,7 @@ ARRIVAL_AGAINST_ENGAGEMENT = {
 DOCUMENTED_DOSING_AND_SURVIVAL: tuple[float, float] = (278.0, 359.0)
 
 
-def a_time_derived_rate_is_capped_at_its_own_CEILING(bar: float = 0.055) -> dict:
+def a_time_derived_rate_is_capped_at_its_own_CEILING(bar: float = GROWTH_PER_DAY) -> dict:
     """THE CAP ON A TIME-DERIVED AGENT IS THE CEILING OF ITS OWN RATIO, NOT ITS MEDIAN (oral line).
 
     That line's four time-derived agents each gain LESS TIME THAN THEIR OWN DOSING PERIOD -- 63 days

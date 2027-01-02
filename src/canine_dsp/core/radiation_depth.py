@@ -33,6 +33,7 @@ import math
 from . import escape_by_escape as ebe
 from . import the_dose_lever as dose
 from . import the_marrow_graft_restored as graft
+from .catalogue import GROWTH_PER_DAY  # declared once, in the leaf; see the note there
 
 LN10 = math.log(10.0)
 
@@ -50,7 +51,6 @@ COURSE_IN_THE_CASE = ((1, 5.0), (4, 8.0))
 
 #: Days the course of record occupies, during which surviving cells regrow at the site's bar.
 COURSE_DAYS = 12.0
-GROWTH_PER_DAY = 0.055
 
 #: The case, as measured.
 CASE_MASS_MM = (22.0, 14.0, 16.0)

@@ -11199,3 +11199,65 @@ this suite exists to catch rather than commit.
 
 COUNTS UNMOVED: 2 unresolvable / 2 by host biology / 1 by harm / 2 not deep enough / 1 by proof / 1 not
 reachable.
+
+## 2 JANUARY 2027, 08:50 — FOUR CLAIMS OF SINGLE-SOURCING, AND THREE OF THEM WERE WRONG
+
+**WHAT THE LAST TEN PROPOSITIONS TURNED OUT TO BE.** I recorded that each looked, from its headline, like
+a retraction, a clean relayed check, or a re-scoring stated elsewhere, and marked that provisional
+because it was made from headlines. **Reading them, not one was superseded.** Every one carries something
+the position did not, and two bear directly on figures the position states:
+
+* **The trio's threshold of 0.279 is the favourable reading of a two-valued quantity.** The argmax is
+  brain tissue only where the tablets supply at least 0.894 logs in the fluid; the adopted dose supplies
+  0.98 at the favourable cells-lost share and **zero at both lower shares**, so the crossover sits almost
+  exactly at the adopted dose's best reading and the requirement is **0.353** on the other side of it.
+* **The fluid term's `max()` over cells-lost shares is a choice of the most favourable reading**, not a
+  clamp — on the very term this session re-priced hours earlier.
+
+**EVEN THE RETRACTION WAS LOAD-BEARING**, because it records an exemption so a withdrawn correction is not
+re-applied to the field. **So the default is now written down: nothing in this store is superseded until
+it has been read, and a headline is not a reading.** Measured twice in one night — first in the count
+(six said, ten true), then in the kind (superseded said, none true).
+
+**WES'S CONSTRAINT THAT THE TREATMENT CANNOT KILL THE PATIENT: IT BINDS, AND THAT IS NOW CHECKED RATHER
+THAN ASSUMED.** A procedure-heavy programme with no agent is rejected at every horizon inside a year,
+worst gain **−0.4875** against standard of care and **−0.0293 against no treatment at all** — it kills
+more dogs than the disease would. Removing the mortality term takes the programme of record from 0.7247
+to 1.0000, so the term is load-bearing. **But the proof that it bites reached no verdict**: the function
+that rigs a failing programme was read by its own test and by nothing in the computation path. Wired.
+A term being read and a rejection being demonstrated are different claims.
+
+**THREE CLAIMS OF SINGLE-SOURCING, CHECKED, AND ALL THREE FALSE.**
+
+1. **The growth bar was declared in four modules and three said in their own comments that they were the
+   one place** — "Named here so the multiplier is applied to one place". A comment asserting singularity
+   is not singularity, and four such comments are worse than none because each stops the next reader
+   looking. Now declared once in the leaf and read everywhere, with an **AST-keyed** guard. The precise
+   census also found the sub-kind a module-constant count would have buried: **four default arguments**
+   holding the bar, which is a worse copy than a constant because it is invisible at every call site.
+2. **A survival median carrying the study's denominator instead of its arm's.** `presentation` opens by
+   declaring itself the anchor everything reads — and its two comparators were read by nothing but their
+   own test while `net_survival` restated them. Checking that found the real defect: the definitive
+   arm's median of 44 days carried **n = 102, the whole cohort, where the arm's own n is 27** — a
+   fourfold overstatement running in the flattering direction, since it makes the comparator look better
+   supported than it is. Corrected, and the palliative arm's n is recorded as **not separately known**
+   rather than given one. The guard that asserted `n == 102` for both arms was the defect held by a test.
+3. **A harm charge announced as wired that the ledger does not carry.** One heading read "THE HARM SIDE
+   IS NOW WIRED" while the next key of the same dict said the charge sits NOWHERE, and both were true of
+   different things: the 0.304 is derived in that proposition's own prose, and `toxicity.PROFILES` has no
+   transporter-block entry, so **the budget the gate reads charges it zero**. It sits under a withdrawal
+   of record — the only option that met the brain row's requirement is refused on it — so re-running the
+   budget would bring that option back free. The arithmetic stands; the claim that the ledger knows it is
+   withdrawn, with a guard asserting across the boundary an import cannot cross.
+
+**AND A VERIFICATION OF MY OWN THAT COULD NOT HAVE FAILED.** I confirmed one of these repairs by printing
+a function signature — which shows the VALUE 0.055 whether it is a literal or a read — and by a grep whose
+output I did not check. The edit had silently not applied, and the full run caught it. **A check that
+returns the same answer either way is not a check**, which is this suite's own rule, broken by me in the
+act of enforcing it. Re-verified by AST.
+
+**WHAT MOVED: NOTHING.** No verdict, no count. 2 unresolvable / 2 by host biology / 1 by harm / 2 not deep
+enough / 1 by proof / 1 not reachable. Brain tissue remains **OPEN, BY HOST BIOLOGY** with two forward
+candidates failing for unrelated reasons. Reached: **101 of 101**, which is a floor under the next audit
+and not a clean bill — being merged into the position makes a proposition visible, not acted on, and
+acting on the trio's two-valued threshold is work this pass names and does not do.

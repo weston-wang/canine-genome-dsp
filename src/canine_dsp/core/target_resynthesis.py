@@ -71,6 +71,9 @@ from . import derived_rates as dr
 from . import pulsed_kill as pulsed
 from . import survivable as sv
 from .toxicity import Organ
+#: READ, NOT RE-DECLARED. These were DEFAULT ARGUMENTS holding the bar, which is a worse copy than a
+#: module constant: it is invisible at every call site, so a stale one supplies the old number silently.
+from .catalogue import GROWTH_PER_DAY
 
 #: Objective response to lomustine in canine histiocytic sarcoma: 46% of 59 dogs, median survival
 #: 106 days (PMID 17338159); 29% of 21 dogs in the second series (PMID 21155191). This is the only
@@ -86,7 +89,7 @@ RESPONSE_ASSESSMENT_DAYS = (21.0, 42.0)
 LOW_DOSE_FRACTION = (45.0 / 90.0, 45.0 / 70.0)
 
 
-def lomustine_kill_per_day(rng: random.Random, responder: bool, growth: float = 0.055) -> float:
+def lomustine_kill_per_day(rng: random.Random, responder: bool, growth: float = GROWTH_PER_DAY) -> float:
     """Kill supplied by low-dose lomustine, DERIVED from the measured canine response.
 
     A recorded objective response is at least a halving of measurable disease by the assessment,
@@ -201,7 +204,7 @@ ALREADY_COVERED = {
 
 
 def the_programme_across_the_two_states(n: int = 4_000, seed: int = 11,
-                                        growth: float = 0.055) -> dict:
+                                        growth: float = GROWTH_PER_DAY) -> dict:
     """Margin at the invading edge and outside the skull, by lomustine response and by fold.
 
     Reported as two STATES of the dog rather than as one mixture, for the reason the marrow

@@ -86,10 +86,28 @@ def test_the_only_intact_barrier_measurement_is_a_rat_and_the_wrong_drug():
 
 def test_the_measured_survival_benchmarks_are_short_and_sourced():
     assert p.MEDIAN_SURVIVAL_DEFINITIVE.value == 44
+    # THE ARM'S OWN DENOMINATOR, NOT THE COHORT'S. This was 102 -- the study's whole HS cohort --
+    # attached to a median belonging to the 27-dog definitive subgroup, which overstates the
+    # denominator fourfold in the flattering direction. Asserted as the arm's n so a revert fails.
+    assert p.MEDIAN_SURVIVAL_DEFINITIVE.n == 27, (
+        "the definitive arm's median carries the definitive arm's n; the cohort's 102 belongs to the "
+        "study, and this project audits denominators rather than rates alone")
+    assert "NOT THE COHORT'S 102" in p.MEDIAN_SURVIVAL_DEFINITIVE.source
+    assert "NOT SEPARATELY RECORDED" in p.MEDIAN_SURVIVAL_PALLIATIVE.source, (
+        "the palliative arm's own n is not on this branch and is not invented; saying so is what stops "
+        "the cohort's n being read as a per-arm figure a second time")
     assert p.MEDIAN_SURVIVAL_PALLIATIVE.value == 5
+    # RE-POINTED. This asserted `m.n == 102` for BOTH arms, which is the defect itself held by a
+    # guard: 102 is the study's whole HS cohort and the definitive arm's median belongs to 27 dogs.
+    # The guard now asserts that each arm's n is ACCOUNTED FOR -- the definitive arm's own, and the
+    # palliative arm's stated as not separately recorded -- rather than that both equal the cohort.
     for m in (p.MEDIAN_SURVIVAL_DEFINITIVE, p.MEDIAN_SURVIVAL_PALLIATIVE):
         assert m.quantity is Quantity.MEDIAN_SURVIVAL_DAYS
-        assert "Toyoda" in m.source and m.n == 102
+        assert "Toyoda" in m.source
+        assert "95% CI" in m.source, "the interval travels with the median or they can drift apart"
+    assert p.MEDIAN_SURVIVAL_PALLIATIVE.n == 102, (
+        "carried as the COHORT's n and said to be, because the palliative arm's own n is not on this "
+        "branch; it must not be quietly changed to a per-arm number nobody read")
 
 
 def test_survival_reads_for_the_breed_population_because_it_is_agent_independent():

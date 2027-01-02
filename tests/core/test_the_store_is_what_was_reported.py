@@ -1131,8 +1131,18 @@ def test_the_three_arms_are_not_allowed_to_establish_the_lineage_mechanism():
     established. This guard fails if a later session promotes the direction to a mechanism."""
     from canine_dsp.core import the_verdicts_as_theorems as thm
 
-    failed = [name for name, ok, _ in thm.THE_DC_VACCINE_ARMS if not ok]
-    assert len(failed) == 2, "both haematopoietic arms failed; one failing arm would be a different claim"
+    # THE COUNT CARRIES THE NAMES. Relayed from the lymph node line: a bare count passes if a different
+    # item fails while this one succeeds. Here that is not hypothetical -- the whole narrowing is that
+    # the two that failed are the HAEMATOPOIETIC arms and the one that primed is EPITHELIAL, so
+    # `len(failed) == 2` would have passed unchanged if the squamous arm began failing and one
+    # haematopoietic arm began priming, which is the reading this guard exists to forbid.
+    failed = sorted(name for name, ok, _ in thm.THE_DC_VACCINE_ARMS if not ok)
+    primed = sorted(name for name, ok, _ in thm.THE_DC_VACCINE_ARMS if ok)
+    assert len(failed) == 2, "one failing arm would be a different claim"
+    assert all("squamous" not in name.lower() for name in failed), (
+        f"the epithelial arm primed; if it is among the failures the lineage reading changes: {failed}")
+    assert any("squamous" in name.lower() for name in primed), (
+        f"the arm that primed must still be the epithelial one: {primed}")
     r = thm.the_vaccine_axis_scored_in_this_tumour_rather_than_excluded()
     assert "NOT evidence" in r["*** THE NARROWING THAT CUTS AGAINST THE TIDIEST READING ***"]
 
@@ -1794,9 +1804,16 @@ def test_the_withdrawn_stack_is_marked_in_the_function_that_renders_it():
     assert "NOT A LIVE" in marker and "ataxia" in marker
     assert "stacked_with_the_transporter_block" in barrier, (
         "the arithmetic stays on record beneath the withdrawal rather than being deleted")
+    # RE-POINTED AT THE REASON, not at the heading. This read the key literally, so it broke when the
+    # heading was corrected -- the old one claimed the harm side was WIRED while toxicity.PROFILES
+    # carries no transporter-block entry at all. What must hold is that the withdrawal is still stated
+    # and that the text says where the charge actually lives, whatever the heading is called.
     cat = thm.the_aiding_agent_catalogue_read_by_the_computation()
-    assert "withdrawn" in cat[
-        "*** THE HARM SIDE IS NOW WIRED FOR THE ONE THAT WAS CHARGED NOWHERE ***"]
+    harm = cat[next(k for k in cat if "HARM SIDE" in k)]
+    assert "withdrawn" in harm
+    assert "charges it ZERO" in harm, (
+        "the charge is derived in this proposition's prose and the budget the gate reads charges it "
+        "nothing; the withdrawal must not read as enforced by the ledger")
 
 
 def test_the_resupply_derivation_runs_against_the_barrier_finding_rather_than_with_it():
@@ -3799,25 +3816,43 @@ def test_every_public_theorem_is_reached_by_the_reported_position_or_counted_as_
 
 
 def test_the_reachability_defect_is_not_reported_as_repaired():
-    """A partial repair reported as a repair is worse than none, because nobody looks again."""
+    """A closed count reported as a clean bill is worse than an open one, because nobody looks again.
+
+    RE-POINTED TWICE, AND THE PATTERN IS THE LESSON. Version one pinned the words "at least six" and
+    broke when that count was corrected UPWARD. Version two pinned "NOT REPAIRED" and broke when the
+    count closed. Both times I had written the guard against the text I had just written rather than
+    against the reason, which is the failure this suite exists to catch rather than commit. This version
+    asserts the STRUCTURAL claim that survives either count: that being reached is not the same as being
+    acted on, and that the two propositions bearing on stated figures are named as unfinished work.
+    """
     from canine_dsp.core import the_verdicts_as_theorems as thm
 
     out = thm.which_propositions_reach_no_verdict()
-    assert "NOT REPAIRED AND IS NOT REPORTED AS REPAIRED" in out["the_honest_status"]
-    assert "luck rather than diligence" in out["the_honest_status"], (
-        "no verdict moved, and the reason it did not move must be stated as luck")
+    status = out["the_honest_status"]
+    assert "does not make the position ACT on it" in status, (
+        "merging a proposition's prose makes it visible, not consumed; a count that conflates the two "
+        "would let the next audit read a floor as a clean bill")
+    assert "NOT A CLEAN BILL" in status
+
+    # The correction to my own count must stay on the record: understating a count of unread
+    # propositions runs in the flattering direction.
     owed = out["*** WHAT IS STILL OWED, NAMED RATHER THAN BULK-WIRED ***"]
-    # RE-POINTED AT THE REASON. The first version of this guard was pinned to the words "at least six",
-    # so it broke the moment that count was CORRECTED UPWARD -- a guard defending the conclusion it was
-    # written beside, which is the failure this suite is supposed to catch rather than commit.
-    assert "UNDERSTATED IT" in owed, (
-        "the count of load-bearing unread propositions was understated, and understating it runs in the "
-        "flattering direction; the correction must stay on the record rather than be overwritten")
-    assert "flattering direction" in owed
-    provisional = out["the_ten_that_remain_and_why_they_are_not_wired_tonight"]
-    assert "provisional" in provisional and "NOT FROM READING THEM WHOLE" in provisional, (
-        "a judgement made from headlines must say so; deciding a proposition is superseded without "
-        "reading it is this project's most frequent defect")
+    assert "UNDERSTATED IT" in owed and "flattering direction" in owed
+
+    # And the second, worse instance: the judgement that they were superseded, made from headlines.
+    wrong = out["*** THE PROVISIONAL JUDGEMENT WAS WRONG IN ALL TEN CASES, AND THAT IS THE FINDING ***"]
+    assert "NOT ONE WAS SUPERSEDED" in wrong, (
+        "the provisional judgement was that each of the ten was a retraction, a clean check or a "
+        "re-scoring stated elsewhere; reading them refuted it in every case, and a defect measured "
+        "against my own judgement must not be softened once the count it produced is closed")
+    assert "NOTHING IN THIS STORE IS SUPERSEDED UNTIL IT HAS BEEN READ" in wrong
+    assert "EVEN THE RETRACTION IS LOAD-BEARING" in wrong, (
+        "a retraction is what stops a later pass re-making the mistake, so it is not the safe case")
+    # The two that bear on figures the position states, named so they are not lost with the count.
+    assert "0.353" in wrong and "FAVOURABLE READING" in wrong, (
+        "the trio's reported threshold is the favourable reading of a two-valued quantity, and the "
+        "fluid term's max() chooses the most favourable cells-lost share; both must stay named")
+
     worst = out["*** AND THE WORST ONE SAYS SO IN ITS OWN TEXT ***"]
     assert "CHANGES A VERDICT" in worst and "NO PART OF IT" in worst, (
         "a proposition that announces it changes a verdict, and is read by no verdict, is the worst "
@@ -3835,3 +3870,109 @@ def test_the_five_wired_in_were_the_load_bearing_ones():
     assert "every threshold on this line divides by that interval" in text
     assert "ZERO tests as well as no reader" in text
     assert "did not read" in text
+
+
+def test_the_last_ten_are_wired_and_each_carries_something_the_position_lacked():
+    """The count closes only if each of the ten actually reaches the reported position, and only if the
+    reason it was owed is recorded -- that reading them refuted the judgement that they were superseded.
+
+    Asserts the WIRING, not the count: a constant saying nought are owed is a claim, and this is the
+    check that could contradict it.
+    """
+    import json
+    from canine_dsp.core import current_position as cp
+
+    carried = json.dumps(cp.live_claims())
+    for name in ("are_the_hidden_rows_closed_in_the_wrong_state",
+                 "can_a_cell_in_the_fluid_reach_a_deposit_in_tissue",
+                 "can_the_local_route_close_the_bottom_of_the_brain_tissue_range",
+                 "every_clamp_in_the_path_and_how_often_it_binds",
+                 "is_the_shortfall_depth_or_harm",
+                 "the_catalogue_against_what_the_branch_has_derived",
+                 "the_compartment_homing_product_scored",
+                 "the_dose_choice_rescored_now_that_the_fluid_rows_are_calculated",
+                 "the_trio_requirement_as_an_argmax_rather_than_a_table",
+                 "the_wrong_state_finding_retracted"):
+        assert name in carried, (
+            f"{name} was judged superseded from its headline and was not; the position must carry it")
+
+    # Each of the three findings that a headline could not have shown, pinned to its own substance so
+    # that dropping a wiring breaks here rather than only moving a count.
+    assert "0.0562" in carried, "the marrow closer's requirement is a rate of encounters, not a depth"
+    assert "not a floor on a value" in carried, (
+        "the fluid term's max() is a choice of the most favourable cells-lost share rather than a clamp")
+    assert "MUST NOT BE RE-APPLIED TO IT" in carried, (
+        "the field's exemption from the withdrawn correction is what stops a later pass re-making it, "
+        "so a retraction is not the safe case to leave unread")
+
+
+def test_the_mortality_gate_binds_and_the_proof_that_it_bites_is_read():
+    """Wes's constraint is that the treatment cannot kill the patient, and he settled that it must BIND,
+    which means computed rather than printed. Two separate claims, asserted separately.
+
+    (1) THE GATE REJECTS: a programme built to fail must actually be rejected, and removing the
+    mortality term must change the answer -- otherwise the term is decoration.
+    (2) THE PROOF IS READ: the lymph node line's gate had one caller and it was its own test. Here the
+    term is reached but the verification was not, which is the same defect one level up, and a term
+    being read and a rejection being demonstrated are different claims.
+    """
+    import json
+
+    from canine_dsp.core import current_position as cp
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    out = thm.the_mortality_gate_checked_for_the_shape_that_hid_it_elsewhere()
+    n = out["the_numbers_as_computed"]
+    assert n["a_programme_built_to_fail_is_rejected"] is True, (
+        "a procedure-heavy programme with no agent must fail the gate; a gate that passes everything "
+        "is a printed constraint rather than a computed one")
+    assert n["that_bad_programme_against_no_treatment"] < 0, (
+        "the rigged programme must come out behind NO TREATMENT AT ALL -- that is the form of Wes's "
+        "constraint, not merely losing to standard of care")
+    assert n["with_the_mortality_term_removed"] > n["with_the_mortality_term_present"], (
+        "removing the mortality term must change the answer, or the term is not read at all")
+
+    # The verification itself must reach the reported position, which is the defect this branch spent
+    # the night measuring: a proposition read by nothing costs duplicated work, not a wrong number.
+    carried = json.dumps(cp.live_claims())
+    assert "the_gate_bites" in carried, (
+        "the function that rigs a failing programme and confirms the rejection must be read by the "
+        "position, not only by its own test")
+    assert "PROOF THAT IT BITES" in carried
+
+    # And the ten-year row must stay explained, so it is not read as the gate failing.
+    assert "degenerate rather than informative" in carried, (
+        "the programme of record does not pass at ten years because a HELD disease resumes and both "
+        "arms sit at zero; that is an argument for clearing over holding, not a failure of the gate")
+
+
+def test_no_charge_is_announced_as_wired_while_the_ledger_carries_no_entry_for_it():
+    """A repair announced in a heading is not a repair. This one sat under a withdrawal of record: the
+    only option that met the brain row's requirement is refused on a 0.304 CNS charge that
+    toxicity.PROFILES does not carry, so the budget the gate reads charges it zero and re-running the
+    budget would bring the option back free.
+
+    Asserts ACROSS THE BOUNDARY -- the proposition's text against the ledger's contents -- which is the
+    form to use when a figure cannot be imported. The figure itself is not touched: the arithmetic is
+    sound and only the claim about where it lives was wrong.
+    """
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    from canine_dsp.core import toxicity
+
+    out = thm.the_aiding_agent_catalogue_read_by_the_computation()
+    key = next(k for k in out if "HARM SIDE" in k)
+    text = out[key]
+
+    carried = any("transporter" in name.lower() or "p-gp" in name.lower() or "bcrp" in name.lower()
+                  for name in toxicity.PROFILES)
+    if not carried:
+        assert "NOW WIRED" not in key, (
+            "the ledger carries no transporter-block profile, so the harm side is stated rather than "
+            "wired; a heading claiming otherwise makes a withdrawal look enforced when it is not")
+        assert "charges it ZERO" in text, (
+            "say what the gate actually does with this charge, because that is what decides whether "
+            "the withdrawal survives a re-run of the budget")
+    else:
+        # If a later pass adds the entry, this guard must force the heading to be corrected back.
+        assert "NOT IN THE LEDGER" not in key, (
+            "the ledger now carries the entry, so the heading must stop saying it does not")

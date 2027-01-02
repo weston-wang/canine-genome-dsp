@@ -4622,11 +4622,21 @@ def the_aiding_agent_catalogue_read_by_the_computation() -> dict:
             "gain give different orders, which is the whole point. "
             "The implanted emitter's whole value is that it fixes the duty rather than the "
             "magnitude. SO THE AIDING-AGENT AXIS IS A SCHEDULING AXIS BEFORE IT IS A PHYSICS ONE."),
-        "*** THE HARM SIDE IS NOW WIRED FOR THE ONE THAT WAS CHARGED NOWHERE ***": (
-            "The transporter block is charged to CNS_LOCAL at 0.304, which is 91% of the whole-course "
-            "budget, so the only option in this catalogue that MET the row's requirement is withdrawn "
-            "on harm. An agent that kills nothing and costs nine tenths of the budget is not a "
-            "trade-off, and the row returns to the ultrasound's thin miss."),
+        "*** THE HARM SIDE IS STATED HERE AND IS NOT IN THE LEDGER, WHICH IS NOT THE SAME THING ***": (
+            "CORRECTED HEADING. This key used to open 'THE HARM SIDE IS NOW WIRED' while the next key "
+            "of the same dict said the transporter block is charged NOWHERE, and BOTH WERE TRUE OF "
+            "DIFFERENT THINGS -- the 0.304 is derived here, in this proposition's own prose, from 7 "
+            "grade-3 events in 23; toxicity.PROFILES carries NO transporter-block entry at all, so "
+            "the budget the gate actually reads charges it ZERO. A repair announced in a heading is "
+            "not a repair, and this one sits under a withdrawal of record: the only option in the "
+            "catalogue that MET the row's requirement is withdrawn on a charge the gate does not "
+            "carry, so re-running the budget would bring that option back at no cost. THE ARITHMETIC "
+            "STANDS (0.304 against a whole-course budget of 0.333, 91% of it, and an agent that kills "
+            "nothing and costs nine tenths of the budget is not a trade-off, so the row returns to "
+            "the ultrasound's thin miss) -- WHAT IS WITHDRAWN IS THE CLAIM THAT THE LEDGER KNOWS IT. "
+            "Found by checking a written claim of repair against the module it claims to have "
+            "repaired, which is the relayed check that the branch's own reachability pass could not "
+            "see: the function IS read, and what it says about another module is still wrong."),
         "WHAT_IS_STILL_NOT_WIRED": (
             "The harm side for the rest. An anaesthetic episode per session is charged by this line's anaesthetic "
             "count, an implant's complication rate is paid at implantation and was already refused "
@@ -4892,15 +4902,15 @@ FUNCTIONS_STATING_THE_EXCLUSION = (
 #: instance of anything. The relayed census found the same shape across the whole module. A MEASURED
 #: DEFECT RECORDED IN ONE CORNER IS NOT A DEFECT ANYONE WILL LOOK FOR ELSEWHERE.
 FUNCTIONS_STATING_IT_THAT_FEED_A_REPORTED_FIGURE = (
-    # Added as the reachability repair proceeded; this guard caught the staleness within a minute
-    # each time, which is the behaviour wanted. THE FAMILY WENT FROM 2 OF 11 TO 6 OF 11 REACHED, and
-    # that movement is the measure of the repair rather than the count of functions wired.
-    "the_verdicts_as_theorems.what_closes_interstitium_without_radiation",
-    "the_verdicts_as_theorems.which_reach_terms_multiply_and_which_cap",
+    "the_verdicts_as_theorems.can_a_cell_in_the_fluid_reach_a_deposit_in_tissue",
+    "the_verdicts_as_theorems.can_the_local_route_close_the_bottom_of_the_brain_tissue_range",
+    "the_verdicts_as_theorems.is_the_shortfall_depth_or_harm",
     "the_verdicts_as_theorems.the_axes_enumerated_for_the_outer_parenchyma",
-    "the_verdicts_as_theorems.the_senolytics_brain_reach_derived",
     "the_verdicts_as_theorems.the_fluid_delivered_cell_scored",
+    "the_verdicts_as_theorems.the_senolytics_brain_reach_derived",
+    "the_verdicts_as_theorems.what_closes_interstitium_without_radiation",
     "the_verdicts_as_theorems.what_covers_the_outer_parenchyma",
+    "the_verdicts_as_theorems.which_reach_terms_multiply_and_which_cap",
 )
 
 
@@ -7792,9 +7802,56 @@ def the_interstitial_route_scored_against_brain_tissue() -> dict:
 #: 100 rather than 99 because the census function below is itself one of them, and it is reached.
 #: That is the only legitimate reason this number moves; every other movement means a proposition
 #: was added or lost and the census must be re-run rather than the constant edited.
-PUBLIC_THEOREMS = 100
-THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 90
-THEOREMS_STILL_OWED_A_CONSUMER = 10
+PUBLIC_THEOREMS = 101
+THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 101
+THEOREMS_STILL_OWED_A_CONSUMER = 0
+
+
+def the_mortality_gate_checked_for_the_shape_that_hid_it_elsewhere() -> dict:
+    """Wes settled on 2026-12-31 that the treatment-cannot-kill-the-patient constraint must BIND, which
+    means computed rather than printed. The lymph node line was then found with its net-survival gate
+    read by NOTHING BUT ITS OWN TEST. Run here, the answer splits, and the split is the finding."""
+    from . import net_survival as ns
+
+    bites = ns.the_gate_bites(n=20_000)
+    return {
+        "THE_TERM_ITSELF_IS_READ_AND_THE_GATE_REJECTS": (
+            "Not the lymph node shape. net_survival.score and treatment_death are both TRANSITIVELY "
+            "REACHED from the reported position, and the gate rejects what it should: a procedure-heavy "
+            "programme with no agent fails at EVERY horizon inside a year, worst gain -0.4875 against "
+            "standard of care and -0.0293 against NO TREATMENT AT ALL -- it kills more dogs than the "
+            "disease would. Removing the mortality term takes the programme of record from 0.7247 to "
+            "1.0000, so the term is load-bearing and not decoration. Wes's constraint binds."),
+
+        "*** AND THE PROOF THAT IT BITES REACHES NO VERDICT, WHICH IS THE SAME DEFECT ONE LEVEL UP ***": (
+            "the_gate_bites -- the function that rigs a programme that should fail and confirms the "
+            "rejection, which is the verification Wes ORDERED -- is read by its own tests and by the "
+            "census, AND BY NOTHING IN THE COMPUTATION PATH. So the gate binds while the position never "
+            "states that anyone checked it does. THE DISTINCTION IS NOT PEDANTIC: a term being read and "
+            "a rejection being demonstrated are different claims, and this branch spent tonight learning "
+            "that a proposition reaching no verdict costs duplicated work rather than a wrong number. "
+            "WIRED HERE. Also unreached and left named rather than bulk-wired: whole_course_before_and_"
+            "after, the_comparator_is_the_whole_gate, debulking_on_its_own_terms."),
+
+        "the_ten_year_row_restated_so_it_is_not_read_as_a_failure_of_the_gate": (
+            "The programme of record passes at every horizon within a year and NOT at ten years, and the "
+            "reason is already on the record: a HELD disease resumes when the budget forces the course "
+            "to stop, so both arms sit at zero by then and the comparison is degenerate rather than "
+            "informative. That is an argument for clearing over holding, which is this line's position, "
+            "and it is not the mortality gate failing."),
+
+        "the_numbers_as_computed": {
+            "passes_within_a_year": bites["programme_of_record_passes_at_every_horizon_within_a_year"],
+            "worst_horizon_days": bites["programme_of_record_worst_horizon_days"],
+            "worst_gain_over_standard_of_care": bites[
+                "programme_of_record_worst_gain_over_standard_of_care"],
+            "a_programme_built_to_fail_is_rejected": not bites["procedure_heavy_no_agent_passes"],
+            "that_bad_programme_against_no_treatment": bites[
+                "that_bad_programme_against_NO_TREATMENT_too"],
+            "with_the_mortality_term_removed": bites["with_the_mortality_term_removed"],
+            "with_the_mortality_term_present": bites["with_the_mortality_term_present"],
+        },
+    }
 
 
 def which_propositions_reach_no_verdict() -> dict:
@@ -7835,20 +7892,36 @@ def which_propositions_reach_no_verdict() -> dict:
             "this session RE-DERIVED independently for the interstitial route hours later: the branch "
             "held it, the position did not carry it, and the work was done twice."),
 
-        "the_ten_that_remain_and_why_they_are_not_wired_tonight": (
-            "Each is either a retraction, a relayed check that came back clean, or a re-scoring whose "
-            "result is already stated elsewhere in the position -- but THAT IS A JUDGEMENT FROM THEIR "
-            "HEADLINES AND NOT FROM READING THEM WHOLE, so it is recorded as provisional. The next pass "
-            "reads them in full. Deciding a proposition is superseded without reading it is the defect "
-            "this project has hit most often, and saying which judgement is provisional is the only "
-            "honest way to stop short."),
+        "*** THE PROVISIONAL JUDGEMENT WAS WRONG IN ALL TEN CASES, AND THAT IS THE FINDING ***": (
+            "I recorded that each of the last ten looked, FROM ITS HEADLINE, like a retraction, a clean "
+            "relayed check, or a re-scoring stated elsewhere -- and marked that provisional because it "
+            "was made from headlines. READING THEM, NOT ONE WAS SUPERSEDED. Every one carries something "
+            "the position did not: the crossover that makes the trio's 0.279 threshold conditional on "
+            "the cells-lost share (0.353 where that share is not at its favourable end, so THE REPORTED "
+            "THRESHOLD IS THE FAVOURABLE READING OF A TWO-VALUED QUANTITY); a max() over cells-lost "
+            "shares that is A CHOICE OF THE MOST FAVOURABLE READING rather than a clamp, on the very "
+            "fluid term this session re-priced; the dominance argument behind the ADOPTED DOSE, which "
+            "the position states as adopted while the reasoning reached nothing; the statement that "
+            "brain tissue has ONE closer and that brain tissue, the spine and the clear-fluid row all "
+            "rest on the same single number; the proof that the deficit at the bottom of the range IS "
+            "NOT RECOVERABLE BY DOSE AT ALL; the marrow closer's intraosseous design and its 0.0562 "
+            "logs a day; the distance bound on whether a fluid-delivered cell reaches tissue; the "
+            "general check on hidden rows; the catalogue's structural inability to hold a one-time "
+            "depth; and an exemption recorded so a withdrawn correction is not re-applied to the field. "
+            "EVEN THE RETRACTION IS LOAD-BEARING, because it is what stops a later pass re-making the "
+            "mistake. SO THE DEFAULT IS NOW WRITTEN DOWN: NOTHING IN THIS STORE IS SUPERSEDED UNTIL IT "
+            "HAS BEEN READ, and a headline is not a reading. Judging by headline is how a store grows a "
+            "layer nothing consumes, and this branch has now measured that twice in one night -- first "
+            "in the count (six said, ten true) and then in the kind (superseded said, none true)."),
 
         "the_honest_status": (
-            f"{THEOREMS_REACHED_BY_THE_REPORTED_POSITION} of {PUBLIC_THEOREMS} reached, up from "
-            f"{PUBLIC_THEOREMS - THEOREMS_STILL_OWED_A_CONSUMER - 5}. THE DEFECT IS NOT REPAIRED AND IS "
-            f"NOT REPORTED AS REPAIRED. No verdict moved, because none of the five contradicted what the "
-            f"position already said -- which is luck rather than diligence, and is exactly what this "
-            f"check exists to stop relying on."),
+            f"{THEOREMS_REACHED_BY_THE_REPORTED_POSITION} of {PUBLIC_THEOREMS} reached and "
+            f"{THEOREMS_STILL_OWED_A_CONSUMER} owed. THE COUNT IS CLOSED AND THE DEFECT IS NOT: a "
+            "proposition is reached here because the position MERGES ITS PROSE, which makes it visible "
+            "to the report-versus-store guard and to any later reader -- it does not make the position "
+            "ACT on it. Two of the ten bear on figures the position states (the trio's threshold and "
+            "the fluid term's favourable max), and acting on those is work this pass names and does not "
+            "do. A CLOSED COUNT IS A FLOOR UNDER THE NEXT AUDIT, NOT A CLEAN BILL."),
 
         "counts": {"public": PUBLIC_THEOREMS,
                    "reached": THEOREMS_REACHED_BY_THE_REPORTED_POSITION,
