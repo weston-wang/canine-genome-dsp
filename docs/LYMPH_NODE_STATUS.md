@@ -8306,3 +8306,48 @@ the distance to it was never known — the M.148/M.161 shape a third time, the c
 quantity it governs computed in another. The number 0.0625 is new; the access figure and its proxy are M.131's.
 
 **Row state: B CNS open at M.147, open now.**
+
+## M.196 — the spleen line's two checks, run against the agent M.195 computed a threshold for
+
+**Check 1, the coupled denominator: ABSENT here, and the reason is clean.** If the same trial's length were the
+exposure window behind APAVAC's `sustainable_days`, it would be positively coupled to the kill, which is
+`outcome_kill(APAVAC_TTP_RATIO)`. It is not. `APAVAC_TTP_RATIO = 2.55` comes from PMID 31174615, a **300-dog
+retrospective** (148 of them the chemotherapy-only arm) — a different and far larger study than the 19-dog
+randomized trial M.195 read — and `sustainable_days` is 365.0, not a function of that ratio or any time in it.
+Same cohort, different number, window not derived from the numerator.
+
+**But the check found something else in the same field.** 365.0 is a **round literal with no stated terminator**,
+against a source whose own note says "follow-up with data reaches about 3 years". The project instruction requires
+each length to say what ends it — documented harm, a dose ceiling, where the reports stop, or a reason unrelated to
+the drug — and this says none of those, while the evidence behind it would argue for *longer*. M.177's shape: a
+number in a window field with an unstated basis. The direction is favourable to the agent, which is why it is
+recorded rather than quietly used.
+
+**Check 2, a caution cleared on an absence of reports: PRESENT, and the store admits it in plain words.** The
+profile reads *"no adverse events recorded in 300 dogs; **needs a surgical node excision at diagnosis (procedure
+risk not counted here)**"*.
+
+The harm side is actually conservative and that half passes: `budget_fraction` is 0.05 against zero events in 300
+dogs, where the rule of three bounds the rate at 1% — a load of 0.030 over a one-in-three budget — so the store
+**over**-charges against its own bound rather than taking the absence at face value. That is the right side of the
+rule.
+
+**What is genuinely uncharged, and it bears directly on M.195.** The vaccine is autologous and cannot be
+manufactured without a **surgical lymph node excision**, and the store states that this risk is not counted. The
+standing rule is that a procedure is charged exactly as a drug. So **M.195's threshold of 0.0625 was computed with
+one of this agent's real costs set to zero, and the true threshold is higher, not lower** — the 1.9× gap at the top
+of the measured range is an *under*-estimate of the distance. Unfavourable, and applied to the reading at once.
+
+Where it would land: M.189's axis census found this row loads only MARROW, CNS_LOCAL, GI and IMMUNE_MEDIATED, with
+eleven axes at zero including PROCEDURAL. A node-excision charge therefore lands on a fresh axis, axes combine
+freely, and M.195 already found `budget_ok=True` at every access for APAVAC alone, so the budget verdict is
+unlikely to move. **That is stated as an expectation and not as a result** — it has not been computed, because no
+load has been derived for the procedure.
+
+Where it would actually bite, and this is the unchecked part: **the mortality gate, not the organ budget.** A
+surgical excision under general anaesthesia carries a death risk, Wes's constraint is that the treatment cannot
+kill the patient, and the standing decision is that treatment mortality is a term in the same calculation rather
+than a printed cap. That is where an uncharged procedure shows up. **Not checked**, and named so it is not mistaken
+for checked.
+
+**Row state: B CNS open at M.147, open now.**
