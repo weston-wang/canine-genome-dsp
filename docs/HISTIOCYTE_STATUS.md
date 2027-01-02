@@ -12645,3 +12645,40 @@ the step oxygen gates. A PROTAC's VHL ligand is a hydroxyproline mimetic binding
 hydroxylase, so hypoxia does not disable the ternary complex and if anything lowers competition for the
 pocket. Recorded as an argument and not scored — no degrader has been tested under hypoxia here, and a
 favourable mechanism argument is the shape this line distrusts.
+
+## 2027-01-02 23:10 — THE MARROW HEADROOM WAS READ AT THE GOOD END OF ITS OWN RANGE
+
+Another line warned that it had written a repair against its own description of a problem rather than
+against the code, and suggested looking at any refusal I had not interrogated. The refusal held — the
+conversion behind it is `survivable.load_from_rate`, whose docstring reads "share of one organ's budget",
+which is the `toxicity.PROFILES` scale, so the occupancy inhibitor's refusal is on the right scale. What
+did not hold was the number beside it.
+
+**`survivable.INTERACTION_RANGE = (1.0, 1.5)`** exists because two marrow-suppressing drugs together are
+worse than the sum of their single-agent rates, and it is drawn as `rng.uniform` at nine call sites in
+`sites.py`, `buildable.py` and `derived_rates.py`. **`toxicity.axis_loads` does not apply it** — its
+docstring says "Same-axis agents ADD" — and the covering puts three marrow-suppressing agents on one axis.
+
+| interaction | marrow load | derate | third-member headroom |
+|---|---|---|---|
+| 1.00 | 1.1500 | 0.8696 | 0.5698 |
+| 1.25 | 1.4375 | 0.6957 | 0.2259 |
+| **1.50** | **1.7250** | **0.5797** | **−0.0035** |
+
+Cliff 0.5815. **At the top of the range the covering is over with no third member at all.**
+
+**So the degrader is not what breaks it, and that is the useful half.** The agent whose charge I could not
+enter is not the binding one; the existing three-agent stack is already at the cliff there. The reported
+programme survives — temozolomide plus hydroxychloroquine is 1.00 plain and 1.50 at the top, derate 0.6667
+— so what crosses is the arginine addition, the 0.15 charge that looked like the cheapest thing on the axis.
+
+**The objection to my own correction, which does not rescue it.** The range was written for raw grade-3
+rates on the survivable layer and `PROFILES` holds budget fractions against a one-in-three budget, which is
+the two-scales trap that has caught this line repeatedly. It does not apply, and that counts against me: a
+multiplier is scale-free where an additive figure is not, so 1.5× of a budget fraction is dimensionally
+sound and this transfer is *more* admissible than the additive ones I refused. The range's own comment also
+says no trial in this disease measures its size and the one-to-one-and-a-half is a choice — so the
+unfavourable end is a choice too, which does not license reading the favourable one.
+
+**What is withdrawn is not the route but my sentence that only arithmetic remained.** The arithmetic does
+not survive its own range. Reported at both ends at once.

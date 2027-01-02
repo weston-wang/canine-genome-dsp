@@ -5495,3 +5495,37 @@ def test_the_vhl_condition_is_settled_for_the_lineage_and_carried_for_the_tumour
         "the hypoxia answer is mechanism reasoning with no degrader tested under hypoxia; a favourable "
         "mechanism argument scored as evidence is the shape this line distrusts"
     )
+
+
+def test_the_marrow_headroom_is_reported_across_the_interaction_range_and_not_at_its_good_end():
+    """Why: survivable.INTERACTION_RANGE exists because same-axis marrow agents are worse than their
+    sum, and nine call sites draw it. toxicity.axis_loads adds plainly instead. The guard recomputes
+    the covering across the range from the store and fails if the record ever reports the favourable
+    end alone -- which is what it did before this was caught."""
+    from canine_dsp.core import survivable as sv, the_verdicts_as_theorems as thm
+
+    lo, hi = sv.INTERACTION_RANGE
+    assert hi > lo, "a range read at one end is not a range"
+
+    cliff = 0.2791 / thm.ADMISSIBLE_ALPHA_PER_GY[1]
+    covering = 0.55 + 0.45 + 0.15            # temozolomide + hydroxychloroquine + arginine, all marrow
+    derate_at_top = 1.0 / (covering * hi)
+    assert derate_at_top < cliff, (
+        "the finding is that the covering crosses the cliff at the top of the interaction range; if "
+        "this ever passes, either a charge changed or the cliff moved, and the text must be re-derived"
+    )
+
+    said = thm.the_two_pairings_share_a_first_member_and_differ_in_their_second()
+    joined = " ".join(v for v in said.values() if isinstance(v, str))
+    assert "WITH NO THIRD MEMBER AT ALL" in joined, (
+        "the binding object is the existing three-agent stack, not the agent whose charge is unknown; "
+        "without that the reader looks for a cheaper degrader, which would not help"
+    )
+    assert "ONLY ARITHMETIC REMAINED" in joined, (
+        "a withdrawal quotes what it withdraws, and what is withdrawn here is my own sentence rather "
+        "than the route"
+    )
+    assert "MORE admissible than the additive ones" in joined, (
+        "the scale objection to this correction runs in my favour and is recorded against me, because "
+        "a multiplier is scale-free where the additive transfers this line refused are not"
+    )

@@ -10107,6 +10107,40 @@ def the_two_pairings_share_a_first_member_and_differ_in_their_second() -> dict:
             "degrader. SO THE CLAIM IS ONLY THIS: THE GAP IS NOT A POTENCY GAP. It is not a measurement "
             "of how much room there is."),
 
+        "*** AND THE HEADROOM I REPORTED IS A READING AT ONE END OF A RANGE THIS REPOSITORY ALREADY "
+        "SWEEPS EVERYWHERE ELSE ***": (
+            "survivable.INTERACTION_RANGE = (1.0, 1.5) stands for the fact that TWO MARROW-SUPPRESSING "
+            "DRUGS TOGETHER ARE WORSE THAN THE SUM OF THEIR SINGLE-AGENT RATES, and it is drawn as "
+            "rng.uniform at nine call sites in sites.py, buildable.py and derived_rates.py. "
+            "toxicity.axis_loads DOES NOT APPLY IT -- its docstring says 'Same-axis agents ADD' -- and "
+            "the covering puts THREE marrow-suppressing agents on one axis (temozolomide 0.55, "
+            "hydroxychloroquine 0.45, arginine 0.15). SO MY 0.5698 OF HEADROOM WAS COMPUTED AT THE "
+            "FAVOURABLE END OF A RANGE NOTHING ELSE HERE READS AT ONE END. Recomputed across it: "
+            "k=1.00 load 1.1500 derate 0.8696; k=1.25 load 1.4375 derate 0.6957; K=1.50 LOAD 1.7250 "
+            "DERATE 0.5797, BELOW THE 0.5815 CLIFF. Third-member headroom 0.5698 / 0.2259 / -0.0035. "
+            "*** AT THE TOP OF THE RANGE THE COVERING IS OVER WITH NO THIRD MEMBER AT ALL. ***"),
+
+        "*** WHICH MEANS THE DEGRADER IS NOT WHAT BREAKS IT, AND THAT IS THE USEFUL HALF ***": (
+            "The agent whose charge I could not enter is not the binding one. AT THE TOP OF THE RANGE "
+            "THE EXISTING THREE-AGENT MARROW STACK IS ALREADY AT THE CLIFF, so a third member with a "
+            "charge of zero would still not fit. The REPORTED programme survives -- temozolomide plus "
+            "hydroxychloroquine is 1.00 plain, 1.50 at k=1.5, derate 0.6667, above the cliff -- SO WHAT "
+            "CROSSES IS THE ARGININE ADDITION, the 0.15 charge that looked like the cheapest thing on "
+            "the axis. A 0.15 agent moves a programme from inside its budget to outside it at the "
+            "unfavourable end of an interaction nobody has measured in this disease."),
+
+        "*** AND THE OBJECTION TO MY OWN CORRECTION, WHICH DOES NOT RESCUE IT ***": (
+            "INTERACTION_RANGE was written for RAW GRADE-3 RATES on the survivable layer and PROFILES "
+            "holds BUDGET FRACTIONS against a one-in-three budget -- the two-scales trap that has caught "
+            "this line repeatedly. IT DOES NOT APPLY HERE, AND THAT COUNTS AGAINST ME RATHER THAN FOR "
+            "ME: a MULTIPLIER is scale-free where an additive figure is not, so 1.5x of a budget "
+            "fraction is dimensionally sound and the transfer is MORE admissible than the additive ones "
+            "I refused, not less. The range's own comment also says no trial in this disease measures "
+            "the size of it and the one-to-one-and-a-half is A CHOICE -- so the unfavourable end is a "
+            "choice too. That does not license reading the favourable one. *** WHAT IS WITHDRAWN IS NOT "
+            "THE ROUTE BUT MY SENTENCE THAT ONLY ARITHMETIC REMAINED: THE ARITHMETIC DOES NOT SURVIVE "
+            "ITS OWN RANGE. Reported at both ends at once, as this project requires of any prior. ***"),
+
         "*** THE DEGRADER'S TUMOUR-SIDE CONDITION, SETTLED FOR THE LINEAGE BY THE STRONGEST FORM OF "
         "EVIDENCE AVAILABLE ***": (
             "I had recorded that the degrader needs the TUMOUR to express VHL and that nothing measures "
