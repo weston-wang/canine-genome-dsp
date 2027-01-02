@@ -6335,3 +6335,46 @@ def test_the_single_closer_records_no_effector_cell_and_that_is_not_to_be_filled
         "the answer available for an agent nobody has built is a requirement on its construction, not a "
         "measurement to wait for -- this line never reports a row as decidable once something is measured"
     )
+
+
+def test_a_sensitiser_is_scored_against_its_partners_gate_and_not_against_the_bar():
+    """Why: the second sensitiser found in this catalogue pairs with a division-gated alkylator. The
+    same objection withdrew my own radiosensitiser fold tables hours earlier, and I nearly missed it
+    the second time because a synergy reads as a lead where a gate reads as an objection."""
+    import math
+    from canine_dsp.core import catalogue as cat
+    from canine_dsp.core import radiation_depth as rd
+    from canine_dsp.core import escape_by_escape as ebe
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    comp = cat.COMPARTMENTS[0]
+    ag = cat.agents_in(comp)
+    lom = next(a for a in ag if "lomustine" in a.name)
+    bar = (6.5 + cat.GROWTH_PER_DAY * rd.COURSE_DAYS / math.log(10)) / ebe.WINDOW_DAYS
+
+    assert lom.division_gated, (
+        "the refusal rests on the partner being division-gated. If lomustine ever reads non-gated, the "
+        "sensitisation must be re-priced against the quiescent share rather than inherited as refused."
+    )
+    # even a tenfold sensitisation at the FAVOURABLE cycling fraction must stay far under the bar
+    reach = lom.potency * lom.access * lom.duty * 10 * 0.20
+    assert reach < 0.10 * bar, (
+        f"tenfold sensitisation at the favourable cycling fraction reaches {reach / bar * 100:.2f}% of "
+        f"the bar. The refusal is structural: no fold overturns a gate, so this stops a search rather "
+        f"than deferring one. If this ever exceeds a tenth of the bar, the arithmetic changed."
+    )
+
+    said = thm.the_second_sensitiser_in_this_catalogue_is_refused_by_its_partners_gate()
+    joined = " ".join(v for v in said.values() if isinstance(v, str))
+    assert "A SENSITISER INHERITS ITS PARTNER'S GATING" in joined, (
+        "the reason must travel with the refusal, because the same objection already withdrew one set "
+        "of fold tables on this line and a repeat instance is how a rule stops being applied"
+    )
+    assert "A SYNERGY READS AS A LEAD WHERE A GATE READS AS AN OBJECTION" in joined, (
+        "the asymmetry in attention is the transferable part: nobody re-applies an objection to a "
+        "finding they want"
+    )
+    assert "A PAIR PROBE RUN WITHIN AXES IS AN ANTAGONISM PROBE" in joined, (
+        "both lines adopted a within-axis pair probe today on the basis of two same-axis antagonisms; "
+        "this synergy crosses axes and would have been missed, which qualifies the heuristic"
+    )

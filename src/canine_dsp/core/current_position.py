@@ -204,6 +204,7 @@ def _the_two_axes_missed_entirely() -> dict:
     formroute = thm.a_formulation_route_for_the_ferroptosis_agent_changes_access_and_nothing_else()
     twosided = thm.both_interaction_ranges_are_one_sided_and_their_signs_run_opposite()
     efftype = thm.the_single_closers_effector_cell_type_is_not_a_field_and_three_findings_turn_on_it()
+    secondsens = thm.the_second_sensitiser_in_this_catalogue_is_refused_by_its_partners_gate()
     hidstate = thm.are_the_hidden_rows_closed_in_the_wrong_state()
     fluidcell = thm.can_a_cell_in_the_fluid_reach_a_deposit_in_tissue()
     localbot = thm.can_the_local_route_close_the_bottom_of_the_brain_tissue_range()
@@ -358,6 +359,8 @@ def _the_two_axes_missed_entirely() -> dict:
             {k: v for k, v in twosided.items() if isinstance(v, str)},
         "the_single_closers_effector_cell_type_is_not_a_field_and_three_findings_turn_on_it":
             {k: v for k, v in efftype.items() if isinstance(v, str)},
+        "the_second_sensitiser_in_this_catalogue_is_refused_by_its_partners_gate":
+            {k: v for k, v in secondsens.items() if isinstance(v, str)},
         "a_logic_gated_construct_was_never_considered_here_and_it_makes_the_evidence_worse":
             {k: v for k, v in gated.items() if isinstance(v, str)},
         "the_metabolic_screen_has_four_filters_and_none_is_the_one_that_decides":

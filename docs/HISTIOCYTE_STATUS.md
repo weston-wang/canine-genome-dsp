@@ -13449,3 +13449,47 @@ an axis first, because same axis means same mechanism family means more chance o
 axis field is already there to group by.
 
 Theorems 150, live claims 486. Brain tissue and the spine both open.
+
+## 2027-01-03 09:00 — THE SECOND SENSITISER IN THIS CATALOGUE, REFUSED BY ITS PARTNER'S GATE
+
+Went looking for parthenolide's brain access. Found no access figure and a mechanism instead.
+
+According to PubMed ([DOI 10.1007/s11605-012-1913-7](https://doi.org/10.1007/s11605-012-1913-7), PMID
+22618517): DMAPT prevents gemcitabine-induced NF-κB activation, and "the combination of DMAPT/gemcitabine
+inhibited pancreatic cancer cell growth more than either agent alone." NF-κB activation is a general
+chemoresistance response to alkylating damage, and this programme carries **lomustine**.
+
+**So parthenolide/DMAPT is itself a sensitiser — the second in this catalogue after O6-benzylguanine, and
+unlike that one it is in the programme and contributing.** Scored only by its own kill term, because the
+model still has no multiplier. The gap is not one omission; it is two named agents on this line alone. A
+companion review ([DOI 10.1016/j.drudis.2013.05.005](https://doi.org/10.1016/j.drudis.2013.05.005), PMID
+23688583) calls parthenolide "the first small molecule found to be selective against cancer stem cells" —
+the population this row turns on. The lead looked strong from two directions at once.
+
+**And it is refused by its partner's gate.** Lomustine is division-gated and its kill here is 0.00063/day
+against a 0.02441/day bar. Priced across folds at the **favourable** cycling fraction of 0.20: ×2 gives
+1.03% of the bar, ×5 gives 2.58%, ×10 gives 5.16%. At the unfavourable end of the sweep (0.05), tenfold
+sensitisation reaches 1.29%. **A sensitiser inherits its partner's gating. I established this hours ago
+for radiation, where it withdrew my own fold tables, and I nearly missed the second instance — because a
+synergy reads as a lead where a gate reads as an objection, and nobody re-applies an objection to a
+finding they want.** The refusal is structural and no fold overturns it, so it stops a search rather than
+deferring one.
+
+**The axis geometry, which qualifies the probe both lines adopted today.** Both antagonisms found today
+were same-axis — mine was clodronate and anti-CD47, both IMMUNE_EFFECTOR — and both lines proposed "read
+within an axis first" on that basis. **This candidate synergy crosses axes: SURVIVAL_SIGNAL against
+CYTOTOXIC, so the within-axis heuristic would have missed it entirely.** The geometry is not arbitrary:
+agents on one axis share a mechanism family and compete for a step, which is where interference lives;
+agents on different axes attack different steps and can complete each other, which is where synergy lives.
+**A pair probe run within axes is an antagonism probe; a synergy probe has to run across them.** Nine axes
+here, six holding a single agent, so the cross-axis set is most of the 105 pairs and cannot be read
+exhaustively — the mechanistic filter is still the method.
+
+**No figure enters.** The sensitisation is measured in pancreatic cancer cell lines with a different
+alkylator — a cross-class transfer as well as a cross-agent one. The readouts are cell counts and an
+antiproliferative effect ("DMAPT enhanced the anti-proliferative effects of gemcitabine"), so the
+arrest-versus-kill question arises here as it did for the autophagy agent and is not settled. Recorded as
+a **refused lead with its reason**, not as a forward candidate, because a structural gate is not a missing
+measurement.
+
+Theorems 151, live claims 487. Brain tissue and the spine both open.

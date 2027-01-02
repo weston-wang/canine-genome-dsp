@@ -7824,8 +7824,8 @@ def the_interstitial_route_scored_against_brain_tissue() -> dict:
 #: 100 rather than 99 because the census function below is itself one of them, and it is reached.
 #: That is the only legitimate reason this number moves; every other movement means a proposition
 #: was added or lost and the census must be re-run rather than the constant edited.
-PUBLIC_THEOREMS = 150
-THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 150
+PUBLIC_THEOREMS = 151
+THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 151
 THEOREMS_STILL_OWED_A_CONSUMER = 0
 
 
@@ -11407,6 +11407,73 @@ def the_single_closers_effector_cell_type_is_not_a_field_and_three_findings_turn
             "ALREADY IN THE AGENTS' OWN NOTES. That sharpens the pair probe into something cheaper "
             "still -- READ WITHIN AN AXIS FIRST, because same axis means same mechanism family means "
             "more chance of interference, and the axis field is already there to group by."),
+    }
+
+
+def the_second_sensitiser_in_this_catalogue_is_refused_by_its_partners_gate() -> dict:
+    """Found looking for an access figure and finding a mechanism instead. A lead that fails, and the
+    axis geometry behind where leads of each sign live."""
+    import math
+    from canine_dsp.core import catalogue as cat
+    from canine_dsp.core import radiation_depth as rd
+    from canine_dsp.core import escape_by_escape as ebe
+
+    comp = cat.COMPARTMENTS[0]
+    ag = cat.agents_in(comp)
+    lom = next(a for a in ag if "lomustine" in a.name)
+    par = next(a for a in ag if "parthenolide" in a.name)
+    bar = (6.5 + cat.GROWTH_PER_DAY * rd.COURSE_DAYS / math.log(10)) / ebe.WINDOW_DAYS
+    lk = lom.potency * lom.access * lom.duty
+
+    return {
+        "*** THE SECOND SENSITISER ALREADY IN THIS CATALOGUE, AND IT IS IN THE PROGRAMME ***": (
+            f"Searching for parthenolide's brain access returned no access figure and a MECHANISM "
+            f"instead. According to PubMed (PMID 22618517, DOI 10.1007/s11605-012-1913-7): DMAPT "
+            f"prevents gemcitabine-induced NF-kB activation, and 'the combination of DMAPT/gemcitabine "
+            f"inhibited pancreatic cancer cell growth more than either agent alone'. NF-kB activation "
+            f"is a general chemoresistance response to alkylating damage, and this programme carries "
+            f"LOMUSTINE. *** SO {par.name} IS ITSELF A SENSITISER -- the SECOND in this catalogue after "
+            f"O6-benzylguanine, and unlike that one it is IN the programme and contributing. Scored "
+            f"only by its own kill term, because the model still has no multiplier. The Rule U gap is "
+            f"not one omission; it is now two named agents on this line alone. *** A companion review "
+            f"(PMID 23688583, DOI 10.1016/j.drudis.2013.05.005) calls parthenolide 'the first small "
+            f"molecule found to be selective against cancer stem cells', which is the population this "
+            f"row turns on -- so the lead looked strong from two directions at once."),
+
+        f"*** AND IT IS REFUSED BY ITS PARTNER'S GATE, WHICH THIS LINE ALREADY ESTABLISHED ***": (
+            f"lomustine.division_gated is {lom.division_gated} and its kill here is {lk:.5f}/day "
+            f"against a bar of {bar:.5f}/day. Multiplying a division-gated agent's kill multiplies "
+            f"something that never reaches the quiescent population. Priced across folds at the "
+            f"FAVOURABLE cycling fraction of 0.20: x2 gives {lk*2*0.20/bar*100:.2f}% of the bar, x5 "
+            f"gives {lk*5*0.20/bar*100:.2f}%, x10 gives {lk*10*0.20/bar*100:.2f}%. At the unfavourable "
+            f"end of the cycling sweep (0.05) tenfold sensitisation reaches "
+            f"{lk*10*0.05/bar*100:.2f}%. *** A SENSITISER INHERITS ITS PARTNER'S GATING. I ESTABLISHED "
+            f"THIS HOURS AGO FOR RADIATION, WHERE IT WITHDREW MY OWN FOLD TABLES, AND I NEARLY MISSED "
+            f"THE SECOND INSTANCE -- BECAUSE A SYNERGY READS AS A LEAD WHERE A GATE READS AS AN "
+            f"OBJECTION, AND NOBODY RE-APPLIES AN OBJECTION TO A FINDING THEY WANT. *** The refusal is "
+            f"structural and no fold overturns it, so it stops a search rather than deferring one."),
+
+        "*** THE AXIS GEOMETRY, WHICH QUALIFIES THE PROBE BOTH LINES ADOPTED TODAY ***": (
+            "Both antagonisms found today were SAME-AXIS -- mine was clodronate and anti-CD47, both "
+            "IMMUNE_EFFECTOR -- and both lines proposed 'read within an axis first' on that basis. "
+            "THIS CANDIDATE SYNERGY CROSSES AXES: SURVIVAL_SIGNAL against CYTOTOXIC. *** SO THE "
+            "WITHIN-AXIS HEURISTIC FINDS ANTAGONISM AND WOULD HAVE MISSED THIS ENTIRELY. The geometry "
+            "is not arbitrary: agents on ONE axis share a mechanism family and therefore compete for a "
+            "step, which is where interference lives; agents on DIFFERENT axes attack different steps "
+            "and can complete each other, which is where synergy lives. A PAIR PROBE RUN WITHIN AXES "
+            "IS AN ANTAGONISM PROBE, AND A SYNERGY PROBE HAS TO RUN ACROSS THEM. *** Nine axes here, "
+            "six of them holding a single agent, so the cross-axis set is most of the 105 pairs and "
+            "cannot be read exhaustively; the mechanistic filter is still the method."),
+
+        "*** WHAT NO FIGURE ENTERS, AND THE TRANSFER LABELS ***": (
+            "No rate and no access figure enters. The sensitisation is measured in PANCREATIC cancer "
+            "cell lines with a different alkylator, which is a cross-CLASS transfer as well as a "
+            "cross-agent one, and this project holds that a class figure must name which tumour "
+            "classes its evidence comes from. The readouts are cell counts and an antiproliferative "
+            "effect -- 'DMAPT enhanced the ANTI-PROLIFERATIVE effects of gemcitabine' -- so the "
+            "arrest-versus-kill question arises here as it did for the autophagy agent, and is not "
+            "settled. The entry is recorded as a REFUSED lead with its reason, not as a forward "
+            "candidate, because a structural gate is not a missing measurement."),
     }
 
 
