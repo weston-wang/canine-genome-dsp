@@ -12552,3 +12552,38 @@ two mouse volume studies, so the 2.02× requirement stands unmet. The degrader n
 VHL, unmeasured here, and its brain penetration is unestablished. No canine data for any member. And the
 charge goes up, not down: two lytic and apoptotic deaths inside parenchyma is this row's coupling twice
 over. A forward proposition with its parts demonstrated and its arithmetic open.
+
+## 2027-01-02 21:50 — THE THIRD MEMBER IS NOT A FREE CHOICE, AND ITS CLASS REACHES BRAIN
+
+**The occupancy inhibitor is refused at both ends of its own measured harm.** This line already stores
+navitoclax's grade 3/4 harm at full continuous dose — thrombocytopenia 10 of 26, any grade 3/4 event 17 of
+26, charged to marrow. Converted with `survivable.load_from_rate`, the function the code provides, and not
+by dividing by a third, which is the two-scales trap this branch fell into earlier today: 0.3846 → 1.1974
+and 0.6538 → 2.6164 of the axis, against 0.5701 of headroom. Added to the covering's 1.15 that is a marrow
+total of 2.3474 to 3.7664 and a derate of 0.4260 to 0.2655, **both below the 0.5814 cliff**. This is the
+first refusal on this row the axis genuinely produces; every earlier one turned out to be a derate.
+
+**So the platelet-sparing degrader is a requirement, not an improvement** — and the triple then rested on
+one searchable physical question, which is a good place for a forward route to rest.
+
+**That question has an answer, and it was my own objection that fell.** XL01126 is a PROTAC that is orally
+bioavailable and penetrates the blood-brain barrier after oral or parenteral dosing in mice, DC50 15–72 nM,
+Dmax 82–90% — **and its best degraders carry a thioether-conjugated VHL ligand, so the existence proof is
+for the same E3 ligase arm DT2216 uses**, screened against CRBN and cIAP rather than assumed (PMID 36007011,
+DOI 10.1021/jacs.2c05499). A second, independent route exists: a transferrin-receptor-aptamer carrier
+delivering an oligonucleotide degrader reached brain parenchyma in two hours and degraded 80% of its target
+for two weeks (PMID 40394046, DOI 10.1038/s41467-025-60039-2). Both via PubMed.
+
+**Read as abstracts, and no figure is taken.** Neither agent is in any programme here. They do exactly one
+thing: withdraw a categorical claim of mine. XL01126's exposure says nothing quantitative about DT2216's —
+different target ligand, different physicochemistry, and the target arm is the larger part of the molecule.
+Inherit the machinery, never the numbers. "Penetrates the blood-brain barrier" is not the unbound
+brain-to-plasma ratio this row prices access with, so no access figure enters, and the carrier route is a
+delivery route charged as a procedure.
+
+**Where that leaves the brain row.** Open. Every structural objection to the forward route is now answered
+— parts demonstrated, the two killing steps mechanistically distinct with the antagonism objection checked
+and answered, the binding axis identified with 0.5701 of computed headroom, the required version of the
+third member established by a computed refusal of the alternative, and that version's class shown to reach
+parenchyma. **What remains is the arithmetic: no rate, no canine data in this disease, and the 2.02×
+requirement unmet.** That is a different kind of open than it was this morning.

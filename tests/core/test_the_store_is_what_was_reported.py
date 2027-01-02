@@ -5334,3 +5334,69 @@ def test_the_third_members_marrow_headroom_is_a_break_even_recomputed_from_the_s
         "neither pairing enters a rate and a triple cannot be summed from two mouse volume studies; "
         "without that this reads as a closure"
     )
+
+
+def test_the_occupancy_inhibitor_is_refused_at_both_ends_by_recomputing_both_scales():
+    """Why: this is the first genuine axis refusal on this row -- every earlier one was a derate -- so
+    it has to be recomputed rather than quoted, and on the right scale. navitoclax's harm is stored as
+    a RAW PROBABILITY and the budget is in fractions of a one-in-three event budget; the conversion is
+    survivable.load_from_rate, not division by a third. Both ends must fall below the cliff."""
+    from canine_dsp.core import toxicity as tox
+    from canine_dsp.core import survivable as sv
+    from canine_dsp.core import radiation_depth as rd
+    from canine_dsp.core import catalogue as cat
+    from canine_dsp.core import arrest_then_senolytic as ats
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    theta = (6.5 + cat.GROWTH_PER_DAY * rd.COURSE_DAYS / rd.LN10) * rd.LN10 / 56.0
+    cliff = theta / max(thm.ADMISSIBLE_ALPHA_PER_GY)
+    covering = [tox.PROFILES[n] for n in ("temozolomide", "hydroxychloroquine (autophagy)",
+                                         "arginine depletion (pegylated arginine deiminase)")]
+    marrow = next(v for k, v in tox.axis_loads(covering).items() if k.name == "MARROW")
+
+    for p in ats.HARM_AT_FULL_CONTINUOUS_DOSE:
+        total = marrow + sv.load_from_rate(p)
+        assert 1.0 / total < cliff, (
+            "the occupancy inhibitor must be refused at BOTH ends of its own harm range; if either end "
+            "now clears the cliff, the degrader stops being a requirement and the forward entry has to "
+            f"be re-scored (p={p:.4f} gives derate {1.0 / total:.4f} against cliff {cliff:.4f})"
+        )
+
+    said = thm.the_two_pairings_share_a_first_member_and_differ_in_their_second()
+    joined = " ".join(v for v in said.values() if isinstance(v, str))
+    assert "NOT by dividing by one third" in joined, (
+        "the two toxicity scales differ and a number moved between them is wrong before any argument "
+        "begins; the conversion used must be named where the figure is read"
+    )
+    assert "WHETHER A PROTAC REACHES BRAIN PARENCHYMA" in joined, (
+        "the triple rests on one searchable physical question, and naming it is what stops the next "
+        "session treating the degrader as established here"
+    )
+
+
+def test_the_protac_access_finding_withdraws_an_objection_without_entering_a_figure():
+    """Why: this is a favourable finding, which is the shape to distrust. It may do exactly one thing --
+    refute my own categorical claim that a PROTAC cannot reach parenchyma -- and it may not supply an
+    access number, because the row prices access with an unbound brain-to-plasma ratio and these were
+    read as abstracts. The guard pins both halves so the next session cannot promote one into the other."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    said = thm.the_two_pairings_share_a_first_member_and_differ_in_their_second()
+    joined = " ".join(v for v in said.values() if isinstance(v, str))
+
+    assert "FALSE AS A CLASS STATEMENT" in joined, (
+        "the objection being withdrawn must be named as mine and as categorical; otherwise the finding "
+        "reads as evidence for the agent rather than against my own claim"
+    )
+    assert "SAME E3 LIGASE ARM" in joined, (
+        "the transfer is only admissible because the match is at the ligase end, which is the part the "
+        "platelet sparing also depends on; a PROTAC with another ligase would not carry it"
+    )
+    assert "NO ACCESS FIGURE ENTERS" in joined and "ABSTRACTS ONLY" in joined, (
+        "an abstract rules nothing in or out here, and 'penetrates the blood-brain barrier' is not the "
+        "unbound brain-to-plasma ratio this row prices access with"
+    )
+    assert "INHERIT THE MACHINERY, NEVER THE NUMBERS" in joined, (
+        "XL01126's exposure says nothing quantitative about DT2216's; without this the next session "
+        "borrows the value"
+    )

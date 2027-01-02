@@ -10009,12 +10009,61 @@ def the_two_pairings_share_a_first_member_and_differ_in_their_second() -> dict:
             "RATHER THAN AS AN ASSUMED LOAD, because no BCL-xL agent appears in toxicity.PROFILES at all "
             "and writing one in would be the tuning this project bars."),
 
+        "*** THE THIRD MEMBER IS NOT A FREE CHOICE: THE OCCUPANCY INHIBITOR IS REFUSED AT BOTH ENDS "
+        "OF ITS OWN MEASURED HARM ***": (
+            "This line already stores navitoclax's grade 3/4 harm at full continuous dose -- "
+            "thrombocytopenia 10 of 26 and any grade 3/4 event 17 of 26, charged to marrow because that "
+            "is where the blood count is read. CONVERTED WITH THE FUNCTION THE CODE PROVIDES, "
+            "survivable.load_from_rate, and NOT by dividing by one third, which is the two-scales trap "
+            "this branch fell into earlier today: 0.3846 -> 1.1974 and 0.6538 -> 2.6164 of the axis, "
+            "against 0.5701 OF HEADROOM -- over by 2.10x and 4.59x. *** ADDED TO THE COVERING'S 1.15 "
+            "THAT IS A MARROW TOTAL OF 2.3474 TO 3.7664 AND A DERATE OF 0.4260 TO 0.2655, BOTH BELOW "
+            "THE 0.5814 CLIFF. SO AT BOTH ENDS OF ITS OWN RANGE THE OCCUPANCY INHIBITOR TAKES THE ROW "
+            "BELOW THE VALUE AT WHICH ANY ADMISSIBLE RADIOSENSITIVITY CLOSES IT. *** A computed refusal "
+            "at both ends rather than a preference, which is the form this project asks for -- and note "
+            "it is the FIRST refusal on this row that the axis genuinely produces, every earlier one "
+            "having turned out to be a derate."),
+
+        "*** WHICH MAKES THE DEGRADER A REQUIREMENT AND NOT AN IMPROVEMENT ***": (
+            "The platelet-sparing degrader is usually offered as a nicer version of the same drug. HERE "
+            "IT IS THE ONLY VERSION THAT FITS, because the headroom is 0.5701 and the inhibitor asks "
+            "1.20 to 2.62 of it. *** SO THE WHOLE TRIPLE NOW RESTS ON ONE UNANSWERED QUESTION -- "
+            "WHETHER A PROTAC REACHES BRAIN PARENCHYMA -- and that is a good place for a forward route "
+            "to rest, because it is a single, searchable, physical question rather than an unbounded "
+            "unknown like the suppression fold. *** It is also the question most likely to refuse it: a "
+            "PROTAC is a large bifunctional molecule and this row has refused agents on access before."),
+
         "*** AND THE CONVERGENCE IS THE PART WORTH NOTICING ***": (
             "The axis that binds is MARROW. The third member's class is dose-limited by "
             "THROMBOCYTOPENIA. And the one agent developed to fix that -- a VHL-recruiting degrader, "
             "barely expressed in platelets -- SPARES EXACTLY THE AXIS THAT BINDS. The escape hatch lands "
             "on the binding constraint rather than somewhere irrelevant, which is not something this "
             "line has been able to say about any other candidate."),
+
+        "*** AND THE ONE QUESTION IT RESTED ON HAS AN ANSWER: A VHL-RECRUITING PROTAC REACHES BRAIN ***": (
+            "XL01126 is a PROTAC degrader of LRRK2 that is orally bioavailable (F = 15%) and 'can "
+            "penetrate the blood-brain barrier after either oral or parenteral dosing in mice', DC50 "
+            "15-72 nM, Dmax 82-90% (PMID 36007011, DOI 10.1021/jacs.2c05499). *** AND THE MATCH IS AT "
+            "THE RIGHT END OF THE MOLECULE: ITS BEST DEGRADERS CONTAIN A THIOETHER-CONJUGATED VHL "
+            "LIGAND, SO THE EXISTENCE PROOF IS FOR THE SAME E3 LIGASE ARM DT2216 USES, screened against "
+            "CRBN and cIAP alternatives rather than assumed. *** So 'a PROTAC is a large bifunctional "
+            "molecule and will not reach parenchyma' IS FALSE AS A CLASS STATEMENT, and that was MY "
+            "objection a few minutes earlier. A second and independent route exists too: a transferrin-"
+            "receptor-aptamer carrier delivering an oligonucleotide degrader reached brain parenchyma "
+            "within two hours and degraded 80% of its target for two weeks (PMID 40394046, "
+            "DOI 10.1038/s41467-025-60039-2) -- which is this line's own history repeating, since "
+            "delivery was the lever here before."),
+
+        "*** HOW FAR THOSE WERE READ AND WHAT IS AND IS NOT TAKEN FROM THEM ***": (
+            "ABSTRACTS ONLY, AND NO FIGURE IS TAKEN. Under this project's rules an agent counts toward "
+            "no closure and is ruled out by nothing on an abstract alone, and neither of these agents is "
+            "in any programme here. What they are used for is narrower and legitimate: WITHDRAWING A "
+            "CATEGORICAL OBJECTION OF MY OWN. XL01126's brain exposure says NOTHING quantitative about "
+            "DT2216's -- different target ligand, different physicochemistry, and the target arm is the "
+            "larger part of the molecule. INHERIT THE MACHINERY, NEVER THE NUMBERS. 'Penetrates the "
+            "blood-brain barrier' is also not an unbound brain-to-plasma ratio, which is what this row "
+            "prices access with, so NO ACCESS FIGURE ENTERS. And the carrier route is a DELIVERY route, "
+            "which this line charges as a procedure rather than counting free."),
 
         "*** WHAT IT STILL DOES NOT DO, AND THE LIST IS NOT SHORT ***": (
             "(1) NO RATE. Neither pairing enters one and a triple cannot be summed from two pairs that "
