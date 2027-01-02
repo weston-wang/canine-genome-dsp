@@ -187,6 +187,7 @@ def _the_two_axes_missed_entirely() -> dict:
     nofilter = thm.the_metabolic_screen_has_four_filters_and_none_is_the_one_that_decides()
     gated = thm.a_logic_gated_construct_was_never_considered_here_and_it_makes_the_evidence_worse()
     triple = thm.the_two_pairings_share_a_first_member_and_differ_in_their_second()
+    rangeprobe = thm.every_stored_range_checked_for_the_layer_that_does_not_apply_it()
     hidstate = thm.are_the_hidden_rows_closed_in_the_wrong_state()
     fluidcell = thm.can_a_cell_in_the_fluid_reach_a_deposit_in_tissue()
     localbot = thm.can_the_local_route_close_the_bottom_of_the_brain_tissue_range()
@@ -307,6 +308,8 @@ def _the_two_axes_missed_entirely() -> dict:
             {k: v for k, v in wrongstate.items() if isinstance(v, str)},
         "the_two_pairings_share_a_first_member_and_differ_in_their_second":
             {k: v for k, v in triple.items() if isinstance(v, str)},
+        "every_stored_range_checked_for_the_layer_that_does_not_apply_it":
+            {k: v for k, v in rangeprobe.items() if isinstance(v, str)},
         "a_logic_gated_construct_was_never_considered_here_and_it_makes_the_evidence_worse":
             {k: v for k, v in gated.items() if isinstance(v, str)},
         "the_metabolic_screen_has_four_filters_and_none_is_the_one_that_decides":

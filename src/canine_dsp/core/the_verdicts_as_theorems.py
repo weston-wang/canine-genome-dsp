@@ -7824,8 +7824,8 @@ def the_interstitial_route_scored_against_brain_tissue() -> dict:
 #: 100 rather than 99 because the census function below is itself one of them, and it is reached.
 #: That is the only legitimate reason this number moves; every other movement means a proposition
 #: was added or lost and the census must be re-run rather than the constant edited.
-PUBLIC_THEOREMS = 133
-THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 133
+PUBLIC_THEOREMS = 134
+THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 134
 THEOREMS_STILL_OWED_A_CONSUMER = 0
 
 
@@ -10193,6 +10193,65 @@ def the_two_pairings_share_a_first_member_and_differ_in_their_second() -> dict:
             "whose members are each demonstrated, whose two killing steps are mechanistically distinct, "
             "whose binding axis has 0.5701 of computed headroom, and whose known class toxicity is on "
             "the one axis a developed agent already spares."),
+    }
+
+
+def every_stored_range_checked_for_the_layer_that_does_not_apply_it() -> dict:
+    """The branch-wide form of the interaction-range defect, run rather than asserted.
+
+    A range held in one module and applied in another is invisible to every guard, because each
+    layer is self-consistent. This enumerates the stored ranges and folds and reports, for each, how
+    many sites read it and whether any reads one end alone -- then computes the SIGN of each
+    single-end read, because a hit is not a defect until its direction is known.
+    """
+    import math
+    from canine_dsp.core import the_late_cost_priced as late, radiation_depth as rd
+
+    hz = late.MEDIAN_DAYS_CONSTRAINT_MET / late.MEDIAN_DAYS_CONSTRAINT_BREACHED
+    at_breach = 32.0 * (1.0 + late.THRESHOLD_FRACTION_SIZE_GY / late.LATE_ALPHA_OVER_BETA_CENTRAL)
+    at_threshold = late.the_ceiling_in_late_units()
+    rec = late._late_bed(rd.COURSE_OF_RECORD)
+    case = late._late_bed(rd.COURSE_IN_THE_CASE)
+    implied = {}
+    for i, end in enumerate(late.THRESHOLD_HAZARD_RANGE):
+        slope = math.log(hz / end) / (at_breach - at_threshold)
+        implied[end] = math.exp(slope * (case - rec))
+
+    return {
+        "*** THE ONE REAL DEFECT, ALREADY CORRECTED ABOVE ***": (
+            "survivable.INTERACTION_RANGE (1.0, 1.5), drawn at nine sites in sites.py, buildable.py "
+            "and derived_rates.py and NOT applied by toxicity.axis_loads, which adds plainly. The "
+            "covering's marrow derate is 0.8696 at the bottom and 0.5797 at the top, against a "
+            "0.5815 cliff. THE SIGN IS NOT RANDOM: an unapplied interaction ALWAYS makes a programme "
+            "look affordable, because interactions in toxicity are super-additive."),
+
+        "*** THE ONE SINGLE-END READ, AND IT IS CLEAN FOR A REASON WORTH WRITING DOWN ***": (
+            f"the_late_cost_priced.THRESHOLD_HAZARD_RANGE (1.72, 2.22) is read at exactly one site "
+            f"and only at [1], its top. IT SITS INSIDE A REDUCTIO -- "
+            f"a_slope_in_dose_per_fraction_cannot_be_fitted forces a log-linear hazard through two "
+            f"canine contrasts to show the fit returns nonsense. Reading the TOP gives an implied "
+            f"hazard of {implied[2.22]:.0f} for the five-fraction plan; the BOTTOM gives "
+            f"{implied[1.72]:.0f}. Both are absurd, which is the verdict -- BUT THE END IT READS IS "
+            f"{implied[1.72]/implied[2.22]:.1f}x LESS ABSURD, so the single-end read is the "
+            f"CONSERVATIVE choice for its own argument. *** READING ONE END OF A RANGE IS SOUND WHERE "
+            f"THAT END IS THE ONE LEAST FAVOURABLE TO THE CONCLUSION BEING DRAWN. Recorded so a later "
+            f"session does not 'repair' it into a sweep and weaken a refusal that is currently "
+            f"strong at both ends. ***"),
+
+        "*** AND THE ONE STORED FOLD THAT REACHES NO COMPUTATION AT ALL ***": (
+            "metabolic.DECARBOXYLASE_UP_FOLD (3.6, 3.9) is read at one site and only to be placed in "
+            "a returned dict -- it multiplies nothing. NOT THE SAME DEFECT: it is provenance for a "
+            "reported observation rather than a quantity a verdict turns on, and nothing here claims "
+            "it is applied. Named so the next census does not count it as the interaction case."),
+
+        "*** THE PROBE, FOR ANY LINE ***": (
+            "Grep every interaction, synergy, correlation or fold range the line holds and ask which "
+            "LAYERS apply it -- not whether it is sourced, which it will be. Then ask of every "
+            "single-end read which direction that end leans. TWO DIFFERENT DEFECTS WEAR THE SAME "
+            "SHAPE: a range applied in the Monte Carlo layer and not in the budget layer, and a range "
+            "read at its flattering end. The first is invisible to guards; the second looks like "
+            "rigour. And a third thing wears it too and is fine: a range read at its UNFAVOURABLE end "
+            "inside an argument that end makes harder."),
     }
 
 

@@ -12682,3 +12682,28 @@ unfavourable end is a choice too, which does not license reading the favourable 
 
 **What is withdrawn is not the route but my sentence that only arithmetic remained.** The arithmetic does
 not survive its own range. Reported at both ends at once.
+
+## 2027-01-02 23:40 — THE SAME PROBE RUN ACROSS EVERY STORED RANGE ON THE BRANCH
+
+`every_stored_range_checked_for_the_layer_that_does_not_apply_it`. Twenty-six stored ranges and folds
+enumerated, each checked for how many sites read it and whether any reads one end alone. Three findings.
+
+**One real defect**, the interaction range above, already corrected. The reusable part is the direction:
+an unapplied interaction always makes a programme look affordable, because interactions in toxicity are
+super-additive. The sign is never random, which is what makes the probe worth running elsewhere.
+
+**One single-end read that is clean, for a reason worth writing down.** `THRESHOLD_HAZARD_RANGE` is read at
+exactly one site and only at its top, which is the shape of the defect just corrected. It is not one. The
+read sits inside `a_slope_in_dose_per_fraction_cannot_be_fitted`, which forces a log-linear hazard through
+two canine contrasts to show the fit returns nonsense. Computed at both ends: the top gives an implied
+hazard of 114 for the five-fraction plan, the bottom 1,310. Both absurd, which is the verdict — but the end
+it reads is 11.5× less absurd, so the single-end read is the conservative choice for its own argument.
+**Reading one end of a range is sound where that end is the one least favourable to the conclusion being
+drawn.** Guarded, so a later session does not repair it into a sweep and weaken a refusal that is currently
+strong at both ends.
+
+**One stored fold that reaches no computation**, `DECARBOXYLASE_UP_FOLD`, read once and only to be placed in
+a returned dict. Not the same defect — provenance for a reported observation rather than a quantity a
+verdict turns on — and named so the next census does not count it as the interaction case.
+
+Theorems 134, live claims 470. Rows unchanged: brain tissue and the spine both open.

@@ -5529,3 +5529,44 @@ def test_the_marrow_headroom_is_reported_across_the_interaction_range_and_not_at
         "the scale objection to this correction runs in my favour and is recorded against me, because "
         "a multiplier is scale-free where the additive transfers this line refused are not"
     )
+
+
+def test_the_single_end_read_in_the_late_cost_reductio_is_the_conservative_end():
+    """Why: THRESHOLD_HAZARD_RANGE is read at one site and only at its top, which has the shape of the
+    defect just corrected elsewhere. It is not one: the read sits inside an argument that the fit is
+    absurd, and the top end makes that argument HARDER. Guarded so a later session does not 'repair'
+    it into a sweep and weaken a refusal currently strong at both ends."""
+    import math
+    from canine_dsp.core import the_late_cost_priced as late, radiation_depth as rd
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    hz = late.MEDIAN_DAYS_CONSTRAINT_MET / late.MEDIAN_DAYS_CONSTRAINT_BREACHED
+    at_breach = 32.0 * (1.0 + late.THRESHOLD_FRACTION_SIZE_GY / late.LATE_ALPHA_OVER_BETA_CENTRAL)
+    at_threshold = late.the_ceiling_in_late_units()
+    span = late._late_bed(rd.COURSE_IN_THE_CASE) - late._late_bed(rd.COURSE_OF_RECORD)
+
+    implied = []
+    for end in late.THRESHOLD_HAZARD_RANGE:
+        slope = math.log(hz / end) / (at_breach - at_threshold)
+        implied.append(math.exp(slope * span))
+
+    assert implied[1] < implied[0], (
+        "the end actually read must be the one that makes the reductio weaker, or the single-end "
+        "read is the flattering kind rather than the conservative kind"
+    )
+    assert implied[1] > 10.0, (
+        "the refusal must survive at the end that is read: if the implied hazard ever falls to "
+        "something a real schedule could carry, the fit stops being absurd and the charge must be "
+        "re-derived as a hazard per gray rather than enforced as a ceiling"
+    )
+
+    said = thm.every_stored_range_checked_for_the_layer_that_does_not_apply_it()
+    joined = " ".join(v for v in said.values() if isinstance(v, str))
+    assert "LEAST FAVOURABLE TO THE CONCLUSION BEING DRAWN" in joined, (
+        "the rule that makes this read legitimate has to travel with it, or the next census reports "
+        "it as the interaction defect again"
+    )
+    assert "THE SIGN IS NOT RANDOM" in joined, (
+        "the reason an unapplied interaction is always generous is what makes the probe worth "
+        "running on other lines; without it this reads as one branch's bookkeeping"
+    )
