@@ -7666,3 +7666,42 @@ single-agent canine series returns five papers, none of them one. Also unsettled
 division-gated (if it only kills cycling cells it cannot reach the quiescent lineage that is the entire reason
 hydroxychloroquine is this row's closer), and whether the ledger carries a pancreatic or hepatic axis at all -- the
 programme loads only MARROW, IMMUNE_MEDIATED, GI and CNS_LOCAL, so a new axis may need adding with its own budget.
+
+## M.183 -- the resupply test, from the histiocyte line, and it RE-CLASSIFIES M.182's own reading
+
+ROW STATE: B CNS open at M.147, open now. Still nothing scored.
+
+Their framing: a depletion mechanism bites only if the cell cannot REMAKE the nutrient **and** cannot SCAVENGE it,
+so **the binding quantity is the depth and durability of the depletion, not genotype prevalence**. Their worked
+case: a 12-line panel had only 4 of 12 fail to recover in arginine-free medium, and the authors' stated reason was
+TRACE nutrient below their own detection limit -- not the tumour.
+
+**APPLIED TO MY OWN MEASUREMENTS, AND IT REPRODUCES THEIR FINDING IN ANOTHER NUTRIENT.** Against the 1 uM target
+the trials themselves use: St Jude 1999 median <0.04 uM (below), rhesus <0.25 (below), Dutch 2022 ~0.91 (below, but
+barely), **NOPHO 2014 median <=1.5 uM (ABOVE -- resupply survives)**. Share reaching the target spans **13% to 83%**
+across four series. So the depletion is held at the limit of quantification and NOT at zero, and the load-bearing
+unknown for this candidate is now **whether a lymphoma cell survives on sub-micromolar asparagine** -- unanswered.
+
+**THE RE-CLASSIFICATION, WHICH CORRECTS M.182 WRITTEN ONE SECTION EARLIER.** M.182 said the three adverse canine
+signals "all read as ASNS-mediated acquired resistance". **That attribution is now unsupported rather than wrong.**
+The histiocyte line priced the same mechanism in two constructs and they priced differently -- a pegylated human
+arginase holds depletion with no immunogenicity past two years of weekly dosing, while the bacterial deiminase
+depletes only transiently and the source names IMMUNOGENICITY as the cause. One mechanism, two constructs, and the
+difference is antibody response rather than potency.
+**AND THAT COMPARISON IS ALREADY INSIDE MY OWN SOURCE:** PMID 34170389 reports pegaspargase depleted CSF asparagine
+**1.3-5.3-fold longer than erwinase** (p<0.001), and that the NUMBER of doses matters more than the DOSAGE because
+serum PK is nonlinear. So the measured lever for CSF depletion is more doses of the pegylated form, not a bigger one.
+**CONSEQUENCE: the canine studies used native E. coli asparaginase at 400 IU/kg**, the construct on the worse side
+of that durability difference. So Saba 2009's finding that more of it did not extend remission is evidence about
+THAT construct, and M.182's attribution to tumour adaptation is not established. **What does not distinguish them:**
+both antibody inactivation and ASNS upregulation predict continuous dosing fails, so that study cannot separate
+them. **What would:** serum asparaginase activity over time in dogs -- falling activity means antibody, held
+activity with lost remission means tumour. The canine immunogenicity literature is three papers, all from the early
+1970s, so it cannot be settled from that directly.
+
+**NAMED TO READ NEXT:** Teske 1994 (PMID 7744644), 138 dogs "treated for 10 weeks ... and then given asparaginase
+weekly", with MeSH terms including Polyethylene Glycols and Enzymes, Immobilized -- **a pegylated form as weekly
+maintenance in 138 dogs**, which is the durability test in the right species with the better construct. Its abstract
+is about prognostic factors and says nothing about asparaginase efficacy, so the body must be read. Nothing scored
+until it is. Also recorded, per their warning: **glutamine is not the next candidate** -- the property that makes it
+safe makes it useless, and that is noted so this line does not spend a pass rediscovering it.

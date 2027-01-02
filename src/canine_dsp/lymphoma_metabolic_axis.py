@@ -89,3 +89,85 @@ def the_metabolic_gap_is_recorded_as_a_gap_and_nothing_is_scored_on_it() -> bool
     if len(adverse) < 3:
         return False
     return any("must be DERIVED" in s or "must be DERIVED" in str(s) for s in WHAT_IS_NOT_YET_DERIVED)
+
+
+# M.183. THE RESUPPLY TEST, FROM THE HISTIOCYTE LINE, AND IT RE-CLASSIFIES MY OWN ADVERSE SIGNALS.
+# Their framing: a depletion mechanism bites only if the cell cannot REMAKE the nutrient AND cannot SCAVENGE it,
+# so THE BINDING QUANTITY IS THE DEPTH AND DURABILITY OF THE DEPLETION, not genotype prevalence. Their worked
+# case: a 12-line panel had only 4 of 12 fail to recover in arginine-free medium, and the authors' stated reason
+# was TRACE nutrient below their own detection limit -- not the tumour. Every human trial holds the nutrient at
+# the limit of quantification, never at zero.
+THE_RESUPPLY_TEST = {
+    "the_target_the_trials_themselves_use": "CSF asparagine below 1 uM (the endpoint of PMID 34170389's PK-PD "
+                                            "model), which is the pharmacodynamic threshold, not an assay limit.",
+    "depth_against_that_target": {
+        "St Jude 1999 (PMID 10334545)": "baseline 4.42 uM -> median <0.04 during therapy. BELOW.",
+        "rhesus (PMID 8324873)": "4.7-13.6 uM -> <0.25 by 48 h in 5 of 6. BELOW.",
+        "Dutch 2022 (PMID 35880973)": "6.1 uM, reduced 85% -> ~0.91 uM. BELOW, BUT BARELY.",
+        "NOPHO 2014 (PMID 24702187)": "5.3 uM -> median <=1.5 uM. ABOVE THE TARGET. Resupply survives.",
+    },
+    "share_reaching_it_ranges_13_to_83_percent": {
+        "St Jude 1999, <0.04 uM": "73.9%", "Dutch 2022, <0.5 uM": "32%",
+        "NOPHO 2014, below detection": "4 of 31 = 13%", "rhesus, <0.25 uM": "5 of 6 = 83%"},
+    "the_verdict_on_depth": (
+        "THE TROUGHS STRADDLE THE TARGET AND THE SHARE REACHING IT SPANS 13% TO 83% ACROSS FOUR SERIES. That is "
+        "their arginine finding in another nutrient: the depletion is held at the limit of quantification and "
+        "NOT at zero, so the binding question is whether a lymphoma cell survives on sub-micromolar asparagine. "
+        "NOT ANSWERED HERE, and it is now the load-bearing unknown for this candidate."),
+}
+
+#: THE RE-CLASSIFICATION, AND IT CORRECTS M.182's OWN MECHANISTIC READING.
+WHAT_M182_ATTRIBUTED_TO_THE_TUMOUR_MAY_BE_THE_CONSTRUCT = {
+    "what_M182_said": "that the three adverse canine signals 'all read as ASNS-mediated acquired resistance -- "
+                      "real kill on first exposure, lost after'.",
+    "why_that_attribution_is_now_UNSUPPORTED_rather_than_wrong": (
+        "The histiocyte line priced the SAME mechanism in two constructs and found they price DIFFERENTLY: the "
+        "pegylated human arginase holds systemic depletion with no immunogenicity past two years of weekly "
+        "dosing, while the BACTERIAL arginine deiminase depletes only transiently in melanoma patients and the "
+        "source names IMMUNOGENICITY as the reason. One mechanism, two constructs, and the difference is "
+        "ANTIBODY RESPONSE rather than potency. A ceiling on depletion DURABILITY is not a ceiling on the "
+        "enzyme's activity, and it has a different fix."),
+    "AND_THE_CONSTRUCT_COMPARISON_IS_ALREADY_INSIDE_MY_OWN_SOURCE": (
+        "PMID 34170389 reports that PEGASPARGASE DEPLETED CSF ASPARAGINE 1.3-5.3-FOLD LONGER THAN ERWINASE "
+        "(p<0.001), and that THE NUMBER OF DOSES HAS A STRONGER INFLUENCE THAN THE DOSAGE, because serum "
+        "asparaginase PK is nonlinear. So for CSF depletion the measured lever is MORE DOSES OF THE PEGYLATED "
+        "FORM, not a bigger dose -- which is the same construct-over-potency result in this nutrient."),
+    "THE_CONSEQUENCE_FOR_THE_CANINE_NEGATIVE": (
+        "THE CANINE STUDIES USED NATIVE E. COLI L-ASPARAGINASE AT 400 IU/kg, NOT PEGASPARGASE -- i.e. the "
+        "construct on the WORSE side of that 1.3-5.3-fold durability difference. So Saba 2009's finding that "
+        "giving MORE of it did not extend remission is evidence about THAT CONSTRUCT, and M.182's attribution "
+        "to tumour adaptation is not established. Note what does NOT distinguish them: both antibody "
+        "inactivation and ASNS upregulation predict that continuous dosing fails, so Saba 2009 cannot "
+        "separate them. WHAT WOULD is serum asparaginase ACTIVITY over time in dogs -- if activity falls it is "
+        "the antibody, if activity holds while remission is lost it is the tumour."),
+    "the_canine_immunogenicity_literature_is_thin": (
+        "A PubMed search for asparaginase antibodies and hypersensitivity in dogs returns THREE papers, all "
+        "from the early 1970s. So this cannot be settled from canine immunogenicity data directly."),
+    "NAMED_TO_READ_NEXT": (
+        "Teske 1994, PMID 7744644, 138 dogs: 'treated for 10 weeks ... and were then given asparaginase "
+        "weekly', with MeSH terms including Polyethylene Glycols and Enzymes, Immobilized -- SO THIS IS A "
+        "PEGYLATED FORM GIVEN AS WEEKLY MAINTENANCE IN 138 DOGS, which is the durability test in the right "
+        "species with the BETTER construct. Its abstract is about prognostic factors and says nothing about "
+        "asparaginase efficacy, so the body must be read. NOTHING IS SCORED ON IT UNTIL IT IS."),
+}
+
+#: Recorded before a pass is spent on it, per their warning.
+GLUTAMINE_IS_NOT_THE_NEXT_CANDIDATE = (
+    "The histiocyte line reports that glutamine 'shows what the gap looks like, because the property that makes "
+    "it safe makes it useless'. Recorded so this line does not spend a pass rediscovering that.")
+
+
+def the_depletion_depth_is_the_binding_question_and_is_unanswered() -> bool:
+    """Guard: the resupply test must stay unresolved rather than quietly resolving in the favourable direction,
+    and M.182's mechanistic attribution must stay marked unsupported rather than being silently deleted."""
+    if "NOT ANSWERED HERE" not in THE_RESUPPLY_TEST["the_verdict_on_depth"]:
+        return False
+    d = WHAT_M182_ATTRIBUTED_TO_THE_TUMOUR_MAY_BE_THE_CONSTRUCT
+    # The GRADE lives in the key, which is where a later pass would have to delete it to re-assert M.182.
+    if not any("UNSUPPORTED" in k.upper() for k in d):
+        return False
+    if "not established" not in d["THE_CONSEQUENCE_FOR_THE_CANINE_NEGATIVE"]:
+        return False
+    if "cannot" not in d["THE_CONSEQUENCE_FOR_THE_CANINE_NEGATIVE"]:
+        return False
+    return "NOTHING IS SCORED" in d["NAMED_TO_READ_NEXT"]
