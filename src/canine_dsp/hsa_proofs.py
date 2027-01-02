@@ -7970,6 +7970,16 @@ def p70_the_residual_corner_resolves(n_mc: int = 60_000, seed: int = 181) -> dic
         "bar in use": A.BAR_IN_USE,
         "the bar is conservative at the worst admissible pair": A.BAR_IN_USE > worst_admissible,
         "margin at that pair": round(A.BAR_IN_USE / worst_admissible, 2),
+        # Rule 20, and the quotient refinement the lymph-node line sent: carry the grade in the
+        # same place as the figure. The detection burden is a PRODUCT whose threshold half is
+        # abstract-only, so the margin inherits that grade however well the arithmetic behaves.
+        "THE GRADE THIS MARGIN CARRIES": (
+            "ABSTRACT_ONLY. The detection burden is s_det x (burden-to-largest ratio), and s_det "
+            "comes from Nemanic 2006, read at abstract level. A quotient or product inherits the "
+            "worse grade of its halves. The proof's FORM survives it -- an inequality over a range "
+            "is exactly what a reported '7-9 mm' supports -- but the margin is not a measured-grade "
+            "figure and is not to be reported as one."
+        ),
         "why_1e6_is_not_admissible": (
             "the derived residual's 5th percentile is log10 %.2f, so a 1e6 residual sits outside "
             "the measurement's range entirely. P69's inversion needed that corner, and the corner "
@@ -8045,6 +8055,13 @@ def p70_the_residual_corner_resolves(n_mc: int = 60_000, seed: int = 181) -> dic
             "bound -- a larger residual implies a smaller growth rate, which makes every margin "
             "easier, and no agent on the shelf got better."
         ),
+        "ROUTE_A_IS_A_CEILING, NOT A POINT (P71)": (
+            "the 0.101 viable cellularity is a fraction of DNA, used as a fraction of cells. This "
+            "tumour is aneuploid with recurrent gains, so a tumour cell carries more DNA than a "
+            "stromal or blood cell and the DNA fraction OVERSTATES the cell fraction by of order "
+            "10-25%, i.e. 0.04-0.10 logs. Route A's residual is therefore a CEILING. It does not "
+            "move this verdict and it moves the overlap the safe way."
+        ),
         "WHAT_IS_NOT_DONE_HERE": (
             "hsa_horizon.LOG_RESIDUAL_RANGE is not edited. Five modules read it and moving it moves "
             "every stored figure, so it changes in one pass with the full suite behind it."
@@ -8082,5 +8099,124 @@ THE_MASS_VOLUME_SEARCH = {
         "no published volume or weight distribution for the ruptured splenic mass was found. The "
         "5-500 cm3 sweep stays, and it contributes log10 sd 0.577 to route A, slightly more than the "
         "post-operative cell-free DNA concentration it is paired with."
+    ),
+}
+
+
+# =================================================================================================
+# P71. THE PRODUCTS CENSUS: IS ANY MULTIPLIED FACTOR A RESULT RATHER THAN AN INPUT? Plus the two
+# refinements the other lines sent back, both accepted, and one grade this line failed to carry.
+# =================================================================================================
+#
+# Relayed check (histiocyte, via the coordinator): "before multiplying two figures, ask whether
+# either is an OUTCOME rather than a free parameter." Their instance: a capacity floor divided by an
+# effector-to-target ratio and multiplied by a per-cell killing rate, where the stored ratio was the
+# ratio at which lysis WAS MEASURED, so it already embedded the killing rate and the product
+# double-counted. Redone from one assay it fell from 10-40x to 6-16.
+#
+# THE THREE LOAD-BEARING PRODUCTS ON THIS LINE, CHECKED.
+#
+# (1) R = R_mech x R_deliv. CLEAN, and the separation is explicit: R_mech is a MECHANISM ratio and
+#     R_deliv an EXPOSURE ratio, and PARP_RATIO_ANCHOR says in terms that no kill figure travels
+#     with the exposure ratio. Two different quantities, neither containing the other.
+#
+# (2) R_mech = 1 + (S - 1) x cycling share. *** PASSES, AND IT PASSES BECAUSE THE FIGURE WAS GRADED
+#     HONESTLY, WHICH IS THE MIRROR OF THE HISTIOCYTE FINDING. *** S is `r.uniform(1.0, 1.4)`,
+#     labelled in premise 3 as "CLASS ASSUMPTION, and the thing being bounded" -- a swept assumption,
+#     not a measured sensitiser enhancement ratio. Had it been measured, IT WOULD HAVE BEEN MEASURED
+#     IN A CYCLING POPULATION: a clonogenic assay runs on exponentially growing cells, h close to 1,
+#     so a measured SER of 1.4 already contains whatever discount the proliferative fraction applies.
+#     Multiplying it by a Ki-67 share of 0.26 would then DOUBLE-DISCOUNT, giving 1.104 where the
+#     measurement itself says 1.4 -- and in the UNFAVOURABLE direction, since a smaller R_mech makes
+#     every delivery requirement harder. THE TRAP IS SET FOR THE NEXT PASS, NOT THIS ONE: an upgrade
+#     of S from a class assumption to a measured SER must first DIVIDE BY THE ASSAY'S OWN
+#     PROLIFERATIVE FRACTION, or the upgrade silently worsens the row by a factor of about 3.5.
+#     Guarded below so that a future edit replacing the uniform with a sourced figure has to say
+#     which proliferative fraction it was measured in.
+#
+# (3) ROUTE A's pre-operative burden = volume x 1e9 cells/cm3 x 0.101 viable cellularity.
+#     *** ONE REAL DEFECT, AND IT RUNS AGAINST MY OWN FAVOURABLE READING. *** The 0.101 is the mean
+#     TUMOUR FRACTION of the cohort's biopsies measured by shallow whole-genome sequencing. THAT IS A
+#     FRACTION OF DNA, NOT A FRACTION OF CELLS, and the product treats it as a fraction of cells.
+#     The two differ by the DNA content per cell: this tumour is aneuploid with recurrent copy-number
+#     GAINS (the same paper's GISTIC analysis finds them), so a tumour cell carries MORE DNA than a
+#     stromal or blood cell, and the DNA fraction therefore OVERSTATES the cell fraction. Direction
+#     is unambiguous and the magnitude is bounded by the ploidy excess, of order 10-25%, i.e. 0.04 to
+#     0.10 logs. SO ROUTE A'S DERIVED RESIDUAL IS AN OVERESTIMATE BY ABOUT A TENTH OF A LOG.
+#     Applied as a STATED DIRECTION rather than a numerical correction, because the ploidy excess is
+#     not measured in this cohort: the honest form is that route A's figure is a CEILING on the
+#     residual, which is what P70 should have said and did not.
+#     IT DOES NOT MOVE P70's VERDICT and it moves the overlap the right way: a smaller route A sits
+#     further BELOW route B, so the one thing this correction does is make the ordering safer.
+#
+# THE TWO REFINEMENTS FROM THE OTHER LINES, BOTH ACCEPTED.
+#
+# (A) GRADE PROPAGATION COVERS READING DEPTH, NOT ONLY PASS/FAIL (lymph node, who reached the rule
+#     independently within the hour -- which is evidence it is a class and not this line's quirk).
+#     A QUOTIENT INHERITS THE WORSE GRADE OF ITS TWO HALVES, and the defect the guard prevents is
+#     grading a quotient by its better half. *** THIS LINE JUST COMMITTED IT. *** P70's proof that
+#     the growth bar is conservative over the admissible range reads the detection burden at its
+#     95th percentile, and that burden is s_det x (burden-to-largest ratio) where s_det comes from
+#     Nemanic 2006, which this line's own store grades ABSTRACT_ONLY. The grade is recorded in
+#     RADIOGRAPHIC_DETECTION_LIMIT and was NOT CARRIED INTO THE CLAIM. The 1.61x margin is therefore
+#     reported as resting on an abstract-only threshold, which is exactly the "carry the grade in the
+#     same sentence as the figure" condition from rule 20. The proof's FORM is unaffected -- it is an
+#     inequality over a range, and a range is what an abstract's "7-9 mm" supports.
+#
+# (B) THE CROSS-SOURCED-CORNER RULE IS ASYMMETRIC, and my own generalisation was too broad. For a
+#     CLOSURE, reading both inputs at their unfavourable ends from unrelated sources is REQUIRED --
+#     that is what "closes for every admissible value" means. For an OPEN verdict it is not, because
+#     an unoccupied corner is not a failure mode. So the finding applies to OPEN verdicts
+#     specifically. Checked against this line's own two uses and it comes out consistent: P70's proof
+#     that the bar is conservative is CLOSURE-SHAPED, so its worst-admissible-pair reading is
+#     required and correct; P69's inversion was OPEN-SHAPED, so its corner had to be shown occupied,
+#     and it was not. The asymmetry is why P70 resolves P69 rather than contradicting it.
+
+THE_PRODUCTS_CENSUS = {
+    "relayed_check": "before multiplying two figures, ask whether either is an OUTCOME rather than "
+                     "a free parameter (histiocyte line, 2027-01-02)",
+    "products_checked": {
+        "R = R_mech x R_deliv": "CLEAN -- a mechanism ratio and an exposure ratio, explicitly "
+                                "separated, neither containing the other",
+        "R_mech = 1 + (S - 1) x cycling share": {
+            "verdict": "PASSES, because S is a swept CLASS ASSUMPTION and not a measured SER",
+            "the_trap_for_the_next_pass": (
+                "a measured SER would have been measured in a cycling population (clonogenic assay, "
+                "h near 1), so it already contains the proliferative discount. Multiplying it by a "
+                "Ki-67 share of 0.26 would double-discount, 1.4 -> 1.104, about 3.5x, in the "
+                "UNFAVOURABLE direction. Any upgrade of S to a sourced figure must first divide by "
+                "the assay's own proliferative fraction."
+            ),
+        },
+        "route A pre-operative burden = volume x 1e9 x 0.101": {
+            "verdict": "ONE DEFECT, AGAINST MY OWN FAVOURABLE READING",
+            "what_is_wrong": "0.101 is a fraction of DNA (sWGS tumour fraction of the biopsies), "
+                             "used as a fraction of CELLS",
+            "direction": "this tumour is aneuploid with recurrent gains, so a tumour cell carries "
+                         "MORE DNA than a stromal or blood cell and the DNA fraction OVERSTATES "
+                         "the cell fraction",
+            "magnitude": "bounded by the ploidy excess, order 10-25%, i.e. 0.04 to 0.10 logs",
+            "how_it_is_applied": "as a stated direction, not a number: route A's derived residual "
+                                 "is a CEILING on the residual. The ploidy excess is not measured "
+                                 "in this cohort, so inventing a factor would be tuning.",
+            "effect_on_P70": "none on the verdict, and it moves the overlap the SAFE way -- a "
+                             "smaller route A sits further below route B.",
+        },
+    },
+    "a_grade_this_line_failed_to_carry": {
+        "the_claim": "the growth bar is conservative over the admissible range by 1.61x (P70)",
+        "the_quotient_rule_it_breaks": "the detection burden it reads at the 95th percentile is "
+                                       "s_det x (burden-to-largest ratio), and s_det comes from "
+                                       "Nemanic 2006, graded ABSTRACT_ONLY in this line's own store",
+        "the_repair": "the margin is reported as resting on an abstract-only threshold. The proof's "
+                      "FORM is unaffected: it is an inequality over a range, and a range is what "
+                      "that abstract's 7-9 mm supports.",
+    },
+    "the_asymmetry_my_generalisation_missed": (
+        "reading two inputs at their unfavourable ends from unrelated sources is REQUIRED for a "
+        "closure and is NOT a defect there; it is a defect only for an OPEN verdict, where an "
+        "unoccupied corner is not a failure mode. P70's proof is closure-shaped and its pairing is "
+        "correct; P69's inversion was open-shaped and its corner was never shown occupied. That "
+        "asymmetry is why P70 resolves P69 instead of contradicting it."
     ),
 }

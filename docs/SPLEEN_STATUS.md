@@ -9089,3 +9089,50 @@ Stored as `hsa_proofs.p70_the_residual_corner_resolves()` with `RADIOGRAPHIC_DET
 `CTDNA_SAMPLING_SCHEDULE`, wired into `hsa_verdict.forward_track_for_the_brain_row` with a matching `STORED`
 entry, six guards including one that holds the share in the band meaning "reduced, not resolved" and one
 asserting no figure comes from the corrected corroborating paper.
+
+## 2027-01-02 — P71: the products census, and a grade this line failed to carry
+
+Run on a check relayed from the histiocyte line: *before multiplying two figures, ask whether either is
+an OUTCOME rather than a free parameter.* Their instance double-counted a per-cell killing rate that was
+already embedded in the effector-to-target ratio it was multiplied by.
+
+**R = R_mech × R_deliv — clean.** A mechanism ratio and an exposure ratio, explicitly separated, and
+`PARP_RATIO_ANCHOR` states that no kill figure travels with the exposure ratio.
+
+**R_mech = 1 + (S − 1) × cycling share — passes, and it passes because the figure was graded honestly.**
+`S` is `r.uniform(1.0, 1.4)`, labelled in premise 3 as "CLASS ASSUMPTION, and the thing being bounded".
+Had it been a *measured* sensitiser enhancement ratio it would have been measured in a cycling population
+— a clonogenic assay runs on exponentially growing cells, h near 1 — so it would already contain the
+proliferative discount, and multiplying it by a Ki-67 share of 0.26 would double-discount it from 1.4 to
+1.104, a factor of 3.5 in the **unfavourable** direction. The trap is set for the next pass, not this one:
+any upgrade of S to a sourced figure must first divide by the assay's own proliferative fraction. Guarded.
+
+**Route A's pre-operative burden — one real defect, and it runs against my own favourable reading.** The
+0.101 viable cellularity is the mean **tumour fraction of DNA** in the cohort's biopsies by shallow WGS,
+and the product uses it as a fraction of **cells**. This tumour is aneuploid with recurrent copy-number
+gains (the same paper's GISTIC analysis), so a tumour cell carries more DNA than a stromal or blood cell
+and the DNA fraction **overstates** the cell fraction, by of order 10–25%, i.e. 0.04–0.10 logs. Route A's
+derived residual is therefore a **ceiling**, which is what P70 should have said. Applied as a stated
+direction rather than a number, because the ploidy excess is not measured in this cohort and inventing a
+factor would be tuning. It does not move P70's verdict and it moves the overlap the safe way: a smaller
+route A sits further below route B.
+
+**A grade this line failed to carry.** The lymph node line's refinement is that grade propagation covers
+reading depth, not only pass/fail: **a quotient or product inherits the worse grade of its halves, and the
+defect is grading it by its better half.** This line just committed it. P70's proof that the growth bar is
+conservative by 1.61× reads the detection burden at its 95th percentile, and that burden is
+`s_det × (burden-to-largest ratio)` where `s_det` comes from Nemanic 2006, which this line's own store
+grades `ABSTRACT_ONLY`. The grade was recorded in `RADIOGRAPHIC_DETECTION_LIMIT` and not carried into the
+claim. It is now carried inside P70's own result, not only in the census. The proof's **form** survives:
+an inequality over a range is exactly what a reported "7–9 mm" supports. The margin is not a
+measured-grade figure and is not to be reported as one.
+
+**The asymmetry my own generalisation missed.** I had sent out "a range swept over one input while another
+is held at a corner from a different source manufactures corners no dog occupies." Too broad. Reading two
+inputs at their unfavourable ends from unrelated sources is **required** for a closure — that is what
+"closes for every admissible value" means — and is a defect only for an **open** verdict, where an
+unoccupied corner is not a failure mode. Checked against this line's two uses and consistent: P70's proof
+is closure-shaped, so its worst-admissible-pair reading is correct; P69's inversion was open-shaped and
+its corner was never shown occupied. That asymmetry is why P70 resolves P69 rather than contradicting it.
+
+Stored as `hsa_proofs.THE_PRODUCTS_CENSUS`, five guards. Affected test file re-run green (168 tests).

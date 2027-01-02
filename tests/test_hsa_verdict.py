@@ -2547,3 +2547,46 @@ def test_p70_no_figure_is_taken_from_the_corrected_corroborating_paper():
     assert "CORRECTED_NOT_READ" in corr["grade"]
     assert r["pmid"] != corr["pmid"], "the load-bearing threshold must not come from the paper whose correction could not be read"
     assert r["reliable_detection_diameter_mm"] == (7.0, 9.0)
+
+
+# --- P71: the products census ---------------------------------------------------------------------
+
+def test_p71_S_full_is_still_a_swept_class_assumption_not_a_sourced_ser():
+    """If a future pass replaces the swept class range with a measured SER, it must divide by the
+    assay's own proliferative fraction first or the row silently worsens by about 3.5x."""
+    import inspect
+    src = inspect.getsource(P.p17_parp_ratio_bound)
+    assert "r.uniform(1.0, 1.4" in src.replace(" ", "").replace("r.uniform(1.0,1.4", "r.uniform(1.0, 1.4") \
+        or "uniform(1.0, 1.4" in src, (
+        "S_full is no longer the swept class assumption the census checked. A sourced SER must "
+        "carry the proliferative fraction it was measured in; see THE_PRODUCTS_CENSUS.")
+    assert "CLASS ASSUMPTION" in src
+
+
+def test_p71_route_a_is_labelled_a_ceiling_because_the_cellularity_is_a_dna_fraction():
+    c = P.THE_PRODUCTS_CENSUS["products_checked"][
+        "route A pre-operative burden = volume x 1e9 x 0.101"]
+    assert "OVERSTATES" in c["direction"]
+    assert "CEILING" in c["how_it_is_applied"]
+    assert "none on the verdict" in c["effect_on_P70"]
+
+
+def test_p71_the_uncarried_grade_is_named_and_is_the_abstract_only_one():
+    g = P.THE_PRODUCTS_CENSUS["a_grade_this_line_failed_to_carry"]
+    assert "ABSTRACT_ONLY" in g["the_quotient_rule_it_breaks"]
+    # and the store it points at must actually carry that grade, or the census is prose
+    assert "ABSTRACT_ONLY" in P.RADIOGRAPHIC_DETECTION_LIMIT["read"]
+
+
+def test_p71_the_asymmetry_is_recorded_so_the_broader_claim_is_not_reinstated():
+    a = P.THE_PRODUCTS_CENSUS["the_asymmetry_my_generalisation_missed"]
+    assert "REQUIRED for a closure" in a and "OPEN verdict" in a
+
+
+def test_p71_p70_carries_its_grade_in_its_own_result_not_only_in_the_census():
+    r = P.p70_the_residual_corner_resolves()
+    g = r["P69_INVERSION_SETTLED_BY_THE_PAIRING"]["THE GRADE THIS MARGIN CARRIES"]
+    assert g.startswith("ABSTRACT_ONLY"), (
+        "the margin must carry the grade of the worse half of the product it is computed from, "
+        "in the result itself -- an omitted grade reads as a measured one")
+    assert "CEILING" in r["ROUTE_A_IS_A_CEILING, NOT A POINT (P71)"]
