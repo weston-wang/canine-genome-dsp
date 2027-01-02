@@ -115,6 +115,7 @@ def _the_two_axes_missed_entirely() -> dict:
     dims = thm.the_missing_dimensions_censused_with_their_direction()
     openness = thm.open_or_unresolvable_stated_per_row()
     clearance = thm.the_platelet_clearance_route_scored_as_a_transfer()
+    acc = thm.the_access_multipliers_provenance_censused()
     from . import before_it_is_reported as bir
     gate = bir.the_gate_run_over_everything_standing()
     order = bir.the_order_of_work_checked()
@@ -126,6 +127,20 @@ def _the_two_axes_missed_entirely() -> dict:
         "the_figures_that_fail_the_gate_and_what_follows":
             gate["THE_TWO_THAT_FAIL_AND_WHAT_FOLLOWS"],
         "what_the_reporting_gate_cannot_do": gate["WHAT_THIS_GATE_CANNOT_DO"],
+        "which_number_the_two_unresolvable_rows_share":
+            acc["WHICH_NUMBER_THIS_IS, BECAUSE IT IS NOT THE ONE I WAS ASKED ABOUT"],
+        "the_access_multiplier_does_have_a_published_interval":
+            acc["*** MY FIRST CLAIM FALLS: IT IS NOT A FIGURE WITHOUT DISPERSION ***"],
+        "the_admissible_analogue_is_the_other_drug_in_the_same_trial":
+            acc["*** AND THE SECOND CLAIM FALLS HARDER: 5.9 IS THE WRONG DRUG TO TRANSFER ***"],
+        "the_twelve_per_cent_is_withdrawn_as_a_figure":
+            acc["*** WHAT THAT DOES TO THE TWELVE PER CENT, WHICH IS WITHDRAWN AS A FIGURE ***"],
+        "the_unresolvable_category_now_rests_on_a_measured_interval":
+            acc["*** AND THE CATEGORY SURVIVES ON BETTER GROUND THAN IT WAS PUT THERE ON ***"],
+        "what_would_settle_the_access_multiplier":
+            acc["WHAT_WOULD_SETTLE_IT, AND IT IS NOT ANOTHER AGENT"],
+        "the_state_the_access_multiplier_was_measured_in":
+            acc["THE_STATE_IT_WAS_MEASURED_IN, WHICH IS THE PART THAT HOLDS"],
         "the_platelet_clearance_mechanism_measured_in_the_dog":
             clearance["THE_MECHANISM_AND_IT_IS_MEASURED_IN_THE_DOG"],
         "the_platelet_clearance_relief_inequality": clearance["THE_INEQUALITY"],

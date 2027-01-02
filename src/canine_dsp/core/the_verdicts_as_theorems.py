@@ -5117,7 +5117,14 @@ def the_multiplicative_charge_the_ledger_cannot_express() -> dict:
 # ------------------------------------------------- the twelve per cent, as an inequality
 
 def the_twelve_per_cent_gap_as_an_inequality() -> dict:
-    """The closest anything has come on this row, so it is characterised rather than called thin.
+    """*** THE FIGURE IN THIS FUNCTION'S NAME IS WITHDRAWN. See
+    the_access_multipliers_provenance_censused: the primary reports a 95% interval the citing paper
+    omitted, and the same trial measured a SECOND drug whose physicochemistry matches the senolytic
+    far better, at 3.76-fold rather than 5.93. Against that analogue the shortfall is a factor of
+    1.757, not 1.113. The inequality below is unchanged and correct; THE NUMBER QUOTED THROUGH IT IS
+    NOT THE ONE TO USE. ***
+
+    The closest anything has come on this row, so it is characterised rather than called thin.
 
     The result is that the gap is SMALLER THAN THE PROVENANCE OF THE NUMBERS IT IS COMPUTED FROM.
     """
@@ -5533,4 +5540,94 @@ def the_platelet_clearance_route_scored_as_a_transfer() -> dict:
             "functionally spent whether or not anything eats it, in which case the count recovers and "
             "the function does not. THAT IS NOT MEASURED EITHER WAY and it is the dominant unknown "
             "here, named rather than swept, because no range for it is defensible."),
+    }
+
+# ------------------------------------------------- the one number both unresolvable rows turn on
+
+#: THE PRIMARY, OPENED AT LAST. PubMed 37142373, DOI 10.1016/S1470-2045(23)00112-2, Lancet Oncology
+#: 2023, Sonabend et al., PMC10256454 -- the phase 1 of the nine-emitter implanted device. The
+#: branch's 5.9 came from a LATER paper of the same programme (PubMed 38396134, DOI
+#: 10.1038/s41467-024-45818-7) which quotes the point estimate and cites this one for it.
+#: Paired within-patient measurements, sonicated against non-sonicated brain in the SAME patient,
+#: in non-enhancing PERITUMOURAL tissue taken at operation. Concentrations in micromolar with the
+#: paper's own 95% intervals.
+CARBOPLATIN_NON_SONICATED_UM = (0.991, 0.562, 1.747)
+CARBOPLATIN_SONICATED_UM = (5.878, 3.462, 9.980)
+#: AND THE SAME TRIAL MEASURED A SECOND DRUG IN THE SAME PATIENTS, WHICH THE BRANCH NEVER HELD.
+NAB_PACLITAXEL_NON_SONICATED_UM = (0.037, 0.022, 0.063)
+NAB_PACLITAXEL_SONICATED_UM = (0.139, 0.083, 0.232)
+
+
+def _ratio_bracket(son, non):
+    """Conservative bracket on a ratio of two intervals: opposite corners."""
+    return son[0] / non[0], son[1] / non[2], son[2] / non[1]
+
+
+def the_access_multipliers_provenance_censused() -> dict:
+    """The coordinator asked for this number censused. Two of my own claims about it fall.
+
+    And one of them falls in the unfavourable direction, which is why it is applied here rather
+    than recorded as a caveat.
+    """
+    c_mid, c_lo, c_hi = _ratio_bracket(CARBOPLATIN_SONICATED_UM, CARBOPLATIN_NON_SONICATED_UM)
+    p_mid, p_lo, p_hi = _ratio_bracket(NAB_PACLITAXEL_SONICATED_UM, NAB_PACLITAXEL_NON_SONICATED_UM)
+    need = FRACTION_OF_THE_IN_DISH_EFFECT_THE_ROW_NEEDS[0] / UNBOUND_BRAIN_TO_PLASMA_PRIOR[1]
+    return {
+        "WHICH_NUMBER_THIS_IS, BECAUSE IT IS NOT THE ONE I WAS ASKED ABOUT": (
+            "The two rows marked UNRESOLVABLE share the ACCESS MULTIPLIER, not the "
+            "radiosensitivity. The radiosensitivity is what the three FIELD-CARRIED rows share -- "
+            "brain tissue, the spine and the clear-fluid row -- and its census was run and recorded "
+            "earlier: a single necropsy case demonstrating 0.333 was REFUSED as a narrowing because "
+            "one dog bounds an individual and not a population floor, which also establishes that "
+            "the carried floor of 0.12 understates by 2.8-fold the sensitivity that case showed. "
+            "THE TWO QUESTIONS ARE DIFFERENT AND ONLY ONE OF THEM IS STILL OPEN."),
+        "*** MY FIRST CLAIM FALLS: IT IS NOT A FIGURE WITHOUT DISPERSION ***": (
+            f"I recorded this as 'a single transferred figure with NO DISPERSION REPORTED' and "
+            f"built the unresolvable category partly on that. THE PRIMARY REPORTS 95% INTERVALS ON "
+            f"BOTH ARMS. Carboplatin {CARBOPLATIN_NON_SONICATED_UM[0]} uM "
+            f"({CARBOPLATIN_NON_SONICATED_UM[1]}-{CARBOPLATIN_NON_SONICATED_UM[2]}) non-sonicated "
+            f"against {CARBOPLATIN_SONICATED_UM[0]} ({CARBOPLATIN_SONICATED_UM[1]}-"
+            f"{CARBOPLATIN_SONICATED_UM[2]}) sonicated, p=0.0001, PAIRED WITHIN PATIENT. THE "
+            f"DISPERSION WAS INVISIBLE BECAUSE I READ THE FIGURE SECOND-HAND -- the citing paper "
+            f"quotes the point estimate alone. THAT IS THE EXACT BLIND SPOT I RELAYED TO THE OTHER "
+            f"TWO LINES TONIGHT, ON THIS LINE'S OWN LOAD-BEARING NUMBER."),
+        "the_carboplatin_ratio_and_its_bracket": (c_mid, c_lo, c_hi),
+        "*** AND THE SECOND CLAIM FALLS HARDER: 5.9 IS THE WRONG DRUG TO TRANSFER ***": (
+            f"The same trial measured a SECOND drug in the SAME patients and this branch never held "
+            f"it: nab-paclitaxel, {p_mid:.2f}-fold against carboplatin's {c_mid:.2f}. WHICH ONE "
+            f"TRANSFERS IS DECIDED BY PHYSICOCHEMISTRY, NOT BY WHICH WAS QUOTED. Carboplatin is "
+            f"small, barely protein-bound and no efflux substrate. Nab-paclitaxel is large, "
+            f"extremely protein-bound and a P-glycoprotein substrate -- THE SENOLYTIC'S THREE "
+            f"PROPERTIES, each of them the reason its own reach prior tops at 0.05. SO THE "
+            f"ADMISSIBLE TRANSFER IS THE LOWER FIGURE, AND IT RUNS AGAINST THE ROW."),
+        "the_paclitaxel_ratio_and_its_bracket": (p_mid, p_lo, p_hi),
+        "*** WHAT THAT DOES TO THE TWELVE PER CENT, WHICH IS WITHDRAWN AS A FIGURE ***": (
+            f"Closure still needs reach x multiplier >= "
+            f"{FRACTION_OF_THE_IN_DISH_EFFECT_THE_ROW_NEEDS[0]}, so the "
+            f"multiplier needed at the top of the reach prior is {need:.2f}. Against carboplatin's "
+            f"{c_mid:.2f} the shortfall was a factor of {need / c_mid:.3f}, which is where 'twelve "
+            f"per cent' came from. AGAINST THE ADMISSIBLE ANALOGUE IT IS A FACTOR OF "
+            f"{need / p_mid:.3f}. The gap is not a tenth, it is nearer four fifths, and THE LOWER "
+            f"FIGURE IS THE BETTER-MATCHED ONE. Do not re-quote twelve per cent."),
+        "*** AND THE CATEGORY SURVIVES ON BETTER GROUND THAN IT WAS PUT THERE ON ***": (
+            f"The needed {need:.2f} lies INSIDE the measured bracket of the matched drug "
+            f"[{p_lo:.2f}, {p_hi:.2f}] and inside carboplatin's [{c_lo:.2f}, {c_hi:.2f}] too. So "
+            f"the verdict flips inside the figure's OWN MEASURED INTERVAL, which is what "
+            f"UNRESOLVABLE ON THE EVIDENCE means -- established now on a published confidence "
+            f"interval rather than on the absence of one. A WEAKER POINT ESTIMATE AND A STRONGER "
+            f"REASON FOR THE SAME CATEGORY, and those do not cancel: the row is further from "
+            f"closing and the next step is unchanged, a figure for THIS compartment in THIS class."),
+        "WHAT_WOULD_SETTLE_IT, AND IT IS NOT ANOTHER AGENT": (
+            "An enhancement measured for a large, highly bound efflux substrate in NON-ENHANCING "
+            "brain. The trial shows the measurement is feasible -- it made exactly this measurement "
+            "for two drugs at once, paired, at operation. The brackets are conservative by "
+            "construction (opposite corners of two intervals treated as independent, where the "
+            "measurements are paired), so a published paired ratio would be TIGHTER than either "
+            "bracket above and might not straddle the requirement at all."),
+        "THE_STATE_IT_WAS_MEASURED_IN, WHICH IS THE PART THAT HOLDS": (
+            "NON-ENHANCING peritumoural tissue, sonicated against non-sonicated in the SAME brain. "
+            "Non-enhancing means the barrier is intact there on imaging, so this is the one state "
+            "that matches an occult residual, and the pairing controls for the patient. THAT WAS "
+            "THE RISK I EXPECTED TO FIND AND IT IS NOT THERE. The transfer that remains is across "
+            "DRUG and across SPECIES, not across barrier state."),
     }

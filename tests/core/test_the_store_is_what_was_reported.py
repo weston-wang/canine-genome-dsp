@@ -2441,3 +2441,110 @@ def test_a_correction_on_a_paper_the_branch_uses_keeps_its_figure_provisional():
     provisional = [k for k, v in gate.items() if isinstance(v, dict) and "PROVISIONAL" in k]
     assert provisional, "the gate must still have a provisional bucket"
     assert "the degrader's own safety result" in gate[provisional[0]]
+
+
+def test_every_figure_that_passes_the_gate_is_covered_by_the_deposited_data_check():
+    """Relayed from the spleen line. The guard is on COVERAGE, not on the result being clean."""
+    from canine_dsp.core import before_it_is_reported as bir
+    out = bir.the_deposited_data_check_run_over_the_passing_figures()
+    assert out["every_passing_figure_is_covered"], (
+        "a figure may not pass the gate and also be outside this check: that is the state the "
+        "spleen line's anchor was in for four modules")
+    assert "SWEPT, NOT CLEARED" in out["WHAT_IT_CANNOT_DO"], (
+        "a null bounds nothing, and a later session must not read this as a clean bill")
+    assert "NOT A CLEAN BILL" in out[
+        "*** WHY THIS LINE IS LESS EXPOSED, AND IT IS STRUCTURAL RATHER THAN LUCK ***"]
+
+
+def test_the_deposited_data_check_would_report_a_hit_if_there_were_one():
+    """Offer it a figure that should be found, and prove it is -- per the standing rule."""
+    from canine_dsp.core import before_it_is_reported as bir
+    table = dict(bir.WHETHER_EACH_PASSING_FIGURE_HAS_PER_CASE_DATA_TO_READ)
+    assert not [n for n, v in table.items() if v.startswith("DEPOSIT FOUND")]
+    table["a planted figure"] = "DEPOSIT FOUND, per-case values differ from the summary"
+    hits = [n for n, v in table.items() if v.startswith("DEPOSIT FOUND")]
+    assert hits == ["a planted figure"], (
+        "if the hit test cannot fire, reporting no hits says nothing at all")
+
+
+def test_the_access_multiplier_has_a_published_interval_and_the_no_dispersion_claim_is_withdrawn():
+    """This line built a whole verdict category partly on 'no dispersion reported'. It was wrong."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    out = thm.the_access_multipliers_provenance_censused()
+    key = "*** MY FIRST CLAIM FALLS: IT IS NOT A FIGURE WITHOUT DISPERSION ***"
+    assert "95% INTERVALS ON BOTH ARMS" in out[key]
+    assert "SECOND-HAND" in out[key], (
+        "the reason the interval was invisible must stay on the record: it is the same blind spot "
+        "this line relayed to the other two the same night")
+    for arm in (thm.CARBOPLATIN_NON_SONICATED_UM, thm.CARBOPLATIN_SONICATED_UM,
+                thm.NAB_PACLITAXEL_NON_SONICATED_UM, thm.NAB_PACLITAXEL_SONICATED_UM):
+        assert len(arm) == 3 and arm[1] < arm[0] < arm[2], (
+            "each arm is a point estimate inside its own interval; a bare float here is how the "
+            "dispersion went missing the first time")
+
+
+def test_the_transferred_multiplier_is_the_drug_that_matches_not_the_one_that_was_quoted():
+    """An unfavourable correction, applied rather than recorded as a caveat."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    out = thm.the_access_multipliers_provenance_censused()
+    carbo = out["the_carboplatin_ratio_and_its_bracket"][0]
+    pacli = out["the_paclitaxel_ratio_and_its_bracket"][0]
+    assert pacli < carbo, (
+        "the matched analogue must be the lower of the two, or the correction runs the other way "
+        "and the reasoning below it does not apply")
+    key = "*** AND THE SECOND CLAIM FALLS HARDER: 5.9 IS THE WRONG DRUG TO TRANSFER ***"
+    assert "PHYSICOCHEMISTRY, NOT BY WHICH WAS QUOTED" in out[key]
+    for prop in ("protein-bound", "efflux", "large"):
+        assert prop in out[key], (
+            "the three properties deciding the transfer must be named, or the choice of drug is an "
+            "assertion")
+
+
+def test_the_twelve_per_cent_is_withdrawn_where_the_function_that_made_it_is_defined():
+    """Withdrawn on the card where the claim was made, not only where it was disproved."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    doc = thm.the_twelve_per_cent_gap_as_an_inequality.__doc__
+    assert "WITHDRAWN" in doc and "the_access_multipliers_provenance_censused" in doc, (
+        "a reader landing on this function must be told its headline number is superseded before "
+        "they read the number")
+    out = thm.the_access_multipliers_provenance_censused()
+    assert "Do not re-quote twelve per cent." in out[
+        "*** WHAT THAT DOES TO THE TWELVE PER CENT, WHICH IS WITHDRAWN AS A FIGURE ***"]
+
+
+def test_the_unresolvable_category_rests_on_a_measured_interval_and_not_on_a_missing_one():
+    """The category survives, and for a better reason. Assert the reason, not the category."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    out = thm.the_access_multipliers_provenance_censused()
+    need = (thm.FRACTION_OF_THE_IN_DISH_EFFECT_THE_ROW_NEEDS[0]
+            / thm.UNBOUND_BRAIN_TO_PLASMA_PRIOR[1])
+    for name in ("the_carboplatin_ratio_and_its_bracket", "the_paclitaxel_ratio_and_its_bracket"):
+        _, lo, hi = out[name]
+        assert lo < need < hi, (
+            f"{name}: the requirement must fall INSIDE the measured bracket, which is what makes "
+            "the row unresolvable rather than open; if it ever falls outside, the row has a "
+            "determined verdict and must be re-filed as OPEN or CLOSED")
+
+
+def test_the_access_multiplier_was_measured_in_the_state_this_row_is_about():
+    """The risk I expected to find. It is not there, and saying so is part of the census."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    out = thm.the_access_multipliers_provenance_censused()
+    state = out["THE_STATE_IT_WAS_MEASURED_IN, WHICH IS THE PART THAT HOLDS"]
+    assert "NON-ENHANCING" in state, (
+        "an enhancing lesion is a disrupted barrier and belongs to a different stratum; if this "
+        "figure is ever re-sourced to enhancing tissue the row's whole reach argument changes")
+    assert "not across barrier state" in state, (
+        "the census must say which transfers remain, so a later session does not treat a "
+        "drug-to-drug transfer as if it were a state-to-state one")
+
+
+def test_the_census_names_the_right_number_and_not_the_radiosensitivity():
+    """Two different 'one numbers' on this site, shared by two different sets of rows."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+    out = thm.the_access_multipliers_provenance_censused()
+    text = out["WHICH_NUMBER_THIS_IS, BECAUSE IT IS NOT THE ONE I WAS ASKED ABOUT"]
+    assert "ACCESS MULTIPLIER, not the radiosensitivity" in text
+    assert "FIELD-CARRIED" in text, (
+        "the radiosensitivity is shared by the three field-carried rows; conflating the two sets "
+        "sends the next search to the wrong figure")

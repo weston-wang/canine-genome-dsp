@@ -10388,3 +10388,63 @@ Twelve figures registered: **nine may be reported as results, three stay provisi
 trial (no full text reachable), the degrader's potency pair (primary found, abstract only), and the
 degrader's safety result (human trial, abstract only, and under an unread correction). No proof on
 this line rests on any of the three.
+
+## 2027-01-02 (later) — THE ONE NUMBER CENSUSED, AND TWO OF MY OWN CLAIMS ABOUT IT FALL
+
+Asked to census the single figure both unresolvable rows turn on. **First, it is not the
+radiosensitivity.** The radiosensitivity is what the three *field-carried* rows share — brain
+tissue, the spine, the clear-fluid row — and its census is already on this record: a single necropsy
+case demonstrating 0.333 was refused as a narrowing, because one dog bounds an individual and not a
+population floor, which also establishes that the carried floor of 0.12 understates by 2.8-fold the
+sensitivity that case showed. The two unresolvable rows share the **access multiplier**. Different
+number, different rows, different next step.
+
+**I opened the primary and both of my claims about that number are wrong.**
+
+1. **It is not a figure without dispersion.** This line recorded it as "a single transferred figure
+   with no dispersion reported" and built part of the unresolvable category on that. The primary —
+   PubMed 37142373, DOI 10.1016/S1470-2045(23)00112-2, PMC10256454, Lancet Oncology 2023 — reports
+   95% intervals on both arms: carboplatin 0.991 µM (0.562–1.747) in non-sonicated brain against
+   5.878 µM (3.462–9.980) sonicated, p=0.0001, **paired within patient**. The interval was invisible
+   because the figure was held second-hand through the later paper (PubMed 38396134, DOI
+   10.1038/s41467-024-45818-7), which quotes the point estimate and cites the primary for it. **That
+   is the exact blind spot relayed to the other two lines the same night, on this line's own
+   load-bearing number.**
+2. **5.9 is the wrong drug to transfer, and this runs against the row.** The same trial measured a
+   second drug in the same patients, which this branch never held: **nab-paclitaxel at 3.76-fold
+   against carboplatin's 5.93**. Which one transfers is decided by physicochemistry, not by which
+   was quoted. Carboplatin is small, barely protein-bound, no efflux substrate. Nab-paclitaxel is
+   large, extremely protein-bound, a P-glycoprotein substrate — **the senolytic's three properties,
+   each of them the reason its own reach prior tops at 0.05.** The admissible transfer is the lower
+   figure.
+
+**So "twelve per cent short" is withdrawn as a figure.** The multiplier needed at the top of the
+reach prior is 6.60. Against carboplatin's 5.93 the shortfall was a factor of 1.113, which is where
+twelve per cent came from. Against the matched analogue it is **1.757**. The gap is nearer four
+fifths than a tenth, and the better-matched figure is the lower one. Withdrawn in the docstring of
+the function that produced it, with a guard.
+
+**And the category survives on better ground than it was put there on.** The needed 6.60 falls inside
+the matched drug's measured bracket [1.32, 10.55] and inside carboplatin's [1.98, 17.76]. The verdict
+flips inside the figure's **own measured interval** — which is what UNRESOLVABLE ON THE EVIDENCE
+means, now established on a published confidence interval rather than on the absence of one. A weaker
+point estimate and a stronger reason for the same category; those do not cancel.
+
+**The state holds, and it was the risk I expected to find.** The measurement is in **non-enhancing**
+peritumoural tissue, sonicated against non-sonicated in the same brain. Non-enhancing means an intact
+barrier on imaging, so the state matches an occult residual, and the pairing controls for the
+patient. The transfers that remain are across drug and across species, not across barrier state.
+
+**What would settle it is not another agent:** an enhancement measured for a large, highly bound
+efflux substrate in non-enhancing brain. The trial shows the measurement is feasible — it made
+exactly this measurement for two drugs at once, paired, at operation. The brackets above are
+conservative by construction (opposite corners of two intervals treated as independent, where the
+measurements are paired), so a published paired ratio would be tighter and might not straddle the
+requirement at all.
+
+**The deposited-data check** relayed from the Spleen line is run over all ten passing figures. No
+deposit was found for any, and the reason is structural rather than luck: the defect needs a figure
+that is a summary statistic over a cohort, and four of the figures are derived here while three more
+are a review's own words. **The access multiplier is the one that fits the shape** — a ratio of two
+cohort means, and the number two rows turn on — and while its summary does carry its own intervals,
+its per-case concentrations are not reachable from here. Recorded as swept, not cleared.

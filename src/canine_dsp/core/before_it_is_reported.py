@@ -264,6 +264,33 @@ THE_FIGURES_REPORTED_TONIGHT = {
                 "test_the_weighted_prior_is_not_reported_as_a_measurement"),
         guards_have_been_run=True,
     ),
+    "the access multiplier": Provenance(
+        figure="5.93-fold for carboplatin (95% bracket 1.98-17.76) and 3.76-fold for nab-paclitaxel "
+               "(1.32-10.55), paired sonicated against non-sonicated brain in the same patient",
+        source="PRIMARY OPENED: PubMed 37142373, DOI 10.1016/S1470-2045(23)00112-2, PMC10256454. "
+               "The branch held this figure from the later PubMed 38396134, DOI "
+               "10.1038/s41467-024-45818-7, which quotes the point estimate and cites this one.",
+        how_far_it_was_read=HowFarItWasRead.FULL_TEXT_WHOLE,
+        which_end_of_its_range=(
+            "BOTH ENDS, and the correction is that this line recorded it as having NO dispersion at "
+            "all. The primary reports 95% intervals on both arms of both drugs. The brackets above "
+            "are conservative -- opposite corners of two intervals treated as independent, where "
+            "the measurements are paired -- so a published paired ratio would be tighter. The "
+            "admissible transfer is the LOWER of the two drugs, nab-paclitaxel, because it is the "
+            "one matching the senolytic's size, protein binding and efflux liability."),
+        which_state_it_was_measured_in=(
+            "HUMAN, recurrent glioblastoma, NON-ENHANCING peritumoural tissue sampled at operation, "
+            "sonicated against non-sonicated in the same brain. Non-enhancing means an intact "
+            "barrier on imaging, so the state matches an occult residual and the pairing controls "
+            "for the patient. The transfer that remains is across DRUG and SPECIES, not across "
+            "barrier state."),
+        read_from_the_store_by="the_access_multipliers_provenance_censused",
+        guards=("test_the_access_multiplier_has_a_published_interval_and_the_no_dispersion_claim_is_"
+                "withdrawn",
+                "test_the_transferred_multiplier_is_the_drug_that_matches_not_the_one_that_was_"
+                "quoted"),
+        guards_have_been_run=True,
+    ),
     "the platelet clearance mechanism": Provenance(
         figure="platelet loss is an apoptosis-like change distinct from activation, causing "
                "clearance by the reticuloendothelial system, primarily the liver",
@@ -430,6 +457,8 @@ CORRECTIONS_SWEEP = {
     "35263486": None,
     "32332723": None,
     "17205078": None,
+    "37142373": None,
+    "38396134": None,
     "31754664": None,
     "35466524": None,
     "41225624": (
@@ -490,4 +519,75 @@ def the_order_of_work_checked() -> dict:
             "It records whether the inputs were audited, which is my own claim about my own process. "
             "It cannot tell a thorough audit from a cursory one, and it does not reach the level "
             "beneath the inputs. The spleen line's failure was two levels down; this check sees one."),
+    }
+
+#: Relayed from the spleen line, which lost a figure four of its modules carried: an anchor quoted as
+#: a median percentage was the OTHER column of the authors' deposited per-case data, a raw count of
+#: positive nuclei in an optical field. The tell was available without opening the data -- that
+#: column reaches 148 and a percentage cannot -- and every guard it had compared one module against
+#: another holding the same wrong literal. The check: for each load-bearing figure, ask whether its
+#: paper deposited per-case data, and read the values rather than the summary.
+WHETHER_EACH_PASSING_FIGURE_HAS_PER_CASE_DATA_TO_READ = {
+    "the pump blocker's ataxia charge":
+        "NO DEPOSIT FINDABLE. Phase I, 2005, before deposit norms; the figure is a COUNT OUT OF A "
+        "COUNT (7 of 23) stated in the text, not a summary statistic over a cohort, so there is no "
+        "second column for it to be the wrong one of.",
+    "the meningeal enhancement series":
+        "NO DEPOSIT FINDABLE, and the figure is 19 of 19 -- a complete count, read whole. The shape "
+        "the spleen line's defect needs is a MEDIAN OVER A COHORT, which this is not.",
+    "the platelet clearance mechanism":
+        "NO DEPOSIT FINDABLE, 2007. What is taken from it is a MECHANISM in the authors' own words, "
+        "not a value; the only number this line draws from it is the word 'primarily', which is "
+        "swept 0.50 to 1.00 precisely because the paper gives no partition.",
+    "the depleting class's two reactions":
+        "NOT APPLICABLE: a review. Its rebiopsy proportion is quoted as the review states it and is "
+        "labelled second-hand in the function that reads it.",
+    "the platelet-sparing mechanism":
+        "NOT APPLICABLE: a review, and what is taken is its own stated explanation in its own words.",
+    "the substrate recycling review":
+        "NOT APPLICABLE: a review, labelled as one where it is read.",
+    "the access multiplier":
+        "SOURCE DATA FILE EXISTS for the citing paper (PubMed 38396134) but the figure belongs to "
+        "the PRIMARY (PubMed 37142373), whose per-case concentrations are not reachable from here. "
+        "*** AND THIS IS THE CASE THE SPLEEN LINE'S CHECK WAS FOR: the figure is a RATIO OF TWO "
+        "COHORT MEANS, exactly the shape a deposited table can disagree with, and it is the one "
+        "number two rows turn on. The summary DOES carry its own 95% intervals, which is more than "
+        "the spleen line's anchor had, but the per-case values are still unread. ***",
+    "the half-life theorem": "DERIVED HERE. No external figure to check.",
+    "the engulfment agent's depletion share": "DERIVED HERE, a labelled class transfer, swept.",
+    "the twelve per cent factor": "DERIVED HERE from two stored figures, both registered above.",
+}
+
+
+def the_deposited_data_check_run_over_the_passing_figures() -> dict:
+    """Swept, not cleared -- and the reason this line is less exposed is structural, not luck."""
+    registered = set(THE_FIGURES_REPORTED_TONIGHT)
+    passing = {n for n in registered
+               if THE_FIGURES_REPORTED_TONIGHT[n].may_be_reported_as_a_result()}
+    covered = set(WHETHER_EACH_PASSING_FIGURE_HAS_PER_CASE_DATA_TO_READ)
+    hits = [n for n, v in WHETHER_EACH_PASSING_FIGURE_HAS_PER_CASE_DATA_TO_READ.items()
+            if v.startswith("DEPOSIT FOUND")]
+    return {
+        "THE_CHECK": (
+            "For each figure that passes the gate, ask whether its paper deposited per-case data "
+            "and read the values rather than the summary. Deposited data under an open licence is a "
+            "PRIMARY SOURCE and is faster to read than any new search."),
+        "every_passing_figure_is_covered": passing <= covered,
+        "number_checked": len(covered),
+        "figures_where_a_deposit_was_found": hits,
+        "*** WHY THIS LINE IS LESS EXPOSED, AND IT IS STRUCTURAL RATHER THAN LUCK ***": (
+            "The defect needs a figure that is a SUMMARY STATISTIC OVER A COHORT, because that is "
+            "the shape a deposited table can disagree with. Four of the nine are derived here and "
+            "three more are a review's own words. The two clinical papers contribute a COUNT OUT OF "
+            "A COUNT (7 of 23) and a COMPLETE COUNT (19 of 19), neither of which has a second column "
+            "it could be the wrong one of. SO THE CHECK RETURNS NOTHING HERE FOR THE SAME REASON "
+            "THE PERCENTAGE-ABOVE-100 SWEEP DID: this line's figures are mostly not of the kind that "
+            "defect attacks. THAT IS A FACT ABOUT THE FIGURES, NOT A CLEAN BILL."),
+        "WHAT_IT_CANNOT_DO": (
+            "SWEPT, NOT CLEARED. 'No deposit findable' is a statement about what a search returned, "
+            "and a supplementary table behind a paywall, a repository entry indexed under another "
+            "author, or data deposited after publication would all be missed. A null bounds nothing. "
+            "And it reaches only the NINE PASSING FIGURES: the three provisional ones are not "
+            "checked, because a figure that may not be reported cannot be wrong in a way that "
+            "matters yet."),
     }

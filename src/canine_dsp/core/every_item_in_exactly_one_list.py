@@ -112,7 +112,7 @@ def audit() -> dict:
         "procedures_in_the_mortality_ledger": PROCEDURES_IN_THE_MORTALITY_LEDGER,
         "radiation_is_in_a_phase": _in_a_phase("radiation"),
         **_the_aiding_agents_audited(),
-        **_the_reporting_gate_audited(),
+        **_the_reporting_gate_audited(), **_the_deposited_data_check_audited(),
     }
 
 
@@ -143,6 +143,24 @@ def _the_aiding_agents_audited() -> dict:
             "IS HOW A SCORED CATALOGUE STAYED OUTSIDE EVERY VERDICT: an audit that asks which kill "
             "list an agent is on cannot see an agent that does not kill. The question it owes is "
             "about the CHARGE."),
+    }
+
+
+def _the_deposited_data_check_audited() -> dict:
+    """Relayed from the spleen line, which lost a figure to the wrong column of a public dataset.
+
+    Wired into the audit rather than declared a test-only analysis, because a check that nothing in
+    the computation path reads is the defect this repository has found three times already.
+    """
+    from . import before_it_is_reported as bir
+
+    out = bir.the_deposited_data_check_run_over_the_passing_figures()
+    return {
+        "EVERY_PASSING_FIGURE_IS_COVERED_BY_THE_DEPOSITED_DATA_CHECK":
+            out["every_passing_figure_is_covered"],
+        "figures_checked_for_deposited_per_case_data": out["number_checked"],
+        "FIGURES_WHERE_A_DEPOSIT_WAS_FOUND": out["figures_where_a_deposit_was_found"],
+        "AND_IT_IS_SWEPT_RATHER_THAN_CLEARED": out["WHAT_IT_CANNOT_DO"],
     }
 
 
