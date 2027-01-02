@@ -5438,3 +5438,60 @@ def test_the_routes_requirement_is_stated_for_the_addition_at_the_binding_alpha(
         "the derate raises the requirement above the brief's own 1.583x, and a correction against the "
         "programme is applied rather than filed"
     )
+
+
+def test_the_transfer_headroom_is_labelled_an_upper_bound_and_no_rate_is_entered():
+    """Why: the in vitro death figure is the top of a range whose low end is not held, and a death
+    percentage at a timepoint is not a first-order rate. It may support exactly one claim -- that the
+    shortfall is not a potency gap -- and it may not become a rate anywhere. The cross-class warning
+    must travel with it, because this is the same transfer that broke the monotherapy figure."""
+    from canine_dsp.core import the_evidence_register as reg
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    said = thm.the_two_pairings_share_a_first_member_and_differ_in_their_second()
+    joined = " ".join(v for v in said.values() if isinstance(v, str))
+
+    assert "THE GAP IS NOT A POTENCY GAP" in joined, (
+        "the headroom supports one claim only; without it the 12.8x-25.5x reads as margin in hand"
+    )
+    assert "READING A BOUND AT" in joined and "ITS FLATTERING END" in joined, (
+        "'up to 90%' is the top of a range whose low end is not held, and this project bars reading a "
+        "bound at its flattering end -- the limit must travel with the figure"
+    )
+    assert "Rule K applies to me here" in joined, (
+        "this is a cross-species AND cross-tumour-class transfer, the same one that broke this route's "
+        "monotherapy figure; a correction applied to an entry and not to my own figure is half applied"
+    )
+    pair = next(v for k, v in reg.FORWARD.items() if "autophagy block" in k)
+    assert "NO RATE IS ENTERED" in pair["rate"].upper(), (
+        "the forward entry must still enter no rate. If a rate appeared, check whether it came from "
+        "this in vitro figure, which is an upper bound on headroom and not a potency"
+    )
+
+
+def test_the_vhl_condition_is_settled_for_the_lineage_and_carried_for_the_tumour():
+    """Why: a knockout phenotype proves the protein was present and working, which is stronger than a
+    stain -- but it was done in mouse and in NORMAL macrophages, and VHL is a tumour suppressor, so a
+    transformed cell of that lineage could have lost it. The guard pins that both halves travel: the
+    condition is answered for the lineage and still carried for the tumour."""
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    said = thm.the_two_pairings_share_a_first_member_and_differ_in_their_second()
+    joined = " ".join(v for v in said.values() if isinstance(v, str))
+
+    assert "KNOCKOUT PHENOTYPE PROVES THE PROTEIN WAS" in joined, (
+        "the evidence kind is the point: a conditional knockout in the lineage cannot give a phenotype "
+        "unless the protein was there, which is why this beats an expression measurement"
+    )
+    assert "not that this tumour retains it" in joined, (
+        "VHL is a tumour suppressor and the degrader's own paper reports a VHL-null line, so the "
+        "lineage result must not be read as the tumour result"
+    )
+    assert "PRESENT UNLESS DELETED" in joined, (
+        "what the finding does is invert the prior rather than close the condition; without that it "
+        "reads either as unmeasured or as settled, and it is neither"
+    )
+    assert "recorded as an argument and not scored" in joined, (
+        "the hypoxia answer is mechanism reasoning with no degrader tested under hypoxia; a favourable "
+        "mechanism argument scored as evidence is the shape this line distrusts"
+    )

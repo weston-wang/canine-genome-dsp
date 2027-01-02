@@ -10084,6 +10084,65 @@ def the_two_pairings_share_a_first_member_and_differ_in_their_second() -> dict:
             "prices access with, so NO ACCESS FIGURE ENTERS. And the carrier route is a DELIVERY route, "
             "which this line charges as a procedure rather than counting free."),
 
+        "*** WHAT THE OPEN QUESTION ACTUALLY IS: TRANSFER, NOT POTENCY ***": (
+            "The combination's reported in vitro death is up to 90% of cells. Read as a depth that is "
+            "1.000 logs, over the 24 hours the synergy assay was collected at that is 1.000 logs/day = "
+            "41.9x growth, and over 48 hours 0.500 logs/day = 20.9x. AGAINST A BAR OF 1.640x THAT IS "
+            "12.8x TO 25.5x OF HEADROOM. *** SO THIS ROUTE DOES NOT FAIL FOR LACK OF POTENCY BY AN "
+            "ORDER OF MAGNITUDE. WHAT DECIDES IT IS WHETHER ANY OF THAT SURVIVES THE TRANSFER, AND THAT "
+            "IS A DIFFERENT SEARCH FROM THE ONE THIS ROW HAS BEEN RUNNING. ***"),
+
+        "*** AND WHY THAT HEADROOM IS AN UPPER BOUND ON THE HEADROOM RATHER THAN A VALUE ***": (
+            "FIVE REASONS, AND THE FIRST TWO ARE MINE TO ANSWER FOR. (1) 'UP TO 90%' IS THE TOP OF A "
+            "RANGE ACROSS CELL LINES AND I DO NOT HOLD ITS LOW END, so using it is READING A BOUND AT "
+            "ITS FLATTERING END, which this project bars -- the figure is entered NOWHERE and is used "
+            "only to say the shortfall is not an order of magnitude. (2) A DEATH PERCENTAGE AT A "
+            "TIMEPOINT IS NOT A FIRST-ORDER RATE: death is front-loaded, so the implied rate over a "
+            "278-day window is lower than over 24 hours, and the conversion above is generous by an "
+            "unknown amount. (3) HUMAN SARCOMA AND MELANOMA LINES, NOT CANINE HISTIOCYTIC -- cross-"
+            "species AND cross-tumour-class, which is EXACTLY the transfer that broke this route's "
+            "monotherapy figure earlier today, so Rule K applies to me here as much as to the entry I "
+            "corrected. (4) Complete arginine removal in medium is not plasma depletion in a dog. "
+            "(5) 1 uM of an occupancy inhibitor in a dish is not an unknown brain concentration of a "
+            "degrader. SO THE CLAIM IS ONLY THIS: THE GAP IS NOT A POTENCY GAP. It is not a measurement "
+            "of how much room there is."),
+
+        "*** THE DEGRADER'S TUMOUR-SIDE CONDITION, SETTLED FOR THE LINEAGE BY THE STRONGEST FORM OF "
+        "EVIDENCE AVAILABLE ***": (
+            "I had recorded that the degrader needs the TUMOUR to express VHL and that nothing measures "
+            "it here. THE LINEAGE CARRIES IT, AND BY CONDITIONAL KNOCKOUT RATHER THAN BY A STAIN: 'The "
+            "E3 ligase VHL controls alveolar macrophage function via metabolic-epigenetic regulation' -- "
+            "myeloid-specific VHL loss shifts alveolar macrophage glycolysis, respiratory capacity and "
+            "osteopontin expression and changes lung inflammation (PMID 30463876, "
+            "DOI 10.1084/jem.20181211); and inactivating VHL IN MYELOID CELLS raises VEGF and alters "
+            "macrophage behaviour, with VHL-null macrophages infused therapeutically "
+            "(PMID 28118605, DOI 10.18632/oncotarget.14749). *** YOU CANNOT DELETE A GENE IN A LINEAGE "
+            "THAT DOES NOT EXPRESS IT AND GET A PHENOTYPE. A KNOCKOUT PHENOTYPE PROVES THE PROTEIN WAS "
+            "PRESENT AND DOING WORK, WHICH IS STRONGER THAN ANY EXPRESSION MEASUREMENT AND IS THE FORM "
+            "THIS LINE ALREADY PREFERS (a knockout measures the molecule, where a formulated product "
+            "measures the formulation). ***"),
+
+        "*** AND WHAT IT DOES NOT SETTLE, WHICH IS THE PART THAT STILL HAS TO BE CARRIED ***": (
+            "MOUSE, AND NORMAL MACROPHAGES RATHER THAN THE TUMOUR. VHL is a tumour suppressor, so a "
+            "transformed cell of that lineage COULD have lost it -- that is exactly how the VHL-null "
+            "renal line in the degrader's own paper came to be. So this establishes THAT THE LINEAGE "
+            "CARRIES IT FUNCTIONALLY, not that this tumour retains it, and there is no canine "
+            "measurement. WHAT IT DOES IS INVERT THE PRIOR: the default becomes PRESENT UNLESS DELETED, "
+            "and VHL deletion is characteristic of renal and haemangioblastoma biology rather than "
+            "histiocytic. A LABELLED CROSS-SPECIES AND CROSS-STATE TRANSFER, admissible as this project "
+            "admits transfers, and swept rather than assumed."),
+
+        "*** THE OXYGEN OBJECTION ANOTHER LINE BARRED ITSELF FROM MAKING, ANSWERED BY MECHANISM ***": (
+            "They asked whether a hypoxic cell can host a VHL-recruiting degrader, and barred the "
+            "argument as unread. THE MECHANISM ANSWERS IT AND THE ANSWER IS FAVOURABLE. VHL's "
+            "OXYGEN-DEPENDENCE IS ITS SUBSTRATE'S, NOT ITS OWN: VHL recognises HIF-alpha only after "
+            "prolyl hydroxylation, which is the step oxygen gates. A PROTAC's VHL ligand is a "
+            "HYDROXYPROLINE MIMETIC binding that same pocket WITHOUT needing the hydroxylase, so "
+            "hypoxia does not disable the ternary complex -- and if anything LOWERS competition from "
+            "endogenous hydroxylated HIF-alpha for the pocket. STATED AS MECHANISM AND NOT AS A "
+            "MEASUREMENT: no degrader has been tested under hypoxia here, and a favourable mechanism "
+            "argument is the shape this line distrusts, so it is recorded as an argument and not scored."),
+
         "*** WHAT IT STILL DOES NOT DO, AND THE LIST IS NOT SHORT ***": (
             "(1) NO RATE. Neither pairing enters one and a triple cannot be summed from two pairs that "
             "report volumes and counts in mice. The 2.02x requirement stands unmet and is not estimated "

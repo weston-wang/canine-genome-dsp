@@ -12608,3 +12608,40 @@ the store rather than in prose.
 delivers 10.151 logs against 6.787, closing the row by itself with nothing added. The entire row is decided
 at the bottom of the radiosensitivity range — which is exactly what makes a second closer worth more here
 than a better figure for the first.
+
+## 2027-01-02 22:40 — WHAT THE OPEN QUESTION ACTUALLY IS, AND THE LAST CONDITION
+
+**The gap is not a potency gap.** The combination's reported in vitro death is up to 90% of cells — 1.000
+logs, which over the 24 hours the synergy assay was collected at is 41.9× growth and over 48 hours 20.9×,
+against a bar of 1.640×. That is 12.8× to 25.5× of headroom. So what decides this route is whether any of
+it survives the transfer, which is a different search from the one this row has been running.
+
+**Why that headroom is an upper bound on the headroom rather than a value**, five reasons and the first two
+are mine to answer for. "Up to 90%" is the top of a range whose low end I do not hold, so using it reads a
+bound at its flattering end — the figure is entered nowhere and supports only the one claim. A death
+percentage at a timepoint is not a first-order rate; death is front-loaded, so the implied rate over 278
+days is lower by an unknown amount. Human sarcoma and melanoma lines, not canine histiocytic — cross-species
+*and* cross-tumour-class, the exact transfer that broke this route's monotherapy figure this morning, so
+that rule applies to me here as much as to the entry I corrected. Complete arginine removal in medium is
+not plasma depletion in a dog. And 1 µM of an occupancy inhibitor in a dish is not an unknown brain
+concentration of a degrader.
+
+**The degrader's tumour-side condition is settled for the lineage, by knockout rather than by a stain.**
+Myeloid-specific VHL loss shifts alveolar macrophage glycolysis, respiratory capacity and osteopontin
+expression and changes lung inflammation (PMID 30463876, DOI 10.1084/jem.20181211); inactivating VHL in
+myeloid cells raises VEGF and alters macrophage behaviour, with VHL-null macrophages infused
+therapeutically (PMID 28118605, DOI 10.18632/oncotarget.14749). Both via PubMed. You cannot delete a gene
+in a lineage that does not express it and get a phenotype, so a knockout proves the protein was present and
+doing work — stronger than any expression measurement, and the form this line already prefers.
+
+**What it does not settle.** Mouse, and normal macrophages rather than the tumour. VHL is a tumour
+suppressor, so a transformed cell of that lineage could have lost it — which is how the VHL-null renal line
+in the degrader's own paper came to be. It inverts the prior to *present unless deleted*, with VHL deletion
+characteristic of renal and haemangioblastoma biology rather than histiocytic. A labelled transfer, swept.
+
+**And the oxygen objection another line barred itself from making has a mechanistic answer.** VHL's
+oxygen-dependence is its substrate's, not its own: it recognises HIF-α only after prolyl hydroxylation,
+the step oxygen gates. A PROTAC's VHL ligand is a hydroxyproline mimetic binding that pocket without the
+hydroxylase, so hypoxia does not disable the ternary complex and if anything lowers competition for the
+pocket. Recorded as an argument and not scored — no degrader has been tested under hypoxia here, and a
+favourable mechanism argument is the shape this line distrusts.
