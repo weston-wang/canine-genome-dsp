@@ -7824,8 +7824,8 @@ def the_interstitial_route_scored_against_brain_tissue() -> dict:
 #: 100 rather than 99 because the census function below is itself one of them, and it is reached.
 #: That is the only legitimate reason this number moves; every other movement means a proposition
 #: was added or lost and the census must be re-run rather than the constant edited.
-PUBLIC_THEOREMS = 132
-THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 132
+PUBLIC_THEOREMS = 133
+THEOREMS_REACHED_BY_THE_REPORTED_POSITION = 133
 THEOREMS_STILL_OWED_A_CONSUMER = 0
 
 
@@ -9967,6 +9967,71 @@ def a_logic_gated_construct_was_never_considered_here_and_it_makes_the_evidence_
             "reason, not retired -- a gate whose arms both had canine surface measurements would be "
             "scored like anything else. Recorded so the next session does not discover it as new, and "
             "so the refusal is not read as a statement that logic gating cannot work."),
+    }
+
+
+def the_two_pairings_share_a_first_member_and_differ_in_their_second() -> dict:
+    """The pair's gap is a factor of about two in magnitude. The natural way to close a magnitude gap is
+    a second independent second member, and this line now holds two pairings that share their FIRST
+    member. Break-even computed from toxicity.axis_loads rather than assumed, because no BCL-xL agent
+    exists in toxicity.PROFILES and inventing a load is the tuning this project bars.
+    """
+    return {
+        "*** THE STRUCTURE: ONE PRIMED STATE, TWO DEPENDENCIES, TWO EXECUTIONERS ***": (
+            "Arginine starvation leaves the cell depending on autophagy FOR NUTRIENT RECYCLING and on "
+            "BCL-xL TO HOLD BAX AND BAK. Those are different dependencies and blocking either kills. AND "
+            "THE DEATHS ARE BY DIFFERENT PATHWAYS, each measured rather than inferred: the autophagy "
+            "block gives NECROPTOSIS (necrostatin protects better than ZVAD, shRIP1 and shRIP3 protect, "
+            "RIP1 co-precipitates RIP3), the BCL-xL block gives APOPTOSIS (BAX and BAK to the "
+            "mitochondria, cleaved caspase-3 and cleaved PARP). SO THIS IS NOT ONE ROUTE COUNTED TWICE. "
+            "Every part is demonstrated: arginine with chloroquine in sarcoma in vivo, arginine with a "
+            "BCL-xL inhibitor in a SYNGENEIC immune-competent model, neither second agent doing anything "
+            "alone in either."),
+
+        "*** AND THE OBJECTION THAT HAD TO BE CHECKED FIRST, BECAUSE IT WOULD HAVE KILLED IT ***": (
+            "NECROPTOSIS AND APOPTOSIS ARE USUALLY ANTAGONISTIC -- necroptosis is the pathway taken WHEN "
+            "caspase-8 is blocked, and caspase-8 cleaves RIPK1 and RIPK3. So restoring apoptosis could "
+            "SUPPRESS the necroptosis the first pairing depends on, and the two members would compete "
+            "rather than add. *** IT DOES NOT BITE HERE, AND THE REASON IS IN THE FIRST PAPER: ARGININE "
+            "STARVATION ITSELF DEPLETES cIAP1, CASPASE-3 AND CASPASE-8, which is WHY necroptosis is the "
+            "default in that system. The BCL-xL route runs through the INTRINSIC pathway -- "
+            "mitochondrial BAX and BAK, caspase-9 -- which does not require caspase-8. The two "
+            "executioners are downstream of different nodes. *** Checked because a forward route that "
+            "only improves is the shape to distrust, and this one had a mechanism that could have "
+            "refused it."),
+
+        "*** THE AXIS DOES NOT REFUSE A THIRD MEMBER, AND THE HEADROOM IS COMPUTED AS A BREAK-EVEN ***": (
+            "MARROW is the binding axis of the covering (temozolomide 0.55 + hydroxychloroquine 0.45 + "
+            "arginine 0.15 = 1.15, derate 0.8696). The derate equals the 0.5814 cliff at a marrow load "
+            "of 1.7201, SO A THIRD MEMBER MAY CARRY UP TO 0.5701 OF THE MARROW AXIS BEFORE THE ROW "
+            "STOPS CLOSING AT ANY ADMISSIBLE RADIOSENSITIVITY. For scale, that is more than "
+            "temozolomide's own 0.55 and more than hydroxychloroquine's 0.45. STATED AS A BREAK-EVEN "
+            "RATHER THAN AS AN ASSUMED LOAD, because no BCL-xL agent appears in toxicity.PROFILES at all "
+            "and writing one in would be the tuning this project bars."),
+
+        "*** AND THE CONVERGENCE IS THE PART WORTH NOTICING ***": (
+            "The axis that binds is MARROW. The third member's class is dose-limited by "
+            "THROMBOCYTOPENIA. And the one agent developed to fix that -- a VHL-recruiting degrader, "
+            "barely expressed in platelets -- SPARES EXACTLY THE AXIS THAT BINDS. The escape hatch lands "
+            "on the binding constraint rather than somewhere irrelevant, which is not something this "
+            "line has been able to say about any other candidate."),
+
+        "*** WHAT IT STILL DOES NOT DO, AND THE LIST IS NOT SHORT ***": (
+            "(1) NO RATE. Neither pairing enters one and a triple cannot be summed from two pairs that "
+            "report volumes and counts in mice. The 2.02x requirement stands unmet and is not estimated "
+            "here. (2) THE DEGRADER'S OWN CONDITIONS: it needs the TUMOUR to express VHL, unmeasured in "
+            "canine histiocytic cells, and its brain penetration is unestablished -- a PROTAC is a large "
+            "molecule and this row has refused agents on access before. (3) NO CANINE DATA for any "
+            "member of either pairing in this disease. (4) The charge goes UP, not down: two lytic and "
+            "apoptotic deaths inside parenchyma is this row's own coupling twice over. SO THIS IS A "
+            "FORWARD PROPOSITION WITH ITS PARTS DEMONSTRATED AND ITS ARITHMETIC OPEN, which is what this "
+            "project asks a forward entry to be -- not a closure."),
+
+        "closes_nothing": (
+            "The brain row stays open. What it has that it did not have this morning is a candidate "
+            "whose members are each demonstrated, whose two killing steps are mechanistically distinct, "
+            "whose binding axis has 0.5701 of computed headroom, and whose known class toxicity is on "
+            "the one axis a developed agent already spares."),
     }
 
 

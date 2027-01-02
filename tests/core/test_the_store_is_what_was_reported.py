@@ -5293,3 +5293,44 @@ def test_the_logic_gate_refusal_is_a_counting_argument_and_not_the_microglial_ex
         "an axis refused on this row's available markers is not an axis shown not to work; without "
         "that the next session reads this as a general impossibility"
     )
+
+
+def test_the_third_members_marrow_headroom_is_a_break_even_recomputed_from_the_store():
+    """Why: no BCL-xL agent exists in toxicity.PROFILES, so a load for one would be invented. The claim
+    is a BREAK-EVEN instead -- the marrow load at which the derate reaches the cliff, minus what the
+    covering already spends. Recomputed here so the figure cannot drift from the store, and pinned to
+    the fact that it is a headroom rather than a prediction about any agent."""
+    from canine_dsp.core import toxicity as tox
+    from canine_dsp.core import radiation_depth as rd
+    from canine_dsp.core import catalogue as cat
+    from canine_dsp.core import the_verdicts_as_theorems as thm
+
+    assert not [n for n in tox.PROFILES if "BCL" in n.upper()], (
+        "a BCL-xL agent has appeared in the toxicity table. If its load was measured, replace the "
+        "break-even with the computed derate; if it was assumed, that is the tuning this project bars"
+    )
+
+    theta = (6.5 + cat.GROWTH_PER_DAY * rd.COURSE_DAYS / rd.LN10) * rd.LN10 / 56.0
+    cliff = theta / max(thm.ADMISSIBLE_ALPHA_PER_GY)
+    covering = [tox.PROFILES[n] for n in ("temozolomide", "hydroxychloroquine (autophagy)",
+                                         "arginine depletion (pegylated arginine deiminase)")]
+    marrow = next(v for k, v in tox.axis_loads(covering).items() if k.name == "MARROW")
+    headroom = (1.0 / cliff) - marrow
+    assert headroom > 0, (
+        "the covering already spends the whole marrow axis, so no third member fits at any load and "
+        "the forward proposition must be withdrawn rather than softened"
+    )
+    said = thm.the_two_pairings_share_a_first_member_and_differ_in_their_second()
+    joined = " ".join(v for v in said.values() if isinstance(v, str))
+    assert f"{headroom:.4f}" in joined, (
+        "the stated headroom must be the one these layers compute; a typed figure here would be a "
+        f"computation reported as a verdict (store says {headroom:.4f})"
+    )
+    assert "NECROPTOSIS AND APOPTOSIS ARE USUALLY ANTAGONISTIC" in joined, (
+        "the objection that could have refused the triple must stay on the record with its answer; a "
+        "forward route that only improves is the shape to distrust"
+    )
+    assert "NO RATE" in joined, (
+        "neither pairing enters a rate and a triple cannot be summed from two mouse volume studies; "
+        "without that this reads as a closure"
+    )

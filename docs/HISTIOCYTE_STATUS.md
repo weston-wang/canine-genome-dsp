@@ -12518,3 +12518,37 @@ needs two. On a row whose problem is that no canine surface measurement exists a
 evidence requirement strictly worse.
 
 The axis is refused on this row's available markers, not retired.
+
+## 2027-01-02 21:20 — TWO PAIRINGS THAT SHARE THEIR FIRST MEMBER
+
+The pair's gap is a factor of about two in magnitude. The natural way to close a magnitude gap is a second
+independent second member, and this line now holds two pairings sharing their first.
+
+**The structure: one primed state, two dependencies, two executioners.** Arginine starvation leaves the
+cell depending on autophagy for nutrient recycling *and* on BCL-xL to hold BAX and BAK. Blocking either
+kills, and the deaths are by different pathways, each measured: the autophagy block gives necroptosis
+(necrostatin protects better than ZVAD, shRIP1 and shRIP3 protect, RIP1 co-precipitates RIP3), the BCL-xL
+block gives apoptosis (BAX and BAK to the mitochondria, cleaved caspase-3 and PARP). Not one route counted
+twice.
+
+**The objection that had to be checked first.** Necroptosis and apoptosis are usually antagonistic —
+necroptosis is the pathway taken when caspase-8 is blocked, and caspase-8 cleaves RIPK1 and RIPK3, so
+restoring apoptosis could suppress the necroptosis the first pairing needs. It does not bite here:
+arginine starvation *itself* depletes cIAP1, caspase-3 and caspase-8, which is why necroptosis is the
+default, and the BCL-xL route runs through the intrinsic pathway, which does not require caspase-8. The
+executioners sit downstream of different nodes.
+
+**Marrow headroom, as a break-even rather than an assumed load.** Marrow binds the covering (temozolomide
+0.55 + hydroxychloroquine 0.45 + arginine 0.15 = 1.15, derate 0.8696). The derate reaches the 0.5814 cliff
+at a marrow load of 1.7201, so **a third member may carry up to 0.5701 of that axis** before the row stops
+closing at any admissible radiosensitivity — more than temozolomide's own 0.55. Stated this way because no
+BCL-xL agent appears in `toxicity.PROFILES` and writing a load in would be tuning.
+
+**The convergence.** The binding axis is marrow; the third member's class is dose-limited by
+thrombocytopenia; and the agent developed to fix that spares exactly that axis.
+
+**What it still does not do.** No rate — neither pairing enters one, and a triple cannot be summed from
+two mouse volume studies, so the 2.02× requirement stands unmet. The degrader needs the tumour to express
+VHL, unmeasured here, and its brain penetration is unestablished. No canine data for any member. And the
+charge goes up, not down: two lytic and apoptotic deaths inside parenchyma is this row's coupling twice
+over. A forward proposition with its parts demonstrated and its arithmetic open.
